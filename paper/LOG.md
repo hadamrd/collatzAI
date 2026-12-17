@@ -1369,3 +1369,63 @@ decimals at every n and θ. VERIFIED.
 
 **Literature (quick search, 2026-12-17).** Tao 2019 notes Syrac(Z/3^n) is not uniform but mixes at fine scales; no
 L² / second-moment criticality statement found. LIKELY NEW, unchecked against the full paper.
+
+## 2026-12-18 — Mission "entropy phase diagram": Stage 0 + Stage 1 (LEAN) + literature (details: paper/phase_diagram.md)
+
+- **Stage 0 (VERIFIED).** The brief's recursion X_k = 2^{−a_k}(3^{k−1} + X_{k−1}) is NOT Tao's Syrac: one index is flipped. Tao's mod-9 table [0, 8, 16, 0, 11, 4, 0, 2, 22]/63 is reproduced exactly by our law (Lemma 1.12) and not by X. The reference minima 0.2493 / 0.1924 / 0.2036 are the X-law. Canonical object = Tao's law. `e72_stage0_reconcile.py`.
+- **Stage 1 (LEAN).**
+  - `PhaseEdgesQ.lean`: `diag_domination_q`, `branch_sum` (bijectivity mod 3^n, previously the missing hypothesis), `geom_half_sq_finite`.
+  - `PhaseEdgesSeries.lean`: Σ4^{−a} = 1/3, A₂(1/2) = 1.
+  - `PhaseEdgesRenyi.lean`: Rényi thin-phase bound `renyi_min_bound`, `renyi_words`, self-contained `rpow_add_le'`.
+  - All standard axioms, non-vacuity examples included. Peaks 3.3 / 3.74 / 4.07 GB under the 4 GB cap.
+- **CORRECTION to LOG 2026-12-17 (cont. 3), "L² criticality LIKELY NEW".**
+  - The θ = 1/2 facts are already in the literature: "not L²" is claimed by El Jaouhari (Zenodo 2026), and linear L² growth is found numerically by Pratiher (arXiv 1608.03600; his slope 0.47 = (3/2)·0.313, our slope).
+  - What remains likely new: the θ-family, the A_q / Rényi criterion, the Lean proofs, and the criticality reading.
+
+## 2026-12-18 (night) — Stage 2 done, end-to-end Lean on Tao's law
+
+- **LEAN, end to end** (PhaseEdgesQ.lean): `syr` = Tao's law (Lemma 1.12 recursion), `syr_mass`, `syr_moment`, `syr_moment_iter` (Σ p_n^q ≥ (ΣP^q)^n). Standard axioms. Definition validated exactly against Tao's mod-9 table (`e76_syr_def_validate.py`).
+- **Stage 2 (VERIFIED numerics, INFERENCE verdict).** Conjecture R is NOT REFUTED for q > 1 across p = 3, 5, 7.
+  - The predicted thresholds H_q = log p are bracketed by two estimators with opposite finite-size biases (N·g crossing biased high; dα/dN sign change biased low).
+  - The literal falsification rule, applied with the biased estimator only, flags q = 1.2/1.5; explained by the bias (critical α = N/(N+2.5), not 1).
+  - Table in paper/phase_diagram.md.
+- **Stage 1c numerics:** OFF_15 = 0.3139, extrapolated OFF_∞ ≈ 0.318 (uniform-D value 66/189 = 0.349).
+
+## 2026-12-18 (night, cont.) — Stage 1c: closed form of OFF_n, a dichotomy theorem, least-atom data
+
+- **Closed form (PROVED, paper; VERIFIED).**
+  - At θ = 1/2 the ladder p_n(x) = ¼·p_n(4x) + r_n(x) gives **S_n − S_{n−1} = 3·Σ_{d≥1} 4^{−d}·Γ_{n−1}(d)**.
+  - Here Γ_m(d) = E[D_m·D_m∘T_d] and T_d y = 4^d·y + (4^d − 1)/3, a Haar-preserving isometry of Z_3.
+  - General θ: S_n = A₂·[S_{n−1} + 3·Σ_d θ^{2d}·Γ_{n−1}(d)].
+  - Checked to 1e−15 at θ = 1/2 (n ≤ 12) and at θ = 0.4 and 0.6 (n ≤ 9): `e77_off_decomposition.py`, `e77b_theta_identity.py`.
+- **LEAN core** (`LadderL2.lean`, standard axioms): `ladder_sq`, (1−c²)Σp² = Σr² + 2cΣ(p∘σ)r for any bijection σ; and `ladder_sq_ge`.
+- **Dichotomy theorem (PROVED, paper; measure-theory steps SOURCED, not Lean).** At θ = 1/2:
+  1. S_n → ∞ **unconditionally**.
+  2. If μ = Syrac(Z_3) is not singular with respect to Haar, then liminf OFF_n > 0, so S_n grows at least linearly.
+  - Proof: singular case by martingale differentiation plus Fatou; otherwise Fatou on Γ_m(d) ≥ (4/9)·∫ f·f∘T_d, with T_{3^v} → id for positivity.
+  - Compared with El Jaouhari: he needs a least atom ℓ > 0. We need only non-singularity, which is strictly weaker. LIKELY NEW as a route; the q = 2 conclusion itself is claimed there.
+- **Least atom (VERIFIED numerics, `e78_min_density.py`, n ≤ 15).**
+  - min D_n falls about ×0.94 per level, to 0.0294 at n = 15.
+  - The share of units with D < 0.05 is rising.
+  - The argmin wanders 3-adically.
+  - So ℓ ≤ 0.044 and still decreasing: ℓ > 0 is unsupported, though not refuted (INFERENCE).
+- **Side observations.**
+  - D_n(−1) = (3/2)^n·const exactly.
+  - D_n(1), the trivial cycle's 3-adic point, drifts down from 0.76 to 0.31, limit undecided.
+  - Γ_m(d) converges for each fixed d (Γ(1) ≈ 0.3225, Γ(2) ≈ 0.2103, Γ(3) ≈ 0.5498).
+- **Open, and the natural next target.**
+  - Upper bound S_n ≤ C·n. It would follow from Γ_m(d) ≤ C·(1 + v₃(d)) uniformly in m.
+  - Absolute continuity of μ: the q < 2 half.
+- **Pure type (PROVED, paper).**
+  - μ_s is again stationary, since the 3-adic similarities ψ_a preserve the Lebesgue decomposition.
+  - The stationary law is unique, so μ is purely a.c. or purely singular.
+  - So the dichotomy reads: μ singular, or (a.c. and S_n ≥ c·n).
+- **Kakutani/Hellinger test, `e79_hellinger.py` (n ≤ 14, θ = 0.35, 0.45, 0.5, 0.6).** H_n = E_units[√D_n] is nonincreasing, with limit 0 iff μ is singular.
+  - **θ = ½:** H_n ≈ 0.815 + 0.38/n. Richardson estimates 0.81521 → 0.81512 are stable, so μ is **absolutely continuous** (INFERENCE).
+  - **θ = 0.35:** the same estimator falls steadily (singular, as proved).
+  - **θ = 0.6:** fast geometric convergence to 0.9415.
+  - **θ = 0.45:** slowly falling, undecided.
+  - **Singular side PROVED:** for θ < θ₁ = 0.3909, the Lean `renyi_words` bound gives H_n(s) ≤ C·A_s^n → 0.
+- **Net picture at θ = ½.** μ looks a.c. numerically. Then the dichotomy gives linear L² growth, with no least-atom hypothesis.
+  - Open: a.c. for θ > θ₁, the 3-adic analogue of the Bernoulli-convolution problem.
+  - Open: S_n ≤ C·n.

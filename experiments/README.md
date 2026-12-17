@@ -212,3 +212,16 @@ wrong-h control and a wrong-rate control).
 - `e70_drift.py N theta...` — Collatz branches with tilted weights θ^a: min density vs θ. `e71_l2_critical.py N theta...`
   — second moment S_n, exact diagonal factor A = 3(1−θ)/(1+θ), median/min. `e71b_diag_validate.py` — validates DiagL2.
 - `lean/DiagL2.lean` — diagonal domination Σ(Σ w D∘f)² ≥ (Σw²)ΣD²; A(1/2) = 1, A > 1 ↔ θ < 1/2. Compile as LadderCycle.
+- `e72_stage0_reconcile.py` — brief's X-law vs Tao's law (one index flipped); Tao's mod-9 table reproduced; brute force N ≤ 5.
+- `e73_lq_grid.py p NMAX lo hi step OUT.npz [q...]` — log M_q(N) grid over θ for p-adic laws (p = 3, 5, 7).
+  `e73b_lq_analyze.py` — N·g threshold crossings + LEAN-bound check g ≥ log A_q. `e73c_alpha_drift.py` — dα/dN estimator.
+- `e74_stage1_validate.py` — validates branch_sum (multiplier-3 control fails), Rényi bound, S_n to n = 15.
+  (Its printed Shannon point is buggy; correct θ₁ = 0.3909.)
+- `e76_syr_def_validate.py` — exact-rational transcription of Lean `syr`; reproduces Tao's mod-9 table.
+- `e77_off_decomposition.py NMAX [JMAX]` — checks S_n − S_{n−1} = 3Σ_d 4^{−d} Γ_{n−1}(d) (θ = 1/2) and prints Γ(d).
+  `e77b_theta_identity.py THETA NMAX` — the general-θ identity S_n = A₂[S_{n−1} + 3Σθ^{2d}Γ_{n−1}(d)] (break-test).
+- `e78_min_density.py NMAX` — least atom min D_n, argmin, D_n at the branch fixed points 1/(2^a − 3). n = 15: ~1 GB.
+- `e79_hellinger.py NMAX θ...` — Kakutani/Hellinger test: H_n(q) = mean D_n^q (q < 1) nonincreasing; → 0 iff singular.
+- `lean/PhaseEdgesQ.lean` — diag_domination_q, branch_sum, syr (Tao's law) + syr_mass/syr_moment/syr_moment_iter (3.3 GB).
+  `lean/PhaseEdgesSeries.lean` — Σ4^{−a} = 1/3, A₂(1/2) = 1 (3.74 GB). `lean/PhaseEdgesRenyi.lean` — Rényi thin bound
+  (4.07 GB, at the cap). `lean/LadderL2.lean` — ladder square identity (3.3 GB). Compile all as LadderCycle.
