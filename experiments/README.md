@@ -227,3 +227,4 @@ wrong-h control and a wrong-rate control).
   (4.07 GB, at the cap). `lean/LadderL2.lean` — ladder square identity (3.3 GB). Compile all as LadderCycle.
 - `e80_level16.py NMAX` — chunked θ = 1/2 recursion to n = 16 (~1.07 GB): S_n, Hellinger H_n + Richardson, min D_n,
   Tao's c_n and the β bound from c_{n1+n2−1} ≥ c_{n1} c_{n2}.
+- `e81_half_ladder_validate.py` — validates Lean `syr_half_ladder` (0 violations, tight); control P = 3^{−a} fails.

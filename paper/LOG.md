@@ -1443,3 +1443,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - H₁₆ = 0.838670. Richardson values 0.815116 → 0.815178 → 0.815355 (n = 14..16) now rise; local increment power 2.10. This strengthens the a.c. inference.
   - min D₁₆ = 0.028619 (×0.973 per level, slowing).
   - Tao-style bound **β ≤ 1.2577**.
+- **LEAN: half ladder on Tao's law** (appended to `PhaseEdgesQ.lean`; standard axioms; peak 3.3 GB).
+  - `syr_half_ladder`: if P a ≤ 2·P(a+1), then syr L P (n+1) (2x mod 3^{n+1}) ≤ 2·syr (L+1) P (n+1) x. Equivalently p_n(2x) ≤ 2·p_n(x), i.e. (×2)_*μ ≥ ½μ.
+  - `syr_mono_L`: syr is monotone in the alphabet size.
+  - Non-vacuity: the hypothesis holds for 2^{−a} and for Tao's P (P 0 = 0).
+  - Validated by `e81_half_ladder_validate.py`: 0/1092 violations, tight (slack 0). The control P = 3^{−a} violates the hypothesis and gives 523/1092 violations.
+  - Infinite-alphabet form (PROVED, paper): p(x) = ½·p(2x) + r¹(x), with r¹ the a = 1 branch. Iterated twice, this is the ¼-ladder behind the OFF_n formula.

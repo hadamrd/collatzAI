@@ -201,3 +201,67 @@ theorem syr_moment_iter (L : ℕ) (P : ℕ → ℝ) (hP : ∀ a, 0 ≤ P a) (q :
       _ ≤ (∑ a ∈ range L, P a ^ q) * ∑ y ∈ range (3 ^ n), syr L P n y ^ q :=
           mul_le_mul_of_nonneg_left (syr_moment_iter L P hP q hq n) hA
       _ ≤ _ := syr_moment L P hP q hq n
+
+/-! ### Half ladder: (×2)_* μ ≥ ½ μ on Tao's law (Exp 77/79 structure)
+
+For Tao's letters P(a) = 2^{-a} (a ≥ 1, P 0 = 0) we have P a ≤ 2 P(a+1).  Then
+p_{n+1}(2x) ≤ 2 p_{n+1}(x): the density can at most double along ×2 orbits.  (Infinite alphabet: exact identity
+p(x) = ½ p(2x) + r(x), r ≥ 0; with a finite alphabet the right side needs one more letter, L+1.) -/
+
+theorem syr_mono_L (L : ℕ) (P : ℕ → ℝ) (hP : ∀ a, 0 ≤ P a) : ∀ n x, syr L P n x ≤ syr (L + 1) P n x
+  | 0, x => le_refl _
+  | n + 1, x => by
+    simp only [syr]
+    calc ∑ a ∈ (range L).filter (fun a => 2 ^ a * x % 3 ^ (n + 1) % 3 = 1),
+          P a * syr L P n (2 ^ a * x % 3 ^ (n + 1) / 3)
+        ≤ ∑ a ∈ (range L).filter (fun a => 2 ^ a * x % 3 ^ (n + 1) % 3 = 1),
+          P a * syr (L + 1) P n (2 ^ a * x % 3 ^ (n + 1) / 3) :=
+          sum_le_sum (fun a _ => mul_le_mul_of_nonneg_left (syr_mono_L L P hP n _) (hP a))
+      _ ≤ ∑ a ∈ (range (L + 1)).filter (fun a => 2 ^ a * x % 3 ^ (n + 1) % 3 = 1),
+          P a * syr (L + 1) P n (2 ^ a * x % 3 ^ (n + 1) / 3) :=
+          sum_le_sum_of_subset_of_nonneg
+            (filter_subset_filter _ (fun y hy => by simp only [mem_range] at hy ⊢; omega))
+            (fun a _ _ => mul_nonneg (hP a) (syr_nonneg (L + 1) P hP n _))
+
+theorem syr_half_ladder (L : ℕ) (P : ℕ → ℝ) (hP : ∀ a, 0 ≤ P a) (hP2 : ∀ a, P a ≤ 2 * P (a + 1))
+    (n x : ℕ) : syr L P (n + 1) (2 * x % 3 ^ (n + 1)) ≤ 2 * syr (L + 1) P (n + 1) x := by
+  have key : ∀ a, 2 ^ a * (2 * x % 3 ^ (n + 1)) % 3 ^ (n + 1) = 2 ^ (a + 1) * x % 3 ^ (n + 1) := by
+    intro a
+    rw [Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod]
+    congr 1
+    ring
+  simp only [syr]
+  rw [sum_filter, sum_filter, sum_range_succ']
+  simp_rw [key]
+  have h0 : 0 ≤ (if 2 ^ 0 * x % 3 ^ (n + 1) % 3 = 1 then
+      P 0 * syr (L + 1) P n (2 ^ 0 * x % 3 ^ (n + 1) / 3) else 0) := by
+    split_ifs
+    · exact mul_nonneg (hP 0) (syr_nonneg (L + 1) P hP n _)
+    · exact le_refl _
+  have hs : ∑ a ∈ range L, (if 2 ^ (a + 1) * x % 3 ^ (n + 1) % 3 = 1 then
+        P a * syr L P n (2 ^ (a + 1) * x % 3 ^ (n + 1) / 3) else 0) ≤
+      2 * ∑ a ∈ range L, (if 2 ^ (a + 1) * x % 3 ^ (n + 1) % 3 = 1 then
+        P (a + 1) * syr (L + 1) P n (2 ^ (a + 1) * x % 3 ^ (n + 1) / 3) else 0) := by
+    rw [mul_sum]
+    refine sum_le_sum (fun a _ => ?_)
+    split_ifs
+    · have h1 := syr_mono_L L P hP n (2 ^ (a + 1) * x % 3 ^ (n + 1) / 3)
+      have h2 := syr_nonneg L P hP n (2 ^ (a + 1) * x % 3 ^ (n + 1) / 3)
+      have h3 : 0 ≤ 2 * P (a + 1) := by linarith [hP (a + 1)]
+      calc P a * syr L P n (2 ^ (a + 1) * x % 3 ^ (n + 1) / 3)
+          ≤ (2 * P (a + 1)) * syr (L + 1) P n (2 ^ (a + 1) * x % 3 ^ (n + 1) / 3) :=
+            mul_le_mul (hP2 a) h1 h2 h3
+        _ = 2 * (P (a + 1) * syr (L + 1) P n (2 ^ (a + 1) * x % 3 ^ (n + 1) / 3)) := by ring
+    · simp
+  linarith
+
+/-- Non-vacuity: the letter hypothesis holds for P a = 2^{-a} (and for Tao's P with P 0 = 0, a ≥ 1 part). -/
+example : ∀ a : ℕ, (1 / 2 : ℝ) ^ a ≤ 2 * (1 / 2 : ℝ) ^ (a + 1) := fun a => by apply le_of_eq; ring
+
+example : ∀ a : ℕ, (if a = 0 then (0 : ℝ) else (1 / 2 : ℝ) ^ a) ≤
+    2 * (if a + 1 = 0 then (0 : ℝ) else (1 / 2 : ℝ) ^ (a + 1)) := by
+  intro a
+  rcases a with _ | a
+  · norm_num
+  · rw [if_neg (Nat.succ_ne_zero a), if_neg (Nat.succ_ne_zero (a + 1))]
+    apply le_of_eq; ring
