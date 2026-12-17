@@ -1449,3 +1449,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Non-vacuity: the hypothesis holds for 2^{−a} and for Tao's P (P 0 = 0).
   - Validated by `e81_half_ladder_validate.py`: 0/1092 violations, tight (slack 0). The control P = 3^{−a} violates the hypothesis and gives 523/1092 violations.
   - Infinite-alphabet form (PROVED, paper): p(x) = ½·p(2x) + r¹(x), with r¹ the a = 1 branch. Iterated twice, this is the ¼-ladder behind the OFF_n formula.
+- **Least-atom localization (PROVED, paper; uses LEAN `syr_half_ladder` and the fact that 2 generates (Z/3^m)^×, cf. `LadderCycle.lean`).**
+  - For every depth-m cylinder C of units and every n ≥ m: **min D_n ≥ 4^{−3^{m−1}} · min_{x∈C} D_n(x)**.
+  - Proof: some k < 2·3^{m−1} puts 2^k x in C; then iterate D(x) ≥ ½·D(2x).
+  - Hence ℓ > 0 (El Jaouhari) iff D_n stays bounded below on one fixed cylinder. Likewise β = 1 (Tao) iff some fixed cylinder has min_C D_n = 3^{o(n)}.
+  - The m = 1 case: the minima over the classes 1 and 2 mod 3 are within a factor 2 of each other.
+  - Break-attempt: combining it with the a = 1 self-similarity at −1 (min_{C_m(−1)} D_n ≥ (3/2)^m·min D_{n−m}) gives only min D_n ≥ ρ^{n/m} with ρ = (3/2)^m·4^{−3^{m−1}} < 1, i.e. β ≤ 1.89. That is weaker than Tao's bound. Single-path (tropical) lower bounds are lossy: at the fixed point 1/13 the best path gives (3/16)^n, while the true D ≈ 0.1. The sum over paths is essential.
