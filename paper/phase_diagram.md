@@ -15,7 +15,7 @@ Critical lines: H_q(θ) = log 3, i.e. A_q(θ) = 1. Shannon point θ₁ = 0.3909;
 | μ at any θ | pure type: a.c. or singular | PROVED (paper, standard) |
 | H_q > log 3, q > 1 (p = 3, 5, 7) | L^q bounded (Conjecture R) | VERIFIED numerics, NOT REFUTED (INFERENCE) |
 | θ = ½ | μ absolutely continuous; Hellinger affinity ≈ 0.815 | INFERENCE (`e79`) |
-| θ = ½ | least atom ℓ > 0 (El Jaouhari's hypothesis) | unsupported: min D_n ↓ 0.0294 at n = 15 and still falling |
+| θ = ½ | least atom ℓ > 0 (El Jaouhari); Tao's β = 1 (min D_n = 3^{o(n)}) | ℓ undecided: min D_n ↓ 0.0286 at n = 16, but slowing (×0.973 per level). β ≤ **1.2577** from Tao's supermultiplicativity (float64) |
 | θ = ½ | S_n ≤ C·n (OFF_n bounded); OFF_∞ ≈ 0.318 | open; VERIFIED to n = 15 |
 
 **Main open problem.** Absolute continuity for θ > θ₁ is the 3-adic analogue of the Bernoulli-convolution question. At θ = ½ it would give, via our dichotomy, linear L² growth with no least-atom hypothesis.
@@ -167,6 +167,17 @@ Notation:
 
 - At θ = ½ the fit H_n ≈ 0.815 + 0.38/n matches all n ≥ 8 to about 1e−3. The 1/n tail is the same order as the linear growth of S_n.
 - The Haar median of D_n decreases slowly: 0.51 at n = 14 for θ = ½, versus 0.085 and still falling fast at θ = 0.35.
+- **Break-test of the a.c. reading.**
+  - Linear growth of S_n cannot discriminate.
+    - A Riesz product on Z_3 with ε_k² = 2/k has S_n ~ n and is singular (Zygmund's Σε_k² = ∞ criterion, SOURCED).
+    - An a.c. density with a 3^{v/2} spike also has S_n ~ n.
+  - For singular laws of this kind, H_n ~ n^{−c} or (log n)^{−c}. The increments then have local power β ≤ 1 + c, and the sum of increments diverges.
+  - Observed at θ = ½: local β = 1.71, 1.79, 1.88, 1.96 (n = 10..14), rising toward 2. That is summable, the signature of H_∞ > 0.
+  - A pure power law a·n^{−c} fitted at n = 8 and 14 (c = 0.040) misses n = 11 by 9e−4. The H_∞ + C/n model misses by 2e−4.
+- **n = 16 update** (`e80_level16.py`, chunked, 1.07 GB peak).
+  - Richardson values: 0.815212, 0.815116, 0.815178, **0.815355** (n = 13..16). They have turned upward.
+  - Local β of the increments: 2.10 (n = 15 → 16).
+  - H₁₆ = 0.838670. So 0.8153 ≲ H_∞ ≤ 0.8387 if the increments keep decaying at least this fast (INFERENCE).
 - **Combined reading (INFERENCE):** μ at θ = ½ is absolutely continuous with Hellinger affinity ≈ 0.815. Then the dichotomy theorem upgrades this to S_n ≥ c·n.
 - The proved part covers θ < θ₁ (singular) and S_n → ∞ at θ = ½. Absolute continuity for θ > θ₁ is the open half. It is the 3-adic analogue of the Bernoulli-convolution absolute-continuity problem.
 

@@ -1429,3 +1429,17 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Net picture at θ = ½.** μ looks a.c. numerically. Then the dichotomy gives linear L² growth, with no least-atom hypothesis.
   - Open: a.c. for θ > θ₁, the 3-adic analogue of the Bernoulli-convolution problem.
   - Open: S_n ≤ C·n.
+- **Literature: Tao's blog post "Equidistribution of Syracuse random variables and density of Collatz preimages" (2020-01-25)** (SOURCED via a WebFetch agent; re-check the quotes before citing).
+  - Tao's least atom c_n = inf_{3∤b} P(Syrac(Z/3^n) = b) equals our min D_n / (2·3^{n−1}). c₂ = 2/63 matches our 0.1905.
+  - **Conjecture β = 1**, i.e. c_n = 3^{−n+o(n)}, i.e. min D_n = 3^{o(n)}. Tao: "I cannot prove this."
+    - Under β = 1, Prop. 3 gives #{N ≤ x : N reaches 1} ≫ x^{1−o(1)}.
+    - Proved there: supermultiplicativity c_{n₁+n₂−1} ≥ c_{n₁}·c_{n₂}, hence β ≤ 1.283 (n = 10).
+  - El Jaouhari's ℓ > 0 is the much stronger "min D_n ≥ const". Our min D_n data (still decreasing, ratio per level rising toward 1) is consistent with β = 1 and is silent on ℓ.
+  - A blog commenter reports c₁₉ ≈ 3.42e−11, i.e. min D₁₉ ≈ 0.0265 (unverified). Against our 0.0294 at n = 15, that is a ratio of about 0.974 per level, so the decay is slowing.
+  - With Tao's Lemma 2, our n = 15 value gives β ≤ 1 + (log 2 − log min D₁₅)/(14·log 3) = **1.2743**: a small improvement on 1.283. VERIFIED in float64, not interval-certified.
+  - **Absolute continuity of Syrac(Z_3) is not stated** in the post or its comments, nor in the search hits. Our a.c. question appears open (INFERENCE from a quick search).
+- **n = 16** (`e80_level16.py`, chunked, peak 1.07 GB).
+  - S₁₆ = 5.789965, so OFF₁₆ = 0.3142.
+  - H₁₆ = 0.838670. Richardson values 0.815116 → 0.815178 → 0.815355 (n = 14..16) now rise; local increment power 2.10. This strengthens the a.c. inference.
+  - min D₁₆ = 0.028619 (×0.973 per level, slowing).
+  - Tao-style bound **β ≤ 1.2577**.

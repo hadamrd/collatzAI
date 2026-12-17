@@ -225,3 +225,5 @@ wrong-h control and a wrong-rate control).
 - `lean/PhaseEdgesQ.lean` — diag_domination_q, branch_sum, syr (Tao's law) + syr_mass/syr_moment/syr_moment_iter (3.3 GB).
   `lean/PhaseEdgesSeries.lean` — Σ4^{−a} = 1/3, A₂(1/2) = 1 (3.74 GB). `lean/PhaseEdgesRenyi.lean` — Rényi thin bound
   (4.07 GB, at the cap). `lean/LadderL2.lean` — ladder square identity (3.3 GB). Compile all as LadderCycle.
+- `e80_level16.py NMAX` — chunked θ = 1/2 recursion to n = 16 (~1.07 GB): S_n, Hellinger H_n + Richardson, min D_n,
+  Tao's c_n and the β bound from c_{n1+n2−1} ≥ c_{n1} c_{n2}.
