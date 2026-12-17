@@ -1,0 +1,3 @@
+k=12 vars=  177,147  lambda in [1.8064236, 1.8064236]  gamma=0.85314  min F(c)/c=1.000000001858  Cmax=   146.97  published=None  (22s)
+k=13 vars=  531,441  lambda in [1.8188238, 1.8188238]  gamma=0.86301  min F(c)/c=1.000000000639  Cmax=   223.53  published=None  (101s)
+k=14 vars=1,594,323  lambda in [1.8307724, 1.8307724]  gamma=0.87245  min F(c)/c=1.000000001712  Cmax=   339.26  published=None  (347s)

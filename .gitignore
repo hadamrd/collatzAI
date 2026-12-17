@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Third-party downloads (untrusted; papers, Lean toolchain repos incl. Mathlib). Re-fetch, don't commit.
+sources/
+
+# Build outputs / binaries (rebuild from experiments/c/*.c and the Lean files)
+.lake/
+*.olean
+*.ilean
+*.exe
+experiments/bin/
+
+# Large regenerable numeric data (recompute with the experiment scripts)
+experiments/certs/*.npy
+experiments/data/*.npy
+experiments/data/e9b_results.json
+
+# Build logs
+logs/
+*.log
+
+# Local editor / OS noise
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

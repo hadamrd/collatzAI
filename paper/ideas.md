@@ -1,0 +1,238 @@
+# Ideas ledger
+
+Status is one of ALIVE, WOUNDED, or DEAD. Each idea records the reason and the evidence. Update this file when anything changes.
+
+| # | Idea | Status | Why / evidence |
+|---|---|---|---|
+| I1 | E(x) ≤ x^{0.84−δ} via a Chebyshev/Landau squeeze (attack A1) | WOUNDED | Slot 2 (an integral object whose valuations see E(x)) is missing. `../docs/attacks.md` |
+| I2 | 2-adic divergence squeeze (A2) | DEAD | Tautological size: the integer's size *is* the orbit value. The leak is 0.05 bits/step (Exp 1) |
+| I3 | Amplify a single cycle (A3) | DEAD | Rotations and repetitions give equivalent constraints (VERIFIED algebra) |
+| I4 | Cycles = a Fourier point count mod D; circle method with major arcs ⟨2,3⟩·±1 | ALIVE as structure, WOUNDED as proof | Square-root noise cannot certify a count of 0 (critique point 1). The value is in an exact description of the resonances |
+| I5 | One-sided majorant F ≥ δ₀ with spectrum on the resonances (Exp 6) | DEAD | LP bound ≈ 11·C/\|Ω\|, and a random Ω does as well (VERIFIED, L ≤ 14). The uncertainty floor C/(1+2\|Ω\|) wins. |
+| I6 | Fold in size n₀ ≥ 2^68 | Partly DEAD | Without minimality it is vacuous for large L: P(n₀ ≥ 2^68) = 0.26, 0.86, 0.98 at L = 10⁴, 10⁵, 10⁶ (Exp 7a, VERIFIED MC), since log₂ n₀ ≈ 0.55√k. With n₀ = the cycle minimum it becomes the known Eliahou/Hercher squeeze n_min ≲ k/(3(2^δ−1)) (Exp 2), which leaves only the convergent shapes |
+| I7 | Rotation transfer: c_{v'} ≡ 3·2^{−g}·c_v (mod D) gives a linear "renormalization" relation for S over the ⟨2,3⟩-orbit | EXPLAINED | The orbit of ±1 is special for an archimedean reason (I8), not because of this relation |
+| I8 | Major arcs = archimedean size of n₀ (exact identity S(q⁻¹) = Σ e(c_v/(qD))·e(j_v/q)) | ALIVE (structure) | VERIFIED. It unifies the "Fourier" and "size" sides. Next: does the minimality constraint (n₀ = the cycle min) have a clean Fourier-side image? |
+| I9 | Minimality + size ⇒ only near-Sturmian orderings survive at convergent shapes; count them and run Fourier on that small set | DEAD | Exp 9 (VERIFIED, exact three-gap enumeration): the frontier is reproduced (L = 217,976,794,617 is my 2nd shape), but the budget B/k has median 0.36, and only 1.4% of shapes have B/k < 0.01 (still ~10⁹ defects allowed). No short S-unit equations. |
+| I10 | Deep-convergent shapes (B/k ≈ 0.72) are the true obstruction: the size condition is only a ballot constraint there | OPEN | Entropy 1.506 vs 1.585 bits per odd step. Any proof must use arithmetic of D = 3^k(2^δ − 1) at these shapes, not size |
+| I11 | Spacing squeeze: elements near n₀ need distinct futures of length ≈ log₂ n₀, which forbids near-Sturmian words, while size forces near-Sturmian | WEAK | Rigorous gain 0.47%; heuristic optimum X_eff ≈ 0.61k (Exp 10), weaker than the 0.406k implied by Hercher Cor. 29 |
+| I12 | Constant 1/(2 ln 2) = 0.7213 instead of Hercher Thm 27's 3/4 | DONE (small) | 3.8% sharper than Thm 27 (2727 vs 2836, ·2^60), far from Cor 29's 1536 |
+
+## I13 — KL vector = truncated stationary density (ACTIVE, 2026-11-30)
+- **Idea.** Prove λ_k → 2 by feeding the KL system the stationary density d_k(λ), truncated near −1.
+- **Evidence.** The KL optimal c^{(k)} ≈ d_k (log-corr 0.996).
+- **Obstacle.** Need quantitative control of the oscillation over lifts (Fourier energy at order 3^n) away from −1.
+- **Killed side-target.** CONJ A (inf d > 0) is probably false: min d_n ≈ 0.6/n.
+
+## I14 — KL-conj ⇔ no exponentially thin 3-adic backward tree (ACTIVE, 2026-11-30)
+- **Idea.** Theorem 13 removes the min from KL: λ is (eventually) feasible iff the thinnest λ-weighted tree over all
+  3-adic roots grows at rate ≥ 1. Target (MIN): the minimum of the level-n density decays subexponentially.
+- **Evidence.** min d_n slower than 1/n (n ≤ 12, λ = 2). Supersedes I13 (CONJ B) and demotes the L² line.
+- **Obstacle.** Needs a lower bound valid for *every* 3-adic root; finite-depth worst-case arguments just reproduce KL
+  at finite level. Needs an argument across all scales (sibling anti-correlation A ↔ 2A+1 is the raw material).
+
+## I15 — Parities as Boolean polynomials / carry machine in the bits of n (ACTIVE, 2026-12-05; user's suggestion)
+- **Idea.** Study f_k(x_0..x_{k−1}) = T^k(r) mod 2 (p_k = x_k ⊕ f_k) through its ANF, Walsh and additive-character
+  spectra, and the carry-machine cascade. Write-up: `parity_polynomials.md`.
+- **Results.**
+  - Theorem A (LEAN): degree exactly k.
+  - Prop B (PROVED/VERIFIED): exact frequency recursion θ ↦ θ, (θ + b2^{K−1})/3.
+  - 3-adic correlations are √-small.
+  - Archimedean peaks at t = (3^j ± 1)/2, size ≈ 1/K for K ≤ 22.
+  - CONJ C: Σ(−1)^{T^K r} > 0, ≍ 2^{K/2} (K ≤ 27).
+- **Obstacle.** Algebraically random (full degree, 2^{k−1} monomials), so no low-degree handle. The structure is
+  archimedean and leads back to the 2-adic/3-adic interplay.
+- **Open.** The peak decay rate (polynomial vs exponential). Exponential would give parity equidistribution up to
+  step (1 + c)log₂N.
+
+## I15 — Stepanov dictionary for cycles (user doc, read 2026-12-15; NOT re-verified here)
+- **Source.** Claude Doc 'A Stepanov Dictionary for Collatz Cycles' (https://claude.ai/artifact/EwWBUqY9r7zpKDrHHGQLPg). Its numbers are SOURCED from that doc, not reproduced in this repo.
+- **Content.** With gcd(L,k)=1 and sk+tL=1, u = 2^s 3^t satisfies u^k = 2, u^L = 3 mod D (algebra VERIFIED by hand), so c_v = P_v(u) for a 0/1 staircase polynomial. Rotation multiplies c_v by an element of H = <2,3> (this is I7). New items: the coset c_v H as a rotation invariant; non-uniform coset counts when H is small (2 cases); single-prime reduction when a prime P | D exceeds C(L,k).
+- **Assessment (INFERENCE).** Same wall as I4/I5: expected count 2^(-0.05 L), and square-root cancellation cannot certify a count of 0. Stepanov bounds many points of one curve; here it is one point u against many polynomials, so the analogy is loose. H is usually the whole unit group, so small-subgroup tools do not apply.
+- **Status.** WOUNDED. The coset bias is explained by rotation lumps (Exp 33). The lifted form (Prop 17, `cycles_stepanov.md`) is exact, but the Stepanov transfer reduces to Baker's method, and repetition gives no multiplicity (Obs 18).
+
+## I16 — Thin atoms are long-word atoms; λ = 2 is the worst case for (MIN) (ACTIVE, 2026-12-15)
+- Obs 24 (VERIFIED n = 12): least atoms of Tao's law have E[L|x]/n ≈ 2.77; atoms with E[L|x]/n < log₂3 are heavy.
+- Tilt (Prop 22b): λ < 2 multiplies words by (2q)^{L−αn}, which boosts long words. So the thin atoms gain.
+- Target lemma: "3^n ν(x) ≤ e^{εn} ⇒ E[L|x] ≥ (α+ε′)n". Combined with any subexponential q = 1/2 floor (claimed
+  uniform by El Jaouhari), it gives (MIN) near λ = 2 via Cor 21′.
+- Attack: one-step death structure (exactly one letter class mod 6 dies per node) + supermultiplicativity in the
+  joint (atom, length) variable. Tools: the joint law is computable exactly (FFT in q).
+
+## I17 — Why no Weil picture for Collatz, and where the "Frobenius" actually lives (2026-12-15, user question)
+- Weil needs: a ring with a Frobenius *endomorphism*, finite-dimensional cohomology (finitely many eigenvalues),
+  duality + positivity. Collatz has each piece separately, never in one ring:
+  - mod 2^k: Terras bijection, 2-adic shift (periodic points 2^n, zeta 1/(1−2t): trivial);
+  - mod 3^k: odometer, Syracuse law, Fourier decay;
+  - ℤ: cycles = ideal membership in ℤ[x]/(x^k−2, x^L−3) → Baker (Prop 17).
+- The hard part is local-to-global (integers/ℚ-points, carries between 2 and 3), not finite-field points.
+  Analogy: the F_2[x] analogue of 3n+1 (Hicks–Mullen–Yucas–Zavislak, Monthly 2008, from memory) is *proved*, because
+  char 2 has no carries. Collatz = that problem + Witt-vector carries (ℤ_2 = W(F_2)). Like Weil: function field easy,
+  ℤ hard.
+- Candidate "RH" statement (Collatz-RH): exponential decay of primitive Syracuse characters,
+  max_{3∤ξ} |E e(ξ Syrac_n/3^n)| ≤ Cρ^n. Tao proves only n^{−A}; exponential is suggested (his Rem 1.15).
+  Exp 43 (inline, n ≤ 13, VERIFIED float): max = 0.0961 (n=6), 0.0383 (10), 0.0221 (13); per-level ratio
+  0.66 → 0.83 and still rising. UNDECIDED between exponential (ρ ≈ 0.85–0.9) and super-polynomial.
+- Program: (1) read the F_2[x] proof and find which step uses carry-freeness; (2) re-insert carries as Witt
+  polynomials (our parity-polynomial line, ParityDegree.lean, is this carry machine); (3) test Collatz-RH further.
+
+## I18. Collatz covering = tropical iteration of a 3-adic Zech logarithm (2026-12-15)
+- T_n(e) = min_{k>e/2, 3∤k} (2k − e) + T_{n−1}(dlog₂ k + ψ(k)), with ψ 1-Lipschitz (Obs 31).
+- Finite-field analogue: Zech logs Z(s) = log(1 + g^s), whose correlations are controlled by Weil / Jacobi sums.
+- Here: the needed input is decorrelation of the bad sets {T_{n−1} ≥ t} along k ↦ (dlog k, dlog(k+1)) (the ladder
+  τ in log coordinates).
+- Next concrete steps:
+  1. measure Σ χ(k)χ'(k+1) mod 3^n restricted to the bad sets (cheap);
+  2. find which multi-level independence statement would give a squaring inequality N_n(t) ≲ N_{n−1}(t−c)²/3^n;
+  3. test whether that inequality holds empirically (Exp 48 data).
+- (I18 update, review) Replace "multi-level independence" by a variance bound on the counts across levels:
+  expected counts are exponentially large, so √-size error terms could suffice.
+
+## I19. Step back (2026-12-16): what the whole arc shows
+1. **One wall, many costumes; difficulty is conserved.** The costumes:
+   - MIN (Tao's law dominates c·Haar);
+   - Wirsching's (⋆3);
+   - KL loss per scale → 0;
+   - Theorem 19 with ε = 0;
+   - covering rate < 2.
+   Each "new lens" (Stepanov fibres, tilts, tropical, Zech) rediscovered a known one (Wirsching 1998, KL 2003,
+   Lagarias–Weiss 1992). A lens is worth something only if it brings a new *estimate*.
+2. **The wall is "every point AND every scale" (L^∞).** The field advances by trading ∀ for averages:
+   - Tao: almost all;
+   - Lau/Mazur: every target, but averaged over depth;
+   - amplification: predecessors of a counterexample have positive density, so Collatz ⇔ density-one convergence
+     (their reduction).
+   Our fixed-depth formulation is the most brittle form. Its thin spots wander, which is exactly what averaging over
+   depth removes.
+3. **Why no Weil world.** Weil is a one-place theory. Collatz couples three places (2, 3, ∞), and each one-place
+   picture is easy:
+   - 2-adic shift (Lagarias);
+   - 3-adic analytic expanding map (even the Zech log is analytic);
+   - archimedean drift walk.
+   The difficulty lives in the coupling; the product formula / Baker is the only universal coupler. Better analogy
+   classes:
+   - self-similar measures with dense rotations (3-adic perpetuities; η* = the entropy = dimension threshold);
+   - random affine walks / ×2×3 on the {2,3,∞}-solenoid (BFLM-type every-point equidistribution with exceptions near
+     periodic points: −1 heavy, −2-type defects thin);
+   - S-unit sums with bounded height (fixed-depth covering).
+4. **Random models predict everything and prove nothing.** Our most valuable moves were refutations: CONJ T, the
+   closed form killed by 5x+1, and overclaims caught by audit.
+5. **2026 landscape.** AI systems now produce Lean proofs on this exact problem, so rediscovery is the norm. The
+   scarce goods are trust and honest framing: statement-level audits and verification.
+
+## I20. Verification ceiling and certificate compression (2026-12-16)
+
+**Where verification stands.**
+- Thm 32 (rate 11/5) is LEAN end to end. A second, independent kernel (nanoda) passes m = 6, 8 and 10, together with three
+  tamper controls.
+- So the trust chain for the fixed-depth covering bounds is now "two kernels + standard axioms" up to 11/5.
+
+**Ceiling of brute-force Lean certificates (VERIFIED cost model, INFERENCE extrapolation).**
+- The kernel spends about 1.5–3 ms per (phase, residue) pair: m = 8 alone 127 s; m = 6 + 8 + 10 2785 s.
+- Pairs = k·3^{m+1}. Projections:
+  - m = 11 (13/6 = 2.167): about 3 M pairs, ≈ 3 h (feasible on the server).
+  - m = 13 (17/8): about 38 M pairs, ≈ 1–1.5 days.
+  - m = 16 (27/13): about 1.7 G pairs, ≈ 2 months, with a 350 MB table.
+- So kernel-checked rates stop around 13/6. `native_decide` would be about 100× faster, but it adds
+  `Lean.trustCompiler`, so its results could only be labeled "compiled check", never LEAN.
+
+**The way past the ceiling is the same as the way to theory: compress the certificate (SPECULATION).**
+- A brute certificate is a table of 3^m numbers per phase.
+- Rate < 2 needs m ≈ 24 by the √m fit, which no table reaches.
+- A *parametric* certificate, V_j(s) = Φ_j(a few statistics of s), with the inequality F(V) ≤ V + c proved
+  symbolically, would give:
+  - a finite proof for every m at once (and so a route to v_m → η*);
+  - a Lean proof of size O(1) instead of 3^m.
+- Concrete low-compute first test: take the exact eigen-tables V for m = 8, 10 (`certs/cover_m*.npz`) and measure
+  how much of V_j(s) is explained by:
+  - (i) the lifted lower-memory table V^{(m−1)}(s mod 3^{m−1});
+  - (ii) low-order digit statistics of s (trailing 2s and 0s, digit sums), or the Zech log of s.
+  - If the residual has bounded support or small entropy, the compressed family is the object to prove things
+    about.
+- Honest prior: the tables encode the BRW minimum, whose thin spots wander (I19, point 2). So a small parametric
+  family may not exist. The test is cheap, so run it before speculating further.
+- **Result (Exp 59, same day).** It is not additive.
+  - Windows of 4 adjacent digits give R² 0.71 at m = 10, and the fit worsens with m.
+  - Zech coordinates are worse (R² 0.40).
+  - The phase structure is rigid (increments in {2, 3}) but standard.
+  - Remaining candidate: a *tropical* low-rank form, V = min_i max_k (additive pieces). It is non-convex to fit.
+    Try it only with a concrete idea for the pieces, e.g. "cost of the cheapest live child at each of the next r
+    levels".
+
+## I21 (2026-12-17). Step back: one dictionary for covering, MIN and Tao; adaptive certificates
+
+**Lemma (shared digit; PROVED, elementary; VERIFIED 7983 random cases, 0 violations).**
+- If y = (2^a x − 1)/3 and x's digit k is shifted by d, then y mod 3^{k−1} is unchanged and y's digit k−1 shifts by
+  2^a d ≡ (−1)^a d (mod 3).
+- By induction: **every depth-j ancestor of x reads the same digit x_{j+1}… of x, shifted by (−1)^{A} d**, where A is
+  the cost of its path. One trit of x per generation, broadcast to the whole generation with a parity sign.
+
+**Dictionary (INFERENCE; framing, not a theorem).** The backward tree of x is a multi-type branching random walk in a
+*time-inhomogeneous environment*: generation j's environment is x's digit j+1.
+| Question | Environment | Statistic |
+|---|---|---|
+| Lagarias–Weiss / η* | fresh randomness per node (annealed) | minimal position |
+| Covering rate (ours, AL03) | **adversarial** (worst x) | minimal position |
+| MIN / Wirsching (⋆3) / El Jaouhari | **every** environment (quenched, uniform) | total mass |
+| Tao 2019 | **averaged** over x | total mass, Fourier |
+- Exp 60 (averaged operator has rank one) is the "averaged environment decouples" entry.
+- The adversary has ONE trit per generation against exponentially many particles. Its only lever is the parity
+  sign and the carries that set each particle's offset. Covering: the near-minimal frontier is small, so one trit can
+  spoil it ⇒ gap 1.64 → 2.08. MIN: the adversary must thin the *whole mass*, which needs the mass-weighted type
+  distribution mod 3 concentrated in a positive fraction of generations. This is our EQ target (ROADMAP) seen per
+  generation.
+- Literature to check (none read yet): branching random walk in time-inhomogeneous / random environment
+  (Fang–Zeitouni 2012, Mallein 2015 variational formula, Huang–Liu). INFERENCE: not used in the Collatz literature
+  we read (AL, KL, Wirsching, Tao, Tavares).
+
+**Certificates in one frame.** All covering certificates are sub-solutions of one min-max Bellman inequality on a
+partition of Z₃^×:
+- AL03 = zero potential + adaptive prefix code (350,688,758 cells for 29/14);
+- ours = potential + uniform depth (3^16 cells for 27/13);
+- the limit object = an eigenfunction V: Z₃^× → ℝ of the infinite-memory game. CONJ M ⇔ its eigenvalue is η*.
+- Natural rework: **potential + adaptive partition** (Exp 61). If both gains multiply, 29/14 or better may fit a
+  Lean-checkable certificate. Running.
+- **Exp 61 result (same day).** Potential + adaptive partition: 12/5 with 70 cells, 44/19 with 232 (AL03 ≈ 2,404 and
+  ≈ 10,646 at those rates). Not enough to Lean-check 29/14 (~10^7 cells extrapolated). See LOG.
+
+## I22 (2026-12-17). CONJ U: the arithmetic tree is at least as uniform as the random tree (at the extremes)
+
+- **Statement (SPECULATION).** For every n, the extremes over x ∈ Z₃^× of the true backward tree are no worse than
+  the extremes over 2·3^{n−1} *independent* Lagarias–Weiss trees with the same local rule: (a) max_x Lmin_n(x) ≤ the
+  independent-roots quantile; (b) min_x 3^n ν_n(x) ≥ the independent-roots minimum mass.
+- **Evidence.** (a) exact, n ≤ 14: true tail lighter by 2–3 orders at the top (Exp 62b). (b) Chernoff-level,
+  n ≤ 14: true minimum 4–8× heavier, slower decay (Exp 63).
+- **Why it matters.** In the independent model, every node has ≥ 2 live children (Böttcher regime): upper tails of
+  Lmin are doubly exponential ⇒ max = η*n + O(log n) (CONJ M), and the minimal normalized mass over 3^n roots decays
+  only polynomially ⇒ MIN. So **U (with explicit constants) ⇒ M and MIN**. MIN becomes a comparison statement:
+  the 3-adic correlations are *hedging* (negative), not aggregating.
+- **Candidate mechanism (INFERENCE).** The shared digit acts with sign (−1)^{cost} (I21): one digit cannot push even-
+  and odd-cost branches the same way; siblings are tied by y'' = 4y' + 1 and cycle through residues.
+- **Breaking it (to do).** Control: 5x+1 (divergent, thin trees), where U should FAIL. A linear toy with a thin
+  point (Exp 31) should also violate U. If U survives where it should and fails where it should, it is a real
+  structural principle, not an artifact.
+- **Proof shape (SPECULATION).** A per-generation negative-dependence inequality (e.g. an FKG-reverse / negative
+  association statement for the indicator "branch is cheap" given the digit), proved at one finite level and iterated.
+- **Update (Exp 64, 65).** Min-cost U also holds for 5x+1 (weaker): generic to ladders. Mass U discriminates:
+  the sign-free linear toy is exponentially thinner than its own independent model (ratio 0.0092 at n = 12), while
+  3x+1 is 8× thicker (n = 14). **Sign hedging is the mechanism candidate.** Next: (i) a per-generation inequality:
+  given the generation's mass split by cost parity (even/odd) and by offset class, show the worst digit removes at
+  most a fraction < 1 − κ of the cheap mass with κ uniform; (ii) test a toy WITH an artificial ±1 sign (child =
+  (y − a)/3 with digits pushed by (−1)^a) — if it becomes thick, the sign alone suffices; if not, the carries matter.
+- **Update (Exp 66): sign hedging alone is refuted.** A signed linear toy (Collatz sign pattern, no ×2^a) is still
+  exponentially thin. Mechanism candidate now: multiplicative scrambling by 2^{cost} (2 primitive mod 3^k) — the
+  quenched version of Tao's mixing. Ladder of models: unsigned toy (thin) → signed toy (thin) → Collatz (thicker than
+  random). The step that matters is the last one: ×2^a. Next test: a toy with ×2^a but WITHOUT the −1 (e.g. a
+  different affine constant), to see whether any affine constant works or the −1 is special.
+
+## I24 (2026-12-17). Collatz as a critical point of a temperature family (Exp 70/71, LEAN DiagL2)
+- **Frame.** Tilt the branch weights to θ^a: θ → 0 is the covering game (ground state, exponentially thin, rate
+  ≈ 3θ^{ρ−1}); θ = 1/2 is Collatz/Tao. Thinness is a low-temperature phase.
+- **Q-TRAP refuted** (I23): θ = 0.15 is exponentially thin without finite traps. Thinness is not archimedean in
+  general; the toys were thin by traps, the tilted Collatz maps by low temperature.
+- **Exact L² boundary at θ = 1/2** (LEAN + VERIFIED): diagonal factor A = 3(1−θ)/(1+θ); Collatz has A = 1, S_n ~ 0.31 n.
+  Collatz's natural weights sit exactly on the L² phase line. The polynomial (not bounded, not exponential) behaviour
+  of the minimum (n^{−0.76}) is plausibly a critical phenomenon (SPECULATION).
+- **Open.** (a) Prove OFF_n → constant (linear growth) — a ladder-correlation (mixing under ×4^j) statement, the L²
+  shadow of Tao's fine-scale mixing. (b) Locate the threshold for the MINIMUM (θ_min ≥ 1/2? or < 1/2?); if θ_min < 1/2
+  strictly, Collatz is in the "thick" phase with margin, a robust (non-critical) version of MIN.
+  (c) Literature: does the L² criticality appear in Tao 2019 or the Kontorovich–Lagarias / Wirsching work?

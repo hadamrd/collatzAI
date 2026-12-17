@@ -1,0 +1,1371 @@
+# Research log: Collatz as a counting problem
+
+The running notebook. Newest entry at the bottom. Labels:
+- **VERIFIED**: computed or checked here;
+- **SOURCED**: from the literature;
+- **INFERENCE**: argued, not checked;
+- **SPECULATION**.
+
+No claim of a proof about Collatz is made anywhere in this folder.
+
+Index of the other files:
+- `../docs/` (proof map, template, translation, attacks);
+- `../experiments/README.md` (all numerics);
+- `ideas.md` (live ideas and their status: alive / dead / why).
+
+---
+
+## 2026-11-30: state at the start of the log
+
+**Done earlier (see `../docs/SUMMARY.md`):**
+- RH-proof analysis.
+- Exps 1–4.
+- Lean lemmas (VERIFIED).
+- The Lean build of the RH proof is still running: 9118/9620 modules at ~10:00.
+
+**Exp 5 (VERIFIED, L ≤ 24): cycles as a Fourier point count mod D = 2^L − 3^k.**
+- N₀ = (1/D) Σ_t S(t), S(t) = Σ_v e(t c_v / D).
+- Generic t shows square-root cancellation (mean |S|/√C ≈ 0.6–0.8).
+- Every large |S(t)| sits at t ∈ ±⟨2,3⟩·1 mod D.
+
+## 2026-11-30: external critique received (pasted by the user) and my response
+
+All five points are accepted.
+
+1. **Square-root cancellation can never certify a zero count.** The main term C/D ≈ 0, and exactness needs
+   algebra or size. (INFERENCE, standard.)
+2. **The trivial cycle.** Repeating 1→2→1 gives shapes (2m, m) with a genuine solution. The target is
+   "N₀ = trivial contribution". e5 already sees exactly these (VERIFIED: the only solutions are L = 2k, n₀ = 1).
+3. **Convergent shapes** (L/k near log₂3) have small D and larger C/D. They need separate treatment.
+4. **L ≤ 24 is deep inside the proven zone.** The data is structural only, not evidence.
+5. Asked for:
+   - closed forms of S on the resonances;
+   - folding in the size condition n₀ ≥ 2^68;
+   - a literature search (running).
+
+**My own extra caveat on the majorant idea (INFERENCE, elementary).** Take F ≥ 0 with F(0) = 1 and spectrum in
+Ω∪{0}. Then |F̂(t)| ≤ F̂(0) = a₀, so 1 = F(0) ≤ (1 + 2|Ω|)·a₀. The main term of the bound is therefore
+C·a₀ ≥ C/(1 + 2|Ω|).
+- So a majorant using only the ~2Lk resonant frequencies can beat 1 only if the set {c_v mod D} avoids the
+  bulk of F's mass.
+- That would require the c_v to be very non-random relative to Ω.
+- This is exactly what Exp 6 measures. A random control set Ω of the same size must fail, which makes it a
+  built-in sanity check.
+
+## 2026-11-30: literature check (SOURCED; web/arXiv search, not zbMATH)
+
+- **Tao, blog post, 25 Aug 2011**, "The Collatz conjecture, Littlewood–Offord theory, and powers of 2 and 3".
+  - Same setup as Exp 5: the sums Σ 3^{k−i}2^{a_i} mod q = 2^a − 3^k.
+  - Littlewood–Offord, Riesz products and Bohr sets give equidistribution but cannot exclude the residue 0.
+  - Conclusion there: transcendence theory or new ideas are needed.
+  - **This corrects my earlier sentence "nobody seems to have tried it".** Tao did, at least heuristically.
+- **No peer-reviewed circle-method or large-sieve paper on c_v mod D was found.** I also found no work on sums over
+  ⟨2,3⟩ mod D.
+  - An unrefereed GitHub record ("Collatz-Junction-Theorem", 2026) tried exponential sums. Its erratum
+    retracts its no-cycle claim.
+- **Tao 2019 (almost all orbits)** runs Fourier analysis mod 3^n, where it works because the sums are dense.
+  Reducing the cycle equation mod 3^k gives only n₀ ≡ 2^{−L}c_v (mod 3^k), a necessary condition.
+- **Current numbers:**
+  - verification to 2^71 (Barina, J. Supercomputing 2025);
+  - cycle length ≥ 217,976,794,617 shortcut steps (Wikipedia, citing Barina 2025; it agrees with Hercher's
+    Cor. 29);
+  - m-cycles: none with m ≤ 91 (Hercher 2023).
+- **The only rigorous count of cycles per odd-length** is Belaga 2003 (Acta Arith. 106), which uses transcendence
+  theory.
+
+## 2026-11-30: Exp 7, size window and resonance anatomy
+
+**(a) Size (VERIFIED, exact for L ≤ 20, Monte Carlo above that).**
+- Identity: log₂ n₀ = log₂ Σ_i 2^{W_i} − log₂3 − log₂(2^δ − 1), with W_i = A_i − i·log₂3 and δ = L − k·log₂3.
+- For random orderings, log₂ n₀ ≈ 0.55√k (median):
+
+  | L | 10³ | 10⁴ | 10⁵ | 10⁶ |
+  |---|---|---|---|---|
+  | median log₂ n₀ | 15 | 50 | 144 | 441 |
+  | P(n₀ ≥ 2^68) | 0 | 0.26 | 0.86 | 0.98 |
+
+  **So the size floor alone does not kill most orderings once L ≳ 10⁵.** This answers critique point 5b
+  negatively.
+- If n₀ must be the cycle **minimum**, log₂ n_min stays at 2–14 bits (L ≤ 4000, convergent shapes included). It is
+  always below the cap log₂(k/(3(2^δ − 1))). This is the known Eliahou/Hercher squeeze, already reproduced in
+  Exp 2.
+
+**(b) Anatomy (VERIFIED, L = 16, 19, 22).**
+- All the large resonances are t = q⁻¹ mod D with q = 2^a·3^i small, e.g. q = 18, 27, 54, 162, 8.
+- (The "spread 0" check in the script is a tautology: (a, i) and (a+L, i−k) give the same t. Ignore it.)
+
+**(c) Exact major-arc identity (VERIFIED numerically to 4·10⁻¹¹; elementary proof below).**
+
+    S(q⁻¹ mod D) = Σ_v e( c_v/(qD) ) · e( j_v / q ),     j_v ≡ −c_v·D⁻¹ (mod q).
+
+- *Proof.* x = (c_v + j_v D)/q is an integer ≡ q⁻¹c_v (mod D), and x/D = c_v/(qD) + j_v/q. ∎
+- So each resonance factors into an archimedean phase n₀(v)/q, where n₀(v) = c_v/D is the real size, times a local
+  phase (c_v mod q, which depends only on the first a bits and the last i odd steps of v).
+- **The major arcs are literally the size information.**
+- The resonant q tracks the n₀ scale:
+
+  | L | median n₀ | peak q |
+  |---|---|---|
+  | 16 | 36 | 162–243 |
+  | 19, 22 | 4–5.5 | 18–54 |
+
+- |S|/C at the peak is ≈ 0.2–0.3, roughly constant in L. So the major arcs carry a fixed fraction of the mass.
+- **Consequence (INFERENCE):**
+  - "Fourier" and "size" are not two separate tools here. The major arcs of the circle method on ℤ/D *are*
+    the size/Baker side.
+  - The minor arcs are the noise that critique point 1 says can never certify a zero count.
+  - As L → ∞, the resonant q should move up to ≈ 2^{0.55√k}. The number of q = 2^a3^i below that is only
+    O(k), so the major-arc set stays polynomial in size. (To test.)
+
+## 2026-11-30: Exp 6, one-sided majorant on the resonant frequencies: DEAD (VERIFIED, L ≤ 14)
+
+- **Setup.** LP: minimise Σ_v F(c_v) subject to F ≥ 0 on ℤ/D and F(0) = 1, with spectrum in Ω = {±2^a3^i}. Solved
+  by cutting planes, with an exact check that min F ≥ −10⁻¹².
+- **Result.** The optimal bound grows like ≈ 11·C/|Ω|:
+
+  | L | 8 | 10 | 12 | 14 |
+  |---|---|---|---|---|
+  | bound | 1.4 | 14 | 58 | 200 |
+
+- **Control.** Random Ω of the same size gives 1.0–1.35× the bound, and at L = 13 it is better.
+- **So the resonant set gives no special leverage for one-sided bounds.** The uncertainty floor C/(1+2|Ω|) wins.
+- **Lesson.** For a majorant to work, Ω must have size ≳ C (most of ℤ/D), and that puts us back in minor-arc
+  territory. This closes the "RH-style one-sided sieve on major arcs" route in its naive form.
+
+## 2026-11-30: Exp 8, do the major arcs reproduce the trivial cycle? NO (VERIFIED, L ≤ 22)
+
+- **Quantity:** N_major(Q) = (1/D)·Σ S(t) over t ∈ {0} ∪ {±q⁻¹ : q = 2^a3^i ≤ Q}. Computed for Q = 10 … 10¹².
+- **Trivial shapes (L = 2k, N₀ = 1):** N_major = 0.10–0.35 for L ≥ 12, never close to 1.
+- **Non-trivial shapes (N₀ = 0):** N_major ≈ (0.1–1.5)·C/D, sometimes negative. The value is unstable in Q at
+  small D (e.g. L = 10, k = 6: from +0.34 down to −0.96).
+- **Reading.**
+  - The major arcs act like a "singular series" correction to C/D, not an exact count.
+  - The trivial solution c_v = D, the n₀ = 1 coincidence, is carried by the full spectrum, i.e. by the minor
+    arcs.
+  - This confirms critique point 1 concretely: exact solutions are an algebraic event, invisible to any
+    bounded set of frequencies.
+- **Status:** I4/I8 remain structural results only. Fourier on ℤ/D gives no proof route.
+
+**Where this leaves the cycle problem (INFERENCE).** Every exact tool that has worked on cycles is a
+size-versus-arithmetic squeeze on the minimum element:
+- Steiner and Simons–de Weger: Baker;
+- Eliahou and Hercher: continued fractions plus verification.
+
+The Fourier picture adds a clean dictionary:
+- major arcs = archimedean size;
+- minor arcs = noise;
+- exact solutions = invisible to both, short of the full sum.
+
+It does not add leverage. The next honest line (I9) is to quantify how few orderings survive the
+minimality + size squeeze at the frontier shapes (L ≈ 2.2·10¹¹), as a counting problem in its own right.
+
+## 2026-11-30: Exp 9, the minimality + size squeeze at the frontier (I9) (`e9_frontier_squeeze.py`, `e9b_threegap.py`)
+
+**Exact reduction (derivation; each step elementary).**
+- Notation: α = log₂3, W_i = A_i − iα, δ = L − kα. Start at the cycle minimum n₀.
+- (E1) X := Σ_i 2^{W_i} = 3(2^δ − 1)·n₀ (from n₀ = c_v/D).
+- (E2) n_j ≥ n₀ ⇔ Σ_{i<j} 2^{W_i} ≥ 3n₀(2^{W_j} − 1).
+  - With n₀ ≥ M = 2^71 and j < 2^40, this forces W_j ≲ 10⁻¹⁰.
+  - So A_j ≤ ⌊jα⌋: the word lies below the Sturmian word, A_i = ⌊iα⌋ − d_i with d_i ≥ 0.
+- Hence X ≤ X_max(k) = Σ 2^{−{iα}} ≈ k/(2 ln 2) = 0.7213k.
+- Survivors must have deficit Σ 2^{−{iα}}(1 − 2^{−d_i}) ≤ B := X_max − 3(2^δ − 1)M.
+- Every i with d_i ≥ 1 costs > 1/4, so a survivor differs from the Sturmian word in < 4B places.
+
+**(a) The frontier is reproduced (VERIFIED).** Exact three-gap enumeration; it matches brute force exactly on
+all 1648 test shapes for M = 2^22, k ≤ 2·10⁵.
+- The first admissible shape for M = 2^71 is k = 72,057,431,991, L = 114,208,327,604. With 2^68 this was
+  Exp 2's number.
+- The **second** is k = 137,528,045,312, L = **217,976,794,617**: exactly the published bound (Barina
+  2025 / Hercher Cor. 29, SOURCED).
+- So the literature kills the first shape with a refinement my crude X_max does not have. That shape has
+  B/k = 0.18, so the refinement must cut X_max by ≳ 18% there (INFERENCE; I have not identified Hercher's exact
+  inequality).
+- Shapes come in families with identical B/k (multiples j·k₀ keep δ/k fixed): 0.1796 at k₀ = 7.2·10¹⁰,
+  0.6751 at k₀ = 1.375·10¹¹, and so on.
+
+**(b) Survivors are not near-Sturmian (VERIFIED).**
+- There are 66,111 admissible shapes with 10⁹ ≤ k ≤ 3·10¹³.
+- B/k: min ≈ 0, 1% quantile 0.0072, median 0.36, max 0.72.
+- Only 1.4% of shapes have B/k < 0.01, and even those allow ~10⁹–10¹¹ defects.
+- **So I9's hope is DEAD.** "Few defects ⇒ short S-unit equation ⇒ Baker/LLL" needs B = O(1), i.e. shapes
+  sitting exactly on the threshold.
+
+**(c) Where the obstruction really lives (INFERENCE).**
+- The hardest shapes are those with B/k ≈ 0.72, i.e. δ far below the threshold. These are the
+  deep-convergent shapes (k = 890,638,885,193; 1,643,749,725,074; …), where D = 3^k(2^δ − 1) is tiny relative to
+  2^L.
+- There the size condition reduces to the ballot constraint "word below the Sturmian line" and nothing more.
+- Survivors then have entropy ≈ 1.506 bits per odd step against log₂D ≈ 1.585 bits per odd step.
+- The heuristic expected count, 2^{−0.08k}, is astronomically small, but it is only a heuristic. This is
+  critique point 3, now quantified.
+
+## 2026-11-30: Hercher's refinement located; two new inequalities (one sharper constant, one "spacing squeeze")
+
+**Source:** `sources/papers/hercher/hercher2023.pdf` (arXiv:2201.00406), §4 (SOURCED).
+- **Theorem 27:** δ/K < (1/(3 ln 2))·(3/4)/X₀ = 0.3607/X₀. Excluding the shape k = 72,057,431,991 needs
+  X₀ ≥ 2836·2^60.
+- **Corollary 29** (five weeks of C++ that tracks residue classes of n_i mod 2^t): X₀ ≥ 1536·2^60 = 3·2^69
+  suffices to get K > 1.375·10¹¹.
+- Barina's 2^71 = 2048·2^60 exceeds this. **This explains exactly why my first admissible shape is excluded in
+  the literature and my second (L = 217,976,794,617) is the bound.** The discrepancy is resolved.
+
+**(i) A sharper constant (derivation complete; INFERENCE until written carefully).**
+- From (E1) and W ≤ 0: 2^δ − 1 = X/(3n₀) ≤ X_max/(3n₀), with X_max = Σ_{i<k} 2^{−{iα}} = k/(2 ln 2) + O(Σ a_i).
+- Hence δ/k ≤ 1/(6(ln 2)²·n₀) = 0.3469/n₀, against Hercher Thm 27's 0.3607/X₀. **3.8% sharper**: excluding
+  k = 72,057,431,991 needs X₀ ≥ 2727·2^60, against 2836·2^60.
+- Still far weaker than Hercher's computer-assisted 1536·2^60. The 1/(2 ln 2) is just the mean of 2^{−u} on
+  [0, 1). It may already be known in some form; I have not found it.
+
+**(ii) Spacing squeeze (new constraint, elementary).**
+- Distinct cycle elements below n₀ + 2^t are distinct mod 2^t. By the Terras bijection their t-step parity
+  futures are therefore distinct.
+- Take t = ⌈log₂ n₀⌉ + 1. An odd element j with d_j = 0 (n_j ∈ [n₀, 2n₀)) whose next t steps contain no defect
+  has a future equal to a Sturmian factor of length t. There are only t + 1 of those.
+- So **at most t + 1 elements are "clean"**, and every other odd position is a defect or lies within t steps
+  before one. Each defect covers ≤ t + 1 positions, so #defects ≥ (k − t − 1)/(t + 1).
+- Each defect costs > 1/4 of deficit. Hence **B ≥ (k − t − 1)/(4(t + 1)) ≈ k/296** for t ≈ 73.
+- Effect: X_max,eff ≈ 0.7213k − 0.0034k. A **0.47% gain**, i.e. 2727 → 2714 (·2^60). Rigorous but tiny, because
+  windows have length log₂ n₀ ≈ 73.
+- A refined version (windows must also be *pairwise distinct*, not merely defect-containing) heuristically
+  forces ~8 defects per window of ~46 odd positions. That would be X_max,eff ≈ 0.63k (~12% gain).
+  - My rigorous counting of window descriptions loses this, because a drop can have any of ~t sizes.
+  - Status: SPECULATION for the 12%.
+- **Qualitative point (INFERENCE):** size pushes the cycle word *toward* Sturmian (low complexity). Spacing pushes
+  it *away* (it needs ~k distinct futures of length ≈ log₂ n₀).
+  - The two constraints are opposed, which is a genuine squeeze.
+  - It bites only because log₂ n₀ (≈ 73) ≪ L (≈ 2·10¹¹). That is specific to 3x+1 at the frontier. For the
+    3x+D "rational" cycles, log₂ n₀ ≈ 1.58k ≥ L, so it is vacuous there, as it must be.
+
+## 2026-11-30: Exp 10, size versus entropy Pareto curve (I11, heuristic) (`e10_spacing_tradeoff.py`)
+
+- **Model.** An entropy-regularised MDP over the defect level d.
+  - Sanity checks pass: τ → 0 gives the Sturmian word (X/k = 0.7213, 0 bits); large τ gives unconstrained
+    words. The mean gap is α throughout.
+- **Pareto curve (VERIFIED for the model):**
+
+  | h (bits/Terras step) | 0.30 | 0.40 | 0.49 | 0.60 |
+  |---|---|---|---|---|
+  | max X/k | 0.674 | 0.644 | 0.609 | 0.548 |
+
+- The spacing squeeze needs ~36 bits of distinct futures per 74-step window, i.e. h ≈ 0.49. So
+  **X_eff ≈ 0.61k (heuristic)**, a 15.5% cut.
+- **Comparison with the state of the art (computed from Hercher Cor. 29).** Excluding k = 72,057,431,991 at
+  X₀ = 1536·2^60 is equivalent to X_eff ≤ 3 ln 2·X₀·δ/k = **0.406k**.
+  - Hercher's per-element residue tracking is already much stronger than my global spacing heuristic. **I11
+    does not improve the state of the art.** It is plausibly a coarse shadow of what his program exploits.
+- **What it would take to move the cycle-length bound (VERIFIED arithmetic).** The next blocking shape is
+  k = 137,528,045,312 (a deep convergent, B/k = 0.675).
+  - Excluding it at X₀ = 2^71 needs X_eff ≤ 0.046k: an order of magnitude beyond any known size argument.
+  - With Hercher-strength X_eff ≈ 0.406k it needs X₀ ≈ 2^74.1. That is within Angeltveit's projected 2^77.
+  - **So progress on cycle length is currently a verification race. Size refinements give constant-factor
+    gains only.** This is consistent with I10: the deep convergents are the wall.
+
+## 2026-11-30: Exp 11, pushing Krasikov–Lagarias beyond k = 11 (`e11_kl_powerit.py`)
+
+- **Source (SOURCED).** Krasikov & Lagarias 2003 (arXiv:math/0205002, in `sources/papers/krasikov-lagarias/`).
+  - Thm 2.2: if the LP L_k^NT(λ) is feasible, then π_a(x) ≥ x^{log₂λ} for every a ≢ 0 (mod 3) and large x.
+  - Their record is k = 11, λ = 1.7922310, giving **x^0.84175**. This remains the best published lower bound
+    (to be confirmed by the literature check).
+- **Method (mine).** The LP map F_λ is monotone, 1-homogeneous and concave (positive coefficients plus a min over
+  the three lifts). So feasibility ⇔ cone spectral radius ≥ 1.
+  - Solve by nonlinear Perron–Frobenius power iteration plus bisection on λ.
+  - Certificate: a vector c > 0 with min_m F(c)_m/c_m ≥ 1 (Collatz–Wielandt). It is re-checked independently in
+    the script.
+- **Validation (VERIFIED).** All ten published values for k = 2 … 11 are reproduced to 7 digits, and so is
+  C_max (k = 11: 98.40 against 98.4009647). k = 11 takes 5 s.
+- **Running:** k = 12 … 16 (up to 14.3M variables).
+- **Rigour note.** The certificate is in float64, with min ratio ≥ 1 + 10⁻¹⁰. For a publishable claim, re-verify
+  at λ(1 − 10⁻⁸) with interval arithmetic. That is cheap and on the to-do list.
+
+**Literature check on Exp 11 (SOURCED; unvetted, not peer-reviewed).**
+- GitHub `msharpe248/collatz`, Aug–Sep 2026, `analysis/KL_RECORD.md`, uses **the same idea**: F_λ is monotone,
+  homogeneous and concave, so power iteration replaces the LP solver.
+- Their exact λ_k: 12 → 1.8064235, 13 → 1.8188238, 14 → 1.8307723, 15 → 1.8419683.
+- At k = 16 and 17 they report one-shot lower bounds only: λ ≥ 1.8506 and λ ≥ 1.8596, giving **x^0.895**, with
+  exact integer certificates.
+- They claim Lean kernel checks of x^0.8676 (k = 14) and x^0.8569 (k = 13).
+- **So pushing KL is not new.** What my run adds:
+  1. an independent reproduction of their exact λ₁₂…λ₁₅ (written before I saw them; the method was found
+     independently);
+  2. the true optima λ₁₆ and λ₁₇, which they did not compute, so possibly a slightly larger γ.
+- Lagarias's 2021 overview (arXiv:2111.02635) still cites x^0.84 as the best published bound.
+
+**Exp 11 results so far (VERIFIED, float certificates).**
+- λ₁₂ = 1.8064236 (γ = 0.85314) and λ₁₃ = 1.8188238 (γ = 0.86301). These match msharpe248's exact values
+  1.8064235 and 1.8188238: **an independent reproduction of their unvetted claim.** k = 14 … 16 are running.
+
+**Exp 11b: structure of the optimal vectors (`e11b_structure.py`, VERIFIED k = 3 … 13).**
+- c^(k) ≈ const·c^(k−1)(m mod 3^{k−1}): correlation of the logs 0.950 → 0.998.
+- The spread of the log-ratio falls 0.26 → 0.075, slowly, roughly geometrically at ~0.92 per level.
+- No dependence on the top 3-adic digit (the three means agree to 10⁻³ for k ≥ 9).
+- By class mod 9, mean log₂ c differs: m ≡ 5 is ≈ 1.7 bits below m ≡ 2, 8 (the classes with no odd predecessor).
+- **Reading (INFERENCE).** c^(k) converges to a function c_∞ on {m ∈ ℤ₃ : m ≡ 2 (mod 3)}, possibly unbounded,
+  since sd(log c) grows slowly (0.63 → 1.18).
+- At λ = 2 the limit equations are the inverse-tree density equations:
+  - c(m) = c(4m)/4 + (3/4)·c((4m−2)/3) for m ≡ 2 (mod 9);
+  - c(m) = c(4m)/4 for m ≡ 5 (mod 9);
+  - c(m) = c(4m)/4 + (3/2)·c((2m−1)/3) for m ≡ 8 (mod 9).
+- **λ_k → 2 (hence π_a(x) ≥ x^{1−ε}) ⇔ these equations have a positive solution compatible with the min-over-lifts
+  structure.** This is very likely Wirsching's functional-equation programme (LNM 1681, 1998), so the target is
+  known territory (SOURCED: Wirsching studies predecessor densities on ℤ₃; exact equivalence not yet checked).
+- **Trend (INFERENCE).** 1 − γ_k = 0.158, 0.147, 0.137, 0.128, 0.119 for k = 11 … 15. This fits both a geometric
+  law (ratio ≈ 0.93) and 1 − γ_k ≈ 1.98/(k + 1.5).
+  - Either way γ_k → 1, but slowly: γ = 0.95 would need k ≈ 30–40, far beyond computation (3^k classes).
+  - **Pushing k is not the road; proving the limit is.**
+
+**Exp 11, final for now:** λ₁₄ = 1.8307724 (γ = 0.87245). This matches msharpe248's 1.8307723. The run was
+stopped at k = 15 at the user's request (PC load). Resume with `e11_kl_powerit.py 15 16` when the machine is
+free; it needs ~2–6 GB RAM.
+
+## 2026-11-30: Exp 12, Wirsching's condition (⋆1) (`e12_wirsching_uniformity.py`, `e12b_kmin.py`)
+
+- **Source.** Wirsching 2003 (`sources/papers/wirsching2003/posden.pdf`). Uniform positive predecessor density
+  follows from (⋆1): min_a e_ℓ(k, a)/ē_ℓ(k) ≥ μ > 0 for |k − ℓ| ≤ β√ℓ.
+  - Tavares (arXiv:2608.27617, Aug 2026, unvetted) claims Conjectures 1 and 3. Conjecture 2, the transfer to
+    the limiting Markov operator W₃, remains open.
+- **VERIFIED.** The exact counts e_ℓ(k, a) for all a mod 3^ℓ, ℓ ≤ 11, reproduce Wirsching's average
+  ē_ℓ(k) = C(k+ℓ, ℓ)/(2·3^{ℓ−1}).
+- **VERIFIED.** k_min(ℓ), the fewest halvings that reach every unit class, is:
+
+  | ℓ | 10 | 11 | 12 | 13 | 14 | 15 |
+  |---|---|---|---|---|---|---|
+  | k_min | 15 | 16 | 17 | 18 | 19 | 20 |
+
+  - That is **k_min = ℓ + 5**, a constant offset.
+  - My first reading ("(⋆1) false because classes are empty near k = ℓ") is **RETRACTED**. Classes are empty
+    only for k < ℓ + 5, which a fixed β absorbs.
+- **Open numerical question.** At k = ℓ + 2√ℓ the min ratio is 0.45, 0.33, 0.16, 0.06, 0.21, 0.15, 0.13,
+  0.11, 0.088 (ℓ = 3 … 11). It is still drifting down. Larger β, larger ℓ, and a fit are needed to see whether it
+  stabilises (⋆1 plausible) or → 0 (the route is blocked). Next run: a low-memory version, ℓ ≤ 13.
+
+## 2026-11-30: theory consolidation (user asked: theory and Lean, no unbounded computation)
+
+**`paper/kl_limit_theory.md`: proved statements (elementary, complete arguments in the file).**
+- **Lemma 1:** index bijections; Haar version.
+- **Prop 2:** mass identity. Feasibility at level k forces g(λ) ≥ 1, where g(λ) = λ⁻² + (λ^{α−2} + λ^{α−1})/3 and
+  g(2) = 1.
+- **Thm 3:** λ_k < 2 strictly for every k ≥ 2.
+  - Proof: tightness at λ = 2 forces equal lifts; descent through the levels makes c constant; the class-5
+    equation then gives c = c/4. Contradiction.
+- **Prop 4:** the limit dual chain on ℤ₃ moves y → y/4, (3y+2)/4, (3y+1)/2 with probabilities (1/4, 1/4, 1/2).
+  - Its exact projections satisfy the KL equations with the **average** over lifts where KL has the **min**.
+- **Prop 5:** d_n(−1) ≥ (3/2)^{n−1}. The stationary measure has no bounded density. This **explains KL's C_max
+  growth of ≈ 1.5 per level** through the negative cycle −1 of 3x+1. VERIFIED: d_10(−1) = 42.09 ≥ 38.4.
+- **Open (CONJ A/B in the file):** a lower bound on the density, and a truncation argument absorbing the min-versus-
+  average loss. These would give λ_k → 2, i.e. π_a(x) ≥ x^{1−ε}.
+
+**Dropped:** Exp 14 (minimal C_max at fixed λ). It is vacuous, since lifting preserves feasibility and C_max, so
+the quantity is non-increasing in k. A reasoning slip on my part, caught from the partial output (constant 4.45).
+
+**Lean (VERIFIED, compiled against Mathlib 56a00585): `experiments/lean/Terras.lean`.**
+- `pv_eq_iff`: the length-t parity vectors agree ⇔ m ≡ n (mod 2^t) (Terras).
+- `pv_ne_of_close`: m < n < m + 2^t ⇒ the t-step parity futures differ (the spacing lemma behind I11).
+- Axioms: [propext, Classical.choice, Quot.sound]. No `sorry`.
+- **Next Lean target:** Thm 3 (λ = 2 infeasible at every level), stated over ZMod (3^k).
+
+## 2026-11-30: Thm 3 formalized and validated
+
+**Lean (VERIFIED): `experiments/lean/KLTwo.lean`, `KLTwo.kl_infeasible_at_two`.**
+- Statement: for every K, no positive 3^K-periodic c : ℕ → ℝ satisfies
+  - c(3s+1) ≤ ¼·c(12s+6),
+  - c(3s) ≤ ¼·c(12s+2) + ¾·c(4s),
+  - c(3s+2) ≤ ¼·c(12s+10) + (3/2)·c(2s+1),
+  for all s.
+- Axioms: [propext, Classical.choice, Quot.sound]. No `sorry`. It compiled after fixing two no-op `simp`s.
+- Proof structure: period sums via the affine bijections s ↦ 4s+b and s ↦ 2s+1 mod 3^K (through ZMod); then
+  tightness; then descent from period 3^{j+1} to 3^j; then c constant, and the class-5 inequality gives c ≤ c/4.
+
+**Validation of the KL → Lean translation (VERIFIED).**
+- The certified KL vectors from Exp 11 (k = 4, 6, 8, 10, 11) satisfy the translated λ-inequalities. The min
+  RHS/LHS equals their certificate margin (1 + 10⁻¹⁰ … 10⁻⁹) in all three classes.
+- A deliberately wrong index (2s instead of 2s+1) fails (ratio 0.02–0.34).
+- The first attempt failed only because I had typed λ rounded to 7 decimals, above the certified value.
+  Corrected.
+- So: **KL-feasible at λ ⇒ the Lean hypotheses hold at λ**. At λ = 2 the Lean theorem gives the contradiction,
+  hence **λ_k < 2 at every level (machine-checked)**.
+
+**Independent numerical cross-check (VERIFIED).** The spectral radius of the KL map (min over lifts) at λ = 2:
+
+| K | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| r_K(2) | 0.250 | 0.606 | 0.77 | 0.823 | 0.861 | 0.880 | 0.895 | 0.910 |
+
+- r_K(2) < 1 at every level, consistent with the theorem.
+- 1 − r_K(2) ≈ 0.6/K, a slow approach to 1, consistent with λ_k → 2 at rate ~1/k (INFERENCE).
+- A first version of this check reported 1.5. That was my bug (an array assignment kept one lift instead of the
+  min). It never contradicted the theorem, whose hypotheses quantify over all s.
+
+## 2026-11-30 — Prop 5 (−1 singularity) formalized and validated
+
+- **VERIFIED (Lean).** `experiments/lean/KLSingularity.lean` compiles with axioms [propext, Classical.choice,
+  Quot.sound] and no `sorry`.
+  - `KLSing.key`: for j+1 ≤ N, (3y+1)/2 ≡ −1 (mod 3^{j+1}) ⇔ y ≡ −1 (mod 3^j), with residues encoded in ℕ and
+    h = (3^N+1)/2 = 2⁻¹.
+  - `KLSing.mass_step`: if π ≥ 0 is stationary mod 3^N, then mass(y ≡ −1 mod 3^{j+1}) ≥ p3 · mass(y ≡ −1 mod 3^j).
+    Derived from stationarity by swapping sums; the other two moves f1, f2 are arbitrary.
+  - `KLSing.density_singular`: at p3 = ½, 3^i·mass(1+i) ≥ (3/2)^i·mass(1).
+- **VERIFIED (Exp 15, < 1 s).**
+  - The key lemma holds by brute force for N = 2..8. Control: a wrong inverse h+1 breaks it at every N.
+  - The real KL chain's stationary π (N = 6, 8) satisfies the Lean hypothesis (residual ≤ 3e-17) with mass_1 = 1.
+  - The bound holds at every level. Control: a (1.8)^i bound fails, so the check bites.
+  - The ratio per level is 0.524, 0.509, 0.505, … → 0.5, so the rate (3/2)^i is sharp.
+- **What this certifies.** No stationary density of the λ = 2 dual chain is bounded, and this is machine-checked.
+  It is about the *upper* side. CONJ A (the lower side, inf d > 0) remains open and is the real target.
+
+## 2026-11-30 — CONJ A probably false; KL vector ≈ truncated stationary density; gap law ≈ 1/k
+
+- **VERIFIED (cheap: d_11 and d_12 take 0.1 s and 0.3 s; the power iteration converges in about 40 steps).** n·min d_n =
+  0.58 (n=4), 0.54 (6), 0.60 (8), 0.60 (9), 0.61 (10), 0.60 (11), 0.635 (12).
+  - **INFERENCE:** min d_n ≈ 0.6/n → 0, so CONJ A (density bounded below) is probably false. I dropped it as a target.
+  - The argmin is 3-adically coherent between consecutive levels at times (argmin d_12 ≡ argmin d_11 mod 3^11; d_9 and
+    d_10 share argmin 10121), but it jumps between branches.
+- **VERIFIED.** The KL eigenvectors c^{(k)} (e11 data) against the stationary density d_k(λ_k) at the same λ:
+  - corr(log) = 0.991 / 0.994 / 0.996 / 0.996 at k = 6 / 8 / 10 / 12;
+  - the middle 98% of c/d lies in [0.78, 1.20];
+  - the deviation sits near −1 (argmax c ≡ −1 only mod 3^{k−2..k−4}).
+  This is the CONJ B picture: the KL solution is the stationary density with the −1 spike truncated.
+- **INFERENCE (fit).** 2 − λ_k ≈ 3.08/(k + 3.97) on k = 6..14 (max residual 1.2%). The data are consistent with KL's
+  conjecture λ_k → 2 at a rate of about 1/k. Caveat: k·gap is still creeping up, so (log k)/k is not excluded.
+- **Exp 16 (e16_low_points.py, < 5 s).** Periodic points of backward words, up to length 8.
+  - High density is explained by words made of the move 3 near −1 (the top values are all 3333333x).
+  - Low density is NOT explained by a single loop: corr(weight per step, log d) = 0.55. The lowest periodic points
+    have d ≈ 0.057 against min 0.053.
+  - **INFERENCE:** small density is a collective effect of the whole backward tree (cascade-like), not one orbit.
+- **Next.** Make CONJ B quantitative. Bound the min-versus-average loss of the stationary density outside a
+  3^{−j}-neighbourhood of −1 by the Fourier energy at order 3^n. Per-level ℓ² recursion:
+  a_n = (I − ¼S)⁻¹·B·a_{n−1}, where S is the ×4 cyclic shift on characters of exact order 3^n. Crude norms give no
+  decay (1.73 per level), so cancellation in the phases of B must be used.
+
+## 2026-11-30 — Fourier energy: λ = 2 is the L²-critical point (Prop 6); RETRACTION of an L^p claim
+
+- **RETRACTION.** kl_limit_theory.md claimed d ∈ L^p for p < 2.7. That counted only the −1 spike.
+  - **VERIFIED (Exp 17):** at λ = 2 the energy per level E_n stays ≈ 0.28 for n = 2..12 (ratio 0.9985–1.0017), so
+    ‖d_n‖₂² ≈ 1 + 0.28n → ∞ and d ∉ L².
+- **Bonus check.** An apparent "fiber cancellation" in the y-coordinates turned out to be the trivial fact that
+  supp ν ⊂ {y ≡ 2 mod 3}. I recoordinatized with y = 2 + 3x before going further.
+- **PROVED (paper; Prop 6).** ‖B‖² = 3(p₂² + p₃²)E_{n−1} exactly. Hence (1−p₁)²E_n ≤ 3(p₂²+p₃²)E_{n−1} ≤ (1+p₁)²E_n.
+  At λ = 2 this gives E_n/E_{n−1} ∈ [0.6, 1.67].
+- **INFERENCE → VERIFIED to about 3e-3.** The decoupled prediction r(λ) = 3(p₂²+p₃²)/(1−p₁²) matches the measured ratios
+  at λ = 2, 1.95, 1.9, 1.8, 1.7. r = 1 exactly at λ = 2, because Σ p_i²/r_i = p₁² + 3p₂² + 3p₃² = 1 there.
+  - Algebraic identity: Σ p_i²/r_i = g(λ²)/g(λ)². At λ = 2 both g(2) and g(4) equal 1, since 4^α = 9.
+- **Exp 17b (λ < 2).** E_n decays geometrically and H_n saturates, so the stationary density is in L² for λ < 2. This
+  is exactly where KL operates.
+- **Consistency picture (INFERENCE).** Three numerical laws all look like λ = 2 criticality:
+  - min d_n ≈ 0.6/n;
+  - E_n flat;
+  - 2 − λ_k ≈ C/k.
+  SPECULATION: k·(1 − r(λ_k)) ≈ const would produce the 1/k gap law.
+- **Next / Lean target.**
+  - Formalize the energy identity on ZMod 3^N. It needs a finite Fourier/Parseval setup, so it is non-trivial.
+  - Theory: bound the cross term 2p₁Re⟨Ta, B⟩ to turn the prediction into a theorem, at least for λ ≤ λ₀ < 2.
+
+## 2026-11-30 — Cross term measured; exact κ form of Prop 6; odometer formalized
+
+- **VERIFIED (Exp 18, e18_cross_term.py).**
+  - The Fourier recursion F(ξ) = p₁e(ξ/2)F(ξ/4) + B(ξ) holds to 3e-16. Control: the wrong-sign phase fails at 0.16.
+  - ‖B‖²/E_{n−1} = 3(p₂²+p₃²) to 6 digits.
+  - The exact expansion E_n(1−p₁²) = ‖B‖² + 2Σ_{m≥1}p₁^m Re⟨T^mB, B⟩ reconstructs E_n exactly.
+  - The correlations Re⟨T^mB, B⟩/‖B‖² are ≲ 0.01 for m ≤ 8 (larger at m = 9: 0.007–0.07). The total cross term is
+    +0.0017‖B‖² at λ = 2 and −0.0014‖B‖² at λ = 1.8 (n = 11).
+- **PROVED (algebra, from a = p₁Ta + B with T unitary).**
+  E_n/E_{n−1} = 3(p₂²+p₃²)/(1 + p₁² − 2p₁κ_n), where κ_n = Re⟨Ta, a⟩/‖a‖².
+  - VERIFIED to 1e-9 at all n and λ.
+  - The L² threshold is κ* = (1 + p₁² − 3(p₂²+p₃²))/(2p₁). It equals p₁ exactly at λ = 2, and 0.373 / 0.481 / 0.576 at
+    λ = 1.9 / 1.8 / 1.7.
+  - Measured κ_n → p₁ (0.2531 at λ = 2; 0.2725, 0.2946, 0.3198 at the others). There is a large margin for λ < 2, so
+    **the target theorem is: κ_n ≤ κ* − ε for λ ≤ λ₀ < 2, which gives d_λ ∈ L².**
+- **VERIFIED (Lean).** `experiments/lean/Odometer.lean`: `Odometer.single_cycle`, axioms [propext,
+  Classical.choice, Quot.sound].
+  - Statement: x ↦ 4x+2 mod 3^n is a single 3^n-cycle. The proof uses LTE, v₃(4^k−1) = 1 + v₃(k), via Mathlib's
+    `padicValNat.pow_sub_pow`.
+  - Validation: 4x+2 inverts the chain move (x−2)/4 (n ≤ 8), and the period is 3^n. Control: 4x+3 has period
+    2187 < 3^8.
+  - **Meaning.** The isometric move of the dual chain is an odometer, conjugate to x ↦ x+1 on ℤ₃. So κ_n is the
+    lag-1 autocorrelation of the level-n detail along that odometer, i.e. a cos(2πθ)-weighted spectral average.
+    κ_n near 1 would mean the detail varies slowly along the odometer.
+- **Next (theory).** Bound κ_n. In odometer coordinates, the detail at level n is built from level n−1 through
+  the two contracting moves. The target is to show the detail cannot concentrate at small odometer frequencies (θ near
+  0), which would cap κ.
+
+## 2026-11-30 — Physical-space class structure; exact correlation transfer over Aff(ℤ₃)
+
+- **Housekeeping.** The "stopped" 07:02 build was still running, and my 10:26 restart was duplicating it. I killed
+  the duplicate tree (bash 9720/13524/29000, lake 35276/4100, lean 30824/24888). One build remains, at about 9415/9620.
+- **VERIFIED (Exp 19, e19_class_structure.py, N = 10, λ = 2 and 1.8).** Residuals are ~1e-14; the controls are O(1).
+  Notation: x-coordinates, detail h_n = f_n − lift(f_{n−1}), (Tu)(x) = u(4x+2).
+  1. h_n = p₁Th_n + B_n, where B_n = 3p₂·h_{n−1}(4x/3) on x ≡ 0 and 3p₃·h_{n−1}((2x−1)/3) on x ≡ 2. B vanishes on
+     x ≡ 1, and T cycles the classes 0 → 1 → 2.
+  2. a₁ = p₁Ta₀ exactly, so ‖a₁‖ = p₁‖a₀‖.
+  3. ⟨B₀, TB₂⟩ = 3p₂p₃⟨D, D∘φ⟩ with D = h_{n−1}, where φ = g₃⁻¹∘g₁⁻¹∘g₂, i.e. y ↦ 2y+1. φ fixes −1.
+  4. κ − p₁ = [p₁Re⟨T²a₀, B₂⟩ + Re⟨Ta₂, B₀⟩]/‖a‖², exactly.
+- **PROVED (structure).** Since T, g₂⁻¹ and g₃⁻¹ are affine, C_n(ψ) := ⟨h_n, h_n∘ψ⟩ for affine isometries ψ(y) = uy + b
+  satisfies an exact linear recursion C_n = 𝓛C_{n−1}. Every inner product ⟨B∘α, B∘β⟩ reduces to 3p_ip_j·C_{n−1}(χ)
+  with χ affine and u a unit. E_n = C_n(id). The total absolute weight of 𝓛 is ≤ 3, so sup-norm bounds do not close;
+  a proof must use cancellation or smallness off the identity.
+- **VERIFIED (Exp 19b, 539 maps uy+b, |u| ≤ 22, b < 27).**
+  - The dominant correlation is ψ = T = 4y+2, which is κ_n ≈ p₁.
+  - Along the T-orbit the correlations are structural: ψ = T² = 16y+10 gives 0.086 ≈ p₁² at λ = 1.8.
+  - All other correlations decay geometrically, about ×0.72 per level at λ = 2: max off-orbit 0.51 → 0.069 over
+    n = 4..10, e.g. 10y+9, 7y+6, 22y+21.
+  - At λ = 2 a small residue κ − p₁ ≈ 0.003 persists. ρ(2y+1) decays only slowly (0.019 → 0.009). INFERENCE: the
+    residue is tied to the −1 fixed point.
+- **Proof strategy (INFERENCE).** Split the correlation function into the T-orbit part (≈ p₁^{|k|}, consistent with
+  decoupling) and the complement. Show 𝓛 contracts on the complement in a weighted ℓ² norm over Aff(ℤ₃/3^n), with
+  the −1 neighbourhood treated separately (as in KL truncation). Pointer (SOURCED by memory only, relevance not
+  checked): Shmerkin, Annals 2019, L^q norms of self-similar measures, which handles overlapping IFS via similar
+  dynamical correlation arguments.
+- No new Lean this round: the new identities are one-line algebra (φ = 2y+1) or direct verification. The worthwhile
+  Lean target is the correlation-transfer lemma on ZMod 3^N, and it needs the class-decomposition setup first.
+
+## 2026-11-30 — Residue locus (hypothesis refuted); level-map operator norms (naive route fails)
+
+- **REFUTED (Exp 20, e20_residue_locus.py).** I had guessed that the residue κ − p₁ (about +0.003 at λ = 2) is tied
+  to −1. At n = 11 the ball x ≡ −1 (mod 3^j) carries ≤ 1% of it for every j, the same as a control ball.
+- **What the cloud holds.**
+  - The top 1% of density values carry 85% (λ = 2) to 92% (λ = 1.8) of the residue.
+  - But they also carry 75% / 60% of the fine-scale energy E_n. Relative to the local energy, the residue is about
+    +0.0035 inside the cloud and +0.0019 outside.
+  - **INFERENCE:** the residue is a small, diffuse ~0.3% effect that follows the energy. A proof should aim for
+    uniform relative bounds, not local surgery.
+  - Side fact (VERIFIED): at λ = 2, 75% of the fine-scale energy sits on 1% of space (95% on 10%).
+- **Coherent worst case (paper + check).** Using only the class structure, the one-level gain is at most
+  W(λ) = (1+p₁²)c² + (p₁²c + t)², where c = (s + p₁t)/(1 − p₁³), s = √3p₂ and t = √3p₃. W > 1 for every λ ∈ (1, 2]
+  (1.04 at λ → 1, 1.29 at λ = 2), so no one-level worst-case argument exists.
+- **VERIFIED (Exp 21, e21_opnorm.py).** Level map R_n : detail_{n−1} → detail_n, R = (I − p₁T)⁻¹(3p₂S₂ + 3p₃S₃).
+  - Validation: R·h_{n−1} = h_n to about 5e-15.
+  - Power-iteration norms at n = 9 (k-th root of a k-level product):
+
+    | λ | k = 1 | k = 2 | k = 3 | k = 4 |
+    |---|---|---|---|---|
+    | 2 | 1.118 | 1.098 | 1.084 | 1.070 |
+    | 1.8 | 1.086 | 1.058 | 1.039 | 1.021 |
+    | 1.5 | 1.038 | 0.992 | 0.965 | 0.939 |
+    | 1.2 | 0.988 | 0.917 | 0.879 | 0.841 |
+
+  - **But the norms grow with n at fixed k.** λ = 1.2, k = 1: 0.950 → 0.987 for n = 4..9. λ = 1.5, k = 2:
+    0.952 → 0.992. Bigger spaces admit more coherent vectors.
+- **NEGATIVE RESULT (INFERENCE).** A finite-level operator-norm contraction cannot certify L² uniformly in n. (Power
+  iteration only gives lower bounds on the norm anyway.) The actual detail decays because it is not a worst-case
+  vector. A proof must restrict to a cone or invariant class that contains the true details, e.g. via correlation
+  bounds (Exp 19b) or positivity: d is a density, so the details are not arbitrary signed vectors.
+- **Next.**
+  - Identify the near-maximizing vectors of R_n (where they localize, and which affine fixed points they sit on).
+  - Check whether positivity of f_n excludes them.
+
+## 2026-11-30 — Anatomy of the worst-case vector (Exp 22): delocalised vs sparse
+
+- **VERIFIED (e22_maximizer.py, n = 9).** The top singular vector v of R_n against the true detail h:
+  - v is delocalised. Participation ratio (PR) = 0.33 at λ = 2 and 0.34 at λ = 1.5. Its argmax is at −1 (mod 3^8),
+    but its mass in every ball around −1 or around the argmax equals the ball's Haar measure.
+  - The true detail is sparse: PR = 0.0095 at λ = 2 and 0.052 at λ = 1.5. It is nearly orthogonal to v (overlap 0.02
+    and 1e-4).
+  - Growth factor ‖Rh‖/‖h‖ = 1.0008 / 0.824, against ‖R‖ ≈ 1.122 / 1.039.
+- **INFERENCE.** The n-growth of ‖R_n‖ (Exp 21) comes from delocalised, phase-coherent vectors. The real fine
+  structure is the opposite: sparse and spiky. A proof must exploit sparsity or positivity. This is the setting of
+  L^q-dimension "inverse theorems" (Hochman/Shmerkin style: if the L^q norm fails to drop, the measure must be
+  structured at many scales). SOURCED by memory only; whether it applies to an overlapping affine system with one
+  isometric map is UNCHECKED.
+- **Checked a tempting shortcut (does not work).** Tao's Syrac variable satisfies X = (1 + 3X′)/2^a, a ~ Geom(1/2).
+  - That is an infinite system of contracting maps with no isometric map, so it is a different measure from ours.
+    (INFERENCE: ours may relate to it by inducing on the contracting moves; not verified.)
+  - Tao's fine-scale mixing bounds single Fourier coefficients (sup ≪ n^{−A}). That is far too weak for E_n, a sum
+    over about 3^n coefficients.
+
+## 2026-11-30 — Proof attempt: L² for λ < 2. Exact reduction (Thm 7) + structural obstruction (Prop 8)
+
+- **Target.** The stationary density of the dual chain is in L² for every λ < 2 (the provable rung below CONJ B).
+- **PROVED + VERIFIED (Exp 23, e23_block_collision.py).** ‖f_n‖² = r‖f_{n−1}‖² + O_{n−1}, exact to 1e-14.
+  - r = 3ΣP(b)² is exactly the decoupled ratio.
+  - O_m = 0.277–0.281 at λ = 2, flat, and entirely from depth-0 relation maps. The independence value is 2/7.
+  - Corollary: sup O < ∞ ⇒ L² for every λ < 2, with ‖f‖² ≤ 1 + K/(1−r).
+- **PROVED (Prop 8).** F_n = 𝓛^n·1 with 𝓛 positive and Haar-mass-conserving (∫F_n = 1). The only slack is at ψ = id
+  (Haar-null). ⇒ (INFERENCE) No LP/majorant/supersolution certificate can work; a proof must use cancellation.
+  This explains why Exp 21 and the correlation-transfer sup bounds failed.
+- **PROVED (partial).** Odometer-spectral two-sided bounds; near λ = 1 they miss by 4% (U = 1.04), only because of the
+  g₂/g₃ cross-correlation term.
+- **The remaining lemma.** Every route reduces to one statement, spectral non-concentration (SU): the level-n fluctuation
+  of the stationary density is not concentrated at low odometer frequencies; quantitatively κ_n ≤ κ* − ε, or the
+  cross-correlation under ≈ 2y+1 is ≤ 1 − ε. Measured κ_n → p₁ and the correlations are ~0.01, but a proof needs a new
+  idea. Candidate: a renormalisation of the spectral measure. The conjugated odometers S⁻¹T³S are again single-cycle
+  maps y ↦ 64y + b, b ∈ {56, 49} (VERIFIED by hand algebra), so the lag-3e autocorrelation at level n relates to lag-e
+  autocorrelations at level n−1 along a family of conjugate odometers.
+- **Honest status.** No unconditional L² theorem yet. The reduction (Thm 7) and the obstruction (Prop 8) are new
+  rigorous content and tell us exactly what kind of argument can work.
+
+## 2026-11-30 — Proof progress: 3-fold symmetry bound (Prop 9) ⇒ conditional L² below λ_sym = 1.9392 (Thm 9)
+
+- **Key observation (PROVED).** B lives on classes 0 and 2, and T rotates the classes, so the T-spectral measures of B₀
+  and B₂ are exactly 2π/3-rotation invariant. This is the cancellation that Prop 8 said was necessary.
+- **Exact formula (PROVED).** K_sym(p) = p/(1 − p + p²) via R(θ) = [p − p⁵ + (p² − p⁴)cos 3θ]/(1 − p⁶). VERIFIED against a
+  grid max to 2e-16.
+- **VERIFIED (e24_threefold.py, e24b_weighted.py).** The bound κ_n ≤ (K_sym S₀ + c_N)/(S₀ − c_D) holds in all 15 cases.
+  The lag-weighted cross terms are ≤ 1.2% of S₀ and decay.
+- **Result.** For λ < λ_sym = 1.9392, L² ⇐ (H_η), weak decorrelation under a few explicit reflection maps (dominant:
+  2y+1). Tolerance η₀ is 0.024–0.128; measured 0.0004–0.0115.
+- **Started on (H).** 2y+1 is σ₃-self-similar (exact). Leading renewal weight ≈ 0.70 at λ = 1.8, matching the observed
+  ×0.65 decay.
+- **Next.** Close the reflection-type recursion: bound the family {σ₂h^mσ₃⁻¹, 2y+1 and their conjugates} with a weighted
+  sup norm. Then (H) and Thm 9 would become unconditional for λ < 1.9392.
+- **Lean.** Not yet. Prop 9 needs the spectral decomposition of a permutation operator. That is feasible in finite
+  dimension (T is a permutation matrix, so Fourier on its cycles), but it is a real formalization project. The algebraic
+  core (K_sym closed form and the R(θ) identity) is a cheap next Lean target.
+- **VERIFIED (Lean).** `experiments/lean/KSym.lean`: `KSym.R_le_Ksym` (R(p, c) ≤ p/(1−p+p²) for 0 ≤ p < 1, c ≤ 1) and
+  `KSym.R_one` (equality at c = 1). Axioms [propext, Classical.choice, Quot.sound].
+  - Validation: R(θ) equals the directly computed 3-fold averaged ratio to machine precision over 2000 random (p, θ).
+    Control: cos θ in place of cos 3θ is off by O(0.1).
+
+## 2026-11-30 — Organized roadmap; (H) steps 1–3 done (Lemmas 10, 11, Obs 12)
+
+- New `paper/ROADMAP.md`: goal, dependency tree, a status table of every result, open nodes, dead ends, and the
+  current plan. Keep it updated.
+- **Lemma 10 (exact recursion for reflection correlations).** Direct = recursion to 6 digits (Exp 25,
+  e25_reflection_recursion.py).
+- **Lemma 11 (PROVED).** Structural (T-orbit) correlations never feed C(2y+1) exactly, since that would need
+  4^l(1+4^{−k}) = 1/2. At level m the feed is ≤ C·p₁^{0.79m}, by a height argument. VERIFIED: none for k, l ≤ 20.
+- **Obs 12.** The self-term rate 3p₃²/r < 1 for all λ (PROVED). The 2y+1 correlation is localised at −1 and decays
+  ≈ ×0.6–0.76 per level at λ = 1.8 (VERIFIED). At λ = 2 it is weaker (critical).
+- **Open (step 4).** Non-local cancellation in the R/O family. Absolute weights ≈ 1.13 at λ = 1.8, so this needs
+  cancellation (Prop 8 again).
+
+## 2026-11-30 — (H) step 4: local-energy hypothesis refuted; (H) split into a spike part and a generic part
+
+- **REFUTED (Exp 26, e26_local_energy.py).** Correlation size is unrelated to local energy at the fixed point for generic
+  reflection maps (Spearman ≈ 0; mean |ρ| 0.0035, max 0.022). 2y+1 is special because −1 is the densest point.
+- **(H) = (H-spike) + (H-generic).**
+  - (H-spike) is a local problem at −1. Its rate is proved; the next target is to make it rigorous.
+  - (H-generic) needs an equidistribution/mixing input for ν under affine maps. That is the hard core, and Prop 8 rules
+    out majorant arguments.
+- **Necessity.** The coherent configuration has W > 1 for every λ, so some form of (H) is unavoidable for L².
+
+## 2026-11-30 — Step back: KL without the min (Theorem 13). New target (MIN)
+
+- **Why.** The (H) line had reached an equidistribution wall, and L² does not even imply CONJ B. Stepped back to ask
+  what the KL conjecture really needs.
+- **Exp 27 (e27_adversary.py). VERIFIED.** The KL system is a game: an adversary picks the unknown top 3-adic digit.
+  - With the optimal policy fixed, the system is linear and its Perron root is 1.000000000 at λ_k (k = 4..12).
+  - The policy has no digit structure (mutual information with any single digit → 0; digits uniform).
+  - It agrees with "pick the lift of lowest stationary density" only 78% of the time.
+  - Median relative gap between the best and second-best lift ≈ 0.38/k.
+  - The dual (left Perron) measure has entropy ratio H/Hmax ≈ 0.73–0.74, stable in k.
+- **PROVED (Theorem 13, `kl_limit_theory.md`).** {ρ_min > 1} ⊆ ⋃_k{L_k feasible} ⊆ {ρ_min ≥ 1}, where ρ_min(λ) is the
+  growth rate of the *thinnest* λ-weighted backward tree over all 3-adic roots, and ρ_min = g(λ)·e^{−δ(λ)} with δ the
+  exponential decay rate of the minimum stationary density. No min over lifts is left.
+  - Certificate: c = Σ_{j<n} L^j 1 whenever min L^n 1 ≥ 1.
+- **New target (MIN).** δ(λ) < log g(λ) for λ < 2; e.g. subexponential decay of min d_n. KL-conj follows.
+- **Exp 28 (e28_min_tree.py). VERIFIED.** Lemma 13b holds at λ_k; min d_n at λ = 2 decays slower than 1/n for n ≤ 12;
+  at λ = 1.8 min Z_n is already increasing.
+- **Exp 28b (e28b_min_anatomy.py).** The thinnest roots are all ≡ 5 mod 9, not small rationals, with shrinking
+  per-level loss.
+- **INFERENCE (reorientation).** The upper-tail work (−1 spike, L², (H), Thm 9) is a side branch: KL-conj is governed
+  by the lower tail only. CONJ A is replaced by (MIN); CONJ B is no longer needed.
+- **Lean.** `MinTree.lean` (telescoping certificate, lower bound, supermultiplicativity): see the entry below for the
+  compile result.
+- **Lean result (LEAN).** `experiments/lean/MinTree.lean` compiles with no errors and no sorry; `cert_le`, `lower_bound`, `supermul` depend only on [propext, Classical.choice, Quot.sound]. Scope: the abstract operator statements (Lemmas 13b–d for any monotone linear operator). Not formalized: the identification of that operator with the KL system (Lemma 13a).
+
+## 2026-12-01 — First attack on (MIN): lemmas 14–16, toy-model control, deep search
+
+- **PROVED.** Lemma 14 (reverse Hölder on every ball with the global L² constant; VERIFIED Exp 29), Lemma 15
+  (negative-moment form: bounded moment of order s > log 3/log g ⇒ (MIN)), Lemma 16 (exact sibling relations
+  B = 2A+1, A₁ = 2B₁−2, C_B = 2C_A+1; brute-force checked mod 3⁶). Details in `kl_limit_theory.md`.
+- **Exp 31 (e31_linear_toy.py). VERIFIED.** A linear digit model with the same self-similarity has an exponentially thin
+  point (−3/2, ratio 0.4940 per level, exact for n = 3..12). So (MIN) must use the ×2 / +1 arithmetic.
+- **Exp 29 (e29_lower_tail.py). VERIFIED.** Exhaustive n ≤ 13: min d_n fits n^{−0.75}, n^{−0.60}, n^{−0.47}, n^{−0.25} at
+  λ = 2, 1.9, 1.8, 1.6. The Haar lower tail is far lighter than a power near the minimum.
+- **Exp 30 (e30_thin_search.py). VERIFIED (upper bounds).** Exact single-root evaluator (layered DP, error 0 against
+  the exhaustive level) + beam search to n = 31. λ = 2: min d_n ≤ 0.0403 at n = 31 (from 0.0613 at n = 13).
+  No exponentially thin root found. Beam 500 took 147 s on one core.
+- **Retraction.** "CONJ A probably false" (2026-11-30) rested on n ≤ 12. Now UNDECIDED.
+- **Failed approaches** (recorded in the theory file): soft two-scale argument; Hölder recursion for negative moments;
+  any fixed-depth relation argument.
+- **Sharpened target (EQ):** quenched equidistribution of the next digits of Tao's offset map in every fibre.
+
+## 2026-12-01 — Exp 32: the (EQ) imbalance along thin roots (inconclusive beyond level 12)
+
+- **Measurement pitfall found (VERIFIED).** Z_n(y) formally depends on y mod 3^{n+1}, but the top digit enters only
+  through the single all-τ path. In practice Z_n resolves about 0.8·n digits. A first version of Exp 32 compared the
+  three lifts at depth n and got imbalance 0 at every level: an artifact. Fixed by comparing lifts at a much larger
+  depth, averaged over random completions. Theorem 13 and the exhaustive minima are unaffected (they are statements
+  about Z_n as defined).
+- **Exp 32 (e32_imbalance.py), λ = 2, thinnest root found by Exp 30.** Imbalance η = 1 − (min lift)/(mean lift):
+  - levels 2–6: 0.32; levels 7–11: 0.15 (stable across tree depths 22, 26, 30, 33: 0.138, 0.154, 0.149, 0.141);
+  - levels 12–16: 0.044, 0.051, 0.061, 0.069 at depths 22, 26, 30, 33: NOT converged, still rising;
+  - levels 17–20: not resolved.
+- **INFERENCE.** The converged part is compatible with η_n ≈ 1.3/n (non-summable, power-law minimum). It does not
+  support a fast (geometric) decay of the imbalance. Whether Σ η_n converges (positive infimum, CONJ A) stays
+  UNDECIDED; resolving levels beyond 12 needs depth > 40, outside the cheap range of the current evaluator.
+- Random roots show the same order of imbalance (0.39, 0.20 on levels 2–6, 7–11), so thin roots are not special in
+  the *size* of the available imbalance, only in consistently taking the losing lift.
+
+## 2026-12-05: New direction: parity bits as Boolean polynomials in the bits of n (user's suggestion)
+
+- **Setup.** Write n = Σ x_i 2^i and p_k(n) = T^k(n) mod 2. Terras gives p_k = x_k ⊕ f_k(x_0..x_{k−1}), where
+  f_k(r) = T^k(r) mod 2 for r < 2^k (SOURCED, classical). The object of study is f_k : F_2^k → F_2.
+  - "Arithmetic machine" form: f_k(r) = bit k of 3^{S}r + c, with S and c read off the parity vector
+    (SOURCED, Terras/Lagarias).
+  - One Terras step as a carry machine on bits: y_j = x_{j+1} ⊕ x_0(x_j ⊕ c_j), with c_0 = 1 and
+    c_{j+1} = maj(x_j, x_{j+1}, c_j). (VERIFIED by hand: for x_0 = 1 this is n + ⌊n/2⌋ + 1 = (3n+1)/2.)
+- **Exp 33 (e33_parity_anf.py, k ≤ 20). VERIFIED.**
+  - GF(2) algebraic normal form (ANF) of f_k: degree exactly k, and about 2^{k−1} monomials, as for a random function.
+  - Linear part = {x_i : i ≡ k (mod 2), i ≤ k−2}. This is trivial: the coefficient of x_i is T^k(2^i) mod 2.
+  - In general the ANF coefficient of x^S is ⊕_{U⊆S} p_k(Σ_{i∈U} 2^i). So low-degree coefficients encode the
+    orbits of numbers with few 1-bits.
+- **Theorem A (PROVED; LEAN `experiments/lean/ParityDegree.lean`, `w_odd`, axioms [propext, Classical.choice,
+  Quot.sound]).** For every k ≥ 2, w_k = #{r < 2^k : T^k r odd} is odd. Hence f_k contains the top monomial
+  x_0⋯x_{k−1}, and **the k-th Collatz parity bit has GF(2) degree exactly k** in the bits of n.
+  - Proof: split r by its last bit. The odd half is T^{k−1}(3s+2), and Terras gives
+    p_{k−1}(u + qM) = p_{k−1}(u) ⊕ q (mod 2), with M = 2^{k−1}. The map s ↦ (3s+2) mod M is a permutation, and its
+    carries q sum to exactly M + 1. So w_k ≡ 2w_{k−1} + M + 1 ≡ 1 (mod 2).
+  - The same proof works for every qx+1 map with q odd: the carry sum is (q−1)(M−1)/2 + (q+1)/2.
+  - Translation check: Python truth tables give top ANF coefficient = 1 = w_k mod 2 for all 2 ≤ k ≤ 22.
+    Control: w_1 = 0 (checked in Lean), so the hypothesis k ≥ 2 is needed.
+- **The sign of the bias.** w_k − 2^{k−1} < 0 for every 2 ≤ k ≤ 22 (−1, −3, …, −1241, −2103). Its size is about
+  2^{k/2}, but the sign never changes. UNEXPLAINED.
+- **Exp 33b (e33b_char_peaks.py, k ≤ 22). VERIFIED.** The additive characters e(tr/2^k) give structured,
+  non-random correlations:
+  - The largest |Σ(−1)^{f_k(r)} e(tr/2^k)|/2^k sit exactly at t = ±(3^j ± 1)/2, with phase ≈ 0 or π.
+  - Their size is **≈ 0.97/k** (k·|Z| = 0.977, 0.974, 0.958, 0.971 at k = 12, 16, 20, 22). The random level is
+    ≈ 0.002 at k = 22.
+  - The best j grows with k: j = 3–4, 5–6, 7–8, 8–9.
+  - Walsh (XOR-character) maxima also decay slowly, ≈ 2^{−0.24k}; a random function gives 2^{−k/2}·√k. The
+    maximizing masks sit on the high bits.
+  - INFERENCE: f_k is random-like algebraically but has an archimedean (real-position) component. Heuristic: in the
+    class of r with j odd steps, T^k(r) ≈ 3^j r/2^k, so the parity correlates with the square wave (−1)^{⌊3^j r/2^k⌋},
+    whose fundamental frequency is 3^j/2.
+- **Prop B (exact frequency recursion; PROVED on paper, VERIFIED to 1.7e−14 for K ≤ 14, e34_fourier_recursion.py).**
+  Let Ẑ_K(θ) = Σ_{r<2^K} (−1)^{f_K(r)} e(θr/2^K) for real θ, and M = 2^{K−1}. Then
+  Ẑ_K(θ) = Ẑ_{K−1}(θ) + Σ_{b=0}^{2} C_b(θ) Ẑ_{K−1}((θ + bM)/3),
+  with C_b(θ) = (1/3)Σ_{q=0}^{2} (−1)^q e(θ(qM − ½)/(3M)) e(b(qM − 2)/3).
+  Control: dropping the carry sign (−1)^q gives error 0.5.
+  - Meaning: in the frequency x = θ/2^K the even branch acts as x ↦ 2x, and the odd branch as the three 3-adic
+    lifts x ↦ (2x + b)/3.
+  - So G_K(x) = 2^{−K}Ẑ_K(2^K x) is a product of K transfer operators applied to 1. The peaks at
+    θ = (3^j ± 1)/2 are chains of j odd-branch moves leading back to θ ≈ ½.
+
+## 2026-12-05 (cont.): Exps 35–38: small-n bias, 3-adic frequencies, the peak mechanism, the sign of the bias
+
+- **Exp 36 (e36_threeadic_freq.py). VERIFIED, K ≤ 22.** Correlation of f_K with r mod 3^j (frequencies a/3^j,
+  j ≤ 5, the closed 3-adic subsystem of Prop B) is at the square-root level: |G_K(a/3^j)|·2^{K/2} = 0.07–5.3.
+  So the parity bit is 3-adically equidistributed with square-root cancellation. Only archimedean low frequencies are
+  anomalous.
+- **Exp 37 (e37_peak_mechanism.py). VERIFIED, K = 16, 20.** Correlation with the square wave (−1)^{⌊3^j r/2^K⌋}
+  peaks at K·corr ≈ 2.4–2.5 (j = 5 and 7 respectively).
+  - The naive mechanism "only the class S = j carries it" is **wrong**. The within-class correlation is −0.6 to −0.85,
+    and the other classes give a larger positive part.
+  - Corrected picture (INFERENCE): in class S = s, T^K(r) = 3^s r/2^K + δ_v with δ_v = c_v/2^K. So f_K is a
+    superposition of shifted square waves of frequency 3^s/2. Square waves whose frequencies differ by an odd factor
+    3^{|j−s|} correlate with weight 3^{−|j−s|}, which gives the peaks at 3^j/2.
+  - The amplitude is set by P(S = s) and by the spread of δ: E δ ≈ 0.4–1.1 for s ≤ 0.4K, and the spread grows
+    quickly beyond that.
+  - So the "≈ 1/K" law at K ≤ 22 is not distinguishable from a slow exponential e^{−0.034K}/√K, which is what the
+    large-deviation picture predicts. UNDECIDED, and it matters: the rate of sup_θ|G_K(θ)| controls how far beyond
+    the bit length the parities of n ∈ [N, 2N) can be shown balanced. The bias of p_k on such an interval is
+    ≲ ε_k·2^m·m with k = log₂N + m. Rate 1/k only reaches m ≈ log₂ k; rate 2^{−ck} reaches m ≈ ck.
+- **Exp 35 (e35_small_n_bias.py). VERIFIED, K = 14, 18, 20.** Bias of p_k over n < 2^K:
+  - near the √ level for k/K ≤ 1.5;
+  - ±0.05–0.18 for k/K ≈ 2–6 (among orbits not yet on the 1–2 cycle). That comes from orbits merging into common
+    trunks, not from the polynomial structure.
+- **Exp 38/38b (e38_bias_sign.py, c/parity_bias.c). VERIFIED, K ≤ 27 (30 s).**
+  β_K = Σ_{r<2^K} (−1)^{T^K r} = 2^K − 2w_K:
+  - 2, 6, 6, 14, 18, 34, 34, 30, 14, 38, 42, 114, 178, 282, 362, 354, 570, 790, 1042, 2482, 4206, 4254, 8054,
+    12150, 13738, 16890;
+  - **positive for every 2 ≤ K ≤ 27**, with β_K/2^{K/2} ∈ [0.44, 3.0];
+  - β_K ≡ 2 (mod 4) is exactly Theorem A.
+  - Split by S-class (K = 22), the classes s = 2..7 give +13, +36, +113, +198, +257, +392, systematically positive
+    and about 1 sd each. The classes with s > K/2 average out.
+  - **CONJ C: β_K > 0 for all K ≥ 2, and β_K ≍ 2^{K/2}.** A deterministic, square-root-size even bias of T^K on a
+    full period. Exact recursion: β_K = 2Σ_{u<2^{K−1}, u ≢ a_K (mod 3)} (−1)^{f_{K−1}(u)}, with a_K ≡ 2 − 2^{K−1}
+    (mod 3). So CONJ C is a statement about the mod-3 class sums one level down, and recursively about the mod-3^j
+    class sums.
+
+## 2026-12-05 (cont.): Exp 39: the (S, δ) model; the Fourier peaks are end-of-orbit effects
+
+- **Model (INFERENCE).** In the class S_K = s, T^K(r) = 3^s(r/2^K) + δ_v. Assume the integer y_v = T^K(r) is uniform
+  among the 3^s integers in (δ, δ + 3^s), independently of δ. Summing the geometric series then gives
+  Ẑ_K((3^j ± 1)/2)/2^K ≈ ±(2i/π) Σ_{s≤j} P(S_K = s)·χ_{K,s}(π3^{j−s}), with χ_{K,s}(ξ) = E[e^{−iξδ} | S_K = s].
+  Here δ follows the random affine system δ ↦ δ/2, δ ↦ (3δ+1)/2, started at 0.
+- **VERIFIED, part 1 (exact enumeration, K = 12, 16, 20).** The model reproduces the shape and location of the peaks
+  in j. It is low by a factor of about 1.5–2.5 at the maximum, so the independence assumption is only qualitatively
+  right.
+- **VERIFIED, part 2 (Monte Carlo, K = 100, 400, 2·10^5 samples).** |χ_ρ(π)| = 0.46, 0.36, 0.27, 0.20, 0.15, 0.12,
+  0.10 at ρ = 0.30, 0.35, 0.40, 0.44, 0.47, 0.49, 0.50. It is stable in K, and **nonzero at the critical density
+  ρ = ½**.
+  - My guess that χ vanishes like (½ − ρ) (Kesten heavy tail) is **refuted**: the median of δ stays about 2.
+- **Consequence (INFERENCE).** The class S ≈ K/2 has probability about K^{−1/2} and an O(1) correlation, so
+  sup_t|Ẑ_K(t)|/2^K decays polynomially (between K^{−1/2} and K^{−1}), **not exponentially**.
+  Exact data at j = K/2: 0.017, 0.021, 0.017 at K = 12, 16, 20, consistent with about 0.06/√K. So a global
+  sup-norm Fourier bound can never carry parity equidistribution past k = log₂N + O(log log N).
+- **But the peaks are not the obstruction (INFERENCE).** A peak at t ≈ 3^j/2 only matters for intervals of n of
+  length ≲ 2^k/3^j. That is the regime N·3^j/2^k = O(1), where T^k(n) has already come down to O(1): the end of
+  the orbit, not the bulk.
+- **Bulk heuristic.** In class S, f_K is a square wave of frequency 3^S/2 and has no mass below it, apart from
+  noise. So for n ∈ [N, 2N), k = log₂N + μk, the bias is ≲ 2^{μk}·P(S_k ≤ μk/log₂3). That is exponentially small
+  while μ − 1 + H(μ/log₂3) < 0, i.e. μ < 0.30, i.e. k < 1.43 log₂N.
+  - This matches Exp 35 directly: √-noise bias up to k ≈ 1.5K.
+  - A rigorous version needs cancellation of Σ_{v∈class S}(−1)^{y_v}e(t r_v/2^k) for t ≪ 3^S. That is a joint
+    equidistribution of y_v mod 2 (archimedean) against r_v (2-adic): Tao-type input again.
+
+## 2026-12-05 (cont.): The bias recursion is in Lean
+
+- **LEAN** `experiments/lean/ParityDegree.lean`, `ParityDegree.β_succ`, axioms [propext, Classical.choice,
+  Quot.sound], compile time 41 s. For j ≥ 1:
+  β(j+1) = 2·Σ_{u<2^j, (u + 2^j) mod 3 ≠ 2} (−1)^{T^j u},
+  where β(k) = Σ_{r<2^k} (−1)^{T^k r}.
+  - Lemmas used: `carry_one_iff` (the carry q of 3s+2 over 2^j is 1 iff u + 2^j ≡ 2 mod 3) and `carry_le_two`.
+    `perm_sum` and `sum_range_two_mul` were generalized to any additive commutative monoid.
+  - Translation checks: `β 2 = 2` and `β 3 = 6` evaluate in Lean, and the Python recursion matches brute force for
+    K ≤ 20.
+  - This is the exact identity behind CONJ C. CONJ C itself (β > 0) stays open.
+
+## 2026-12-05 (cont.): Exp 40, mechanism of CONJ C; reduction of "β_K = o(2^K)" to Tao's 3-adic decay
+
+- **Window lemma (PROVED, elementary).** In class S = s ≥ 1:
+  - y_v = T^K(r_v) is the unique integer in [δ_v, δ_v + 3^s) congruent to c_v 2^{−K} mod 3^s, and y_v ≢ 0 mod 3.
+  - Suppose that residue were uniform over the units mod 3^s. A window [a, a + 3^s) holds 2·3^{s−1} units, with an
+    even-minus-odd surplus of +2, 0 or −2 according as a mod 6 is 2, one of {0, 1, 3, 4}, or 5. The reason:
+    3^s ≡ 3 mod 6, and the units mod 6 are 1 (odd), 2, 4 (even) and 5 (odd).
+  - δ concentrates on small values (median 0.4–2), so a = ⌈δ⌉ = 2 dominates, which gives a positive bias.
+- **Exp 40 (e40_bias_mechanism.py). VERIFIED, K = 16, 20, 22.** Split β_K by ⌈δ⌉ mod 6:
+  - the group ⌈δ⌉ ≡ 2 carries +346 of 362, +1174 of 1042, and +2868 of 4206;
+  - the ≡ 4 group is negative (−94, −263, −540);
+  - the ≡ 1 group is mixed (+69, −70, +1445).
+  - The mechanism is confirmed qualitatively. But the uniform-residue model predicts only 27, 86 and 153, about
+    13–27× too small. So the residue c_v 2^{−K} mod 3^s is correlated with δ_v = c_v/2^K, which is natural because
+    both come from c_v. The quantitative size is UNEXPLAINED.
+- **Reduction (INFERENCE, a promising rigorous route).** For large s, parity(y_v) = parity(ρ̃_v) ⊕ [ρ̃_v < δ_v], where
+  ρ̃_v ∈ [0, 3^s) is the least residue of c_v 2^{−K}.
+  - The function x ↦ (−1)^x on ℤ/3^s has Fourier mass concentrated at ξ ≈ (3^s ± 1)/2 ≡ ±2^{−1}, with ℓ¹ norm
+    O(s).
+  - So the class-s bias is ≲ s·sup_{3∤ξ}|E e(ξ c_v 2^{−K}/3^s)| + P(ρ̃ < δ). That sup is the characteristic
+    function of Tao's Syracuse offset mod 3^s, here conditioned on the total length K.
+  - Tao (2019, SOURCED from memory; the exact statement must be checked before use) proves that sup is ≪_A s^{−A}.
+    If it survives the conditioning on Σ(valuations) = K, it gives |β_K| ≪_A 2^K K^{−A}: the K-th parity of K-bit
+    numbers is equidistributed with polynomial rate. (By Terras, the bias of p_K over n ∈ [2^K, 2^{K+1}) is exactly
+    −β_K/2^K.)
+  - The observed β_K ≍ 2^{K/2} matches the conjectured *exponential* decay of Tao's characteristic function.
+- **CONJ C therefore splits in two.**
+  - Size: β = O(2^{(1/2+ε)K}). This is the 3-adic equidistribution side (Tao-type).
+  - Sign: β > 0. This is a deterministic window effect from the classes with small δ, together with the
+    unexplained δ-residue correlation.
+
+## 2026-12-05 (cont.): Tao's statement checked (SOURCED, arXiv 1909.03562v7, read via web fetch)
+
+- **Definition (eq. 1.22, 1.29).** Syrac(ℤ/3^n) ≡ Σ_{j=0}^{n−1} 3^j 2^{−a_{[1,j+1]}} mod 3^n with a⃗ ~ Geom(2)^n,
+  so P(a⃗) = 2^{−|a⃗|}.
+- **Prop 1.17.** For 3 ∤ ξ, E e^{−2πiξ Syrac(ℤ/3^n)/3^n} ≪_A n^{−A}, uniformly in n and ξ. Exponential decay is
+  only suggested (Remark 1.15 and the end of §1.4); it is not proved.
+- **The dictionary to our variable (PROVED, bookkeeping).** Take the class S = s and odd positions
+  d_0 < … < d_{s−1}. Set a_1 = K − d_{s−1} and a_i = d_{s−i+1} − d_{s−i}. Then
+  c_v 2^{−K} = Σ_j 3^j 2^{−a_{[1,j+1]}}, exactly Tao's formula. Uniform parity vectors in class s correspond to
+  Geom(2)^s *conditioned on |a⃗| = L*, mixed uniformly over L = K − d_0 ∈ [s, K].
+- **The gap that remains.** Tao states Prop 1.17 only for the unconditioned law. His proof (§7, Prop 7.1) conditions
+  on the pair sums b_j = a_{2j−1} + a_{2j}. Fixing the total Σb_j = L makes the b_j exchangeable instead of
+  independent.
+  - INFERENCE: the "many good pairs" argument should survive when L/s ≈ 2, the typical case and the one that dominates
+    β_K. Not checked line by line, so the route to |β_K| ≪_A 2^K K^{−A} stays a route, not a theorem.
+
+## 2026-12-15 — External doc on a Stepanov dictionary for cycles: one claim explained, one sharper form found
+- **Source.** paper/external/stepanov_dictionary.md (copy of the user's Claude Doc). Its numbers are not reproduced here except as stated below.
+- **Exp 33 (e33_coset_bias.py). VERIFIED.** Their coset bias (chi2/dof = 20.5 at p = 67033) is reproduced exactly: shape L = 20, k = 11, index 72, chi2/dof = 20.45 over words. Over rotation orbits it is 1.02. Since a rotation orbit lies in one coset (their Lemma A = our I7), chi2_words = L * chi2_orbits exactly. So the reported deviation from randomness is the rotation lumps, not new arithmetic. The second case (p = 11113) was not found with D > 0 and k >= L/2; not checked.
+- **PROVED (counting argument) + VERIFIED (Exp 34, e34_ideal_membership.py).** For gcd(L,k) = 1: Res(Z^k - 2, Z^L - 3) = +-D, so Z[Z]/(Z^k - 2, Z^L - 3) = Z/D with Z -> u. Hence an integer cycle with word v exists iff P_v(Z) lies in the ideal (Z^k - 2, Z^L - 3) of Z[Z], iff (alpha^L - 3) divides P_v(alpha) in Z[alpha], alpha = 2^(1/k). Checked on all 330 words of shape (11,7), D = -139: the two criteria agree on 330/330, with 11 = L members (the rotations of the cycle through -17).
+- **VERIFIED on that one example (not proved).** The cofactor P_v(alpha)/(alpha^L - 3) has coefficients -(2^7*91, 2^8*41, 2^8*37, 2^9*17, 2^7*61, 2^7*55, 2^8*25): the odd elements of the cycle times powers of 2. The orbit is the cofactor.
+- **INFERENCE.** This gives the missing slot-2 object for cycles in the RH-proof template: an algebraic integer in Z[2^(1/k)] whose divisibility by one element of norm D is the cycle condition, with computable archimedean size at all k embeddings. It does not see divergent orbits or the counting function.
+- **2026-12-15, follow-up. PROVED + VERIFIED.** Prop 17 (d·P(X) + nX^k − n2^L = (X−3)·Q(X), Q = orbit), exact on 44 cycles of 3x+d (Exp 35, e35_cofactor.py). Obs 18: repeating a cycle m times multiplies P(β) by m·2^{(m−1)L}, so there is no tower. Assessment: the Stepanov/RH template applied to cycles lands on Baker's method (known). Write-up: paper/cycles_stepanov.md. Not Lean-formalized (Horner's rule).
+
+## 2026-12-15 — Pasted note 'A prime number theorem for Collatz trajectories': reproduced, then corrected
+- **VERIFIED (Exp 36, e36_descent_primes.py).** All tabulated S(n), B(n) reproduce exactly. But B(n) has no limit: S(n) ~ Phi({n log_3 2}) rho^n n^(-3/2) with a fixed periodic Phi (profiles on n = 300–700 and 800–1200 agree to 0.0023; amplitude 6%, sawtooth). Cause (PROVED): the walk lives on a shifted lattice of span log 3. The 'zeros' are the saddle points t0 + 2 pi i m / log 3, all with |f| = rho. B = 10.4 underestimates the mean level (fits: 10.8–11.2). The prime count is exactly 0 on a Beatty set of lengths (442 of n <= 1200), and the note's constant misses a factor 1/rho. Rate eta = 1 - H(theta) is old (Lagarias 1985, from memory).
+- **Write-up:** paper/descent_primes.md. Follow-up idea: test the KL gap-law residuals against {k log_3 2}.
+- **Follow-up (VERIFIED, inline check on e11 data).** KL gap-law residuals (k = 6..14, fit 3.14/(k+4.26)) show no dependence on {k log_3 2}: corr = +0.01, only 9 points. They show a smooth arch instead (+0.011 at k = 10, −0.017 at k = 14), i.e. the a/(k+b) form is itself misfit. That is consistent with the earlier caveat of a log correction. No lattice wobble is visible at this resolution.
+
+## 2026-12-15 — Stepanov program: dictionary, Theorem 19 (Weil-shaped count), Hardy–Littlewood decomposition
+- **PROVED.** Lemma 19a: depth-L predecessors of x with k odd steps ↔ words v with x ≡ 2^{−L}c_v mod 3^k; positivity automatic. Theorem 19: a uniform fibre bound (UNIF_ε(κ)) gives π_x(X) ≥ X^{γ(κ)−O(ε)}, with γ(κ) = (H(κ) − κ log₂3)/(1 − κ log₂3); γ(1/2) = 1, γ(0.342) ≈ 0.84.
+- **VERIFIED (Exp 37 e37_syracuse_fibers.py, Exp 38 e38_local_density.py; seconds).** N_{L,k}(x) ≈ mean·σ_κ(x)·(1+E), with σ_κ = Tao's Syracuse law at gap parameter κ. The profile is stable in L to 3 digits; E falls like ~1/L (systematic, not √-noise); no empty fibre at κ = 1/3 up to L = 30 (min/mean → 0.254). min σ_κ decays like r^s with s = −0.05, −0.16, −0.36, −0.60, −0.92 at κ = 1/4, 1/3, 0.4, 0.45, 1/2: never exponential.
+- **INFERENCE (main).** Stepanov/Weil tooling addresses the error term E, which looks tame. The hard part is the 'singular series' σ_κ, a self-similar 3-adic density whose positivity is (MIN). Cycles fail the Weil shape (need sub-square-root counts). Write-up: paper/stepanov_program.md.
+- **2026-12-15, user review + Exp 39/40.** The 0.84 ↔ κ = 0.342 match is automatic (γ is a bijection); the dominant slice for a λ-weighting is κ* = 1/(1+3^{1−γ}), where exponential loss is affordable (Theorem 19 with loss: γ_f). Exp 39: no fixed per-scale loss; decay slows at finer scales (consistent with the user's Harnack picture, not decisive at r ≤ 13). Exp 40: even assuming exponential decay at the fitted rates, γ_f peaks at 0.884 (κ ≈ 0.42), between the computed KL frontier 0.872 (k = 14) and 0.895 (k = 17, SOURCED). Details: stepanov_program.md §6.
+
+## 2026-12-15 (overnight) — Lean for Lemma 19a; literature check; Syracuse form of the reduction; thin atoms are long-word atoms
+- **LEAN.**
+  - `experiments/lean/Fibre.lean`: Lemma 19a (`key`, `fibre`, `word_unique`), standard axioms; `decide` sanity checks
+    on 7 → 13 pass. The first compile failed: the goal had shape (head ∧ tail) ∧ iterate; fixed with an explicit
+    `linear_combination`.
+  - `experiments/lean/CutSet.lean`: abstract flow-over-cut-set lemma (`flow`, `count`), standard axioms, compiled first
+    try.
+- **SOURCED (literature; all 2026 items unrefereed).**
+  - Wirsching (1997/98/2003): positive predecessor density reduced to uniform lower bounds of predecessor counts
+    relative to the ℤ₃* average. Our fibre formulation (19a/Thm 19) is in this lineage: **not new**.
+  - KL 2003 (arXiv math/0205002): handles the min with auxiliary variables; no Thm 13-style iff; attributes "λ_k → 2
+    ⇔ x^{1−ε}" to Applegate–Lagarias.
+  - rstation.ai collatz paper 14 (22 Oct 2026): λ_k → 2 conditional on El Jaouhari's atoms + Tao mixing, via the
+    "Syracuse dual". Reports λ_15..18 = 1.8419684, 1.8522348, 1.8616888, 1.8703250, and min V_j ≈ 0.039 at j = 20
+    (power ≈ 0.7). The latter matches our Exp 30.
+  - **El Jaouhari, Zenodo 23377671 (14 Oct 2026)**: 3^n min_r P(Syrac(ℤ/3^n) = r) ↓ ℓ > 0, plus density results.
+    - Lean repo: `main_theorem_A` has no hypotheses; it depends on `thm_mixing`, proved from an imported `Erdos1135`
+      Lean development of Tao's Prop 1.17 → 1.14. Not audited by us.
+  - Zenodo 24143728 (11 Nov 2026): claims a uniform linear predecessor count (Wirsching's Conjecture 2 conclusion).
+  - Exponents reported elsewhere: 0.88 (k = 15), 0.889 (k = 16), 0.901 (k = 18), 0.9145 (k = 20), 0.9294 (k = 23),
+    0.93756 (k = 25).
+- **VERIFIED (Exp 41, e41_syracuse_atoms.py; exact FFT law mod 3^n, validated vs brute force).**
+  - q = 1/2 (Tao): 3^n min ν = 0.0771 (n = 7), 0.0609 (10), 0.0529 (12), 0.0469 (14). Monotone, roughly n^{−0.7}, no
+    flattening yet.
+  - So El Jaouhari's ℓ, if positive, is ≤ 0.04692. This is consistent with his claim but cannot confirm it.
+  - Geom(1/λ) letters: polynomial decay at every λ, exponent 0.18 / 0.40 / 0.53 / 0.70 / 1.08 at λ = 1.6 / 1.8 / 1.9 /
+    2 / 2.2.
+- **PROVED (syracuse_tilt.md).**
+  - Prop 22: S_λ(n, y) = G(λ)^n · 3^n ν_{1/λ,n}(y) exactly, with tilt form 3^n ν_{1/2}(y) E[(2q)^{L−αn} | y].
+  - Prop 23: least atoms are supermultiplicative.
+  - Thm 21: a one-level condition (H) ⇒ π_a(X) ≥ (X/Ka)^{log₂λ}.
+  - Cor 21′: G ⇐ δ_q < log G(1/q) for all q ∈ (1/2, 1). Subexponential decay is enough; no uniform floor is needed.
+  - Naive transfer from q = 1/2 to q > 1/2 fails: per-letter factor 2λ^{α−1}/3 < 1.
+- **VERIFIED (Exp 42).** The constant test function at levels ≤ 8 / 11 / 14 certifies exponents 0.612 / 0.659 / 0.691.
+  This is a sanity check only; it is below KL's LP-optimized values.
+- **VERIFIED (Obs 24, n = 12).** The thinnest atoms have conditional mean letter β(x) = E[L|x]/n ≈ 2.77 (thinnest 1%:
+  2.53–2.77). Every atom with β(x) < α has 3^n ν ≥ 8.9.
+  - Mechanism: the heavy short letter dies (e.g. x ≡ 7 mod 9 kills a = 2), forcing long letters.
+  - INFERENCE: λ = 2 is the worst case for (MIN). The λ < 2 tilt rewards exactly the thin atoms, which matches the q-scan.
+- **Honest assessment.**
+  - No breakthrough by us. The bottleneck (MIN) is *claimed* solved at the critical point in an unrefereed Lean-backed
+    preprint.
+  - Our new pieces: the exact tilt dictionary, Obs 24, the q-scan, Thm 21 in Syracuse form with a Lean core.
+  - Best next step: audit the El Jaouhari Lean chain (needs the user's OK: untrusted code, heavy build), or prove
+    "thin ⇒ long" (Obs 24) as a lemma.
+- **Addendum (same night).**
+  - VERIFIED: g_15(1/2) = 0.04411 (one run, ~3 s). The log-log slope is ≈ 0.79 on both n = 6–10 and 10–15. The
+    per-level log decrement shrinks, so the decay is polynomial, not exponential. ℓ ≤ 0.04411.
+  - SOURCED (definition audit, read-only): El Jaouhari's `syracuseLaw` uses the recursion z ↦ (3z+1)/2^a with
+    P(a) = 2^{−a}. That equals our ν_{1/2,n} (letters reversed; iid). `normalizedMinimum n` = our g_{n+1}. The axiom
+    gate is a transitive whitelist {propext, choice, Quot.sound}, so a passing build means ℓ > 0 is a Lean theorem.
+    Not built by us.
+  - PROVED (Prop 25):
+    - S_λ(n, x) ≥ min(1, 3^n ν_{1/2,n}(x)) for all λ ≤ 2.
+    - Off a set of ≤ C(ηn, n) = 3^{(1−θ)n} atoms (η < η* = 1.6418), S_λ ≥ 3^n ν_{1/2} · (2q)^{(η−α)n}.
+    - So (MIN) can only fail on an exponentially sparse set of critical-length atoms.
+
+## 2026-12-15 — User question: why no Weil/Stepanov world for Collatz? (answer recorded as ideas.md I17)
+- VERIFIED (Exp 43, inline FFT): worst primitive Syracuse character |E e(ξ Syrac_n/3^n)| = 0.0961, 0.0383, 0.0221
+  at n = 6, 10, 13; per-level ratio rising 0.66 → 0.83. Exponential ("Collatz-RH") vs super-polynomial: UNDECIDED.
+- INFERENCE: obstruction = carries between 2 and 3 (local-global), cf. the proved F_2[x] analogue (from memory).
+
+## 2026-12-15 — Pasted external analysis ("integral points, solvable symmetry"): checked
+- AGREE (PROVED earlier / SOURCED): per-shape algebra exists (Prop 17, Exp 34 ideal membership); dynamical zeta of
+  the 2-adic shift is 1/(1−2z) (= #A¹(F_{2^n})); cycles are an integral-points/integrality question; finite quotients of
+  solvable (amenable) groups are not uniform expanders (Lubotzky–Weiss, from memory).
+- ALREADY DONE in the literature (SOURCED, from memory): "integral points for m-cycles" is the Simons–de Weger method
+  (Baker linear forms + de Weger/LLL reduction; no m-cycles for m ≤ 68; Hercher extended to m ≤ 91).
+- REFUTED (naive form), VERIFIED: "distance of staircase vectors to Λ_u = {P : P(u) ≡ 0 mod D}". Z^N/Λ_u ≅ Z/D via
+  P ↦ P(u), so distance to Λ_u only sees c_v mod D. At (L,k) = (11,7), D = 139, N = 77: every residue already has a
+  representative ±Z^j (norm 1), so every vector is within distance 1 of Λ_u. In general, support ~ L/log₂(2Lk)
+  suffices, which is below the staircase norm √k. A squeeze must use height/structure, not plain distance.
+- CORRECTED: "k×k transfer matrices / Lyapunov exponents". With state = #odd steps so far, the position-by-position
+  matrices are bidiagonal with diagonal 1, so in fixed dimension all Lyapunov exponents are 0 and carry no information.
+  The real transfer operator acts on frequencies t·3^j mod D (dual of the affine walk), dimension ~ ord_D(3).
+- PROVED (arithmetic) + INFERENCE: the cycle heuristic C(L,k)/D ≈ 2^{(H(k/L)−1)L} at k/L ≈ 1/α has entropy margin
+  1 − H(1/α) = 0.050. This is the same number as θ in Prop 25 (sparse critical-length atoms). Both fronts are
+  short of counting by exactly the entropy deficit at the critical ratio.
+
+## 2026-12-15 — "What extra structure do staircase vectors have?" Local obstructions (Exp 44)
+- PROVED: Lemma 26 (rotation orbits ⇒ k | N_p for gcd(L,k) = 1; N_p < k at one p | D excludes the shape).
+- VERIFIED (Exp 44): the zero-residue excess is exactly the repeated words; primitive orbits look Poisson; χ²/dof ≈ 1.
+  Single-prime obstructions found for (17,10), (18,11), (19,11), (21,13), (25,15).
+- INFERENCE: no mod-p structure beyond orbits + repeats. The squeeze must be archimedean (Baker). Details:
+  cycles_stepanov.md addendum.
+
+## 2026-12-15 — Tropical shadow of (MIN) (Exp 45–46)
+- VERIFIED: atom mass ≈ function of the shortest word length Lmin (corr −0.93…−0.96, n ≤ 14).
+- VERIFIED: max Lmin_n = 2n+4 (n ≤ 9), 2n+5 (n = 10..14).
+- VERIFIED: finite-memory covering game values v_m = 4, 3, 8/3, 5/2, 5/2, 2.4, 2.32 (m = 1..7), decreasing to 2
+  like 2 + 2/m. This is the tropical analogue of λ_k < 2.
+- New conjecture CONJ T (max Lmin_n = 2n + O(1)). Prop 25's critical window is empty in practice; the S_λ minimizers
+  have Lmin ≈ 2.4n. Details: syracuse_tilt.md §8.
+- PROVED (exact integer certificate, Exp 47): max Lmin_n ≤ (44/19) n + C. A potential V with F^19 V ≤ V + 44 for
+  the m = 7 covering game. Lower bound (counting): ≥ 1.642n. Data: 2n + 5. Worst atoms all start with the 3-adic
+  digits 1222… (near −2), then scatter: there is no single extremal 3-adic point.
+- RETRACTED (same day): CONJ T (max Lmin_n = 2n + O(1)) downgraded to UNDECIDED/doubtful. Lmin_n(1) = 2n only for
+  n ≤ 21 (trivial cycle), then falls via record orbits: −11 at n = 39 (z = 31), −13 at n = 55. The true rate lies in
+  [1.642, 44/19]; the random-covering value 1.642 is a live candidate.
+- 2026-12-15 (later). **Covering rate = Lagarias–Weiss branching model.**
+  - Fibre.key holds over all of ℤ, so Lmin_n(r) = cheapest backward integer chain from any representative of r.
+    VERIFIED: 694 residues × 3 reps, 0 mismatches.
+  - η*/((η*−α) ln 2) = 41.6776477 = LW γ (SOURCED, garbled abstract). So η* is LW's constant; not new.
+  - Exp 48 (exact distribution, n ≤ 15):
+    - mean slope 1.75, fits η* + 1.6/n;
+    - upper tail doubly exponential (log-ratios 1.06, 1.82, 3.49, 6.94);
+    - max − median = O(log n).
+    - New CONJ M: max Lmin_n = η* n + O(log n). SPECULATION.
+  - Exp 49 (sparse game): certificates improve with m: 2.25 (m=8), 2.222, 2.2, 2.167, **2.1447 = 163/76 (m=12)**.
+    Prop 28′ PROVED. Lean `TropicalCert.bound` compiled (standard axioms).
+  - Cor 28″: every x>0, 3∤x has an n-odd-step predecessor ≤ C x 1.474^n. Novelty unknown.
+- 2026-12-15 (later still).
+  - Exp 50 block games: best certificate **175/82 = 2.1341** at (m, j) = (12, 2) (PROVED, exact check).
+    Memory beats lookahead.
+  - Lemma 30 (child ladder c → 4c+1, every third rung dead): LEAN `Ladder.lean`.
+  - Obs 31: the covering recursion is a tropical iteration of a 3-adic Zech log Z(k) = dlog₂ k + (1-Lipschitz).
+    The only chaotic piece is k ↦ dlog₂ k, which is the target for Jacobi-sum decorrelation. See ideas I18.
+- 2026-12-15 (review response). Exp 51: the counting (sum-min) game at memory m reproduces the KL λ_{m+1} exactly
+  (m = 2..8). So "counting block game at κ ≈ 0.47" = Krasikov–Lagarias LP = Exp 11; frontier 0.872 (k = 14),
+  0.895 (k = 17, msharpe248). Not a new route. A fresh audit of TropicalCert vs Prop 28′/28‴ claims has been
+  requested (pending).
+- 2026-12-15 (audit). A fresh independent audit of Prop 28′/28‴ found no mathematical error, but the label overstated
+  how it was checked: Lean covers only the abstract iteration lemma.
+  - Fixes (e52):
+    - step inequalities U_n ≤ F(U_{n−1}) and U_n ≤ G(U_{n−j}) checked against exact Lmin tables
+      (m = 3..6, n ≤ 13): 0 failures;
+    - sentinel-never-selected asserts;
+    - certificates archived in `experiments/certs/prop28_certificates.npz`.
+  - Relabelled "PROVED, computer-assisted". The `TropicalCert.lean` header is corrected.
+- 2026-12-15 (lit + Exp 53).
+  - Exp 53: block counting game loses to pure memory (KL) at equal depth.
+  - Literature (SOURCED, unrefereed):
+    - Tavares arXiv 2608.27617 reduces Wirsching's density program to (⋆3) (claims Conj 1, restricted Conj 3);
+    - Mazur 2026 claims x^0.90 via the level-18 KL LP, Lean-formalized (secondhand; not checked).
+  - Next: relate (⋆3) ↔ (MIN) precisely.
+- 2026-12-15 (⋆3 test, Exp 54).
+  - (⋆3) (Wirsching via Tavares) = UNIF₀(κ = 1/2) of Thm 19 on a √ℓ-window. It implies MIN at q = 1/2 and also a
+    covering rate ≤ 2 (max Lmin ≤ 2n − δ√n).
+  - VERIFIED: (⋆3) fails for every ℓ ≤ 13 (empty central fibres), so ℓ₀ ≥ 16.
+  - Fixed-offset slice minima decline ~×0.87 per level (n ≤ 12). Pre-asymptotic: undecided.
+- 2026-12-15 (Exp 55).
+  - The covering game in Zech form (gather by Z(t) = dlog((4^t−1)/3), 6-rung window-min, max over the top digit) is
+    identical elementwise to e49 and 12× cheaper.
+  - New certificates: 17/8 (m=13), 19/9 (m=14), **90/43 = 2.0930 (m=15)**, PROVED computer-assisted.
+  - Fitted law v_m ≈ η* + 1.745/√m (flat to ±0.012 for m = 8..15; SPECULATION): the game looks asymptotically tight,
+    and rate < 2 needs m ≈ 24–32.
+- 2026-12-15 (LIT). Mazur (Sept 2026, ProofAtlas) claims, Lean-formalized with standard axioms (reported):
+  (A) positive density of n < X reaching 1 within 10.46 ln n steps;
+  (B) positive lower density of the predecessors of every a with 3 ∤ a.
+  Unreviewed, no independent replay. If true, it supersedes the exponent race (KL/0.90) and Wirsching's goal.
+  Statement-level read only. Deep audit pending the user's OK. See syracuse_tilt.md §15.
+- 2026-12-15 (Exp 56).
+  - Exact eigenvalues of the Zech game for m ≤ 16. **New bound 27/13 = 2.0769 (m = 16)**, PROVED computer-assisted.
+  - Out-of-sample: η* + b/√m predicted v₁₆ to 0.0005; the 1/m model misses by 0.009. So the 1/√m law with limit η*
+    is now INFERENCE.
+  - The reviewer's closed form b = σ*√(2/ln2) = 1.7437 is consistent but not pinned down (SPECULATION).
+- 2026-12-15 (Exp 57, 5x+1).
+  - The covering game generalized to p = 5 and validated (p = 3 identical; p = 5 brute-force step test passes).
+  - The closed form b = σ*√(2/ln2) predicts 3.047 at p = 5, but the data give ≈ 3.8. **REFUTED** (the p = 3 match
+    was a coincidence).
+  - The anchored √m law is the worst predictor at p = 5. Downgraded to a p = 3 empirical fit.
+  - Fixed: 81/39 → 27/13 everywhere.
+- 2026-12-15 (audit steps 1–2, no build).
+  - AxiomMath/CollatzPosDens (Kenny Lau / AxiomProver; refines Mazur): no unsafe keywords and no native_decide.
+  - The human challenge file states positive lower density of the predecessors of every t with 3 ∤ t
+    (c = 2^{−2^{2^163}}), with no vacuous hypotheses.
+  - The comparator enforces the exact types and the standard axioms, and cross-checks with nanoda.
+  - CLEAN at statement level. The build is pending the user's OK.
+- 2026-12-16 (step back). Reflection recorded as ideas I19.
+  - Corrected Obs 31: dlog is 3-adically analytic; the difficulty is the coupling of the 3-adic structure with the
+    archimedean cost.
+  - New (PROVED, short):
+    - MIN ⇔ ν_q ≥ c·Haar;
+    - minimum principle: lsc + superharmonic + dense children ⇒ positivity, so MIN is purely regularity from below.
+  - VERIFIED: f_n(−2) = 2[f_n(−1) − 1.5 f_{n−1}(−1)]. The point −2 is thin but not thinning; the true minima wander.
+- 2026-12-16 (Exp 58, CoverCert). **Kernel-checked covering bound 11/5 (Thm 32, LEAN).**
+  - `CoverCert.lean` (core Lean 4.35, no Mathlib):
+    - generic soundness `cover` (any certificate ⇒ all depths);
+    - `Good.lift` (v_{m+1} ≤ v_m);
+    - instances m = 6, 8, 10 by sliced `decide +kernel`.
+  - `Cover10.main`: every x with 3 ∤ x has, at every depth n, a backward chain of cost ≤ 21 + 11⌊n/5⌋.
+    Integer form: y ≤ 2²¹·x·1.532ⁿ.
+  - Axioms: standard only. Controls:
+    - `ctrl_*` match brute force;
+    - a wrong certificate (c = 11) is rejected at the wrap phase.
+  - The §11 audit gap (operator hypotheses assumed in `TropicalCert`) is closed for rates down to 11/5.
+- 2026-12-16 (infra).
+  - The user's PC was hit by an uncapped local compile (21.7 GB). Since then:
+    - every local heavy run goes through `run_capped.ps1` (Windows Job Object: memory and CPU cap, kill on close);
+    - all Lean runs on the retrobot server (`ssh kamator-prod`) inside a systemd cgroup scope (`remote_lean.sh`:
+      MemoryMax 2.5 GB, no swap, 1 core, nice 19). An OOM kill was tested and stays confined to the job.
+  - m = 6 + 8 + 10 on the server: 2785 s, 1.94 GB peak.
+  - **Side effect, caught and fixed.**
+    - The 2.6 GB toolchain pushed the server disk 74% → 81%.
+    - The hourly retrobot disk-trim (line 75%) then deleted about 3 GB of CI checkouts and Go/npm caches. These
+      are caches by design, so nothing was lost; CI re-clones.
+    - The toolchain was pruned to 622 MB (core-only: Init + `lean`, `leanexport`, `nanoda`, `leanchecker`), and
+      smoke-tested. Disk now 67%.
+    - Residual: if the CI caches regrow, the box can cross 75% again (it was at 74% before). This is the user's
+      call.
+- 2026-12-16 (second kernel). nanoda 0.4.19 (independent Rust kernel), via `remote_second_kernel.sh`.
+  - **m = 6 PASS**: 2096 declarations, standard axioms only (others are a hard error), and the statements are
+    printed back.
+  - Negative controls, all rejected for the right reason:
+    - T0: axiom gate;
+    - T1: statement swap, rejected by the type checker;
+    - T2: one table entry corrupted, `def_eq` fails after evaluation.
+    - A first T1 failed in the parser (forward reference). That was the wrong reason, so it was replaced.
+  - m = 8, 10: running.
+- 2026-12-16 (Exp 59, `e59_cert_compress.py`; the first test from I20, about 1 min under a 2 GB local cap). Can the exact
+  certificates V (m = 6, 8, 10) be compressed?
+  - VERIFIED, rigid phase structure: V_{j+1}(s) − V_j(s) ∈ {2, 3} for every state and phase. So per state exactly
+    c − 2p threes occur in a period (m = 10: one 3 in 5 steps). This is integer max-plus rounding; INFERENCE: not new.
+  - VERIFIED, no digit truncation: R² of V explained by the lowest d digits rises slowly (m = 10: 0.07, 0.38, 0.54,
+    …, 0.95, 1). The top digit still carries 9.4%, 6.2%, 5.0% of the variance at m = 6, 8, 10 (≈ 0.5/m).
+    Flipping the top digit changes V by 0/1/2 (m = 10: 51%/47%/1.5%).
+  - VERIFIED, not a local additive potential (least squares over windows of w adjacent digits):
+    - s-digits, w = 4: R² 0.88 → 0.77 → 0.71 (m = 6, 8, 10), max residual up to 4.1, 38% rounded-exact;
+    - Zech coordinates are worse: R² ≤ 0.49, falling to 0.40.
+  - **Fit quality falls with m at fixed w.**
+  - INFERENCE: the simplest route to a parametric certificate (I20) is closed. If a compressed certificate exists,
+    it is tropical (min/max of a few additive pieces), not additive. SPECULATION whether one exists.
+- 2026-12-16 (infra, owner's decision). The server's disk-trim pressure line was raised 75% → 78% (option b): one
+  commented line `HIGH_PCT=78` appended to `/etc/retrobot/archive.env`, the host's non-secret tunables file, which
+  install.sh never overwrites.
+  - Verified: append-only (original bytes unchanged), and systemd parses HIGH_PCT=78. The 88% alert line is unchanged.
+  - Context: the 75% line came from the 2026-12-05 disk-full incident (Loki lost logs). This change gives up about
+    1 GB of that margin.
+- 2026-12-16 (second kernel, done). **nanoda PASS on the full CoverCert file (m = 6 + 8 + 10).**
+  - 2574 declarations, no errors, standard three axioms only (any other axiom is a hard error). The printed
+    statements match the source.
+  - Costs: Lean compile 2822 s with a 2.10 GB peak, nanoda 4427 s with a 1.30 GB peak, both inside the 2.5 GB cgroup.
+  - Thm 32 (rate 11/5) is now checked by two independent kernels. The tamper controls (axiom gate, statement swap,
+    corrupted table entry) show that this nanoda check is not vacuous.
+- 2026-12-16 (Exp 60, `e60_density_bridge.py`, seconds under a 2 GB local cap). Does the density side control
+  covering? Candidate certificate V_β = −(1/β) log Z_β, where Z_β is the Perron vector of the tilted transfer
+  operator with the adversary's digit AVERAGED (the KL / stationary-density object).
+  - VERIFIED: L_β^m has rank one (it converges in exactly m steps). ρ(β) = (1/3) Σ_{a≤12} e^{−βa}, and the averaged
+    rate −log ρ/β peaks at 1.640 ≈ η*. So the density side reproduces the counting floor, as expected.
+  - VERIFIED: as covering certificates they fail. Best certified one-step rate: 3.04 (m = 6) and 3.11 (m = 8),
+    against v_m = 2.40 and 2.25. The rate tends to 4.0 as β → ∞, and the gap grows with m.
+  - Fair comparison: a real one-step potential achieving v_m exists (Krasnoselskii–Mann reaches 2.4000 and 2.2500
+    exactly).
+  - INFERENCE: the covering rate is set by the adversary's worst-case digit (L∞), not by densities (averages over
+    digits). Densities give η*; worst-case play gives v_m. Their gap is the adversary's power.
+  - Together with Exp 59, the cheap structural routes are closed: brute force tops out near 13/6; the certificate is
+    neither additive nor a soft-min of the density. A proof of v_m < 2 needs a genuinely game-theoretic idea.
+
+## 2026-12-16 — Wording corrections after external review
+
+- **Item 1 (T32) overstated in the chat summary.** It is a *reachability* bound: one ancestor y ≤ 2²¹·x·1.532ⁿ at every
+  depth. It counts nothing, so it says nothing about thinness. Thinness is MIN. Added a scope note to `covering_note.md`.
+- **Item 5 (T3) overstated in the chat summary.** Correct form: no single finite KL level reaches exponent 1. If λ_k → 2
+  (the KL conjecture), every exponent 1 − ε is reached at some finite k. ROADMAP T3 row made explicit.
+- **1.414 → 1.406** in `syracuse_tilt.md` Prop 28⁵ (2^{27/13}/3 = 1.4064).
+- **1.532 vs 1.406** explained in `covering_note.md`: Lean-checked m = 10 vs Python-checked m = 16.
+
+## 2026-12-16 — Literature check (agent read AL03, AL-I, AL-II, KL03, Wirsching preprint)
+
+| Item | Closest prior work | Verdict |
+|---|---|---|
+| Covering rate (T32 11/5, Prop 28⁵ 27/13) | **Applegate–Lagarias 2003** (Math. Comp. 72), Thm 3.1(i)+4.1: certificate for ρ = 14/29 ⇒ rate **29/14 = 2.0714**, better than our 27/13 | **PARTIALLY KNOWN.** Rate known and beaten. Ours: formal verification (Lean + nanoda), explicit constant |
+| Floor η* and game values v_m | AL03 §5: η* as *heuristic* limit of the method; AL-I §2: worst-case max-weight mw_k(a) | Counting floor (rigorous), exact v_m m = 2..16, √m law: **LIKELY NEW** |
+| T3: λ_k < 2 for each k | KL03 §6 (λ_k ≤ λ_{k+1}, λ_11 = 1.79223; strict increase open); AL-II §4 | **LIKELY NEW** (modest) |
+| Thm 13 / MIN reduction | Wirsching, "On positive predecessor density" (uniform 3-adic lower bound ⇒ density), LNM 1681 | **PARTIALLY KNOWN** (direction in Wirsching's program; KL-equivalence not found) |
+
+- I personally checked the AL03 text (Def 3.2, Thm 3.1, Thm 4.1, table row 14/29, depth 60) and the ones-ratio ↔ cost
+  translation (T-map: k T-steps = halvings, ones = odd steps). VERIFIED.
+- Caveat: AL03 Thm 3.1(i) as stated gives infinitely many good nodes on one path, not every depth. The every-depth
+  form is INFERENCE (bounded block depth ⇒ additive constant).
+- Not read: Lagarias–Weiss 1992, LNM 1681 itself, the annotated bibliographies, arXiv 2608.27617 (2026, claims
+  Wirsching Conj. 1 and 3; unverified, may matter for MIN).
+- Formalizations: no peer-reviewed machine-checked backward-tree bound found (snippets only). INFERENCE: T32 as a
+  formal verification looks new.
+- **Consequence:** an arXiv note must lead with (i) formal verification, (ii) exact game values + rigorous floor,
+  (iii) T3, (iv) the MIN reduction, citing AL03 / AL-I / AL-II / KL03 / Wirsching. No rate-record claim.
+
+## 2026-12-16 — Tavares 2026 (arXiv 2608.27617) read (agent; HTML, §§7–9 only in summary)
+
+- Proves Wirsching Conj. 1 as an implication ((⋆2) ⇒ (⋆1), elementary, looks sound) and Conj. 3 (asymptotic of φ on
+  Wirsching's restricted class, limit e^{H(0)} ≈ 0.53412, interval-arithmetic certificate). (⋆4) proved directly.
+- **Conj. 2 ((⋆4) ⇒ (⋆3)) open.** (⋆3) is a residue-level uniform lower bound over Z₃^×: the same wall as MIN.
+  Positive density is only conditional (Cor 4.4). SOURCED (partial read).
+- Consequence: does not supersede MIN; corroborates that MIN/(⋆3) is the single bottleneck. Cite it.
+- Drafted `arxiv_outline.md` (no rate-record claim; lead with formal verification + exact v_m + T3 + MIN reduction).
+
+## 2026-12-17 — Step back + Exp 61: adaptive potential certificates; shared-digit lemma
+
+**Shared-digit lemma (PROVED, elementary; VERIFIED 7983 random cases, 0 violations).** Shifting digit k of x by d
+leaves every depth-j ancestor's residue mod 3^{k−j} unchanged and shifts its digit k−j by (−1)^{A}·d (A = path cost).
+So the backward tree is a branching walk in a time-inhomogeneous environment (generation j reads x's digit j+1).
+Dictionary covering / MIN / Tao / Lagarias–Weiss in `ideas.md` I21.
+
+**Applegate–Lagarias certificate, read closely (SOURCED, AL03 Table 3 + §4).**
+- 29/14 needs 350,688,758 prefix-code cells (max-weight 29, depth 60). A literal Lean `decide` check is ~6000× our
+  m = 10 run: infeasible.
+- Their certificate = our Bellman inequality with **zero potential** (each block pays for itself, eq. (11)) on an
+  **adaptive** partition. Ours = potential on a **uniform** partition.
+
+**Exp 61 (`e61_adaptive_cert.py`, `e61_single.py`, `e61_multi.py`; capped 1.5 GB / 25% CPU).**
+- Game on an adaptive partition (prefix code) with a potential. Validated: uniform depth m = 2..8 reproduces
+  v_m exactly (3, 8/3, 5/2, 5/2, 12/5, 44/19, 9/4). VERIFIED.
+- Bottom-up greedy refinement **fails**: it chases one 2-cycle to depth 185 at 5/2 (v_4 = v_5 = 5/2: the coarse bulk
+  is itself critical). Killed.
+- Top-down greedy merging with exact re-solve (sound: each accepted partition has exact value ≤ v_m):
+
+| rate | uniform leaves | adaptive leaves | AL03 cells at nearest ρ |
+|---|---|---|---|
+| 12/5 (m=6) | 486 | **70** | 1,522–2,404 |
+| 44/19 (m=7) | 1,458 | **232** | ≈ 10,646 |
+
+- Only 3/162 (m=6) and 15/486 (m=7) sibling triples need the top digit. Rate gains come from a few hot cells.
+- Hot cells: no small-rational location; apparent ± pairing is **not** a symmetry (V(r) ≠ V(−r), F does not commute
+  with negation; VERIFIED negative).
+- INFERENCE: potential ≈ 7× and adaptivity ≈ 6–7× fewer cells than AL03 at equal rate (≈ 46× at 44/19). The gain
+  does not grow fast enough: 29/14 still extrapolates to ~10^7 cells, beyond `decide +kernel`. A formally verified
+  record needs a verified checker or a theoretical certificate.
+- Soundness for adaptive partitions is the same argument as Lean `cover` (player information ⊆ truth); not yet
+  formalized. INFERENCE.
+
+## 2026-12-17 (cont.) — Is the true tree MORE uniform than the random model? (Exp 61b, 62, 62b, 63; literature)
+
+**Exp 61b (`e61_batch.py`, batched bisection, exact re-solve; capped).** Adaptive + potential certificates:
+| rate | uniform | adaptive | AL03 nearest ρ | ×AL03 |
+|---|---|---|---|---|
+| 12/5 | 486 | 70 | ≈ 2,404 | 34 |
+| 44/19 | 1,458 | 232 | ≈ 10,646 | 46 |
+| 9/4 | 4,374 | **540** | 48,718 (ρ = 4/9) | **90** |
+VERIFIED (each final partition re-solved exactly). The advantage over AL03 grows with m. m = 9, 10 running.
+
+**Exp 62 / 62b (`e62_brw_vs_true.py`, `e62b_tail_compare.py`; exact both sides).** Decoupled model = Lagarias–Weiss
+with the exact local rule (child_{a+2} = 4·child_a + 1 ⇒ child types cycle c0, c0+1, c0+2; fresh c0 per node).
+- True Lmin_n over all units (e48) vs the decoupled BRW: the true mean is lower by ≈ 0.57 (constant in n); the true
+  **upper tail is far lighter**: at the true max (n = 10, 12, 14) log10 P = −4.3/−5.1/−6.0 (true) vs −2.1/−2.4/−2.7
+  (BRW). Independent roots would predict max = 2n + 7; truth 2n + 5. VERIFIED.
+- So the shared digit does NOT give the adversary extra power; the correlations make the worst case milder.
+
+**Exp 63 (`e63_mass_brw.py`; Laplace recursion + Chernoff).** Minimal mass over 2·3^{n−1} independent roots
+(Chernoff estimate) vs true min of 3^n ν_n / 1.5 (Exp 41): n = 7: 0.0127 vs 0.0514; 10: 0.0068 vs 0.0406;
+12: 0.0049 vs 0.0353; 14: 0.0039 vs 0.0313. Decay ≈ n^{−1.7} (model) vs n^{−0.7} (true). INFERENCE (Chernoff
+underestimates the model's minimum; the widening ratio is the robust part).
+
+**Literature (agent; SOURCED where read).** No theorem applies off the shelf.
+- Open systems (Keller–Liverani, Demers–Young, Bunimovich–Yurchenko): uniform pointwise survival needs a spectral
+  gap / cone for an EXPANDING map; our density operator sums over expanding images (wrong direction), and d_n(x) is
+  a matched-scale local-limit statement. Demers–Young Ex. 6 (cone ⇒ P^N g bounded away from 0) would apply only
+  after recoding as an expanding Markov map with a finite hole.
+- BRW in time-inhomogeneous / random environment (Mallein 2015 variational speed + n^{1/3}; Huang–Liu quenched
+  speed): need independent offspring given the environment; nothing adversarial or sign-dependent.
+- Wirsching 2003 Thm 1: "quenched ≥ δ·annealed uniformly over Z_3^×" ⇒ positive density = MIN in counting form.
+- No Collatz paper found using quenched/annealed language or the shared-digit structure.
+
+**Exp 64 (`e64_u_control.py q N`; exact both sides).** Min-cost U-test for qx+1. q = 3 reproduces Exp 62b exactly.
+q = 5: the true upper tail is also lighter than independent, but less: at the true max (n = 8) −5.49 vs −4.18
+(1.3 orders) vs 2.7 orders for q = 3 (n = 12). So the min-cost half of U is generic to qx+1 ladders, not 3-specific.
+The 5x+1 control was the wrong control for U (5x+1 fails on mass, not min-cost). VERIFIED.
+
+**Exp 65 (`e65_toy_u.py`; true exact, independent model by Laplace + Chernoff).** The linear toy (Exp 31) has the
+shared-digit structure but sign +1 on every branch (no 2^a). True min density / independent-roots minimum:
+1.01, 1.00, 0.87, 0.64, 0.44, 0.28, 0.16, 0.098, 0.055, 0.030, 0.017, **0.0092** (n = 1..12): the toy is
+exponentially THINNER than its random model. 3x+1 (sign (−1)^cost): true/independent 4×, 6×, 7×, **8×** (n = 7..14):
+THICKER than random. VERIFIED numbers (Chernoff caveat on the independent side applies to both equally).
+- **Conclusion (INFERENCE, strong).** The shared digit alone is not the danger; the sign is decisive. Uniform sign ⇒
+  correlations aggregate ⇒ thin point (worse than random). Parity sign ⇒ correlations hedge ⇒ more uniform than
+  random. This is the first mechanism we have that separates Collatz from the toy, and it points at a provable
+  per-generation statement (see ideas.md I22).
+
+**Exp 66 (`e66_signed_toy.py`; exact).** Breaking my own mechanism. Signed linear toy child = ((−1)^a y − a)/3
+(sign pattern of Collatz, no multiplication by 2): **still exponentially thin** (min/mean ratio per level ≈ 0.55–0.63;
+thin point near digits 111… = −1/2). Unsigned toy: 0.494 per level (thin point 0111…). VERIFIED.
+- **Correction.** The sign alone does NOT explain Collatz's uniformity (I22's "sign hedging" retracted as the whole
+  story). The remaining difference is multiplicative scrambling: Collatz siblings are y′ and 4y′ + 1 (not translates),
+  descendants carry 2^{cost}·x with 2 a primitive root mod 3^k. Linear toys: descendants are translates of one fixed
+  multiset, so one coset can be starved. INFERENCE: U for Collatz = a quenched (every-x) form of Tao's 3-adic mixing
+  of powers of 2; this is our EQ target again, now with a sharp comparison principle and two controls.
+
+**Exp 61b, m = 9 / 10 (background, capped).** m = 9: rate 20/9 with **1,180 leaves** (uniform 13,122; ×11.1), exact
+re-check OK, 857 s. AL03 needs ρ ≥ 9/20 = 0.45 → 282,326 cells (Table 3, ρ = 19/42): **×239**. Compression factor vs
+uniform by m = 6..9: 6.9, 6.3, 8.1, 11.1 (growing). m = 10 hit the 3000 s cap after its top level (13,260 leaves);
+not rerun. VERIFIED.
+
+## 2026-12-17 (cont.) — Minimal ingredient (Exp 67) + LEAN `LadderCycle.lean`
+
+**Exp 67 (`e67_multiplier_family.py`; exact).** Family child = (m^a y − 1)/3, weights 2^{−a}, m ≡ 2 mod 3 (all have
+the Collatz sign). m = 2 reproduces Exp 41 exactly (0.0514, 0.0406, 0.0353). min/mean over units mod 3^n:
+- m = −1, 26, 8 (v₃(m²−1) = ∞, 3, 2): **0 from n = 2 on** (empty fibres).
+- m = 2, 5, 11 (v₃(m²−1) = 1): positive, slow decay (step ratios → 0.9–0.97). VERIFIED.
+- Mechanism (PROVED, LEAN below): siblings obey c_{a+2} = m²c_a + k, k = (m²−1)/3; mod 3 this adds k. If 3 ∤ k the
+  ladder cycles all classes (one dead in three); if 3 ∣ k all siblings share a class, so some nodes have every child
+  dead. For m = 2 the ladder c ↦ 4c+1 is a FULL cycle mod every 3^n (Hull–Dobell / LTE).
+- Ingredient ladder now: full-cycle ladder (v₃(m²−1) = 1) is NECESSARY for non-empty fibres; not SUFFICIENT for
+  thickness (the translation toys have full-cycle ladders c ↦ c − 1 and are exponentially thin). Collatz's ladder is
+  multiplicative (×4), the toys' is a translation. INFERENCE: thickness needs the full cycle AND the multiplicative
+  scrambling.
+
+**LEAN `LadderCycle.lean`** (Mathlib, narrow imports; compiled locally under a 4 GB job cap, peak 3.47 GB; axioms
+propext, Classical.choice, Quot.sound; no sorry):
+- `ladder_gen`: m^a x − 1 = 3c, m² − 1 = 3k ⇒ m^{a+2} x − 1 = 3(m²c + k).
+- `step_mod3`: (m²c + k) % 3 = (c + k) % 3.
+- `closed_form`: 3·τ^i(c) + 1 = 4^i (3c + 1), τ c = 4c + 1.
+- `cycle_iff`: 3^n ∣ τ^i c − c ↔ 3^n ∣ i (via Mathlib `padicValNat.pow_sub_pow`, LTE).
+- `distinct`: τ^i c, i < 3^n, pairwise distinct mod 3^n (full cycle at every scale).
+- Translation validated: 3000 random (n ≤ 6, i ≤ 800, c) cases of cycle_iff, 0 mismatches; dichotomy checked for
+  m = −1, 26, 8 (1 class) and 2, 5, 11 (3 classes). VERIFIED.
+
+## 2026-12-17 (cont. 2) — Archimedean traps (Exp 68/69) + LEAN `NoTrap.lean`
+
+**Exp 68 (`e68_ladder_vs_offset.py`; exact densities to n = 14).** Family child = (m^a y − b_a)/3, weights 2^{−a}.
+Varies ladder type (m = 2 multiplicative, m = ±1 translation) and offsets independently. min/mean, late step ratios:
+- collatz (2, b=1): 0.0313 at n=14, ratios 0.94–0.97; poly fit s = −0.76.
+- mult+rnd (2, random 3-adic units): 6.8e-4, ratios 0.91–0.93. trans+rnd (1, random 3-adic units): 3.7e-5, ratios ~0.9.
+- lin toy (1, b=a): r = 0.4940 exactly (rms 0); sign toy (−1, b=a): 0.55/0.62 alternating.
+- **RETRACTION of last entry's INFERENCE**: a multiplicative ladder is NOT what separates Collatz from the toys.
+  A translation ladder with random offsets looks Collatz-like at n ≤ 14.
+
+**Exp 69 (`e69_finite_trap.py`).** Mechanism found. For x = p/q (3 ∤ q) the children keep denominator q. If |m| = 1
+the branches contract in R, so every rational has a FINITE backward closure; the density there obeys a finite
+nonnegative matrix exactly, so D_n(x) ~ rate^n with rate = growth of (3/Σw)·M. Predicted vs observed (Exp 68):
+
+| variant | predicted (finite trap) | observed | argmin (rational reconstruction mod 3^14) |
+|---|---|---|---|
+| lin toy (1, b=a) | 0.4940 | 0.4940 | −3/2, closure 23 points, rate 0.4940 |
+| sign toy (−1, b=a) | 0.5845 | 0.587 (geo. mean) | 17/2, closure 33, rate 0.5845 |
+| trans+small (1, b ≤ 29 random) | 0.3524 | 0.3518 | 2, closure 16, rate 0.3524 |
+| sign+small (−1, b ≤ 29) | 0.7538 | 0.752 (noisy) | not yet the trap at n=14 (generic) |
+| mult+small (2, b ≤ 28) | no finite closure | ratios → 0.93, s = −1.0 | generic (661/1360, infinite closure) |
+| collatz | no finite closure | s = −0.76 | generic (−1295/202, infinite closure) |
+
+VERIFIED (exact densities + exact closures). Exponential thinness of every toy = a finite archimedean trap at a small
+rational. trans+rnd (offsets up to 3^14) is predicted to turn exponential once n ≫ 14 (traps of size ~3^14): INFERENCE.
+
+**LEAN `NoTrap.lean`** (narrow imports; 4 GB cap, peak 3.30 GB; axioms propext, Classical.choice, Quot.sound; no sorry):
+- `toy_closure_bounded`: |s| = 1, |p| ≤ R, |bq| ≤ 2R, s p − b q = 3c ⇒ |c| ≤ R (toy closures are finite).
+- `no_finite_trap`: for Collatz (2^a p − q = 3c, 3 ∤ q) no nonempty finite set of unit numerators is closed under the
+  live branches. Proof: take max |p|; valid branches recur with period 2; ladder c ↦ 4c+q is never ≡ 0 twice in a row;
+  a branch with 2^a > 3|p| + |q| gives a live child with |c| > |p|.
+- Helpers `valid_step`, `valid_far`, `valid_start`, `ladder_next`, `live_one`, `grow`.
+- Translation validated (`e69b_notrap_validate.py`): 20000 random toy_closure_bounded cases, 0 violations; 300 random
+  Collatz live closures all exceed 5000 points; 20000 random proof witnesses valid, live, larger. VERIFIED.
+
+**Meaning (INFERENCE).** Thinness in every toy we built is an archimedean phenomenon: the backward branches contract
+in R, so small rationals are trapped and the 3-adic density there decays at a finite-matrix rate. Collatz cannot be
+thin this way (LEAN): its expanding branches (2^a/3 > 1, a ≥ 2) leave every finite set. This is a real-place /
+3-adic-place interaction, not a property of the 3-adic ladder alone. The converse ("no finite trap ⇒ polynomial
+thinness only") is open and is again MIN-strength; it is now a precise question: can an infinite-closure point be
+exponentially thin?
+
+**Break-it check (Q-TRAP, I23).** mult+lin (m = 2, b_a = a-th non-multiple of 3; infinite closures) to n = 14: min
+1.93e-5, late ratios 0.75, 0.93, 0.86; poly fit s = −3.0 (rms 0.125) beats exp r = 0.747 (rms 0.170). Support is
+degenerate (only y ≡ 2 mod 3 alive). Not a clear counterexample; inconclusive at n = 14. VERIFIED numbers, no verdict.
+
+## 2026-12-17 (cont. 3) — Temperature family (Exp 70), L² criticality (Exp 71) + LEAN `DiagL2.lean`
+
+**Exp 70 (`e70_drift.py`; exact to n = 13).** Collatz branches, tilted weights w_a = θ^a (θ = 1/2 is Collatz/Tao;
+θ → 0 is the covering game). min/mean at n = 13: θ = .15: 1.8e-9 (ratios ≤ 0.5 throughout, exp fit r = 0.36);
+.25: 5.4e-6; .30: 7.5e-5; .35: 5.8e-4; .40: 3.0e-3; .45: 1.1e-2; .50: 3.3e-2; .60: 0.15. Exp fit beats poly for
+θ ≤ .35, tie at .40, poly wins for θ ≥ .45. Argmins generic (no small rational). VERIFIED numbers.
+- **Q-TRAP (I23) REFUTED (INFERENCE, strong):** θ = .15 is exponentially thin, yet NoTrap.lean rules out finite traps
+  for every weighting. Weights, not only branches, decide thinness.
+- Low-temperature check: rate ≈ 3(1−θ)θ^{ρ−1} with ρ ≈ 2.04 at θ = .15, near the covering rate (θ → 0 limit =
+  covering game). INFERENCE.
+- The "archimedean drift" threshold θ* = 0.369 is NOT a meaningful 3-adic invariant (densities mod 3^n see m only
+  mod 3^n); dropped.
+
+**Exp 71 (`e71_l2_critical.py`; exact to n = 13).** S_n = mean D_n² over units. Exact decomposition
+S_n = A·S_{n−1} + OFF_n, A = 3(1−θ)/(1+θ), OFF_n = ladder cross-correlations ≥ 0. Measured diag/S_{n−1} = A to 4
+decimals at every n and θ. VERIFIED.
+- θ = .40/.45: S_n/S_{n−1} → A from above (1.307 vs 1.286; 1.170 vs 1.138) — exponential growth.
+- **θ = 1/2 (Collatz): A = 1 exactly; increments S_n − S_{n−1} = 0.3103 … 0.3131 (n = 3..13), slowly rising —
+  linear growth, S_13 = 4.85.** Collatz is exactly at the L² phase boundary.
+- θ = .55/.60: bounded (increments shrink ×0.87/×0.74; limits ≈ 2.6/1.6).
+- Mechanism: two backward paths choosing the same branch sequence collide; this costs Σp_a² = (1−θ)/(1+θ) per level
+  against 1/3 for uniform, ratio 3(1−θ)/(1+θ) = 1 iff θ = 1/2. If the ladder cross terms were fully uncorrelated,
+  OFF = 66/189 = 0.349; observed 0.31 (INFERENCE: mild negative correlation under the ×4^j ladder maps).
+
+**LEAN `DiagL2.lean`** (4 GB cap, peak 3.31 GB; axioms propext, Classical.choice, Quot.sound; no sorry):
+- `sum_sq_le_sq_sum`, `diag_domination`: Σ_x (Σ_{b valid} w_b D(f_b x))² ≥ (Σ w_b²)·Σ_y D(y)² when each branch is a
+  bijection from its validity set (hypothesis hbij, summed form).
+- `diag_factor`: normalization algebra gives exactly A(θ) = 3(1−θ)/(1+θ); `A_eq_one`: A(1/2) = 1;
+  `A_gt_one_iff`: A > 1 ↔ θ < 1/2.
+- Hence S_n ≥ A S_{n−1}: for θ < 1/2 the density is exponentially non-uniform in L² (PROVED modulo hbij), θ = 1/2 is
+  the boundary.
+- Validation (`e71b_diag_validate.py`): 3000 random diag_domination instances, 0 violations; hbij for Collatz branch
+  maps (n ≤ 9, a ≤ 30): 240/240 bijective; diag_factor matches Exp 71. VERIFIED.
+
+**Literature (quick search, 2026-12-17).** Tao 2019 notes Syrac(Z/3^n) is not uniform but mixes at fine scales; no
+L² / second-moment criticality statement found. LIKELY NEW, unchecked against the full paper.
