@@ -90,7 +90,11 @@ Letters P(a) = (1−θ)θ^{a−1}, a ≥ 1; θ = ½ is Tao's law. There are thre
     - These are moments of the step law, finite for all θ. θ = ½ enters as "fair binomial", which becomes a biased binomial for other θ.
     - So §7 is **not L²-based** in the A₂ sense, and A₂ > 1 does not block pushing it below ½. Caveat: established by grep and reading the relevant files, not a line-by-line read of ~100k lines.
   - e85 (VERIFIED numerics): finest-scale Fourier decay at every θ tested, thin included, with no break at θ_dyn, θ₁ or ½.
-- **Route to the conjecture (INFERENCE):**
+- **CORRECTION (2026-12-18 night, see `paper/ac_tao_route.md`).** The head-fraction reading above is wrong *as a reading of Tao's §6*.
+  - The head's injectivity mod 3^n is archimedean (2^l ≲ 3^n), which caps l ≤ n log₂3.
+  - The gated collision is then 3^n·e^{−l h(θ)} ≈ 3^{n(1−h₂(θ))}, so §6 as written closes **only at θ = ½**.
+  - The log 3/H(θ) condition needs a collision bound beyond injectivity, which is an L² flattening input that is not available.
+- **Route to the conjecture (INFERENCE, superseded by the correction):**
   - §7 for Geom(θ): biased-binomial local limits plus retuned split constants, valid for θ > θ_dyn;
   - plus §6 with head fraction log 3/H(θ) < 1, valid for θ > θ₁;
   - together they would give μ_θ ≪ Haar for θ > θ₁.

@@ -1,0 +1,48 @@
+# Overnight queue (2026-12-18 → 19)
+
+**Rules for every item:**
+- Label every claim VERIFIED / SOURCED / INFERENCE / SPECULATION / LEAN / PROVED (paper).
+- Try to break each result.
+- Every heavy job goes through run_capped: Python 25% CPU / 1.5 GB, Lean ≤ 4 GB, one job at a time. Do not use the server.
+- Downloads go into fresh directories.
+- No emails, no posts, no outward actions.
+- After each item: update LOG.md, commit, push. Mark the item [x] here with a one-line result.
+
+**How to work the queue:** take the first unchecked item. If it is blocked (waiting on an agent), take the next one.
+
+## A. Finish what is in flight
+
+1. [x] **R4 ledger → interval.** RESULT: Tao as written closes only at θ = ½ (the §6 collision deficit is 3^{n(1−h₂)}). The rest needs only θ > θ_dyn. Repairs (R-a) exponential Fourier decay, which looks real only for θ ≳ 0.8 (e92), and (R-b) L² flattening. See ac_tao_route.md. Use the Tao §6–7 constant-ledger agent.
+   - Generalize every step to Geom(θ).
+   - Output [θ−, θ+] with Tao's constants as published, and again with retuned constants. Name the lemma that sets each endpoint.
+   - Notes go in `paper/ac_tao_route.md`.
+2. [x] **BSG check** (agent). RESULT: valid in any abelian group. Shmerkin's Thm 3.2 already handles the exponential regime (2^{κm} losses), so the A4 bypass gets |A′+B′| ≤ 2^{3κm}|A′|. Record whether Tao–Vu 2.35 holds in general abelian groups with K^C polynomial. Update lq_3adic.md §4(a).
+3. [ ] **Write the Z₃ Thm 2.1 in full** (lq_3adic.md §5), following §4 steps 1–6.
+   - Check the Lemma 3.3 normalisations; the agent's reading may be garbled, so re-download Shmerkin if needed.
+   - Try to break the integrality-gap step.
+4. [ ] **Shmerkin Thm 5.1 / Lemma 4.10 / Prop 4.13 transfer.** Agent read plus my own analysis, focused on multiscale regularity for maps with unit factors. Update the table.
+
+## B. Lean (core Lean preferred; Mathlib only if needed, ≤ 4 GB)
+
+5. [x] **B1 algebraic core.** RESULT: LEAN ShiftChain.lean (inv_gcd, dvd_pow_three, inv_chain; axioms propext + Quot.sound).
+   - f : ℕ → α periodic mod 3^m and invariant under +d implies invariant under +gcd(d, 3^m).
+   - Every gcd(d, 3^m) is a power of 3, hence of the form 3^i, so invariance groups form the chain K_i.
+6. [ ] **Lower bound (L) in finite form.** For q ∈ ℕ, q ≥ 1, and nonnegative naturals: (Σ x_i)^q ≥ Σ x_i^q. Then the counting form S_n ≥ (Σ p^q)^n with rational weights. Try Nat/ℚ-free versions first.
+7. [ ] **Subadditivity (U) skeleton.** Its combinatorial core: S_{j+m} ≤ S_j S_m for integer q, in the form "a mixture of permutations of a vector has q-norm ≤ that of the vector". Convexity in Nat form if feasible.
+
+## C. Numerics (C, capped)
+
+8. [ ] **Multifractal spectrum check.** From μ mod 3^17, histogram the local exponents −log μ(y)/(n log 3) and compare with the Legendre transform of τ(q) = −log₃ Σ p^q (conjectural f(α)). θ = 0.2, 0.3, 0.5.
+9. [ ] **q < 1 side.** Run the L^q increments for q ∈ {0.3, 0.5, 0.8}, where the formula predicts g = min(0, (q−1) log 3 + log Σ p^q) with the sign conventions flipped. Check whether the formula also holds there; it is not claimed.
+10. [ ] **Overlap control 2.** A rotation-family control with an exact overlap, e.g. a duplicated letter or two letters with 2^{−a} ≡ 2^{−a′} mod 3^N periodically, compared with the predicted merged-alphabet τ.
+11. [ ] **θ = 0.42 crossover.** Is the crossover scale ~ 1/(H − log 3)²? Fit across θ ∈ {0.40, 0.41, 0.42, 0.45} at q = 1.05 using β_n trends.
+
+## D. Theory pushes
+
+12. [ ] **(A) for θ < ½ via the L^q route.** If dim_q μ = 1 for all q < q*(θ) and some q > 1, does μ ∈ L^q follow? (No: dim_q = 1 does not imply L^q density.) Record exactly what is missing; compare with Shmerkin §9 (a.c. via Fourier) and Kittle's "detail".
+13. [ ] **Kittle "detail" survey** (agent). Ingredient table for Z₃.
+14. [ ] **Phase diagram update.** Add (D), exact dimension, L^q status and the R4 interval to phase_diagram.md and adelic_view.md §0.
+15. [ ] **Self-audit of Step 2′ and Step 5 by a fresh agent.** Give it the file only, no conclusions, and ask it to find errors. Record its findings and fix or rebut each one.
+16. [ ] **Self-audit of exact_dim_3adic.md** by a fresh agent, same protocol.
+
+## Done

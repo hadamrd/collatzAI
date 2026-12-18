@@ -1705,3 +1705,17 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - `window_add_congr`: given the prefixes, the sum-window depends only on the windows. This is the structural core of Claim 2′ step (I).
   - `ball_image`: the ball identity behind R3, in Nat form.
   - Non-vacuity by `decide`.
+
+## 2026-12-18 (night, 4) — R4 verdict, BSG check, ShiftChain.lean, e92
+
+- **R4 (SOURCED ledger + INFERENCE): Tao's a.c. proof as written closes only at θ = ½.**
+  - The §6 closing collision count uses 2^{−l} ≈ 3^{−n}. For Geom(θ) the gated collision is 3^n·e^{−l h(θ)} ≈ 3^{n(1−h₂(θ))}, because l ≤ n log₂3 is forced by archimedean injectivity.
+  - All other steps (§6 setup, Cor 6.3, all of §7) need only μ_a > log₂3 (θ > θ_dyn) after retuning free constants. The tightest is Prop 7.8 case 3, 0.8 vs 0.7925.
+  - **Correction:** the earlier "§6 needs only head fraction log 3/H" (adelic_view §4, LOG evening) assumed a collision bound beyond injectivity, i.e. an L² flattening input. Now marked as corrected.
+  - Notes in `paper/ac_tao_route.md`.
+- **e92 (VERIFIED): finest-scale Fourier decay M_n, n ≤ 14.**
+  - At θ = ½, c_n·n ≈ 2 flat, so the decay looks polynomial in this window.
+  - For θ ≥ 0.8 it looks exponential (c ≈ 0.60 at 0.8, ≈ 1.05 at 0.9), with c > c_req.
+  - So repair (R-a) is plausible only for θ ≳ 0.8 (SPECULATION).
+- **BSG (SOURCED via agent):** Tao–Vu 2.35 holds in any abelian group. Shmerkin's Thm 3.2 gives the exponential-regime form. Item (a) of the A4 bypass is settled.
+- **LEAN `ShiftChain.lean`** (core): translation-invariances are closed under gcd with the period; divisors of 3^m are powers of 3. Hence the invariance groups are the chain K_i (the B1 algebraic core). Axioms: propext + Quot.sound. Non-vacuity examples included.

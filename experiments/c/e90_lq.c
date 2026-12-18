@@ -99,7 +99,16 @@ static int run_geom(int p, double theta, int Nmax, int nq, double *qs) {
             nuL1 = nu_here;
         }
         report(n, p, G, T, nq, qs, prevD);
-        if (n == Nmax) { free(G); break; }
+        if (n == Nmax) {
+            const char *dp = getenv("E90_DUMP");
+            if (dp) { /* write natural-coordinate law mod p^n as float32 */
+                float *nat = calloc(mod, sizeof(float));
+                uint64_t uu = 1;
+                for (uint64_t L = 0; L < T; L++) { nat[uu] = G[L]; uu = (uu * 2) % mod; }
+                FILE *fp = fopen(dp, "wb"); fwrite(nat, sizeof(float), mod, fp); fclose(fp); free(nat);
+            }
+            free(G); break;
+        }
         /* back to natural coords */
         mu = calloc(mod, sizeof(float));
         if (!mu) { fprintf(stderr, "alloc mu failed n=%d\n", n); return 1; }
