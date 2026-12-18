@@ -43,7 +43,7 @@ Critical lines: H_q(θ) = log 3, i.e. A_q(θ) = 1. Shannon point θ₁ = 0.3909;
 | θ = 0.9 / 0.8 / 0.7 / 0.6 / 0.5 / 0.4 | dim₂ ≥ 1−5e−8 / 0.9999814 / 0.99939 / 0.99258 / 0.93215 / 0.74483 (j = 4; at θ = 0.4 the upper bound is 0.77124) | float64, positive sums (relative error < 1e−11); directed-rounding rerun in progress |
 | all g units, θ = 0.3 | Collatz g = 2 slowdown = subdominant pair-operator mode on relations Z′ = 2^kZ + c (Syracuse identity φ_{a+2}(4y+1) = φ_a(y)); predicted excess decay 0.913ⁿ, observed 0.898ⁿ | VERIFIED + INFERENCE |
 | all θ | pair densities K_m ≤ Q_m; the q = 2 conjecture for θ < ½ ⟺ off-diagonal relation states are negligible against the diagonal | PROVED (short) |
-| all g units | universality: same L^q increments for φ_a = g^{−a}(3y+1), g ∈ {2, 4, 5, 7, 8, 10, 28, −2, 1/2}; **the Collatz g = 2 converges slowest** (unexplained) | VERIFIED N = 14 |
+| all g units | universality: same L^q increments for φ_a = g^{−a}(3y+1), g ∈ {2, 4, 5, 7, 8, 10, 28, −2, 1/2}; **the Collatz g = 2 converges slowest** (mechanism: next row) | VERIFIED N = 14 |
 
 **Main open problem.** Absolute continuity for θ > θ₁ is the 3-adic analogue of the Bernoulli-convolution question. At θ = ½ it would give, via our dichotomy, linear L² growth with no least-atom hypothesis.
 
