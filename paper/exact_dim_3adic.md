@@ -29,7 +29,9 @@ Consequences:
 
    Since πω′ = φ_{ω′₁}(πσω′), with σω′ ~ P independent of ω′₁:
 
-   P(ω′₁ = a, πω′ ∈ B_n(x)) = p_a μ(B_{n−1}(φ_a⁻¹x)).
+   P(ω′₁ = a, πω′ ∈ B_n(x)) = p_a · 1[x ∈ φ_a Z₃] · μ(B_{n−1}(φ_a⁻¹x)), for n ≥ 1.
+
+   This works because every map contracts by exactly |3|₃ and φ_a(Z₃) = B_1(2^{−a}). So for n ≥ 1, B_n(x) either lies in φ_a(Z₃) or misses it. *(Audit fix.)*
 
 2. **Telescoping.** Put I_n(ω) := −log μ(B_n(πω)) and c_n(ω) := p_{ω₁} μ(B_{n−1}(πσω)) / μ(B_n(πω)) ∈ (0,1].
    - By step 1, c_n(ω) = P(ξ₁ = ω₁ | π⁻¹Q_n)(ω), i.e. −log c_n = I(ξ₁ | π⁻¹Q_n), the conditional information function.
@@ -46,7 +48,16 @@ Consequences:
 4. **Exact dimension equals entropy dimension.**
    - 0 ≤ I_n ≤ Σ_{j<n} −log p(ω_{j+1}), and the right side divided by n converges in L¹. So I_n/n is uniformly integrable.
    - E I_n = H(μ mod 3^n). Hence α log 3 = h_π.
-   - In an ultrametric space, exact dimensionality gives Hausdorff dimension by the mass distribution principle, with no covering lemma needed. ∎
+   - **Exact identity (audit; no uniform integrability needed).** Taking expectations of the telescoped sum gives
+
+     H(μ, Q_n) = nH − Σ_{m=1}^n H_m, where H_m := H(ξ₁ | π⁻¹Q_m) ↓ H(ξ₁ | π⁻¹𝔅).
+
+     Cesàro then gives α log 3 = h_π, and also that α exists.
+   - **Hausdorff dimension.**
+     - The mass distribution principle gives the lower bound dim_H ≥ α.
+     - The upper bound uses the trivial ultrametric covering: cover {x : μ(B_n(x)) ≥ 3^{−n(α+ε)} for some n ≥ N} by such balls. Maximal balls are disjoint, so Σ diam^{α+ε} ≤ Σ μ(B) ≤ 1.
+     - Every ball is some B_n, so the radii 3^{−n} suffice.
+     - These are dimensions of the measure, not of its support. *(Audit fix.)* ∎
 
 ## Why this is easier than Feng–Hu in R
 
@@ -54,7 +65,10 @@ In R, the same identity holds for balls B(x, r). But "πω′ ∈ B(πω, r)" is
 
 ## Corollaries
 
-- **Given (D), for θ < θ₁:** H(ξ₁ | π) = H − α log 3 = 0. So the first letter, and by shift-invariance every letter, is a.s. determined by the point. **The coding map π is P-a.e. injective** (INFERENCE from PROVED-paper results).
+- **Given (D), for θ ≤ θ₁:** H(ξ₁ | π) = H − α log 3 = 0, so ω₁ = g(πω) a.s.
+  - Also πσω = φ_{g(πω)}⁻¹(πω), which is a Borel function of πω.
+  - By induction, ω = G(πω) a.s. So π is injective on the full-measure set {G∘π = id}. **The coding map π is P-a.e. injective** (PROVED paper, given (D); audit spelled out the chain).
+  - For θ > θ₁: H(ξ₁ⁿ | π) = n·H(ξ₁ | π), because ξ_k ⊥ ξ₁^{k−1} given πσ^{k−1}ω.
 - **Given (D), for θ > θ₁:** H(ξ₁ | π) = H − log 3 > 0. The fibres carry exactly H − log 3 nats per letter.
 - **CLT prediction (θ < θ₁, given (D)):** log c_∞ = 0 a.s. Assuming the c-terms contribute o(√n) — not proved, INFERENCE — I_n is a sum of iid −log p(a) plus o(√n). So sd(I_n)/√n → σ(θ) = |log θ| √θ / (1−θ).
 
@@ -70,3 +84,25 @@ In R, the same identity holds for balls B(x, r). But "πω′ ∈ B(πω, r)" is
 - sd/n → 0 in every case, consistent with exact dimensionality.
 - For θ < θ₁, sd/√n rises toward σ(θ), consistent with the corollary.
 - At θ = ½, sd/√n is falling, consistent with c-terms that are not constant and are correlated with the letter sum.
+
+## Audit (fresh agent, 2026-12-18 night): no fatal issues
+
+Fixes applied above:
+- the step-1 indicator and n ≥ 1;
+- the exact identity replacing the uniform-integrability argument;
+- the Hausdorff upper bound via ultrametric covering;
+- the injectivity chain spelled out, with range θ ≤ θ₁.
+
+**Better diagnostic (VERIFIED, from e91).**
+- By the exact identity, H_m = H − (H(μ,Q_m) − H(μ,Q_{m−1})), which decreases to H(ξ₁|π) = H − α log 3, equal to max(0, H − log 3) given (D).
+- Ratios of successive excesses (H_m − lim) at m = 14..17:
+
+| θ | H_17 | limit given (D) | ratios at m = 14..17 |
+|---|---|---|---|
+| 0.2 | 0.0055 | 0 | 0.826 ×4 (geometric) |
+| 0.3 | 0.0196 | 0 | 0.892 → 0.904 (creeping up: weakest case) |
+| 0.42 | 0.1303 | 0.0743 | 0.946 → 0.954 |
+| 0.5 | 0.2975 | 0.2877 | 0.879 → 0.889 |
+
+- At θ = 0.2, Σ H_m is bounded, which supports the CLT prediction.
+- At θ = 0.3, the decay may be sub-geometric (power-law fit β ≈ 1.4–1.7 > ½, still enough for the CLT).

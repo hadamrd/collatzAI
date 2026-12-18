@@ -42,7 +42,7 @@
 12. [ ] **(A) for θ < ½ via the L^q route.** If dim_q μ = 1 for all q < q*(θ) and some q > 1, does μ ∈ L^q follow? (No: dim_q = 1 does not imply L^q density.) Record exactly what is missing; compare with Shmerkin §9 (a.c. via Fourier) and Kittle's "detail".
 13. [ ] **Kittle "detail" survey** (agent). Ingredient table for Z₃.
 14. [ ] **Phase diagram update.** Add (D), exact dimension, L^q status and the R4 interval to phase_diagram.md and adelic_view.md §0.
-15. [ ] **Self-audit of Step 2′ and Step 5 by a fresh agent.** Give it the file only, no conclusions, and ask it to find errors. Record its findings and fix or rebut each one.
-16. [ ] **Self-audit of exact_dim_3adic.md** by a fresh agent, same protocol.
+15. [x] RESULT: no fatal issue. Fixed the prose ≢→≡ in 1a, ε₁ := (ε/2)⁴, the (1−ε_k) and k ≥ k₀ notes, and marked stale text. **Self-audit of Step 2′ and Step 5 by a fresh agent.** Give it the file only, no conclusions, and ask it to find errors. Record its findings and fix or rebut each one.
+16. [x] RESULT: no fatal issue. Added the indicator, the exact identity, the Hausdorff upper bound, the injectivity chain and the H_m diagnostic. **Self-audit of exact_dim_3adic.md** by a fresh agent, same protocol.
 
 ## Done

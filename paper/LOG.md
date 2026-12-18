@@ -1728,3 +1728,16 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Repair: run the entropy dichotomy on the unregularized BSG pieces (κ after D), take one split per block by a median argument, then prune and regularize.
   - Output: B has no branching on [sD, n_s) and A is almost full on [n_s, (s+1)D). This is Bourgain-type structure for the pair, and it gives (vi).
   - Still INFERENCE.
+- **Fresh-agent audits (items 15–16): no fatal issues in either (D)-proof or the exact-dimension proof.**
+  - Fixes applied in hochman_3adic.md:
+    - the 1a prose said ≢ where ≡ is meant (Lean was correct);
+    - explicit ε₁ = (ε/2)⁴ and n ≫ m;
+    - the (1−ε_k) and k ≥ k₀(m,ε) notes;
+    - stale table-row-9 and Step-2-sketch text marked.
+  - Fixes applied in exact_dim_3adic.md:
+    - the indicator and n ≥ 1;
+    - the exact identity H(μ,Q_n) = nH − Σ H_m;
+    - the Hausdorff upper bound by ultrametric covering;
+    - the injectivity chain (θ ≤ θ₁).
+  - New VERIFIED diagnostic: H_m decreases to H − α log 3 with excess ratios 0.826 (θ = 0.2), ≈ 0.90 (0.3), ≈ 0.95 (0.42), ≈ 0.89 (0.5), consistent with (D).
+  - The auditor flags Claim 2′'s strength — one digit of ν near-deterministic at most scales — as the step an expert should look at. No counterexample was found in the test families it tried.

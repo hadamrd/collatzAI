@@ -13,7 +13,7 @@ SPECULATION, GAP. Started 2026-12-18. Mission: paper/adelic_view.md. The Tao rou
 
 - **1a, separation** (`experiments/lean/Separation.lean`; core Lean, standard axioms):
   - No exact overlaps (`offset_inj`).
-  - If F(w) ≢ F(w') mod 3^e, then 3^e < 3^k 2^{S+S'} (`separation`), i.e. |F(w) − F(w')|₃ > 3^{−k}2^{−(S+S')}.
+  - For distinct words w ≠ w′ of length k: if F(w) ≡ F(w′) mod 3^e, then 3^e < 3^k 2^{S+S′} (`separation`), i.e. |F(w) − F(w′)|₃ > 3^{−k}2^{−(S+S′)}. *(Audit fix: the prose earlier said ≢. The Lean statement was always correct.)*
 - **1b, rotation invariance** (`experiments/lean/RotationInvariance.lean`; Mathlib, standard axioms, 3.4 GB):
   - For every N, every ν on Z/3^N, every unit u and **every n ≤ N**: Σ_z φ(ν_n(z)) is unchanged by ν ↦ u_*ν, for **every** φ : ℝ → ℝ (`Hn_unit_mul`).
   - This includes Shannon (φ = −x log x) and all Rényi entropies. It was stated for general φ because importing `Real.negMulLog` alone exceeded the 4 GB cap.
@@ -46,7 +46,7 @@ SPECULATION, GAP. Started 2026-12-18. Mission: paper/adelic_view.md. The Tao rou
   H(ν*τ, [k₀,N)) ≥ H(τ, [k₀,N)) + δ·H(ν, [k₀,N)) − o(N),
 with δ = δ(α, ε, m) > 0.
 
-**Proof sketch.**
+**Proof sketch.** *(SUPERSEDED by Step 2′; kept for history. In particular item 5's "i_k ≥ (1−α−2ε)m" is not the argument used.)*
 1. **No carries upward.** In Z₃, carries go from coarse to fine. Conditional on the prefixes (X mod 3^k, Y mod 3^k), the window [k, k+m) of X+Y equals (window of X) + (window of Y) + c in Z/3^m, where the carry c is determined by the prefixes. So
    H(Z_win | Z_{<k}) ≥ H(Z_win | X_{<k}, Y_{<k}) = E[H(p_k * q_k)],
    where p_k and q_k are the conditional window laws of τ and ν. They are independent given the prefixes.
@@ -125,7 +125,8 @@ The bound is explicit and affine in H(Y). There is no o(N) and no threshold on H
 **(C) The bookkeeping (the step the reviewer flagged).**
 - Call a pair (k, a, b) *good* if f(p_{k,a}, q_{k,b}) < η and H(p_{k,a}) ≤ (α+ε) m log 3.
 - On good pairs, (B3) gives H(Y_k | Y mod 3^k = b) ≤ κ′.
-- a and b are independent, so H(Y,[k,k+1)) = E_b H(q_{k,b,0}) = E_{a,b} H(q_{k,b,0}). Here q_{k,b,0} is the law of digit k given b.
+- H(Y,[k,k+1)) = E_b H(q_{k,b,0}) = E_{a,b} H(q_{k,b,0}), where q_{k,b,0} is the law of digit k given b. The quantity depends only on b.
+- The point used: if (k, a, b) is good for **some** a, then H(q_{k,b,0}) ≤ κ′. The bound below then follows directly. *(Audit wording fix.)*
 - For k ∈ [k₀, N−m] not exceptional for (U):
   H(Y,[k,k+1)) ≤ κ′ + log 3 · ( P_{a,b}(f ≥ η) + ε ).
 - For the ≤ ε(N−k₀) exceptional k, and for the m−1 digits k > N−m, use the trivial bound ≤ log 3.
@@ -139,7 +140,7 @@ The bound is explicit and affine in H(Y). There is no o(N) and no threshold on H
 **Remarks (attempts to break it).**
 - **Only two "most" conditions meet**: the (U) exceptions (scales, and mass within a scale) and the Markov exceptions for f. Both enter additively with the trivial bound log 3. Nothing is intersected over infinitely many scales.
 - **Order of constants:** α, ζ → ε₀ (free of m) → m (from uniform entropy dimension at that ε) → ε′, η, c₁. There is no circularity.
-- **Where α < 1 is used:** only to exclude i = 0 in (B3). The case α = 1 needs no proof.
+- **Where α < 1 is used:** to exclude i = 0 in (B3), and so that ε₀ > 0. The case α = 1 needs no proof.
 - **Why this fails over R** (consistency check): there, carries run fine → coarse. Conditioning on coarse digits does not decouple a window, and R has no non-trivial compact subgroups, so the equality case is only approximate. That is what Hochman's §4 (Berry–Esseen) pays for.
 
 ## Step 5: conclusion (rows 3, 4, 9) in full — PROVED (paper; not independently checked)
@@ -157,8 +158,9 @@ The bound is explicit and affine in H(Y). There is no o(N) and no threshold on H
 **Row 4: (U) holds for μ.**
 - Put X_{j,B} := H(μ_B,[j,j+m)) − (α−ε₁) m log 3. For m ≥ m₀(ε₁) this is ≥ 0 *pointwise*, because H_m ≥ (α−ε₁) m log 3.
 - Window averaging gives Σ_{j=0}^{n−m} E_B H(μ_B,[j,j+m)) ≤ m H_n ≤ m α n log 3.
-- Hence the average of E X_j over j is ≤ ε₁ m log 3 (1 + o(1)).
+- Hence the average of E X_j over j is ≤ ε₁ m log 3 + α m log 3·(m−1)/(n−m+1). The second term is negligible because n ≫ m.
 - Two applications of Markov: the fraction of j with P_B(X_{j,B} > √ε₁ m log 3) > ε₁^{1/4} is ≤ ε₁^{1/4}(1 + o(1)).
+- **Explicit choice (audit fix):** ε₁ := (ε/2)⁴. Then √ε₁ ≤ ε²/4 and ε₁^{1/4}(1+o(1)) ≤ ε, and m₀ = m₀(ε₁(ε)).
 - With ε₁ small enough in terms of ε, this is (U)(α, ε, m) on [0, n) for n ≥ n₀(m, ε).
 - (U) transfers to τ_s = (3^k 2^{−s})_*μ on [k, k+n). Components of τ_s at scale k+j′ are images of components of μ at scale j′ under the bijection "multiply by a unit, then translate" of Z/3^m (1b).
 - This step needs no boundary lemma: Hochman's Lemma 5.3 has no analogue here.
@@ -185,6 +187,12 @@ The bound is explicit and affine in H(Y). There is no o(N) and no threshold on H
   H(μ,[k,N)) ≥ (1−ε_k) H_{N−k}(μ) + c₁ [ Λ − (ζ/2)(N−k) − m log 3 ],
 
   with Λ := Σ_{s ≤ Ck, b} P(s,b) H(ν_{s,b},[k,N)).
+
+*Audit notes:*
+- Summing gives c₁[Λ − (1−ε_k)((ζ/2)(N−k) + m log 3)]. Dropping the factor (1−ε_k) only weakens the bound.
+- (U) for τ_s on [k,N) needs N−k ≥ n₀(m,ε), i.e. k ≥ k₀(m,ε).
+- Notation clashes: q (window law vs 1 + 2C log₃2) and ε (U-parameter vs tail mass ε_k) to be renamed in any write-up.
+- B2's η(ε′,m) is non-effective, so there are no rates.
 
 *Bounding Λ.*
 - By the chain rule and separation (1a + Step 3(a): F is injective mod 3^N on good words), Λ = Σ_{good s} P(s) [H(W | S=s) − H(F(W) mod 3^k | S=s)].
@@ -237,7 +245,7 @@ The bound is explicit and affine in H(Y). There is no o(N) and no threshold on H
 | 6 | H(ν*τ) ≥ H(τ) (Cor 4.10, eq. 39) | group convolution | exact on Z/3^N | routine |
 | 7 | Inverse theorem / Thm 2.8 / Cor 5.5 (needs §4: Berry–Esseen, Kaimanovich–Vershik) | quantitative entropy growth | Claim 2′: carry-free conditioning + subgroup chain + compactness; replaces §4. Affine form, explicit order of constants | **PROVED (paper, Step 2′)**, not expert-checked; (I) and (B1) VERIFIED numerically (e89) |
 | 8 | Infinite alphabet | truncation | Step 3 | PROVED |
-| 9 | Conclusion (Thm 1.3 ⇒ Cor 1.2) | combine 2–7 | If α < min(1, H/log3): rows 2–6 make almost every ν_{s,B} * τ_s have entropy ≈ H(τ_s) on [k, N_k) (Hochman (38)–(40)). Row 7 then gives H(ν, [k, N_k)) = o(k). But row 1 + Step 3 give H(ν, [k, N_k)) = H(W\|S) − H_k(μ) ≥ kH − αk log 3 − O(log k): **contradiction** | PROVED (paper, Step 5), not expert-checked |
+| 9 | Conclusion (Thm 1.3 ⇒ Cor 1.2) | combine 2–7 | If α < min(1, H/log3): rows 2–6 make almost every ν_{s,B} * τ_s have entropy ≈ H(τ_s) on [k, N_k) (Hochman (38)–(40)). *(Outdated summary of the Hochman-(38)–(40) route; the argument actually used is Step 5, where the affine Claim 2′ replaces the "almost every ν_{s,B}" step.)* Row 1 + Step 3 give Λ ≥ kH − αk log 3 − O(log k) against Λ ≤ (ζ/2)(N−k) + o(N): **contradiction** | PROVED (paper, Step 5), not expert-checked |
 | 10 | Rapaport–Varjú function-field extras (char 0, not locally compact) | — | not needed: Z₃ is locally compact, and its carries go coarse→fine and are removed by conditioning | n/a |
 
 ## Checkpoint estimate
