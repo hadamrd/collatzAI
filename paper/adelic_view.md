@@ -80,6 +80,27 @@ For a word w = (a₁, …, a_k), φ_w(y) = 3^k 2^{−S}y + F(w), with S = Σa_j 
 - Rigidity theorems (Rudolph, Host, Lindenstrauss) classify positive-entropy measures invariant under the whole ×2,×3 action. Collatz is a single "chosen" path, not the whole action.
 - No mechanism linking this to cycles or divergence has been identified. The only rigorous bridge so far is §2: the product formula gives separation.
 
+## 5b. Literature check (2026-12-18, via a search agent; SOURCED as reported, links not all re-opened by us)
+
+- **Known.**
+  - Tao (arXiv 1909.03562, Remark 1.13) already identifies Syrac(Z₃) as "the unique stationary measure" of x ↦ (3x+1)/2^a with probability 2^{−a}. So §1's frame is Tao's; our additions are the θ-family and the dimension/separation analysis.
+  - Bernstein–Lagarias: the 2-adic shift conjugacy.
+  - Petojević–Tamura (arXiv 2611.39424, Nov 2026, §10): Collatz on Ω = ℝ×ℤ₃×ℤ₂, proving ergodicity of the S-adic map. No Furstenberg, solenoid or Z[1/6].
+  - Siegel's (p,q)-adic analysis (arXiv 2412.02902, 2601.17030).
+  - An unrefereed preprint (preprints.org 202608.0627, "Coincidence of critical thresholds for Collatz-type maps") reportedly states the similarity dimension H(ν_q)/log a for countable affine IFS laws. It appears to cover only actual valuation laws, with no free θ. Not read by us.
+- **Nearest theory.**
+  - Hare–Vávra (J. Fractal Geom. 2024, arXiv 2307.07375): p-adic self-similar sets and measures with multipliers ±p^k. Our multipliers 3·2^{−a} include unit factors, so we fall outside their class.
+  - Rapaport–Varjú (Duke 2024, arXiv 2010.01022): Hochman's entropy-increase method over function fields.
+  - Lindenstrauss–Meiri–Peres (Annals 1999): entropy of convolutions via subgroups of Z/p^k.
+  - Bourgain (2007): sum-product in Z/qZ.
+- **Not found (apparently new):**
+  - the θ-family and a dimension or a.c. transition at H(θ) = log 3;
+  - a Hochman/Shmerkin-type theorem for 3-adic self-similar measures with unit multipliers;
+  - Tao's §6 read as a Shmerkin decomposition;
+  - the §7 drift threshold θ* = 1 − 1/log₂3;
+  - any ×2×3-rigidity link.
+  - "Not found" is only a search result, not proof of novelty.
+
 ## 6. Next steps
 
 1. Read Tao §7 (Erdos1135/Tao/Renewal, Fourier) for every use of θ = ½: the per-letter law, the renewal density, the white-point density.

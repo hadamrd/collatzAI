@@ -1590,3 +1590,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The only tight θ-dependent constant found is the renewal centring margin 4/5 − log₂9/E[b] = 0.0075 at θ = ½ (E[b] = 4).
   - With the split constants 4/5 and 9/10 retuned, §7 needs only negative drift, θ > θ* = 0.369. That is below θ₁ = 0.391, so the binding threshold for a.c. would be the entropy threshold.
   - Conjecture (SPECULATION): sharp transition, μ_θ ≪ Haar iff θ > θ₁.
+- **Literature check (SOURCED via search agent; see adelic_view.md §5b).**
+  - The stationary-measure view is Tao's own (Remark 1.13). The S-adic/skew-product framing appears in Petojević–Tamura (Nov 2026). Hare–Vávra treat p-adic self-similar measures only with p-power multipliers.
+  - Not found: the θ-family transition at H = log 3, a p-adic Hochman/Shmerkin theorem with unit multipliers, §6 as a Shmerkin split, the §7 drift threshold.
