@@ -575,3 +575,14 @@ Predictions were recorded in QUEUE.md before the runs (e101, j = 4, 40 iteration
   - At θ = 0.7 they drift down toward it (4.45 → 4.32 vs 3.57). At θ = 0.6 they also drift down (2.66 → 2.49 vs 1.78). At θ = 0.8 they are close (9.6 → 9.26 vs 9.0). At θ = 0.9 the factor moved from 42.3 to 33.8, below 40.1.
   - **Downgraded:** "ρ_j − 1 ≍ A₂^{2j}" is now only a rough description, correct to within about 20% in the factor for j ≤ 4. The geometric decay of ρ_j − 1 itself (factor ≫ 1 for θ > ½) is robust.
   - The 40-iteration runs may not be fully converged: the best ρ̂ came at the last iteration for θ = 0.7. That would bias ρ₄ *upward*, i.e. factors downward. So the θ = 0.9 miss could partly be an artefact. A rerun with 80 iterations would decide (queued as item 30).
+
+### 9.4e Rigorous j = 4 certificates and convergence check (queue items 27, 30)
+
+- **Directed rounding.** `e101` with `E101_RIG=num/den` (`bin/e101r_supersol.exe`, gcc `-frounding-math`) recomputes 𝓛h with upward rounding:
+  - upper bounds on θ, 1 − θ and θ^L, and a downward-rounded lower bound on 1 − θ^L;
+  - all terms positive, so upward rounding of products and sums gives an upper bound on 𝓛h.
+  - At j = 3 it reproduces the exact big-integer ρ for 4/5 (1.000189019154).
+- **Results (CAP, computer-assisted proof):**
+  - **dim₂ μ_{4/5} ≥ 0.99998141** (ρ_up = 1.000020418128);
+  - **dim₂ μ_{9/10} ≥ 0.99999995** (ρ_up = 1.000000054546).
+- **Convergence (item 30).** ρ̂ is identical at 40 and at 80 iterations for θ = 0.8 and 0.9. So the θ = 0.9 factor 33.8 (§9.4d) is **not** an under-iteration artefact. The partial miss of the A₂^{2j} description stands.
