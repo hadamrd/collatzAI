@@ -1,39 +1,30 @@
-# Question: a 3-adic inverse theorem for entropy, and dimension of a 3-adic self-similar family (DRAFT, not sent)
+# Dimension of a 3-adic self-similar family with rotations (DRAFT, not sent)
 
-Labels: LEAN = machine-checked (Lean 4, standard axioms); PROVED = paper proof; sketch = written but unchecked;
-VERIFIED = numerics; CONJ = conjecture.
+**Question.** Is the following known, or is the argument below correct?
 
-**Setup.** On Z₃ consider the maps φ_a(y) = 2^{−a}(3y+1), a = 1, 2, …, chosen with probability (1−θ)θ^{a−1}, 0 < θ < 1.
-- Each map is a contraction by |3|₃ = 1/3 composed with multiplication by the unit 2^{−a}: a 3-adic "rotation".
-- The stationary measure μ_θ is, at θ = ½, the law of Tao's Syrac random variable from his 2019 Collatz paper (Remark 1.13 there).
-- The letter entropy is H(θ). The threshold H(θ₁) = log 3 gives θ₁ ≈ 0.3909.
+> Let μ_θ be the stationary measure on Z₃ of the IFS φ_a(y) = 2^{−a}(3y+1), a ≥ 1, with weights (1−θ)θ^{a−1}. Then for every θ ∈ (0,1),
+> lim_n H(μ_θ mod 3^n)/(n log 3) = min(1, H(θ)/log 3),
+> where H(θ) is the entropy of the letter distribution.
 
-**What we have.**
-- *Separation* (LEAN): distinct words of equal length k give distinct offsets F(w), and |F(w) − F(w')|₃ > 3^{−k}2^{−(S+S')}, where S is the letter sum.
-  - This holds for every word, by the product formula. Since the maps do not depend on θ, it excludes Pisot-type coincidences for all θ at once.
-- *Rotation invariance* (LEAN): multiplication by a unit preserves Σ_z φ(ν mod 3^n (z)) at every scale n, for every φ. In particular it preserves Shannon entropy.
-- *Upper bound* (PROVED, core in LEAN): H(μ_θ mod 3^n) ≤ nH(θ). Hence μ_θ is singular for θ < θ₁.
-- *Numerics* (VERIFIED, n ≤ 13): the entropy increments of μ_θ mod 3^n approach min(H, log 3). For example 0.626 vs H = 0.6255 at θ = 0.2, and 0.868 vs 0.873 at θ = 0.3 (Aitken limits).
+This is entropy dimension. Exact dimensionality and Hausdorff dimension are a separate question (cf. Feng–Hu in R), and we do not address them.
 
-**Conjectures.**
-- (D) dim μ_θ = min(1, H(θ)/log 3), as entropy dimension.
-- (A) μ_θ ≪ Haar ⇔ θ > θ₁. At θ = ½ this is a corollary of Tao's fine-scale mixing (Prop 1.14).
+This work was done with AI assistance; the Lean statements are checked, the paper sketches are not.
 
-**Proposed route to (D)** (sketch): Hochman's argument (Annals 2014, Thm 1.3 ⇒ Cor 1.2), with:
-- the decomposition μ = Σ_s q_s ν_s * (3^k 2^{−s})_*μ, obtained by conditioning on the letter sum to freeze the rotation;
-- exact ball nesting, which makes uniform entropy dimension and the boundary lemma exact;
-- the inverse theorem replaced by the following.
+**Context.**
+- Each map contracts by |3|₃ = 1/3 and then rotates by the unit 2^{−a}.
+- At θ = ½, μ_θ is the law of Tao's Syrac variable (Collatz paper 2019, Remark 1.13). There it is absolutely continuous: this follows from Tao's Prop 1.14 and is formalized in Lean by N. El Jaouhari (github.com/neljaouh/uniform-syracuse-atoms-lean), whose build we replayed with leanchecker.
+- H(θ₁) = log 3 at θ₁ ≈ 0.391. Below θ₁, μ_θ is singular.
 
-**Precise question.** Is the following known, or routine?
+**Argument** (Hochman, Annals 2014, Thm 1.3 ⇒ Cor 1.2, adapted):
+1. *Separation* (Lean). Distinct words w, w′ of length k satisfy |F(w) − F(w′)|₃ > 3^{−k}2^{−(S+S′)}, by the product formula. This holds for every θ, so there are no Pisot-type coincidences.
+2. *Rotation invariance* (Lean). Multiplying by a unit preserves every multiscale entropy.
+3. *Decomposition.* Condition on the letter sum S to freeze the rotation: μ = Σ_s q_s ν_s ∗ (3^k 2^{−s})_∗μ. Exact ball nesting gives superadditivity and uniform entropy dimension, with no boundary lemma.
+4. *Inverse theorem*, replacing Hochman §4. In Z₃ carries run coarse → fine, so conditioning on both prefixes makes each m-digit window an exact convolution in Z/3^m. The equality case of H(p∗q) = H(p) in Z/3^m (the asymmetric form of Tao 2010, Thm 1.11(i)) is: p is invariant under some 3^i Z/3^m and q lies in one of its cosets. Compactness at fixed m then gives, for τ with window entropies ≤ (α+ε)m log 3 at most scales (α < 1):
+   H(ν∗τ, [k₀,N)) − H(τ, [k₀,N)) ≥ c(α,ζ,m)·[H(ν, [k₀,N)) − ζ(N−k₀)/2 − m log 3].
+5. Hochman's contradiction then goes through.
 
-> For measures τ, ν on Z₃ (equivalently on Z/3^N, uniformly in N): fix α < 1 and m. Suppose that at most scales k, most components of τ on cosets of 3^k Z₃ have entropy ≤ (α+ε)m log 3 over the next m digits. Then H(ν*τ, [k₀,N)) ≥ H(τ, [k₀,N)) + δ·H(ν, [k₀,N)) − o(N), with δ = δ(α, ε, m) > 0.
+**Numerics.** Entropy increments of μ_θ mod 3^n (n ≤ 13) approach min(H, log 3).
 
-Our sketch of a proof:
-- Carries in Z₃ run from coarse to fine. So conditioning on both summands' prefixes reduces each m-digit window to an exact convolution in Z/3^m.
-- The equality case of H(p*q) = H(p) in Z/3^m is "p invariant under 3^i Z/3^m and q in one coset".
-- A compactness argument at fixed m gives the quantitative version.
-- Averaging over window offsets finishes the proof.
+**Literature.** We found nothing covering unit multipliers. Lindenstrauss–Meiri–Peres is qualitative; Hare–Vávra treat ±p^k; Rapaport–Varjú work in function fields; Tao 2010 has only symmetric-doubling inverse theorems.
 
-This would replace Hochman's §4 (Berry–Esseen) entirely. We found no statement of this in the literature: Lindenstrauss–Meiri–Peres 1999 give only qualitative and monotonicity results, Hare–Vávra treat only multipliers ±p^k, and Rapaport–Varjú work in function fields.
-
-We would be grateful to know whether this is standard, and whether (D) for this family is already known.
+**Details.** paper/hochman_3adic.md, Lean files in experiments/lean/ (Separation.lean, RotationInvariance.lean), at github.com/hadamrd/collatzAI.

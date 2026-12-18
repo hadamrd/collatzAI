@@ -1642,3 +1642,26 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Estimate: (D) is "one gap"** (row 7 write-up). (D) is stated for entropy dimension.
 - Drafted `paper/expert_question_draft.md` (not sent).
 - Note: the reading agent assumed |r|₃ = 1 and called units the "main obstacle". That is wrong: |3·2^{−a}|₃ = 1/3, so τ is a scaled, rotated copy and 1b handles the rotation.
+
+## 2026-12-18 (night) — Row 7 and row 9 written out in full; Tao 2010 checked; expert note revised
+
+- **Tao 2010 (SOURCED, arXiv 0906.4387 v5, read via agent with quotes).**
+  - Thm 1.11(i) is the *symmetric* equality case: σ[X] = 1 iff X is uniform on a coset of a subgroup. The proof goes through X1+X2 ⊥ X2.
+  - The asymmetric case we need follows from the same argument plus (81), but is not stated.
+  - All of his inverse theorems (1.11(ii)–(iii), 3.1 entropic BSG) need small symmetric doubling or small Ruzsa distance. They do not cover H(X+Y) − H(X) small with H(Y) ≪ H(X).
+  - So: cite Tao for the equality argument. The stability step is ours.
+- **Claim 2′ (row 7): PROVED (paper)**, `paper/hochman_3adic.md` Step 2′. Not expert-checked.
+  - It is an affine bound: Δ ≥ c₁[H(Y) − (ζ/2)(N−k₀) − m log 3].
+  - ε₀ = min((1−α)/2, ζ/(8 log 3)) is independent of m, so there is no circularity with m₀(ε).
+  - The "most scales" bookkeeping is additive: the (U) exceptions and the Markov exceptions are each bounded by log 3. Nothing is intersected over infinitely many scales.
+- **Rows 3, 4, 9: PROVED (paper)**, Step 5.
+  - Fekete gives H_n ≤ αn log 3 exactly.
+  - Every component's window entropy is ≥ H_m(μ) pointwise, which makes uniform entropy dimension two Markov steps.
+  - The contradiction is H − α log 3 ≤ (ζ/2)(q−1) < ζq.
+  - ⇒ **(D) for entropy dimension, for all θ ∈ (0,1)**, conditional on an unrefereed ~2-page argument.
+  - Not addressed: exact or Hausdorff dimension, and (A).
+- **e89 (VERIFIED):**
+  - (I) the alignment inequality holds in all 200 random pairs on Z/3^6 (m = 2), with a smallest margin of +0.24;
+  - (B1) the equality case matches the subgroup structure in all 2000 pairs on Z/27.
+- **Expert note revised** per reviewer #5: question first, AI disclosure, El Jaouhari credited on the θ = ½ line, entropy-dimension caveat (Feng–Hu), repo link, ~2/3 length. **Not sent**; it needs the user's OK and choice of recipient.
+- Next: formalize B1 (the finite-group equality case) in Lean, under the cap. Still not starting the Tao route for (A).
