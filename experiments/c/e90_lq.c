@@ -45,7 +45,7 @@ static void report(int n, double p, const float *g, uint64_t len, int nq, const 
     printf("n=%2d mass=%.9f H=%.6f sdI=%.6f", n, tot, m1, sqrt(fmax(0, m2 - m1 * m1)));
     for (int j = 0; j < nq; j++) {
         double D = n * (qs[j] - 1) * log(p) + log(S[j]);
-        printf(" | q=%.3f D=%.6f d=%.6f", qs[j], D, D - prevD[j]);
+        printf(" | q=%.3f D=%.10f d=%.10f", qs[j], D, D - prevD[j]);
         prevD[j] = D;
     }
     printf("\n");

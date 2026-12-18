@@ -91,3 +91,38 @@ VERIFIED: exact law mod 3^n, n ≤ 14, numpy FFT, float32 law (noise floor ≈ 1
 - Tao as written gives exactly {½}.
 - Plausible extensions: (R-a) only where exponential Fourier decay holds, which looks like θ ≳ 0.8 numerically; (R-b) via L² flattening of the gated head (θ > θ₁, a hard new input).
 - Neither is proved.
+- See also lq_3adic.md §9:
+  - the exact L² recursion Q_n = A₂Q_{n−1} + R_n shows that μ_{1/2} has *no* L² density (Q_n ≈ 0.466n);
+  - a pair-transfer-operator certificate gives rigorous lower bounds on dim₂.
+
+## Kittle "detail" method (queue item 13) — SOURCED (agent read arXiv 2103.12684v3, 2409.18936v4) + INFERENCE
+
+**Sources (SOURCED, quotes checked by the agent):**
+- **Detail** is s_r(μ) = r²·‖μ ∗ ∂_yη_y|_{y=r²}‖₁, where η_y is a Gaussian.
+- Detail does not increase under convolution (Prop 2.2).
+- A product bound s_r(μ₁ ∗ ⋯ ∗ μ_n) ≤ C^{n−1}α₁⋯α_n holds over windows of scales (Thm 1.19).
+- s_r(μ) < (log r^{−1})^{−β} with β > 1 implies a.c. (Lemma 1.18).
+- **Kittle Thm 1.13** (uniform contraction and rotation): a.c. if (d log M − h)(log M)² < (1/27)(log M − log λ^{−1})³λ². Here M is the *splitting rate*, the lim sup of Δ_k^{−1/k}.
+- **Kittle–Kogler Thm 1.4:** a.c. if h/|χ| > C·max(1, log(S/h))², where C is large and not explicit.
+
+**Z₃ transfer table (INFERENCE):**
+
+| ingredient | Z₃ status |
+|---|---|
+| detail s_n(μ) := ‖μ ∗ (m_n − m_{n−1})‖₁ (m_n = Haar on 3ⁿZ₃) | exact. D_n ∗ D_n = D_n and D_n ∗ D_k = 0 for n ≠ k; s_n = E[TV(children law, uniform)] |
+| no increase under convolution | exact |
+| Σ s_n < ∞ ⇒ a.c. | exact (μ ∗ m_n is L¹-Cauchy) |
+| product bound | exact and *stronger*: same level, no window, no constant |
+| detail from entropy (Pinsker) | routine |
+| scaling | exact (×3 shifts levels, units preserve balls, no λ² loss) |
+| pieces as *independent* convolution factors | **GAP**: the rotations 2^{−a} are random, so μ_θ is not a convolution of independent block pieces (same gap as lq_3adic.md §9.1 (M1)) |
+| well-mixing / spectral gap | **GAP**: on the shell of conductor 3ⁿ, the coefficient (1−θ)ω̄/(1−θω̄) → 1 in modulus, so there is no uniform gap |
+| finite splitting rate M | **GAP**: \|2^{−a} − 2^{−a′}\|₃ = 3^{−1−v₃(a−a′)}, so Δ₁ = 0 and M = ∞. Truncation gives only a height bound, log M ≲ A log 2 |
+
+**Verdict (INFERENCE):**
+- The detail *calculus* transfers to Z₃ cleanly, and in places better than on ℝ.
+- But the Kittle-type threshold has the form "h within a cubic margin of log M", not "h > log 3".
+- With M infinite, or of height size after truncation, the condition fails for **every** θ.
+- To compete it would need a 3-adic Garsia-type input (k-step separation ≈ e^{−hk}) and a mixing fix.
+- **Not a route to (A) as it stands.**
+- Useful by-product: a numerical a.c. diagnostic, the summability of s_n(μ_θ) (queue item 20).

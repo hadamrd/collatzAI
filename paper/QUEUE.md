@@ -35,14 +35,24 @@
 8. [ ] **Multifractal spectrum check.** From μ mod 3^17, histogram the local exponents −log μ(y)/(n log 3) and compare with the Legendre transform of τ(q) = −log₃ Σ p^q (conjectural f(α)). θ = 0.2, 0.3, 0.5.
 9. [x] RESULT: consistent. The rigorous bound D_n ≤ min(0, n g) holds, and the increments approach the prediction from below, slowly near q₀ (lq_3adic.md §7). **q < 1 side.** Run the L^q increments for q ∈ {0.3, 0.5, 0.8}, where the formula predicts g = min(0, (q−1) log 3 + log Σ p^q) with the sign conventions flipped. Check whether the formula also holds there; it is not claimed.
 10. [ ] **Overlap control 2.** A rotation-family control with an exact overlap, e.g. a duplicated letter or two letters with 2^{−a} ≡ 2^{−a′} mod 3^N periodically, compared with the predicted merged-alphabet τ.
-11. [ ] **θ = 0.42 crossover.** Is the crossover scale ~ 1/(H − log 3)²? Fit across θ ∈ {0.40, 0.41, 0.42, 0.45} at q = 1.05 using β_n trends.
+11. [x] RESULT: near θ₁ the deficit decays like n^{−1/2}, and the crossover scale n* ≈ σ²/(H−log 3)² (12 at ½, 170 at 0.42, 1750 at 0.40) orders the β trends. So N = 17 cannot test θ ∈ (θ₁, 0.44). lq_3adic.md §8. **θ = 0.42 crossover.** Is the crossover scale ~ 1/(H − log 3)²? Fit across θ ∈ {0.40, 0.41, 0.42, 0.45} at q = 1.05 using β_n trends.
 
 ## D. Theory pushes
 
-12. [ ] **(A) for θ < ½ via the L^q route.** If dim_q μ = 1 for all q < q*(θ) and some q > 1, does μ ∈ L^q follow? (No: dim_q = 1 does not imply L^q density.) Record exactly what is missing; compare with Shmerkin §9 (a.c. via Fourier) and Kittle's "detail".
-13. [ ] **Kittle "detail" survey** (agent). Ingredient table for Z₃.
+12. [x] RESULT: exact L² recursion Q_n = A₂Q_{n−1} + R_n (VERIFIED to 1e−9). μ_{1/2} has no L² density (Q_n ≈ 0.466n). Rate A₂ for θ > ½. Pair transfer operator plus a finite-digit certificate gives rigorous bounds dim₂ ≥ 0.99983 (θ = 0.8), 0.982 (0.6), 0.912 (0.5), 0.738 (0.4). lq_3adic.md §9. **(A) for θ < ½ via the L^q route.** If dim_q μ = 1 for all q < q*(θ) and some q > 1, does μ ∈ L^q follow? (No: dim_q = 1 does not imply L^q density.) Record exactly what is missing; compare with Shmerkin §9 (a.c. via Fourier) and Kittle's "detail".
+13. [x] RESULT: the detail calculus transfers to Z₃ exactly, but the threshold is "h ≈ log M" with M = ∞, so it fails for every θ. Gaps: no independent pieces (random rotations), no mixing gap. ac_tao_route.md. **Kittle "detail" survey** (agent). Ingredient table for Z₃.
 14. [x] RESULT: an update table was added to phase_diagram.md. **Phase diagram update.** Add (D), exact dimension, L^q status and the R4 interval to phase_diagram.md and adelic_view.md §0.
 15. [x] RESULT: no fatal issue. Fixed the prose ≢→≡ in 1a, ε₁ := (ε/2)⁴, the (1−ε_k) and k ≥ k₀ notes, and marked stale text. **Self-audit of Step 2′ and Step 5 by a fresh agent.** Give it the file only, no conclusions, and ask it to find errors. Record its findings and fix or rebut each one.
 16. [x] RESULT: no fatal issue. Added the indicator, the exact identity, the Hausdorff upper bound, the injectivity chain and the H_m diagnostic. **Self-audit of exact_dim_3adic.md** by a fresh agent, same protocol.
+
+## E. New items (added 2026-12-18 night, from items 11–13)
+
+17. [ ] **e98 in C at j = 4 (and j = 5 if feasible).** Trend of ρ_j − 1 vs j for θ ∈ {0.5, 0.6, 0.7, 0.8} and ρ_j vs A₂ for θ ∈ {0.3, 0.4}. Does ρ_j → 1 (θ > ½) or A₂ (θ < ½)? Capped; one job.
+18. [ ] **Interval-arithmetic e98 certificate.** Rational or outward-rounded check of 𝓛h ≤ ρh for the j = 3 certificates, so that the dim₂ lower bounds become fully rigorous.
+19. [ ] **Lean: pair recursion core.** Core-Lean statement of the division step: 2^{−b}(3z+1) − α2^{−b′}(3z′+1) ≡ β (mod 3^m) ⟺ [3 ∣ β − 2^{−b} + α2^{−b′}] ∧ z − α2^{b−b′}z′ ≡ 2^b(β − 2^{−b} + α2^{−b′})/3 (mod 3^{m−1}), written in ℤ with explicit inverses.
+20. [ ] **Detail sequence s_n(μ_θ) numerics.** s_n = E_C TV(children, uniform) from the exact law. Is it summable for θ ≥ ½? Compare with Q_n.
+21. [ ] **θ = ½, R_n → 0.466: prove lim inf R_n > 0.** That would rigorously give "no L² density at θ = ½". R_n is an off-diagonal collision density. A lower bound might follow from the diagonal-like pairs (a, a+2) alone.
+22. [ ] **q = 3, 4 rate anomaly at θ = 0.6** (0.781 and 0.835 vs A₂ = 0.75). Identify the slow mode: test the candidate three-point patterns.
+23. [ ] **Theory: ρ_j → 1?** Think about why the sup-coarse-graining loss shrinks about 10× per digit. A proof would give dim₂ = 1 for θ > ½, i.e. the L^q conjecture at q = 2.
 
 ## Done

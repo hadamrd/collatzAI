@@ -1748,3 +1748,13 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - **R2 now reduces to the Z/3^m inverse theorem (the §5 bypass sketch).**
 - **q < 1 (item 9, VERIFIED):** consistent with dim_q = min(1, τ/(q−1)). The rigorous bound D_n ≤ min(0, n g) holds, and convergence is slow near q₀.
 - **Phase diagram (item 14):** added an update table covering (D), exact dimension, L^q status, the R4 verdict and the e92 hint.
+
+## 2026-12-18 (night, cont.) — items 11, 12, 13
+
+- **Crossover (item 11, VERIFIED + INFERENCE).** Near θ₁ the L^{1.1} increment, and the entropy-increment deficit, decay like n^{−1/2}. The crossover n* ≈ σ²/(H−log 3)² orders the observed β trends. N = 17 cannot resolve θ ∈ (θ₁, 0.44). lq_3adic.md §8.
+- **Exact L² recursion (item 12, PROVED paper + VERIFIED e97 to 1e−9).** Q_n = A₂Q_{n−1} + R_n.
+  - μ_{1/2} has no L² density: Q_n ≈ 0.466n. This explains the earlier +0.47 per level.
+  - For θ > ½, L² density ⟺ sup R_n < ∞. The convergence rate is A₂ (e96).
+- **Pair transfer operator + certificate (item 12, PROVED reduction, VERIFIED float64).** K_m = 𝓛^m 1. A finite-digit supersolution gives rigorous dim₂ lower bounds: 0.99983 (θ = 0.8), 0.982 (0.6), 0.912 (0.5), 0.738 (0.4, vs the upper bound 0.771). These beat brute force at N = 17. Positive certificates can never reach 1 (Haar invariance), so ρ_j → 1? is a theory question. lq_3adic.md §9.
+- **Kittle detail (item 13, SOURCED + INFERENCE).** The calculus transfers exactly to Z₃, but the threshold is "h ≈ log M" with M = ∞. Not a route. ac_tao_route.md.
+- Queue extended with items 17–23.

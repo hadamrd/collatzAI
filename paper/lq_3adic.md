@@ -221,3 +221,101 @@ SOURCED (Shmerkin, quoted via agent):
 - θ = 0.3: the same pattern.
 - θ = ½: all q < 1 give d_17 ≈ −0.001, heading to 0.
 - The increments approach the predictions from below, monotonically. They are slowest near q₀ (the phase transition) and at small q. No disagreement.
+
+## 8. Crossover near θ₁ (queue item 11) — VERIFIED numerics + INFERENCE
+
+Data: `experiments/data/e95_cross_t040.txt`, `e95_cross_t041.txt` (N = 17); θ = 0.42, 0.45, 0.5 from e90.
+
+**Decay exponents.** β_n is the local exponent of d_n(q = 1.1) ~ n^{−β_n}.
+
+| θ | H − log 3 | n* := σ²/(H−log 3)² | β_n, n = 9 → 17 |
+|---|---|---|---|
+| 0.40 | 0.023 | ≈ 1750 | 0.56 → 0.51 (falling) |
+| 0.41 | 0.049 | ≈ 400 | 0.61 → 0.59 (flat) |
+| 0.42 | 0.074 | ≈ 170 | 0.67 → 0.68 (flat) |
+| 0.45 | 0.153 | ≈ 41 | 0.88 → 1.02 (rising) |
+| 0.50 | 0.288 | ≈ 12 | 1.36 → 1.87 (rising fast) |
+
+Here σ² = Var(−log p_a) = (log θ)² θ/(1−θ)².
+
+**Caveat.** At θ = 0.40, q = 1.1 already lies above q* (g = 0.0020 > 0). So there d_n tends to 0.0020, not 0. But d_17 = 0.0093 is still far from that limit.
+
+**Reading (INFERENCE):**
+- d_n(q)/(q−1) ≈ the entropy-increment deficit log 3 − (H_n − H_{n−1}). The q = 1.05 and 1.1 values agree to within 10%.
+- Near θ₁ this deficit decays like A/√n, with A ≈ 0.36σ fairly stable over n ≤ 17. At θ = 0.40, d·√n gives 0.39, 0.37, 0.35.
+- The CLT picture fits this: the information I_n fluctuates on the scale σ√n, while the excess over n log 3 is n(H − log 3). The per-scale overflow therefore stays visible until n ≳ n*, and the √n law should give way to fast decay only after that.
+- n* is about 12 at θ = ½, 41 at 0.45, 170 at 0.42 and 1750 at 0.40. The β trends switch over in that order: rising fast, rising, flat, falling.
+- A naive Gaussian-truncation model (Γ_n = E min(I_n, n log 3), with I_n Gaussian) gets the √n shape when z = (H−log 3)√n/σ ≪ 1, but it is off by a factor of 2.3.
+- That model fails for z ≳ 1, where it even predicts increments above log 3. It is a global model, not a per-cell one, so it is only a heuristic.
+
+**Consequence (INFERENCE):** "θ = 0.42 unresolved" is now explained. At N = 17 ≪ n*, numerics cannot test the L^q conjecture for θ ∈ (θ₁, ≈ 0.44): every quantity there is still in the pre-asymptotic √n regime. This is a limit on falsifiability, not evidence either way.
+
+## 9. The L² route to absolute continuity (queue item 12)
+
+### 9.1 What dim_q = 1 does and does not give
+
+- dim_q μ = 1 for q > 1 only gives D_n = o(n), not a bounded D_n, so it does not give an L^q density. For example, θ = ½ has dim₂ = 1 but D_n ~ log n (§9.3).
+- Shmerkin's a.c. results (Annals 2019, §9) use a convolution factorization μ = ν₁ ∗ ν₂, with one factor of full L^q-dimension and the other with power Fourier decay.
+- μ_θ has no such factorization. Y = Σ 3^i 2^{−S_i} is a sum of block pieces multiplied by the random unit 2^{−S_{kb}}, which couples the blocks. The Kittle agent finds the same gap (ac_tao_route.md, Kittle section).
+- **Missing ingredient (M1):** a "random-rotation convolution" version of Shmerkin §9.
+
+### 9.2 Plancherel criterion (PROVED, trivial)
+
+3^N‖μ_N‖₂² = Σ_{ξ mod 3^N} |μ̂(ξ)|² = 1 + Σ_{n≤N} E_n, where E_n is the energy on the 2·3^{n−1} characters of conductor 3^n.
+
+- So μ ∈ L² ⟺ Σ E_n < ∞.
+- If the maximum on shell n decays like e^{−cn} with c > (log 3)/2 ≈ 0.549, this holds.
+- The max criterion is far from necessary. At θ = 0.7 the e92 max rate is only c ≈ 0.36, yet the L² norm converges (e94: d_n halves per level). There the *average* character decays like ((1−θ)/(1+θ))^{n/2}, a rate of 0.87.
+
+### 9.3 Exact L² recursion (PROVED, paper; VERIFIED e97 to 1e−9)
+
+Let Q_n = 3^n Σ_x μ_n(x)². Write Y = φ_a(Z) and Y′ = φ_{a′}(Z′). By the ball identity, when a = a′ we have Y ≡ Y′ mod 3^n ⟺ Z ≡ Z′ mod 3^{n−1}. Hence
+
+  **Q_n = A₂ Q_{n−1} + R_n**, with A₂ = 3Σp_a² = 3(1−θ)/(1+θ),
+
+  R_n = 3^n Σ_{a≠a′, a≡a′ (2)} p_a p_{a′} P(Z ≡ uZ′ + (u−1)/3 mod 3^{n−1}), where u = 2^{a−a′}.
+
+Pairs with a − a′ odd never collide, since 2 ≡ −1 mod 3. Script: `experiments/e97_l2_recursion.py`.
+
+- **For θ > ½ (A₂ < 1):** μ has an L² density ⟺ sup_n R_n < ∞, because Q_n = Σ_k A₂^{n−k} R_k + A₂^n with R_k ≥ 0.
+  - When R converges faster than A₂^n, the approach to the limit is geometric at rate A₂. VERIFIED (e96, N = 15): the ratio d_n/d_{n−1} at q = 2 tends to A₂. At θ = 0.6 it is 0.7473 vs 0.75; at 0.7, 0.5245 vs 0.5294; at 0.8, ≈ 0.33 vs 0.3333.
+  - At θ = 0.7 the limit R_∞ = 0.8202 gives Q_∞ = R_∞/(1−A₂) = 1.743, which matches e^{D_∞} = 1.7429.
+  - For q = 3 and 4 at θ = 0.6 the rate is slower than A₂ (0.781 and 0.835). This is unexplained: possibly multi-point near-diagonal terms.
+- **At θ = ½ (A₂ = 1):** Q_n = Q_{n−1} + R_n with R_n → 0.466 (e97, n ≤ 9). So Q_n grows linearly and **μ_{1/2} has no L² density**. This explains the "+0.47 per level" of §2 exactly.
+  - The rigorous form needs only lim inf R_n > 0, which is not yet proved: R_n is the off-diagonal collision density.
+  - Tao-type a.c. at θ = ½, if true, would therefore come with a density outside L², with log-divergent energy (INFERENCE).
+- **For θ < ½:** Q_n ≥ A₂^n → ∞, consistent with (L).
+
+### 9.4 Pair transfer operator and a rigorous dim₂ certificate (PROVED reduction; VERIFIED float64)
+
+Let K_m(α, β) = 3^m P(Z − αZ′ ≡ β mod 3^m) for α ∈ Z₃^× and β ∈ Z₃. The same division-by-3 argument gives a closed positive recursion K_m = 𝓛K_{m−1}, K_0 ≡ 1, with
+
+  (𝓛K)(α,β) = 3 Σ_{b,b′} p_b p_{b′} 1[3 | β − 2^{−b} + α2^{−b′}] · K(α2^{b−b′}, 2^b(β − 2^{−b} + α2^{−b′})/3),
+
+and Q_m = K_m(1, 0).
+
+- (1, 0) is a fixed point of every diagonal branch b = b′, with local weight A₂.
+- The dual 𝓛* is a Markov operator: every branch is full, and the weights /3 sum to 1. So Haar measure is 𝓛*-invariant.
+
+**Certificate.**
+- Suppose h > 0 depends only on (α, β) mod 3^j and 𝓛h ≤ ρh pointwise. This is a finite check: 𝓛h(y) depends only on y mod 3^{j+1}, and the letters group *exactly* by b mod 2·3^j, so the infinite alphabet needs no truncation.
+- Then K_m ≤ ρ^m h / min h, hence **dim₂ μ_θ ≥ 1 − log ρ / log 3**.
+- Script: `experiments/e98_supersol.py`. It runs the monotone iteration h ← max(1, max_children 𝓛h), then ρ̂ = max over cells of (max_children 𝓛h)/h.
+
+At j = 3, with 250 iterations, each run taking seconds:
+
+| θ | ρ̂ (j = 3) | dim₂ ≥ (certificate) | dim₂ ≥ from (U), N = 17 | conjectured dim₂ |
+|---|---|---|---|---|
+| 0.4 | 1.33359 | 0.7380 | — | 0.7712 (= rigorous upper bound from (L)) |
+| 0.5 | 1.10199 | 0.9116 | ≈ 0.88 | 1 |
+| 0.6 | 1.02041 | 0.9816 | ≈ 0.95 | 1 |
+| 0.8 | 1.000189 | **0.99983** | 0.976 | 1 |
+
+At j = 2, θ = 0.8 gives ρ̂ = 1.0018, so ρ_j − 1 shrinks about 10× per digit there.
+
+**Status:**
+- The certificate is a proof modulo float64 rounding. It is not interval arithmetic yet, but the margins are about 10⁶× the rounding error.
+- It already beats brute force at N = 17.
+- **Limit:** ρ_j ≥ 1 for every j. Haar invariance of 𝓛* gives ∫ max_child 𝓛h ≥ ∫ 𝓛h = ∫ h. So a finite-digit *positive* certificate can never prove a bounded L² density. That needs cancellation, i.e. a spectral gap.
+- **Open theory question:** does ρ_j → 1 for θ > ½, and ρ_j → A₂ for θ < ½? Either would prove the L^q conjecture at q = 2 (dim₂ = min(1, τ(2))) for that range.
+- **Try to break it:** at θ = 0.4 the certificate (0.738) sits below the rigorous upper bound 0.771. So it does not contradict (L). This is a sanity check that passed.
