@@ -320,6 +320,42 @@ At j = 2, θ = 0.8 gives ρ̂ = 1.0018, so ρ_j − 1 shrinks about 10× per dig
 - **Open theory question:** does ρ_j → 1 for θ > ½, and ρ_j → A₂ for θ < ½? Either would prove the L^q conjecture at q = 2 (dim₂ = min(1, τ(2))) for that range.
 - **Try to break it:** at θ = 0.4 the certificate (0.738) sits below the rigorous upper bound 0.771. So it does not contradict (L). This is a sanity check that passed.
 
+### 9.5 Endpoint theorem: no L^q density at or beyond q* (PROVED, paper; queue item 21)
+
+**Theorem.** Let q > 1 and A_q := 3^{q−1} Σ_a p_a^q (so A_q = e^{g_raw(q)}). If A_q ≥ 1, then μ_θ has no density in L^q(Haar).
+
+- A_q ≥ 1 ⟺ q ≥ q*(θ).
+- In particular **μ_{1/2} has no L² density** (A₂ = 3(1−θ)/(1+θ) = 1 at θ = ½), and μ_θ ∉ L^{q*(θ)} at the endpoint itself.
+
+**Proof.**
+1. **Notation.** Let f_n be the scale-n density of μ (so f_n = 3^n μ(cell)) and f_{a,n} the scale-n density of (φ_a)_*μ.
+   - Linearity gives f_n = Σ_a p_a f_{a,n}.
+   - The ball identity φ_a(B_{n−1}(y)) = B_n(φ_a y) gives f_{a,n} = 3·f_{n−1}∘φ_a^{−1} on the ball φ_a(Z₃), of Haar measure 1/3, and 0 elsewhere.
+   - Hence ∫ f_{a,n}^q = 3^{q−1} ∫ f_{n−1}^q.
+2. **The recursion.** With Q_n := ∫ f_n^q, this gives
+
+   Q_n = A_q Q_{n−1} + E_n,  E_n := ∫ [(Σ_a p_a f_{a,n})^q − Σ_a (p_a f_{a,n})^q] ≥ 0,
+
+   by superadditivity of x^q (LEAN `add_pow_ge`, integer case).
+3. **The case A_q > 1.** Then Q_n ≥ A_q^n → ∞, so there is no L^q density.
+4. **The case A_q = 1.** Suppose μ = f·Haar with f ∈ L^q.
+   - f_n = E[f | level n], so Q_n ↑ ∫ f^q < ∞, and therefore Σ_n E_n < ∞, so E_n → 0.
+   - F_a := 3 f∘φ_a^{−1}·1_{φ_a(Z₃)} ∈ L^q is the density of (φ_a)_*μ, and f_{a,n} = E[F_a | level n] → F_a a.e. (martingale convergence).
+5. **Disjoint supports.** Fix a finite set of letters A and put G_n := (Σ_{a∈A} p_a f_{a,n})^q − Σ_{a∈A} (p_a f_{a,n})^q.
+   - Then 0 ≤ G_n ≤ the integrand of E_n pointwise, since (X+Y)^q ≥ X^q + Y^q and Y^q ≥ Σ_{a∉A} (p_a f_{a,n})^q.
+   - Fatou gives ∫ G_∞ ≤ lim inf E_n = 0, so G_∞ = 0 a.e.
+   - The equality case of strict superadditivity (q > 1) says at most one p_a F_a(y) is nonzero. Hence F_a F_{a′} = 0 a.e. for all a ≠ a′.
+6. **Contradiction.** For every odd a, φ_a(Z₃) = 2^{−a}(1+3Z₃) = 2 + 3Z₃, one fixed ball of Haar measure 1/3.
+   - The sets {F_a > 0} = φ_a({f > 0}) are pairwise a.e.-disjoint subsets of that ball.
+   - Each has Haar measure Haar({f > 0})/3, since φ_a scales Haar by |3|₃ = 1/3.
+   - There are infinitely many odd a (all p_a > 0), so Haar({f > 0}) = 0. This contradicts ∫ f = 1. ∎
+
+**Remarks:**
+- **What the proof uses.** It uses the infinite alphabet, or at least more than three letters per parity class. For the Bernoulli-convolution analogue at the endpoint λ = ½ the images are disjoint and the density *is* in L², so the infinitely-many-maps-per-ball structure is essential.
+- **Consistency with numerics.** At θ = ½ the theorem matches Q_n ≈ 0.466n (§9.3) and the dim₂ certificate (0.9116 < 1 is not contradicted, since dim₂ = 1 is still conjectured there).
+- **Consequence for (A).** Tao's Prop 1.14 gives μ_{1/2} ≪ Haar (LOG.md, "Tao's Prop 1.14 already implies μ ≪ Haar at θ = ½"; SOURCED + PROVED short). Combined with this theorem, **the density of μ_{1/2} is in L¹ but not in L²**, and the energy diverges like 0.466n (numerics). More generally, an L^q density for θ ∈ (θ₁, 1) can only exist for q < q*(θ). The conjecture says it does: "dim_q = 1 for q < q*" is the dimension-level shadow of that.
+- **Try to break it.** For θ > ½ and q = 2 we have A₂ < 1, the theorem says nothing, and the numerics show a bounded L² norm. For θ = 0.7 and q = 3 we have A₃ = 9Σp³ = 0.37 < 1, and the norm is again bounded numerically. No conflict found.
+
 ## 10. Multifractal spectrum (queue item 8) — VERIFIED numerics, low information
 
 Script: `experiments/e99_multifractal.py`. Exact law mod 3^14 for θ = 0.2, 0.3, 0.5.

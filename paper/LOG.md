@@ -1764,3 +1764,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Route: two-term rearrangement, Chebyshev cross lemma, weighted power mean, exchange of sums. Axioms: propext, Quot.sound. Non-vacuity: 32 ≤ 40.
 - **Multifractal (item 8):** consistent, with low information. Lattice artefacts and the finite-N shift dominate, and the test is redundant with the L^q increments (lq_3adic.md §10).
 - **Generator universality (item 10, VERIFIED N = 14):** φ_a = g^{−a}(3y+1) for g ∈ {2, 4, 5, 7, 8, 10, 28, −2, 1/2} all converge toward the same g(q). The Collatz g = 2 is uniquely slow (θ = 0.3, q = 2: excess 0.012 vs ≤ 0.0004). Height, mod-3 and fixed-point explanations were falsified. Item 24 added (lq_3adic.md §11).
+- **Endpoint theorem (item 21, PROVED paper, lq_3adic.md §9.5).** For q > 1 with A_q = 3^{q−1}Σp_a^q ≥ 1 (i.e. q ≥ q*(θ)), μ_θ has no L^q density.
+  - Proof: Q_n = A_q Q_{n−1} + E_n. At A_q = 1, an L^q density forces Σ E_n < ∞. Martingale convergence plus Fatou then make the image densities F_a pairwise disjoint, but infinitely many odd a map into the same ball 2 + 3Z₃, each image of measure Haar(supp f)/3. Contradiction.
+  - With Tao's Prop 1.14 (μ_{1/2} ≪ Haar): **the density of μ_{1/2} is in L¹ \ L²**.
+  - The Bernoulli-convolution analogue fails at λ = ½ (disjoint images, uniform density), so the infinitely-many-maps-per-ball structure is essential.
