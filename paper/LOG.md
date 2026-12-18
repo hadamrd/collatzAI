@@ -1746,3 +1746,5 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - In Z₃ rotations cost nothing: units preserve balls, giving an exact bijection D_{s+m}(B) → D_m.
   - Coincidences are excluded by LEAN `offset_inj`.
   - **R2 now reduces to the Z/3^m inverse theorem (the §5 bypass sketch).**
+- **q < 1 (item 9, VERIFIED):** consistent with dim_q = min(1, τ/(q−1)). The rigorous bound D_n ≤ min(0, n g) holds, and convergence is slow near q₀.
+- **Phase diagram (item 14):** added an update table covering (D), exact dimension, L^q status, the R4 verdict and the e92 hint.

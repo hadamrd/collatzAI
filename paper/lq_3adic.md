@@ -209,3 +209,15 @@ SOURCED (Shmerkin, quoted via agent):
 - Every ingredient of Shmerkin's L^q-dimension theorem transfers, exactly or routinely, **except** the Z/3^m inverse theorem.
 - For that we have a repaired bypass sketch (§5): BSG, then the Claim 2′ entropy dichotomy, then a median split, then pruning.
 - So **dim_q μ_θ = min(1, τ(q)/(q−1)) for all q > 1 is reduced to writing out and checking §5** (INFERENCE).
+
+## 7. q < 1 side (queue item 9) — VERIFIED numerics, N ≤ 17, data `experiments/data/e93_*.txt`
+
+**Prediction.** For q < 1 the superadditivity reverses: S_n ≤ (Σp^q)^n, i.e. D_n ≤ min(0, n g_raw(q)) — rigorous, with g_raw(q) = (q−1) log 3 + log Σp^q. The conjecture is lim D_n/n = min(0, g_raw), i.e. again dim_q = min(1, τ/(q−1)).
+- For θ < θ₁ there is a q₀ ∈ (0,1) with dim_q = 1 for q ≤ q₀ (q₀ = 0.396 at θ = 0.2, 0.632 at θ = 0.3), because Σp^q → ∞ as q → 0⁺ (infinite alphabet).
+- For θ > θ₁, dim_q = 1 for all q < 1.
+
+**Data.**
+- θ = 0.2: d_17 vs prediction is −0.0435 vs −0.0429 at q = 0.9, −0.0772 vs −0.0753 at 0.8, and −0.1096 vs −0.0941 at 0.6. At q = 0.2 it is −0.054 vs 0.
+- θ = 0.3: the same pattern.
+- θ = ½: all q < 1 give d_17 ≈ −0.001, heading to 0.
+- The increments approach the predictions from below, monotonically. They are slowest near q₀ (the phase transition) and at small q. No disagreement.

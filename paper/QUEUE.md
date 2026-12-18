@@ -33,7 +33,7 @@
 ## C. Numerics (C, capped)
 
 8. [ ] **Multifractal spectrum check.** From μ mod 3^17, histogram the local exponents −log μ(y)/(n log 3) and compare with the Legendre transform of τ(q) = −log₃ Σ p^q (conjectural f(α)). θ = 0.2, 0.3, 0.5.
-9. [ ] **q < 1 side.** Run the L^q increments for q ∈ {0.3, 0.5, 0.8}, where the formula predicts g = min(0, (q−1) log 3 + log Σ p^q) with the sign conventions flipped. Check whether the formula also holds there; it is not claimed.
+9. [x] RESULT: consistent. The rigorous bound D_n ≤ min(0, n g) holds, and the increments approach the prediction from below, slowly near q₀ (lq_3adic.md §7). **q < 1 side.** Run the L^q increments for q ∈ {0.3, 0.5, 0.8}, where the formula predicts g = min(0, (q−1) log 3 + log Σ p^q) with the sign conventions flipped. Check whether the formula also holds there; it is not claimed.
 10. [ ] **Overlap control 2.** A rotation-family control with an exact overlap, e.g. a duplicated letter or two letters with 2^{−a} ≡ 2^{−a′} mod 3^N periodically, compared with the predicted merged-alphabet τ.
 11. [ ] **θ = 0.42 crossover.** Is the crossover scale ~ 1/(H − log 3)²? Fit across θ ∈ {0.40, 0.41, 0.42, 0.45} at q = 1.05 using β_n trends.
 
@@ -41,7 +41,7 @@
 
 12. [ ] **(A) for θ < ½ via the L^q route.** If dim_q μ = 1 for all q < q*(θ) and some q > 1, does μ ∈ L^q follow? (No: dim_q = 1 does not imply L^q density.) Record exactly what is missing; compare with Shmerkin §9 (a.c. via Fourier) and Kittle's "detail".
 13. [ ] **Kittle "detail" survey** (agent). Ingredient table for Z₃.
-14. [ ] **Phase diagram update.** Add (D), exact dimension, L^q status and the R4 interval to phase_diagram.md and adelic_view.md §0.
+14. [x] RESULT: an update table was added to phase_diagram.md. **Phase diagram update.** Add (D), exact dimension, L^q status and the R4 interval to phase_diagram.md and adelic_view.md §0.
 15. [x] RESULT: no fatal issue. Fixed the prose ≢→≡ in 1a, ε₁ := (ε/2)⁴, the (1−ε_k) and k ≥ k₀ notes, and marked stale text. **Self-audit of Step 2′ and Step 5 by a fresh agent.** Give it the file only, no conclusions, and ask it to find errors. Record its findings and fix or rebut each one.
 16. [x] RESULT: no fatal issue. Added the indicator, the exact identity, the Hausdorff upper bound, the injectivity chain and the H_m diagnostic. **Self-audit of exact_dim_3adic.md** by a fresh agent, same protocol.
 

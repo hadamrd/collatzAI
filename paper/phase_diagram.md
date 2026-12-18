@@ -21,6 +21,22 @@ Critical lines: H_q(θ) = log 3, i.e. A_q(θ) = 1. Shannon point θ₁ = 0.3909;
 | θ = ½ | Tao's least-atom exponent β ≤ **1.0791** | computer-assisted, PROVED: relaxed adversary game (horizon k = 12) + exact integer certificate (`e83`); the reduction lemma is PROVED (paper); not yet Lean |
 | θ = ½ | β = 1, ℓ > 0, μ a.c. with ess inf f = (2/3)ℓ; x^{1−o(1)} predecessor counting | CLAIMED with a Lean proof by El Jaouhari (github neljaouh/uniform-syracuse-atoms-lean, e4a195f; unrefereed). **Our independent build PASSED** (3836 jobs, capped); our own `#print axioms` on Theorems A/B/C = standard three only; statements audited as faithful; mixing input (Tao Prop 1.14) proved inside the closure. **leanchecker kernel replay: 390/390 modules OK** (`experiments/lean/eljaouhari_audit/leanchecker_390.txt`). Independent second kernel (nanoda) not run |
 
+**Update 2026-12-18 (night): μ_θ as a 3-adic self-similar measure with rotations** (notes: hochman_3adic.md, exact_dim_3adic.md, lq_3adic.md, ac_tao_route.md)
+
+| Region | Statement | Status |
+|---|---|---|
+| all θ | no exact overlaps; \|F(w)−F(w′)\|₃ > 3^{−k}2^{−(S+S′)} | **LEAN** (`Separation.lean`) |
+| all θ | unit multiplication preserves every multiscale functional | **LEAN** (`RotationInvariance.lean`) |
+| all θ | carries go coarse→fine (window identity), invariance groups = chain 3^iZ/3^m | **LEAN** (`Carry.lean`, `ShiftChain.lean`) |
+| all θ | **entropy dimension = min(1, H(θ)/log 3)** (3-adic Hochman with a new carry-free inverse theorem) | PROVED (paper); fresh-agent audit: no fatal issue; **not expert-checked** |
+| all θ | μ_θ **exact dimensional** (Feng–Hu argument, becomes a martingale in Z₃), so dim_H = entropy dim | PROVED (paper); audited, no fatal issue |
+| θ ≤ θ₁ | coding map a.e. injective (given (D)) | PROVED (paper) |
+| all θ, q > 1 | dim_q ≤ min(1, τ(q)/(q−1)); L^q spectrum exists (subadditivity) | PROVED (paper); integer-weight core **LEAN** (`LqLower.lean`) |
+| all θ, q > 1 | dim_q = min(1, τ(q)/(q−1)) | reduced to a Z/3^m inverse theorem (bypass sketch, INFERENCE); numerics N ≤ 17 consistent (e90) |
+| θ = ½, q = 2 | 3^N‖μ_N‖₂² grows linearly (+0.47 per level, n = 2..17) | VERIFIED |
+| a.c. | Tao's proof as written closes **only at θ = ½** (the §6 collision deficit is 3^{n(1−h₂(θ))}); the rest needs θ > θ_dyn | SOURCED ledger + INFERENCE. This corrects the earlier "θ > θ₁" reading |
+| a.c., θ ≳ 0.8 | finest-scale Fourier decay looks exponential with rate > the §6 requirement (repair R-a) | VERIFIED n ≤ 14; SPECULATION as a route |
+
 **Main open problem.** Absolute continuity for θ > θ₁ is the 3-adic analogue of the Bernoulli-convolution question. At θ = ½ it would give, via our dichotomy, linear L² growth with no least-atom hypothesis.
 
 ## Stage 0: one canonical object (VERIFIED)
