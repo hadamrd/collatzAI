@@ -27,7 +27,7 @@
 5. [x] **B1 algebraic core.** RESULT: LEAN ShiftChain.lean (inv_gcd, dvd_pow_three, inv_chain; axioms propext + Quot.sound).
    - f : ℕ → α periodic mod 3^m and invariant under +d implies invariant under +gcd(d, 3^m).
    - Every gcd(d, 3^m) is a power of 3, hence of the form 3^i, so invariance groups form the chain K_i.
-6. [ ] **Lower bound (L) in finite form.** For q ∈ ℕ, q ≥ 1, and nonnegative naturals: (Σ x_i)^q ≥ Σ x_i^q. Then the counting form S_n ≥ (Σ p^q)^n with rational weights. Try Nat/ℚ-free versions first.
+6. [x] **Lower bound (L) in finite form.** RESULT: LEAN LqLower.lean (`lower_bound_L`: for any bucketing of the length-n word weights, Σ (bucket)^q ≥ (Σ w_a^q)^n; axioms propext + Quot.sound). For q ∈ ℕ, q ≥ 1, and nonnegative naturals: (Σ x_i)^q ≥ Σ x_i^q. Then the counting form S_n ≥ (Σ p^q)^n with rational weights. Try Nat/ℚ-free versions first.
 7. [ ] **Subadditivity (U) skeleton.** Its combinatorial core: S_{j+m} ≤ S_j S_m for integer q, in the form "a mixture of permutations of a vector has q-norm ≤ that of the vector". Convexity in Nat form if feasible.
 
 ## C. Numerics (C, capped)

@@ -1719,3 +1719,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - So repair (R-a) is plausible only for θ ≳ 0.8 (SPECULATION).
 - **BSG (SOURCED via agent):** Tao–Vu 2.35 holds in any abelian group. Shmerkin's Thm 3.2 gives the exponential-regime form. Item (a) of the A4 bypass is settled.
 - **LEAN `ShiftChain.lean`** (core): translation-invariances are closed under gcd with the period; divisors of 3^m are powers of 3. Hence the invariance groups are the chain K_i (the B1 algebraic core). Axioms: propext + Quot.sound. Non-vacuity examples included.
+- **LEAN `LqLower.lean`** (core): `lower_bound_L` holds for every integer q ≥ 1 and any bucketing of the length-n words, i.e. any map w ↦ F(w) mod 3^n:
+  - Σ_buckets (bucket weight)^q ≥ (Σ_a w_a^q)^n, the integer-weight form of the L^q lower bound (L);
+  - built from superadditivity of x^q, the grouped form, and the word-product identity;
+  - non-vacuity: [1,2], n = 2, q = 2 gives 45 ≥ 25 with collisions.
