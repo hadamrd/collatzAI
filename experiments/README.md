@@ -228,3 +228,6 @@ wrong-h control and a wrong-rate control).
 - `e80_level16.py NMAX` — chunked θ = 1/2 recursion to n = 16 (~1.07 GB): S_n, Hellinger H_n + Richardson, min D_n,
   Tao's c_n and the β bound from c_{n1+n2−1} ≥ c_{n1} c_{n2}.
 - `e81_half_ladder_validate.py` — validates Lean `syr_half_ladder` (0 violations, tight); control P = 3^{−a} fails.
+- `e82_relaxed_game.py`, `e82b_relaxed_game_big.py` — relaxed adversary game for Tao's least atom (lower bound
+  D_n ≥ W_n); `validate K NMAX` mode checks W_n ≤ true cylinder minima. `e83_certify_beta.py KMIN KMAX` — exact
+  integer certificate T v ≥ (P/Q) v ⇒ β ≤ 1 + log(Q/P)/log 3 (k = 12: β ≤ 1.0791; ~0.95 GB).

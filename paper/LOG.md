@@ -1455,3 +1455,30 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Hence ℓ > 0 (El Jaouhari) iff D_n stays bounded below on one fixed cylinder. Likewise β = 1 (Tao) iff some fixed cylinder has min_C D_n = 3^{o(n)}.
   - The m = 1 case: the minima over the classes 1 and 2 mod 3 are within a factor 2 of each other.
   - Break-attempt: combining it with the a = 1 self-similarity at −1 (min_{C_m(−1)} D_n ≥ (3/2)^m·min D_{n−m}) gives only min D_n ≥ ρ^{n/m} with ρ = (3/2)^m·4^{−3^{m−1}} < 1, i.e. β ≤ 1.89. That is weaker than Tao's bound. Single-path (tropical) lower bounds are lossy: at the fixed point 1/13 the best path gives (3/16)^n, while the true D ≈ 0.1. The sum over paths is essential.
+
+## 2026-12-18 (day) — Relaxed adversary game: certified β ≤ 1.0791; audit of the claimed Lean proof of β = 1
+
+- **Relaxed game (PROVED, paper, elementary).**
+  - Lemma: D_n(x) = 3Σ_a 2^{−a}·D_{n−1}(pre_a x), and pre_a x mod 3^k depends only on x mod 3^{k+1}.
+  - Hence D_n(x) ≥ W_n(x mod 3^k), where W_{n+1}(r) = min over the 3 lifts of r of Σ_a 3·2^{−a}·W_n(child), and W_k = D_k.
+  - Validated against the true densities with 0 violations for k = 4, n ≤ 12 (`e82b_relaxed_game_big.py validate`). Exact at n = k+1.
+- **Certificates (VERIFIED, exact integer arithmetic, `e83_certify_beta.py`).**
+  - An integer v > 0 with T_trunc v ≥ (P/Q)·v (36 letters, a valid truncation since all terms are ≥ 0) gives c_n ≥ C·(P/Q)^n·3^{−n}.
+  - Results: β ≤ 1.23614 (k = 4), 1.16912 (k = 6), 1.12173 (k = 8), 1.09738 (k = 10), 1.08723 (k = 11), **1.07910 (k = 12)**.
+  - This improves Tao's posted 1.2830 (n = 10) and the 1.163 implied by a commenter's c₁₉.
+  - Not yet Lean-checked. The certificate check is a finite integer computation, so it is Lean-able in principle.
+- **Observed law (SPECULATION):** k·(1 − ρ_k) = 1.0006, 1.016, 1.015, 1.005, 0.999 for k = 8..12, i.e. ρ_k ≈ 1 − 1/k. That suggests ρ_k → 1, hence β = 1, but it is not proved.
+- **Literature (SOURCED via WebFetch agent, comments feed read verbatim).**
+  - Tao (post body): "In principle, one could then improve the Krasikov-Lagarias result γ = 0.84 by getting a sufficiently good upper bound on β."
+  - A "f(β)" with f(β) → 1 as β → 1 is mentioned but no formula is given. A candidate γ = (log 4 − β log 3)/log(4/3) was NOT found verbatim; it came from an agent summary and is unverified.
+  - Tao, 27 Jan 2020: "it doesn't look like brute force by itself is going to lead to any computationally feasible improvement of the Krasikov-Lagarias exponent."
+  - **kronpost, 14 Oct 2026** (no reply from Tao): "we prove your conjectured minimum-atom exponent β = 1 … 3^n c_n decreases to a positive limit ℓ", with a paper and a Lean formalization.
+- **Audit of github.com/neljaouh/uniform-syracuse-atoms-lean** (commit e4a195f, 2026-11-11). Read-only clone in sources/eljaouhari_audit; NOT built.
+  - Definitions faithful: `syracuseLaw` is Tao's law (letters Geom(½) on a ≥ 1; X = (3Y+1)/2^a mod 3^{n+1}).
+  - `MainTheoremA` = uniform atom floor ∃c > 0 ∀n ∀ unit r, c/3^n ≤ P(r); normalized minimum antitone → ℓ ∈ (0, 3/2]; minimum exponent → 1. That is β = 1 and ℓ > 0.
+  - `MainTheoremB` = μ ≪ Haar_units ≪ μ, with ess inf density = (2/3)ℓ. That is a.c., our open question.
+  - No sorry/axiom/native_decide. The checker enforces {propext, Classical.choice, Quot.sound}. All 413 run_cmd blocks only inspect the environment; no OS, file or network IO found.
+  - Proof architecture: `atom_floor` = `paper_thm_construction` (a cylinder with a uniform density floor) + `uniform_density_of_positive_cylinder`.
+    - The second is **exactly our least-atom localization lemma** (constant 3·2^{−2·3^q}·κ), found independently last night.
+    - The depth is entirely in the positive-cylinder construction, which uses a ~2300-file formalization of Tao's fine-scale mixing (`Erdos1135` modules).
+  - **Status:** the claims are consistent with all our numerics: min D_n decreasing, a.c. via Hellinger ≈ 0.815, linear S_n. If the build passes, β = 1, ℓ > 0 and a.c. are machine-checked (unrefereed). That would supersede our β bound and settle our a.c. question. Building needs the user's OK: Mathlib pin 5450b53, Lean v4.30.0-rc2, ~750 MB source.
