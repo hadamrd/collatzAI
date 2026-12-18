@@ -1,0 +1,8 @@
+[run_capped] pid 9916: mem<=1 GB, cpu<=25% of machine, below-normal, timeout 2400s :: bin\e101b_supersol.exe 0.7 4 40
+it=0 rho_hat=1.546712803 best=1.546712803  dim2>=0.6030156  h(1,0)/max=1.0000
+it=10 rho_hat=1.000757744 best=1.000757744  dim2>=0.9993105  h(1,0)/max=1.0000
+it=20 rho_hat=1.000672134 best=1.000672134  dim2>=0.9993884  h(1,0)/max=1.0000
+it=30 rho_hat=1.000667782 best=1.000667782  dim2>=0.9993924  h(1,0)/max=1.0000
+it=39 rho_hat=1.000666500 best=1.000666500  dim2>=0.9993935  h(1,0)/max=1.0000
+CERT theta=0.7000 j=4: best rho_hat=1.000666500 (it 39) => dim_2 >= 0.9993935 ; A2=0.5294
+[run_capped] exit=0 peak job memory=70 MB incl. this wrapper (cap 1024 MB)

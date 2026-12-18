@@ -560,3 +560,18 @@ The detail is s_n := ‖μ ∗ (m_n − m_{n−1})‖₁ = ‖f_n − f_{n−1}�
 - **g = 2 data, θ = 0.3** (e102): the (1,3)+(3,1) share of R_n divided by Q_{n−1} is 0.0325 at n = 3, 0.0254 at n = 5, 0.0157 at n = 9. It is decreasing, consistent with (r/A₂)^n ≈ 0.913^n. So the conjecture survives at θ = 0.3 so far. Item 29 runs the same test across θ.
 
 **Falsification angle (recorded as SPECULATION).** If the Collatz relation family ever had r ≥ A₂ for some θ < ½, or r ≥ 1 for some θ > ½, then dim₂, or L²-boundedness, would *differ* from the weights-only conjecture for g = 2. The numerics at θ = 0.6, 0.7 (bounded L² norms) already rule out r ≥ 1 there. Queued as item 29: map r(θ) against A₂(θ).
+
+### 9.4d Falsification test of ρ_j − 1 ≍ A₂^{2j} (queue item 26)
+
+Predictions were recorded in QUEUE.md before the runs (e101, j = 4, 40 iterations).
+
+| θ | ρ₃ − 1 | ρ₄ − 1 | prediction | factor j = 3→4 | earlier factor j = 2→3 | 1/A₂² | verdict |
+|---|---|---|---|---|---|---|---|
+| 0.7 | 2.881e−3 | **6.665e−4** | [6.5e−4, 8.1e−4] | 4.32 | 4.45 | 3.57 | **pass** |
+| 0.9 | 1.857e−6 | **5.5e−8** | ≈ 4.6e−8 | 33.8 | 42.3 | 40.1 | **partial miss** (20% off; the factor fell) |
+
+- Rigorous (float64, positive sums): **dim₂ μ_{0.7} ≥ 0.99939** and **dim₂ μ_{0.9} ≥ 1 − 5.0e−8**.
+- **Reading (INFERENCE).** The per-digit factors are not converging cleanly to 1/A₂².
+  - At θ = 0.7 they drift down toward it (4.45 → 4.32 vs 3.57). At θ = 0.6 they also drift down (2.66 → 2.49 vs 1.78). At θ = 0.8 they are close (9.6 → 9.26 vs 9.0). At θ = 0.9 the factor moved from 42.3 to 33.8, below 40.1.
+  - **Downgraded:** "ρ_j − 1 ≍ A₂^{2j}" is now only a rough description, correct to within about 20% in the factor for j ≤ 4. The geometric decay of ρ_j − 1 itself (factor ≫ 1 for θ > ½) is robust.
+  - The 40-iteration runs may not be fully converged: the best ρ̂ came at the last iteration for θ = 0.7. That would bias ρ₄ *upward*, i.e. factors downward. So the θ = 0.9 miss could partly be an artefact. A rerun with 80 iterations would decide (queued as item 30).
