@@ -1573,3 +1573,15 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - (i) Prop 1.17 for Geom(θ);
   - (ii) Tao's §6 with head fraction c > log 3 / H(θ).
   - No global L² control is needed. Step (i) is the hard part; step (ii) needs reading Cor 6.3's typicality constraints for θ.
+
+## 2026-12-18 (evening) — New frame: Syracuse laws as 3-adic Bernoulli convolutions (`paper/adelic_view.md`)
+
+- **Frame (PROVED, elementary).** Collatz on Z₂ × Z₃ is a skew product: the 2-adic Bernoulli shift drives a passive 3-adic fiber, and the integers are the diagonal. μ_θ is the stationary measure of the IFS φ_a(y) = 2^{−a}(3y+1) on Z₃ (contraction exactly 1/3, Geom(θ) weights): a 3-adic Bernoulli convolution, with θ₁ as its entropy = Lyapunov threshold.
+- **No exact overlaps + exponential separation (PROVED, short; VERIFIED by brute force on 26,332 words, k ≤ 7, S ≤ 16).**
+  - Distinct words of a given length have distinct offsets F(w).
+  - |F(w) − F(w')|₃ > 3^{−k}2^{−(S+S')}, by the product formula.
+  - In the real Bernoulli-convolution theory this is the hard hypothesis; here it is free.
+- **e88 (VERIFIED numerics, n ≤ 13): entropy dimension ≈ min(1, H/log 3).** Aitken limits of the entropy increments: 0.626 / 0.747 / 0.868 at θ = 0.20 / 0.25 / 0.30 (predicted H = 0.6255 / 0.750 / 0.873); 1.096 at θ = ½ (log 3 = 1.099). Conjecture: the non-archimedean analogue of Hochman's theorem (SPECULATION, supported).
+- **Tao §6 = Shmerkin-type split (INFERENCE).** The head fills the 3^n cells with its Shannon entropy, so the head fraction is log 3 / H(θ) (0.79 at θ = ½, within Tao's 0.85). The tail fraction is positive iff θ > θ₁.
+- **Reduction (INFERENCE, to be proved).** Prop 1.17 for Geom(θ), plus the θ-version of §6, would give μ_θ ≪ Haar for all θ > θ₁. e85 suggests the Fourier input is θ-robust.
+- **Next:** read Tao §7 for θ = ½ dependence; Lean the separation lemma; literature check running.
