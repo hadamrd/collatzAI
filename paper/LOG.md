@@ -1758,3 +1758,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Pair transfer operator + certificate (item 12, PROVED reduction, VERIFIED float64).** K_m = 𝓛^m 1. A finite-digit supersolution gives rigorous dim₂ lower bounds: 0.99983 (θ = 0.8), 0.982 (0.6), 0.912 (0.5), 0.738 (0.4, vs the upper bound 0.771). These beat brute force at N = 17. Positive certificates can never reach 1 (Haar invariance), so ρ_j → 1? is a theory question. lq_3adic.md §9.
 - **Kittle detail (item 13, SOURCED + INFERENCE).** The calculus transfers exactly to Z₃, but the threshold is "h ≈ log M" with M = ∞. Not a route. ac_tao_route.md.
 - Queue extended with items 17–23.
+- **LEAN Subadd.lean** (core, item 7) gives the per-ball step of (U).
+  - mixture_pow_le: Σ_i (Σ_k l_k x(s_k i))^{q+1} ≤ (Σ l_k)^{q+1} Σ_i x_i^{q+1}, whenever each s_k preserves Σ x^{q+1}. This is the case for unit rotations, which permute cells.
+  - alls_sum is the summed-over-balls form, S_{j+m} ≤ S_j S_m in integer weights.
+  - Route: two-term rearrangement, Chebyshev cross lemma, weighted power mean, exchange of sums. Axioms: propext, Quot.sound. Non-vacuity: 32 ≤ 40.
