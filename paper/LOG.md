@@ -1593,3 +1593,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Literature check (SOURCED via search agent; see adelic_view.md §5b).**
   - The stationary-measure view is Tao's own (Remark 1.13). The S-adic/skew-product framing appears in Petojević–Tamura (Nov 2026). Hare–Vávra treat p-adic self-similar measures only with p-power multipliers.
   - Not found: the θ-family transition at H = log 3, a p-adic Hochman/Shmerkin theorem with unit multipliers, §6 as a Shmerkin split, the §7 drift threshold.
+- **leanchecker replay of El Jaouhari's repo: PASSED, 390/390 modules, 0 failures** (VERIFIED). Ran 14:58–20:24 one module per call under run_capped 4 GB / 25% CPU, peak 591 MB. Log: `experiments/lean/eljaouhari_leanchecker.txt`.
+  - Every declaration of every module was re-checked by the kernel from its imports, so no environment hacking was detected.
+  - This is the same kernel, not an independent one. nanoda was skipped as agreed with the reviewer.
+  - Audit status: build ✓, own `#print axioms` ✓, statement faithfulness ✓, law cross-check ✓ (e87), mixing proved in-closure ✓, kernel replay ✓.

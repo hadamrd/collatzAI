@@ -19,7 +19,7 @@ Critical lines: H_q(θ) = log 3, i.e. A_q(θ) = 1. Shannon point θ₁ = 0.3909;
 | θ = ½ | S_n ≤ C·n (OFF_n bounded); OFF_∞ ≈ 0.318 | open; VERIFIED to n = 15 |
 
 | θ = ½ | Tao's least-atom exponent β ≤ **1.0791** | computer-assisted, PROVED: relaxed adversary game (horizon k = 12) + exact integer certificate (`e83`); the reduction lemma is PROVED (paper); not yet Lean |
-| θ = ½ | β = 1, ℓ > 0, μ a.c. with ess inf f = (2/3)ℓ; x^{1−o(1)} predecessor counting | CLAIMED with a Lean proof by El Jaouhari (github neljaouh/uniform-syracuse-atoms-lean, e4a195f; unrefereed). **Our independent build PASSED** (3836 jobs, capped); our own `#print axioms` on Theorems A/B/C = standard three only; statements audited as faithful; mixing input (Tao Prop 1.14) proved inside the closure. leanchecker replay: see LOG |
+| θ = ½ | β = 1, ℓ > 0, μ a.c. with ess inf f = (2/3)ℓ; x^{1−o(1)} predecessor counting | CLAIMED with a Lean proof by El Jaouhari (github neljaouh/uniform-syracuse-atoms-lean, e4a195f; unrefereed). **Our independent build PASSED** (3836 jobs, capped); our own `#print axioms` on Theorems A/B/C = standard three only; statements audited as faithful; mixing input (Tao Prop 1.14) proved inside the closure. **leanchecker kernel replay: 390/390 modules OK** (`experiments/lean/eljaouhari_leanchecker.txt`). Independent second kernel (nanoda) not run |
 
 **Main open problem.** Absolute continuity for θ > θ₁ is the 3-adic analogue of the Bernoulli-convolution question. At θ = ½ it would give, via our dichotomy, linear L² growth with no least-atom hypothesis.
 
