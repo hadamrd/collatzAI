@@ -532,4 +532,22 @@ The detail is s_n := ‖μ ∗ (m_n − m_{n−1})‖₁ = ‖f_n − f_{n−1}�
 - **Observed for g = 2: 0.888 → 0.898 per level (n = 6..14). For g = 5: ≈ 0.7.**
 - So the Collatz slowdown is explained, to about 2%, by a *subdominant mode* of the pair operator, carried by low-height 2-power relations between Z and Z′. It is subdominant (r < A₂), so the dimension is unchanged, as observed in §11.
 
+**Refined mechanism: the relation offsets follow a 3x+1-type map (INFERENCE; the algebra is exact).**
+- Write a relation state as Z′ = 2^k Z + c, i.e. (α, β) = (2^{−k}, −c·2^{−k}).
+- A branch (b, b′) is admissible iff 3 ∣ 2^{b′}c + 2^{k′} − 1, and it sends (k, c) to
+
+  k′ = k − b + b′,  **c′ = (2^{b′} c + 2^{k′} − 1)/3**.
+
+- On the offset c this is a Syracuse-like map (multiply by 2^{b′}, add, divide by 3). Heights shrink by about 2^{b′}/3 per step. On average that is a contraction when E[b′] log 2 < log 3, i.e. **θ < θ_dyn = 1 − 1/log₂3**, the archimedean drift threshold of Tao §6 again. Admissibility mod 3 is easy because 2 ≡ −1: (−1)^{b′}c + (−1)^{k′} − 1 ≡ 0 can be met by a choice of parities.
+- **Why the other generators are fast.** Each one lacks one of the two ingredients:
+  - g = −2 and g = 4 (≡ 1 mod 3) need 3 ∣ c, a rare condition that kills the weight;
+  - g = 5 and g = 8 have c′ ≈ g^{b′}c/3, which grows;
+  - g = 1/2: the division by 3 acts on numerators while the denominators grow like 2^{b′}, so the height grows.
+
+  So among the tested generators only g = 2 has a *contracting integer* relation dynamics with frequent admissibility. This is consistent with every row of §11, but it is post hoc.
+- **Testable predictions (item 29):**
+  - (i) the mode is strongest for θ well below θ_dyn: r/A₂ should be closer to 1 at θ = 0.2 than at 0.3;
+  - (ii) it weakens above θ_dyn but persists, because of fluctuations, which fits the slower but present excess at θ = ½;
+  - (iii) a generator with both ingredients would be slow. None exists among the small integers other than 2: |g| < 3 together with g ≡ 2 mod 3 forces g = 2, and −1 has finite order.
+
 **Falsification angle (recorded as SPECULATION).** If the Collatz relation family ever had r ≥ A₂ for some θ < ½, or r ≥ 1 for some θ > ½, then dim₂, or L²-boundedness, would *differ* from the weights-only conjecture for g = 2. The numerics at θ = 0.6, 0.7 (bounded L² norms) already rule out r ≥ 1 there. Queued as item 29: map r(θ) against A₂(θ).
