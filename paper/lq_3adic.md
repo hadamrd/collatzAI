@@ -612,3 +612,8 @@ g = 5 at θ = 0.3 (relation 25x + 8) gives κ_14 = 0.0006, decaying at ≈ 0.6�
   - (a) At small θ, finite-N numerics converge to the conjectured dim₂ only like (1 − θ²)^N, so they cannot test the conjecture there.
   - (b) Any proof of the q = 2 conjecture for small θ must beat a gap of order θ², with no uniform spectral gap.
   - (c) The ratio at θ = 0.2 is still drifting up in the 4th digit (0.9505 → 0.9522). That is the most fragile point; queued as item 31 to check at N = 17.
+- **Item 31 (N = 17 check of the fragile point θ = 0.2, VERIFIED).** κ_m runs 0.0936, 0.0892, 0.0850 for m = 15..17, with ratios 0.9526, 0.9529, 0.9532.
+  - The increments in the ratio are shrinking (0.0004, 0.0003, 0.0003).
+  - Extrapolated limit ≈ 0.955 (INFERENCE), against 1 − 1.1θ² = 0.956. So it converges **below 1**: no falsification at N = 17.
+  - θ = 0.1 is already stable to 4 digits at N = 14 (0.9883), so it was not rerun.
+  - Peak memory was 1509 MB of the 1536 MB cap; future N = 17 passes should use smaller chunks.
