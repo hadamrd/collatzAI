@@ -1533,3 +1533,43 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - (2, 5), θ = 0.7, THICK (H = 2.036 > log 5): k(1−ρ_k) = 1.08, 1.36, 1.27, 1.18, 1.14 for k = 2..6. It falls toward ≈ 1, as at (2, 3), θ = ½.
   - Reading: the 1/k law appears only in the thick phase, where β = 1 is expected, and fails where β > 1 is forced. So it is not an artifact of the method.
   - Small k only. The value of the constant (≈ 1) is unexplained.
+
+## 2026-12-18 (afternoon) — Reviewer round 2: which law is verified; where Tao's L² step sits
+
+- **Law cross-check (reviewer item 1; `e87_law_crosscheck.py`, VERIFIED exact).** The reviewer's independent code gave mean-1 least atoms 0.19–0.20 (n = 10–13, not monotone), about 6× ours. Checks:
+  - (A) a verbatim transcription of El Jaouhari's Lean `syracuseLaw` (letters 2^{−a}, a ≥ 1; X' = 2^{−a}(3X+1) mod 3^{n+1}). Exact rationals; letters summed over the exact period 2·3^n of 2 mod 3^{n+1}.
+  - (B) Tao's explicit formula Σ_j 3^j 2^{−(a₁+…+a_{j+1})} mod 3^n, exact DP.
+  - (C) our production recursion (e78/e80/e86).
+  - Results:
+    - A = B exactly for n ≤ 4; |A − C| ≤ 4e−17 for n ≤ 6. All mass is on units.
+    - Their normalizedMinimum 3^n·min = 1, 2/7, 0.16459, 0.14492, 0.10803, 0.09039 (n = 1..6): decreasing, as their Antitone theorem says.
+    - Mean-1 min D_n = 0.0603 (n = 6) … 0.0334 (n = 13), consistent with Exp 41 (3^7·min = 0.0771 ⇒ mean-1 0.0514) and e80 (min D_16 = 0.0286).
+  - **Conclusion:** our logs, Exp 41, e78–e86 and the verified theorem all concern the same law, Tao's Syrac. The reviewer's code computes something else.
+  - Variants tried (mean-1 min at n = 13):
+    - 2^{+a} convention: 0.0206;
+    - letters a ≥ 0: 0.0090;
+    - neither matches 0.19.
+    - Reversed 3-powers Σ_j 3^{n−1−j} 2^{−S_{j+1}} (a "suffix" sum) gives 0.290 (n = 6) and 0.249 (n = 7). It is the only variant in the right range, a candidate (not confirmed; n ≥ 8 too costly for its joint state).
+    - Also, the n = 2 value is 4/21 = 0.1905, close to 0.19. A code stuck at a fixed depth would also produce numbers like the reviewer's.
+  - Exact reference atoms for debugging:
+    - n = 1: {1: 1/3, 2: 2/3};
+    - n = 2: {1: 8/63, 2: 16/63, 4: 11/63, 5: 4/63, 7: 2/63, 8: 22/63}.
+- **Where Tao's proof of Prop 1.14 uses second moments (reviewer item 2). Read from the formalization (Erdos1135/Tao/Section6), SOURCED.**
+  - §6 derives Prop 1.14 from Prop 1.17 (Fourier decay) through one L² step, `taoSection6FixedSliceOscillation_sq_le`:
+    Osc_{m,n}(slice)² ≤ δ_tail² · 3^n · Σ_y h(y)², with the head L² cap Σ h² ≤ 2^{−l}.
+  - h is the head submass restricted to a gate: fixed length k+1, exact letter-sum l, typicality. Corollary 6.3 makes the residue injective on the gate. Constraints in force: 20k ≤ 17n, k+1 ≤ m, 9n ≤ 10m.
+  - So the second moment is a **collision bound on a typical set**, not the global L² norm of the Syracuse density. The cap holds because all gated words have the same probability 2^{−l}.
+- **Consequence for the θ window (INFERENCE).**
+  - For Geom(θ), P(word) still depends only on (length, sum). At typical l ≈ (k+1)/(1−θ) the gated collision is e^{−H(θ)(k+1)}, where H is the **Shannon** entropy per letter.
+  - The §6 factor 3^n·e^{−H(θ)k} with head fraction c = k/n decays iff c·H(θ) > log 3. At θ = ½: 0.85 × log 4 = 1.178 > log 3 = 1.099 (Tao's slack).
+  - As c → 1 the condition becomes H(θ) > log 3, i.e. θ > θ₁ = 0.391: the Shannon threshold, not θ = ½.
+  - So the global-L² criticality at θ = ½ (A₂ = 3(1−θ)/(1+θ) = 1) does not appear to be an obstruction for Tao's §6. Tao's reduction is already entropy-based in the needed sense.
+  - The real open input is the Geom(θ) version of Prop 1.17 (§7 renewal/Fourier argument), plus whether the §6 parameter constraints (tail length, m ≥ 0.9n, the Cor 6.3 typicality range) can be pushed to c → 1.
+- **e85 (VERIFIED numerics): finest-scale Fourier decay is NOT phase-sensitive at n ≤ 12.**
+  - M_n = max_{3∤ξ} |E e(ξX/3^n)| decays for every θ: 0.72 → 0.34 (θ = 0.25), 0.65 → 0.156 (0.35), 0.58 → 0.027 (0.5), 0.55 → 0.0044 (0.6).
+  - Per-level ratio at n = 12: 0.97, 0.94, 0.91, 0.87, 0.83, 0.76 for θ = 0.25, 0.30, 0.35, 0.45, 0.5, 0.6. This is smooth in θ, with no visible break at θ₁ or at ½.
+  - Reading (INFERENCE): a Prop 1.17-type decay plausibly holds in the thin phase too, where μ is singular. That is consistent only if the entropy condition enters through §6's collision step, which is what the formal proof shows.
+- **Refined target (SPECULATION, well-posed):** for θ ∈ (θ₁, ½), prove μ_θ ≪ Haar by:
+  - (i) Prop 1.17 for Geom(θ);
+  - (ii) Tao's §6 with head fraction c > log 3 / H(θ).
+  - No global L² control is needed. Step (i) is the hard part; step (ii) needs reading Cor 6.3's typicality constraints for θ.
