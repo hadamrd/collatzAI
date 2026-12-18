@@ -489,3 +489,26 @@ The detail is s_n := ‖μ ∗ (m_n − m_{n−1})‖₁ = ‖f_n − f_{n−1}�
 - At θ = 0.6 the d² and d³ ratios are pre-asymptotic at k ≤ 11. They are compatible with limits 0.781 and 0.835, but do not confirm them.
 
 **Status:** the hypothesis is consistent, not decisive. To decide it, rerun at N = 17 with k ≤ 14 (memory ~0.5 GB).
+
+### 11.1 Where the generator-2 excess comes from (queue item 24) — VERIFIED decomposition + INFERENCE
+
+**Data.** `experiments/e102_pair_decomp.py`, exact law mod 3^9, θ = 0.3. The recursion check Q_n − A₂Q_{n−1} − R_n holds to ≤ 3e−6.
+
+| n | R_n, gen 2 | (1,3)+(3,1) share, gen 2 | R_n, gen 5 | (1,3)+(3,1) share, gen 5 |
+|---|---|---|---|---|
+| 3 | 0.243 | 0.214 | 0.172 | 0.133 |
+| 6 | 0.776 | 0.702 | 0.135 | 0.097 |
+| 9 | **2.475** | **2.249** | 0.173 | 0.131 |
+
+- For gen 2, R_n grows about 1.47× per level, roughly ∝ Q_{n−1} (A₂ = 1.615 at θ = 0.3). The share coming from pairs with a − a′ = ±2 is above 90%: (1,3), then (2,4), then (3,5).
+- For gen 5, R_n stays bounded at ≈ 0.17.
+- Equivalently, the pair density K_8 at the (1,3) relation is 8.5 for gen 2 against Q_8 = 71.5, a ratio of 0.12. For gen 5 the ratio is 0.008.
+
+**Mechanism (PROVED identity + INFERENCE).**
+- The exact Syracuse identity is **φ_{a+2}(4y+1) = φ_a(y)**: x and 4x+1 have the same Syracuse successor. So a collision between letters a and a+2 happens exactly when Z′ ≡ 4Z+1, and its weight is the pair density of (Z, Z′) along the relation Z′ = 4Z+1.
+- Every generator has the analogous identity, φ_{a+2}(g²y + (g²−1)/3) = φ_a(y); for g = 5 the relation is Z′ = 25Z+8.
+- So the difference is **how much the stationary measure loads that relation**: the density of Z′ − 4Z at 1 is ≈ 12% of the diagonal density for g = 2, and ≈ 1% for g = 5.
+- **Open:** why μ_{g=2} correlates so strongly with its image under y ↦ 4y+1. No exact identity of compositions can force it: a short search, k ≤ 2, finds none, consistent with LEAN offset_inj.
+- **Next:** follow the orbit of the state (α, β) = (1/4, −1/4) under the pair dynamics (§9.4) and look for near-returns to the diagonal (1, 0) along high-weight branches.
+
+**Relevance.** This is a genuinely Collatz-specific (2-and-3) arithmetic feature of μ_θ: the classic x ~ 4x+1 equivalence of the 3x+1 map shows up as near-overlaps of the IFS. It slows convergence, but it does not change the dimension asymptotics (§11).
