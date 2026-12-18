@@ -1788,3 +1788,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - It is fed by the Syracuse identity φ_{a+2}(4y+1) = φ_a(y) through branch (2,1), which gives a PROVED lower bound on the L² excess of c(3p₁²)^m.
   - g = 5 has the same self-loop (κ ratio 0.9101 vs 1 − θ² = 0.91) but no feeding, so its L² norm is not slowed.
   - Items 34 (systematic cycle bound) and 35 (Lean identities) queued.
+- **Items 33 + 35, LEAN (PairLoop.lean, core Lean, about 530 MB).**
+  - `pair_le_diag`: if s preserves Σx², then Σ x_i x_{s i} ≤ Σ x_i². This is the finite core of K_m ≤ Q_m; the cell map c ↦ α⁻¹(c − β) is a bijection of Z/3^m.
+  - A decide counterexample shows the hypothesis is necessary.
+  - `commute_phi1` (φ₁(2y+1) = 2φ₁(y)+1) and `syracuse_4y1` (φ_{a+2}(4y+1) = φ_a(y)) are stated in ℤ with powers of 2 cleared.
+  - Axioms: propext and Quot.sound only.
+  - Translation gap (INFERENCE): the real-valued statement follows by clearing a common denominator of the cell masses, since the inequality is homogeneous.
