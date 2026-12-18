@@ -155,7 +155,15 @@ static int run_geomg(int p, double theta, int Nmax, long gen, int nq, double *qs
         }
         free(nu); free(done);
         report(n, p, G, T, nq, qs, prevD);
-        if (n == Nmax) { free(G); break; }
+        if (n == Nmax) {
+            const char *dp = getenv("E90_DUMP");
+            if (dp) {
+                float *nat = calloc(mod, sizeof(float)); uint64_t uu = 1;
+                for (uint64_t L = 0; L < T; L++) { nat[uu] = G[L]; uu = (uu * 2) % mod; }
+                FILE *fp = fopen(dp, "wb"); fwrite(nat, sizeof(float), mod, fp); fclose(fp); free(nat);
+            }
+            free(G); break;
+        }
         mu = calloc(mod, sizeof(float));
         u = 1;
         for (uint64_t L = 0; L < T; L++) { mu[u] = G[L]; u = (u * 2) % mod; }

@@ -282,7 +282,7 @@ Pairs with a − a′ odd never collide, since 2 ≡ −1 mod 3. Script: `experi
   - At θ = 0.7 the limit R_∞ = 0.8202 gives Q_∞ = R_∞/(1−A₂) = 1.743, which matches e^{D_∞} = 1.7429.
   - For q = 3 and 4 at θ = 0.6 the rate is slower than A₂ (0.781 and 0.835). This is unexplained: possibly multi-point near-diagonal terms.
 - **At θ = ½ (A₂ = 1):** Q_n = Q_{n−1} + R_n with R_n → 0.466 (e97, n ≤ 9). So Q_n grows linearly and **μ_{1/2} has no L² density**. This explains the "+0.47 per level" of §2 exactly.
-  - The rigorous form needs only lim inf R_n > 0, which is not yet proved: R_n is the off-diagonal collision density.
+  - **Superseded by §9.5:** Q_n → ∞ at θ = ½ is now PROVED. *Linear* growth (≈ 0.466n) remains numerics only.
   - Tao-type a.c. at θ = ½, if true, would therefore come with a density outside L², with log-divergent energy (INFERENCE).
 - **For θ < ½:** Q_n ≥ A₂^n → ∞, consistent with (L).
 
@@ -324,7 +324,7 @@ At j = 2, θ = 0.8 gives ρ̂ = 1.0018, so ρ_j − 1 shrinks about 10× per dig
 
 **Theorem.** Let q > 1 and A_q := 3^{q−1} Σ_a p_a^q (so A_q = e^{g_raw(q)}). If A_q ≥ 1, then μ_θ has no density in L^q(Haar).
 
-- A_q ≥ 1 ⟺ q ≥ q*(θ).
+- log A_q is convex in q with log A_1 = 0, so A_q ≥ 1 ⟺ q ≥ q*(θ). Conventions: q* = ∞ when A_q < 1 for all q > 1, which happens for θ ≥ 2/3 since p_max = 1−θ ≤ 1/3; and q* = 1 when H ≤ log 3 (audit fix).
 - In particular **μ_{1/2} has no L² density** (A₂ = 3(1−θ)/(1+θ) = 1 at θ = ½), and μ_θ ∉ L^{q*(θ)} at the endpoint itself.
 
 **Proof.**
@@ -336,10 +336,10 @@ At j = 2, θ = 0.8 gives ρ̂ = 1.0018, so ρ_j − 1 shrinks about 10× per dig
 
    Q_n = A_q Q_{n−1} + E_n,  E_n := ∫ [(Σ_a p_a f_{a,n})^q − Σ_a (p_a f_{a,n})^q] ≥ 0,
 
-   by superadditivity of x^q (LEAN `add_pow_ge`, integer case).
+   by superadditivity of x^q for real q > 1 (x^q is convex with 0^q = 0; countable sums follow as a limit of finite ones). LEAN `add_pow_ge` covers integer q only.
 3. **The case A_q > 1.** Then Q_n ≥ A_q^n → ∞, so there is no L^q density.
 4. **The case A_q = 1.** Suppose μ = f·Haar with f ∈ L^q.
-   - f_n = E[f | level n], so Q_n ↑ ∫ f^q < ∞, and therefore Σ_n E_n < ∞, so E_n → 0.
+   - f_n = E[f | level n], so Q_n ↑ and Q_n ≤ ‖f‖_q^q by conditional Jensen. Therefore Σ_n E_n < ∞, so E_n → 0.
    - F_a := 3 f∘φ_a^{−1}·1_{φ_a(Z₃)} ∈ L^q is the density of (φ_a)_*μ, and f_{a,n} = E[F_a | level n] → F_a a.e. (martingale convergence).
 5. **Disjoint supports.** Fix a finite set of letters A and put G_n := (Σ_{a∈A} p_a f_{a,n})^q − Σ_{a∈A} (p_a f_{a,n})^q.
    - Then 0 ≤ G_n ≤ the integrand of E_n pointwise, since (X+Y)^q ≥ X^q + Y^q and Y^q ≥ Σ_{a∉A} (p_a f_{a,n})^q.
@@ -351,7 +351,7 @@ At j = 2, θ = 0.8 gives ρ̂ = 1.0018, so ρ_j − 1 shrinks about 10× per dig
    - There are infinitely many odd a (all p_a > 0), so Haar({f > 0}) = 0. This contradicts ∫ f = 1. ∎
 
 **Remarks:**
-- **What the proof uses.** It uses the infinite alphabet, or at least more than three letters per parity class. For the Bernoulli-convolution analogue at the endpoint λ = ½ the images are disjoint and the density *is* in L², so the infinitely-many-maps-per-ball structure is essential.
+- **What the proof uses.** The supports {F_a > 0} are a.e.-disjoint across *all* a, since different parity classes land in different balls. So m = k·m/3 with m = Haar({f > 0}), which forces m = 0 for any alphabet of size k ≠ 3 (e.g. ours, which is infinite). Exactly three letters is the only consistent case, like a self-similar tiling (audit fix). For the Bernoulli-convolution analogue at the endpoint λ = ½ the images are disjoint and the density *is* in L², so the infinitely-many-maps-per-ball structure is essential.
 - **Consistency with numerics.** At θ = ½ the theorem matches Q_n ≈ 0.466n (§9.3) and the dim₂ certificate (0.9116 < 1 is not contradicted, since dim₂ = 1 is still conjectured there).
 - **Consequence for (A).** Tao's Prop 1.14 gives μ_{1/2} ≪ Haar (LOG.md, "Tao's Prop 1.14 already implies μ ≪ Haar at θ = ½"; SOURCED + PROVED short). Combined with this theorem, **the density of μ_{1/2} is in L¹ but not in L²**, and the energy diverges like 0.466n (numerics). More generally, an L^q density for θ ∈ (θ₁, 1) can only exist for q < q*(θ). The conjecture says it does: "dim_q = 1 for q < q*" is the dimension-level shadow of that.
 - **Try to break it.** For θ > ½ and q = 2 we have A₂ < 1, the theorem says nothing, and the numerics show a bounded L² norm. For θ = 0.7 and q = 3 we have A₃ = 9Σp³ = 0.37 < 1, and the norm is again bounded numerically. No conflict found.

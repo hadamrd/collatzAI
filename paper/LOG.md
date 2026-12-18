@@ -1768,3 +1768,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Proof: Q_n = A_q Q_{n−1} + E_n. At A_q = 1, an L^q density forces Σ E_n < ∞. Martingale convergence plus Fatou then make the image densities F_a pairwise disjoint, but infinitely many odd a map into the same ball 2 + 3Z₃, each image of measure Haar(supp f)/3. Contradiction.
   - With Tao's Prop 1.14 (μ_{1/2} ≪ Haar): **the density of μ_{1/2} is in L¹ \ L²**.
   - The Bernoulli-convolution analogue fails at λ = ½ (disjoint images, uniform density), so the infinitely-many-maps-per-ball structure is essential.
+- **Fresh-agent audit of the endpoint theorem: verdict correct, no gap.** Text fixes applied: real-q superadditivity (Lean covers integer q only), the Jensen citation, the alphabet-size remark (any k ≠ 3 suffices), the q* = ∞ convention for θ ≥ 2/3, and §9.3's 'lim inf R_n > 0' marked superseded.
