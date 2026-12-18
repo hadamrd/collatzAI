@@ -109,3 +109,39 @@ INFERENCE: the crossover scale grows as θ ↓ θ₁ (0.42 is close to θ₁ = 0
 - Measured d_n: q = 2 gives 0.21835 and q = 3 gives 0.49483, constant in n.
 - These equal **exactly** the independent transfer-matrix rates (q−1) log 3 + log ρ(Σ_e M_e^{⊗q}), from the carry automaton, to 5 digits.
 - So the code measures real L^q growth and detects overlaps by exactly the predicted amount.
+
+## 4. Update: A4 can be bypassed in Z₃ — no Bourgain needed (INFERENCE, sketch; needs write-up)
+
+SOURCED (Shmerkin, quoted via agent):
+- Thm 3.1 (Bourgain) is applied only to the **symmetric** small-doubling set H that comes out of asymmetric BSG (3.4)–(3.6).
+- Thm 5.1 uses only (A-i)–(A-iv) and the **aggregate** count (vi), log‖ν‖_q^{−q′} − δm ≤ D|S| ≤ log‖μ‖_q^{−q′} + δm. The B-side sets and the dichotomy at every scale in (v) are used only through (vi).
+
+**Proposed Z₃ route to Thm 2.1, items (A-i)–(A-iv) and (vi).**
+1. **Lemma 3.3** (level sets A₁, B₁) and **Lemma 3.4** (Hölder: L^q → L² energy). Unchanged.
+2. **Asymmetric BSG** (Tao–Vu 2.35; general abelian groups, INFERENCE, to be checked) gives H, X with (3.4)–(3.6).
+   - Put A′ = A₁ ∩ (X+H) and B′ = B₁ ∩ H.
+   - Then |A′+B′| ≤ |X||H+H| ≤ 2^{O(τm)}|A′|.
+3. **Regularize** A′ and B′ (Lemmas 3.6–3.7; exact on the 3-adic tree), losing 2^{−o(m)} in size. Sub-sets keep the small sumset.
+4. **Entropy step.** For uniform measures U_A, U_B we have H(U_A ∗ U_B) ≤ log|A+B| ≤ H(U_A) + O(τm).
+   - Claim 2′ step (I) gives Σ_k E f ≤ m·O(τm), and Markov gives f < η for all but O(mτ/η)·m windows.
+5. **Integrality makes it exact.**
+   - Windows of a regular set carry uniform laws on subtrees with branching in {1, 2, 3}. There are finitely many configurations, so there is a uniform gap c_m > 0 to every E_i that the configuration does not belong to.
+   - With ε′ < c_m, every good window has **R_j(B) = 1 on [k, k+i) and R_j(A) = 3 on [k+i, k+m)**.
+6. **Counting.** Cover the digits by the good windows of one offset (choose the best offset). For all but δN digits: R_j(A) = 3 or R_j(B) = 1. Hence
+
+   #{j : R_j(A) = 3} ≥ log₃|B| − δN and #{j : R_j(A) = 3} ≤ log₃|A|.
+
+   Using near-constancy of μ on A and of ν on B, this is (vi).
+
+**What this removes:** Bourgain's Thm 3.1, Cor 3.10, Lemma 3.8 (boundary) and Lemma 3.9 (non-adjacency).
+
+**What remains:**
+- (a) check Tao–Vu asymmetric BSG in general groups, including the polynomial dependence K^C, which matters because K = 2^{τm};
+- (b) check that the normalisations in Lemma 3.3 and (vi) match;
+- (c) Thm 5.1 / Lemma 4.10 / Prop 4.13 transfer (multifractal regularity of μ itself; no neighbours in Z₃);
+- (d) write it out in full.
+
+**Order of quantifiers:**
+- τ (from ε) must be small relative to 1/m, so that the O(mτ/η)·m bad digits are ≤ δN.
+- η = η(m) is non-effective. So choose m (= D) first, then τ and ε.
+- This matches Shmerkin's order: D first, ε last.

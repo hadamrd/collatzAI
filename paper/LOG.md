@@ -1687,3 +1687,21 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The (2,5) family at θ = ½ agrees with the log 5 formula to 4 digits.
   - The {0,1,3} overlap control equals the transfer-matrix rates exactly (0.21835, 0.49483), while the no-overlap formula would give 0.
 - R3 (exact dimension) and R4 (a.c. interval) not started this round.
+
+## 2026-12-18 (night, 3) — R3 exact dimension, A4 bypass, Carry.lean
+
+- **R3: μ_θ is exact dimensional for every θ: PROVED (paper)**, `paper/exact_dim_3adic.md`.
+  - The exact ball identity φ_a(B_{n−1}(y)) = B_n(φ_a y) makes −log μ(B_n) telescope into an iid sum plus the information I(ξ₁ | π⁻¹Q_n), a genuine martingale because Z₃ balls are nested partitions.
+  - Maker's ergodic theorem plus Chung's lemma give local dim = (H − H(ξ₁|π))/log 3 = entropy dimension.
+  - Corollary, given (D): for θ < θ₁ the coding map is a.e. injective.
+  - e91 (VERIFIED): sd(I_n)/n → 0 for θ = 0.2, 0.3, 0.42, 0.5. For θ < θ₁, sd/√n rises toward the predicted CLT constant σ(θ) = |log θ|√θ/(1−θ).
+- **R2 A4: Bourgain bypass (INFERENCE, sketch)**, `paper/lq_3adic.md` §4.
+  - Shmerkin's Thm 5.1 uses only (A-i)–(A-iv) and the aggregate count (vi), and Bourgain is applied only to the BSG set H.
+  - In Z₃: asymmetric BSG, then regularize, then Claim 2′'s local dichotomy. Integer branching makes it exact, giving (vi) without Bourgain.
+  - Open checks: Tao–Vu BSG in general groups with K^C; normalisations; Prop 4.13.
+- **LEAN: `experiments/lean/Carry.lean`** (core, no Mathlib, standard axioms, 519 MB).
+  - `window_add`: the window of a sum is (u + v + carry) mod 3^m, with the carry a function of the prefixes.
+  - `carry_le_one`.
+  - `window_add_congr`: given the prefixes, the sum-window depends only on the windows. This is the structural core of Claim 2′ step (I).
+  - `ball_image`: the ball identity behind R3, in Nat form.
+  - Non-vacuity by `decide`.

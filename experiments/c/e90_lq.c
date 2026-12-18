@@ -34,7 +34,15 @@ static void report(int n, double p, const float *g, uint64_t len, int nq, const 
         double lv = log((double)v);
         for (int j = 0; j < nq; j++) S[j] += exp(qs[j] * lv);
     }
-    printf("n=%2d mass=%.9f", n, tot);
+    /* local information I(y) = -log mu(y) under mu: mean = H_n, sd -> sqrt(n) scale if exact-dimensional */
+    double m1 = 0, m2 = 0;
+    for (uint64_t i = 0; i < len; i++) {
+        double v = g[i];
+        if (v <= 0) continue;
+        double I = -log(v);
+        m1 += v * I; m2 += v * I * I;
+    }
+    printf("n=%2d mass=%.9f H=%.6f sdI=%.6f", n, tot, m1, sqrt(fmax(0, m2 - m1 * m1)));
     for (int j = 0; j < nq; j++) {
         double D = n * (qs[j] - 1) * log(p) + log(S[j]);
         printf(" | q=%.3f D=%.6f d=%.6f", qs[j], D, D - prevD[j]);
