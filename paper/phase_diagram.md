@@ -36,6 +36,11 @@ Critical lines: H_q(θ) = log 3, i.e. A_q(θ) = 1. Shannon point θ₁ = 0.3909;
 | θ = ½, q = 2 | 3^N‖μ_N‖₂² grows linearly (+0.47 per level, n = 2..17) | VERIFIED |
 | a.c. | Tao's proof as written closes **only at θ = ½** (the §6 collision deficit is 3^{n(1−h₂(θ))}); the rest needs θ > θ_dyn | SOURCED ledger + INFERENCE. This corrects the earlier "θ > θ₁" reading |
 | a.c., θ ≳ 0.8 | finest-scale Fourier decay looks exponential with rate > the §6 requirement (repair R-a) | VERIFIED n ≤ 14; SPECULATION as a route |
+| all θ, q > 1 with 3^{q−1}Σp^q ≥ 1 (q ≥ q*) | **no L^q density** (endpoint included) | **PROVED** (paper, lq_3adic.md §9.5); fresh-agent audit: correct |
+| θ = ½ | density of μ_{1/2} is in **L¹ but not L²** (Tao Prop 1.14 + endpoint theorem) | PROVED (paper) given Tao (SOURCED) |
+| all θ | exact L² recursion Q_n = A₂Q_{n−1} + R_n; for θ > ½, L² density ⟺ sup R_n < ∞ | PROVED (paper); VERIFIED to 1e−9 (e97) |
+| θ = 0.8 / 0.6 / 0.5 / 0.4 | rigorous **dim₂ ≥ 0.99983 / 0.982 / 0.912 / 0.738** (pair-transfer-operator certificate, j = 3) | VERIFIED float64; interval version pending |
+| all g units | universality: same L^q increments for φ_a = g^{−a}(3y+1), g ∈ {2, 4, 5, 7, 8, 10, 28, −2, 1/2}; **the Collatz g = 2 converges slowest** (unexplained) | VERIFIED N = 14 |
 
 **Main open problem.** Absolute continuity for θ > θ₁ is the 3-adic analogue of the Bernoulli-convolution question. At θ = ½ it would give, via our dichotomy, linear L² growth with no least-atom hypothesis.
 
