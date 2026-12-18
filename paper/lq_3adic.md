@@ -441,3 +441,12 @@ Script: `experiments/e99_multifractal.py`. Exact law mod 3^14 for θ = 0.2, 0.3,
   - (iii) "3y*+1 is a power of g at the fixed point of φ₁": gen 4 has this (y* = 1) and is fast.
 - **Open (queue item 24):** decompose the off-diagonal collision term R_n (§9.3) by letter pairs (a, a′) for gen 2 vs gen 5, to locate the excess.
 - **Relevance:** the excess decays (≈ 0.9 per level at θ = 0.3), so this is a finite-N effect, not a counterexample. But it is a Collatz-specific arithmetic feature of μ_θ, and it is worth understanding.
+
+### 9.4c Exact certificates (queue item 18) — rigorous
+
+- **Exact rational arithmetic.** `experiments/e103_exact_cert.py` checks 𝓛h ≤ ρh in exact arithmetic: big integers, with the exact residue-class letter weights. It takes h from the C iteration; any positive h is admissible.
+  - **dim₂ μ_{4/5} ≥ 0.999827963** (j = 3), and ≥ 0.998349969 (j = 2).
+  - **dim₂ μ_{3/5} ≥ 0.981611562** (j = 3).
+  - The exact ρ agrees with the float64 ρ̂ to 12 digits.
+- **Code validation (e104, VERIFIED).** The same transition rule, iterated without the max from K_0 = 1, reproduces Q_m from the e90 law at θ = 0.7: 1.67383988, 1.71367188, 1.72972750 for m = 2..4, the e97 values to 7 digits. The β-average of K_m is exactly 1, i.e. Haar-invariant.
+- **Status:** these dim₂ lower bounds are **PROVED** (computer-assisted: exact arithmetic plus a reduction proved on paper). The j = 4 values in §9.4b rest on float64 with positive sums only, so a relative error below 1e−11; that is rigorous in principle, but there is no exact rerun.
