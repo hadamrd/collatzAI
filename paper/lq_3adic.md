@@ -550,4 +550,13 @@ The detail is s_n := ‖μ ∗ (m_n − m_{n−1})‖₁ = ‖f_n − f_{n−1}�
   - (ii) it weakens above θ_dyn but persists, because of fluctuations, which fits the slower but present excess at θ = ½;
   - (iii) a generator with both ingredients would be slow. None exists among the small integers other than 2: |g| < 3 together with g ≡ 2 mod 3 forces g = 2, and −1 has finite order.
 
+**Sharpened criterion (PROVED lemma + exact reformulation).**
+- **Lemma.** K_m(α, β) ≤ Q_m for every (α, β). By Cauchy–Schwarz, P(Z − αZ′ ≡ β mod 3^m) = Σ_x μ_m(x) μ_m(α^{−1}(x − β)) ≤ Σ_x μ_m(x)², since x ↦ α^{−1}(x − β) permutes the cells. So no relation mode can grow faster than Q_m itself.
+- **Consequence.** Let γ := lim Q_m^{1/m} (it exists by subadditivity, §0). Then dim₂ = 1 − log γ / log 3. From Q_m = A₂Q_{m−1} + R_m, with R_m = 3 Σ_{pairs} p_a p_{a′} K_{m−1}(y_{aa′}),
+
+  **the q = 2 conjecture (γ = max(1, A₂)) for θ < ½ ⟺ Σ_{pairs} p_a p_{a′} K_{m−1}(y_{aa′}) / Q_{m−1} → 0**, i.e. every off-diagonal relation state is asymptotically negligible against the diagonal.
+
+  If some relation family had K_m(y)/Q_m ↛ 0, then γ > A₂, and the weights-only conjecture would be **false** for that generator.
+- **g = 2 data, θ = 0.3** (e102): the (1,3)+(3,1) share of R_n divided by Q_{n−1} is 0.0325 at n = 3, 0.0254 at n = 5, 0.0157 at n = 9. It is decreasing, consistent with (r/A₂)^n ≈ 0.913^n. So the conjecture survives at θ = 0.3 so far. Item 29 runs the same test across θ.
+
 **Falsification angle (recorded as SPECULATION).** If the Collatz relation family ever had r ≥ A₂ for some θ < ½, or r ≥ 1 for some θ > ½, then dim₂, or L²-boundedness, would *differ* from the weights-only conjecture for g = 2. The numerics at θ = 0.6, 0.7 (bounded L² norms) already rule out r ≥ 1 there. Queued as item 29: map r(θ) against A₂(θ).
