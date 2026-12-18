@@ -1762,3 +1762,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - mixture_pow_le: Σ_i (Σ_k l_k x(s_k i))^{q+1} ≤ (Σ l_k)^{q+1} Σ_i x_i^{q+1}, whenever each s_k preserves Σ x^{q+1}. This is the case for unit rotations, which permute cells.
   - alls_sum is the summed-over-balls form, S_{j+m} ≤ S_j S_m in integer weights.
   - Route: two-term rearrangement, Chebyshev cross lemma, weighted power mean, exchange of sums. Axioms: propext, Quot.sound. Non-vacuity: 32 ≤ 40.
+- **Multifractal (item 8):** consistent, with low information. Lattice artefacts and the finite-N shift dominate, and the test is redundant with the L^q increments (lq_3adic.md §10).

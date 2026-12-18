@@ -32,7 +32,7 @@
 
 ## C. Numerics (C, capped)
 
-8. [ ] **Multifractal spectrum check.** From μ mod 3^17, histogram the local exponents −log μ(y)/(n log 3) and compare with the Legendre transform of τ(q) = −log₃ Σ p^q (conjectural f(α)). θ = 0.2, 0.3, 0.5.
+8. [x] RESULT: consistent, low information. Lattice artefacts and finite-N shift dominate; the saturated tail is invisible at N = 14 (lq_3adic.md §10). **Multifractal spectrum check.** From μ mod 3^17, histogram the local exponents −log μ(y)/(n log 3) and compare with the Legendre transform of τ(q) = −log₃ Σ p^q (conjectural f(α)). θ = 0.2, 0.3, 0.5.
 9. [x] RESULT: consistent. The rigorous bound D_n ≤ min(0, n g) holds, and the increments approach the prediction from below, slowly near q₀ (lq_3adic.md §7). **q < 1 side.** Run the L^q increments for q ∈ {0.3, 0.5, 0.8}, where the formula predicts g = min(0, (q−1) log 3 + log Σ p^q) with the sign conventions flipped. Check whether the formula also holds there; it is not claimed.
 10. [ ] **Overlap control 2.** A rotation-family control with an exact overlap, e.g. a duplicated letter or two letters with 2^{−a} ≡ 2^{−a′} mod 3^N periodically, compared with the predicted merged-alphabet τ.
 11. [x] RESULT: near θ₁ the deficit decays like n^{−1/2}, and the crossover scale n* ≈ σ²/(H−log 3)² (12 at ½, 170 at 0.42, 1750 at 0.40) orders the β trends. So N = 17 cannot test θ ∈ (θ₁, 0.44). lq_3adic.md §8. **θ = 0.42 crossover.** Is the crossover scale ~ 1/(H − log 3)²? Fit across θ ∈ {0.40, 0.41, 0.42, 0.45} at q = 1.05 using β_n trends.

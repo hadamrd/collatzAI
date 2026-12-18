@@ -319,3 +319,15 @@ At j = 2, θ = 0.8 gives ρ̂ = 1.0018, so ρ_j − 1 shrinks about 10× per dig
 - **Limit:** ρ_j ≥ 1 for every j. Haar invariance of 𝓛* gives ∫ max_child 𝓛h ≥ ∫ 𝓛h = ∫ h. So a finite-digit *positive* certificate can never prove a bounded L² density. That needs cancellation, i.e. a spectral gap.
 - **Open theory question:** does ρ_j → 1 for θ > ½, and ρ_j → A₂ for θ < ½? Either would prove the L^q conjecture at q = 2 (dim₂ = min(1, τ(2))) for that range.
 - **Try to break it:** at θ = 0.4 the certificate (0.738) sits below the rigorous upper bound 0.771. So it does not contradict (L). This is a sanity check that passed.
+
+## 10. Multifractal spectrum (queue item 8) — VERIFIED numerics, low information
+
+Script: `experiments/e99_multifractal.py`. Exact law mod 3^14 for θ = 0.2, 0.3, 0.5.
+
+- **μ-typical α.** Mean α is 0.525 at θ = 0.2, 0.709 at 0.3 and 0.927 at 0.5. The limits should be 0.569, 0.794 and 1, i.e. min(1, H/log 3). This is the known slow entropy convergence (the H_m excess of exact_dim_3adic.md).
+- **Left tail (α < typical).** The count spectrum f_N(α) is close to the Legendre transform of the conjectured τ_μ: 0.167 vs 0.180 at θ = 0.2, α = 0.275.
+  - At θ = ½, f_N lies slightly *above* the asymptotic curve: 0.475 vs 0.404 at α = 0.725.
+  - That is allowed. The rigorous Chebyshev bound uses the finite-n τ_n(q) < τ_∞(q), because D_n/n > g.
+- **Lattice artefact.** At θ = 0.2 and 0.3, bins alternate in height. Cell masses sit near the lattice ∏(1−θ)θ^{a−1}, with spacing log(1/θ)/(N log 3) ≈ 0.105 > bin width 0.05.
+- **Right tail (α > 1, the saturated part).** Not visible at N = 14.
+- **Verdict:** no contradiction. The test is not independent of the L^q increments (§2): τ is the Legendre dual of the spectrum, so this adds little.
