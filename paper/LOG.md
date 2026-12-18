@@ -1621,3 +1621,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Note re-anchored on the phase diagram** (`paper/adelic_view.md`): a three-threshold table, the "3-adic self-similar measures with rotations" framing, Furstenberg cut to one sentence.
 - **Replication report drafted** (`paper/eljaouhari_replication_report.md`), with the audit evidence under `experiments/lean/eljaouhari_audit/` (OurAudit.lean, build endpoints, leanchecker 390/390). Not sent to anyone.
 - **Correction:** the formalization is 390 modules (119 top-level + 273 Erdos1135), not "~2300 files". The repo's 1938-file `conditioned-residue-laws` subproject is outside the closure.
+- **Targeted literature search (SOURCED via agent).**
+  - No p-adic self-similar-measure result with unit/rotation factors, and none on their dimension or absolute continuity, was found.
+  - Nearest: Aoun–Guivarc'h (local fields, Hölder regularity only), Rapaport–Varjú (characteristic-0 function field), Lindenstrauss–Varjú and Kittle–Kogler (real only).
+  - The dimension formula and the a.c. threshold for μ_θ appear open; they stay labelled as conjectures. Details in adelic_view.md §5.

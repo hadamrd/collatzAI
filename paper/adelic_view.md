@@ -109,7 +109,12 @@ Letters P(a) = (1−θ)θ^{a−1}, a ≥ 1; θ = ½ is Tao's law. There are thre
   - Rapaport–Varjú (Duke 2024): Hochman's method over function fields.
   - Lindenstrauss–Meiri–Peres (Annals 1999); Bourgain (2007).
 - **Not found:** the θ-family transition, a 3-adic Hochman/Shmerkin theorem with rotations, §6 as a Shmerkin split, the §7 drift threshold. "Not found" is a search result, not proof of novelty.
-- **Pending targeted search:** "self-similar measures local fields", "p-adic Bernoulli convolutions", "stationary measures of random affine maps on ℚ_p", "self-similar measures with rotations non-archimedean".
+- **Targeted search (2026-12-18, second agent, about a dozen queries).** Phrases: "p-adic Bernoulli convolutions", "self-similar measures local fields", random affine maps on ℚ_p, p-adic Furstenberg / Ledrappier–Young / Hochman / Shmerkin. **No source treats p-adic self-similar measures with unit (rotation) factors, their dimension or their absolute continuity.** Nearest:
+  - Aoun–Guivarc'h (arXiv 1705.09593, JEMS 2020): stationary measures of affine random walks over any local field, units included. Hölder regularity only.
+  - Rapaport–Varjú (arXiv 2010.01022): a Hochman method in a characteristic-0 power-series field, not locally compact, so not ℚ_p.
+  - Lindenstrauss–Varjú (Duke 2016) and Kittle–Kogler (arXiv 2409.18936, 2610.10511): rotations and absolute continuity, real case only.
+  - **Verdict:** dim μ_θ = min(1, H/log 3) and a.c. above θ₁ appear open or unrecorded. Keep them labelled as conjectures. Still to check: papers citing Hare–Vávra, and "Erdős–Kahane p-adic".
+  - Agent's heuristic (INFERENCE): units preserve every ball 3^k Z₃, so at scale 3^{−n} rotations may cost nothing. A 3-adic inverse theorem could then be easier than the ℝ^d one.
 
 ## 6. Direction only
 
