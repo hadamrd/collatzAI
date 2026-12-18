@@ -145,3 +145,42 @@ SOURCED (Shmerkin, quoted via agent):
 - τ (from ε) must be small relative to 1/m, so that the O(mτ/η)·m bad digits are ≤ δN.
 - η = η(m) is non-effective. So choose m (= D) first, then τ and ε.
 - This matches Shmerkin's order: D first, ε last.
+
+## 5. Correction to §4 step 5, and the repaired bypass (INFERENCE, sketch; self-checked)
+
+**Flaw found while reading Shmerkin's proof of Thm 2.1** (SOURCED text, §3.5):
+- §4 step 5 assumed sets regular **digit by digit**, so that window laws are uniform on subtrees with integer branching per digit.
+- Regularizing digit by digit loses a constant factor per digit (3^{−cN}), which is useless.
+- Block regularity (blocks of D digits, Lemmas 3.6/3.7) costs about (log D)/D per digit. If done *before* the entropy step, this loss enters Δ, and the bad-block count Δ/η(D) ≤ δℓ would need log D ≲ δ·η(D). That fails, since η is non-effective and tiny.
+- **So §4 step 5 is wrong as written.**
+
+**Repaired order** (D first, then κ ≤ δη(D)/(3D), then τ = τ(κ) by BSG, then ε ≤ τ — Shmerkin's order):
+1. Lemma 3.3 gives the level sets A₁, B₁. Lemma 3.4 passes to L² energy. Shmerkin's Thm 3.2 (BSG, exponential regime, any abelian group) gives A′ = A₁ ∩ (X+H) and B′ = B₁ ∩ H with |A′+B′| ≤ 2^{3κm}|A′|.
+2. **Entropy step on the unregularized sets.** U_{A′}, U_{B′} satisfy Δ := H(U_{A′} ∗ U_{B′}) − H(U_{A′}) ≤ 3κm log 2.
+   - Use aligned blocks [sD, (s+1)D) as windows; the chain rule is exact, so no offset averaging is needed. Step (I), with Carry.lean `window_add_congr`, gives Σ_s E_{a,b} f(p_{s,a}, q_{s,b}) ≤ Δ.
+   - So the mass-weighted number of bad (block, a, b) is ≤ Δ/η(D) ≤ δℓ.
+3. **Near-structure.** For a good (s, a, b) there is an i = i(a,b) with:
+   - p_{s,a} (A′'s children of node a, uniform) ε′-close to K_i-invariant;
+   - q_{s,b} ε′-close to one K_i-coset (B2–B3; ShiftChain.lean for the chain K_i).
+4. **One split per block (median argument).**
+   - Let i_a := min and i_b := max of i over the good pairs. Good pairs have i_a ≤ i(a,b) ≤ i_b, and K_i-invariance for a smaller i implies it for larger i (bigger group).
+   - X = i_a and Y = i_b are independent with P(X > Y) ≤ β. Put i_s := the median of X. Then P(Y < i_s) ≤ 2β.
+   - So at least half of A′'s nodes are near K_{i_s}-invariant, and all but a 2β fraction of B′'s nodes are near one K_{i_s}-coset.
+5. **Prune and regularize afterwards.** These losses do not feed back into Δ.
+   - Keep good nodes at each block: a factor ≥ 1/2 per block, i.e. 2^{−m/D}.
+   - Prune B's children to the main coset: B then has **exactly** one value on digits [sD, sD+i_s). The factor is (1−ε′).
+   - Prune A to nearly full cosets: each coarse prefix keeps ≥ (1−√ε′)·3^{D−i_s} fine completions. When D − i_s is small, √ε′ < 1/3 makes this exactly full.
+   - Collapse B at the ≤ 2δℓ bad blocks (Lemma 3.7), at cost 3^{2δm}.
+   - Re-regularize both sets (Lemmas 3.6/3.7), at cost (log D)/D per digit.
+6. **Output:** split points n_s = sD + i_s such that **B has no branching on [sD, n_s)** and **A is almost fully branching on [n_s, (s+1)D)**.
+   - This is Bourgain's Thm 3.1(b) structure with the coarse/fine order reversed. In Z₃, subgroups are the *fine* digits.
+   - It holds for the pair (A, B) directly, so Lemma 3.9 is not needed.
+   - With S := ∪_s [n_s, (s+1)D): log₃|B| ≤ |S| + O(δm) and log₃|A| ≥ |S| − O(√ε′ ℓ). With near-constancy of μ on A and ν on B, this gives (vi), as in the last paragraph of Shmerkin's §3.5.
+   - Fixed-block form of (v), if Thm 5.1 needs it: coarse-grain to outer blocks D₂ = L·D, as in Cor 3.10.
+
+**Status:** INFERENCE, sketch.
+- It removes Bourgain's Thm 3.1 and Lemmas 3.8–3.9.
+- It uses BSG (SOURCED, general groups), our Claim 2′ ingredients (PROVED paper; LEAN for the carry and chain lemmas), and Shmerkin's Lemmas 3.3, 3.4, 3.6, 3.7.
+- Remaining checks:
+  - the median step when (a, b) ↦ i(a,b) is not monotone (handled by taking i_a, i_b as above, but needs a careful write-up);
+  - what Thm 5.1 and Prop 4.13 need — variable split points vs fixed blocks (queue item 4).

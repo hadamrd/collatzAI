@@ -1723,3 +1723,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Σ_buckets (bucket weight)^q ≥ (Σ_a w_a^q)^n, the integer-weight form of the L^q lower bound (L);
   - built from superadditivity of x^q, the grouped form, and the word-product identity;
   - non-vacuity: [1,2], n = 2, q = 2 gives 45 ≥ 25 with collisions.
+- **A4 bypass: flaw found and repaired** (lq_3adic.md §5).
+  - Digit-wise regularity (old step 5) costs 3^{−cN}. Block regularity done before the entropy step needs log D ≲ η(D), which is false.
+  - Repair: run the entropy dichotomy on the unregularized BSG pieces (κ after D), take one split per block by a median argument, then prune and regularize.
+  - Output: B has no branching on [sD, n_s) and A is almost full on [n_s, (s+1)D). This is Bourgain-type structure for the pair, and it gives (vi).
+  - Still INFERENCE.

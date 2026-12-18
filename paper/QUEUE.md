@@ -17,7 +17,7 @@
    - Output [θ−, θ+] with Tao's constants as published, and again with retuned constants. Name the lemma that sets each endpoint.
    - Notes go in `paper/ac_tao_route.md`.
 2. [x] **BSG check** (agent). RESULT: valid in any abelian group. Shmerkin's Thm 3.2 already handles the exponential regime (2^{κm} losses), so the A4 bypass gets |A′+B′| ≤ 2^{3κm}|A′|. Record whether Tao–Vu 2.35 holds in general abelian groups with K^C polynomial. Update lq_3adic.md §4(a).
-3. [ ] **Write the Z₃ Thm 2.1 in full** (lq_3adic.md §5), following §4 steps 1–6.
+3. [x] **Write the Z₃ Thm 2.1 in full** RESULT: found a flaw in the earlier step 5 (digit-wise regularity is unaffordable). Repaired: entropy step before regularizing, median split per block, giving Bourgain-type structure for (A, B) and (vi). lq_3adic.md §5, still a sketch. (lq_3adic.md §5), following §4 steps 1–6.
    - Check the Lemma 3.3 normalisations; the agent's reading may be garbled, so re-download Shmerkin if needed.
    - Try to break the integrality-gap step.
 4. [ ] **Shmerkin Thm 5.1 / Lemma 4.10 / Prop 4.13 transfer.** Agent read plus my own analysis, focused on multiscale regularity for maps with unit factors. Update the table.
