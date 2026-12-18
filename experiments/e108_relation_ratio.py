@@ -4,6 +4,9 @@ Q_m = 3^m sum_x mu_m(x)^2.  q=2 conjecture for theta < 1/2 requires kappa_m -> 0
 usage: e108_relation_ratio.py law.bin N g"""
 import sys, numpy as np
 path, N, g = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+# optional: explicit relation Z' = A Z + C (default A = g^2, C = (g^2-1)/3)
+A_ = int(sys.argv[4]) if len(sys.argv) > 4 else g*g
+C_ = int(sys.argv[5]) if len(sys.argv) > 5 else (g*g - 1)//3
 mu = np.fromfile(path, dtype=np.float32); tot = mu.sum(dtype=np.float64)
 c = (g*g - 1)//3
 ks = []
@@ -14,7 +17,7 @@ for m in range(2, N+1):
     for s0 in range(0, M, B):
         x = np.arange(s0, min(M, s0 + B), dtype=np.int64)
         a = nu[s0:s0 + len(x)].astype(np.float64)
-        Q += np.dot(a, a); K += np.dot(a, nu[(g*g*x + c) % M].astype(np.float64))
+        Q += np.dot(a, a); K += np.dot(a, nu[(A_*x + C_) % M].astype(np.float64))
     Q *= M/tot**2; K *= M/tot**2
     ks.append((m, K/Q, Q))
 print(' '.join(f"m={m}:{k:.4f}" for m, k, _ in ks))

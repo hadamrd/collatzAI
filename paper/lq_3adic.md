@@ -617,3 +617,34 @@ g = 5 at θ = 0.3 (relation 25x + 8) gives κ_14 = 0.0006, decaying at ≈ 0.6�
   - Extrapolated limit ≈ 0.955 (INFERENCE), against 1 − 1.1θ² = 0.956. So it converges **below 1**: no falsification at N = 17.
   - θ = 0.1 is already stable to 4 digits at N = 14 (0.9883), so it was not rerun.
   - Peak memory was 1509 MB of the 1536 MB cap; future N = 17 passes should use smaller chunks.
+
+### 11.4 Exact mechanism: a commuting relation and a self-loop (queue item 32) — PROVED identities + VERIFIED
+
+**Identity 1 (PROVED).** φ₁(2x+1) = 2φ₁(x) + 1. Both φ₁(x) = −1 + (3/2)(x+1) and ψ(x) := 2x+1 = −1 + 2(x+1) are affine maps fixing −1, so they commute.
+- Hence the relation **Z′ = ψ(Z)**, i.e. the pair state (½, −½), is mapped to itself by the letter pair (1, 1).
+- That branch is admissible: −½ − ½ + ¼ = −¾, divisible by 3.
+- So it is a **self-loop of 𝓛 with weight 3p₁²**, which gives K_m(½, −½) ≥ (3p₁²)^m.
+- Relative to the diagonal: 3p₁²/A₂ = p₁²/Σp² = (1−θ)(1+θ) = **1 − θ²**.
+
+**Identity 2 (PROVED; the feeding path).**
+- The (a, a+2) collisions live on Z′ = 4Z+1, by the Syracuse identity φ_{a+2}(4y+1) = φ_a(y).
+- Writing Z = φ₂(X) and Z′ = φ₁(X′), the relation Z′ = 4Z+1 becomes exactly X′ = 2X+1, through branch (2, 1) with weight 3p₂p₁.
+- So R_m ≥ 3p₁p₃ · 3p₂p₁ · K_{m−2}(½, −½) ≥ c (3p₁²)^m.
+- **PROVED consequence:** for g = 2 the L² excess Q_m − A₂Q_{m−1} is at least c(3p₁²)^m. So the slowness is real, with relative rate ≥ (1−θ²)^m. It is always subdominant, since p₁² < Σp².
+
+**Generic vs Collatz-specific (VERIFIED, e108 with an explicit relation).**
+- Every generator has the commuting relation ψ_g(x) = x* + g(x − x*), where x* = 1/(g−3) is the fixed point of φ₁. For g = 5 this is Z′ = 5Z − 2, and its self-loop is also admissible.
+
+| | θ = 0.1 | θ = 0.2 | θ = 0.3 | 1 − θ² at 0.3 |
+|---|---|---|---|---|
+| g = 2, relation 2Z+1 | 0.9883 | 0.9522 | 0.9000 | 0.91 |
+| g = 2, relation 4Z+1 | 0.9883 | 0.9522 | 0.9000 | (identical: same mode) |
+| g = 5, relation 5Z − 2 | — | — | **0.9101** (κ_14 = 0.30) | 0.91 |
+
+- So the **self-loop mode exists for g = 5 too**, at rate ≈ 1 − θ². What is Collatz-specific is the **short, heavy feeding path** from the diagonal collisions (a, a+2) into the self-loop, through the Syracuse identity.
+  - For g = 5, the analogous step from (1/25, −8/25) by branch (2, 1) is inadmissible (v₃(−44/5) = 0), and no feeding was found (e107).
+  - Hence only g = 2's L² norm is slowed.
+- The g = 2 ratio (0.900) sits slightly below 1 − θ² (0.91), while g = 5 sits at 0.910. That fits the feedback: for g = 2 the mode raises Q's effective growth above A₂.
+- This also explains the earlier fit 1 − r/A₂ ≈ 1.1θ²: it is 1 − θ² at leading order plus the feedback correction.
+
+**Status of the q = 2 conjecture for g = 2.** The obstruction mode is now explicit, with rate 3p₁² < A₂, so it is not a counterexample. A proof would have to show that every off-diagonal relation state has growth < A₂. Self-loops come from affine maps commuting with words; the largest weight 3p₁² is bounded by A₂. A systematic version is queued as item 34.

@@ -1784,3 +1784,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Rigorous j = 4 certificates (items 27, 30):** directed rounding gives dim₂ μ_{4/5} ≥ 0.99998141 and dim₂ μ_{9/10} ≥ 0.99999995 (CAP). The runs had converged by 40 iterations, so the θ = 0.9 miss of the A₂^{2j} description is real.
 - **Collatz mode across θ (item 29): no falsification.** κ_m = K_m(rel)/Q_m → 0 geometrically for θ ∈ {0.05, 0.1, 0.2, 0.3, 0.42}. The ratio r/A₂ ≈ 1 − 1.1θ², so the mode is nearly degenerate as θ → 0 (numerics cannot test the conjecture at small θ; a proof must beat an O(θ²) gap). At θ = 0.3 the ratio 0.900 matches the observed L² excess decay 0.898. Items 31–33 added.
 - **θ = 0.2 at N = 17 (item 31):** the relation-mode ratio is 0.9532 and converging to ≈ 0.955 < 1. No falsification of the q = 2 conjecture for g = 2. Memory peak was 1.51 GB under the 1.5 GB cap.
+- **Exact Collatz mechanism (item 32).** ψ(x) = 2x+1 commutes with φ₁ (common fixed point −1), so Z′ = 2Z+1 is a self-loop of the pair operator with weight 3p₁², a rate of 1 − θ² relative to the diagonal.
+  - It is fed by the Syracuse identity φ_{a+2}(4y+1) = φ_a(y) through branch (2,1), which gives a PROVED lower bound on the L² excess of c(3p₁²)^m.
+  - g = 5 has the same self-loop (κ ratio 0.9101 vs 1 − θ² = 0.91) but no feeding, so its L² norm is not slowed.
+  - Items 34 (systematic cycle bound) and 35 (Lean identities) queued.
