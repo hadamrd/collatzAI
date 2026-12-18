@@ -1,0 +1,16 @@
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.main_theorem_A|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.main_theorem_B|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.main_density_regularity|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.paper_exact_integrability|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.paper_collision_upper|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.paper_offset_integrability|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.main_theorem_C|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.paper_general_smoothing|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.main_quantitative_counting|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.paper_exact_dimension|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.paper_dense_spikes|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.paper_offset_laws|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: ENDPOINT_OK|SyracuseReport.main_sqrtLog_counting|[propext, Classical.choice, Quot.sound]
+info: CheckMainTheorems.lean:12:0: MAIN_THEOREMS_OK|All exact endpoints and axioms checked
+Build completed successfully (3836 jobs).
+[run_capped] exit=0 peak job memory=2863 MB incl. this wrapper (cap 4096 MB)

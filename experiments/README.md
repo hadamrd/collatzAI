@@ -239,3 +239,8 @@ wrong-h control and a wrong-rate control).
 - `leanchecker_batches.ps1 LAKE MODLIST LOG [BATCH]` — replays every module of a built Lake project through the
   kernel with the toolchain's `leanchecker`, one batch per call; run inside run_capped (batch 1 for Mathlib-heavy
   projects: 4 parallel imports exceed 4 GB).
+
+- `lean/Separation.lean` — LEAN (core, no Mathlib): no exact overlaps (`offset_inj`) and exponential 3-adic
+  separation (`separation`) for the Syracuse IFS φ_a(y) = 2^{-a}(3y+1). Compile: `lean Separation.lean` (~0.5 GB).
+- `lean/eljaouhari_audit/` — our audit of El Jaouhari's formalization: `OurAudit.lean` (direct #print axioms + type
+  ascriptions + corollary), build endpoint log, leanchecker 390/390 log. Report: `paper/eljaouhari_replication_report.md`.

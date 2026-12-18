@@ -1480,7 +1480,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - No sorry/axiom/native_decide. The checker enforces {propext, Classical.choice, Quot.sound}. All 413 run_cmd blocks only inspect the environment; no OS, file or network IO found.
   - Proof architecture: `atom_floor` = `paper_thm_construction` (a cylinder with a uniform density floor) + `uniform_density_of_positive_cylinder`.
     - The second is **exactly our least-atom localization lemma** (constant 3·2^{−2·3^q}·κ), found independently last night.
-    - The depth is entirely in the positive-cylinder construction, which uses a ~2300-file formalization of Tao's fine-scale mixing (`Erdos1135` modules).
+    - The depth is entirely in the positive-cylinder construction, which uses a formalization of Tao's fine-scale mixing (`Erdos1135`: 273 modules, ~108k lines; corrected 2026-12-18 — an earlier "~2300-file" count wrongly included the separate `conditioned-residue-laws` subproject).
   - **Status:** the claims are consistent with all our numerics: min D_n decreasing, a.c. via Hellinger ≈ 0.815, linear S_n. If the build passes, β = 1, ℓ > 0 and a.c. are machine-checked (unrefereed). That would supersede our β bound and settle our a.c. question. Building needs the user's OK: Mathlib pin 5450b53, Lean v4.30.0-rc2, ~750 MB source.
 - **Reviewer notes (2026-12-18), adopted.**
   - (a) **Dropped:** the candidate threshold γ = (log 4 − β log 3)/log(4/3), i.e. "β ≈ 1.04 needed". It is not derived and not found verbatim, so no conclusion is to be drawn from it.
@@ -1593,7 +1593,31 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Literature check (SOURCED via search agent; see adelic_view.md §5b).**
   - The stationary-measure view is Tao's own (Remark 1.13). The S-adic/skew-product framing appears in Petojević–Tamura (Nov 2026). Hare–Vávra treat p-adic self-similar measures only with p-power multipliers.
   - Not found: the θ-family transition at H = log 3, a p-adic Hochman/Shmerkin theorem with unit multipliers, §6 as a Shmerkin split, the §7 drift threshold.
-- **leanchecker replay of El Jaouhari's repo: PASSED, 390/390 modules, 0 failures** (VERIFIED). Ran 14:58–20:24 one module per call under run_capped 4 GB / 25% CPU, peak 591 MB. Log: `experiments/lean/eljaouhari_leanchecker.txt`.
+- **leanchecker replay of El Jaouhari's repo: PASSED, 390/390 modules, 0 failures** (VERIFIED). Ran 14:58–20:24 one module per call under run_capped 4 GB / 25% CPU, peak 591 MB. Log: `experiments/lean/eljaouhari_audit/leanchecker_390.txt`.
   - Every declaration of every module was re-checked by the kernel from its imports, so no environment hacking was detected.
   - This is the same kernel, not an independent one. nanoda was skipped as agreed with the reviewer.
   - Audit status: build ✓, own `#print axioms` ✓, statement faithfulness ✓, law cross-check ✓ (e87), mixing proved in-closure ✓, kernel replay ✓.
+
+## 2026-12-18 (night) — Reviewer round 3
+
+- **Separation lemma: LEAN** (`experiments/lean/Separation.lean`; core Lean v4.35.0, no Mathlib, standard axioms, 541 MB).
+  - Results: `G_odd`, `offset_inj` (no exact overlaps), `G_lt`, `separation` (|F(w) − F(w')|₃ > 3^{−k}2^{−(S+S')}).
+  - Encoding validated: G(reverse w)/2^S = F(w) exactly on 20,000 random words (VERIFIED). Non-vacuity checked with `decide` examples.
+  - Why it matters (reviewer 4): the maps never depend on θ, so ruling out overlaps removes the Pisot-type obstruction for every θ at once.
+- **Tao §7 second-moment check (reviewer 2; SOURCED reading).**
+  - There is no Parseval, collision, normSq or sum of squares of the Syracuse law anywhere in Fourier/ or Renewal/.
+  - The squares that do appear are Gaussian local-limit bounds for the letter random walk (fair-binomial "Pascal" tails exp(−r²/2m)) and Euclidean norms in the lattice. These are step-law moments, finite for all θ.
+  - So §7 is not L²-based in the A₂ sense, and A₂ > 1 does not block extending it below ½. The θ = ½ specialisation is "fair binomial", which would need biased-binomial versions.
+- **Thresholds clarified (reviewer 1).**
+  - θ_dyn = 1 − log₃2 = 0.369: zero real Lyapunov exponent (mean letter = log₂3); orbits grow below it and shrink above it. A dynamical threshold.
+  - θ₁ = 0.391: Shannon entropy = log 3. The measure-theoretic threshold.
+  - The law is singular on (0.369, 0.391), so the §7 drift condition is a requirement of the method, not the a.c. threshold.
+  - Full conjecture: μ_θ ≪ Haar iff θ > θ₁; at θ₁, dimension 1 but singular (SPECULATION).
+- **Reviewer's `minhunt.py` numbers: settled.**
+  - Stage 0 (`e72`, 2026-12-18) had already identified the reviewer's recursion X_k = 2^{−a_k}(3^{k−1} + X_{k−1}) as one index off from Tao's.
+  - e87's "reversed 3-powers" variant V3 reproduces the reviewer's reference value exactly: 0.2493 at n = 7.
+  - Their code computes the X-law, not Tao's law. minhunt.py itself is not on this machine, so it was not run.
+  - Our tilt and phase-diagram numbers use Tao's law (Stage 0 reconciliation).
+- **Note re-anchored on the phase diagram** (`paper/adelic_view.md`): a three-threshold table, the "3-adic self-similar measures with rotations" framing, Furstenberg cut to one sentence.
+- **Replication report drafted** (`paper/eljaouhari_replication_report.md`), with the audit evidence under `experiments/lean/eljaouhari_audit/` (OurAudit.lean, build endpoints, leanchecker 390/390). Not sent to anyone.
+- **Correction:** the formalization is 390 modules (119 top-level + 273 Erdos1135), not "~2300 files". The repo's 1938-file `conditioned-residue-laws` subproject is outside the closure.
