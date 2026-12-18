@@ -231,3 +231,10 @@ wrong-h control and a wrong-rate control).
 - `e82_relaxed_game.py`, `e82b_relaxed_game_big.py` — relaxed adversary game for Tao's least atom (lower bound
   D_n ≥ W_n); `validate K NMAX` mode checks W_n ≤ true cylinder minima. `e83_certify_beta.py KMIN KMAX` — exact
   integer certificate T v ≥ (P/Q) v ⇒ β ≤ 1 + log(Q/P)/log 3 (k = 12: β ≤ 1.0791; ~0.95 GB).
+- `e84_relaxed_game_p.py p theta KMAX NTRUE` — the relaxed game for (2, p) and θ-letters; falsification test of the
+  ρ_k ≈ 1 − 1/k pattern (thin phases: k(1−ρ_k) grows; thick (5, 0.7): falls toward 1). `e85_fourier_mixing.py NMAX θ…`
+  — finest-scale characteristic function across θ (written, not yet run). `e86_oscillation_theta.py NMAX θ…` — Tao's
+  Osc_{m,n} (Prop 1.14, eq. 1.26) across θ (n ≤ 13, ~0.5 GB).
+- `leanchecker_batches.ps1 LAKE MODLIST LOG [BATCH]` — replays every module of a built Lake project through the
+  kernel with the toolchain's `leanchecker`, one batch per call; run inside run_capped (batch 1 for Mathlib-heavy
+  projects: 4 parallel imports exceed 4 GB).

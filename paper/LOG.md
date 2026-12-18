@@ -1482,3 +1482,54 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - The second is **exactly our least-atom localization lemma** (constant 3·2^{−2·3^q}·κ), found independently last night.
     - The depth is entirely in the positive-cylinder construction, which uses a ~2300-file formalization of Tao's fine-scale mixing (`Erdos1135` modules).
   - **Status:** the claims are consistent with all our numerics: min D_n decreasing, a.c. via Hellinger ≈ 0.815, linear S_n. If the build passes, β = 1, ℓ > 0 and a.c. are machine-checked (unrefereed). That would supersede our β bound and settle our a.c. question. Building needs the user's OK: Mathlib pin 5450b53, Lean v4.30.0-rc2, ~750 MB source.
+- **Reviewer notes (2026-12-18), adopted.**
+  - (a) **Dropped:** the candidate threshold γ = (log 4 − β log 3)/log(4/3), i.e. "β ≈ 1.04 needed". It is not derived and not found verbatim, so no conclusion is to be drawn from it.
+  - (b) Per its abstract (SOURCED via the reviewer, Zenodo), El Jaouhari's counting theorem gives N_a(x, (2/log(4/3))·log x + D_a·Ψ(x)) ≥ c₀·x / exp(C₀Ψ(x)) = x^{1−o(1)}. If the build passes, this supersedes Krasikov–Lagarias 0.84; our β work would then be independent corroboration only.
+  - (c) The reduction lemma behind the β certificate must be checked independently (Lean), before any formalization of the certificate itself.
+  - (d) "ρ_k ≈ 1 − 1/k" is a pattern, not evidence. Falsification test: run the same game for (2, 5) at θ = ½ (thin phase, β > 1 known), plus p = 3, θ = 0.35.
+  - (e) Build checks: `#print axioms` on each main theorem directly, then nanoda/lean4checker. Confirm the mixing input is proved inside the closure, not carried as a hypothesis. Record failure type (environment vs kernel).
+  - (f) Next research question: does the cylinder-floor argument extend to general θ, exactly when the Shannon surplus is positive (θ > 0.391)?
+- **Build pass 1** (lake build CheckMainTheorems, capped 4 GB / 25% CPU): most of the 3836 jobs done. 8 modules failed, all **environment failures**: parallel processes hit the shared 4 GB cap ("INTERNAL PANIC: out of memory", mmap "failed to read file …olean", exit 0xC0000409). None is a kernel rejection or elaboration error in their proofs. The only other messages were linter-style `ring` hints inside successful modules. Pass 2 resumed with the same cap.
+- **Build pass 3: PASSED** ("Build completed successfully (3836 jobs)", peak 2863 MB under the 4 GB cap). Passes 1–2 failed only for environment reasons (see above).
+  - Their checker (CheckMainTheorems): ENDPOINT_OK for all 13 endpoints, each depending only on [propext, Classical.choice, Quot.sound]; MAIN_THEOREMS_OK.
+  - **Our own audit** (`scratchpad/OurAudit.lean`, compiled inside their environment, peak 651 MB):
+    - `#print axioms` run directly on main_theorem_A/B/C and main_quantitative_counting: standard three axioms only (VERIFIED).
+    - `example : MainTheoremA := main_theorem_A` and likewise for B and C typecheck, so the theorems prove exactly the audited statements.
+    - The definitions print as read: collatz, Reaches, predecessorCount, FloorAt.
+    - Corollary compiled by us: ∀ε>0 ∃x₀ ∀x ≥ x₀, x^{1−ε} ≤ #{|m| ≤ x : m reaches 1} (`audit_reaches_one`).
+  - **Mixing is proved, not assumed (VERIFIED by reading + axioms).** MixingBridge.paper_thm_mixing is derived from `Erdos1135.Tao.taoProp114FineScaleMixing`, a theorem (via Prop 1.17 polynomial decay) in a ~108k-line formalization of Tao's §6–7. The main theorem types are closed propositions, and the axiom check covers the whole closure.
+- **Where θ = ½ enters (reviewer question (f)).** Read from the sources:
+  - (i) The mixing input: Tao's Prop 1.14 is formalized only for Geom(½) (`letterLaw_eq_geom2PNat : letterLaw = geom2PNat := rfl`).
+  - (ii) The selected blocks are centred at letter-sum 2b, the mean 1/(1−θ) at θ = ½, with a window of about b^{3/5}.
+  - (iii) `letterLaw_next`: P(a+1) = P(a)/2, which is our half ladder.
+  - (iv) Explicit constants: 2^{b₀+1} + 16^{b₀}, b₀ = 10⁶.
+  - Items (ii)–(iv) are mechanical in θ. Item (i) is not.
+- **Observation: Tao's Prop 1.14 already implies μ ≪ Haar at θ = ½.** PROVED (paper, short), given Tao's Prop 1.14 (SOURCED, Tao 2022, Forum Math. Pi; formalized in their repo).
+  - Osc_{m,n} = Σ_Y |c_n(Y) − 3^{m−n} c_m(Y mod 3^m)| is, up to the factor 2/3, the L¹(Haar) distance between the level-n and level-m step densities.
+  - Prop 1.14 bounds it by C_A m^{−A} for all n ≥ m, so the densities are L¹-Cauchy with a limit f.
+  - Then μ(C) = ∫_C f for every cylinder, so μ = f·Haar.
+  - Consequences:
+    - Our "a.c. at θ = ½" question was already settled by Tao (2019/2022). The Hellinger/Kakutani numerics were evidence for a known corollary, not a new result.
+    - With our dichotomy, S_n ≥ cn at θ = ½ holds unconditionally (given Tao).
+    - The new content in El Jaouhari is the LOWER floor (Haar ≪ μ, ℓ > 0, β = 1).
+- **Answer to (f) (INFERENCE).**
+  - For θ < θ₁ = 0.3909, μ is singular (our Lean Rényi bound + Kakutani). So the θ-analogue of Prop 1.14 must FAIL there, since it would force a.c.
+  - Hence the θ-dependence of the whole El Jaouhari argument sits in the mixing input. A θ-general cylinder floor needs a θ-general Prop 1.14, which can only hold for θ ≥ θ₁.
+  - Whether Tao's §7 Fourier/renewal proof extends all the way down to the Shannon threshold is open (SPECULATION). His argument is not entropy-based, so it might cover only part of the thick phase.
+  - Numerical check queued: `e86_oscillation_theta.py`, Osc_{m,n} across θ.
+- **e86 (VERIFIED numerics, NOT a decisive test).** Osc_{m,n} for θ = 0.30, 0.35 (thin) and 0.45, 0.5, 0.6 (thick), n ≤ 13.
+  - At m = 1, n = 9 → 11 → 13:
+    - θ = 0.35: 1.354 → 1.409 → 1.457.
+    - θ = 0.45: 0.982 → 1.016 → 1.040.
+    - θ = 0.5: 0.803 → 0.822 → 0.835.
+  - Thin θ drifts up faster (toward 2, as singularity requires), and all increments decelerate.
+  - At n ≤ 13 the split between phases is one of degree, not kind. This is consistent with the inference above but does not test it. Hellinger (`e79`) remains the sharper diagnostic.
+- **leanchecker** (ships with v4.30.0-rc2: re-runs every declaration of a module through the kernel from its imports; detects environment hacking; NOT an independent kernel).
+  - Driver: `experiments/leanchecker_batches.ps1`, all 390 own modules, under run_capped 4 GB / 25%.
+  - Batches of 4 modules hit the 4 GB cap (environment failure: "failed to read file …olean", peak 4097 MB). Rerunning one module per call (~50 s each).
+- **e84: falsification test of ρ_k ≈ 1 − 1/k (reviewer (d)). The pattern SURVIVED** (VERIFIED numerics; the pattern itself stays SPECULATION).
+  - (2, 5), θ = ½, THIN (H = 1.386 < log 5): k(1−ρ_k) = 0.84, 1.68, 2.44, 2.88, 3.07, 3.39 for k = 1..6. It grows, and ρ_6 = 0.434 sits near the true per-level min decay (0.41–0.54).
+  - (2, 3), θ = 0.35, THIN: k(1−ρ_k) = 2.12, 2.40, 2.44, 2.59 for k = 5..8. It grows.
+  - (2, 5), θ = 0.7, THICK (H = 2.036 > log 5): k(1−ρ_k) = 1.08, 1.36, 1.27, 1.18, 1.14 for k = 2..6. It falls toward ≈ 1, as at (2, 3), θ = ½.
+  - Reading: the 1/k law appears only in the thick phase, where β = 1 is expected, and fails where β > 1 is forced. So it is not an artifact of the method.
+  - Small k only. The value of the constant (≈ 1) is unexplained.

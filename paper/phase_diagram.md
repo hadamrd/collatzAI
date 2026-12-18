@@ -14,9 +14,12 @@ Critical lines: H_q(θ) = log 3, i.e. A_q(θ) = 1. Shannon point θ₁ = 0.3909;
 | q = 2, θ = ½ (on the critical line) | exact OFF_n = 3Σ4^{−d}Γ_{n−1}(d); S_n → ∞ unconditionally; S_n ≥ c·n if μ is a.c. | PROVED (paper) + **LEAN** algebra (`ladder_sq`) + VERIFIED |
 | μ at any θ | pure type: a.c. or singular | PROVED (paper, standard) |
 | H_q > log 3, q > 1 (p = 3, 5, 7) | L^q bounded (Conjecture R) | VERIFIED numerics, NOT REFUTED (INFERENCE) |
-| θ = ½ | μ absolutely continuous; Hellinger affinity ≈ 0.815 | INFERENCE (`e79`) |
+| θ = ½ | μ absolutely continuous (hence S_n ≥ c·n by the dichotomy) | PROVED (paper, short) **given Tao's Prop 1.14** (SOURCED): fine-scale mixing makes the level densities L¹-Cauchy. Was already a corollary of Tao (2019); our Hellinger ≈ 0.815 (`e79`) is only numerical corroboration |
 | θ = ½ | least atom ℓ > 0 (El Jaouhari); Tao's β = 1 (min D_n = 3^{o(n)}) | ℓ undecided: min D_n ↓ 0.0286 at n = 16, but slowing (×0.973 per level). β ≤ **1.2577** from Tao's supermultiplicativity (float64) |
 | θ = ½ | S_n ≤ C·n (OFF_n bounded); OFF_∞ ≈ 0.318 | open; VERIFIED to n = 15 |
+
+| θ = ½ | Tao's least-atom exponent β ≤ **1.0791** | computer-assisted, PROVED: relaxed adversary game (horizon k = 12) + exact integer certificate (`e83`); the reduction lemma is PROVED (paper); not yet Lean |
+| θ = ½ | β = 1, ℓ > 0, μ a.c. with ess inf f = (2/3)ℓ; x^{1−o(1)} predecessor counting | CLAIMED with a Lean proof by El Jaouhari (github neljaouh/uniform-syracuse-atoms-lean, e4a195f; unrefereed). **Our independent build PASSED** (3836 jobs, capped); our own `#print axioms` on Theorems A/B/C = standard three only; statements audited as faithful; mixing input (Tao Prop 1.14) proved inside the closure. leanchecker replay: see LOG |
 
 **Main open problem.** Absolute continuity for θ > θ₁ is the 3-adic analogue of the Bernoulli-convolution question. At θ = ½ it would give, via our dichotomy, linear L² growth with no least-atom hypothesis.
 
