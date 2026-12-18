@@ -120,6 +120,51 @@ static int run_geom(int p, double theta, int Nmax, int nq, double *qs) {
     return 0;
 }
 
+/* geomg: phi_a(y) = g^{-a} (p y + 1) with geometric weights; g a unit, g = 2^s mod p^n (s found by
+   brute-force discrete log at each level).  G[L] = sum_a p_a nu[L + s a]; computed out of place by the
+   recurrence G[L] = (1-th) nu[L+s] + th G[L+s] along each cycle of L -> L+s mod T.  (p = 3 only.) */
+static int run_geomg(int p, double theta, int Nmax, long gen, int nq, double *qs) {
+    double *prevD = calloc(nq, sizeof(double));
+    printf("# geomg p=%d theta=%.4f gen=%ld Nmax=%d\n", p, theta, gen, Nmax);
+    float *mu = malloc(sizeof(float)); mu[0] = 1.0f;
+    int amax = (int)ceil(log(1e-40) / log(theta)) + 2;
+    for (int n = 1; n <= Nmax; n++) {
+        uint64_t mod = ipow(p, n), modprev = ipow(p, n - 1), T = (uint64_t)(p - 1) * modprev;
+        uint64_t s = 0, u = 1, gm = ((uint64_t)gen) % mod;
+        while (u != gm) { u = (u * 2) % mod; s++; if (s > T) { fprintf(stderr, "gen not a power of 2 mod p^n\n"); return 1; } }
+        float *nu = malloc(T * sizeof(float)), *G = malloc(T * sizeof(float));
+        char *done = calloc(T, 1);
+        if (!nu || !G || !done) { fprintf(stderr, "alloc failed n=%d\n", n); return 1; }
+        u = 1;
+        for (uint64_t M = 0; M < T; M++) { nu[M] = (u % p == 1) ? mu[(u - 1) / p] : 0.0f; u = (u * 2) % mod; }
+        free(mu);
+        for (uint64_t start = 0; start < T; start++) {
+            if (done[start]) continue;
+            /* cycle start, start+s, ...; value at start by direct sum, then walk backward:
+               G[L - s] = (1-th) nu[L] + th G[L]. */
+            double acc = 0, w = 1 - theta;
+            for (int a = 1; a <= amax; a++) { acc += w * nu[(start + (uint64_t)a * s) % T]; w *= theta; }
+            G[start] = (float)acc; done[start] = 1;
+            uint64_t L = start; double Gv = acc;
+            for (;;) {
+                uint64_t Lm = (L + T - (s % T)) % T;
+                if (done[Lm]) break;
+                Gv = (1 - theta) * nu[L] + theta * Gv;
+                G[Lm] = (float)Gv; done[Lm] = 1; L = Lm;
+            }
+        }
+        free(nu); free(done);
+        report(n, p, G, T, nq, qs, prevD);
+        if (n == Nmax) { free(G); break; }
+        mu = calloc(mod, sizeof(float));
+        u = 1;
+        for (uint64_t L = 0; L < T; L++) { mu[u] = G[L]; u = (u * 2) % mod; }
+        free(G);
+    }
+    free(prevD);
+    return 0;
+}
+
 static int run_ifs(int p, int Nmax, const char *dlist, int nq, double *qs) {
     int d[64], nd = 0;
     char buf[512]; strncpy(buf, dlist, 511); buf[511] = 0;
@@ -149,6 +194,10 @@ int main(int argc, char **argv) {
         int p = atoi(argv[2]); double th = atof(argv[3]); int N = atoi(argv[4]);
         for (int i = 5; i < argc && nq < 64; i++) qs[nq++] = atof(argv[i]);
         return run_geom(p, th, N, nq, qs);
+    } else if (!strcmp(argv[1], "geomg")) {   /* geomg p theta Nmax gen q... */
+        int p = atoi(argv[2]); double th = atof(argv[3]); int N = atoi(argv[4]); long g = atol(argv[5]);
+        for (int i = 6; i < argc && nq < 64; i++) qs[nq++] = atof(argv[i]);
+        return run_geomg(p, th, N, g, nq, qs);
     } else if (!strcmp(argv[1], "ifs")) {
         int p = atoi(argv[2]); int N = atoi(argv[3]);
         for (int i = 5; i < argc && nq < 64; i++) qs[nq++] = atof(argv[i]);

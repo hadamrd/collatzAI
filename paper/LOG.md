@@ -1763,3 +1763,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - alls_sum is the summed-over-balls form, S_{j+m} ≤ S_j S_m in integer weights.
   - Route: two-term rearrangement, Chebyshev cross lemma, weighted power mean, exchange of sums. Axioms: propext, Quot.sound. Non-vacuity: 32 ≤ 40.
 - **Multifractal (item 8):** consistent, with low information. Lattice artefacts and the finite-N shift dominate, and the test is redundant with the L^q increments (lq_3adic.md §10).
+- **Generator universality (item 10, VERIFIED N = 14):** φ_a = g^{−a}(3y+1) for g ∈ {2, 4, 5, 7, 8, 10, 28, −2, 1/2} all converge toward the same g(q). The Collatz g = 2 is uniquely slow (θ = 0.3, q = 2: excess 0.012 vs ≤ 0.0004). Height, mod-3 and fixed-point explanations were falsified. Item 24 added (lq_3adic.md §11).

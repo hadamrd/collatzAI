@@ -331,3 +331,35 @@ Script: `experiments/e99_multifractal.py`. Exact law mod 3^14 for θ = 0.2, 0.3,
 - **Lattice artefact.** At θ = 0.2 and 0.3, bins alternate in height. Cell masses sit near the lattice ∏(1−θ)θ^{a−1}, with spacing log(1/θ)/(N log 3) ≈ 0.105 > bin width 0.05.
 - **Right tail (α > 1, the saturated part).** Not visible at N = 14.
 - **Verdict:** no contradiction. The test is not independent of the L^q increments (§2): τ is the Legendre dual of the spectrum, so this adds little.
+
+## 11. Universality in the rotation generator (queue item 10, overlap control 2) — VERIFIED numerics
+
+**Setup.**
+- New e90 mode `geomg p θ N g`: φ_a(y) = g^{−a}(3y+1) with the same geometric weights.
+- It uses a cycle recurrence in discrete-log coordinates. For g = 2 it reproduces `geom` to 10 digits.
+- **The conjecture predicts the same dim_q for every unit g:** only the weights enter τ, and there are no exact word coincidences.
+- Data: `experiments/data/e100_gen_*.txt`, N = 14.
+
+**θ = 0.3** (singular regime, predicted g(2) = 0.479501, g(3) = 1.154568). Excess d_n − g at q = 2:
+
+| g | n = 6 | n = 10 | n = 14 | decay per level |
+|---|---|---|---|---|
+| **2 (Collatz)** | 0.0303 | 0.0190 | **0.0123** | ≈ 0.90 |
+| 8 = 2³ | 0.0123 | 0.0022 | 0.0004 | ≈ 0.7 |
+| 5 (another generator of Z₃^×) | 0.0057 | 0.0011 | 0.0003 | ≈ 0.7 |
+| 7, 4, −2, 1/2 | ≤ 0.007 | ≤ 0.0008 | ≤ 0.0002 | ≈ 0.6–0.7 |
+| 10 = 1+9, 28 = 1+27 | coarse-scale lag (rotations ≡ 1 mod 3^k) | | → g | |
+
+- At q = 3 every g ≠ 2 gives d_14 = 1.15457–1.15470, i.e. g to about 1e−4. Gen 2 gives 1.1714.
+- **θ = 0.5, above q*:** at q = 4 the n = 14 excess is 0.043 for gen 2, against 0.007 for gen 5 and 0.008 for gen 1/2.
+- **θ = 0.7:** all generators give L² increments → 0, at rate ≈ A₂.
+
+**Reading:**
+- **Universality: consistent (VERIFIED, N = 14).** Every generator converges toward the same g.
+- **The Collatz generator 2 is uniquely slow**, everywhere we looked.
+- Hypotheses tried and **falsified**:
+  - (i) archimedean height of the Collatz numerators: −2 and 1/2 have the same height but are fast;
+  - (ii) the mod-3 sign structure: 5, 8 and 1/2 share 2 ≡ −1 mod 3 and are fast;
+  - (iii) "3y*+1 is a power of g at the fixed point of φ₁": gen 4 has this (y* = 1) and is fast.
+- **Open (queue item 24):** decompose the off-diagonal collision term R_n (§9.3) by letter pairs (a, a′) for gen 2 vs gen 5, to locate the excess.
+- **Relevance:** the excess decays (≈ 0.9 per level at θ = 0.3), so this is a finite-N effect, not a counterexample. But it is a Collatz-specific arithmetic feature of μ_θ, and it is worth understanding.

@@ -34,7 +34,7 @@
 
 8. [x] RESULT: consistent, low information. Lattice artefacts and finite-N shift dominate; the saturated tail is invisible at N = 14 (lq_3adic.md §10). **Multifractal spectrum check.** From μ mod 3^17, histogram the local exponents −log μ(y)/(n log 3) and compare with the Legendre transform of τ(q) = −log₃ Σ p^q (conjectural f(α)). θ = 0.2, 0.3, 0.5.
 9. [x] RESULT: consistent. The rigorous bound D_n ≤ min(0, n g) holds, and the increments approach the prediction from below, slowly near q₀ (lq_3adic.md §7). **q < 1 side.** Run the L^q increments for q ∈ {0.3, 0.5, 0.8}, where the formula predicts g = min(0, (q−1) log 3 + log Σ p^q) with the sign conventions flipped. Check whether the formula also holds there; it is not claimed.
-10. [ ] **Overlap control 2.** A rotation-family control with an exact overlap, e.g. a duplicated letter or two letters with 2^{−a} ≡ 2^{−a′} mod 3^N periodically, compared with the predicted merged-alphabet τ.
+10. [x] RESULT: universality is consistent; every generator g converges to the same g(q). The Collatz generator 2 is uniquely slow (excess 0.012 vs ≤ 0.0004 at θ = 0.3, q = 2). Three explanations were falsified (lq_3adic.md §11). **Overlap control 2.** A rotation-family control with an exact overlap, e.g. a duplicated letter or two letters with 2^{−a} ≡ 2^{−a′} mod 3^N periodically, compared with the predicted merged-alphabet τ.
 11. [x] RESULT: near θ₁ the deficit decays like n^{−1/2}, and the crossover scale n* ≈ σ²/(H−log 3)² (12 at ½, 170 at 0.42, 1750 at 0.40) orders the β trends. So N = 17 cannot test θ ∈ (θ₁, 0.44). lq_3adic.md §8. **θ = 0.42 crossover.** Is the crossover scale ~ 1/(H − log 3)²? Fit across θ ∈ {0.40, 0.41, 0.42, 0.45} at q = 1.05 using β_n trends.
 
 ## D. Theory pushes
@@ -54,5 +54,6 @@
 21. [ ] **θ = ½, R_n → 0.466: prove lim inf R_n > 0.** That would rigorously give "no L² density at θ = ½". R_n is an off-diagonal collision density. A lower bound might follow from the diagonal-like pairs (a, a+2) alone.
 22. [ ] **q = 3, 4 rate anomaly at θ = 0.6** (0.781 and 0.835 vs A₂ = 0.75). Identify the slow mode: test the candidate three-point patterns.
 23. [ ] **Theory: ρ_j → 1?** Think about why the sup-coarse-graining loss shrinks about 10× per digit. A proof would give dim₂ = 1 for θ > ½, i.e. the L^q conjecture at q = 2.
+24. [ ] **Why is generator 2 slow?** Decompose R_n by letter pairs (a, a′) and by level for gen 2 vs gen 5 at θ = 0.3 (exact law mod 3^10). Which pairs carry the excess collisions? Is it near-coincidence of high-mass rational points (−1, −1/2, −1/4, …)?
 
 ## Done
