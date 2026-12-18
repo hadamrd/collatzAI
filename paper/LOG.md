@@ -1625,3 +1625,20 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - No p-adic self-similar-measure result with unit/rotation factors, and none on their dimension or absolute continuity, was found.
   - Nearest: Aoun–Guivarc'h (local fields, Hölder regularity only), Rapaport–Varjú (characteristic-0 function field), Lindenstrauss–Varjú and Kittle–Kogler (real only).
   - The dimension formula and the a.c. threshold for μ_θ appear open; they stay labelled as conjectures. Details in adelic_view.md §5.
+
+## 2026-12-18 (late) — Mission: 3-adic Hochman track for (D), Steps 1–4 (checkpoint; Tao route for (A) NOT started)
+
+- **1a separation: LEAN** (earlier today).
+- **1b rotation invariance: LEAN** (`experiments/lean/RotationInvariance.lean`, Mathlib, standard axioms, 3.4 GB).
+  - For every φ, every n ≤ N and every unit u: Σφ(ν mod 3^n) is invariant (`Hn_unit_mul`; `Hn_coprime_mul` for 3 ∤ u). Shannon and all Rényi entropies are instances.
+  - Non-vacuity: ×3 breaks it, via the collision functional on Z/3, 1/3 ↦ 1 (`times_three_not_invariant`).
+  - First attempt with `Real.negMulLog` hit the 4 GB cap (environment failure), so the lemma was generalised to arbitrary φ.
+  - Numerical cross-check with Shannon on Z/3^6: |ΔH_n| ≤ 2e−15 for units; ×3 changes it by ≥ 0.98 (VERIFIED).
+- **Step 2 verdict: (ii), routine modification, with a sketch to write up** (paper/hochman_3adic.md).
+  - LMP (SOURCED, read via agent with exact quotes) has no quantitative multiscale inverse theorem: Thm 1.1, Lemmas 5.1–5.4, Prop 6.1 and Cor 6.2 are qualitative or monotonicity results. So not (i).
+  - Claim 2 (sketch): a 3-adic Cor 5.5 via carry-free conditioning on both prefixes, the equality case in Z/3^m (subgroup chain 3^iZ/3^m), compactness at fixed m, and averaging over window offsets. This replaces Hochman §4 (Berry–Esseen).
+- **Step 3 truncation: PROVED (paper).** Chernoff gives P(S > Ck) ≤ e^{−I(C)k}. The separation scale is N_k = ⌈k(1+2C log₃2)⌉ + 1. H(W|good) ≥ kH − O(1), and the tail changes H_n by O(1) for n ≍ k.
+- **Step 4: ingredient table** (10 rows). Rows 1 and 1b are LEAN; rows 2–6 and 8 routine or PROVED; row 7 (the inverse theorem) is a sketch; row 9 (conclusion) is conditional on row 7.
+- **Estimate: (D) is "one gap"** (row 7 write-up). (D) is stated for entropy dimension.
+- Drafted `paper/expert_question_draft.md` (not sent).
+- Note: the reading agent assumed |r|₃ = 1 and called units the "main obstacle". That is wrong: |3·2^{−a}|₃ = 1/3, so τ is a scaled, rotated copy and 1b handles the rotation.
