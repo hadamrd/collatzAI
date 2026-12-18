@@ -586,3 +586,29 @@ Predictions were recorded in QUEUE.md before the runs (e101, j = 4, 40 iteration
   - **dim₂ μ_{4/5} ≥ 0.99998141** (ρ_up = 1.000020418128);
   - **dim₂ μ_{9/10} ≥ 0.99999995** (ρ_up = 1.000000054546).
 - **Convergence (item 30).** ρ̂ is identical at 40 and at 80 iterations for θ = 0.8 and 0.9. So the θ = 0.9 factor 33.8 (§9.4d) is **not** an under-iteration artefact. The partial miss of the A₂^{2j} description stands.
+
+### 11.3 Map of the Collatz relation mode across θ (queue item 29) — VERIFIED, no falsification
+
+**Test.** The quantity is κ_m := K_m(rel)/Q_m, with K_m(rel) = 3^m Σ_x μ_m(x) μ_m(4x+1) (the relation Z′ = 4Z+1). By the §11.2 criterion, the q = 2 conjecture for g = 2, θ < ½ needs κ_m → 0. Script: `experiments/e108_relation_ratio.py`, exact laws mod 3^14.
+
+| θ | κ_14 | κ_m/κ_{m−1}, last levels (≈ r/A₂) | 1 − ratio | 1.1 θ² |
+|---|---|---|---|---|
+| 0.05 | 0.0481 | 0.9973 (stable to 4 digits) | 0.0027 | 0.0028 |
+| 0.1 | 0.0848 | 0.9883 (stable) | 0.0117 | 0.011 |
+| 0.2 | 0.0983 | 0.9505 → 0.9522 (slowly rising) | 0.048 | 0.044 |
+| 0.3 | 0.0617 | 0.8943 → 0.9000 | 0.100 | 0.099 |
+| 0.42 | 0.0384 | 0.855 | 0.145 | 0.19 |
+| 0.5 | 0.0940 | 0.94 (rising) | — | — (g = 5 gives the same 0.936: K bounded while Q_m ∼ m) |
+| 0.6 | 0.2689 → const | 0.998 | — | — (both converge: L² regime, κ_∞ ≈ 0.27) |
+
+g = 5 at θ = 0.3 (relation 25x + 8) gives κ_14 = 0.0006, decaying at ≈ 0.6–0.75.
+
+**Reading:**
+- **No falsification (VERIFIED, N = 14).** For every θ < ½ tested, κ_m decays geometrically with ratio < 1, so the Collatz mode stays subdominant.
+- The θ = 0.3 ratio, 0.900, matches the directly observed L² excess decay of 0.898 (§11). That is a cleaner match than the path-count estimate 0.913.
+- **Prediction (i) of §11.2 confirmed:** the mode strengthens as θ decreases.
+- **New (INFERENCE):** 1 − r/A₂ ≈ 1.1θ² for θ ≤ 0.3. The mode becomes *nearly degenerate* with the diagonal as θ → 0.
+- **Consequences:**
+  - (a) At small θ, finite-N numerics converge to the conjectured dim₂ only like (1 − θ²)^N, so they cannot test the conjecture there.
+  - (b) Any proof of the q = 2 conjecture for small θ must beat a gap of order θ², with no uniform spectral gap.
+  - (c) The ratio at θ = 0.2 is still drifting up in the 4th digit (0.9505 → 0.9522). That is the most fragile point; queued as item 31 to check at N = 17.
