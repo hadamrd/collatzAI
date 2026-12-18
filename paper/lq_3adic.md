@@ -512,3 +512,24 @@ The detail is s_n := ‖μ ∗ (m_n − m_{n−1})‖₁ = ‖f_n − f_{n−1}�
 - **Next:** follow the orbit of the state (α, β) = (1/4, −1/4) under the pair dynamics (§9.4) and look for near-returns to the diagonal (1, 0) along high-weight branches.
 
 **Relevance.** This is a genuinely Collatz-specific (2-and-3) arithmetic feature of μ_θ: the classic x ~ 4x+1 equivalence of the 3x+1 map shows up as near-overlaps of the IFS. It slows convergence, but it does not change the dimension asymptotics (§11).
+
+### 11.2 The competing mode (queue item 25) — VERIFIED exploration + INFERENCE
+
+**Method.** `experiments/e107_pair_orbit.py` follows exact rationals under the pair dynamics (letters ≤ 7, pruning at weight 1e−7, at most 4000 states). It starts from the relation state of §11.1: (1/4, −1/4) for g = 2 and (1/25, −8/25) for g = 5. The total admissible path weight after k steps is K_k(start), since K_k = 𝓛^k 1.
+
+| k | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| g = 2: K_k(1/4, −1/4) | 0.532 | 0.809 | 1.208 | 1.792 | **2.650** (×1.48 per step) |
+| g = 5: K_k(1/25, −8/25) | 0.532 | 0.502 | 0.340 | 0.411 | 0.364 (bounded) |
+
+- **No near-returns to the diagonal (1, 0).** All closeness depths are ≤ 2 for g = 2, with weight below 3e−4.
+- Instead, the g = 2 orbit stays inside a family of **low-height rational relations** Z′ = 2^k Z + c with small c: (1/2, −1/2), (1/8, −5/8), (1/64, −117/64), …. Admissibility mod 3 is frequent there, so the local weight is supercritical.
+- For g = 5 the numerators blow up immediately (e.g. −4692708/15625), and the states behave generically.
+
+**Quantitative match (INFERENCE).**
+- A second exponential mode with rate r ≈ 1.475 (the last three step ratios are 1.493, 1.483, 1.479) competes with the diagonal mode A₂ = 1.615 at θ = 0.3.
+- That predicts the L² increment excess decays like (r/A₂)^n ≈ 0.913^n.
+- **Observed for g = 2: 0.888 → 0.898 per level (n = 6..14). For g = 5: ≈ 0.7.**
+- So the Collatz slowdown is explained, to about 2%, by a *subdominant mode* of the pair operator, carried by low-height 2-power relations between Z and Z′. It is subdominant (r < A₂), so the dimension is unchanged, as observed in §11.
+
+**Falsification angle (recorded as SPECULATION).** If the Collatz relation family ever had r ≥ A₂ for some θ < ½, or r ≥ 1 for some θ > ½, then dim₂, or L²-boundedness, would *differ* from the weights-only conjecture for g = 2. The numerics at θ = 0.6, 0.7 (bounded L² norms) already rule out r ≥ 1 there. Queued as item 29: map r(θ) against A₂(θ).
