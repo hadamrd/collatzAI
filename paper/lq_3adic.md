@@ -340,8 +340,8 @@ At j = 2, θ = 0.8 gives ρ̂ = 1.0018, so ρ_j − 1 shrinks about 10× per dig
 
 | θ | ρ₂ − 1 | ρ₃ − 1 | ρ₄ − 1 | per-digit factor | 1/A₂² |
 |---|---|---|---|---|---|
-| 0.5 | 0.1606 | 0.1020 | (running) | 1.57 | 1 |
-| 0.6 | 0.0542 | 0.0204 | (running) | 2.66 | 1.78 |
+| 0.5 | 0.1606 | 0.1020 | 0.0774 | 1.57, then 1.32 (slowing) | 1 |
+| 0.6 | 0.0542 | 0.0204 | 0.00819 | 2.66, then 2.49 | 1.78 |
 | 0.7 | 0.01282 | 0.00288 | — | 4.45 | 3.57 |
 | 0.8 | 1.814e−3 | 1.890e−4 | 2.04e−5 | 9.6, then 9.26 | 9.00 |
 | 0.9 | 7.85e−5 | 1.86e−6 | — | 42.3 | 40.1 |
@@ -351,6 +351,16 @@ At j = 2, θ = 0.8 gives ρ̂ = 1.0018, so ρ_j − 1 shrinks about 10× per dig
 - It would give rigorous dim₂ ≥ 1 − O(A₂^{2j}) from a depth-j certificate.
 
 **Falsification test, recorded before the result:** at θ = 0.6, j = 4 the prediction is ρ₄ − 1 ∈ [0.0077, 0.0115]. The low end assumes the factor stays at 2.66; the high end assumes it is already 1/A₂² = 1.78.
+
+**Result:** ρ₄ − 1 = 0.00819, inside the interval, so the test **passed**. The interval was wide, so this is weak support.
+
+**j = 4 results (e101, 40 normalized iterations; the best ρ̂ was still improving at the last iteration, so these are conservative):**
+- θ = 0.8: ρ̂ = 1.0000204, **dim₂ ≥ 0.9999814**.
+- θ = 0.6: 1.0081883, dim₂ ≥ 0.99258.
+- θ = 0.5: 1.0773893, dim₂ ≥ 0.93215. The factor is slowing, consistent with ρ_j → 1 sub-geometrically at θ = ½. There dim₂ = 1 is conjectured but there is no L² density (§9.5).
+- θ = 0.4: 1.3235734, so dim₂ ≥ 0.74483, against the rigorous upper bound 0.77124. ρ_j decreases 1.3336 → 1.3236 toward A₂ = 1.2857, as the conjecture predicts.
+
+**Heuristic tension (unexplained):** the shell energies decay like A₂^n (§9.3). That suggests oscillation ~A₂^j near the diagonal point, i.e. ρ_j − 1 ~ A₂^j, not A₂^{2j}. The certificate's worst cell may not sit at the diagonal.
 
 ### 9.5 Endpoint theorem: no L^q density at or beyond q* (PROVED, paper; queue item 21)
 

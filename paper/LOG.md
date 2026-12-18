@@ -1769,3 +1769,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - With Tao's Prop 1.14 (μ_{1/2} ≪ Haar): **the density of μ_{1/2} is in L¹ \ L²**.
   - The Bernoulli-convolution analogue fails at λ = ½ (disjoint images, uniform density), so the infinitely-many-maps-per-ball structure is essential.
 - **Fresh-agent audit of the endpoint theorem: verdict correct, no gap.** Text fixes applied: real-q superadditivity (Lean covers integer q only), the Jensen citation, the alphabet-size remark (any k ≠ 3 suffices), the q* = ∞ convention for θ ≥ 2/3, and §9.3's 'lim inf R_n > 0' marked superseded.
+- **Certificates at j = 4 (item 17) and theory (item 23).**
+  - Rigorous (float64, positive sums) dim₂ ≥ 0.9999814 at θ = 0.8, 0.99258 at 0.6, 0.93215 at ½, and 0.74483 at 0.4 (upper bound 0.77124).
+  - Lemma: uniform convergence of the pair densities ⟹ ρ_j → 1 ⟹ dim₂ = 1.
+  - Conjecture: ρ_j − 1 ≍ A₂^{2j} for θ > ½. It fits 9.6/9.26 vs 9.0 at θ = 0.8 and 42.3 vs 40.1 at 0.9. The pre-registered θ = 0.6, j = 4 interval test passed.
