@@ -1774,3 +1774,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Lemma: uniform convergence of the pair densities ⟹ ρ_j → 1 ⟹ dim₂ = 1.
   - Conjecture: ρ_j − 1 ≍ A₂^{2j} for θ > ½. It fits 9.6/9.26 vs 9.0 at θ = 0.8 and 42.3 vs 40.1 at 0.9. The pre-registered θ = 0.6, j = 4 interval test passed.
 - **Exact certificates (item 18):** dim₂ μ_{4/5} ≥ 0.999827963 and dim₂ μ_{3/5} ≥ 0.981611562, from exact rational arithmetic (computer-assisted proof). The operator implementation was validated against Q_m from the law to 7 digits (e104).
+- **LEAN `PairRec.lean`** (core, item 19): `pair_collision`. (3z+1) − u(3z′+1) − bt ≡ 0 mod 3^{m+1} ⟺ 3 ∣ bt − 1 + u ∧ z − uz′ ≡ (bt − 1 + u)/3 mod 3^m. These are the admissibility condition and the branch image of the pair operator 𝓛. `diagonal` is the ball-identity case u = 1. Axioms: propext, Quot.sound. Non-vacuity examples: one collision mod 9, one non-collision (u ≡ 2 mod 3).

@@ -20,7 +20,8 @@ theorem div3_step (m : Nat) (x B : Int) :
       Int.dvd_trans (Int.dvd_of_emod_eq_zero (by rw [Int.pow_succ]; exact Int.mul_emod_left _ _)) h
     have hB : (3 : Int) ∣ B := by
       have := Int.dvd_sub (Int.dvd_mul_right 3 x) h3
-      simpa using this
+      have e : 3 * x - (3 * x - B) = B := by omega
+      rwa [e] at this
     refine ⟨hB, ?_⟩
     obtain ⟨c, rfl⟩ := hB
     have hc : (3 : Int) * c / 3 = c := Int.mul_ediv_cancel_left c (by decide)
