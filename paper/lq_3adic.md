@@ -184,3 +184,28 @@ SOURCED (Shmerkin, quoted via agent):
 - Remaining checks:
   - the median step when (a, b) ↦ i(a,b) is not monotone (handled by taking i_a, i_b as above, but needs a careful write-up);
   - what Thm 5.1 and Prop 4.13 need — variable split points vs fixed blocks (queue item 4).
+
+## 6. Thm 5.1 / Lemma 4.10 / Prop 4.13 / §6.4 transfer (SOURCED via agent + INFERENCE) — queue item 4
+
+**SOURCED.**
+- Q (§6.4): "the proof of Theorem 5.1 relies only on Corollary 4.8, Lemmas 4.9 and 4.10, and Proposition 4.13".
+- Q (§4.3): Lemmas 4.9–4.12 "only use the concavity of T together with Corollary 4.8".
+- In §6.4 there is no pleasant model: a single measure μ is used, with μ_I built from atoms of μ_{s+2}.
+- Q (Prop 6.8): grouping by ratio, μ = Σ_{λ∈Λ_m} μ_{m,λ} ∗ S_λ μ with |Λ_m| ≤ O(m^{|I|}), then pigeonholing one λ* at sub-exponential cost.
+
+**Z₃ status per ingredient (INFERENCE):**
+
+| Ingredient | Z₃ |
+|---|---|
+| Cor 4.8 (uniformity) | trivial: there is one measure, and each u·μ + c has the same L^q norms at every scale (1b, LEAN) |
+| Lemmas 4.9–4.12 | concavity of τ plus Cor 4.8: transfer verbatim |
+| Prop 4.13 (i), (ii) | the mixture is handled component-wise, exactly as in Shmerkin. The per-atom rescaling J ↦ (3^n u_j)^{−1}(J − c_j) is an **exact bijection** D_{s+m}(B) → D_m, so μ(B) replaces μ(2I) with equality and no covering lemma is needed |
+| Prop 6.8 grouping | grouping by s (the unit part of the ratio) is his grouping by λ. There are ≤ Ck values of s: sub-exponential |
+| Countable alphabet | truncation; the tail must be ≤ 3^{−(τ(q)/q + ε)m} in ‖·‖_q ≤ ‖·‖_1. Choose C large so that the large-deviation rate I(C) beats it, as in B17 |
+| Prop 6.7: distinct atoms with the same s | **LEAN** `offset_inj` (no exact coincidences) plus `separation` (distinct mod 3^{Rm} once R ≥ 1 + 2C log₃2) |
+| Thm 2.1 (inverse theorem) | the **only** genuinely new argument: our bypass, §5 (sketch) |
+
+**R2 net status:**
+- Every ingredient of Shmerkin's L^q-dimension theorem transfers, exactly or routinely, **except** the Z/3^m inverse theorem.
+- For that we have a repaired bypass sketch (§5): BSG, then the Claim 2′ entropy dichotomy, then a median split, then pruning.
+- So **dim_q μ_θ = min(1, τ(q)/(q−1)) for all q > 1 is reduced to writing out and checking §5** (INFERENCE).

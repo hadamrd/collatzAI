@@ -1741,3 +1741,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - the injectivity chain (θ ≤ θ₁).
   - New VERIFIED diagnostic: H_m decreases to H − α log 3 with excess ratios 0.826 (θ = 0.2), ≈ 0.90 (0.3), ≈ 0.95 (0.42), ≈ 0.89 (0.5), consistent with (D).
   - The auditor flags Claim 2′'s strength — one digit of ν near-deterministic at most scales — as the step an expert should look at. No counterexample was found in the test families it tried.
+- **Shmerkin transfer (item 4, SOURCED via agent + INFERENCE):**
+  - Thm 5.1 needs only Cor 4.8, Lemmas 4.9–4.10 and Prop 4.13.
+  - In Z₃ rotations cost nothing: units preserve balls, giving an exact bijection D_{s+m}(B) → D_m.
+  - Coincidences are excluded by LEAN `offset_inj`.
+  - **R2 now reduces to the Z/3^m inverse theorem (the §5 bypass sketch).**

@@ -20,7 +20,7 @@
 3. [x] **Write the Z₃ Thm 2.1 in full** RESULT: found a flaw in the earlier step 5 (digit-wise regularity is unaffordable). Repaired: entropy step before regularizing, median split per block, giving Bourgain-type structure for (A, B) and (vi). lq_3adic.md §5, still a sketch. (lq_3adic.md §5), following §4 steps 1–6.
    - Check the Lemma 3.3 normalisations; the agent's reading may be garbled, so re-download Shmerkin if needed.
    - Try to break the integrality-gap step.
-4. [ ] **Shmerkin Thm 5.1 / Lemma 4.10 / Prop 4.13 transfer.** Agent read plus my own analysis, focused on multiscale regularity for maps with unit factors. Update the table.
+4. [x] RESULT: rotations need no new argument. 4.13 is exact via the ball bijection; 6.7 coincidences are excluded by LEAN offset_inj; the only gap is Thm 2.1 (§5 bypass). lq_3adic.md §6. **Shmerkin Thm 5.1 / Lemma 4.10 / Prop 4.13 transfer.** Agent read plus my own analysis, focused on multiscale regularity for maps with unit factors. Update the table.
 
 ## B. Lean (core Lean preferred; Mathlib only if needed, ≤ 4 GB)
 
