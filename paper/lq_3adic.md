@@ -450,3 +450,26 @@ Script: `experiments/e99_multifractal.py`. Exact law mod 3^14 for θ = 0.2, 0.3,
   - The exact ρ agrees with the float64 ρ̂ to 12 digits.
 - **Code validation (e104, VERIFIED).** The same transition rule, iterated without the max from K_0 = 1, reproduces Q_m from the e90 law at θ = 0.7: 1.67383988, 1.71367188, 1.72972750 for m = 2..4, the e97 values to 7 digits. The β-average of K_m is exactly 1, i.e. Haar-invariant.
 - **Status:** these dim₂ lower bounds are **PROVED** (computer-assisted: exact arithmetic plus a reduction proved on paper). The j = 4 values in §9.4b rest on float64 with positive sums only, so a relative error below 1e−11; that is rigorous in principle, but there is no exact rerun.
+
+## 12. 3-adic detail sequence (queue item 20) — VERIFIED numerics + a trivial bound
+
+The detail is s_n := ‖μ ∗ (m_n − m_{n−1})‖₁ = ‖f_n − f_{n−1}‖₁, and Σ s_n < ∞ ⟹ μ ≪ Haar (Kittle-type criterion, exact in Z₃).
+
+**Bound (PROVED, trivial).** Martingale differences are orthogonal and ‖·‖₁ ≤ ‖·‖₂ on a probability space, so s_n ≤ ‖f_n − f_{n−1}‖₂ = √(Q_n − Q_{n−1}).
+
+**Data:** `experiments/e105_detail.py`, exact law mod 3^14.
+
+| θ | s_14 | last ratio s_n/s_{n−1} | √A₂ | reading |
+|---|---|---|---|---|
+| 0.2 | 0.910 | 0.9989 | — | s_n → const > 0 (singular, consistent) |
+| 0.3 | 0.645 | 0.9933 | — | → const (singular) |
+| 0.42 | 0.302 | 0.9666 (rising) | — | unresolved (pre-asymptotic, cf. §8) |
+| 0.5 | 0.130 | 0.926 (rising) | 1 | s_n·n ≈ 1.6–1.8, i.e. s_n ~ 1.8/n and Σ s_n diverges logarithmically |
+| 0.6 | 0.0256 | 0.8423 (rising) | 0.866 | approaching √A₂ |
+| 0.7 | 0.0021 | 0.7201 | 0.7276 | ≈ √A₂ |
+| 0.8 | 4e−5 | 0.5730 | 0.5774 | ≈ √A₂ |
+
+**Reading (INFERENCE):**
+- For θ > ½ the detail decays at the L² rate √A₂: the Cauchy–Schwarz bound is tight in rate. So the detail route gives nothing beyond L² here.
+- At θ = ½, μ is a.c. (Tao), but s_n ~ 1/n is *not* summable. This fits "L¹ but not L²" (§9.5).
+- For the a.c. question at θ ∈ (θ₁, ½], neither Σ s_n nor L² can work. A proof there must control ‖f_n − f_m‖₁ without summing increments, which is how Tao's Prop 1.14 works.
