@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <stdint.h>
+#include <fenv.h>
 
 static int64_t pw(int64_t b, int64_t e, int64_t m) { int64_t r = 1 % m; b %= m; if (b < 0) b += m;
     while (e > 0) { if (e & 1) r = r * b % m; b = b * b % m; e >>= 1; } return r; }
@@ -64,6 +65,47 @@ int main(int argc, char **argv) {
         }
         for (int64_t s = 0; s < nS; s++) h[s] = Ch[s] / mx;
     }
+    /* rigorous final pass (directed rounding) for rational theta = num/den: E101_RIG="num/den" */
+    { const char *rg = getenv("E101_RIG");
+      if (rg) {
+        long nn, dd; if (sscanf(rg, "%ld/%ld", &nn, &dd) != 2) { fprintf(stderr, "bad E101_RIG\n"); return 2; }
+        volatile double t_up, om_up, x_up, Dlow, *Pu = malloc(sizeof(double) * L);
+        fesetround(FE_UPWARD);
+        t_up = (double)nn / (double)dd;                   /* >= theta */
+        om_up = (double)(dd - nn) / (double)dd;           /* >= 1 - theta */
+        x_up = 1.0; for (int64_t i = 0; i < L; i++) x_up = x_up * t_up;   /* >= theta^L */
+        fesetround(FE_DOWNWARD); Dlow = 1.0 - x_up;        /* <= 1 - theta^L */
+        fesetround(FE_UPWARD);
+        { volatile double pw = 1.0;
+          for (int64_t r = 0; r < L; r++) { Pu[r] = om_up * pw / Dlow; pw = pw * t_up; } }
+        double rho_up = 0;
+        for (int64_t s = 0; s < nS; s++) Ch[s] = 0.0;
+        for (int64_t a1 = 1; a1 < Mj1; a1++) {
+            if (a1 % 3 == 0) continue;
+            int64_t pa = uidx[a1 % Mj];
+            for (int64_t b1 = 0; b1 < Mj1; b1++) {
+                volatile double acc = 0.0;
+                for (int64_t r = 1; r <= L; r++) {
+                    int64_t base = (b1 - tr[r - 1]) % Mj1; if (base < 0) base += Mj1;
+                    volatile double wr = 3.0 * Pu[r - 1];
+                    for (int64_t r2 = 1; r2 <= L; r2++) {
+                        int64_t num = (base + a1 * tr[r2 - 1]) % Mj1;
+                        if (num % 3) continue;
+                        int64_t d = ((r - r2) % L + L) % L;
+                        int64_t al2 = a1 % Mj * p2[d] % Mj;
+                        int64_t be2 = er[r - 1] * (num / 3) % Mj;
+                        acc = acc + (wr * Pu[r2 - 1]) * h[(int64_t)uidx[al2] * Mj + be2];
+                    }
+                }
+                int64_t cell = pa * Mj + (b1 % Mj);
+                volatile double q = acc / h[cell];
+                if (q > rho_up) rho_up = q;
+            }
+        }
+        fesetround(FE_TONEAREST);
+        printf("RIGOROUS theta=%ld/%ld j=%d: rho_up=%.12f => dim_2 >= %.9f (directed rounding; log margin 1e-12)\n",
+               nn, dd, j, rho_up, 1 - log(rho_up) / log(3.0) - 1e-12);
+      } }
     { const char *dp = getenv("E101_DUMP_H");   /* final h (doubles, cell index = uidx(al)*3^j + be) */
       if (dp) { FILE *fp = fopen(dp, "wb"); fwrite(h, sizeof(double), nS, fp); fclose(fp); } }
     double A2 = 3 * (1 - th) / (1 + th);
