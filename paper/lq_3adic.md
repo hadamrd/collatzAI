@@ -473,3 +473,19 @@ The detail is s_n := ‖μ ∗ (m_n − m_{n−1})‖₁ = ‖f_n − f_{n−1}�
 - For θ > ½ the detail decays at the L² rate √A₂: the Cauchy–Schwarz bound is tight in rate. So the detail route gives nothing beyond L² here.
 - At θ = ½, μ is a.c. (Tao), but s_n ~ 1/n is *not* summable. This fits "L¹ but not L²" (§9.5).
 - For the a.c. question at θ ∈ (θ₁, ½], neither Σ s_n nor L² can work. A proof there must control ‖f_n − f_m‖₁ without summing increments, which is how Tao's Prop 1.14 works.
+
+## 13. q = 3, 4 rate anomaly at θ = 0.6 (queue item 22) — INFERENCE, not decisive
+
+**Hypothesis.** For integer q, the correction ∫f_n^q − ∫f^q is controlled by the multiscale regularity of f^{q−1}, not of f. Its rate should then be the shell-energy decay of f^{q−1}.
+
+**Test.** `experiments/e106_power_shells.py` computes the shell energies of g = d^p, with d the density mod 3^14.
+
+| | g = d | g = d² | g = d³ |
+|---|---|---|---|
+| θ = 0.7, ratios at k = 11 | 0.518 | 0.522 | 0.527 |
+| θ = 0.6, ratios at k = 11 | 0.745 | 0.869, still falling | 1.10, still falling |
+
+- At θ = 0.7 all three → A₂ = 0.529. This matches the observed q = 3, 4 increment rates there (0.5246, 0.5250).
+- At θ = 0.6 the d² and d³ ratios are pre-asymptotic at k ≤ 11. They are compatible with limits 0.781 and 0.835, but do not confirm them.
+
+**Status:** the hypothesis is consistent, not decisive. To decide it, rerun at N = 17 with k ≤ 14 (memory ~0.5 GB).
