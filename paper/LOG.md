@@ -1665,3 +1665,25 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - (B1) the equality case matches the subgroup structure in all 2000 pairs on Z/27.
 - **Expert note revised** per reviewer #5: question first, AI disclosure, El Jaouhari credited on the θ = ½ line, entropy-dimension caveat (Feng–Hu), repo link, ~2/3 length. **Not sent**; it needs the user's OK and choice of recipient.
 - Next: formalize B1 (the finite-group equality case) in Lean, under the cap. Still not starting the Tao route for (A).
+
+## 2026-12-18 (night, 2) — Research update: R1 re-audit, R2 Shmerkin table and L^q numerics, R5 falsification (`paper/lq_3adic.md`)
+
+- **R1:** Claim 2′ and the row-9 contradiction (`hochman_3adic.md` Step 2′ and Step 5) were re-audited line by line. No change.
+  - The "most scales" combination is additive (log 3 per exceptional window); ε₀ is free of m.
+  - Tao 2010 was checked before the proof: symmetric equality case only, no asymmetric stability.
+- **R2, two exact facts:**
+  - (L) g∞ ≥ g, i.e. dim_q ≤ min(1, τ/(q−1)). PROVED.
+  - (U) D_n is subadditive, from ball mixtures + convexity + 1b. PROVED. So the L^q spectrum exists with rigorous brackets g ≤ g∞ ≤ D_n/n.
+- **R2, Shmerkin 2019 (SOURCED via agent):**
+  - His inverse theorem is elementary and does not use Hochman as a black box.
+  - The mixture over s matches his Prop 6.8, and rotations are harmless (1b LEAN).
+  - The only gap is Bourgain's multiscale theorem (Thm 3.1). Candidate replacement (INFERENCE): Claim 2′'s local dichotomy on regular sets, made exact by integer branching numbers.
+  - Unchecked: the Tao–Vu asymmetric BSG in general groups, and Prop 4.13 localization.
+- **R2 numerics (VERIFIED, C, N ≤ 17 for p = 3, ≤ 12 for p = 5, ≤ 1.0 GB):**
+  - q > q*: d_17 − g ∈ [+0.010, +0.065], decreasing. Power fits undershoot g, which (L) shows is impossible, so the convergence is not power-law at these N.
+  - θ = ½, q = 2: 3^N‖μ_N‖² grows linearly (+0.47 per level), a log divergence.
+  - Below q*: θ = ½, q = 1.5 gives β = 1.47 and rising (bounded L^q, INFERENCE); q = 1.8 has just turned (β = 1.11). θ = 0.42, q = 1.05/1.10 are **unresolved** (β ≈ 0.7).
+- **R5 (VERIFIED):**
+  - The (2,5) family at θ = ½ agrees with the log 5 formula to 4 digits.
+  - The {0,1,3} overlap control equals the transfer-matrix rates exactly (0.21835, 0.49483), while the no-overlap formula would give 0.
+- R3 (exact dimension) and R4 (a.c. interval) not started this round.

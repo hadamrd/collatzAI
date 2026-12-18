@@ -1,0 +1,111 @@
+# L^q track for μ_θ on Z₃ (research notes, not a write-up)
+
+**Target (CONJ):** dim_q μ_θ = min(1, τ(q,θ)/(q−1)) for q > 1, with τ(q,θ) = −log₃ Σ_a p_a^q.
+- This is Shmerkin's τ, the solution of Σ p_i^q |λ_i|^{−τ} = 1, because every |λ_a|₃ = 1/3.
+- So in |·|₃ the IFS is homogeneous; only the unit factors ("rotations") differ.
+
+**Notation.**
+- S_n(q) = Σ_y μ(y mod 3^n)^q and D_n = n(q−1) log 3 + log S_n, the log of the L^q norm^q of the density at level n.
+- g(q) = max(0, (q−1) log 3 + log Σ p_a^q).
+- The conjecture is equivalent to g∞ := lim D_n/n = g.
+
+## 0. Two exact facts (PROVED, paper, short)
+
+**(L) Lower bound g∞ ≥ g, so dim_q ≤ min(1, τ/(q−1)).**
+- μ mod 3^n is the law of F(W) mod 3^n with |W| = n. This holds because each φ_w with |w| = n maps Z₃ onto a ball of radius 3^{−n}.
+- By superadditivity of x^q, S_n ≥ Σ_w P(w)^q = (Σ p^q)^n. Also S_n ≥ 3^{−n(q−1)} by Hölder.
+
+**(U) Subadditivity D_{j+m} ≤ D_j + D_m, so g∞ = inf_n D_n/n exists.**
+- On a scale-j ball B, μ_B is a mixture of (φ_w)_*μ (rows 3–4 of hochman_3adic.md).
+- The window law of each term is a translate of a unit multiple of μ mod 3^m. By 1b, which is LEAN with φ = x^q, it has the same L^q norm.
+- Convexity of ‖·‖_q^q gives S_{j+m} ≤ S_j S_m.
+
+**Consequence:** rigorous brackets g ≤ g∞ ≤ D_n/n for every computed n.
+
+## 1. Shmerkin (Annals 2019) ingredient table → Z₃
+
+SOURCED: arXiv 1609.07802, read via agent with quotes. Shmerkin, after Thm 2.1: "elementary, in particular avoiding any use of the Fourier transform or … Berry-Esseen". The inverse theorem does **not** use Hochman's theorem as a black box.
+
+| # | Ingredient | R-structure used | Z₃ | Status |
+|---|---|---|---|---|
+| A1 | Lemma 3.3: Young + pigeonholing on mass level sets | 2^{−m} grid | cosets of 3^m | transfers routinely |
+| A2 | Lemma 3.4: Hölder L^q → L² | none | same | routine |
+| A3 | Thm 3.2: asymmetric BSG (Tao–Vu Thm 2.35) | stated on [0,1], R/Z | Tao–Vu is (we believe) for general abelian groups | routine; **check the Tao–Vu statement** |
+| A4 | Thm 3.1: Bourgain's multiscale structure of small-doubling sets (Plünnecke–Ruzsa + dyadic tree) | dyadic intervals, carries | candidate replacement below | **GAP (candidate fix, INFERENCE)** |
+| A5 | Cor 3.10, Lemmas 3.6–3.7: regularization to uniform trees | tree combinatorics | the 3-adic tree *is* the tree | transfers exactly |
+| A6 | Lemma 3.8: translate away from boundaries | real boundaries | nested balls | not needed (exact) |
+| A7 | Lemma 3.9: non-adjacent intervals | real carries (fine → coarse) | carries coarse → fine, removed by conditioning (Claim 2′ step I) | not needed (exact) |
+| A8 | Convolution on the circle | — | Z/3^N is a group | exact |
+| B10 | Self-similarity μ = μ_n ∗ S μ (single convolution) | homogeneity | mixture Σ_s q_s ν_s ∗ τ_s over ≤ Ck values of s, exactly Shmerkin (6.4)/Prop 6.8 (Hölder loss \|Λ\|^{q−1}, sub-exponential) | routine |
+| B10′ | Rotations | — (R has ±1 only) | ‖ν ∗ u_*μ‖_q = ‖(u^{−1})_*ν ∗ μ‖_q at every scale, since u is an automorphism of Z/3^m; Thm 5.1 holds for arbitrary ν | **LEAN** (1b) + routine |
+| B11 | Lemmas 4.1–4.3: discretization commutes with ∗ up to O(1) | R/Z boundary | reduction mod 3^m is a ring homomorphism | exact |
+| B12 | Prop 4.6: existence of T(q) (subadditive ergodic theorem) | — | Fact (U) above | **PROVED (paper)** |
+| B13 | Concavity, Legendre, differentiability a.e. ⇒ all q by continuity | — | same | routine |
+| B14 | Prop 4.13: multiscale regularity, uses μ(2I) | neighbouring intervals | no neighbours; needs a check for non-homogeneous rotated maps | routine (INFERENCE, unchecked) |
+| B15 | Thm 5.1: flattening (needs A, T′(q)) | — | follows if A4 holds | conditional on A4 |
+| B16 | Prop 6.8: mixture | — | same | routine |
+| B17 | Exponential separation | — | 1a LEAN + truncation. L^q tail: ε_k ≤ e^{−I(C)k} with I(C) → ∞ as C → ∞, against ‖μ_N‖_q^q ≥ ‖μ_{N−k}‖_q^q 3^{−k(q−1)}, a C-independent rate. So take C large | PROVED (sketch) |
+| B18 | Lemma 1.7: Frostman, ball covering | balls vs intervals | balls are cosets | exact |
+| B19 | Fourier | only in §9 (a.c.) | — | not used |
+
+### Candidate replacement for A4 (INFERENCE, not written in full)
+
+1. After A1–A3 and A5 we have regular sets A, B ⊂ Z/3^N with |A+B| ≤ K|A|, where log K = δ·N.
+2. Take uniform measures μ_A, μ_B. Then H(μ_A ∗ μ_B) ≤ log|A+B| ≤ H(μ_A) + δN.
+3. Claim 2′ step (I) gives Σ_k E f(p_{k,a}, q_{k,b}) ≤ m δ N.
+4. Markov then gives f < η for most windows.
+5. Windows of a regular set carry uniform laws on subtrees with integer branching numbers in {1, 2, 3}.
+6. So "ε′-close to E_i" forces, for ε′ small: B has branching **exactly** 1 on digits [k, k+i), and A has branching **exactly** 3 on digits [k+i, k+m).
+7. This is Shmerkin's "A full branching or B no branching" dichotomy at every digit of the good windows. Pick a good offset by averaging over offsets.
+
+If this holds, Thm 2.1 transfers with Bourgain's theorem replaced by the equality case plus compactness. The constants are non-effective in m, which is harmless for dimension.
+
+**Main risk:** Shmerkin needs the inverse theorem in the regime ℓ → ∞ with m fixed, and with δ small *relative to* the per-scale branching. Whether step 6 gives the dichotomy in the form Thm 5.1 consumes is the part to check.
+
+## 2. Numerics (VERIFIED; exact law, C code `experiments/c/e90_lq.c`)
+
+**Method.**
+- Discrete-log coordinates (2 is a primitive root mod p^n). The geometric kernel becomes a backward recurrence, O(units) per level, with float storage.
+- p = 3 goes to N = 17 at 564 MB peak; p = 5 to N = 12 at 1.0 GB. All runs under run_capped.
+- Matches a brute-force Python reference to 1e−6 (n ≤ 6).
+- Data in `experiments/data/e90_*.txt`; analysis in `e90_analyze.py` and `e90_trend.py`.
+
+**(a) Table recheck, q > q*.**
+- d_17 − g is positive and decreasing in N for every case.
+  - Range [+0.010, +0.065] for θ ∈ {0.42, 0.45, 0.5, 0.55}.
+  - Range [+0.0005, +0.015] in the singular regime θ ∈ {0.2, 0.3}, which was added as a control.
+- Largest gaps are just above q*. Example: θ = 0.55, q = 3.5 has d_17 = 0.148 vs g = 0.083.
+- Deep in the singular regime the agreement is good: p = 3, θ = 0.2, q = 5 gives d_17 − g = +0.0005.
+- Fits d = g + b/n + c/n² land *below* g in several cases. That is impossible by (L), so convergence at n ≤ 17 is not of power-series form. These fits are not evidence against the conjecture.
+- Rigorous brackets from §0: g ≤ g∞ ≤ D_17/17. Example: θ = ½, q = 5 gives [0.9605, 1.1518].
+
+**At q*, θ = ½, q = 2** (the L² line).
+- 3^N‖μ_N‖₂² grows **linearly**: increments 0.466 → 0.472, nearly constant over n = 2..17.
+- So D_N ≈ log(cN) and N·d_N → 1, a log divergence of the L² density. Consistent with the marginal second-moment recursion (A₂ = 1).
+
+**(b) Decay below q* (g = 0).** n·d_n and the local exponent β_n = −Δlog d/Δlog n over n = 9..17. β → 1 means C/n (log growth); β ↗ above 1 means faster decay (bounded L^q density).
+
+| case | q* | n·d_n trend | β_17 | reading |
+|---|---|---|---|---|
+| θ = ½, q = 1.5 | 2 | 0.248 ↘ 0.206 | 1.47, rising | faster than 1/N (bounded L^q, INFERENCE) |
+| θ = ½, q = 1.8 | 2 | peak 0.549 at n = 12, then ↘ 0.537 | 1.11, rising | just turned: leaning bounded |
+| θ = ½, q = 2 = q* | 2 | ↗ 0.90 → 1 | 0.88, rising | C/N with C = 1 |
+| θ = 0.55, q = 2 | 3.09 | ↘ 0.163 | 2.45 | bounded |
+| θ = 0.55, q ≈ q* | 3.09 | peak 1.446 at n = 13, ↘ | 1.06 | ambiguous |
+| θ = 0.42, q = 1.05 | 1.178 | ↗ 0.044 → 0.053 | 0.73, rising slowly | **unresolved at N = 17** |
+| θ = 0.42, q = 1.10 | 1.178 | ↗ 0.094 → 0.116 | 0.68 | **unresolved** |
+
+INFERENCE: the crossover scale grows as θ ↓ θ₁ (0.42 is close to θ₁ = 0.391). N = 18 needs about 1.6 GB (over the local cap; possible on the server cap), but one more level would not settle θ = 0.42.
+
+## 3. Falsification (R5) — VERIFIED
+
+**(2,5) family**, φ_a(y) = 2^{−a}(5y+1) on Z₅, N ≤ 12:
+- θ = ½ (H = log 4 < log 5, so singular for all q) agrees with g to 4 digits for q ≥ 2. Example: q = 3 gives d = 1.27302 vs g = 1.27297.
+- θ = 0.6, 0.65 and 0.7 show the same pattern as p = 3: overshoot near q*, faster-than-1/N decay below q* away from θ₁(5) ≈ 0.57, and slow behaviour near it (θ = 0.6, β ≈ 0.6).
+- No disagreement with the log 5 formula.
+
+**Overlap control:** digits {0, 1, 3} base 3, y ↦ 3y + d, uniform weights. Words (0,1) and (3,0) give the same map.
+- The no-overlap formula predicts g = 0 for all q (three letters, H = log 3).
+- Measured d_n: q = 2 gives 0.21835 and q = 3 gives 0.49483, constant in n.
+- These equal **exactly** the independent transfer-matrix rates (q−1) log 3 + log ρ(Σ_e M_e^{⊗q}), from the carry automaton, to 5 digits.
+- So the code measures real L^q growth and detects overlaps by exactly the predicted amount.
