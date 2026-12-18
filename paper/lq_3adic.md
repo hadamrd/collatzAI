@@ -320,6 +320,38 @@ At j = 2, θ = 0.8 gives ρ̂ = 1.0018, so ρ_j − 1 shrinks about 10× per dig
 - **Open theory question:** does ρ_j → 1 for θ > ½, and ρ_j → A₂ for θ < ½? Either would prove the L^q conjecture at q = 2 (dim₂ = min(1, τ(2))) for that range.
 - **Try to break it:** at θ = 0.4 the certificate (0.738) sits below the rigorous upper bound 0.771. So it does not contradict (L). This is a sanity check that passed.
 
+### 9.4b When does ρ_j → 1? (queue item 23)
+
+**Lemma (PROVED, paper, short).** Suppose h* is a bounded, continuous function on Z₃^× × Z₃ with h* ≥ c > 0 and 𝓛h* ≤ h*. Let ω_j be its oscillation on depth-j cells and W_max = 3 max P(a ≡ a′ mod 2) = 3(1+θ²)/(1+θ)². Then
+
+  ρ_j ≤ 1 + W_max ω_j / c.
+
+*Proof.* Let h̄ be the cell-sup of h* at depth j. For a child y of a cell C, 𝓛h̄(y) ≤ 𝓛h*(y) + ω_j W(y) ≤ h*(y) + ω_j W_max ≤ h̄(C)(1 + ω_j W_max / c). ∎
+
+**Corollary.** If the pair densities K_m converge *uniformly*, then h* := sup_m K_m qualifies (it is continuous and ≥ K_0 = 1), so ρ_j → 1. In the other direction, ρ_j → 1 gives dim₂ = 1. So
+
+  {K_m → K_∞ uniformly} ⟹ {ρ_j → 1} ⟹ {dim₂ μ_θ = 1}.
+
+- The first condition implies an L² density, since Q_m = K_m(1,0) is bounded.
+- So ρ_j → 1 sits between "L² density with continuous pair density" and "dim₂ = 1".
+- For θ < ½, ρ_j ≥ A₂ > 1 for every j, because K_m(1,0) ≥ A₂^m.
+
+**Numerics (VERIFIED float64; data from `bin/e101b_supersol.exe`, j = 2, 3; j = 4 from e101).**
+
+| θ | ρ₂ − 1 | ρ₃ − 1 | ρ₄ − 1 | per-digit factor | 1/A₂² |
+|---|---|---|---|---|---|
+| 0.5 | 0.1606 | 0.1020 | (running) | 1.57 | 1 |
+| 0.6 | 0.0542 | 0.0204 | (running) | 2.66 | 1.78 |
+| 0.7 | 0.01282 | 0.00288 | — | 4.45 | 3.57 |
+| 0.8 | 1.814e−3 | 1.890e−4 | 2.04e−5 | 9.6, then 9.26 | 9.00 |
+| 0.9 | 7.85e−5 | 1.86e−6 | — | 42.3 | 40.1 |
+
+**Conjecture (INFERENCE from 5 θ-values, at most 3 depths each):** for θ > ½, ρ_j − 1 ≍ A₂^{2j}.
+- This would mean the pair density's oscillation on depth-j cells decays like A₂^{2j}, i.e. Hölder exponent 2 log(1/A₂)/log 3 in the 3-adic metric. Why the exponent is squared is not understood.
+- It would give rigorous dim₂ ≥ 1 − O(A₂^{2j}) from a depth-j certificate.
+
+**Falsification test, recorded before the result:** at θ = 0.6, j = 4 the prediction is ρ₄ − 1 ∈ [0.0077, 0.0115]. The low end assumes the factor stays at 2.66; the high end assumes it is already 1/A₂² = 1.78.
+
 ### 9.5 Endpoint theorem: no L^q density at or beyond q* (PROVED, paper; queue item 21)
 
 **Theorem.** Let q > 1 and A_q := 3^{q−1} Σ_a p_a^q (so A_q = e^{g_raw(q)}). If A_q ≥ 1, then μ_θ has no density in L^q(Haar).
