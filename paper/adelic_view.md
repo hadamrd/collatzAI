@@ -61,7 +61,16 @@ For a word w = (a₁, …, a_k), φ_w(y) = 3^k 2^{−S}y + F(w), with S = Σa_j 
 - **e85 (VERIFIED numerics).** Finest-scale Fourier decay holds at every θ tested, thin included (θ = 0.25: 0.72 → 0.34; θ = 0.5: 0.58 → 0.027, n ≤ 12), with no break at θ₁.
   - So the Fourier input looks θ-robust, and the phase transition sits entirely in the head's entropy. This is consistent with the reduction.
 - **Where it could break.**
-  - (a) Tao's §7 proof of Prop 1.17 may use θ = ½ specifically (renewal process, the "triangles" of white points). Not yet read.
+  - (a) **Tao's §7 (Prop 1.17), read 2026-12-18 in the formalization (SOURCED reading + INFERENCE).** Its θ-sensitive inputs are:
+    - **Pair grouping.** §7 groups the letters in pairs and conditions on the pair-sum b = a + a′. For Geom(θ), P(a, a′) = (1−θ)²θ^{b−2} depends only on b, so given b the split is uniform for every θ (PROVED, one line; memorylessness). The b = 3 cancellation factor is therefore θ-free; only the law of b changes, to (b−1)(1−θ)²θ^{b−2}.
+    - **Renewal centring.** Lemma 7.7 / (7.52)–(7.54) centre the horizontal displacement at s/E[b] with E[b] = 4.
+      - The Case 3 split uses the thresholds Jtot ≥ 9m/10 and prefix J ≥ 4m/5. "BadPre" must be a large deviation, which needs log₂9/E[b] < 4/5.
+      - At θ = ½ the margin is 0.8 − 0.7925 = 0.0075 (`currentScaleHighJMargin`). This is razor-thin, and it is the only tight θ-dependent constant found.
+      - The constants 4/5 and 9/10 appear to be free split parameters, needing only log₂9/E[b] < 4/5 < 9/10 < 1.
+      - So §7 should need only E[b] > log₂9, i.e. E[a] > log₂3: **negative drift of the random Syracuse model, θ > θ* = 1 − 1/log₂3 = 0.3691.** Tao's literal constants work down to θ ≈ 0.495 only.
+    - **Not checked:** the local-limit and Pascal-Gaussian lemmas (θ enters only through the moments of b), and the white-point counting (a geometric argument, apparently θ-free).
+    - **Thresholds so far:** θ* = 0.369 (drift, §7) < θ₁ = 0.391 (entropy, §6) < ½ (L², used by neither). The binding one is θ₁, which is exactly where singularity begins.
+    - **Conjecture (SPECULATION, with a concrete route): sharp phase transition, μ_θ ≪ Haar iff θ > θ₁.** The case θ = θ₁ is open. The route is §7 with retuned split constants (θ > θ*) plus §6 with head fraction log 3/H(θ) < 1 (θ > θ₁).
   - (b) The Cor 6.3 typicality window and the m ≥ 0.9n large-branch constraint may need c bounded away from 1. That would leave a gap above θ₁ even if (a) holds.
 
 ## 5. Furstenberg ×2×3 and the solenoid (SPECULATION, directions only)

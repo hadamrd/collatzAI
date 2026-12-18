@@ -1585,3 +1585,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Tao §6 = Shmerkin-type split (INFERENCE).** The head fills the 3^n cells with its Shannon entropy, so the head fraction is log 3 / H(θ) (0.79 at θ = ½, within Tao's 0.85). The tail fraction is positive iff θ > θ₁.
 - **Reduction (INFERENCE, to be proved).** Prop 1.17 for Geom(θ), plus the θ-version of §6, would give μ_θ ≪ Haar for all θ > θ₁. e85 suggests the Fourier input is θ-robust.
 - **Next:** read Tao §7 for θ = ½ dependence; Lean the separation lemma; literature check running.
+- **Tao §7 read for θ-dependence (SOURCED reading + INFERENCE; details in adelic_view.md §4).**
+  - Pair grouping with uniform split given the pair-sum holds for every geometric θ (PROVED, one line).
+  - The only tight θ-dependent constant found is the renewal centring margin 4/5 − log₂9/E[b] = 0.0075 at θ = ½ (E[b] = 4).
+  - With the split constants 4/5 and 9/10 retuned, §7 needs only negative drift, θ > θ* = 0.369. That is below θ₁ = 0.391, so the binding threshold for a.c. would be the entropy threshold.
+  - Conjecture (SPECULATION): sharp transition, μ_θ ≪ Haar iff θ > θ₁.
