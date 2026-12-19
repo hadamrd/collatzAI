@@ -37,6 +37,23 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
 - E7. **Headline:** ∀ C, ∃ n, C < Q n.
 - E9 (optional, after the headline): no L² density, in measure-theoretic form.
 
+**Generic form (director's orders (6), 2026-12-19).** Everything except the instance lemmas (E2, E5) is stated for arbitrary letter weights. Pfold/Geom(½) is the instance.
+- Setting: letters a ∈ [0, L), weights P : ℕ → ℝ with P ≥ 0. Laws `syr L P n` (PhaseEdgesQ) and M_q(n; L, P) := 3^{n(q−1)} Σ_x syr L P n x^q, with Q = M₂.
+- Lemma status:
+  - **E1 (generic already).** Z3Lib sum_lift.
+  - **E2 (instance).** Pfold ≥ 0, mass 1, Pfold ≥ 2^{−a}. The generic counterpart is just the hypotheses P ≥ 0, Σ P = 1.
+  - **E3g (generic fold invariance).** If 2^L ≡ 1 [MOD 3^n] and m ≥ 1, then syr (m·L) P′ n = syr L (b ↦ Σ_{j<m} P′(j·L+b)) n for *any* P′. E3 (Pfold) is the instance via Pfold_fold_sum.
+  - **E4g.** For any P ≥ 0: Q_{n+1}(P) = A₂(P)·Q_n(P) + X_n with X_n ≥ 0, where A_q(P) = 3^{q−1}Σ_a P(a)^q. An integer-q version, M_q(n+1) = A_q M_q(n) + X^{(q)}_n with X^{(q)} ≥ 0, comes later.
+  - **E5 (instance).** A₂(Pfold L) ≥ 1 − 4^{1−L}.
+  - **E6g (ball Cauchy–Schwarz).** For K distinct letters of one parity with P(a_i) ≥ p > 0: K² ≤ K·Q_n + X_n/(3p²).
+  - **E7g, second endpoint (generic).** Let (L_n, P_n) be compatible, i.e. syr L_{n+1} P_{n+1} n = syr L_n P_n n. Assume A₂(P_{n+1}) ≥ 1 − δ_n with Σ_n δ_n ≤ D (only needed when Q is bounded), and **multiplicity**: for every K there are p_K > 0 and K letters of one parity with P_n(a_i) ≥ p_K for all large n. Then Q_n is unbounded.
+  - **E7 headline.** E7g applied to L_n = 2·3^{n−1}, P_n = Pfold L_n: compatibility by E3 + two_pow_order, δ by E5, multiplicity by E2 (letters 1, 3, …, 2K−1, p_K = 2^{−(2K−1)}).
+- **The director's first-draft generic target, "A_q(P) ≥ 1 ⇒ M_q unbounded", is FALSE** (`experiments/e215_generic_endpoint_probe.py`, exact Fractions).
+  - Counterexample: P uniform on letters {1, 3, 5}. Then A_q(P) = 1 for every q, but the law mod 3^n is uniform on the ball 2 + 3Z₃ (support 3^{n−1} for every n), so M₂ ≡ 3 and M₃ ≡ 9, bounded.
+  - Reason: all letters have the same parity, and 3 equal-weight letters exactly tile one ball.
+  - The multiplicity hypothesis in E7g is what excludes this. It can be formalized later as a Lean non-vacuity check: decide at small n.
+  - Other finite laws with A₂ = 1 (uniform {1,2,3}, uniform {1,2,4}, (½,⅙,⅙,⅙) on {1..4}) do show growing Q_n numerically, about +0.25 per level at n ≤ 13. A generic theorem for finitely supported P at A₂ = 1 needs a word-level multiplicity argument and is left open (CONJ).
+
 **Headline statement audit (required before "LEAN").**
 1. A computable ℚ twin of Q with a proved cast lemma. `#eval` gives Q₁ = 5/3 and Q₂ = 15/7 (Pratiher's c₁, c₂) exactly, and Q₃ (and Q₄ if feasible).
    - An independent Python implementation of the same definition reproduces Pratiher's c₁..c₁₆ (c₁₆ = 8.684948) and agrees with the Lean values where both exist.
