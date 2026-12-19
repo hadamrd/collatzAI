@@ -930,3 +930,23 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - Negative control 16Z+5 / 8Z+5 (condition fails, 8 + 5 ≢ 0): 1.56 → 1.29 at θ = 0.3 and 1.298 at θ = 0.7, not θ, as expected.
 - **Structure (PROVED).** The condition cannot hold for both χ and χ∘h: α/2 + β ≡ α/4 + β would force α ≡ 0 (mod 3). So halving applies at most once per side, and chains must alternate with inversion (item 61).
 - **Not done.** I did not derive the full two-sided split, in which the mixed branches create states with slope 3·unit. It is deferred to item 61.
+
+**Item 61: the two-letter split gives a closed form for R_m (PROVED; VERIFIED `experiments/e122_overlap.py`).**
+- Use the two-map form μ = (1−θ)(φ₁)_*μ + θh_*μ with h(z) = z/2 (item 59), and split both Z and Z′ in the diagonal Q_m:
+  - (h, h): θ²Q_m, the same level and state, since h is a bijection mod 3^m;
+  - (φ₁, φ₁): 3(1−θ)²Q_{m−1}, by the ball identity;
+  - each mixed branch gives θ(1−θ)L_m, with L_m := 3^m P(Y ≡ 3Y′+1 mod 3^m) = 3^m P(hY ≡ φ₁Y′).
+- Solving, (1−θ²)Q_m = 3(1−θ)²Q_{m−1} + 2θ(1−θ)L_m, i.e.
+
+  **R_m = Q_m − A₂Q_{m−1} = (2θ/(1+θ))·L_m,  L_m = 3^m Σ_{y mod 3^{m−1}} μ_m(1+3y)·μ_{m−1}(y).**
+
+- In densities (f = d μ/d Haar), L = 3∫_{ℤ₃} f(1+3y) f(y) dy. **The entire L² excess is the overlap of the two branches h_*μ and (φ₁)_*μ**, i.e. a correlation of μ with its own rescaled restriction to the ball 1 + 3ℤ₃.
+- VERIFIED at θ = 0.3, 0.5, 0.7 for m = 2..14: agreement to about 1e−9 at small m, and to about 1e−6 relative at m = 14 for θ = 0.3 (float32 cancellation in R).
+- Values:
+  - θ = ½: L₂ = 5/7 (0.714286), and L_m → ≈ 0.714 (L₁₄ = 0.705382, rising);
+  - θ = 0.7: L_m → 0.995992.
+- **Consequences:**
+  - (a) Item 57's missing lemma becomes *one* inequality, **L_m ≥ c > 0 at θ = ½**. That is a self-correlation of a single measure, with no pair-state space.
+  - (b) The q = 2 conjecture for θ < ½ ⇔ L_m/Q_{m−1} → 0.
+  - (c) This answers item 61's question differently than planned. The 2-letter operator does not shrink the state space in general, since halving applies at most once per side (item 60). But for the diagonal it collapses everything into one overlap.
+  - Relation to Pratiher: their s_k is a Fourier sum over unit frequencies at θ = ½. Ours is the physical-space form for all θ; they are presumably equal via Parseval (not checked).

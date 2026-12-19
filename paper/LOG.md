@@ -1885,3 +1885,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - 6/6 same-level halving identities K(χ) = θK(χ∘h) (condition α/2 + β ≡ 0 mod 3, plus inversion) hold to 6 digits at θ = 0.3 and 0.7; the control fails.
   - This explains the factor 1/θ in item 48.
   - Halving applies at most once per side (PROVED).
+- **Item 61 (e122): closed form R_m = (2θ/(1+θ))·L_m.**
+  - L_m = 3^m Σ_y μ_m(1+3y)μ_{m−1}(y), the overlap of the two branches h_*μ and φ₁_*μ.
+  - PROVED via the two-map split; VERIFIED to about 1e−9 / 1e−6 at θ = 0.3, 0.5, 0.7.
+  - At θ = ½, L₂ = 5/7 and L_m → ≈ 0.71.
+  - The missing lemma for Q_n ≥ cn is now the single inequality L_m ≥ c. Items 63–65 queued.
