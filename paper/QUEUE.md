@@ -22,7 +22,7 @@
 - **Scope flag = redirect, never idle.** If a result suggests the line no longer serves the target, log the flag and move to the next (MIN)/KL/G item. If none exists, write a checkpoint that derives new (MIN) items from ROADMAP §5.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 3 / 10** *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 4 / 10** *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 
@@ -379,6 +379,6 @@
    - (a) PROVE D_{2k}(x) = D_k(x)·⟨π_x^{(k)}, D_k⟩, with π_x^{(k)} the normalized depth-k endpoint law, and VERIFY it numerically.
    - (b) Attempt a lower bound on ⟨π_x, D_k⟩ via Lemmas 14–16 (reverse Hölder on balls; negative moments) plus sibling protection.
    - Deliverable: either a proved bound R_k ≥ c(k) with c(k) decaying more slowly than the trivial (5/21)^k, or the exact step where the argument fails, written as a precise missing lemma.
-206. [ ] `[(MIN)/T21, all q]` **Is R_k uniform in q ∈ (½, 1)?** Measure at q = 0.55 and 0.7 with law16, k ≤ 8. T21 needs δ_q = 0 for every q in (½, 1).
+206. [x] RESULT: FALSIFIED at 0.55 (R₈ = 0.259 < 0.3, though the last three values are flat at 0.26); holds at 0.7 (R₈ = 0.858 and rising; m_n converges to ≈ 0.36, i.e. a positive infimum). R_k increases with q, and ½ looks critical. `[(MIN)/T21, all q]` **Is R_k uniform in q ∈ (½, 1)?** Measure at q = 0.55 and 0.7 with law16, k ≤ 8. T21 needs δ_q = 0 for every q in (½, 1).
    - Pre-registered: R_8(q) ≥ 0.3 at both q. Falsified if either is lower.
 207. [ ] `[(MIN) checkpoint]` Consolidate items 203–206. Append ≤ 5 (MIN) items, at least one of them a proof attempt.

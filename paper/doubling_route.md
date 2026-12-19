@@ -34,6 +34,11 @@ For a word w = (a₁,…,a_k) let F_w = φ_{a_k}∘…∘φ_{a₁} with φ_a(y) 
 | R_k, q = 0.6 | 0.435 | 0.427 | 0.408 | 0.433 | 0.437 | 0.425 | 0.438 | 0.446 |
 | m_{2k}/m_k, q = ½ | 0.286 | 0.507 | 0.549 | 0.518 | 0.563 | 0.585 | 0.609 | 0.572 |
 
+| R_k, q = 0.55 | 0.358 | 0.315 | 0.283 | 0.291 | 0.283 | 0.259 | 0.262 | 0.259 |
+| R_k, q = 0.7 | 0.595 | 0.667 | 0.690 | 0.747 | 0.775 | 0.804 | 0.832 | 0.858 |
+
+- **R_k increases with q (item 206, VERIFIED).** At 0.7 it rises towards 1 and m_n converges: m_{2k}/m_k → 0.96, m₁₆ = 0.3635. That is a positive infimum (CONJ A) at q = 0.7 (INFERENCE). At 0.55 it flattens near 0.26.
+- q = ½ looks like a critical point, consistent with the exact L² criticality A₂ = 1 there (T35).
 - At q = 0.6, R_k is flat. At ½ it decays slowly (≈ k^{−0.45}), which is still enough for δ = 0 by (S2).
 - **Anti-correlation (VERIFIED):** m_{2k}/m_k is 3–4× larger than R_k. The x̄ where P_{x̄}f_k is smallest are not where f_k(x̄) is smallest.
 
