@@ -1992,3 +1992,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 95.** The ladder comparison's failure threshold is θ_c ≈ 0.4902 (pre-registered (0.485, 0.495): pass). The binding level is m = 8, and the margin at ½ is 0.020.
 - **Item 96 (note).** A CAP route to sup s_n < ∞ needs a uniform-in-m decorrelation bound that finite-depth certificates cannot give (item 75). Within reach: finite-box certification plus the conditional theorem. Items 97 (exact finite box) and 98 (θ-uniform form) queued.
 - **Item 97: CAP on a finite box.** The ladder comparison K_m(T_j) < Q_{v₃(j)} is certified in exact rationals for j ≤ 30, m ≤ 9 at θ = ½. The worst margin is +0.020149857881 at the binding (j, m) = (9, 8), matching float32 to 1e−6. Item 99 (extend to m ≤ 12) queued.
+- **Item 98.** A θ-uniform "A₂-adapted ladder comparison" K_m(T_j) ≤ Q_{v₃(j)}·max(A₂,1)^{m−v₃(j)} holds at all 12 θ tested (m ≤ 10).
+  - If true for all m, it would give sup R_n < ∞ for θ ≥ ½ and the dim₂ formula γ = A₂ for θ < ½: the whole q = 2 column from one ladder-state inequality.
+  - Weak evidence for θ ≪ ½, where it is equivalent to ρ_off ≤ A₂. Added to phase_diagram §1d.

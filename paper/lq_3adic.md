@@ -1403,3 +1403,19 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - Scope: this certifies the binding level m = 8 exactly. Beyond m = 9 the float pipeline (m ≤ 17, items 94/92) shows margins ≥ 0.020 everywhere tested, and the j = 9 asymptotic margin is 0.031.
 - The conjecture for all m remains OPEN. The conditional theorem (conjecture ⟹ sup s_n ≤ 0.688) is PROVED, item 92.
 - Runtime: level 9 in 6 s and the whole box in minutes, so extending to m = 11–12 is cheap (item 99).
+
+**Item 98: a θ-uniform form exists, the "A₂-adapted ladder comparison", which unifies both regimes (VERIFIED for m ≤ 10, j ≤ 30 at 12 values of θ; CONJECTURE).**
+- **Raw form K_m(T_j) ≤ Q_{v₃(j)}:**
+  - fails below θ_c ≈ 0.490 (max K/Q_v = 1.012 at 0.48, 1.067 at 0.45, 2.15 at 0.4, … 733 at 0.1);
+  - holds for θ ≥ ½: max ratio 0.9906 (½), 0.970 (0.55), 0.973 (0.6), 0.9953 (0.7), 0.9997 (0.8). As θ → 1, μ → Haar and both sides tend to 1, a natural degeneracy.
+- **Adapted form: K_m(T_j) ≤ Q_{v₃(j)}·max(A₂, 1)^{m − v₃(j)}.**
+  - Max ratio: 0.110 (θ = 0.1), 0.243 (0.2), 0.409 (0.3), 0.509 (0.35), 0.625 (0.4), 0.676 (0.42), 0.758 (0.45), 0.847 (0.48), 0.991 (½), and the raw values above for θ > ½.
+  - **It holds at every θ tested.** The binding state is (j, m) = (27, 4) for θ ≤ 0.48 and θ ≥ 0.7, and (9, 8) in between.
+- **Consequences, if it holds for all m (PROVED implications via the overlap formula, R_n = (2θ/(1+θ))·3Σ_j p_{2j}K_{n−1}(T_j)):**
+  - θ ≥ ½: sup R_n < ∞. At ½ this gives S_n = Θ(n) (given Tao). For θ > ½ it gives an L² density, since sup R_n < ∞ ⟺ L² density there (phase_diagram).
+  - θ < ½: R_n ≤ C·A₂^n·Σ_j p_{2j}A₂^{−v₃(j)}Q_{v₃(j)} = O(A₂^n), hence Q_n = O(n·A₂^n) and γ = A₂, i.e. **dim₂ μ_θ = 1 − log₃A₂, the conjectured L² dimension formula** (equivalently, ρ_off ≤ A₂ restricted to the ladder states).
+  - So the one inequality would give the q = 2 column of the phase diagram at every θ.
+- **Caveats (break-test):**
+  - For θ ≪ ½ the test at m ≤ 10 is weak, because A₂^{m−v} is large. There the content is exactly the earlier open conjecture ρ_off < A₂ (CAP lower bounds ρ_off ≥ 1.920 at θ = 1/5 vs A₂ = 2, and ≥ 1.0115 at 21/50 vs 1.225, items 47/53, are consistent). Nothing new is gained there; it is a unified formulation.
+  - Margins near ½ are small (0.0094 in ratio).
+  - It is false for general near-diagonal states (item 92), so it is ladder-specific.
