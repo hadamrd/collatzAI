@@ -323,3 +323,16 @@ Notation: Q_n = S_n = 3^n Σμ_n², equal to Pratiher's c_n; R_n = OFF_n = Q_n �
   - the Rényi-bound proof of the thin edge;
   - the explanation "θ = 1/2 is L²-critical because Σ4^{−a} = 1/3".
   - These are LIKELY NEW, with novelty UNVERIFIED.
+
+## Dictionary (director's reframing, orders (10), 2026-12-20; vocabulary only, no new claims)
+
+| our object | reframed name | where |
+|---|---|---|
+| pair state Z′ = αZ + β (relation between two copies of Y) | a **correspondence** on Z₃ (graph of an affine map) | kl_limit_theory.md; lq_3adic.md §11 |
+| K(ψ): collision mass of the pair state ψ | an **intersection number** of the correspondence ψ with the diagonal | kl_limit_theory.md |
+| K ≤ Q (Cauchy–Schwarz) | the trivial **Castelnuovo-type** bound | E6g (EQexp `ball_cauchy_schwarz`) |
+| ρ_off < A₂ (off-diagonal growth rate below the diagonal one) | the **strict** Castelnuovo-type inequality | kl_limit_theory.md Thm 7 |
+| Prop 8: 𝓛 positive and mass-conserving, slack only at ψ = id | positivity alone cannot prove the strict inequality | kl_limit_theory.md Prop 8 |
+| Syracuse identity φ_{a+2}(4y+1) = φ_a(y); the slow mode on 2Z+1 | a low-height correspondence with excess intersection, sitting at the fixed point −1 | lq_3adic.md §11; row 170 above |
+
+Speculative frame (director, labelled SPECULATION): the symmetry group is the solvable affine group with multipliers 2^a3^b, so no spectral gap comes for free. This fits the record that Fourier/spectral attacks died and entropy attacks survived. The suggested tools are Furstenberg-type (×2×3, Rudolph, measure rigidity), not Weil-type. Track R tests this (`paper/trackR_rigidity.md`).
