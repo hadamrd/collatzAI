@@ -1844,3 +1844,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - FALSIFIED the two-scale profile prediction: κ(v) for Z′ = Z + 3^v is erratic, with mean slope ≈ A₂, because ψ_v lands on generic translation states.
   - So a level-only h is inadequate.
   - Items 48 (translation states) and 49 (exact small-m R_m validation) queued.
+- **Item 47, LEAN (RateLemma.lean).** The path-count recursion K₀ = 1, K_{m+1}(s) = Σ w·K_m(t) over an edge list.
+  - `rate_lemma`: a weighted path s ⇝ u (d steps, weight W) gives W·K_m(u) ≤ K_{m+d}(s).
+  - `mutual_rate`: the two-sided version for mutually reachable states.
+  - Translation gap (INFERENCE): the real-weight statement follows by scaling the weights to integers, as with e115's exact weights 48·5^{−(b+b′)}.
