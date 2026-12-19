@@ -331,9 +331,12 @@ Then μ_θ ≪ m.
 | 0.50 (2.00) | 6 | 0.935 | 0.660 | 1.595 | 1.653 | 1.799 |
 |  | 8 | 1.009 | 0.623 | 1.632 | 1.670 | 1.606 |
 |  | 10 | 1.061 | 0.587 | 1.648 | 1.656 | 1.471 |
+| 0.60 (2.50) | 6 | 0.623 | 0.361 | 0.984 | 1.007 | 0.699 |
+|  | 8 | 0.634 | 0.289 | 0.923 | 0.921 | 0.641 |
+|  | 10 | 0.640 | 0.234 | 0.873 | 0.870 | 0.626 |
 
 **Reading (INFERENCE, n ≤ 10).**
-- **I_n is bounded and slowly decreasing** at both θ (0.80 and 0.59). So the class-level entropy statement GE tracks KL_n up to a bounded shift, as C8's "honest reading" requires for GE to be a viable target.
+- **I_n is bounded and slowly decreasing** at all three θ: 0.80, 0.59 and 0.23 at n = 10. At θ = 0.6 the window-average class KL is itself decreasing. So the class-level entropy statement GE tracks KL_n up to a bounded shift, as C8's "honest reading" requires for GE to be a viable target.
 - At θ = 0.45 the class heads sit at ρ ≈ 1.8 < 2, where F₂ grows like A₂(θ_ρ)^m (attack A). The class **KL** stays at ≈ 2 and grows only by the d_n increments, which are themselves decreasing.
 - At ½ the window-average class KL is flat (1.653, 1.670, 1.656), and the modal class KL *decreases*.
 - There is no Shannon analogue of A's obstruction in these data.
