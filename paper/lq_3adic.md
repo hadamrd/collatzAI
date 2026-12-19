@@ -1214,3 +1214,19 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - geometric r = 0.90, σ ≈ 0.4757–0.4761, rms 2–25× worse.
 - **σ ≈ 0.4747 ± 0.0002** (spread of the surviving models; INFERENCE). Next-level predictions: D₂₀ ≈ 3.10–3.17e−4.
 - New exact data at θ = ½: c₁₈ = 9.6290023, c₁₉ = 10.1015949 (c₁₇ + R₁₈, + R₁₉).
+
+**Item 82: the two-rate mechanism survives its falsification test (VERIFIED, `experiments/e134_inflow_rate.py`; INFERENCE in the reading).**
+- Exact split (item 73): dD_m = 3p₁²·dD_{m−1} + dI_m with D_m = K_m(2Z+1). So the inflow increments dI_m are determined by D alone.
+  - At θ = ½ I used D₉..D₁₇ from law17 (f32, chunked) and **D₁₈ = K₁₈(4Z+1)/θ = 1.4630496** from item 80 (halving identity).
+  - Consistency: K₁₄(2Z+1) = 1.4561377 matches item 73. D₁₈ continues the dD trend, an independent check of e133.
+- **θ = ½** (r₁ = 3p₁² = 0.75):
+  - dI_m (m = 13..18) = 4.48, 3.96, 3.38, 2.83, 2.43, 2.00 (×10⁻⁴);
+  - **ratios 0.854, 0.885, 0.852, 0.839, 0.856, 0.827**, about constant at 0.85 ± 0.02, with a possible mild downward drift;
+  - dD ratios 0.911, 0.907, 0.897, 0.888, 0.883, 0.874, falling towards the inflow rate, as a 0.75 ⊗ 0.85 convolution predicts.
+- **θ = 0.52** (r₁ = 0.6912, law16): dI ratios 0.818, 0.862, 0.819, 0.811, about 0.82. dD shows the bump, positive since m ≈ 10 and peaking at m = 14.
+- **Pre-registered falsification ("dI ratios drift or far from 0.84") did not fire** at the ±0.02 noise level (dI error about 2e−6 from float32). The possible slow drift (0.885 → 0.827) is the remaining risk: it could signal a further nested convolution inside the inflow.
+- **Reading (INFERENCE).** The slow mode of s_k is the dilation self-loop 3p₁² convolved with an inflow of rate r₂(θ) ≈ 0.85 (½), 0.82 (0.52).
+  - Because r₂ > 3p₁², the true asymptotic rate of D_n is **r₂ ≈ 0.85 at θ = ½, geometric**. Items 76/79/80's "(a+bm)r^m with r ≈ 0.80" is the near-coincident-rate proxy of this two-rate sum (0.75 and 0.85).
+  - Both give σ ≈ 0.4747 ± 0.0002. r₂(θ) looks continuous through ½, so nothing critical shows up in the slow mode.
+  - The j = 1 term ¼·dD₁₈ = 3.53e−4 carries 98% of D₁₉ = 3.59e−4.
+- Open: what fixes r₂? The inflow is mostly the slope-3 mixed branch E (item 73). Its own decay presumably comes from a further self-loop or convolution: one more level of the same localization.

@@ -1959,3 +1959,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 80: second pre-registered test.** R₁₉ = 0.4725926, from one exact pair-operator step on law17 (route validated at R₁₅).
   - D₁₉ = 3.591e−4: the Jordan prediction passed (miss 2.9e−6), two-rate failed marginally (3.4e−6), geometric and harmonic were rejected again.
   - The D ratios fall steadily (0.914, 0.895, 0.882, 0.869). σ ≈ 0.4747 ± 0.0002. New c₁₈ = 9.6290023, c₁₉ = 10.1015949.
+- **Item 82: the two-rate mechanism survives.** Inflow increments of the dilation state are about geometric (ratio 0.85 ± 0.02 at θ = ½ up to m = 18; 0.82 at 0.52).
+  - So s_k's slow mode is the 3p₁² = 3/4 self-loop convolved with a rate-0.85 inflow; the asymptotic rate is 0.85 (geometric), with σ ≈ 0.4747 unchanged.
+  - Item 85 queued (what fixes r₂).
