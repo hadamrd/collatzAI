@@ -2026,3 +2026,11 @@ The asymptotic rate at resolution 3^d is max(|ĝ(2π·2/ord_d)|, rate of X). Tha
 - Status of "X rate ≈ 1 − θ²": it stays an empirical INFERENCE, approximate to ±0.02 (0.4, ½, 0.6) and inconclusive at 0.7.
 - If it is real, it must be a property of a longer cycle in the affine pair-state graph of item 80 (identity ← T₁ ← (2^{odd}, β) ← …). That graph is the same object whose DMD gave the sigma slow mode (items 80, 86). The two rates differ (item 130), so they are different cycles or modes of that graph.
 - No further derivation this round.
+
+#### Item 134 — pre-registered turnover of the θ = 0.6, d = 3 transient (law16_0.6, e159)
+
+- **Data.** law16 at θ = 0.6 was generated under caps (peak 344 MB; D₁₆ = 0.87445). It agrees with law14 to four digits for v ≤ 11.
+- **Twisted L2 rate (VERIFIED):** 0.8748, 0.8793, 0.8847, 0.8841, 0.8818 for v = 9..13.
+- **Prediction "peaks, then decreases toward 0.842; falsified if it keeps rising past 0.90": CONFIRMED.** The rate peaks at v = 11 and turns over.
+  - The asymptote 0.842 itself is not yet reached. The approach is slow; INFERENCE: non-normal coupling plus rotation of the r = 2 pair.
+  - Meanwhile |nonu DW|/|nonu W| → 1.0007, X's twisted share falls to 3.1%, and cos(DW, X) → −0.04.
