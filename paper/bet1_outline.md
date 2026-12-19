@@ -1,0 +1,160 @@
+# Bet 1 outline: μ_θ ≪ Haar ⟺ θ > θ₁ (proof outline; no Lean, no numerics yet)
+
+Written 2026-12-19 as a deliberate session (director's order 3). Each lemma is marked:
+- **PROVED**: a complete proof is written here or in a cited note, or the statement is a classical theorem with a citation;
+- **ROUTINE**: known to go through by a standard argument or a checked transfer, but not yet written in full;
+- **OPEN**: no proof known.
+
+Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
+
+## 0. Setting and statement
+
+- Letters a ≥ 1 are iid with p_a = (1−θ)θ^{a−1}, 0 < θ < 1. Let φ_a(y) = 2^{−a}(3y+1) on Z₃.
+- μ_θ is the law of Y = Σ_{i≥0} 3^i 2^{−(a₁+…+a_{i+1})}, the unique stationary law of the IFS {φ_a, p_a}. θ = ½ is Tao's Syracuse law.
+- m is Haar measure on Z₃, 𝓕_n is the σ-algebra of cells mod 3^n, and f_n := 3^n μ(cell) = dμ/dm restricted to 𝓕_n.
+- H(θ) := −Σ p_a log p_a = [−(1−θ)log(1−θ) − θ log θ]/(1−θ) (nats), which is strictly increasing in θ.
+- θ₁ ≈ 0.3909 is the unique solution of H(θ₁) = log 3.
+- σ²(θ) := Var(log p_a) = θ(log θ)²/(1−θ)², which is > 0 for 0 < θ < 1.
+
+**Theorem (target).** μ_θ ≪ m if and only if θ > θ₁.
+
+**Architecture.**
+- Part I (singular side, θ ≤ θ₁) is complete modulo classical facts. It includes the boundary θ = θ₁, which was not covered before.
+- Part II (a.c. side, θ > θ₁) follows Tao's head/tail scheme (arXiv 1909.03562, §§5–7) with free constants. Tao's archimedean injectivity step is replaced by one gated L²-collision lemma, **GC**. GC is the single hardest OPEN lemma (§3).
+
+## 1. Part I: singular for θ ≤ θ₁
+
+**S1 (ball images). PROVED** (l2_endpoint_note §1; pre-LEAN `Carry.lean: ball_image`).
+- Statement: for a word w = (a₁,…,a_k), φ_w := φ_{a₁}∘…∘φ_{a_k} maps Z₃ onto a ball of radius 3^{−k}, i.e. one cell of 𝓕_k.
+- Reason: |φ_a(y) − φ_a(y′)|₃ = |y − y′|₃/3, and φ_a(Z₃) = 2^{−a}(1 + 3Z₃).
+
+**S2 (cylinder lower bound). PROVED.**
+- Statement: for every infinite letter sequence ω, with Y(ω) its point, f_k(Y(ω)) ≥ 3^k·P(a₁…a_k = ω₁…ω_k).
+- Proof.
+  - Y = φ_{ω|k}(Y^{(k)}) with Y^{(k)} ∈ Z₃, so Y lies in the cell B = φ_{ω|k}(Z₃) of 𝓕_k (S1).
+  - Iterating stationarity, μ = Σ_{|v|=k} P(v)·(φ_v)_*μ ≥ P(ω|k)·(φ_{ω|k})_*μ.
+  - The last measure gives B mass 1. Hence μ(B) ≥ P(ω|k). ∎
+
+**S3 (log-likelihood walk). ROUTINE.**
+- log(3^k P(ω|k)) = Σ_{i≤k} X_i with X_i := log 3 + log p_{ω_i} iid.
+- E X_i = log 3 − H(θ) and Var X_i = σ²(θ) > 0. All exponential moments are finite, since the tail of log p_a is linear in a.
+
+**S4 (walk escapes upward). PROVED** (classical; cite).
+- θ < θ₁: E X > 0, so Σ X_i → +∞ a.s. (strong law of large numbers).
+- θ = θ₁: E X = 0 and σ² > 0, so lim sup_k Σ_{i≤k} X_i = +∞ a.s.
+  - The CLT gives P(S_k > M√k) → P(Z > M) > 0.
+  - {lim sup S_k/√k > M} is exchangeable, so by Hewitt–Savage it has probability 0 or 1. By reverse Fatou it is ≥ P(Z > M) > 0, hence it is 1. (Alternatively, the law of the iterated logarithm.)
+
+**S5 (differentiation). PROVED** (classical; cite).
+- If μ = f·m with f ∈ L¹(m), then f_k = E_m[f | 𝓕_k] → f m-a.e. (Lévy's upward theorem on the 3-adic filtration).
+- Hence the limit is finite m-a.e., and so μ-a.e. because μ ≪ m.
+
+**S6 (assembly). PROVED.**
+- For θ ≤ θ₁, S2 and S4 give lim sup_k f_k(Y) = +∞ for P-a.e. ω.
+- The set E = {y : lim sup f_k(y) = ∞} is Borel, since the f_k are simple, and Y^{−1}(E) has P-measure 1. So μ(E) = 1. No injectivity of the coding map is needed.
+- If μ ≪ m, S5 gives μ(E) = 0, a contradiction. ∎
+
+**Remarks.**
+- σ² > 0 is essential. The Bernoulli convolution at λ = ½ with fair coins has entropy = log 2 and is Lebesgue, and there X_i ≡ 0.
+- The phase diagram had θ < θ₁ via Kakutani or the Rényi bound. S1–S6 cover θ = θ₁ as well. This is a new claim and must be checked by a fresh agent before it is used.
+
+## 2. Part II: absolutely continuous for θ > θ₁
+
+**Notation.**
+- Head offset O_k(w) := Σ_{m=1}^{k} 3^{m−1}·2^{−(a₁+…+a_m)} and A_k(w) := a₁ + … + a_k.
+- Then Y = O_k(w) + 3^k·2^{−A_k(w)}·Y^{(k)}, where Y^{(k)} ~ μ is independent of the head w = (a₁..a_k).
+
+**A1 (L¹ martingale limit ⇒ a.c.). PROVED.**
+- Statement: if (f_n) is Cauchy in L¹(m), then μ = f·m with f = lim f_n.
+- Proof: μ(B) = ∫_B f_n dm for every cell B ∈ 𝓕_j and n ≥ j. Pass to the L¹ limit; cells generate the Borel σ-algebra. ∎
+
+**A2 (chain lemma). PROVED.**
+- Statement: suppose there are κ′ ∈ (0,1), C and c > 0 with ‖f_n − E[f_n | 𝓕_{⌊κ′n⌋}]‖₁ ≤ C·n^{−c} for all n. Then (f_n) is L¹-Cauchy.
+- Proof. For n > n′, take the chain n₀ = n, n_{j+1} = ⌊κ′n_j⌋ and stop at the last n_J ≥ n′.
+  - Since f_{n_{j+1}} = E[f_{n_j} | 𝓕_{n_{j+1}}], the steps of the chain cost at most C·Σ_j n_j^{−c}.
+  - The last step costs at most 2‖f_{n_J} − f_{n_{J+1}}‖₁, because conditional expectation is an L¹ contraction and f_{n_{J+1}} is 𝓕_{n′}-measurable.
+  - The total is ≤ C′·n′^{−c} → 0. ∎
+
+**A3 (head/tail inequality). ROUTINE** (Tao §6 algebra; independent of θ).
+- Setup:
+  - Let G be a set of heads of length k.
+  - For each l, let h_l(x) := P(w ∈ G, A_k(w) = l, O_k(w) ≡ x mod 3^n).
+  - Let m with k < m < n, and let δ_j := max over primitive ξ mod 3^j of |E e(ξ·Y/3^j)|.
+- Statement:
+  ‖f_n − E[f_n | 𝓕_m]‖₁ ≤ 2·P(G^c) + max_{j ≥ m−k} δ_j · Σ_l (3^n Σ_x h_l(x)²)^{1/2}.
+- Proof sketch.
+  - On {A_k = l} the tail is 3^k·u·Y^{(k)} with the *fixed* unit u = 2^{−l}. So the law restricted to that event is the convolution h_l ∗ (law of 3^k u Y^{(k)}).
+  - Its deviation from the 𝓕_m-conditional lives on frequencies ξ ≢ 0 mod 3^{n−m}. There the tail factor is a primitive Fourier coefficient of Y mod 3^j with j ≥ m − k, and multiplying by u keeps it primitive.
+  - Plancherel plus Cauchy–Schwarz over the 3^n points gives (3^n Σ h_l²)^{1/2}·δ.
+  - Sum over l, then add the mass of G^c twice. ∎ (to be written in full)
+- *Why l is fixed per class.* Without fixing A_k the rotation 2^{−A_k} varies with the word, the law is not a convolution, and the Cauchy–Schwarz step does not factor. Tao's gate fixes l for the same reason.
+
+**A4 (polynomial Fourier decay for Geom(θ)). ROUTINE** (SOURCED constant ledger, ac_tao_route.md).
+- Statement: for θ > θ_dyn = 1 − 1/log₂3 ≈ 0.369 and every A, δ_j ≤ C_{A,θ}·j^{−A}.
+- This is Tao's Prop 1.17 transferred: §7 with biased-binomial local limits and retuned constants. Each step needs only E[a] = 1/(1−θ) > log₂3, which holds on (θ₁, 1) since θ₁ > θ_dyn.
+- Caveats:
+  - the transfer has been ledger-checked, not re-derived;
+  - one constant, (7.56), has an unresolved extraction question;
+  - near θ₁ the free split in Prop 7.8 case 3 must be retuned to exceed log₂3·(1−θ) ≈ 0.965.
+
+**A5 (diagonal part of the gate). ROUTINE.**
+- Take G_n to be the heads of length k = ⌊κn⌋ whose letter statistics are ε-typical. Then P(w) ≤ e^{−k(H−ε)} on G_n, and P(G_n^c) ≤ e^{−c(ε)k} (Cramér).
+- If κ(H − ε) ≥ log 3, the diagonal Σ_{w∈G} P(w)² ≤ 3^{−n}·P(G). Possible only because H(θ) > log 3.
+
+**A6 (gated collision bound GC). OPEN.** Stated in §3. It controls the *off-diagonal* coincidences O_k(w) ≡ O_k(w′) mod 3^n among gated heads.
+
+**A7 (assembly). PROVED** given A3–A6.
+- Choose κ < κ′ < 1 with κH(θ) > log 3 and set m = ⌊κ′n⌋, so m − k ≍ n.
+- A3 + A4 + GC give ‖f_n − E[f_n|𝓕_m]‖₁ ≤ 2Cn^{−c} + C_A n^{−A}·C n^{C}. Take A > C.
+- A2 gives L¹-Cauchy, and A1 gives μ ≪ m. ∎
+
+**Status by θ.**
+- θ = ½: GC holds in Tao's form. His gate fixes l ≤ n·log₂3, and then O_k is injective mod 3^n by archimedean size (SOURCED, Tao §6). So the theorem at ½ is SOURCED (Tao Prop 1.14).
+- θ ∈ (θ₁, 1), θ ≠ ½: reduces exactly to GC(θ) + A4(θ).
+
+## 3. The hardest OPEN lemma
+
+**Lemma GC(θ) (gated L²-collision of Syracuse heads).**
+- *Statement.* Let θ ∈ (θ₁, 1). There exist κ ∈ (0, 1) with κ·H(θ) > log 3, constants C < ∞ and c > 0, and for each n a set G_n of letter words of length k = ⌊κn⌋, such that:
+  - (i) P(G_n) ≥ 1 − C·n^{−c};
+  - (ii) Σ_{l ≥ 0} ( 3^n · Σ_{x mod 3^n} h_{n,l}(x)² )^{1/2} ≤ C·n^{C}, where h_{n,l}(x) := P(w ∈ G_n, A_k(w) = l, O_k(w) ≡ x mod 3^n).
+- *Sufficient per-class form of (ii).* For every l:
+  3^n · Σ_{w,w′ ∈ G_n, A_k(w) = A_k(w′) = l} P(w)P(w′)·1[O_k(w) ≡ O_k(w′) mod 3^n] ≤ C·n^{C}·P(G_{n,l}),
+  where G_{n,l} = G_n ∩ {A_k = l}.
+  - The relevant l range over O(n) values, so this gives (ii) with Σ_l (C n^C P(G_{n,l}))^{1/2} ≤ C′ n^{C/2+1/2}.
+  - Scale check:
+    - the diagonal w = w′ contributes ≤ 3^n·max P(w)·P(G_{n,l}) ≤ P(G_{n,l}), by A5;
+    - pairs placed at random contribute ≈ P(G_{n,l})².
+  - So the condition says: among typical heads with the same total, offsets mod 3^n collide at most n^{O(1)} times more often than the diagonal allows.
+- *Why it is the crux.*
+  - **Archimedean injectivity is gone.** For θ ≠ ½ the typical head needs e^{kH} ≥ 3^n words. Then its total l ≈ k/(1−θ) exceeds n·log₂3, so the integer numerators of O_k are no longer < 3^n, and injectivity mod 3^n by size fails. (At θ = ½ the two thresholds coincide exactly.)
+  - **The gate is necessary.** For θ < ½ the ungated L²-dimension of μ_θ is < 1, because atypical words (the 3p₁² self-loop, lq_3adic §11) create excess collisions. GC must use typicality.
+  - **3-adic separation is too weak.** `Separation.lean` gives |O(w) − O(w′)|₃ > 3^{−k}2^{−(S+S′)}, which allows coincidences mod 3^n.
+  - **GC is a pair-operator statement.** Coincidences O_k(w) ≡ O_k(w′) mod 3^n are exactly the relation states of the pair-transfer operator 𝓛 (l2_endpoint_note §4). So GC says: the pair operator restricted to typical, equal-total pairs has growth at most n^{O(1)}·(diagonal).
+  - It is the Z₃ analogue of the step that Bernoulli-convolution proofs near the entropy threshold need (Hochman/Varjú-type inverse theorems). Here the rotation 2^{−a}, with 2 a primitive root mod 3^n, is the extra structure that might make it accessible.
+- *First attack (planned, not started).*
+  - A gated, tilted pair operator: weight pairs by their typicality deficit, and show its spectral radius on the off-diagonal sector is < e^{2H}/3, which is the random-coincidence rate.
+  - Known off-diagonal modes come from the Syracuse identity φ_{a+2}(4y+1) = φ_a(y) (low-height relations Z′ = 2^kZ + c). Each is a local letter rearrangement, and must be shown to cost typicality or to be counted within n^{O(1)}.
+- *Kill criterion for this architecture.*
+  - If the gated, equal-total pair collision grows exponentially faster than random at some θ ∈ (θ₁, 1), GC is false there, and Part II needs a different route. The theorem itself might still be true.
+  - The test is allowed only once numerics are allowed for this bet. The CAP at θ = 21/50 (the ungated off-diagonal rate exceeds the self-loop) is a warning sign to check first.
+
+## 4. Summary table
+
+| Lemma | Content | Status |
+|---|---|---|
+| S1 | φ_w(Z₃) is a level-k cell | PROVED (pre-LEAN `ball_image`) |
+| S2 | f_k(Y) ≥ 3^k P(ω\|k) | PROVED |
+| S3 | log-likelihood is an iid walk, σ² > 0 | ROUTINE |
+| S4 | SLLN / lim sup = +∞ at zero drift | PROVED (classical) |
+| S5 | Lévy upward: f_k → f a.e. | PROVED (classical) |
+| S6 | singular for θ ≤ θ₁ (boundary included) | PROVED (new at θ = θ₁; needs a fresh-agent check) |
+| A1 | L¹-Cauchy ⇒ a.c. | PROVED |
+| A2 | polynomial chain ⇒ L¹-Cauchy | PROVED |
+| A3 | head/tail L¹ inequality, per l-class | ROUTINE |
+| A4 | Fourier decay n^{−A}, θ > θ_dyn | ROUTINE (ledger-checked, not re-derived) |
+| A5 | typical gate: diagonal ≤ 3^{−n} | ROUTINE |
+| **A6 = GC** | **gated equal-total collision ≤ n^{O(1)}·3^{−n}** | **OPEN (hardest)** |
+| A7 | assembly | PROVED given A3–A6 |
+
+Net: **singular for θ ≤ θ₁** is outline-complete (DRAFT). **a.c. for θ > θ₁** ⟸ GC(θ) + A4(θ); GC is the only OPEN lemma.

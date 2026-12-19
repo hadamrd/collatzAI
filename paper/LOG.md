@@ -2187,3 +2187,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 215** [(MIN)/T21]. R♭ is flat at 0.55 (≈ 0.46; pre-registration PASSED, 0.968), at 0.6 (0.65), and rising at 0.7 (0.92). At ½ the thinnest parents (θ = 0.25) are flat at ≈ 0.38. DI♭ is plausible across the board (k ≤ 8).
 - **Item 216** (data). N_eff (exact, squared-weight recursion) grows 1.44×/level at 0.6 and 1.91× at 0.7, but ≈ 1 at ½ (collision-critical). Thin parents are more diffuse. Missing lemma recorded as CONJ HMD. **Queue closed: the user replaced the rules (standard of truth = Lean + statement audit; Workstream 0).**
 - **2026-12-19: rule change by the user.** Standard of truth = Lean + leanchecker + statement audit; no item queues; Workstream 0 outline in paper/workstream0.md. Built experiments/lean_replay.ps1. **E1 LEAN** (Z3Lib.lean: sum_lift, the lift bijection). Its audit found and fixed a weak docstring. The endpoint theorem at θ = ½ now has a fully finite DRAFT proof (Cauchy–Schwarz on the ball 2 + 3ℤ₃, no martingales); it is outlined as E2–E9.
+- **2026-12-19, director's orders.**
+  - E-chain headline redefined: Q_n via `syr` (PhaseEdgesQ, Mathlib) is unbounded. It uses the exact fold Pfold of Geom(½), with Q₁ = 5/3 checked by hand. The plan is in workstream0.md (E2–E7 plus the headline audit).
+  - The cron now works the E-chain only and stops when the headline is LEAN or a lemma fails twice.
+  - **paper/bet1_outline.md written (Bet 1: μ_θ ≪ Haar ⟺ θ > θ₁).**
+    - Singular side for θ ≤ θ₁, including the boundary, by a new short argument: f_k(Y) ≥ 3^k P(ω|k), plus zero-drift lim sup = +∞, plus Lévy upward. DRAFT.
+    - a.c. side reduced, via Tao's head/tail scheme per l-class, to one OPEN lemma GC (gated equal-total L² collision of heads mod 3^n), plus a ROUTINE transfer of Prop 1.17.
+  - El Jaouhari import parked.

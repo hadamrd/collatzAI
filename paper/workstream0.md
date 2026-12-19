@@ -7,45 +7,48 @@ Replay tool: `experiments/lean_replay.ps1 lean\File.lean thm1,thm2` (compile →
 
 The files written before 2026-12-19 have NOT had leanchecker replay or a statement audit: Doubling, ShiftHarnack, ThinParent, Carry, PairRec, etc. Under the new standard they are **pre-LEAN** until audited. They are re-audited only when a bet uses them.
 
-## Bet 1: Endpoint theorem at θ = ½
+## E-chain: endpoint headline (director's orders, 2026-12-19)
 
-**Target statement (finite level, uniform in n).** Let ν_n be the law of the Geom(½) Syracuse random variable mod 3^n, and Q_n := 3^n Σ_x ν_n(x)². Then Q_n → ∞ (it is nondecreasing and unbounded).
+**Headline theorem (target).** Q_n, the normalized L² mass of Tao's law mod 3^n, defined with `syr` from `experiments/lean/PhaseEdgesQ.lean`, is unbounded:
 
-- The measure-theoretic corollary "μ_{1/2} has no L² density" follows by the easy direction: an L² density f gives Q_n ≤ ‖f‖₂² (Cauchy–Schwarz per cell). That limit step is proved separately (item E9).
-- The "in L¹" half is Tao's Prop 1.14. It is SOURCED and is NOT a target. The Lean statement will say "not L²" only.
+  Q n := 3^n · Σ_{x<3^n} (syr (L n) (Pfold (L n)) n x)²,  with L n = 2·3^(n−1) (the order of 2 mod 3^n),
+  Pfold L 0 = 1/(2^L − 1),  Pfold L a = 2^(L−a)/(2^L − 1) for 1 ≤ a < L.
 
-**Finite proof (DRAFT; it replaces the martingale/Fatou proof of l2_endpoint_note §3 at θ = ½).**
-1. Fold the letters at level n+1: r ∈ {1..L}, with L = 2·3^n the order of 2 mod 3^{n+1}. The weights are P(r) = Σ_{a ≡ r (L)} p_a ≥ p_r, and the map is φ_r(y) = 2^{−r}(3y+1) mod 3^{n+1} for y mod 3^n.
-2. ν_{n+1} = Σ_r P(r)·g_r, where g_r is the push-forward of ν_n by φ_r. Each g_r has mass 1, lives in the class 2^{−r} mod 3, and satisfies 3^{n+1}Σ g_r² = 3·Q_n (φ_r is injective).
-3. Q_{n+1} = 3Q_n Σ_r P(r)² + X_n, where X_n := 3^{n+1} Σ_{r≠r′} P(r)P(r′) Σ_x g_r g_{r′} ≥ 0.
-   - Since Σ_r P(r)² ≥ Σ_{a≤L} p_a² = (1 − 4^{−L})/3, we get Q_{n+1} ≥ (1 − 4^{−L})·Q_n + X_n.
-4. Suppose Q_n ≤ C for all n. Then Σ_n X_n ≤ C + C·Σ_n 4^{−L_n} < ∞, so X_n → 0.
-5. Fix K odd letters r₁ < … < r_K, all with images in B = {x ≡ 2 mod 3}, |B| = 3^n. Let G = Σ_i g_{r_i}.
-   - Cauchy–Schwarz on B: K² = (Σ_B G)² ≤ 3^n·Σ_B G², so 3^{n+1}Σ G² ≥ 3K².
-   - Expansion: 3^{n+1}Σ G² = Σ_i 3Q_n + cross terms ≤ 3KC + K²·X_n/p_min².
-   - Once n is large enough that X_n ≤ p_min², this gives 3K² ≤ 3KC + K², i.e. K ≤ 1.5C. Taking K = ⌊1.5C⌋ + 1 is a contradiction. ∎
-- Bonus (DRAFT, not yet checked): choosing K adaptively gives X_n ≥ c·16^{−Q_n}, hence Q_n ≥ c′·log n unconditionally.
+- Letter a = 0 stands for a = L. This is the exact fold of Geom(½): Σ_j 2^{−(a+jL)}.
+- This answers Pratiher's open question (his c_k is our Q_k) at finite level. The measure-theoretic form (E9) is optional and comes after the headline.
+- Build: Mathlib, through `sources/grh-lean/repo/grh-compact` (`lake env lean`, Lean v4.35.0), memory cap 4 GB. PhaseEdgesQ itself gets replayed and audited first, as part of E2.
 
-**Lemma outline (one lemma per session).**
-- E1. Library: sums over residues mod 3^n; lift (fibre) decomposition Σ_{x<3^{n+1}} f = Σ_{x<3^n} Σ_{j<3} f(x + j·3^n); additivity, scaling, positivity. **LEAN (2026-12-19).**
-- E2. Library: φ_r at finite level.
-  - It is well defined on residues: it depends only on y mod 3^n.
-  - It is injective, and its image is exactly the class 2^{−r} mod 3.
-  - Includes 2^{−1} mod 3^m = (3^m + 1)/2.
-- E3. Library: folded geometric weights P_n(r) (rational), the law ν_n by recursion, ν_n ≥ 0, total mass 1. Statement audit: `#eval` against e41 for n ≤ 4.
-- E4. Push-forward g_r: mass, support, and the square-sum identity (injectivity).
-- E5. The Q-expansion with X_n ≥ 0, and the diagonal bound Σ P² ≥ (1 − 4^{−L})/3.
-- E6. Abstract Cauchy–Schwarz counting lemma on a finite set (K functions in a ball of one third of the size).
-- E7. Assembly: ∀ C, ∃ n, Q_n > C. **Main theorem.**
-- E8. Bonus: the quantitative log n bound.
-- E9. Limit step (L² density ⇒ Q_n bounded). It needs measure theory: Mathlib, or a separately stated finite version. Decide when reached; the memory cap applies.
+**Finite proof (DRAFT).** Same steps as before, now in `syr` terms.
+- Branch maps are bijective (`branch_sum`, already in PhaseEdgesQ).
+- Q_{n+1} = 3·Σ_a P(a)²·Q_n + X_n with X_n ≥ 0, and 3·Σ P² ≥ 1 − 4^{1−L}.
+- If Q ≤ C, then X_n → 0. Odd letters all land in x ≡ 2 (mod 3), and Cauchy–Schwarz there gives 3K² ≤ 3KC + K²·X_n/p_min², a contradiction for K > 1.5C.
 
-**Kill criteria.**
-- Stop and report if E3's `#eval` disagrees with e41.
-- Stop and report if step 3's diagonal bound fails, or if the assembly needs an estimate that is not in the outline.
+**Lemmas.** Worked by the cron one per firing, in this order; no additions, no branching.
+- E2. Pfold basics: nonnegative, Σ_{a<L} Pfold = 1, Pfold L a ≥ 2^{−a} for 1 ≤ a < L. Plus a replay and audit of PhaseEdgesQ (`syr`, `branch_sum`).
+- E3. Fold invariance: syr L′ (Pfold L′) n = syr L (Pfold L) n when L ∣ L′ and 2^L ≡ 1 mod 3^n.
+- E4. Q-expansion: Σ_x g_a(x)² = Σ_y syr_n(y)² (via branch_sum), and Q_{n+1} = 3Σ_a P(a)²Q_n + X_n with X_n ≥ 0.
+- E5. Diagonal bound: 3·Σ_{a<L} Pfold L a² ≥ 1 − 4^{1−L}.
+- E6. Cauchy–Schwarz on the ball: odd-letter branches are supported on x % 3 = 2 (3^n of the 3^{n+1} residues), so 3K² ≤ 3^{n+1}·Σ_x G(x)².
+- E7. **Headline:** ∀ C, ∃ n, C < Q n.
+- E9 (optional, after the headline): no L² density, in measure-theoretic form.
 
-## Bet 2 (queued behind Bet 1): (D) dimension formula. Claim 2′ finite-group core first (ShiftChain/Carry exist, pre-LEAN), then the multiscale assembly.
-## Bet 3: exact dimensionality.
+**Headline statement audit (required before "LEAN").**
+1. A computable ℚ twin of Q with a proved cast lemma. `#eval` gives Q₁ = 5/3 and Q₂ = 15/7 (Pratiher's c₁, c₂) exactly, and Q₃ (and Q₄ if feasible).
+   - An independent Python implementation of the same definition reproduces Pratiher's c₁..c₁₆ (c₁₆ = 8.684948) and agrees with the Lean values where both exist.
+2. Wrong variants must NOT be covered by the proof:
+   - (a) Letters ∝ 3^{−a}: there 3ΣP² < 1, so E5 fails and Q_n stays bounded. Show the E5 inequality is false for that variant.
+   - (b) The X-law (the flipped-index recursion of Stage 0): show exactly that it differs from `syr` mod 9 (Tao's table), so the headline says nothing about it.
+3. Fresh-agent attempt to show the headline is weaker than claimed. Points to probe: the fold, the letter-0 convention, the normalization, and the "unbounded" quantifiers.
+
+**Stop rules (cron).** Stop and report when the headline is LEAN, or when one lemma fails twice.
+
+**Superseded.** The core-Lean plan (E2–E8 over `Z3Lib` with ℚ) is replaced by the `syr`-based plan. `Z3Lib.lean` (E1, LEAN) stays as a library file.
+
+**Parked (order 4).** Importing El Jaouhari's Lean mixing to get Q_n ≥ c·n in Lean. Revisit after the headline.
+
+## Bet 1 (separate deliberate sessions, not the cron): μ_θ ≪ Haar ⟺ θ > θ₁. Outline: `paper/bet1_outline.md`.
+## Later: (D) dimension formula. Claim 2′ finite-group core first (ShiftChain/Carry exist, pre-LEAN), then the multiscale assembly.
+## Later: exact dimensionality.
 
 ## Session log
 - 2026-12-19: outline written; replay tool built and tested (leanchecker fails on a missing module, passes ShiftHarnack). E1 below.
