@@ -1873,3 +1873,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 58, LEAN (LowerHalf.lean).**
   - `lower_half`: dropping the nonnegative cross terms gives Σ_aΣ_x f_a(x)² ≤ Σ_x(Σ_a f_a(x))².
   - `recursion_lower`: combined with the diagonal identity, Q_n ≥ A₂Q_{n−1}. This also formalizes the inequality c_k ≥ c_{k−1} in Pratiher's Thm 5.6(i).
+- **Item 56 (θ = ½, N = 17, chunked).**
+  - R₁₇ = 0.471820, with D₁₇ = 4.686e−4 below both pre-registered predictions; m·D_m is falling.
+  - So convergence R_m → ≈ 0.476 is favoured over log growth (INFERENCE).
+  - R₁₆ = 0.471352 matches Pratiher's s₁₆.

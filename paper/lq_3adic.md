@@ -891,3 +891,13 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - Pre-registered check ρ < 1.08: passed.
 - Not converged: ρ̂ was still falling at iteration 79 (1.07447 → 1.07345 over the last 20 iterations), so more iterations or j = 5 would sharpen it.
 - The true γ is conjecturally 1 (Pratiher Conj 5.7; and Q_n ≈ 0.47n implies γ = 1). No finite-j certificate can reach 1 (ρ_j ≥ 1, §9.4).
+
+**Item 56: θ = ½ at N = 17 (VERIFIED, `experiments/e110c_R_chunked.py`, memmap/chunked; peak 0.9 GB).**
+- R_m for m = 14..17: 0.470254, 0.470828, **0.471352**, 0.471820. R₁₆ matches Pratiher's s₁₆ = 0.47135 to all printed digits, an independent cross-check.
+- D_m for m = 13..17: 6.735, 6.394, 5.734, 5.238, **4.686** (×10⁻⁴). Step ratios: 0.949, 0.897, 0.913, 0.895.
+- Pre-registered D₁₇:
+  - harmonic model (D₁₆·16/17): 4.93e−4;
+  - geometric model (0.91·D₁₆): 4.77e−4;
+  - **observed: 4.686e−4**, below both and closest to geometric.
+- m·D_m = 0.0086, 0.0084, 0.0080 is *falling*, so **the harmonic (log-growth) model is disfavoured** (INFERENCE, a one-level gain).
+- The geometric extrapolation gives R_∞ ≈ 0.4718 + 4.686e−4·0.9/0.1 ≈ **0.476**. So the data now favour s_k → σ ≈ 0.476 and Q_n ≈ 0.476n, matching Pratiher's Conj 5.7 (σ ≈ 0.47). This is not decisive: one more level, and float32 accuracy of about 1e−6 in R.
