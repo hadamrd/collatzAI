@@ -2392,3 +2392,28 @@ Verdict: **FALSIFIED.** The decay front is not sharp: d5 is still flat at v = 9 
 - The clean-regime excess is bounded by ≈ 0.03 for v ≤ 9 and is not growing.
 - The large excesses behind δ ≈ 0.12 come from the non-clean regime and small v.
 - A proof of H_δ would need (a) a clean-regime bound of this coherent-sum type and (b) a separate argument for the non-clean regime (GAP).
+
+#### Item 151 — small-v excess lives in low conductor shells, not coherent sums (e168); the relative hypothesis H_Ψ
+
+**Data (VERIFIED, ½, law14).**
+
+| (v, m) | worst excess | base | worst j attains per-d max at | dominant contributions |
+|---|---|---|---|---|
+| (2, 14) | +0.0920 | −0.2308 | 7/11 (d4, d7–d12) | spread |
+| (1, 14) | +0.1103 | −0.2381 | 2/12 (d2, d4) | **d2 = 0.101 (shell c = 3)** |
+| (0, 13) | +0.0731 | −0.3333 | 2/12 (d3, d5) | **d3 = 0.115 (c = 3)**, d5 = 0.079 (c = 5) |
+
+- At (1, 14), 16452 of 1062882 j values (1.5%) violate.
+- **Pre-registered "same coherent-sum structure"** (falsified if the worst j attains the per-d maxima at fewer than half the d values): **FALSIFIED at v = 0 and 1**, holds at v = 2.
+- At small v the excess is carried by **low conductor shells c = 3..6**. By item 123 these are level-independent, fixed finite objects, which is why the δ of item 112 is a stable constant.
+
+**Relative hypothesis H_Ψ and reduction (PROVED, from earlier PROVED steps; θ = ½).**
+- At ½, Q_c − Q_{c−1} = s_c, which is the shell mass. Define S_m := max_{c ≤ m} s_c. Note S_m ≥ s₁ = 2/3.
+- **Step 1 (items 105, 118).** K_m(T_j) − Q_v = −s_{v+1}/2 + Σ_{c=v+2}^{m} S_c(j).
+- **Step 2.** H_Ψ: Σ_{c=v₃(j)+2}^{m} S_c(j) ≤ Ψ·S_m for all j and m. Under it, the excess is at most Ψ·S_m, using −s_{v+1}/2 ≤ 0 since Q is nondecreasing.
+- **Step 3 (overlap formula with `wsum_add_const`).** s_{n} ≤ 0.688 + (2/3)·Ψ·S_{n−1}. Here 0.688 = Σ_j 2·4^{−j} Q_{v₃(j)}, and Q_{min(v₃(j), n−1)} ≤ Q_{v₃(j)} because Q is nondecreasing.
+- **Step 4 (induction).** If b := 2Ψ/3 < 1, then S_n ≤ max(S_{n₀}, 0.688/(1 − b)) for all n.
+- **Conclusion:** H_Ψ with Ψ < 3/2 implies sup_k s_k < ∞.
+- Unlike the absolute H_δ, this version is scale-consistent: each S_c(j) is a fraction of its shell mass s_c, so the hypothesis states that **the j-aligned part of the shell sum is bounded by a fixed multiple of the largest shell mass, uniformly in m**.
+- From the tables above (INFERENCE, to be checked exhaustively in item 153): (Σ S_c)/S_m ≈ (0.073 + 0.333)/(2/3) ≈ 0.61 at (0, 13) and ≈ 0.52 at (1, 14), well below 3/2.
+- **Caveat.** This is a reformulation. H_Ψ is equivalent in content to a uniform excess bound, and it is a CONJECTURE (GAP). It proves nothing about Collatz or about s_k → σ.
