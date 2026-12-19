@@ -2026,3 +2026,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CORRECTION: H_trunc is eventually false (j = 366 at m ≥ 365, INFERENCE). Replaced by H_δ (all j, additive slack δ): sup R ≤ 0.688 + 2δ/3; data allow δ = 0.12.
   - Items 114 (uniform-in-v excess) and 115 (LEAN H_δ) queued.
 - **Item 113.** All-j failure window at m = 14 is [½, θ₂), θ₂ ∈ (0.52, 0.53); none at 0.49, 0.495, 0.53, 0.54. New law14 files at 7 θ values (scratchpad e97).
+- **Item 114: H_δ not falsified.** Per-class excess has onset m₀ ≈ v+7 and a v-independent age profile (INFERENCE: stationarity, so sup δ ≈ 0.12–0.15 and sup R ≤ 0.79, CONJECTURE).
+  - CORRECTION: clean-regime violations exist for v ≥ 5 (item 109's no-violation claim was a small-m artefact).
+  - Item 116 queued.

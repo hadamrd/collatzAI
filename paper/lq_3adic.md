@@ -1657,3 +1657,26 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - **Right edge θ₂(14) ∈ (0.52, 0.53).** The onset level grows toward the edge (m = 10 at 0.515, 11 at 0.52), so θ₂(m) may still move right at larger m. OPEN.
   - This is not the raw-form threshold θ_c ≈ 0.4902 of item 95; that threshold belongs to the raw comparison without the A₂ factor, below ½.
 - **Consequence for H_δ.** Throughout the window the worst excess is ≤ 0.12 (largest at ½), so one δ = 0.12 covers it at m ≤ 14–16.
+
+**Item 114: H_δ is NOT falsified. Per-class excesses follow an age profile that is roughly independent of v. Correction to item 109: clean-regime violations do exist for v ≥ 5 (VERIFIED from the item-110/111 exhaustive tables, θ = ½, m ≤ 16).**
+- Excess δ_v(m) = max_{v₃(j)=v} K_m(T_j) − Q_v by age k = m − m₀(v), with m₀(v) the first violating level:
+
+  | v | m₀ (m₀ − v) | δ at k = 0, 1, 2, … |
+  |---|---|---|
+  | 0 | 7 (7) | .008 .025 .039 .051 .061 .068 .073 .077 .080 .083 |
+  | 1 | 6 (5) | .011 .030 .054 .069 .082 .090 .097 .104 .110 .114 .117 |
+  | 2 | 9 (7) | .014 .038 .057 .072 .083 .092 .098 .103 |
+  | 3 | 11 (8) | .019 .036 .049 .061 .069 .075 |
+  | 4 | 11 (7) | .014 .037 .056 .070 .081 .089 |
+  | 5 | 11 (6) | .004 .021 .039 .057 .072 .083 |
+  | 6 | 13 (7) | .026 .039 .053 .066 |
+  | 7 | 14 (7) | .010 .032 .041 |
+  | 8 | 16 (8) | .009 |
+
+- **Reading.**
+  - The onset depth m₀ − v is ≈ 7 (range 5–8) for every class.
+  - The profile by age is comparable across v: k = 4 gives 0.061, 0.082, 0.083, 0.069, 0.081, 0.072 for v = 0..5. There is no growth with v.
+  - INFERENCE: this is the signature of asymptotically stationary digit statistics at depth. Class v at age k sees the law's digits v..v+7+k, and shells are level-independent (item 112), so δ_v(v + 7 + k) → f(k) for large v.
+  - Then sup_{v,m} δ_v(m) = sup_k f(k). Within each class the increments shrink (v₁: 0.0070, 0.0059, 0.0040, 0.0031; v₂: 0.0062, 0.0051), which suggests sup f ≈ 0.12–0.15. So **H_δ with δ ≈ 0.15 is consistent, giving sup R ≤ 0.79 (CONJECTURE)**.
+  - Falsification of H_δ would need f(k) to keep growing (decrements not shrinking) or the onset depth to shrink with v. Neither is seen to m = 16.
+- **Correction to item 109.** Its claim "no violation in the clean regime m ≤ 2v+1" rested on the m ≤ 10 scan. With onset at m₀ ≈ v+7, violations enter the clean regime once v+7 ≲ 2v+1, i.e. v ≳ 6. They occur at (v, m) = (5, 11), (6, 13), (7, 14), (7, 15), (8, 16), all with m ≤ 2v+1. The decomposition K = (3Q_v − Q_{v+1})/2 + C stands; C can exceed (Q_{v+1} − Q_v)/2 there.
