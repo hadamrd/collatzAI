@@ -103,7 +103,7 @@ Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
   - one constant, (7.56), has an unresolved extraction question;
   - near θ₁ the free split in Prop 7.8 case 3 must be retuned to exceed log₂3·(1−θ) ≈ 0.965.
 
-**A5 (the gate is an l-window). PROVED** (rewritten 2026-12-19 around GC(ρ); replaces the letter-typicality gate).
+**A5 (the gate is an l-window). ⚠ The sufficiency claim is FALSE for θ < ½ (attack A, 2026-12-19; see §3 correction). The class identities below remain correct.**
 - Let ρ_θ := E[a] = 1/(1−θ), and take G_n := {heads w of length k = ⌊κn⌋ : |A_k(w) − kρ_θ| ≤ k^{1/2} log k}.
 - Then P(G_n^c) ≤ C e^{−c log² k} (Bernstein; Geom has exponential moments near 0).
 - **Within a class {A_k = l} the weights are constant**: P(w) = (1−θ)^k θ^{l−k}, so P(w | A_k = l) = 1/N(k,l) with N(k,l) := C(l−1, k−1).
@@ -124,6 +124,21 @@ Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
 - θ ∈ (θ₁, 1), θ ≠ ½: reduces exactly to GC(ρ) on a window around ρ_θ, plus A4(θ). **A single θ-free lemma GC(ρ) covers every θ > θ₁ at once.**
 
 ## 3. The hardest OPEN lemma
+
+**⚠ CORRECTION (attack A, 2026-12-19; PROVED, and checked independently by the coordinator): GC(ρ) below is FALSE for ρ ∈ (ρ₁, 2), i.e. θ ∈ (θ₁, ½).**
+- Prefix bound: F ≥ IP_m := 3^m Σ_{v of length m} (N(k−m, l−|v|)/N)². This holds because O_k mod 3^m depends only on the first m letters, plus Cauchy–Schwarz.
+- Within the class, the first εk letters are nearly iid Geom(1 − 1/ρ). So IP_{εn} ≈ A₂^{εn}, with A₂ = 3/(2ρ−1) > 1 when ρ < 2.
+- Exact case: n = k = 300, l = 510 has N = 3^n·n^{2.118}, yet IP_135 = 7.96·10⁶ ≫ C n^C = 3.7·10⁵.
+- So the l-window gate does not suffice. The original letter-typicality gate also does not suffice at prefix scales.
+- **Repaired lemma GC_G.**
+  - Gate G := {w : 3^m·N(k−m, l−A_m) ≤ n^{C₀}·N for all m ≤ k}, i.e. P(prefix | class) ≤ n^{C₀} 3^{−m} at every scale. P(G^c | class) ≤ n^{−c} by Ville's inequality.
+  - Claim: 3^n Σ_x (c_G(x)/N)² ≤ C n^C.
+  - Then A3/A7 go through for every θ > θ₁ (gc_attack_A §2).
+- **Reduction (PROVED, gc_attack_A §3).** Split pairs by the length of their common prefix. The shared-prefix part is ≤ (k+1)n^{C₀}. What is left is the dilation correlation:
+  - **OD:** #{(u,u′) ∈ S₁×S₂ : Z(u) ≡ 2^d Z(u′) mod 3^{n′}} ≤ n^C(|S₁||S₂|/3^{n′−1} + |S₁| + |S₂|), where Z = 1 + 3O, d is even and nonzero, and S_i are (gated) suffix classes.
+  - For θ > ½, bounded correlations are equivalent to μ_θ having an L² density (l2_endpoint_note §6, Open 1).
+  - Cauchy–Schwarz alone fails (rate 3(1+θ²)/(1+θ)² > 1), so OD needs genuine cancellation.
+- For ρ ≥ 2: F ≤ ρ²(l+1)²·Q^head(1 − k/l) (tilt inequality, PROVED in gc_attack_A).
 
 **Lemma GC(ρ) (L²-equidistribution of Syracuse offsets of uniform compositions).** (Rewritten 2026-12-19 per the director's idea (4); supersedes GC(θ).)
 - *Objects.*
@@ -181,8 +196,8 @@ Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
 | A2 | polynomial chain ⇒ L¹-Cauchy | PROVED |
 | A3 | head/tail L¹ inequality, per l-class | ROUTINE |
 | A4 | Fourier decay n^{−A}, θ > θ_dyn | ROUTINE (ledger-checked, not re-derived) |
-| A5 | l-window gate; class law uniform; N ≥ 3^n n^C on the window | PROVED |
-| **A6 = GC(ρ)** | **uniform compositions, k ≤ n, N ≥ 3^n n^C ⇒ F(n,k,l) ≤ Cn^C (θ-free)** | **OPEN (hardest); known for l ≤ n log₂3** |
+| A5 | class law uniform (PROVED); an l-window alone does NOT suffice for θ < ½; a prefix gate is needed | PROVED (identities) / repaired |
+| **A6 = GC_G** | **prefix-gated uniform compositions: 3^n Σ(c_G/N)² ≤ Cn^C; reduces to the dilation correlation OD** | **OPEN (hardest). Ungated GC(ρ) is FALSE for ρ < 2** |
 | A7 | assembly | PROVED given A3–A6 |
 
 Net: **singular for θ ≤ θ₁** is outline-complete (DRAFT). **a.c. for θ > θ₁** ⟸ GC(ρ) + A4(θ); GC(ρ) is the only OPEN lemma, and it is θ-free.

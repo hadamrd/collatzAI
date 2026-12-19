@@ -2212,3 +2212,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - The gate is just an l-window (A5 PROVED).
     - Known for l ≤ n log₂3; the open part is l > n log₂3.
   - Four parallel attacks launched, writing to paper/gc_attack_{A,B,C,D}.md: A pair operator, B entropy/Claim 2′, C real-line transfer, D contour.
+- **Attack A result (2026-12-19).** **GC(ρ) is FALSE for ρ ∈ (ρ₁, 2).**
+  - The prefix Cauchy–Schwarz gives F ≥ A₂^{εn} with A₂ = 3/(2ρ−1).
+  - Counterexample n = 300, l = 510 checked independently.
+  - My "an l-window suffices" claim was wrong.
+  - Repaired to GC_G (multiscale prefix gate, cost via Ville), which reduces exactly to the dilation correlation bound **OD** (wall; it needs cancellation beyond Cauchy–Schwarz). For θ > ½, OD is the open L²-density problem.
+  - B, C and D were notified and retargeted. Details in paper/gc_attack_A.md.
