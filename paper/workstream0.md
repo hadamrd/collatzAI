@@ -21,20 +21,21 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
 **Finite proof (DRAFT).** Same steps as before, now in `syr` terms.
 - Branch maps are bijective (`branch_sum`, already in PhaseEdgesQ).
 - Q_{n+1} = 3·Σ_a P(a)²·Q_n + X_n with X_n ≥ 0, and 3·Σ P² ≥ 1 − 4^{1−L}.
-- If Q ≤ C, then X_n → 0. Odd letters all land in x ≡ 2 (mod 3), and Cauchy–Schwarz there gives 3K² ≤ 3KC + K²·X_n/p_min², a contradiction for K > 1.5C.
+- If Q ≤ C, then Σ X_n ≤ C. Odd letters all land in x ≡ 2 (mod 3), and Cauchy–Schwarz there gives K² ≤ K·Q_n + X_n/(3p²) (E6g as proved; it implies the older form 3K² ≤ 3KC + K²X_n/p²), so X_n ≥ 3p²(K² − KC) > 0 for K > C: contradiction.
 
 **Lemmas.** Worked by the cron one per firing, in this order; no additions, no branching.
 - E2. **LEAN** (`EPfold.lean`). Pfold basics: nonnegative, Σ_{a<L} Pfold = 1, Pfold L a ≥ 2^{−a} for 1 ≤ a < L. Plus a replay and audit of PhaseEdgesQ (`syr`, `branch_sum`).
 - E3. **LEAN** (`EFold.lean`). Fold invariance: syr L′ (Pfold L′) n = syr L (Pfold L) n when L ∣ L′, **L′ > 0** (needed: L ∣ 0), and 2^L ≡ 1 mod 3^n.
-- E4. Q-expansion: Σ_x g_a(x)² = Σ_y syr_n(y)² (via branch_sum), and Q_{n+1} = 3Σ_a P(a)²Q_n + X_n with X_n ≥ 0.
-- E5. Diagonal bound: 3·Σ_{a<L} Pfold L a² ≥ 1 − 4^{1−L}.
-- E6. Cauchy–Schwarz on the ball: odd-letter branches are supported on x % 3 = 2 (3^n of the 3^{n+1} residues), so 3K² ≤ 3^{n+1}·Σ_x G(x)².
-- E6′. **syr ↔ Tao link** (director's orders (5): required before the headline). Statement: for n ≥ 1, L ≥ 1 with `2 ^ L ≡ 1 [MOD 3 ^ n]` (ModEq, as in E3; e.g. L = 2·3^{n−1}, by `two_pow_order`), and every x,
+- E4. **LEAN** (`EQexp.lean`, generic E4g). Q-expansion: Σ_x g_a(x)² = P(a)²Σ_y syr_n(y)² (via branch_sum), and Q_{n+1} = 3Σ_a P(a)²Q_n + X_n with X_n ≥ 0.
+- E5. **LEAN** (`EDiag.lean`). Diagonal bound: proved exactly, 3·Σ_{a<L} Pfold L a² = (2^L+1)/(2^L−1) ≥ 1 (the form used); the spec form ≥ 1 − 4^{1−L} is a trivial corollary.
+- E6. **LEAN** (`EQexp.lean`, generic E6g `ball_cauchy_schwarz`: K² ≤ K·Q_n + X_n/(3p²), hypotheses P ≥ 0, Σ_{a<L} P = 1, S ⊆ [0,L) of one parity, P ≥ p > 0 on S). Cauchy–Schwarz on the ball: odd-letter branches are supported on x % 3 = 2 (3^n of the 3^{n+1} residues), so 3K² ≤ 3^{n+1}·Σ_x G(x)².
+- E6′. **LEAN** (`ELink.lean`: syr_link, syr_link_headline, Q_link). **syr ↔ Tao link** (director's orders (5): required before the headline). Statement: for n ≥ 1, L ≥ 1 with `2 ^ L ≡ 1 [MOD 3 ^ n]` (ModEq, as in E3; e.g. L = 2·3^{n−1}, by `two_pow_order`), and every x,
   `Tendsto (fun K => syr K (fun a => if a = 0 then 0 else (1/2)^a) n x) atTop (𝓝 (syr L (Pfold L) n x))`.
   - That is: the folded law is the limit of Tao's Lemma 1.12 recursion with Geom(½) letters a ≥ 1 truncated at K.
   - Proof idea: letters a and a + L give the same child at every level m ≤ n, since ord(2 mod 3^m) ∣ ord(2 mod 3^n) ∣ L. Group the letters by residue mod L; each group's weights sum, as K → ∞, to Pfold (EPfoldSeries.Pfold_hasSum / Pfold_zero_hasSum).
   - Lives in its own file importing EPfoldSeries. E7 does not import it.
-- E7. **Headline:** ∀ C, ∃ n, C < Q n.
+- E7. **LEAN** (`EHead.lean` Q_unbounded: ∀ C, ∃ n, C < Q n; Q_mono; `ELink.lean` Q_tendsto_atTop: Q n → ∞). **Headline:** ∀ C, ∃ n, C < Q n.
+  - **Scope (fresh audit).** This is a theorem about the explicitly defined Q n (syr-law). Lean has no Syrac random variable: the identification "Q n = 3^n Σ_x P(Syrac ≡ x mod 3^n)²" is E6′ (the K → ∞ limit of Tao's truncated Lemma 1.12 recursion, in Lean) plus the paper fact that this recursion computes the law (not in Lean; independently checked exactly for n ≤ 4 and in float to n = 9 by `e218_headline_audit.py`). Q = Pratiher's c_n by sourced definition and values (c₁, c₂ in Lean, c₁₆ in Python).
 - E9 (optional, after the headline): no L² density, in measure-theoretic form.
 
 **Generic form (director's orders (6), 2026-12-19).** Everything except the instance lemmas (E2, E5) is stated for arbitrary letter weights. Pfold/Geom(½) is the instance.
@@ -45,8 +46,8 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - **E3g (generic fold invariance).** If 2^L ≡ 1 [MOD 3^n] and m ≥ 1, then syr (m·L) P′ n = syr L (b ↦ Σ_{j<m} P′(j·L+b)) n for *any* P′. E3 (Pfold) is the instance via Pfold_fold_sum.
   - **E4g.** For any P ≥ 0: Q_{n+1}(P) = A₂(P)·Q_n(P) + X_n with X_n ≥ 0, where A_q(P) = 3^{q−1}Σ_a P(a)^q. An integer-q version, M_q(n+1) = A_q M_q(n) + X^{(q)}_n with X^{(q)} ≥ 0, comes later.
   - **E5 (instance).** A₂(Pfold L) ≥ 1 − 4^{1−L}.
-  - **E6g (ball Cauchy–Schwarz).** For K distinct letters of one parity with P(a_i) ≥ p > 0: K² ≤ K·Q_n + X_n/(3p²).
-  - **E7g, second endpoint (generic).** Let (L_n, P_n) be compatible, i.e. syr L_{n+1} P_{n+1} n = syr L_n P_n n. Assume A₂(P_{n+1}) ≥ 1 − δ_n with Σ_n δ_n ≤ D (only needed when Q is bounded), and **multiplicity**: for every K there are p_K > 0 and K letters of one parity with P_n(a_i) ≥ p_K for all large n. Then Q_n is unbounded.
+  - **E6g (ball Cauchy–Schwarz).** For K distinct letters of one parity with P(a_i) ≥ p > 0, P ≥ 0 and Σ_{a<L} P = 1: K² ≤ K·Q_n + X_n/(3p²).
+  - **E7g, second endpoint (generic).** Let (L_n, P_n) be compatible, i.e. syr L_{n+1} P_{n+1} n = syr L_n P_n n. Assume A₂(P_{n+1}) ≥ 1 − δ_n with Σ_n δ_n ≤ D (only needed when Q is bounded), P_n ≥ 0 and Σ_{a<L_n} P_n = 1, and **multiplicity**: for every K there are p_K > 0 and K letters of one parity with P_n(a_i) ≥ p_K for all large n. Then Q_n is unbounded.
   - **E7 headline.** E7g applied to L_n = 2·3^{n−1}, P_n = Pfold L_n: compatibility by E3 + two_pow_order, δ by E5, multiplicity by E2 (letters 1, 3, …, 2K−1, p_K = 2^{−(2K−1)}).
 - **The director's first-draft generic target, "A_q(P) ≥ 1 ⇒ M_q unbounded", is FALSE** (`experiments/e215_generic_endpoint_probe.py`, exact Fractions).
   - Counterexample: P uniform on letters {1, 3, 5}. Then A_q(P) = 1 for every q, but the law mod 3^n is uniform on the ball 2 + 3Z₃ (support 3^{n−1} for every n), so M₂ ≡ 3 and M₃ ≡ 9, bounded.
@@ -130,4 +131,13 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
 - 2026-12-19 (orders (6), deliberate session), **E3g LEAN**: in `EFold.lean`, `syr_fold_general` (any weights, any m: syr (m·L) P n = syr L (foldW L m P) n under 2^L ≡ 1 [MOD 3^n]) plus `syr_congr_weights`. The Pfold E3 is now a corollary.
   - Replay passed: standard axioms, leanchecker.
   - Audit: kernel-checked with an arbitrary non-geometric ℚ weight vector on 12 letters folded to 6 (EFoldAudit.lean). The wrong variant (2^2 ≢ 1 mod 9) differs. The fresh agent's random-weight probe (e214) already confirmed the general form.
+- 2026-12-19 (orders (6) item 2, one deliberate session), **E4g, E5, E6g, E6′, E7 LEAN. Headline: Q n → ∞.**
+  - Files: `EQexp.lean` (gbr, Qm, offd, Xc; Q_expansion, Xc_nonneg, ball_cauchy_schwarz; peak 3.44 GB), `EDiag.lean` (Pfold_sq_sum, Pfold_A2_ge_one, Pfold_A2_spec; 3.40 GB), `EHead.lean` (Lh, Q, X; compat, Qm_compat, Q_step, Q_telescope, ball_instance, **Q_unbounded**, Q_mono; 3.48 GB), `ELink.lean` (G, syr_tendsto_weights, foldW_G_tendsto, **syr_link**, syr_link_headline, Q_link, **Q_tendsto_atTop**; 3.86 GB, imports EPfoldSeries).
+  - Replay: every theorem depends only on propext, Classical.choice, Quot.sound; no sorry/admit/native_decide; `lake env leanchecker` exit 0 on EQexp, EDiag, EHead, ELink.
+  - Statement audits:
+    - E4g/E6g: `e216_e4_audit.py` (exact, 5 weight vectors incl. non-geometric and mass ≠ 1): expansion exact in all 20 cases; E6g never violated, tight (slack 0) at uniform {1,3,5}. Kernel (`EQexpAudit.lean`, ℚ twins): expansion instances; wrong variants fail (drop Xc; Xc/(9p²); mixed parity; no Xc term). Fresh agent: no blocking issue; flagged that X must use L(n+1) throughout (done: `X n := Xc (Lh (n+1)) …`) and that E6g needs mass 1 (spec updated).
+    - E5: `e217_e5_audit.py` (exact, L ≤ 40). Kernel (`EDiagAudit.lean`): exact values at L = 6, 18; wrong variant 2(a), folded Geom(2/3), is a probability vector with A₂ = 2379/3325 < 1 at L = 6 and < 1 at L = 18; hL needed. Fresh agent: clean (spec form is trivially weaker; the headline uses A₂ ≥ 1).
+    - E7 headline: `e218_headline_audit.py`: two independent constructions (Tao push-forward Y = 2^{−a}(1+3Y′) vs syr pull-back) agree exactly for n ≤ 3 (5/3, 15/7, 177005/67963) and to 0 in float for n ≤ 9 (Q₉ = 5.3984, increments ≈ 0.466, cf. Pratiher's 0.47k). Kernel (`EHeadAudit.lean`): proved cast lemma Q n = ↑(QQ n); **theorems Q 1 = 5/3, Q 2 = 15/7 about the real Q**; Tao's mod-9 table; wrong variant 2(b): the X-law ≠ syr mod 9 (exact, 188/(21·63) at x = 1). Fresh agent: no defect in the statement; required caveats recorded under E7 (Syrac identification is paper + computation; "→ ∞" now proved as Q_tendsto_atTop).
+    - E6′: `e219_e6prime_audit.py` (exact, n ≤ 3, K ≤ 54): convergence from below within the tail; wrong variants (2^L ≢ 1: converges to a different law; letter 0 included: mass 4). Fresh agent: statements OK (G = Geom(½) on a ≥ 1; ModEq direction right; orientation Syrac = 2^{−a}(1+3Syrac′) confirmed against the series in both index forms, n ≤ 3, K ≤ 7; hypothesis sharp at n = 2 for L = 1..18). Caveats recorded: (i) syr ↔ probability law is a paper translation (no Syrac in Lean); (ii) syr K G is the defective (dropped-words) truncation, mass (1 − 2^{1−K})^n, not conditioned Geom; (iii) no joint limit: Q n → ∞ is about the K = ∞ object only; (iv) n ≥ 1 in syr_link_headline is cosmetic; (v) Q = (3/2)·(L² mass on the units), matches Pratiher's normalization.
+  - Failures: 0.
 
