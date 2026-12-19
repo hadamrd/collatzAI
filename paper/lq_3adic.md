@@ -2552,3 +2552,48 @@ The new part here is m = 11..14.
 - ½: increments ×0.78 at m = 15, limit ≈ 0.64 (item 153).
 
 So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the slow ×0.78 at ½ is the critical-point slowdown; off ½ the fine-tail geometric rate is faster (≈ 0.6 at 0.55). This is consistent with the coarse-profile rates (0.645 at 0.6, item 129) and with ½ being the only θ where the ladder comparison is tight (item 103). No claim about Collatz.
+
+#### Item 159 — lineage-switch risk: FALSIFIED. A near-T₁ path has non-decaying shells; the all-j forms of H_δ / H_Ψ are at risk (e175, e176, e177; law17, ½)
+
+**Pre-registered (as written).** Top-20 v = 0 lineages (classes mod ±3⁸, best descendant per m ≤ 15). Falsified if any lineage's extrapolated limit exceeds j*'s, or any lineage's tail ratio is ≥ 0.9.
+
+**Top-20 result (VERIFIED).**
+- The leader is class 1250 (= j*). Its fitted ratio is 0.757 and its limit is 0.42333 in Σ S (matching item 156).
+- The next limits are 0.388, 0.384 and 0.370. Ratios lie in 0.64–0.84.
+- Within the top 20 nothing fires.
+
+**Breaking it: the all-class scan (2187 classes).**
+- Assuming ratio 0.9 for every class, no class overtakes.
+- But the classes with the *largest last increments* are all 3-adically close to ±1:
+  - r = 1 and 2188 (≡ 1 mod 3⁷);
+  - 1459 (≡ 1 mod 3⁶);
+  - 3160 (≡ 1 mod 3⁴);
+  - 2267 (≡ −1 mod 3³).
+- Class r = 1's best-descendant increments for m = 12..15 are **0.0124, 0.0130, 0.0131, 0.0126: flat**.
+
+**The near-T₁ path (VERIFIED).**
+- The best descendant of class 1 is a single 3-adic path (up to sign): j*₁ = 1 + 2·3⁸ + 3⁹ + 2·3¹¹ + 2·3¹² + 3¹⁴ + …. Each m extends the previous.
+- I extended it greedily beyond the FFT range with direct dot products (e177; zero-sum check ≤ 1.1e−9):
+
+| c | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|
+| S_c(j*₁) | 0.0124 | 0.0130 | 0.0131 | 0.0126 | 0.0118* | **0.0118** | **0.0118** |
+| S_c(j*) | 0.0095 | 0.0068 | 0.0055 | 0.0040 | 0.0031 | 0.0023 | 0.0018 |
+
+  (*c = 15 from the FFT increment.) Cumulative at m = 17: j*₁ 0.1708, j* 0.4177.
+- The literal j = 1 path is *not* the issue: K_m(T₁) − K₁ = 0.0642 at m = 17, with increments ≈ ×0.9 per level. Single separations j = 1 + 3^k jump by ±0.026, 0.022, 0.016, 0.012 at c = k+1 (k = 7..10, ×0.77) and then settle.
+- The non-decaying gain comes from the *greedy path through the near-T₁ subtree*. Sibling spreads there are ≈ 0.018 per level (c = 16, 17), against 0.003 along j*.
+
+**Verdict: FALSIFIED.**
+- j*₁'s tail ratio over c = 13..17 is ≈ 0.97–1.0, which is ≥ 0.9.
+- At ×0.974 per level, j*₁ would reach Σ S ≈ 0.61 and overtake j* (≈ 0.42).
+- At a constant 0.012 per level, Σ S reaches 1 (i.e. Ψ = 3/2) near m ≈ 86, and sup_j K_m(T_j) − Q₀ would be unbounded.
+- The data (c ≤ 17) cannot distinguish these cases. Item 153's extrapolation "sup Ψ → 0.64" assumed the leader and is **withdrawn**.
+
+**Consequences.**
+- **The all-j forms are at risk.** H_δ ("K_m(T_j) ≤ Q_{v₃(j)} + δ for all j, m") and H_Ψ (all j) may both be FALSE at ½ (CONJECTURE: they fail if the near-T₁ plateau persists). This is not proved either way.
+- **Why this does not touch s_k (PROVED, from item 103's truncation).** The overlap weights are w_j = 2·4^{−j} for *integer* j. The tail j > n contributes ≤ (2/3)·4^{−n}·Q_{n−1}.
+  - Under H_Ψ truncated to j ≤ n, the induction of item 151 still closes: Q_{n−1} ≤ 1 + (n−1)S_{n−1}, so b = 2Ψ/3 + O(n·4^{−n}). LEAN `psi_bound` applies with slightly larger b.
+  - The near-T₁ path consists of residues of integers j ≈ 3^m with weight ≈ 4^{−3^m}, so it is invisible to the truncated form.
+- So **the proof-relevant hypothesis is H_Ψ,trunc (j ≤ n)**, as for H_trunc in item 103. Its data are H_trunc VERIFIED to m ≤ 17 (item 94), and every small-j margin is large.
+- The sup over *all residues* is the wrong target for a proof. It also mixes in the near-T₁ subtree's structure, the same T₁ sector that carries 93–99% of the inflow X (item 131). INFERENCE: the non-decaying spreads near T₁ are the digit-level D-transport slow phase (|ĝ| → 1 at fine resolution, item 127) seen through the T₁ sector.
