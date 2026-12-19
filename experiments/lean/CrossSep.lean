@@ -32,3 +32,21 @@ theorem eps_add_mod (p a b e : Nat) (hp : 0 < p)
 /-- non-vacuity / translation check at k = 1 (p = 9): 4^3 = 64 = 1 + 9*7, 4^6 = 4096 = 1 + 9*455,
     and 455 ≡ 7 + 7 (mod 9) but not (mod 27): additivity holds exactly to 3^{k+1}. -/
 example : (4:Nat)^3 = 1 + 9 * 7 ∧ (4:Nat)^6 = 1 + 9 * 455 ∧ 455 % 9 = (7 + 7) % 9 ∧ 455 % 27 ≠ (7 + 7) % 27 := by decide
+
+/-- item 170: the sign flip of the antisymmetric part.  A top-digit offset δ is carried to 2^{b'}·δ by a
+    predecessor step; for odd b' this is ≡ -δ (mod 3), for even b' it is ≡ +δ. -/
+theorem pow2_odd_mod3 (n : Nat) : 2 ^ (2 * n + 1) % 3 = 2 := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+      have : 2 ^ (2 * (n + 1) + 1) = 4 * 2 ^ (2 * n + 1) := by
+        rw [show 2 * (n + 1) + 1 = (2 * n + 1) + 2 by omega, Nat.pow_add]; omega
+      rw [this, Nat.mul_mod, ih]
+
+theorem pow2_even_mod3 (n : Nat) : 2 ^ (2 * n) % 3 = 1 := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+      have : 2 ^ (2 * (n + 1)) = 4 * 2 ^ (2 * n) := by
+        rw [show 2 * (n + 1) = 2 * n + 2 by omega, Nat.pow_add]; omega
+      rw [this, Nat.mul_mod, ih]

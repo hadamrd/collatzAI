@@ -2797,3 +2797,32 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - The sign alternation is part of the law: the factor is −(1 − θ²), not (1 − θ²).
 - SPECULATION: the −1 is the k ↦ 2k / ×(−1/2) phase of item 122, and (1 − θ²) is the 2Z+1 loop modulus (item 139).
 - **The exact recursion J_{k+1} = −(1 − θ²)·(s_{k+2}/s_{k+1})·J_k + (inflow) has not been derived (GAP).** It is re-queued as item 170.
+
+#### Item 170 — the J_k recursion derived: J_k = −3(1 − θ)²·J_{k−1} + R_k, exact, with |R_k| ≤ 1.5% (e181, LEAN `pow2_odd_mod3`)
+
+**Exact identity (PROVED, corollary of item 80; VERIFIED ≤ 4e−10 at ½ and 0.55, k = 3..9, ~200 predecessor terms with b, b′ ≤ 30).**
+- Define J^ψ_k := (K_{k+1}(α, β + 3^k) − K_{k+1}(α, β − 3^k))/2. Then
+  J^ψ_k = 3·Σ_{valid (b,b′)} p_b p_b′·sgn(2^{b′})·J^{P_{bb′}}_{k−1}.
+- Here P_{bb′} is item 145's predecessor state and sgn(2^{b′}) = ±1 according as 2^{b′} ≡ ±1 (mod 3).
+- *Proof.* Apply item 80's pair-operator step to ψ with constant β ± 3^k. The offset is carried to the predecessor's constant as 2^{b′}·(±3^{k−1}), and 2^{b′}·3^{k−1} ≡ sgn(2^{b′})·3^{k−1} (mod 3^k). LEAN: `pow2_odd_mod3`, `pow2_even_mod3`.
+- For ψ = 2Z+1 (b, b′ both odd) and ψ = T₁ (b even, b′ odd), **every term has b′ odd, so every predecessor flips the sign**. This is the source of the alternation found in items 167–168.
+
+**Halving (PROVED from item 145; VERIFIED to 6 digits at both θ).** J^{T₁}_k = θ·J^{2Z+1}_k.
+
+**The recursion.**
+- J^{2Z+1}_k = −3p₁²·J^{2Z+1}_{k−1} + R_k, where 3p₁² = 3(1 − θ)² = (1 − θ²)·A₂ exactly.
+- R_k = −3Σ_{(b,b′)≠(1,1)} p_b p_b′·J^{P_{bb′}}_{k−1} is the inflow from the other predecessors: (W+1)/2, 8W+5, 2W+3, ….
+- Observed |R_k|/|J_k| (VERIFIED):
+
+| k | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|
+| ½ | 0.073 | 0.052 | 0.018 | 0.004 | 0.004 | 0.004 | 0.007 |
+| 0.55 | 0.117 | 0.086 | 0.031 | 0.005 | 0.010 | 0.011 | 0.015 |
+
+- **Pre-registered** (target ≤ 0.05 at k ≥ 5; falsified if > 0.15): **CONFIRMED.**
+
+**What this explains, and what it does not.**
+- The raw near-T₁ jump ratio is −3(1 − θ)². That is −0.75 at ½, −0.663 at 0.53 and −0.6075 at 0.55, against observed −0.75, −0.66 and −0.60 (items 167–168).
+- Items 165/166's normalized law "(1 − θ²)^k" is the same statement divided by the shell-mass rate A₂, via 3(1 − θ)² = (1 − θ²)·A₂.
+- So the sign comes from the parity of b′, the modulus is p₁² × 3 (the 2Z+1 single-branch loop, item 139), and T₁ inherits it via halving.
+- **Not proved: a bound |R_k| ≤ ε|J_k|.** R_k is the antisymmetric inflow through the open predecessor tree (item 148). It is ≤ 1.5% numerically, but its control is the same GAP as the tree inflow. The plateau dynamics after the jump (c > k+1) are also not derived here.
