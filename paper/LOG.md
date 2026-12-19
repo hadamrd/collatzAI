@@ -1852,3 +1852,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Inversion symmetry K(ψ) = K(ψ⁻¹) with an equivariant graph. This caught a BFS target bug, plus an earlier Dijkstra misuse: weights > 1 mean −log w < 0.
   - The translation states Z′ = Z ± 1 and ±4 connect exactly to the loop class (rate ≥ 3p₁²); ±2 via a b = 2 member; 5, 8, 16 reach no loop family in 10⁶ states (growth ≈ 1).
   - This explains item 46's erratic κ(v).
+- **Item 49 (e118).**
+  - Exact rational Q_m, R_m at θ = 1/5 (m ≤ 7) validate the float32 law pipeline: ≤ 1e−8 relative in Q, ≤ 1e−6 absolute in R.
+  - Items 50 (growing-cap falsification of ρ_off < A₂), 51 (certify the near-crossing excess) and 52 (literature) queued.

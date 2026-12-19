@@ -823,3 +823,11 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - c = 5, 8, 16 look generic (rate ≈ 1) at m ≤ 14. Whether they eventually connect, with a tiny coefficient, is open.
 - **This explains item 46's erratic κ(v).** The landing translation state either connects to the loop class at small depth (large coefficient) or does not within reach (rate ≈ 1). Which one happens depends arithmetically on c.
 - The falsification target "generic ⇒ rate 1" is **not falsified**: every state with rate > 1.05 has an identified exact connection.
+
+**Item 49: exact validation of the float32 pipeline (VERIFIED, `experiments/e118_exact_R.py`).**
+- **Method.** Exact rational μ_m at θ = 1/5 via μ_m = Σ_a p_a (φ_a)_*μ_{m−1}, with letters grouped mod 2·3^{m−1} and exact geometric class weights.
+- **Exact values, m = 1..7:**
+  - Q_m = 13/6, 4.403225806452, 8.935805635778, 18.119492979482, 36.714763146239, 74.342672310686, 150.438450460073;
+  - R_m = 1/6, 0.069892473118, 0.129354022875, 0.247881707926, 0.475777187276, 0.913146018207, 1.753105838701.
+- **Comparison.** The float32 law (law14_0.2.bin) agrees to ≤ 1e−8 relative in Q_m and ≤ 1e−6 absolute in R_m. Propagated to m = 14, R ratios are good to about 1e−5, which supports the 4-digit claims in §11.5.
+- Exact R ratios: 1.8508, 1.9163, 1.9194, 1.9193, 1.9198 → (float: 1.92008 by m = 14, the CAP-certified > 1.92 regime).
