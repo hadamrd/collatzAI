@@ -254,3 +254,41 @@ Nothing here proves anything about Collatz, about Pratiher's Conj 5.7, or uncond
 - What remains unproved is (i) the inflow bound, (ii) the generic exit-state J, and (iii) the plateau as a max over children.
 - These are the same open-tree issues as items 143–148.
 - This branch is the upper-tail side branch of ROADMAP §1. It does not bear on (MIN) or G. Nothing here proves anything about Collatz.
+
+## Consolidation of items 176–181 (item 182): the identity neighbourhood (j = 3^v j′, clean regime m ≤ 2v+1)
+
+**Object.** A(c,d) = max_{j′ unit mod 3^d} S_c(3^{c−d}j′)/s_c, with v = c − d.
+- This is exactly the largest character value of the normalized coarse profile g_c^{(d)} (PROVED; LEAN `phase_reduction`).
+- By item 129's twisted duality, g_c^{(d)} is the u₀-twisted digit spectrum W_{c−d} at L = d (PROVED in the clean regime; VERIFIED ≤ 3e−15 for d ≤ 7).
+
+| piece | status | item |
+|---|---|---|
+| every (b,b) loop unwinds one 3-adic digit; total loop weight Σ3p_b² = A₂ | PROVED (LEAN `loop_unwind_b`) | 176 |
+| ⇒ per-d maxima are stationary in v at ½ (A₂ = 1) | VERIFIED | 176 |
+| normalized fixed-v d-rate 0.774 / 0.762 / 0.742 / 0.712 / ≈0.70 at θ = ½ / 0.52 / 0.55 / 0.6 / 0.7 | VERIFIED; mechanism GAP | 177–178 |
+| candidates θ-flat, \|ĝ\|², 1 − θ², A₂^0.3 | all FALSIFIED | 177–178 |
+| S_c(3^{c−d}j′) = Σ_r G_c^{(d)}(r) cos(2πrj′/3^d) | PROVED (LEAN `phase_reduction`); VERIFIED to all digits | 179 |
+| fixed-v rate = (fixed-c resolution rate) × (fixed-d level drift) | exact bookkeeping; VERIFIED (0.772 vs 0.774; 0.713 vs 0.712) | 179 |
+| fixed-c resolution rate is the fixed-v rate | FALSIFIED (0.815 / 0.780 vs 0.774 / 0.712) | 179 |
+| A ≤ 2·TV(g, unif) (Ramanujan sum = 0 for d ≥ 2) | PROVED; useless for d-decay since TV rises with d | 179 |
+| envelope E(d) = max_c A(c,d) decays, mean ratio 0.81 (½), ≈0.73 (0.6), d = 3→7 | VERIFIED for c ≤ 14 (E(7) at ½ censored) | 180 |
+| sup over c at c ≤ 2d+1 | FALSIFIED marginally (½, d = 4: c = 10, by 0.19%); sup sits at c ≈ 2d+1..2d+2 | 180 |
+| decoupled envelope sum Σ_d E(d) ≈ 1.0 (½) / 0.61 (0.6) < 3/2 | INFERENCE (tail extrapolated) | 180 |
+| fixed-c monotone decay for d ≥ 4 | NOT falsified at c ≤ 14; not uniform in c (ratios drift up), so the wrong lemma form | 181 |
+
+### Logic flow (identity neighbourhood)
+
+1. **Exact structure (PROVED).**
+   - Shell values at j = 3^v j′ are character sums of one coarse profile, and the profile is a twisted digit spectrum.
+   - The v-direction is governed by loops of total weight A₂.
+2. **Bounding by amplitude fails (PROVED + VERIFIED).** The only general amplitude bound is A ≤ 2TV, and TV grows with d. Decay in d is a *cancellation* property of the profile's characters.
+3. **The uniform object is the envelope (VERIFIED, c ≤ 14).**
+   - E(d) decays at about 0.8 per digit at ½.
+   - The decoupled sum Σ_d E(d)·max s ≈ 1.0·max s fits inside the H_Ψ budget (3/2) even without coherence between resolutions. The coherent truth is ≈ 3× smaller (Ψ_trunc = 0.30).
+4. **GAP.**
+   - (i) Prove that E(d) decays geometrically, i.e. a uniform-in-c bound on the characters of g_c^{(d)}. This needs cancellation, not amplitude; no mechanism has been identified.
+   - (ii) Item 183: uncensor E(7) and measure E(8), E(9) (law17, via duality).
+   - (iii) The fixed-v d-rate constant itself remains unexplained. It is now known to be a composite (resolution × drift), so a single-mechanism constant was probably the wrong target.
+   - (iv) Outside the clean regime (m > 2v+1) and away from the identity and T₁, the near-ladder-state picture is still only INFERENCE (item 169 GAP (d)).
+
+Scope: this is the upper-tail side branch (ROADMAP §1). It does not bear on (MIN) or G, and nothing here proves anything about Collatz.
