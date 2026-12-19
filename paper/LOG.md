@@ -2012,3 +2012,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 105: PROVED + LEAN.** First-separation identity 2K_{v+1}(T_j) = 3Q_v − Q_{v+1} for v₃(j) = v, any law. T_j mod 3^{v+1} is a top-digit shift, and (a+b+c)² = Σa² + 2e₂.
   - So the first-separation comparison is just Q monotonicity. ρ_∞ = (3−A₂)/(2A₂) below ½ (data match: 0.4276/0.4286 at 0.3), 1 above.
   - FirstSep.lean (`sum_sq3`, `first_sep_le`, `shiftOK`).
+- **Item 109.** Clean-regime decomposition PROVED + VERIFIED (≤ 6e−14): for m ≤ 2v+1, K_m(T_j) = (3Q_v − Q_{v+1})/2 + C, with C a low-digit/top-block correlation, so the comparison ⟺ C ≤ R_{v+1}/2.
+  - No violations in the clean regime; max C/threshold 0.67 at ½.
+  - Caveat: H_trunc lives mostly in the twisted regime m > 2v+1. Item 110 queued: multiplicative-character expansion K_m(T_j) = Σ_χ|μ̃^(χ)|²χ(4)^j.

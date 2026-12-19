@@ -1538,3 +1538,30 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - At θ ≥ ½ the predicted limit is 1. The data reach 0.9655 (½), 0.9787 (0.52), 0.9986 (0.6) and 1.0000 (0.8).
   - At ½ the deficit 1 − ρ_v = R_{v+1}/(2Q_v) ≈ 0.47/(2(0.47v + 1.2)) decays like 1/v, not geometrically. The "geometric-tail limit 0.98" printed by e144 at ½ is a mis-specified fit; I discard it.
 - LEAN OK: `sum_sq3`, `first_sep_le` (axioms propext, Quot.sound), `shiftOK` decided for v = 0, 1, 2.
+
+**Item 109: clean-regime decomposition. For v₃(j) = v and m ≤ 2v+1, K_m(T_j) = (3Q_v − Q_{v+1})/2 + C_j^{(m)}, where C_j^{(m)} is a low-digit/top-block correlation (PROVED, elementary Fourier; VERIFIED to ≤ 6e−14, `experiments/e145_second_sep.py`, `experiments/e146_clean_regime.py`). The comparison is never violated in this regime (VERIFIED, exhaustive m ≤ 10). The bound C ≤ (Q_{v+1}−Q_v)/2 is OPEN.**
+- **Setup.**
+  - Write z = y + 3^v·t with y ∈ Z/3^v and t ∈ Z/3^L, L = m − v.
+  - T_j(z) − z = 3^v·ε(3z+1) with ε = (4^j−1)/3^{v+1} a unit.
+  - When L ≤ v+1 (i.e. m ≤ 2v+1), the term 3^{v+1}ε·3^v·t vanishes mod 3^m. Then 3z+1 mod 3^L depends only on y mod 3^{L−1}.
+  - So T_j acts as y ↦ y, t ↦ t + s(y), with s(y) = ε(1+3y) mod 3^L: a y-dependent translation of the top block.
+- **Fourier form.** Let b_t(y) = μ_m(y + 3^v t) and b̂ its DFT on Z/3^L. Then K_m(T_j) = 3^v Σ_y Σ_k |b̂_k(y)|² cos(2πk s(y)/3^L).
+  - The k = 0 mode gives Q_v.
+  - The modes with v₃(k) = L−1 have cos = −½ (s is a unit), and their sum is Q_{v+1} − Q_v. Together these give the first-separation value (3Q_v − Q_{v+1})/2 of item 105.
+  - Every mode with v₃(k) = r < L−1 has character e^{2πi k′s/3^{L−r}}. As y runs over a residue class mod 3^{L−r−1}, s runs over the coset ε(1+3Z/3^{L−r}), on which the character sums to 0.
+  - **Hence C_j^{(m)} := the sum over those modes vanishes identically whenever each |b̂_k(y)|² is independent of the low digits y mod 3^{L−r−1}.** C measures how much the conditional top-block law depends on the lowest digits.
+  - Check: a control with a y-averaged spectrum gives C ≈ 1e−16.
+- **Comparison criterion.** K_m(T_j) ≤ Q_v ⟺ C_j^{(m)} ≤ (Q_{v+1} − Q_v)/2. At θ = ½ the right side is R_{v+1}/2.
+- **Data (law14, v ≤ 6, all m ≤ 2v+1 with m ≤ 13; j = 3^v·{1, 2, 4, 5, 7}).** Max C/threshold:
+
+  | θ | max C/threshold | where |
+  |---|---|---|
+  | ½ | 0.666 | v = 4, m = 8, j = 567 |
+  | 0.48 (raw threshold) | 0.752 | same state |
+  | 0.6 | 0.325 | — |
+
+  - At fixed v, C/threshold stabilizes in L (v = 6: j = 3645 gives 0.151 ± 0.003 for L = 4..7). It is typically larger at small v: the lowest digits correlate more with nearby digits.
+  - The e142 exhaustive scan (all residues j, m ≤ 10, five θ) has no violation with m ≤ 2v+1. Every all-j violation at ½ has m > 2v+1: (v, m) = (1, 6), (0, 7), (2, 9). That is where the multiplicative twist 3^{2v+1}εt mixes the top block with itself.
+- **Reading.** INFERENCE: inside the clean regime, the ladder comparison is a quantitative decorrelation (mixing) statement for the 3-adic digit process of μ_θ. The relevant pair is the low digits versus the digit block v..m−1, which are separated by v−L+1 ≥ 0 digits.
+  - A proof would need a decay bound for that correlation strong enough to beat R_{v+1}/2. That is plausible from the contraction of the self-similar operator, but nothing here proves it (GAP).
+  - Outside the clean regime the comparison is genuinely false at ½ (item 103). So any proof of H_trunc must use j ≤ m+1, which forces v₃(j) ≤ log₃(m+1) and hence mostly m > 2v+1. **The clean regime does not cover H_trunc.** H_trunc lives almost entirely outside it, in the twisted regime.
