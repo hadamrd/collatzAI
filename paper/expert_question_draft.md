@@ -28,3 +28,6 @@ This work was done with AI assistance; the Lean statements are checked, the pape
 **Literature.** We found nothing covering unit multipliers. Lindenstrauss–Meiri–Peres is qualitative; Hare–Vávra treat ±p^k; Rapaport–Varjú work in function fields; Tao 2010 has only symmetric-doubling inverse theorems.
 
 **Details.** paper/hochman_3adic.md, Lean files in experiments/lean/ (Separation.lean, RotationInvariance.lean), at github.com/hadamrd/collatzAI.
+
+
+**Prior-work note (added 2026-12-19, before any sending):** cite Pratiher arXiv:1608.03600 (same c_k = Q_k at θ = ½; recursion and conjectured 0.47k growth there) and Kleptsyn–Pollicott–Vytnova 2022 (pair-difference certificate method).

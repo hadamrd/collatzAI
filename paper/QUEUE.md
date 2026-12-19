@@ -91,4 +91,8 @@
 
 53. [x] RESULT: their Thm 5.6(i) c_k = c_{k−1} + s_k is our recursion at θ = ½ (prior art; s₁₆ = 0.47135 = our R₁₆). They do NOT prove c_k → ∞ or no L² density (Conj 5.7 only), so our endpoint theorem resolves their open boundedness question (§11.5). **Read Pratiher arXiv:1608.03600 §5 ourselves** (HTML, in a fresh dir, read-only). Does it prove "no L² density at θ = ½" anywhere, which would affect the novelty of our endpoint theorem? Compare their submultiplicativity proof with our recursion Q_n = A₂Q_{n−1} + R_n. Record exact statements, SOURCED.
 
+54. [x] RESULT: prior-work section 5b added to l2_endpoint_note.md, and a citation note added to expert_question_draft.md (nothing sent). **Bookkeeping: cite Pratiher and KPV in the internal notes.**
+55. [ ] **Exact CAP at θ = ½ (directed rounding, e101r, j = 4).** The float64 bound dim₂ μ_{1/2} ≥ 0.93215 would give γ = lim c_k^{1/k} ≤ 3^{0.068} ≈ 1.077, against Pratiher's 1.1447. Make it rigorous with E101_RIG = 1/2 at j = 4, capped, one job. Falsification check: the rigorous ρ must stay < 3^{1−0.93} = 1.0800.
+56. [ ] **θ = ½: R_m convergence vs log growth at N = 17 (chunked).** Their s_k table (s₁₆ = 0.47135) gives an independent data series. Fit both models on their s_k (k ≤ 16, from §5 Table 4) plus our N = 17 value. A float32 law at N = 17 is 516 MB, so use chunked sums under 1.5 GB. Pre-register: harmonic predicts s₁₇ − s₁₆ ≈ 0.0087/17 = 5.1e−4, geometric ≈ 0.91 × 5.2e−4 = 4.8e−4. That difference is too close to separate cleanly, so also fit on m ≥ 10.
+
 ## Done
