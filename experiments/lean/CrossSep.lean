@@ -57,3 +57,10 @@ theorem pow2_even_mod3 (n : Nat) : 2 ^ (2 * n) % 3 = 1 := by
 theorem loop_unwind (α β βP : Int) (h : 3 * βP = α + 2 * β - 1) :
     3 * (βP - (α - 1)) = 2 * (β - (α - 1)) := by
   omega
+
+/-- item 174(a): entry offset.  For T_j with 4^j = 4λ (λ = 4^{j-1}): 3β = 4λ − 1.  Its (2,1) predecessor is (2λ, β_P) with
+    3β_P = 2λ + 2β − 1, fixed point β* = 2λ − 1, and 9·(β_P − β*) = −4·(λ − 1).  With v₃(λ − 1) = v₃(j − 1) + 1 (LTE),
+    v₃(β_P − β*) = v₃(j − 1) − 1 = k − 1 for j = 1 + t·3^k, t a unit. -/
+theorem entry_offset (L β βP : Int) (h1 : 3 * β = 4 * L - 1) (h2 : 3 * βP = 2 * L + 2 * β - 1) :
+    9 * (βP - (2 * L - 1)) = -4 * (L - 1) := by
+  omega

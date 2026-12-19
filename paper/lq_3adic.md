@@ -2897,3 +2897,31 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - As written, the prediction is therefore falsified on the distance clause. The refined picture is the one stated above.
 
 **Open (GAP).** Why the entry offset is v₃(β − β*) ≈ k − 1. It presumably comes from the T₁-type → near-2Z+1 step (2,1) applied to j = 1 + t·3^k: β of T_j differs from 1 at digit ≈ k − 1. I have not checked that. The exit-state J scaling also remains unexplained, as does the plateau end at 2k+1.
+
+#### Item 174 — entry offset PROVED (v₃ = k − 1); exit-state scaling as pre-registered FIRES (e184; LEAN `entry_offset`)
+
+**(a) Entry offset (PROVED).**
+- For j with v₃(j − 1) = k, write 4^j = 4λ with λ = 4^{j−1}. Then T_j = (4λ, β) with 3β = 4λ − 1.
+- Its (2,1) predecessor is (2λ, β_P) with 3β_P = 2λ + 2β − 1. The loop fixed point is β* = 2λ − 1, and **9(β_P − β*) = −4(λ − 1)** (LEAN `entry_offset`, omega).
+- By lifting the exponent, v₃(λ − 1) = v₃(j − 1) + 1 = k + 1. So **v₃(β_P − β*) = k − 1 exactly**, and by `loop_unwind` the chain makes exactly k − 1 loop steps before β leaves the fixed point's residue class.
+- VERIFIED for k ≤ 12, units t ∈ {1, 2, 4, 5, 7}, and higher digits.
+- This proves the "n_loop ≈ k − 1" of item 173 as **n_loop = k − 1**, for as long as the (1,1) term stays dominant. Dominance itself is VERIFIED (share ≥ 0.83), not proved.
+
+**(b) Exit-state J (VERIFIED; k = 6 path, c = 10..13).**
+
+| c | exit depth | ½: \|J_exit\|/s_{d+1} | 0.55: \|J_exit\|/s_{d+1} |
+|---|---|---|---|
+| 10 | 3 | 0.338 | 0.355 |
+| 11 | 4 | 0.343 | 0.365 |
+| 12 | 5 | **0.053** | **0.054** |
+| 13 | 6 | 0.394 | 0.422 |
+
+- **Pre-registered** (exit-J ratio across d within 10% of s_d/s_{d−1}): **FIRES.**
+  - c = 12 is an outlier. That is the level where the path's best child is u = 0 and J^{T_j} ≈ 0.0008, so the chain does not carry the plateau value there (item 172).
+  - Excluding it, the normalized exit values still drift ≈ 15% from c = 10 to 13.
+- **Post hoc (INFERENCE).** The normalized exit values are **θ-independent to ≤ 7%** (½ vs 0.55, at every c, including the outlier). So the shell-mass scaling holds *across θ* at fixed geometry. Across depth d, the exit states are different generic states, not one transported object.
+
+**Net for the near-T₁ mechanism (items 167–174).**
+- *PROVED:* the jump decomposition, the parity sign flip, the 2k+1 additivity boundary, β-unwinding, and the entry offset k − 1.
+- *VERIFIED:* (1,1) dominance along the chain, J^{T₁} = θJ^{2Z+1}, the |R|/|J| ≤ 1.5% inflow, and exit values ∝ s_d across θ.
+- *Open:* a bound on the inflow (item 171), the plateau as a max over children (item 172), and generic exit-state J.

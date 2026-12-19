@@ -30,17 +30,23 @@ def v3m(x, cap):
     n = 0
     while x % 3 == 0 and n < cap: x //= 3; n += 1
     return n
-j = 1 + t0*3**k0; path_j = {}
+j = 1 + t0*3**k0; path_j = {}; EX = []
 for c in range(k0+2, cmax+1):
     vals = [K(c, *Tj(j + u*3**(c-1), 3**c)) for u in range(3)]
     path_j[c] = j; j += int(np.argmax(vals))*3**(c-1)
 for c in range(cmin, cmax+1):
-    a, b = Tj(path_j[c], 3**c); d = c-1; Jd = J(d, a, b); chain = []; prod = 1.0
+    a, b = Tj(path_j[c], 3**c); d = c-1; Jd = J(d, a, b); chain = []; prod = 1.0; EXIT = None
     while d >= 3:
         mod = 3**d; terms = [(3*w*(1 if bp % 2 == 0 else -1)*J(d-1, aP, bP), bb, bp, aP, bP, 3*w*(1 if bp % 2 == 0 else -1))
                              for bb, bp, aP, bP, w in preds(a, b, mod)]
         tot = sum(x[0] for x in terms); top = max(terms, key=lambda x: abs(x[0]))
         _, bb, bp, a, b, f = top; prod *= f; d -= 1
+        if EXIT is None and v3m((b-1) % 3**(d+1), d+1) == 0 and len(chain) >= 1:
+            EXIT = (d, J(d, a, b))
         chain.append(f"({bb},{bp}) share={abs(top[0])/sum(abs(x[0]) for x in terms):.2f} near2Z+1: v3(a-2)={v3m((a-2) % 3**(d+1), d+1)},v3(b-1)={v3m((b-1) % 3**(d+1), d+1)}")
     print(f"c={c} (path j={path_j[c]}): J^(T_j)_{c-1}={Jd:+.5f}; chain product of factors={prod:+.4e}; loop^(steps) = {(-3*(1-th)**2)**(c-4):+.4e}")
-    for i, s in enumerate(chain): print(f"    step {i+1} -> depth {c-2-i}: {s}")
+    for i, st in enumerate(chain): print(f"    step {i+1} -> depth {c-2-i}: {st}")
+    if EXIT:
+        dd, Je = EXIT; sd = 3**(dd+1)*float(lv[dd+1] @ lv[dd+1]) - 3**dd*float(lv[dd] @ lv[dd])
+        EX.append((c, dd, Je, sd)); print(f"    EXIT at depth {dd}: J_exit={Je:+.5f}  s_(d+1)={sd:.5f}  J_exit/s={Je/sd:+.4f}")
+print("exit summary (c, depth, |J_exit|/s): " + '  '.join(f"({c},{d},{abs(Je)/sd:.4f})" for c, d, Je, sd in EX))
