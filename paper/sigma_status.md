@@ -137,3 +137,24 @@ Claim labels follow the project rules: PROVED, LEAN, VERIFIED, SOURCED, INFERENC
 - The coarse part is a stationary profile of fixed size (~10–15% non-uniformity per shell, ∝ shell mass), so by itself it does not give a uniform δ.
 - *Update (items 127–129).* The coarse profile is not stationary. It is a transient, transported by the exact diagonal operator D and sustained by the cross-branch inflow X; it decays geometrically at each resolution, with a rate tending to 1 as the resolution refines. The missing piece is now a closed model of X (item 131).
 - None of this is a proof of anything about Collatz, or of Pratiher's Conj 5.7.
+
+### Mechanism update (items 130–141)
+The coarse shell profile, i.e. the heavy tails and the obstruction to a uniform δ, now has an identified source.
+
+| claim | status | item |
+|---|---|---|
+| inflow X = θ²-tower over the cross terms (1, 1+2s); (1,3) = near-T₁ sector carries 93–99% | PROVED (tower identity), VERIFIED | 131 |
+| T₁ sector has no self-loop; its predecessors are odd-dilation affine states only | PROVED, LEAN `t1_pred_parity` | 133 |
+| chain 2Z+1 →(1,1) loop; 2Z+1 →(2,1)→ T₁ →(1,3)→ identity | PROVED, LEAN `loop_2z1`, `link_2z1_t1`, `link_t1_id` | 137 |
+| 2Z+1 self-loop operator: relative eigenvalue modulus exactly 1 − θ² (p₁² × permutation) | PROVED, VERIFIED | 139 |
+| X's non-constant part decays at 1 − θ² | follows from the two rows above at ½ (VERIFIED ±0.005); at 0.6 the inflows into 2Z+1 add slower parts | 130, 135–139 |
+| 2Z+1 inflow is orbit-constant at the digit level (≤ 0.1% non-constant at ½) | VERIFIED | 138 |
+| closed 3-sector model reproduces the d = 2 profile rate to ≤ 0.003 (law17, pre-registered) | VERIFIED | 139 |
+| same model at d = 3 / θ = 0.6 | FALSIFIED: needs the 2Z+1 inflow (sigma chain) at ½ and the T₂ sector at 0.6 | 140 |
+| "X rate = sigma slow mode" | FALSIFIED | 130 |
+
+**Reading (INFERENCE).** The dilation state 2Z+1 is central to both open problems:
+- its pair **mass**, fed by the chain translation → 2Z−1 → G → E → 2Z+1, carries the s_k slow mode (≈ 0.82–0.85);
+- its **digit-level non-uniformity**, transported by its single-branch self-loop at exactly 1 − θ², feeds the coarse shell profile through T₁.
+
+At fine resolution the D-transported part decays only at |ĝ| → 1, so a uniform-in-j bound (H_δ) would have to control the 2Z+1 digit non-uniformity together with D's slow phase mixing. Neither is bounded yet (GAP). Nothing here proves anything about Collatz or about Conj 5.7.
