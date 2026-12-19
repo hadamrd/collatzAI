@@ -2438,7 +2438,7 @@ Verdict: **FALSIFIED.** The decay front is not sharp: d5 is still flat at v = 9 
 - Even constant increments of 0.0047 give ≈ 0.69 at m = 30.
 - The margin to the threshold 3/2 is a factor ≈ 2.3 (INFERENCE beyond m = 15).
 
-**Reading.** *(Superseded by item 159: the extrapolation follows the current leader only; a near-T₁ path with non-decaying shells may overtake it, so '→ ≈ 0.64' is withdrawn for the all-j sup.)* H_Ψ with Ψ ≈ 0.64 is consistent with all data. It is a CONJECTURE, and by item 151 it would imply sup s_k < ∞. Since S_m = 2/3 is attained at c = 1, the relative form here coincides numerically with an absolute bound: excess ≤ (2/3)·0.64 − s_{v+1}/2.
+**Reading.** *(Item 159 challenged this: a near-T₁ path looked non-decaying. Items 161/164 bounded that path, since its plateau ends at c = 2k+1 and heights fall ×0.745/k. So '→ ≈ 0.64' stands as INFERENCE, resting on the 2k+1 rule beyond the data.)* H_Ψ with Ψ ≈ 0.64 is consistent with all data. It is a CONJECTURE, and by item 151 it would imply sup s_k < ∞. Since S_m = 2/3 is attained at c = 1, the relative form here coincides numerically with an absolute bound: excess ≤ (2/3)·0.64 − s_{v+1}/2.
 
 The open content is unchanged: a uniform-in-m bound on the v = 0 shell sums, a finite family of low conductor shells plus the aligned fine tail (GAP). Nothing here proves anything about Collatz.
 
@@ -2488,7 +2488,7 @@ The open content is unchanged: a uniform-in-m bound on the v = 0 shell sums, a f
 - **Pre-registered** (ratio over c = 10..15 in [0.70, 0.85]; falsified if ≥ 0.9 or S_c not monotone): **CONFIRMED**. Observed 0.710–0.812, mean 0.762.
 
 **Reading.**
-- INFERENCE: along j* the tail beyond c = 15 is ≈ 0.0031·0.762/0.238 ≈ 0.010, giving Ψ_∞(j*) ≈ 0.635. *(This is along j* only; item 159 found a near-T₁ path that may overtake.)*
+- INFERENCE: along j* the tail beyond c = 15 is ≈ 0.0031·0.762/0.238 ≈ 0.010, giving Ψ_∞(j*) ≈ 0.635. *(This is along j* only. Item 159's near-T₁ challenger is bounded by items 161/164.)*
 - The remaining risk to H_Ψ is a *lineage switch*: another 3-adic direction with a slower tail overtaking j* at larger m. Before m = 8 switches did happen, so this is not hypothetical. Queued as item 159.
 - SPECULATION: if the sup is attained along finitely many directions with geometric tails, H_Ψ reduces to (i) finitely many low shells (item 157) plus (ii) a uniform geometric tail bound ≈ 0.78 per shell. (ii) would be the D-transport rate at d ≥ 4 (items 142, 147). Not proved.
 
