@@ -47,7 +47,7 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - **E4g.** For any P ≥ 0: Q_{n+1}(P) = A₂(P)·Q_n(P) + X_n with X_n ≥ 0, where A_q(P) = 3^{q−1}Σ_a P(a)^q. An integer-q version, M_q(n+1) = A_q M_q(n) + X^{(q)}_n with X^{(q)} ≥ 0, comes later.
   - **E5 (instance).** A₂(Pfold L) ≥ 1 − 4^{1−L}.
   - **E6g (ball Cauchy–Schwarz).** For K distinct letters of one parity with P(a_i) ≥ p > 0, P ≥ 0 and Σ_{a<L} P = 1: K² ≤ K·Q_n + X_n/(3p²).
-  - **E7g, second endpoint (generic).** Let (L_n, P_n) be compatible, i.e. syr L_{n+1} P_{n+1} n = syr L_n P_n n. Assume A₂(P_{n+1}) ≥ 1 − δ_n with Σ_n δ_n ≤ D (only needed when Q is bounded), P_n ≥ 0 and Σ_{a<L_n} P_n = 1, and **multiplicity**: for every K there are p_K > 0 and K letters of one parity with P_n(a_i) ≥ p_K for all large n. Then Q_n is unbounded.
+  - **E7g: LEAN** (`EGen.lean` generic_unbounded; δ_n ≥ 0 required; Lean's multiplicity lets S vary with n, slightly weaker than below; headline re-derived as instance `headline_from_generic`). **E7g, second endpoint (generic).** Let (L_n, P_n) be compatible, i.e. syr L_{n+1} P_{n+1} n = syr L_n P_n n. Assume A₂(P_{n+1}) ≥ 1 − δ_n with Σ_n δ_n ≤ D (only needed when Q is bounded), P_n ≥ 0 and Σ_{a<L_n} P_n = 1, and **multiplicity**: for every K there are p_K > 0 and K letters of one parity with P_n(a_i) ≥ p_K for all large n. Then Q_n is unbounded.
   - **E7 headline.** E7g applied to L_n = 2·3^{n−1}, P_n = Pfold L_n: compatibility by E3 + two_pow_order, δ by E5, multiplicity by E2 (letters 1, 3, …, 2K−1, p_K = 2^{−(2K−1)}).
 - **The director's first-draft generic target, "A_q(P) ≥ 1 ⇒ M_q unbounded", is FALSE** (`experiments/e215_generic_endpoint_probe.py`, exact Fractions).
   - Counterexample: P uniform on letters {1, 3, 5}. Then A_q(P) = 1 for every q, but the law mod 3^n is uniform on the ball 2 + 3Z₃ (support 3^{n−1} for every n), so M₂ ≡ 3 and M₃ ≡ 9, bounded.
@@ -162,4 +162,13 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
 
     Status of the check: kernel replay of those modules passed on 2026-12-18 (`experiments/lean/eljaouhari_audit/leanchecker_390.txt`: DensityEnergy, DensityRegularity, AtomFloorBridge, OffsetLaws OK), and the static scan found no sorry/axiom. The direct `#print axioms` on these four theorems (`PriorArtCheck.lean`) could NOT run: the build artifacts were deleted, and the disk is at 97% (8 GB free), too little to rebuild (Mathlib cache plus 3836 jobs).
   - Items 2 and E9: done by prior art, as above. A mixing-free E9 would mean porting the E-chain (≈1500 lines) to their older toolchain (v4.30.0-rc2, Mathlib 5450b53) and rebuilding there. **Blocked on disk space.** Alternatively, build 3-adic Haar + infinitePi in our project; the memory risk is high, since builds already peak at 3.9 GB.
+  - **Item 4, E7g: LEAN** (`EGen.lean`).
+    - Theorems: `generic_unbounded` (standard axioms, leanchecker exit 0, peak 3.47 GB) and `headline_from_generic`, the Pfold instance with δ = 0, which re-derives Q_unbounded and shows the hypotheses are satisfiable.
+    - Kernel audit (`EGenAudit.lean`): dropping multiplicity is false. With U135 (L = 6, mass 1, A₂ = 1), Q₁ = Q₂ = Q₃ = 3.
+    - Fresh agent: statement faithful, and the multiplicity hypothesis is weaker than the paper's. Non-Pfold families satisfy all hypotheses, e.g. ½δ₁ + ½Geom(½) folded, Geom(1/3) folded, and a split Pfold that needs δ_n > 0, summable. Dropping a single hypothesis:
+      - A₂/δ: false; a rigorous counterexample with ½ uniform + ½ Pfold gives Q ≤ 20.9;
+      - P ≥ 0: false; a signed dipole;
+      - mass 1: numerically false;
+      - compatibility or summability: the conclusion **survives**.
+    - **DRAFT strengthening (agent; not yet in Lean).** Apply E4g and E6g to the single data (L(n+1), P(n+1)) at all levels m ≤ n+1, with c = 3p²K. Then Q_{m+1} ≥ (A₂ − c)Q_m + cK, so Q_{n+1} ≥ F − (F−1)(1−c)^{n+1} with F ≥ cK/(δ_n + c) → K. Unboundedness therefore needs only P ≥ 0, mass 1, multiplicity and δ_n → 0: no compatibility and no summability. Compatibility (E3) is still what makes Q a single monotone sequence (Q_mono). Paper fix: E7g's δ_n ≥ 0 is now stated explicitly.
 
