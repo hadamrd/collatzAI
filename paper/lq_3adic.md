@@ -1565,3 +1565,30 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **Reading.** INFERENCE: inside the clean regime, the ladder comparison is a quantitative decorrelation (mixing) statement for the 3-adic digit process of μ_θ. The relevant pair is the low digits versus the digit block v..m−1, which are separated by v−L+1 ≥ 0 digits.
   - A proof would need a decay bound for that correlation strong enough to beat R_{v+1}/2. That is plausible from the contraction of the self-similar operator, but nothing here proves it (GAP).
   - Outside the clean regime the comparison is genuinely false at ½ (item 103). So any proof of H_trunc must use j ≤ m+1, which forces v₃(j) ≤ log₃(m+1) and hence mostly m > 2v+1. **The clean regime does not cover H_trunc.** H_trunc lives almost entirely outside it, in the twisted regime.
+
+**Items 110 + 106: multiplicative-Fourier form of the ladder comparison (PROVED, exact). One FFT gives all 3^m values K_m(T_j), so the exhaustive scan reaches m = 14. Correction: the all-j form also FAILS at θ = 0.52 (VERIFIED; `experiments/e147_fft_ladder.py`, `experiments/e148_shells.py`).**
+- **Group structure (PROVED).**
+  - u = 3z+1 identifies Z/3^m with the cyclic group 1+3Z/3^{m+1} = ⟨4⟩, and T_j is u ↦ 4^j u. With ν(i) = μ_m((4^i−1)/3 mod 3^m):
+    **K_m(T_j) = 3^m Σ_i ν(i)ν(i+j) = Σ_k |ν̂_k|² cos(2πkj/3^m)**.
+  - This is an autocorrelation on Z/3^m, hence positive-definite. Also T_j∘T_{j′} = T_{j+j′}.
+  - **Q_v = mean of K_m(T_j) over the subgroup j ∈ 3^v Z/3^m**: the coset sums are the coarse law. Equivalently Q_v = Σ_{cond(k) ≤ v}|ν̂_k|², where cond(k) = m − v₃(k).
+  - So the ladder comparison reads "the autocorrelation at j is at most its average over the subgroup ⟨j⟩".
+- **Shell decomposition (PROVED; all regimes).** Let S_c(j) be the contribution of the shell cond(k) = c. Then S_c(j) depends only on j mod 3^c and is even in j. For v₃(j) = v:
+  - Σ_{c≤v} S_c = Q_v;
+  - S_{v+1} = −(Q_{v+1} − Q_v)/2 exactly (order-3 characters);
+  - hence **K_m(T_j) = (3Q_v − Q_{v+1})/2 + Σ_{c=v+2}^{m} S_c(j)**.
+  - This generalizes item 105 (m = v+1) and item 109 (where C = Σ_{c≥v+2} S_c). The comparison ⟺ Σ_{c≥v+2} S_c(j) ≤ (Q_{v+1} − Q_v)/2.
+- **Exhaustive scan to m = 14 (law14; FFT, seconds per level; reproduces e142 exactly at m ≤ 10).**
+  - **θ = ½.** #violations at m = 11..14 is 800, 2398, 7264, 21720 (×3.0 per level, a stable ≈ 0.45% of residues). **The smallest violating j is 366 at every m = 8..14.**
+    - Worst margins at m = 14: v₀ −0.0771, v₁ −0.1103, v₂ −0.0920, …, v₇ −0.0096; v ≥ 8 positive.
+    - Item 106: the v₀ worst margin over m = 10..14 is −0.0513, −0.0609, −0.0676, −0.0731, −0.0771. The decrements 0.0096, 0.0067, 0.0055, 0.0040 shrink about ×0.75.
+    - INFERENCE: sup_j K_m(T_j) for v = 0 saturates near Q₀ + 0.09 rather than growing linearly. The v₁ decrements shrink more slowly (0.0072, 0.0078, 0.0070, 0.0059), so I can't call it for v₁.
+  - **θ = 0.52 (correction to item 103, which said only ½ fails).** Violations appear from m = 11: 8, 26, 70, 212 at m = 11..14, with smallest j = 3036, 42402, 50910, 22719 and worst margin −0.0104 (v₁, m = 14). So the all-j failure region is at least [½, 0.52].
+  - **θ = 0.45 and 0.48 (adapted) and 0.55 and 0.6: no violations at any m ≤ 14.** At 0.55 the high-v margins plateau near 0.027–0.03 and decline slowly; at 0.6 they shrink about ×0.75 per v (v₁₃: +0.0025).
+  - **H_trunc (j ≤ m+1) is VERIFIED exhaustively for m ≤ 14 at all six θ.** The smallest violators (≥ 366 at ½, ≥ 3036 at 0.52) are far above m+1.
+- **Mechanism of the violations (VERIFIED, m = 14, θ = ½).** Deep-shell contributions S_c(j) for c ≥ v+2:
+  - j = 1: +0.027, +0.009, +0.004, … (all small and positive, decaying; total +0.061 against a threshold of 0.333).
+  - j = 9 (the binding small state): total +0.200 against 0.231.
+  - The violators j = 366, 3036 (v = 1) and 5311 (v = 0) **share their first residues with large positive shells** (for example S₃..S₅ = +0.101, +0.034, +0.061 for 120, 366 and 3036, which agree up to sign mod 3^c), and then keep finding positive S_c in each deeper shell. For 5311 that is 9 consecutive positive shells, total +0.396 against 0.333.
+  - INFERENCE: the sup over all j is a sup over 3-adic paths that greedily stay aligned with positive shell phases, and its value grows with depth. A fixed small j cannot follow such a path, because its residues are frozen (j mod 3^c = j for c > log₃ j), so its deep shells are evaluated at a tiny phase.
+  - That reduces H_trunc to: **for fixed small j, Σ_{c ≥ log₃ j + O(1)} S_c(j) stays below R_{v+1}/2 minus the shallow-shell part.** Since S_c(j) ≈ (mass of shell c, which is R_c) × (average of cos(2πk′j/3^c) over the shell spectrum), this is a statement about the low-k′ angular profile of each conductor shell of μ in multiplicative coordinates. GAP: no proof.
