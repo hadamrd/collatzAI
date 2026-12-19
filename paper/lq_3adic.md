@@ -1008,3 +1008,12 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - A pure same-level ladder identity K(χ) = θ²K(χ∘h²) would require *both* the φ₁ branch and the φ₂ branch to land in 3ℤ₃: α/2 + β ≡ 0 and α/4 + β ≡ 0 (mod 3). Subtracting gives α/4 ≡ 0, impossible for a unit α.
 - **So the ladder never yields an exact pair identity. The halving identities K(χ) = θK(χ∘h) need the finer one-step form**, and they are independent consequences.
 - Example the ladder cannot give: K(2Z+2) = θK(Z+2), VERIFIED to 6 digits (item 60).
+
+**Item 71: L² convergence for θ > ½ (numerics, e110c on law14; float32 pipeline validated to ≤ 1e−8 in item 62).**
+- Since Q_n = A₂Q_{n−1} + R_n with A₂ < 1 for θ > ½, convergence R_n → R_∞ gives Q_∞ = R_∞/(1 − A₂), with Q_n − Q_∞ decaying at rate A₂ (plus the slower of R's own decay). PROVED (algebra).
+- θ = 0.6 (A₂ = 0.75): R₈…₁₄ = 0.602148 … 0.601459, D_n < 0 and halving each step, so R_∞ ≈ 0.60145. Q₈…₁₄ = 2.32211 … 2.39113, increments shrinking by ≈ 0.75 per step. Q_∞ ≈ 0.60145/0.25 ≈ 2.4058. VERIFIED (data); INFERENCE (extrapolation).
+- θ = 0.7 (A₂ = 9/17): R_n → 0.820229 to 6 digits, Q₁₄ = 1.742969 vs Q_∞ = 0.820229/(8/17) = 1.742987. Agreement to 5 digits.
+- Self-check: Q₁₄ = A₂Q₁₃ + R₁₄ reproduces 2.391132 (θ = 0.6) to 6 digits.
+- **The pre-registered target "Q₁₄(0.6) ≈ Q_∞ to 4 digits" FAILS.** The residual is ≈ 0.015 (0.6%), as expected from 0.75¹⁴ decay. Convergence itself is clean and geometric at rate A₂, which is consistent with an L² density at θ = 0.6 (numerical evidence only, not a proof).
+- The queue text's "R_n → 0.82" was the θ = 0.7 value; at θ = 0.6, R_∞ ≈ 0.601.
+- Contrast: at θ > ½, D_n < 0 (R decreasing to its limit from above). At θ = ½, D_n > 0 (R increasing towards σ ≈ 0.476, item 56). The sign flips at the endpoint. INFERENCE from two sides; whether D_n changes sign at exactly θ = ½ is untested.

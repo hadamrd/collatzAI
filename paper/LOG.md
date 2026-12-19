@@ -1920,3 +1920,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Grep check: the pair-level halving identities are new relative to ROADMAP/phase_diagram. They refine the earlier measure inequality `syr_half_ladder`.
 - **Item 68.** The halving identities are independent of the §1c ladder: a pure h² identity would need α/2 + β ≡ α/4 + β ≡ 0 (mod 3), which is impossible.
   - Items 69 (constrained certificates), 70 (σ from the overlap formula) and 71 (θ > ½ L² convergence check) queued.
+- **Item 71.** For θ > ½, Q_n converges geometrically at rate A₂ to R_∞/(1−A₂).
+  - θ = 0.6: Q₁₄ = 2.39113 vs Q_∞ ≈ 2.4058. The pre-registered 4-digit target FAILED at n = 14 (residual 0.6%, matching 0.75¹⁴), but the convergence itself is clean.
+  - θ = 0.7: Q₁₄ matches Q_∞ to 5 digits.
+  - D_n < 0 for θ > ½ versus D_n > 0 at θ = ½: a sign flip at the endpoint (INFERENCE).
