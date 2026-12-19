@@ -2203,3 +2203,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - E is a step function, flat within strata. At 0.55 and 0.6, E ≈ 2–2.6 with ratios → 1.
     - Deviation k = n (out of regime): E grows, with steadily decreasing ratios (subexponential).
     - Caveats: small n; the surrogate regime near ½; no power check. Details in bet1_outline §5.1.
+- **2026-12-19, director's orders (4), speed mode.**
+  - **Power check FLAG.** At θ = 0.35 and 0.38 the k > n surrogate also "passes" the kill rule. E grows about 1.2× per n on average, as it does at 0.42, so the surrogate cannot separate θ₁.
+    - Cause (PROVED): letters beyond n are invisible mod 3^n.
+    - **GC restated with k ≤ n.** Below θ₁ the hypothesis is then empty.
+  - **Director's idea (θ drops out) checked: correct.** bet1_outline is rewritten around the θ-free **GC(ρ)**.
+    - Statement: uniform compositions, k ≤ n, N(k,l) ≥ 3^n n^C ⇒ F(n,k,l) ≤ Cn^C.
+    - The gate is just an l-window (A5 PROVED).
+    - Known for l ≤ n log₂3; the open part is l > n log₂3.
+  - Four parallel attacks launched, writing to paper/gc_attack_{A,B,C,D}.md: A pair operator, B entropy/Claim 2′, C real-line transfer, D contour.
