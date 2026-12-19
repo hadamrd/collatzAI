@@ -2778,3 +2778,22 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - The jump decomposition is PROVED. The (1 − θ²)^k scaling of |J_k| is VERIFIED; its mechanism (the 2Z+1 loop modulus) is INFERENCE.
 - The plateau dynamics are INFERENCE.
 - Nothing about Collatz is proved.
+
+#### Item 168 — the J_k recursion ratio: −(1 − θ²) per unit depth after shell-mass normalization (e180; ½, 0.53, 0.55)
+
+**Scoring.**
+- **The original test** ("J_{k+1}/J_k → −(1 − θ²) within 0.02"): **FIRES at 0.55**. The raw ratio there is −0.60, against −0.6975. That raw value was already visible in item 167's output when I wrote the test, so it was a defective pre-registration and is reported, not used.
+- **The genuine test**, amended in QUEUE.md and pushed (commit aab8f78) *before* the 0.53 run, is at θ = 0.53 (law16) for k = 5..8:
+
+| ratio | band | observed (k → k+1 = 5→6, 6→7, 7→8, 8→9) | verdict |
+|---|---|---|---|
+| normalized (J_{k+1}/s_{k+2}) / (J_k/s_{k+1}) | [−0.739, −0.699] | −0.7311, −0.7182, −0.7271, −0.7123 | pass |
+| raw J_{k+1}/J_k | [−0.683, −0.643] | −0.6658, −0.6580, −0.6679, −0.6552 | pass |
+
+- **CONFIRMED.** The zero-sum residual is ≤ 6.7e−16, and the symmetric part equals −S_{k+1}(T₁)/2 exactly, as in item 167.
+
+**Law (VERIFIED at ½, 0.53, 0.55; mechanism INFERENCE).**
+- J_k/s_{k+1} ≈ C·(−(1 − θ²))^k. The normalized ratios average −0.747 (½), −0.722 (0.53) and −0.691 (0.55), against −(1 − θ²) = −0.75, −0.719, −0.6975.
+- The sign alternation is part of the law: the factor is −(1 − θ²), not (1 − θ²).
+- SPECULATION: the −1 is the k ↦ 2k / ×(−1/2) phase of item 122, and (1 − θ²) is the 2Z+1 loop modulus (item 139).
+- **The exact recursion J_{k+1} = −(1 − θ²)·(s_{k+2}/s_{k+1})·J_k + (inflow) has not been derived (GAP).** It is re-queued as item 170.

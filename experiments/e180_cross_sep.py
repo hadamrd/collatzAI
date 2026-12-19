@@ -19,7 +19,10 @@ def K(m, j):
 for k in range(2, kmax+1):
     a, b = K(k+1, 1 + 3**k), K(k+1, 1 + 2*3**k); p0, p1 = K(k, 1), K(k+1, 1)
     zs = a + b - (3*p0 - p1); sym = (a + b)/2 - p0; J = (a - b)/2
-    print(f"(2,3) k={k}: zero-sum residual {zs:+.1e}; symmetric part {sym:+.5f} vs -S_(k+1)(T1)/2 = {-(p1-p0)/2:+.5f}; antisymmetric J_k = {J:+.5f}")
+    sk1 = 3**(k+1)*float(lv[k+1] @ lv[k+1]) - 3**k*float(lv[k] @ lv[k]); Jn = J/sk1
+    rr = '' if k == 2 else f"  raw ratio {J/Jprev:+.4f}  normalized ratio {Jn/Jnprev:+.4f}"
+    Jprev, Jnprev = J, Jn
+    print(f"(2,3) k={k}: zero-sum residual {zs:+.1e}; symmetric part {sym:+.5f} vs -S_(k+1)(T1)/2 = {-(p1-p0)/2:+.5f}; antisymmetric J_k = {J:+.5f}  J/s_(k+1) = {Jn:+.5f}{rr}")
 for k in range(1, 7):
     P = 3**(k+1); eps = lambda u: (pow(4, 3**k*u, P*3**(k+2)) - 1)//P
     add1 = all((eps(u1+u2) - eps(u1) - eps(u2)) % 3**(k+1) == 0 for u1 in range(1, 30) for u2 in range(1, 30))
