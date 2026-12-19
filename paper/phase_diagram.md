@@ -153,6 +153,24 @@ Notation:
 - The q = 2 edge of the phase diagram is settled on the critical point θ = 1/2: **no L² density**, with no extra hypothesis.
 - El Jaouhari's linear lower bound assumes a least atom ℓ > 0. That assumption implies μ ≥ ℓ·Haar_units, hence non-singularity. **Our part 2 needs only non-singularity**: strictly weaker, and no ℓ.
 - What remains open here: whether μ is absolutely continuous. That is exactly the "L^q for q < 2" half.
+
+### 1d, L² at θ = ½: consolidated status (2026-12-19; items 52–68)
+
+Notation: Q_n = S_n = 3^n Σμ_n², equal to Pratiher's c_n; R_n = OFF_n = Q_n − Q_{n−1}, equal to Pratiher's s_n.
+
+| statement | status | where |
+|---|---|---|
+| Q_n = Q_{n−1} + R_n with R_n ≥ 0 (general θ: Q_n = A₂Q_{n−1} + R_n) | PROVED; LEAN lower half (`LowerHalf.lean`); prior art at θ = ½: Pratiher Thm 5.6(i) | lq §9.3, item 58 |
+| R_n = 3Σ_d 4^{−d}Γ_{n−1}(d) (ladder) = (2/3)·L_n, where L_n = 3^nΣ_y μ_n(1+3y)μ_{n−1}(y) is the overlap of the two branches h_*μ and φ₁_*μ | PROVED; exact in rationals for n ≤ 7 | §1c (T38), lq §11.5 items 61, 63, 64 |
+| Q_n → ∞, i.e. **no L² density** | PROVED, unconditional (endpoint theorem / dichotomy part 1) | lq §9.5, §1c |
+| **Q_n ≥ cn − C** | PROVED given Tao's Prop 1.14 (μ ≪ Haar, SOURCED), via the dichotomy part 2 | §1c |
+| γ = lim Q_n^{1/n} ≤ 1.0734097, i.e. dim₂ ≥ 0.935518511 | **CAP** (directed rounding, j = 4); improves Pratiher's 1.1447 | item 55 |
+| R_n → σ ≈ 0.476 (Pratiher Conj 5.7: σ ≈ 0.47) | OPEN. N = 17 data favour convergence over log growth (INFERENCE); R₁₆ = 0.471352 matches Pratiher's s₁₆ | items 43, 56 |
+| Same-level halving identities K(χ) = θK(χ∘h) when α/2 + β ≡ 0 (mod 3), e.g. K(4Z+1) = θK(2Z+1) | PROVED (two-map form plus unit support); VERIFIED to 6 digits; refines the inequality `syr_half_ladder` (LOG, μ ≥ θ h_*μ) | items 59, 60; LEAN algebra `Halving.lean` |
+| Prior art: Pratiher arXiv:1608.03600 (same c_k; Thm 5.6; Conj 5.7); KPV 2022 (pair-difference certificate) | SOURCED | lq §14 |
+
+- **Retracted:** item 57/63's claim that "a missing lemma blocks Q_n ≥ cn". The dichotomy (T38) already supplies it given Tao (lq §11.5 CORRECTION).
+
 - Break-attempt record:
   - The identity was checked at three values of θ.
   - The Fatou steps use only nonnegativity.

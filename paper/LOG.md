@@ -1916,3 +1916,5 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - So items 57/63's "missing lemma" claims were wrong and are now corrected. Pratiher's Conj 5.7 is settled qualitatively in our notes; only σ is open.
   - Genuinely new from items 59–66: the halving identities and the two-branch interpretation.
   - Items 67 (consolidation) and 68 queued.
+- **Item 67: consolidation.** phase_diagram §1d is now the single table of what is proved about L² at θ = ½, with the retraction.
+  - Grep check: the pair-level halving identities are new relative to ROADMAP/phase_diagram. They refine the earlier measure inequality `syr_half_ladder`.
