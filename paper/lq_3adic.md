@@ -2519,3 +2519,36 @@ The open content is unchanged: a uniform-in-m bound on the v = 0 shell sums, a f
 - Observed tail along j* (item 156): Σ_{c=9}^{15} = 0.055, plus ≈ 0.010 extrapolated. That is a factor ≈ 10 margin (INFERENCE beyond m = 15).
 - This bound is not attained at j*, since the low part and the tail peak at different j. Using the max of each separately is a valid upper bound, not a tight one.
 - The remaining GAP for v ≤ 1 is now purely the fine tail c ≥ 9 (and the clean-regime coherent sum for v ≥ 2).
+
+#### Item 158 (rescoped) — θ-robustness: the comparison survives at 0.45 / 0.55 / 0.6 to m = 14; sup Ψ saturates off ½ (e172, law14)
+
+**Rescoping.** Item 103 already showed the all-j comparison surviving the exhaustive m ≤ 10 scan at θ ≠ ½:
+- for θ < ½ in the *adapted* form K_m(T_j) ≤ Q_v·A₂^{m−v};
+- for θ > ½ in the absolute form.
+
+The new part here is m = 11..14.
+
+**Correction of my own pre-registration.**
+- The rescoped criterion was written as "max K_m(T_j) − Q_v > 0", which is the absolute form. At θ = 0.45 that form fails from m = 5 on (+0.123 at j = 120; +0.888 at m = 14).
+- That failure is **uninformative**: Q_v grows like A₂^v with A₂ = 1.138, so the absolute form is the wrong object below ½. This is item 94's "possible repair" point.
+- I re-scored θ = 0.45 with item 103's adapted form, as that item defined it.
+
+**Results (VERIFIED, exhaustive over all j mod 3^m, m ≤ 14).**
+
+| θ | comparison | max margin over j at m = 10, 12, 14 | violations | sup Ψ at m = 10, 12, 14 |
+|---|---|---|---|---|
+| 0.45 | adapted (g = A₂ = 1.138) | −2.10, −3.00, −4.22 (v = 0) | **none**, m = 2..14 | 0.453, 0.414, 0.425 (relative to the growing S_m) |
+| 0.55 | absolute | −0.0390, −0.0318, −0.0282 (v = 5–6) | **none** | 0.3570, 0.3587, 0.3594 |
+| 0.6 | absolute | −0.0104, −0.0058, −0.0033 (v = m − 2) | **none** | 0.2537, 0.2537, 0.2538 |
+
+- At 0.6 the margin → 0 is the first-separation term at v = m − 2, shrinking ×0.75 = A₂ per level. Item 105 showed this closed form never violates.
+- At 0.55 the worst margin is shrinking slowly (≈ −0.003 per 2 levels), from the v = 5–6 clean regime. It is not violated at m = 14.
+
+**Pre-registered** ("falsified if the comparison is violated at any of these θ"): **NOT FIRED**, once 0.45 is scored with the correct adapted form as stated above.
+
+**New observation (VERIFIED for m ≤ 14; reading is INFERENCE).** sup Ψ saturates fast off ½ and slowly at ½:
+- 0.6: constant to 4 digits from m ≈ 9 (0.2538);
+- 0.55: increments 0.0016 → 0.0002 over m = 10..14 (≈ ×0.6), limit ≈ 0.360;
+- ½: increments ×0.78 at m = 15, limit ≈ 0.64 (item 153).
+
+So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the slow ×0.78 at ½ is the critical-point slowdown; off ½ the fine-tail geometric rate is faster (≈ 0.6 at 0.55). This is consistent with the coarse-profile rates (0.645 at 0.6, item 129) and with ½ being the only θ where the ladder comparison is tight (item 103). No claim about Collatz.

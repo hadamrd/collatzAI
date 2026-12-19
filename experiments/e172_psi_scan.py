@@ -19,6 +19,8 @@ def Kc(c):
     P = np.abs(Fh)**2; del Fh
     out = M*np.fft.irfft(P, n=M); del P
     return out
+import os
+A2 = 3*(1-th)/(1+th); GAD = max(A2, 1.0) if os.environ.get('E172_ADAPT') else 1.0
 Q = {0: 1.0}
 for c in range(1, mmax+1):
     lvc = lv[c].astype(np.float64); Q[c] = 3**c*float(np.dot(lvc, lvc)); del lvc
@@ -35,8 +37,10 @@ for m in range(2, mmax+1):
         i = int(np.argmax(num)); ps = num[i]/Sm
         perv.append(f"v{v}:{ps:.3f}")
         if ps > best[0]: best = (ps, int(j[i]), v)
-        ex = num[i] - s[v+1]/2                       # = max_j K_m(T_j) - Q_v at this v (same argmax)
-        if ex > exmax[0]: exmax = (ex, int(j[i]), v)
+        if GAD == 1.0: ex, jx = num[i] - s[v+1]/2, int(j[i])   # = max_j K_m(T_j) - Q_v at this v (same argmax)
+        else:                                                    # theta-adapted comparison of item 103 (g = A2 > 1)
+            ad = K[j] - Q[v]*GAD**(m-v); ia = int(np.argmax(ad)); ex, jx = float(ad[ia]), int(j[ia])
+        if ex > exmax[0]: exmax = (ex, jx, v)
     del K
     print(f"m={m:2d} S_m={Sm:.4f}  sup Psi={best[0]:.4f} at j={best[1]} (v={best[2]})   max excess K-Q_v={exmax[0]:+.5f} (j={exmax[1]}, v={exmax[2]})"
           f"   per-v Psi: " + ' '.join(perv), flush=True)
