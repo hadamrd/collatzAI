@@ -1137,3 +1137,16 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - So this may be a coincidence (item 78).
 - **σ.** Both readings are finite: R₁₇ plus the Jordan tail (r = 0.803) gives σ ≈ 0.4747; the geometric tail (0.913) gives 0.4768. Range **σ ∈ [0.474, 0.477]**, consistent with Pratiher's 0.47. The log-growth model has the worst rms in every row.
 - law17 was deleted afterwards, as pre-registered.
+
+**Item 77: independent cross-check against Pratiher's Table 4 (SOURCED: arXiv:1608.03600 v9, HTML, read via a fetch agent; VERIFIED comparison).**
+- Their numerics:
+  - c_k = 3^kΣπ_k², s_k = c_k − c_{k−1}, for k = 1..16;
+  - exact rationals for k ≤ 5;
+  - beyond that, iteration of π_k = ½R(μ_k + π_k) "to absolute accuracy 10⁻²³ per atom", an independent and higher-precision pipeline than our float32 e90 law.
+- Comparison for k = 6..14:
+  - our c_k matches all 6 printed decimals (|Δc| ≤ 4.8e−7, within print rounding);
+  - our s_k = R_k matches all 5 printed decimals (|Δs| ≤ 4.9e−6, within rounding);
+  - k = 15, 16 match from item 56 (0.470828 / 0.47083, 0.471352 / 0.47135).
+  - **The pre-registered falsification (disagreement > 1e−5) did not fire.** Our float32 pipeline is validated against an independent one to the printed precision.
+- Their table stops at k = 16 with s to 5 decimals. The increments (about 5e−4) have only 2 significant digits there, so their data cannot independently resolve the slow rate (items 74/76). No new information on σ.
+- Other details (SOURCED): Corollary 5.9(c) gets γ ≤ 1.1447 from c₁₆ ≤ 8.6850 by submultiplicativity. Their prose fit is c_k ≈ 0.47k + 1.2. Conj 5.7 states s_k → σ ≈ 0.47. Our CAP γ ≤ 1.07341 (item 55) stands as the sharper bound in our notes.

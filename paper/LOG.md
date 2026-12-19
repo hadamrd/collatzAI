@@ -1946,3 +1946,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 76.** θ = 0.51 at N = 17 shows the (a+bm)r^m bump with r ≈ 0.794. But the same form fits the θ = ½ data with r ≈ 0.80 (better than geometric for R), so the rate looks continuous through ½. The "0.91" was the slow approach of a Jordan-type mode.
   - The T₃ cell double eigenvalue 0.806/0.796/0.786 tracks the fitted r in θ. Item 78 (j = 4 via a C matvec + ARPACK) tests whether that is a coincidence.
   - σ ∈ [0.474, 0.477] under both readings; log growth fits worst throughout.
+- **Item 77.** Pratiher's Table 4 (arXiv v9; independent pipeline accurate to 1e−23) matches our float32 c_k to 6 decimals and s_k to 5 decimals for k ≤ 16. Our pipeline is validated externally. Their data are too coarse for the slow-rate question.
