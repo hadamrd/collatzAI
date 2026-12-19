@@ -3281,3 +3281,33 @@ The prediction was E(8)/E(7) = 0.798 ± 0.04.
   - (p₁² + p₂²)/Σp² = 0.917.
 - The asymptote needs d ≥ 9 (item 191).
 - INFERENCE: with p₂ dominant, a different (even-a) structure may control the identity envelope, and convergence is slower. The near-T₁ (1,1)-chain picture of item 173 depends on p₁ being the largest weight, which has not been checked in general.
+
+#### Item 190 — is the identity envelope the v-fold loop image of unit translations? FALSIFIED: loop-only paths carry 0.70–0.75 of it (d = 5..7), so the X inflow carries ≈ 25–30% (e188, law14, ½)
+
+**Method.** e188 combines two pieces:
+- the exact linear recursion S_m(ψ) = 3Σ_{b,b′} p_b p_b′ S_{m−1}(P_{b,b′}ψ), verified at one step to ≤ 3e−4 with BMAX = 10;
+- loop-only paths of length v from the envelope argmax state ψ = T_{3^v j′}, at (c,d) = (2d−1, d).
+The argmax is found by FFT, and S_c(ψ)/s_c reproduces A(c,d) to all digits.
+
+**Data (VERIFIED).**
+
+| (c,d) | j′ | first-step loop share | #loop endpoints | L/S_c |
+|---|---|---|---|---|
+| (7,4) | 53 | 0.962 | 54 | **0.358** |
+| (9,5) | 23 | 0.969 | 162 | **0.697** |
+| (11,6) | 287 | 0.926 | 486 | **0.751** |
+| (13,7) | 950 | 0.929 | 1458 | **0.717** |
+
+- Total loop weight Σ_paths Π 3p_b² = 1.0000 (A₂ = 1 at ½).
+
+**Structure (PROVED + VERIFIED).**
+- After exactly v loop steps the state at level d is a translation z ↦ z + u by a 3-adic unit u. The multiplier 4^j ≡ 1 mod 3^{v+1} and v₃(β) drops by one per loop step.
+- The endpoints are **all** φ(3^d) units mod 3^d (54, 162, 486, 1458). So the loop image is L = Σ_u w_d(u)·S_d(z + u), with w_d the law of β·Π(3 + 2^{b_i})/3^v.
+- A uniform w_d would give L = 0, by the Ramanujan-sum cancellation of item 179. So L measures the non-uniformity of a (d−1)-step multiplicative walk on the units mod 3^d.
+
+**Pre-registered H_unwind** (QUEUE.md, commit dab44a6, before code or data): |L/S_c − 1| ≤ 0.10 for d = 4..7.
+- **FALSIFIED** at every d. The misses are 0.64, 0.30, 0.25 and 0.28.
+
+**Reading (INFERENCE).**
+- The first-step loop share is high (≈ 0.93–0.97). But the cross terms (b ≡ b′ mod 2, b ≠ b′: the X inflow of item 129) accumulate over the v steps and carry ≈ 25–30% of the envelope at d = 5–7.
+- The loop fraction looks stable at ≈ 0.72 for d ≥ 5. If it stays stable, the envelope's d-rate equals the rate of the loop image L(d). That would make the d-rate a mixing property of the multiplicative unit walk w_d. Item 192 tests the stability.

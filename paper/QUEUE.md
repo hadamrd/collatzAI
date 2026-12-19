@@ -296,7 +296,7 @@
    - Make law16 with e187 and run e186 (all clean c ≤ 16, d = 4..8); censoring rule as before.
    - Pre-registered: E(8)/E(7) = 0.330 ± 0.05. Falsified if the miss is > 0.05; if it is, check whether 0.587 fits (±0.05).
    - Also report E(7)/E(6). With fast decay, flag if E(8) < 1e−3, where float32 law noise may matter.
-190. [ ] **Is the identity envelope the v-fold loop image of unit states? (re-posed 2026-12-19 before any code or data; the earlier '(1,1) count' form was ill-posed, because the dominant step is (1,1) at every level, so the count rises by about 2 per d trivially).**
+190. [x] RESULT: FALSIFIED. Loop-only share L/S = 0.36, 0.70, 0.75, 0.72 (d = 4..7) against the required ≥ 0.9. The first-step loop share is 0.93–0.97; the X inflow carries ≈25–30%. Loop endpoints are exactly all units mod 3^d (a multiplicative walk). Recursion verified ≤ 3e−4. **Is the identity envelope the v-fold loop image of unit states? (re-posed 2026-12-19 before any code or data; the earlier '(1,1) count' form was ill-posed, because the dominant step is (1,1) at every level, so the count rises by about 2 per d trivially).**
    - Exact linear recursion: S_m(ψ) = 3Σ_{b,b′} p_b p_b′ S_{m−1}(P_{b,b′}ψ). This is the item-80/170 identity applied to K_m and K_{m−1}.
    - For ψ = T_j with j = 3^v j′, the (b,b) loops keep the multiplier and send β ↦ β(3 + 2^b)/3, unwinding one digit. Cross terms with b ≡ b′ (mod 2), b ≠ b′, are also admissible: they are the X inflow.
    - Define L = Σ over loop-only paths of length v of Π(3p_{b_i}²)·S_{c−v}(endpoint), merging endpoints by multiset.
@@ -305,3 +305,7 @@
 191. [ ] **Weights-b asymptote: law17 (e187 at N = 17, ≈ 0.9 GB; e186 ≈ 1.4 GB).** Compute E(9) (boundary c = 17) and E(8) over c ≤ 17.
    - Pre-registered (no target value, since none survives): the ratio settles, |E(9)/E(8) − E(8)/E(7)| < 0.05. Falsified if it moves by more, in which case no asymptotic claim can be made at d ≤ 9.
    - Also check the near-T₁ depth ratio on weights b (e178, law14). If near-T₁ still follows p₁²/Σp² = 0.33 while the identity envelope does not, the two neighbourhood rates are distinct after all. Report it either way.
+192. [ ] **Is the loop share stable, and does the walk's non-uniformity set the rate?** Both parts at ½.
+   - (a) Pre-registered: L/S_c at (15,8) (law16_0.52 is not ½, so use law17_0.5 restricted to c ≤ 15, or law16_0.5 if one is generated) is within 0.05 of 0.72. Falsified otherwise.
+   - (b) Compute the walk law w_d on the units mod 3^d. Pre-registered: the decay of max_j |Σ_u (w_d(u) − 1/φ)e(uj/3^d)|, the largest nontrivial Fourier coefficient, from d to d+1 tracks E(d+1)/E(d) (0.81, 0.78, 0.75 for d = 5→8) within 0.05. Falsified otherwise.
+   - Cost: K at c = 15 by direct dots, with ≈ 4400 endpoints at level 8. Moderate; check the time on d = 7 first.
