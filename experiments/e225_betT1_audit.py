@@ -40,4 +40,14 @@ for trial in range(1500):
     elif a % 2 != b % 2:
         for h in range(2, 60, 3):
             if D(E, F, n, h) % 3 == 0: bad += 1
+# plus half without any parity condition (Lean T1_card_le_one_plus)
+pb2 = 0; pt = 0
+for trial in range(800):
+    n = rng.randint(1, 5); k = rng.randint(1, 6); M = 3 ** k
+    a = rng.randint(1, 20); b = rng.randint(1, 20)
+    if (a - b) % 3 == 0: continue
+    E = [a] + [rng.randint(0, 25) for _ in range(n - 1)]; F = [b] + [rng.randint(0, 25) for _ in range(n - 1)]
+    pt += 1
+    if sum(1 for h in range(M) if h % 3 == 1 and D(E, F, n, h) % M == 0) > 1: pb2 += 1
+print(f"plus half, no parity condition: pairs={pt} BAD={pb2}")
 print(f"T1 pairs tested={tested} max count={maxc} BAD={bad}  W1 violated {w1}x  W2 violated {w2}x (both must be > 0)  plus-half side check bad={plus_bad}")

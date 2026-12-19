@@ -2294,3 +2294,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Torsion lemma PROVED and VERIFIED (e226): Q_n(g) = (3ρ₀)^n for n ≤ v₃(g+1).
   - Item 5: BetT1.lean is LEAN (T1 isometry, at most one root mod 3^k, Z parity): standard axioms, leanchecker passed, e225 + decide instances. Prior-art grep: none. Fresh-agent statement audit: faithful for the Theorem A use; narrower in (a) ≤ 1 not = 1, (b) no plus half, (c) Z only for odd d. Logged in the Lean plan.
   - Item 2 follow-up (e224, θ = 0.5005 and 0.5002). C(θ) grows as θ → ½. Failures are confined to s ≥ 4 and s ≥ 3 respectively. The certified-closing share at depth 7 is 97.9% and 88.9%. The torsion-localization prediction holds on all data.
+- 2026-12-20, orders (10).
+  - Dictionary added to phase_diagram.md.
+  - Track R (agent, `trackR_rigidity.md`): **clear NO, stop.**
+    - μ_θ has no invariance beyond stationarity. It is not invariant under y ↦ uy or y ↦ y + t when θ < 2/3 (PROVED in the note); θ ≥ 2/3 is open. The halving, ladder and Syracuse identities are identities between maps, not invariances of μ.
+    - The closest theorem is Einsiedler–Lindenstrauss ×2×3 rigidity on the solenoid (ℝ×ℚ₂×ℚ₃)/ℤ[1/6]. Its failing hypothesis: stationary measure of a solvable affine walk, with no equivariant lift.
+  - Lean: T1 plus half is LEAN in BetT1 (`root_unique_of_factor`, `T1_factor_plus`, `T1_card_le_one_plus`; no parity condition). Standard axioms, leanchecker passed, e225 (550 pairs, BAD = 0), plus a decide instance. This closes audit narrowing (b).

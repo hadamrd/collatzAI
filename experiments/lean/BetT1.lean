@@ -150,4 +150,66 @@ theorem Z_parity (E F : ℕ → ℕ) (n : ℕ) (hpar : E 0 % 2 ≠ F 0 % 2) {h :
     rcases Nat.mod_two_eq_zero_or_one (F 0) with hb | hb <;>
     simp only [ha, hb] at h0 hpar <;> first | exact hpar rfl | exact absurd h0 (by decide)
 
+/-! ## Plus half `h ≡ 1 (mod 3)` (audit narrowing (b)): T1 holds with no parity condition. -/
+
+/-- Generic: a factorisation with a 3-adic unit quotient makes roots mod `3^k` unique. -/
+theorem root_unique_of_factor {D : ℤ → ℤ} {h h' U : ℤ} (k : ℕ) (hU : D h - D h' = (h - h') * U)
+    (hU3 : ¬ (3 : ℤ) ∣ U) (hd : (3 : ℤ) ^ k ∣ D h) (hd' : (3 : ℤ) ^ k ∣ D h') :
+    (3 : ℤ) ^ k ∣ h - h' := by
+  have hmul : (3 : ℤ) ^ k ∣ (h - h') * U := hU ▸ dvd_sub hd hd'
+  have hU3' : ¬ 3 ∣ U.natAbs := fun hd => hU3 (Int.ofNat_dvd_left.mpr hd)
+  have cop : Nat.Coprime (3 ^ k) U.natAbs :=
+    Nat.Coprime.pow_left k ((Nat.Prime.coprime_iff_not_dvd Nat.prime_three).mpr hU3')
+  have hmul' : ((3 ^ k : ℕ) : ℤ) ∣ (h - h') * U := by exact_mod_cast hmul
+  have hm' : 3 ^ k ∣ (h - h').natAbs * U.natAbs := by
+    rw [← Int.natAbs_mul]; exact Int.ofNat_dvd_left.mp hmul'
+  exact_mod_cast Int.ofNat_dvd_left.mpr (cop.dvd_of_dvd_mul_right hm')
+
+theorem cast_plus_half {h : ℤ} (hh : h % 3 = 1) : ((h : ℤ) : ZMod 3) = 1 := by
+  have h' : h % ((3 : ℕ) : ℤ) = 1 := by exact_mod_cast hh
+  rw [← ZMod.intCast_mod, h']; decide
+
+theorem Sg_mod3_plus (A : ℕ) {h h' : ℤ} (hh : (h : ZMod 3) = 1) (hh' : (h' : ZMod 3) = 1) :
+    ((Sg A h h' : ℤ) : ZMod 3) = (A : ZMod 3) := by
+  unfold Sg; push_cast; rw [hh, hh']; simp
+
+theorem Uq_mod3_plus (E F : ℕ → ℕ) (n : ℕ) {h h' : ℤ} (hh : (h : ZMod 3) = 1)
+    (hh' : (h' : ZMod 3) = 1) :
+    ((Uq E F (n + 1) h h' : ℤ) : ZMod 3) = (E 0 : ZMod 3) - (F 0 : ZMod 3) := by
+  unfold Uq
+  rw [Finset.sum_range_succ']
+  push_cast
+  simp only [pow_succ, three_zmod, mul_zero, zero_mul, Finset.sum_const_zero, zero_add, one_mul]
+  rw [Sg_mod3_plus _ hh hh', Sg_mod3_plus _ hh hh']
+
+/-- **T1, plus half**: `3 ∤ (E 0 − F 0)` alone makes `D` an isometry on `h ≡ 1 (mod 3)`. -/
+theorem T1_factor_plus (E F : ℕ → ℕ) (n : ℕ) (h3 : ¬ (3 : ℤ) ∣ ((E 0 : ℤ) - F 0)) {h h' : ℤ}
+    (hh : h % 3 = 1) (hh' : h' % 3 = 1) :
+    Dh E F (n + 1) h - Dh E F (n + 1) h' = (h - h') * Uq E F (n + 1) h h'
+      ∧ ¬ (3 : ℤ) ∣ Uq E F (n + 1) h h' := by
+  refine ⟨D_sub_D _ _ _ _ _, ?_⟩
+  intro hdvd
+  have h0 : ((Uq E F (n + 1) h h' : ℤ) : ZMod 3) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mpr (by exact_mod_cast hdvd)
+  rw [Uq_mod3_plus E F n (cast_plus_half hh) (cast_plus_half hh')] at h0
+  have hz : (((E 0 : ℤ) - F 0 : ℤ) : ZMod 3) = 0 := by push_cast; exact h0
+  exact h3 ((ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mp hz)
+
+theorem T1_card_le_one_plus (E F : ℕ → ℕ) (n k : ℕ) (h3 : ¬ (3 : ℤ) ∣ ((E 0 : ℤ) - F 0)) :
+    ((Finset.range (3 ^ k)).filter
+      (fun x : ℕ => (x : ℤ) % 3 = 1 ∧ (3 : ℤ) ^ k ∣ Dh E F (n + 1) x)).card ≤ 1 := by
+  rw [Finset.card_le_one]
+  intro x hx y hy
+  simp only [Finset.mem_filter, Finset.mem_range] at hx hy
+  obtain ⟨hU, hU3⟩ := T1_factor_plus E F n h3 hx.2.1 hy.2.1
+  have hd := root_unique_of_factor k hU hU3 hx.2.2 hy.2.2
+  have hx3 : (x : ℤ) < 3 ^ k := by exact_mod_cast hx.1
+  have hy3 : (y : ℤ) < 3 ^ k := by exact_mod_cast hy.1
+  have hx0 := Int.natCast_nonneg x
+  have hy0 := Int.natCast_nonneg y
+  have habs : |(x : ℤ) - y| < (3 : ℤ) ^ k := abs_sub_lt_iff.mpr ⟨(by linarith), (by linarith)⟩
+  have h0 := Int.eq_zero_of_abs_lt_dvd hd habs
+  have hxy : (x : ℤ) = y := by linarith
+  exact_mod_cast hxy
+
 end BetT1

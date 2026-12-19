@@ -71,7 +71,7 @@ def coset_f(r, g0, A, thetas):
     return out
 
 def main():
-    RMAX = int(sys.argv[1]); A = int(sys.argv[2]); thetas = [float(x) for x in sys.argv[3:]]
+    RMAX = int(sys.argv[1]); A = int(sys.argv[2]); thetas = [float(x) for x in sys.argv[3:] if not x.startswith('--')]
     A2 = [3 * (1 - t) / (1 + t) for t in thetas]
     res = {}   # (r, g0 mod 3^(r-1)) -> list over thetas
     for r in range(2, RMAX + 1):
