@@ -1702,3 +1702,14 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **Toward the window edge the profile shifts down smoothly.** At d = 8, v = 2..6: ½ gives +0.019..+0.039; 0.505 gives +0.004..+0.022; 0.515 gives −0.017..−0.003; 0.52 gives −0.025..−0.012. That is a near-uniform downward shift of about 0.017 per 0.005 in θ, which explains the right edge θ₂ ≈ 0.52–0.53 at m ≤ 16. At 0.52 only v = 1 (+0.003 at d = 9, +0.005 at d = 10) and v = 2, 4, 5 at d = 10 (≈ 0) are positive.
   - INFERENCE: as d grows the profile still rises slowly (v = 1 at 0.52: −0.004, +0.003, +0.005 at d = 8, 9, 10), so θ₂(m) may drift right a little with m. That is item 117.
 - **Status of H_δ.** Consistent with δ ≈ 0.12–0.15 across the window, with the maximum at θ = ½ and class v = 1 (CONJECTURE).
+
+**Item 117: right-edge drift. The pre-registered onset prediction FAILED: 0.53 is still clean at m = 16. The drift is real but slow, and the asymptotic edge is θ₂(∞) ≈ 0.525 (VERIFIED to m = 16; law16 at 0.525 and 0.53 generated with e90; e149 scan).**
+- **θ = 0.53, m = 13..16: no violations.**
+  - Worst margins: v₀ +0.0497 → +0.0487, v₁ +0.0227 → +0.0213, v₂ +0.0180 → +0.0139.
+  - The v₂ decrements shrink about ×0.7 (0.0019, 0.0013, 0.0009), extrapolating to ≈ +0.011.
+  - The v₁ decrements are about 0.0005 per level and not yet shrinking; linear continuation would cross 0 only around m ≈ 60. INFERENCE: probably saturates positive.
+- **θ = 0.525, m = 13..16: no violations.**
+  - v₂: +0.0077, +0.0052, +0.0035, +0.0023 (decrements 0.0025, 0.0017, 0.0012, ×0.7), extrapolating to ≈ −0.0005, i.e. borderline.
+  - v₁: +0.0086 → +0.0056 (decrements ×0.7), extrapolating to ≈ +0.004.
+- **Conclusion.** The all-j failure window at m → ∞ is [½, θ₂) with θ₂ ≈ 0.525 ± 0.003 (INFERENCE from geometric extrapolation of the per-class margins). The finite-m edge θ₂(16) ∈ (0.52, 0.525).
+  - The pre-registered "0.53 violates by m = 16" was wrong: I extrapolated the v₁ profile rise at 0.52 (about 0.005 per level) to 0.53, but at 0.53 the rise is about 10× smaller.
