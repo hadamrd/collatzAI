@@ -1066,3 +1066,23 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **Reading (INFERENCE).** The slow decay ≈ 0.9 at θ = ½ is not specific to the critical point: it has the same rate at θ = 0.48 and 0.52, where nothing critical is expected. This weakens item 70's harmonic (log-growth) alternative at ½ and supports a geometric slow mode of rate ≈ 0.9 near ½, hence σ finite.
   - Not a proof: a mode can turn marginal at exactly ½.
   - The L² density at 0.52 is itself unproved.
+
+**Item 73: where the slow drift enters the dilation state (VERIFIED numerics, `experiments/e128_inflow_drift.py`, θ = ½, law14; PARTIAL).**
+- The split D_m(2,0) = (3/4)D_{m−1}(2,0) + [hh + E + F]_m holds to ≤ 4e−9 for m = 6..14. VERIFIED.
+  - hh = θ²·D_m(2,1).
+  - E = θ(1−θ)·3^m P(3U′ ≡ 2U+2): the mixed φ₁/h branch, a slope-3 relation.
+  - F = θ(1−θ)·3^m P(U′ ≡ 6U−1).
+- At m = 14 the values are D = 1.45614, self = 1.09038, hh = 0.09233, E = 0.13245, F = 0.14097.
+- **Increments at m = 10..14:**
+  - dD = 3.37, 3.01, 2.78, 2.53, 2.30 (×10⁻³), ratio ≈ 0.91;
+  - inflow dI = 6.4, 4.8, 5.2, 4.5, 4.0 (×10⁻⁴), ratio ≈ 0.88;
+  - E carries most of it: dE = 8.1, 5.2, 4.5, 3.7, 3.0 (×10⁻⁴; about 75% of dI at m = 14);
+  - hh about +9e−5;
+  - F's drift has died out (|dF| < 1e−5 for m ≥ 13).
+- **Mechanism (PROVED algebra plus data).** dD_m = (3/4)dD_{m−1} + dI_m. A slow ratio r ≈ 0.91 needs dI_m ≈ (r − 3/4)·dD_{m−1} ≈ 0.16·dD_{m−1}, which is what is observed (4.0e−4 vs 0.16·2.53e−3 = 4.0e−4).
+  - The 3/4 self-loop only amplifies the inflow drift, by 1/(1 − 0.75/r) ≈ 5.7. It does not create it.
+  - The pre-registered criterion ("dI ≤ ¼ dD ⟹ spurious") was mis-specified: what matters is whether dI decays slower than 3/4, and it does (≈ 0.88).
+- **Obstruction to closing the system.** The drift carrier E is a slope-3 pair relation (3U′ ≡ 2U+2). The two-map form sends slopes to 3^{±1}·slope on mixed branches, so the "slope-class" system is an unbounded random walk in the 3-adic valuation of the slope.
+  - There is no finite closed sub-system around 2Z+1. INFERENCE from the branch structure; a truncated-valuation version would need a tail bound.
+  - So the 0.9 rate cannot be read off a finite set of named states. It is a spectral quantity of the full pair operator (item 74).
+- θ = 0.52 at N = 16 exceeded the 1.5 GB cap and was killed cleanly; it was not rerun, since θ = ½ suffices here.

@@ -1935,3 +1935,5 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 72: FALSIFIED.** D_n is not a phase marker: it turns positive above ½ (θ = 0.52 at m ≈ 12; 0.55 at m = 16) after a fast negative transient.
   - The slow positive mode sits in K(4Z+1) with ratio ≈ 0.9 at θ = 0.48, 0.5 and 0.52 alike. It is not critical at ½, which weakens item 70's log-growth alternative (INFERENCE).
   - Item 74 queued to identify the 0.9 rate (Prony / SCC spectrum).
+- **Item 73 (partial).** At θ = ½ the slow drift of K(2Z+1) enters through the inflow: mostly the mixed slope-3 branch E (75%), amplified about 5.7× by the 3/4 self-loop. dI ≈ (r − 3/4)dD with r ≈ 0.91 checks.
+  - The slope classes form an unbounded valuation walk, so there is no finite closed system. The 0.9 rate is a spectral property of the full pair operator (item 74).
