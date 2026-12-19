@@ -1017,3 +1017,18 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **The pre-registered target "Q₁₄(0.6) ≈ Q_∞ to 4 digits" FAILS.** The residual is ≈ 0.015 (0.6%), as expected from 0.75¹⁴ decay. Convergence itself is clean and geometric at rate A₂, which is consistent with an L² density at θ = 0.6 (numerical evidence only, not a proof).
 - The queue text's "R_n → 0.82" was the θ = 0.7 value; at θ = 0.6, R_∞ ≈ 0.601.
 - Contrast: at θ > ½, D_n < 0 (R decreasing to its limit from above). At θ = ½, D_n > 0 (R increasing towards σ ≈ 0.476, item 56). The sign flips at the endpoint. INFERENCE from two sides; whether D_n changes sign at exactly θ = ½ is untested.
+
+**Item 69: halving constraints cannot sharpen the pair-operator certificate (PROVED, short; LEAN core: HalvingOp.lean).**
+- e126_halving_cert.py takes the e98/e101 certificate (cell-constant h, depth j) and replaces L by M = min(L, θ·L∘right-halving, θ·L∘left-halving, L∘inversion), each only where it is valid.
+  - The identities are valid on K_m for m ≥ 1, so K_m = M K_{m−1}. M is monotone and homogeneous, so a supersolution of M is still a certificate.
+  - θ = ½, j = 3, 120 iterations: ρ̂ = 1.101991939 for **every** mode (none / halve / inv / all), i.e. dim₂ ≥ 0.9115981 in all four cases. VERIFIED (float64).
+- **Reason: the halving identities hold for the operator, not just for its iterates.** For every input k, (Lk)(α,β) = θ·(Lk)(α/2,β) whenever α/2 + β ≡ 0 (mod 3), and (Lk)(α,β) = θ·(Lk)(2α,2β) whenever β ≡ 2 (mod 3).
+  - Proof: term (b,b′) of (α/2,β) equals term (b,b′+1) of (α,β), with p_{b′+1} = θp_{b′}. The b′ = 1 terms of (α,β) have indicator 3 ∣ β − 2^{−b} + α/2 ≡ −2^{−b}, which is false.
+  - In the truncated letter model (letters mod 2·3^j), the wrap term r = L ↦ r′ = 1 also vanishes, so the identity is exact there as well.
+  - Numerically the residual is exactly 0.0 for random h at j = 2. VERIFIED.
+  - LEAN: `shift_sum` (the reindexing) and `branch_vanish` (3 ∣ 2β + α ⟹ ¬ 3 ∣ t(2β + α) − 2), core Lean, standard axioms.
+- At cell level, the map (A,B) ↦ (A/2,B) on refinements mod 3^{j+1} is a bijection from the children of cell (α,β) onto the children of (α/2,β). So (Ch)(χ) = θ(Ch)(χ∘h) for every h: the power-iteration optimum already satisfies the constraint, and imposing it changes nothing. PROVED.
+- The inversion min also gave no change. INFERENCE: the iterates from h = 1 stay inversion-symmetric; not checked separately.
+- **Consequence.** The halving identities are a symmetry (redundancy) of L. They could shrink the state space (about half the states are determined by partners) but cannot lower ρ_j.
+  - Improving γ ≤ 1.07341 still needs larger j or non-cell-constant h.
+  - The queue item's "falsification: constrained ρ larger" could not occur: with the min form M ≤ L, so ρ_M ≤ ρ_L always. The real outcome is ρ_M = ρ_L.

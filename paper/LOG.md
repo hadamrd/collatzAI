@@ -1924,3 +1924,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - θ = 0.6: Q₁₄ = 2.39113 vs Q_∞ ≈ 2.4058. The pre-registered 4-digit target FAILED at n = 14 (residual 0.6%, matching 0.75¹⁴), but the convergence itself is clean.
   - θ = 0.7: Q₁₄ matches Q_∞ to 5 digits.
   - D_n < 0 for θ > ½ versus D_n > 0 at θ = ½: a sign flip at the endpoint (INFERENCE).
+- **Item 69: no gain, PROVED.** The halving identities are identities of the pair operator itself: (Lk)(α,β) = θ(Lk)(α/2,β) for every k, by a letter shift b′ → b′+1 plus a vanishing b′ = 1 branch.
+  - Constrained certificates give the identical ρ̂ = 1.101991939 at θ = ½, j = 3 (e126, all four modes).
+  - LEAN: HalvingOp.lean (`shift_sum`, `branch_vanish`).
+  - The identities are a redundancy of L (state-space reduction only); they cannot improve γ.
