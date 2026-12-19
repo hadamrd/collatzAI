@@ -1918,3 +1918,5 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Items 67 (consolidation) and 68 queued.
 - **Item 67: consolidation.** phase_diagram §1d is now the single table of what is proved about L² at θ = ½, with the retraction.
   - Grep check: the pair-level halving identities are new relative to ROADMAP/phase_diagram. They refine the earlier measure inequality `syr_half_ladder`.
+- **Item 68.** The halving identities are independent of the §1c ladder: a pure h² identity would need α/2 + β ≡ α/4 + β ≡ 0 (mod 3), which is impossible.
+  - Items 69 (constrained certificates), 70 (σ from the overlap formula) and 71 (θ > ½ L² convergence check) queued.

@@ -1002,3 +1002,9 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - the numerical K values at feed states.
 - **Pratiher comparison, updated.** Our results settle **both halves of the qualitative content of their Conj 5.7**, given Tao's Prop 1.14: c_k → ∞ (endpoint theorem / dichotomy part 1, unconditional) and c_k ≥ ck − C (dichotomy part 2). What stays open is the precise asymptotic s_k → σ ≈ 0.476 (item 56 favours convergence numerically).
 - **Process lesson.** Check ROADMAP.md and phase_diagram.md before labelling a lemma "missing" or a result "new".
+
+**Item 68: halving identities are independent of the ladder (PROVED, short).**
+- The §1c ladder is the h² version of the two-map form: μ = (1−θ)φ₁_*μ + (1−θ)θ φ₂_*μ + θ²(h²)_*μ, using φ_{a+2} = h²∘φ_a.
+- A pure same-level ladder identity K(χ) = θ²K(χ∘h²) would require *both* the φ₁ branch and the φ₂ branch to land in 3ℤ₃: α/2 + β ≡ 0 and α/4 + β ≡ 0 (mod 3). Subtracting gives α/4 ≡ 0, impossible for a unit α.
+- **So the ladder never yields an exact pair identity. The halving identities K(χ) = θK(χ∘h) need the finer one-step form**, and they are independent consequences.
+- Example the ladder cannot give: K(2Z+2) = θK(Z+2), VERIFIED to 6 digits (item 60).
