@@ -2242,3 +2242,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Walls: Varjú-type engines need λ → 1 (here only about 3.5 active pieces per digit). Shmerkin–Solomyak needs power Fourier decay with parameter averaging, which is unavailable here.
   - Numerics: exponential decay at θ ≥ 0.55, rates 0.13–0.20 nats per digit. KL_n bounded at ½ (sanity check passed).
 - **Synthesis: bet1_outline §6.** The L² attacks meet at the single wall OD. The entropy attacks reduce Part II to B1 or C6 without GC. Next: fresh-agent audit of B1 and C6.
+- **Audit of B1 and C6 (fresh agent, 2026-12-19).**
+  - B1 is CONFIRMED as a reduction. New: Δ_n ≥ log(3/2), so H\* is non-trivial. One INFERENCE label is still missing.
+  - The C6 chain is CONFIRMED, with a citation gap: Kittle–Kogler Thm 1.1 covers only finitely many similarities on ℝ^d. C's own 3-adic proof of a.c. ⇒ L^p is self-contained, so relabel that step as proved here.
+  - C1/C2 (L^p transfer) CONFIRMED.
+  - Warning: "Σ d_j < ∞" is Part II restated, not progress. j·d_j at n ≤ 12 cannot separate 0.35 from 0.42.
+  - Details in paper/audit_B1_C6.md.

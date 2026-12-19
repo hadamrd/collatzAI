@@ -1,0 +1,27 @@
+[run_capped] pid 14624: mem<=0.5 GB, cpu<=10% of machine, below-normal, timeout 600s :: python e207_audit_B1.py 0.6 0.75 0.9 0.05 4 5 6 7 8 9
+theta=0.6 H=1.6825 kappa=0.75 (kappa*H-log3=+0.1633) kappa'=0.9 beta=0.05
+ n=4 k=3 m=3 LMAX=36 P(Gc)=3.1e-06 |sum_l P_l nu_l*tau_l - mu|_1=3.1e-06 (<= P(Gc)?)
+   Delta_n=1.9385  Delta_n/n=0.4846  KL_n=0.5986  I(Y_n;A_k)=0.8092  KL+I=1.4078  [Delta>=KL+I: True]  tail-added entropy H(Y|A)-H(O|A)=0.5307
+   spiky lemma all classes: True; sum P_l Dx_l=1.533008 vs Delta-log1.5=1.533008
+   LHS=0.18416  delta*=5.449e-01  B1-rhs=1.98689 [True]  C2(p=1.25)=1.79350[True]  C2(p=1.5)=1.71508[True]  C2(p=2.0)=1.67847[True]
+ n=5 k=3 m=4 LMAX=36 P(Gc)=3.1e-06 |sum_l P_l nu_l*tau_l - mu|_1=3.1e-06 (<= P(Gc)?)
+   Delta_n=2.9539  Delta_n/n=0.5908  KL_n=0.6134  I(Y_n;A_k)=0.8727  KL+I=1.4861  [Delta>=KL+I: True]  tail-added entropy H(Y|A)-H(O|A)=1.4678
+   spiky lemma all classes: True; sum P_l Dx_l=2.548388 vs Delta-log1.5=2.548388
+   LHS=0.14015  delta*=2.804e-01  B1-rhs=1.99828 [True]  C2(p=1.25)=1.69077[True]  C2(p=1.5)=1.55979[True]  C2(p=2.0)=1.46315[True]
+ n=6 k=4 m=5 LMAX=43 P(Gc)=1.2e-06 |sum_l P_l nu_l*tau_l - mu|_1=1.2e-06 (<= P(Gc)?)
+   Delta_n=2.6391  Delta_n/n=0.4399  KL_n=0.6231  I(Y_n;A_k)=0.7477  KL+I=1.3709  [Delta>=KL+I: True]  tail-added entropy H(Y|A)-H(O|A)=1.2682
+   spiky lemma all classes: True; sum P_l Dx_l=2.233651 vs Delta-log1.5=2.233651
+   LHS=0.11192  delta*=2.804e-01  B1-rhs=1.97295 [True]  C2(p=1.25)=1.61161[True]  C2(p=1.5)=1.46897[True]  C2(p=2.0)=1.39516[True]
+ n=7 k=5 m=6 LMAX=48 P(Gc)=9.9e-07 |sum_l P_l nu_l*tau_l - mu|_1=9.9e-07 (<= P(Gc)?)
+   Delta_n=2.3362  Delta_n/n=0.3337  KL_n=0.6297  I(Y_n;A_k)=0.6414  KL+I=1.2711  [Delta>=KL+I: True]  tail-added entropy H(Y|A)-H(O|A)=1.0650
+   spiky lemma all classes: True; sum P_l Dx_l=1.930712 vs Delta-log1.5=1.930712
+   LHS=0.08981  delta*=2.804e-01  B1-rhs=1.93774 [True]  C2(p=1.25)=1.53324[True]  C2(p=1.5)=1.37466[True]  C2(p=2.0)=1.31441[True]
+ n=8 k=6 m=7 LMAX=54 P(Gc)=5.1e-07 |sum_l P_l nu_l*tau_l - mu|_1=5.1e-07 (<= P(Gc)?)
+   Delta_n=2.0732  Delta_n/n=0.2591  KL_n=0.6342  I(Y_n;A_k)=0.5517  KL+I=1.1860  [Delta>=KL+I: True]  tail-added entropy H(Y|A)-H(O|A)=0.8872
+   spiky lemma all classes: True; sum P_l Dx_l=1.667688 vs Delta-log1.5=1.667688
+   LHS=0.07400  delta*=2.804e-01  B1-rhs=1.89383 [True]  C2(p=1.25)=1.46330[True]  C2(p=1.5)=1.28714[True]  C2(p=2.0)=1.23202[True]
+ n=9 k=6 m=8 LMAX=54 P(Gc)=5.1e-07 |sum_l P_l nu_l*tau_l - mu|_1=5.1e-07 (<= P(Gc)?)
+   Delta_n=2.9088  Delta_n/n=0.3232  KL_n=0.6374  I(Y_n;A_k)=0.5705  KL+I=1.2079  [Delta>=KL+I: True]  tail-added entropy H(Y|A)-H(O|A)=1.7009
+   spiky lemma all classes: True; sum P_l Dx_l=2.503347 vs Delta-log1.5=2.503347
+   LHS=0.06155  delta*=1.423e-01  B1-rhs=1.92480 [True]  C2(p=1.25)=1.33912[True]  C2(p=1.5)=1.12814[True]  C2(p=2.0)=1.03670[True]
+[run_capped] exit=0 peak job memory=462 MB incl. this wrapper (cap 512 MB)
