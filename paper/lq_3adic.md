@@ -1419,3 +1419,9 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - For θ ≪ ½ the test at m ≤ 10 is weak, because A₂^{m−v} is large. There the content is exactly the earlier open conjecture ρ_off < A₂ (CAP lower bounds ρ_off ≥ 1.920 at θ = 1/5 vs A₂ = 2, and ≥ 1.0115 at 21/50 vs 1.225, items 47/53, are consistent). Nothing new is gained there; it is a unified formulation.
   - Margins near ½ are small (0.0094 in ratio).
   - It is false for general near-diagonal states (item 92), so it is ladder-specific.
+
+**Item 102: LEAN CondBound.lean (core Lean; `wsum_mono` uses no axioms).**
+- `wsum_mono`: K_j ≤ B_j for all j ⟹ Σ_j w_j K_j ≤ Σ_j w_j B_j (nonnegative weights, Nat). This is the comparison step of item 92's implication.
+- Decide-checked ladder weights, scaled by 4^J: Σ_{j=1}^{J} 4^{−j}(1 + v₃(j)) ≤ 0.35 for J = 1, 4, 8 (the limit is 0.34921…, item 91). Also v₃ spot values.
+- Together with EvenLetter.lean (the overlap formula's arithmetic), this machine-checks the finite arithmetic of "ladder comparison (or uniform decorrelation) ⟹ sup s_n ≤ C".
+  - The infinite tail Σ_{j>J} and the measure-theoretic identity stay in prose (PROVED).

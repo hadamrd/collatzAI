@@ -1995,3 +1995,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 98.** A θ-uniform "A₂-adapted ladder comparison" K_m(T_j) ≤ Q_{v₃(j)}·max(A₂,1)^{m−v₃(j)} holds at all 12 θ tested (m ≤ 10).
   - If true for all m, it would give sup R_n < ∞ for θ ≥ ½ and the dim₂ formula γ = A₂ for θ < ½: the whole q = 2 column from one ladder-state inequality.
   - Weak evidence for θ ≪ ½, where it is equivalent to ρ_off ≤ A₂. Added to phase_diagram §1d.
+- **Item 102: LEAN OK.** CondBound.lean: weighted-sum monotonicity (axiom-free) plus decide-checked ladder weight sums, the finite arithmetic of the conditional bound on s_n. Done while item 99 (exact m = 10) runs.
