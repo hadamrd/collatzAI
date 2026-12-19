@@ -176,7 +176,7 @@ At fine resolution the D-transported part decays only at |ĝ| → 1, so a unifor
 | small v (0, 1): the excess (up to +0.110 at (1,14)) is carried by low conductor shells c = 3..6, not coherent sums | VERIFIED; coherent-sum structure FALSIFIED at v = 0, 1 | 151 |
 | H_Ψ: Σ_{c ≥ v+2} S_c(j) ≤ Ψ·max_{c ≤ m} s_c, Ψ < 3/2 ⇒ sup s < ∞ | PROVED (conditional; uses overlap formula and `wsum_add_const`); LEAN `psi_bound` for the induction step (`PsiBound.lean`, 154) | 151 |
 | H_Ψ (all j) with Ψ ≈ 0.64 | CONJECTURE; sup Ψ = 0.620 at m ≤ 15. The near-T₁ threat (159) is bounded: plateaus end at 2k+1 with heights ×0.745/k (161) | 151, 153, 159, 161 |
-| H_Ψ,trunc (j ≤ n) | live proof target; suffices by item 151 + item-103 tail term; scan queued (162) | 151, 159 |
+| H_Ψ,trunc (j ≤ n) | live proof target; suffices by item 151 + item-103 tail term. VERIFIED m ≤ 17: Ψ_trunc = 0.2995 (J = m+1), 0.338 (J = 3m), converged; conditional sup s ≲ 0.86 | 151, 159, 162 |
 
 ### Logic flow, as it now stands
 1. **Proved part.** s_n = Σ_j 2·4^{−j}K_{n−1}(T_j) (overlap). Then the first separation and the shell decomposition write K − Q_v = −s_{v+1}/2 + Σ_c S_c(j). Any uniform bound on the shell sum bounds sup s, either absolutely (H_δ) or relatively (H_Ψ).

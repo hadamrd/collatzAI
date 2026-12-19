@@ -2663,3 +2663,30 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - **This partially withdraws item 159's consequence.** The pre-registered falsification of 159 fired legitimately (a tail ratio ≥ 0.9 at c ≤ 17), but the "all-j sup may be unbounded" reading is now unlikely. The item-153 extrapolation sup Ψ → ≈ 0.64 is *restored as INFERENCE*, with the caveat that it now rests on the 2k+1 rule holding beyond the data.
 - SPECULATION: the ratio 0.745 ≈ 1 − θ² = 0.75 is the 2Z+1 loop modulus (item 139; T₁ = θ·halved 2Z+1, item 145). The heights would then be the T₁-sector inflow transported k times. This is testable off ½ (item 165).
 - The truncated forms remain the proof target either way.
+
+#### Item 162 — truncated H_Ψ,trunc scan: converged at Ψ ≈ 0.30 (J = m+1) and 0.338 (J = 3m) to m = 17; not falsified (e179, law17, ½)
+
+**Data (VERIFIED).** FFT for m ≤ 14; direct dot products for m = 15–17, where J ≤ 3m.
+
+| m | J = m+1 | J = 3m | J = 10m | H_trunc min margin Q_v − K (over the largest J) |
+|---|---|---|---|---|
+| 8 | 0.3160 (j = 9) | 0.3160 | 0.3402 (j = 31) | +0.020 (j = 9) |
+| 12 | 0.2983 | 0.3385 (j = 31) | 0.4293 (j = 112) | +0.030 |
+| 14 | 0.2993 | 0.3376 | **0.4933** (j = 131) | **+0.0045** (j = 131) |
+| 15 | 0.2992 | 0.3377 | — | +0.031 (j = 9) |
+| 16 | 0.2995 | 0.3376 | — | +0.031 |
+| 17 | 0.2995 | 0.3376 | — | +0.031 |
+
+- **Pre-registered** (falsified if any restricted Ψ > 1.2): **NOT FIRED.** The maximum is 0.493.
+- For J = m+1 and J = 3m the values are converged to 4 digits from m ≈ 11. They are set by single small j (9, 31), whose shell series have finished.
+- For J = 10m, new j enter as m grows (112 at m = 12, 131 at m = 14). This is the approach to the all-residue sup.
+
+**Consequence (PROVED arithmetic, conditional).**
+- Item 151's induction with J = n (tail term (2/3)·4^{−n}Q_{n−1} ≤ (2/3)·4^{−n}(1 + (n−1)S_{n−1})) runs with b = 2Ψ/3 + O(n·4^{−n}).
+- At the observed Ψ_trunc ≈ 0.30 this gives b ≈ 0.20, so sup s ≤ max(2/3, ≈ 0.688/0.80) ≈ 0.86 (plus the tiny tail). This is **conditional on H_Ψ,trunc** (CONJECTURE, VERIFIED to m = 17). It sits next to the absolute H_trunc ⇒ sup s ≤ 0.688 + 1/6 (item 103).
+- The relative form adds no numerical gain here. Its point is the inductive structure (LEAN `psi_bound`).
+
+**Side observation (VERIFIED).**
+- The δ = 0 comparison with J = 10m is nearly violated at (m, j) = (14, 131), margin +0.0045. That is consistent with item 103's violators at j ≥ 120 (j = 120 at m = 6).
+- So "J = 10m" is already too generous for the δ = 0 form, while the relative form has ample room.
+- H_trunc in item 103's sense (J = m+1) keeps margin ≥ 0.020 (minimum at m = 8, j = 9).
