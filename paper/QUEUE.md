@@ -21,7 +21,7 @@
 - **Scope flag = stop.** If a result suggests the line no longer serves the target, write the flag in LOG.md and stop the loop. Do not just note it and continue.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 2 / 10** *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 0 / 10** *(reset: user replied 'ok')* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 

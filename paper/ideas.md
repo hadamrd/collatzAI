@@ -230,6 +230,14 @@ partition of Z₃^×:
   - LEAN `AffineConst.lean`: `affine_scale` and `affine_unscale` carry mod-3^n transitions both ways. Axioms: propext, Classical.choice, Quot.sound.
   - Consequence: in the model ladder (unsigned toy → signed toy → Collatz) the −1 cannot be what matters. The only non-trivial change of constant is 3 | c, and that collapses the model: X ∈ 3Z₃, X ↦ 2^{−a}·3(X′ + c/3). So the operative ingredient is ×2^a acting on a unit constant (INFERENCE, consistent with Exp 66).
 
+- **Item 200: precise form of I22(i), written before any computation (2026-12-19).**
+  - Let D_n(x) = 2·3^{n−1}ν_n(x) on units, so the mean is 1 and the three lifts of x average to D_n(x) exactly. Define the per-level retention ρ_n(x) = D_{n+1}(x)/D_n(x mod 3^n), where x is taken mod 3^{n+1}. Then D_n(x) = D_1·Π_{j=1}^{n−1} ρ_j(x) (telescoping; definitional), and mean_t ρ_n(x + t3^n) = 1.
+  - By the shared-digit lemma (I21), the new digit acts on the deepest generation of the backward tree. So ρ_n is the "worst digit vs average digit" factor of I22(i), and the cheap-mass fraction removed is 1 − ρ_n (INFERENCE: interpretation).
+  - **κ_n := min over units x mod 3^n and t ∈ {0, 1, 2} of ρ_n(x + t3^n).** This is 1 − η_n of item 198, worst-cased over x.
+  - **Observation (PROVED, trivial):** a uniform κ_n ≥ κ > 0 gives only D_n ≥ c·κ^n, an exponential lower bound of the same kind that sibling protection already gives. So I22(i) with uniform κ cannot yield (MIN).
+  - **The (MIN)-relevant form** is Σ_{j<n} log(1/ρ_j(x)) ≤ A log n for all x, i.e. average loss ≲ A/n per level. Item 198 measured ≈ 0.8/n along the thinnest chain.
+  - Test as pre-registered (unchanged): κ_n ≥ 0.05 with no downward trend over n = 9..12. Added (also before running): report κ_n to n = 15, and the min over x of Σ_{j=6}^{15} log(1/ρ_j(x)), i.e. log(D₆/D₁₆) minimized, against log(16/6) = 0.98 as a reference scale.
+
 ## I24 (2026-12-17). Collatz as a critical point of a temperature family (Exp 70/71, LEAN DiagL2)
 - **Frame.** Tilt the branch weights to θ^a: θ → 0 is the covering game (ground state, exponentially thin, rate
   ≈ 3θ^{ρ−1}); θ = 1/2 is Collatz/Tao. Thinness is a low-temperature phase.
