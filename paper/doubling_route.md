@@ -225,3 +225,22 @@ Probabilistic form (PROVED, as in (S1)): with Y uniform and a outer letters,
 - `thin_parent_floor`: with uniform constants, m non-increasing, and m(2k) attained at some unit lift, it gives κ^j·m(1) ≤ m(n) for n ≤ 2^j. That is **DI♭ ⇒ polynomial floor**, checked end to end. A non-vacuity instance is included.
 - GAP (translation, checked by hand): the hypotheses hS1 (= (S1)), hU (= Corollary U), hunit and hm are supplied by the paper proofs. They are not derived from the Syracuse map inside Lean.
 
+
+## 12. Item 215: R♭ across q and θ (VERIFIED, `e200_rflat_scan.py`, k ≤ 8)
+
+| k | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| q = 0.55, θ = 1 | 0.518 | 0.475 | 0.482 | 0.463 | 0.472 | 0.460 |
+| q = 0.6, θ = 1 | 0.641 | 0.620 | 0.643 | 0.637 | 0.648 | 0.651 |
+| q = 0.7, θ = 1 | 0.849 | 0.850 | 0.874 | 0.888 | 0.904 | 0.924 |
+| q = ½, θ = 0.25 | 0.429 | 0.398 | 0.391 | 0.380 | 0.367 | 0.384 |
+| q = ½, θ = 0.5 | 0.396 | 0.380 | 0.356 | 0.325 | 0.324 | 0.313 |
+| q = ½, θ = 1 | 0.396 | 0.339 | 0.328 | 0.304 | 0.302 | 0.278 |
+
+- Pre-registered: at q = 0.55, R♭₈(1)/R♭₄(1) ≥ 0.9. Observed **0.968: PASSED.** At 0.55, R♭ ≈ 0.46, against R_k ≈ 0.26.
+- At q = ½ and θ = 0.25 (the thinnest ≈ 14% of parents), R♭₈/R♭₅ = 0.98, so the second question ("some θ with R♭₈/R♭₅ ≥ 0.95") is answered yes. θ = 0.4 gives 0.953 (borderline); θ = 0.5 gives 0.88.
+- Reading (INFERENCE):
+  - **DI♭ looks true at every q tested, including the critical q = ½ once θ is small.**
+  - The decay of R_k at ½ came from the spike, plus a milder drift among medium-weight parents.
+  - Via the reduction with θ = 0.25 at ½, R♭ ≥ 0.37 would give m_{2k} ≥ min(0.37, 0.06)·m_k. That is a polynomial floor with a poor exponent but still δ = 0. This is consistent with Exp 41's n^{−0.7}.
+- Caveat: k ≤ 8 only, with sawtooth noise of ±0.02. The ½ rows are the least settled.
