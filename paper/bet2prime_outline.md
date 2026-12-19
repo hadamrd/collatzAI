@@ -1,0 +1,352 @@
+# Bet 2′: almost every generator (outline, first deliverable, 2026-12-19)
+
+Labels:
+- **PROVED**: paper proof written here. Written this session; *not yet audited by a fresh agent*; not Lean.
+- **VERIFIED**: exact or float64 numerics (`experiments/e220_bet2p_collisions.py`, raw output `experiments/data/e220_bet2p.txt`).
+- **DRAFT**: derivation written, not checked line by line.
+- **CONJ**: conjecture.
+- **SOURCED**: read this session (§10). **from memory**: not read this session.
+
+Nothing here is LEAN, and nothing here is a statement about Collatz. g = 2 is one point of the parameter space, so every a.e.-g statement below says nothing about g = 2 (Bet 1′).
+
+## 0. Headline
+
+1. **Theorem A, the g ≡ 2 (mod 3) half (PROVED, unaudited).** Put
+   - ρ₋(θ) := A₂(θ) + 9·w₃⁻(θ), where A₂ = 3(1−θ)/(1+θ);
+   - w₃⁻ is an explicit two-letter block weight (§5).
+
+   If ρ₋(θ) < 1, then sup_n E_{g ∈ −1+3Z₃} Q_n(g) ≤ B(θ) < ∞. Hence for Haar-a.e. g ≡ 2 (mod 3), μ_{θ,g} has an L² density.
+
+   ρ₋ crosses 1 at **θ\*₋ ≈ 0.50397** (numerical root of an explicit equation; ρ₋ decreases on the grid we computed). The method itself costs only 0.004 against the conjectured threshold ½.
+2. **The g ≡ 1 (mod 3) half: OPEN.**
+   - The same depth-2 argument **provably cannot close** there, at any θ (barrier B+, §6).
+   - The depth-3 version on the cosets g ≡ 4, 7 (mod 9) is DRAFT, with its key formula VERIFIED. It fails the same way: A₂ + 27w₄⁺ ≈ A₂ + 9w₃⁺ > 1.
+   - The first named wall is **W+**: second-order (double-zero) transversality on the g ≡ 1 half. The g → 1 limit is the additive IFS y ↦ a + 3y, whose exact overlaps (e.g. 1 + 3·2 = 4 + 3·1) make the first-order g-derivative vanish at every depth.
+3. **Localization is necessary (PROVED).** Averaged over all units, E_g Q_n ≥ n + 1 for every θ. Near g = 1 the support of μ_g shrinks to a ball of radius 3^{−v(g−1)}. On the g ≡ 2 half no localization is needed.
+4. **Numerics (VERIFIED, exact averages over all units g mod 3^9).**
+   - On G₁ and G₂ (and on the minus half), the localized averages E_{G_K} R_n settle by n ≈ 4–5 to 4–6 digits.
+   - On G₃ they still creep up at θ ≤ 0.55, by about 1% per level at n = 9, because of class C(+,3).
+   - So E_{G_K} Q_n converges for θ ∈ {0.55, 0.6, 0.7, 0.8} and grows linearly at θ = ½ (slope ≈ 0.594 on G₁).
+   - The averages over all units grow without bound (§8).
+
+## 1. Setting and target
+
+**The measures.**
+- Fix θ ∈ (0,1) and take letters iid with p_a = (1−θ)θ^{a−1}, a ≥ 1.
+- For a unit g ∈ Z₃^× and an infinite word ω, put Y_ω(g) := Σ_{i≥0} 3^i g^{−(ω₁+…+ω_{i+1})} and W_ω := 1 + 3Y_ω. Then Y_{aω} = g^{−a}W_ω.
+- μ_{θ,g} is the law of Y_ω(g) for a random word ω.
+- For a finite word w, φ_w(y) − φ_w(y′) = 3^{|w|}g^{−S(w)}(y − y′), where S(w) is the letter sum of w.
+
+**The L² quantities.**
+- Q_n(g) := 3^n Σ_{x mod 3^n} μ_{θ,g}(x + 3^nZ₃)². It depends only on g mod 3^n and on the first n letters.
+- A₂ := 3Σp_a² = 3(1−θ)/(1+θ).
+
+**Coordinates on the parameter.**
+- Write g = ε·e^z with ε ∈ {±1} and z ∈ 3Z₃.
+- For p = 3, exp: 3Z₃ → 1+3Z₃ is an isometric group isomorphism with inverse log. So normalized Haar on Z₃^× is (uniform ε) × (Haar on 3Z₃).
+- Call ε = +1 the **plus half** (g ≡ 1 mod 3) and ε = −1 the **minus half** (g ≡ 2 mod 3).
+
+**Classes.**
+- C(+,k) := {v₃(g−1) = k} and C(−,k) := {v₃(g+1) = k}, for k ≥ 1. On the plus half v₃(g−1) = v₃(z); on the minus half v₃(g+1) = v₃(z).
+- Haar(C(±,k)) = 3^{−k}.
+- Localized sets: G_K := {g : v₃(g−1) ≤ K and v₃(g+1) ≤ K}. Their union over K is Z₃^× ∖ {±1}.
+
+**Supports and exceptional points.**
+- Y ≡ g^{−a₁} (mod 3).
+- On C(+,k): Y ≡ Σ_{i<k} 3^i ≡ −½ (mod 3^k), so μ_g lives in a ball of radius 3^{−k}, and Q_n ≥ 3^{min(n,k)} (VERIFIED: the class averages at n = k are exactly 3^k).
+- g = 1: μ₁ = δ_{−1/2}, an atom.
+- On C(−,k): Y mod 3^k ∈ {Σ_{i<k} ±3^i}, which is 2^k residues, so Q_n ≥ (3/2)^{min(n,k)}.
+- g = −1: a Cantor measure with ±1 digits (parity Markov chain), which is singular.
+- The only roots of unity in Z₃ are ±1. Both are Haar-null.
+
+**Target theorem (Bet 2′).** For every θ ∈ (½,1) and Haar-a.e. g ∈ Z₃^×, μ_{θ,g} = f_g·m with f_g ∈ L²(m).
+- For θ < ½ this fails for **every** g: Q_n(g) ≥ A₂^n, the diagonal term in L4.
+- At θ = ½ it should also fail for every g ≠ ±1. **DRAFT:** E7g (workstream0) transfers to general g. On the minus half the odd letters land in x ≡ 2 (mod 3). On C(+,k), the letters in one class a mod 3 land in one sub-ball of radius 3^{−k−1}.
+- So the a.e. L² threshold should be exactly ½.
+- **Stretch:** a.e. g gives μ_{θ,g} ≪ m for θ > θ₁ = 0.3909.
+
+## 2. The reduction chain (all PROVED, elementary)
+
+**L0 (monotone, and L² ⟺ bounded).**
+- Q_n = ‖f_n‖², where f_n := 3^n μ(cell). Since f_n = E[f_{n+1}|𝓕_n], Q_n ≤ Q_{n+1}.
+- If sup_n Q_n < ∞ then μ has an L² density: the martingale argument of bet1prime R0 step 3, which uses nothing about g.
+- Conversely, if μ = f·m with f ∈ L², then Q_n ≤ ‖f‖².
+
+**L1 (a.e. from averages).** Let G be a Borel set of units with Haar(G) > 0. If sup_n E_G Q_n < ∞, then a.e. g ∈ G gives an L² density.
+- Proof: Q_n(g) increases in n, so by monotone convergence E_G sup_n Q_n = sup_n E_G Q_n < ∞. Hence sup_n Q_n(g) < ∞ for a.e. g ∈ G. Apply L0.
+- Applying L1 to every G_K gives the target.
+
+**L2 (first-difference decomposition).** Fix g. Split pairs of words by their longest common prefix w. Then
+
+  Y_{wx} − Y_{wy} = 3^{|w|} g^{−S(w)}(Y_x − Y_y),
+
+and the factor g^{−S(w)} is a unit. Hence
+
+  Q_n(g) = A₂^n + Σ_{m=1}^{n} A₂^{n−m} R_m(g),  where  R_m(g) := 3^m Σ_{a≠b} Σ_{u,v} p_a p_b p_u p_v 1[Y_{au}(g) ≡ Y_{bv}(g) mod 3^m]
+
+(u, v run over words of length m−1, or infinite words, which is equivalent). Equivalently Q_m = A₂Q_{m−1} + R_m, the per-g form of E4g.
+
+Consequence. For θ > ½ (A₂ < 1): sup_n E_G Q_n < ∞ ⟺ sup_m E_G R_m < ∞.
+- ⇐ is the geometric sum.
+- ⇒ because R_m ≤ Q_m.
+
+**L3 (the plain average diverges).** For every θ and n ≥ 1, E_{Z₃^×} Q_n ≥ n + 1.
+- The classes C(+,k) with k < n contribute Σ_k 3^{−k}·3^k = n − 1.
+- {g ≡ 1 mod 3^n} has Haar (3/2)3^{−n} and Q_n = 3^n there, contributing 3/2.
+- The minus half contributes at least ½.
+- VERIFIED: E_all Q₉ = 10.88 at θ = 0.8, against the bound 10.
+- Numerically E_all R_n grows by ≈ 0.3 to 0.7 per level. The class-k terms satisfy R ≈ 3^{k−1}·R(C(+,1)), so the rescaled measure on C(+,k) behaves like class 1 (§8).
+- **So any transversality statement must be localized near g = 1.** Near g = −1 the loss is summable: 3^{−k}(3/2)^k.
+
+## 3. The transversality condition, in Z₃ terms
+
+**The collision function.** Take first letters a ≠ b and d := b − a.
+- F := Y_{au} − Y_{bv} = g^{−b}W_v·(Φ − 1), where Φ := g^d W_u/W_v. So v₃(F) = v₃(Φ − 1).
+- If ε = −1 and d is odd, then Φ ≡ −1 (mod 3) and the pair never collides.
+- Otherwise Φ ∈ 1+3Z₃. Put Ψ(z) := log Φ = dz + log W_u(z) − log W_v(z), a map 3Z₃ → 3Z₃. Then
+
+  **collision at level m ⟺ v₃(Ψ(z)) ≥ m.**
+
+**(T_G), the averaged condition, which is what L1 + L2 need.**
+
+  sup_m 3^m Σ_{a≠b} Σ_{u,v} p_{au} p_{bv} · Haar_G{g : |Y_{au}(g) − Y_{bv}(g)|₃ ≤ 3^{−m}} < ∞.
+
+**(T^pair), the Solomyak-type sufficient form.** For all m, all a ≠ b and all u, v:
+
+  Haar_G{g : |Y_{au}(g) − Y_{bv}(g)|₃ ≤ 3^{−m}} ≤ C·3^{−m}.
+
+It gives sup E_G Q_n ≤ 1 + C(1−Σp²)/(1−A₂). So it would give **θ\* = ½ exactly**, with no loss.
+- This is the 3-adic copy of the real criterion "P(|ΣX_jλ^j − ΣX′_jλ^j| < r) ≤ Cr ⇒ L² density" (SOURCED, Varjú survey §2.3). The contraction λ is replaced by |3|₃ = 1/3, and the threshold λ > Σp² becomes A₂ < 1.
+
+**(T^pair) is false as stated (PROVED). It must be weighted.**
+- Take d with v₃(d) = t and u = v.
+- Then F = (g^{−a} − g^{−b})W_u. The 3-adic lifting-the-exponent lemma (LTE: v₃(g^d − 1) = v₃(g − 1) + v₃(d) for g ≡ 1 mod 3) gives v₃(F) = v₃(z) + t on both halves (on the minus half, d is even).
+- So the pair collides at level m for **every** g with v₃(z) ≥ m − t. That set includes all of G₁ when t ≥ m − 1.
+- Such pairs have weight ≈ θ^{3^t}, which is superexponentially small, so (T_G) survives. This is the fold (letters a ≡ a′ mod ord(g mod 3^m)).
+- §4 shows the generic obstruction is milder: a "locking" by whole 3-adic digits when 3 | d.
+
+## 4. Exact transversality lemmas (PROVED; VERIFIED in e220)
+
+**E (exp/log facts, p = 3).**
+- For x ∈ 3Z₃ ∖ 0: (e^x − 1)/x ∈ 1+3Z₃, because v(x^j/j!) − v(x) ≥ (j−1) − (j−1)/2 > 0.
+- log(1+x)/x ∈ 1+3Z₃, because (j−1) − v₃(j) > 0 for j ≥ 2.
+- Hence |log y| = |y − 1| on 1+3Z₃.
+
+**DQ (difference quotients).** For every word ω, every ε, and z ≠ z′ in 3Z₃:
+- (Y_ω(z) − Y_ω(z′))/(z − z′) ≡ −ω₁ε^{ω₁} (mod 3);
+- (log W_ω(z) − log W_ω(z′))/(z − z′) ≡ −3ω₁ε^{ω₁} (mod 9).
+
+*Proof.*
+1. Term i of Y is 3^iε^T e^{−Tz′}(e^{−T(z−z′)} − 1), with T the partial sum.
+2. By E, |e^{−TΔ} − 1| = |TΔ|. So the terms with i ≥ 1 are ≡ 0 mod 3Δ.
+3. The i = 0 term is ε^{ω₁}·(unit ≡ 1)·(−ω₁Δ)(1+3Z₃).
+4. For log W, set W(z)/W(z′) = 1 + x with x = 3ΔY/W(z′), so |x| ≤ |Δ|/3. Then log(1+x) = x(1+3Z₃), and W^{−1} ≡ 1 (mod 3). ∎
+
+From DQ: **(Ψ(z) − Ψ(z′))/(z − z′) ≡ d − 3(u₁ε^{u₁} − v₁ε^{v₁}) (mod 9).** (★)
+
+**T1 (3 ∤ d).**
+- On the plus half, and on the minus half with d even: Ψ is an isometry of 3Z₃ onto itself. It is injective on every quotient 3Z₃/3^jZ₃, hence bijective there, hence Haar-preserving.
+- So Haar_{half}{collision at level m} = 3^{−(m−1)} exactly, and the collision set is **one ball** of radius 3^{−m} in z.
+- Plus half: Ψ(0) = 0, because at g = 1 every Y equals −½. The ball is {g ≡ 1 mod 3^m}, which lies outside G_K once m > K.
+- Corollary: E_{Z₃^×}R^{(3∤d)}_m = (3/2)[P(3∤d) + P(3∤d, 2|d)] for every m ≥ 1.
+- VERIFIED to 6 digits at all n ≤ 9 and all 5 values of θ.
+
+**T2 (3 | d ≠ 0; on the minus half d even and u₁ ≡ v₁ mod 2).** Write σ := d/3 − u₁ε^{u₁} + v₁ε^{v₁} (mod 3).
+- If σ ≢ 0: Ψ is a 1/3-similarity of 3Z₃ onto Ψ(0) + 9Z₃. For m ≥ 2 the collision set is one z-ball of relative measure 3^{−(m−2)} if v(Ψ(0)) ≥ 2, and empty otherwise.
+- Plus half: Ψ(0) = 0, and the set is {g ≡ 1 mod 3^{m−1}}.
+- Minus half: v(Ψ(0)) = 1 + v(Y_u(−1) − Y_v(−1)), and Y(−1) ≡ (−1)^{ω₁} (mod 3). So the set is non-empty iff u₁ ≡ v₁ (mod 2).
+
+**Z (zero types on the minus half).** No collision at any level m ≥ 2 when:
+- d is odd; or
+- 6 | d and u₁ ≢ v₁ (mod 2). Here (★) is ≡ 0 mod 3, so Ψ ≡ Ψ(0) (mod 9), and v(Ψ(0)) = 1.
+
+**T3 (the rest, σ ≡ 0).** The quotient is ≡ 0 mod 9, and depth 2 gives no information.
+
+**VERIFIED** (`e220 types 7`: exact per-g split of R_m(g) over the 108×108 classes (a mod 18, u₁ mod 6), all 1458 units mod 3⁷, m = 3..7, 5 values of θ):
+- the types sum to R_m to 1.5e−14;
+- R^Z ≡ 0 (≤ 1e−15);
+- on the plus half, R^{T1} + R^{T2} ≡ 0 for m ≥ v(g−1) + 2 (≤ 5e−13);
+- on the minus half, E R^{T1} = 3P(T1⁻) and E R^{T2} = 9P(T2⁻) exactly (m ≥ 4; at m = 3 there is a fold deficit of order θ^{18});
+- the single-pair check (`e220 check`, m = 7): T1 pairs collide in exactly one g per side, and never at g ≢ 1 on the plus half.
+
+## 5. Theorem A and its threshold (PROVED, unaudited)
+
+**Block weights.** Two-letter blocks (a,u₁) vs (b,v₁) on the minus half, with a ≠ b and s := (−1)^{u₁}. All three are explicit rational functions of θ: pairs with d = 6t carry weight Σp²·θ^{6|t|}.
+- P(T1⁻) = P(3∤d, 2|d).
+- P(T2⁻) = weight of {6|d, u₁ ≡ v₁ mod 2, d/3 ≢ s(u₁−v₁) mod 3}.
+- w₃⁻ = weight of {6|d, u₁ ≡ v₁ mod 2, d/3 ≡ s(u₁−v₁) mod 3}.
+
+**CS (Cauchy–Schwarz on blocks).** For a block w, the law of φ_w(Y) mod 3^m is the image of ν_{m−2} under an injective map. So 3^m⟨ν_w, ν_{w′}⟩ ≤ 9Q_{m−2}(g), and R^{T3}_m(g) ≤ 9w₃⁻Q_{m−2}(g) for every g.
+- VERIFIED: the ratio is ≤ 1 to 1e−12. Equality is reached at g ≡ ±1 mod 3⁷.
+
+**Proof of Theorem A.**
+1. Let x_m := E_{−}Q_m (normalized Haar on −1+3Z₃).
+2. For m ≥ 2, L2 + T1 + T2 + Z + CS give x_m ≤ A₂x_{m−1} + 9w₃⁻x_{m−2} + c, with c := 3P(T1⁻) + 9P(T2⁻).
+3. If ρ₋ = A₂ + 9w₃⁻ < 1, induction gives x_m ≤ B := max(1, Q₁, c/(1−ρ₋)), where Q₁ = 3(1+θ²)/(1+θ)².
+4. L1 applied to G = −1+3Z₃ (no localization needed) finishes the proof. ∎
+
+**Values** (`e220 thresh`):
+
+| θ | 0.50 | 0.55 | 0.60 | 0.70 | 0.80 | 0.90 |
+|---|---|---|---|---|---|---|
+| ρ₋ = A₂ + 9w₃⁻ | 1.0101 | 0.8885 | 0.7783 | 0.5917 | 0.4468 | 0.3361 |
+| bound B | — | 6.90 | 3.87 | 2.53 | 2.16 | |
+| E₋Q₇ (exact) | 5.86, linear | 4.23 | 3.30 | 2.44 (→ ≈ 2.48) | 2.13 (→ ≈ 2.14) | |
+
+- θ\*₋ = 0.503973 by bisection.
+- **Break test passed:** at θ = 0.7 and 0.8 the bound B sits only 2% above the extrapolated true limit, so the inequality is nearly sharp and is not violated.
+- E R^{T3} is 60–96% of its CS bound: type-3 pairs are strongly correlated.
+
+**Where the loss sits.** CS is applied to the type-3 blocks. It ignores the g-average for them, so θ\* > ½ is forced: at θ = ½ the A₂ term alone is 1. A depth-3 refinement on the minus half would push θ\*₋ further toward ½ (DRAFT).
+
+**Caveats for the auditor.**
+1. Monotonicity of ρ₋ in θ is checked only on the table grid; the closed form should be checked symbolically.
+2. The decomposition must treat the fold letters a ≡ b mod L as genuine a ≠ b pairs. It does, because the proof uses infinite letters.
+3. The DQ congruences are used for *all* z ≠ z′ in 3Z₃, not only nearby ones. That is the point that makes T1 and T2 global.
+
+## 6. The plus half (g ≡ 1 mod 3): barrier, DRAFT depth 3, wall
+
+### 6.1 B+ (barrier, PROVED)
+
+**Statement.** For g ∈ C(+,k) and m ≥ k+2, T1 and T2 force R_m(g) = R^{T3}_m(g) ≤ 9w₃⁺Q_{m−2}(g). Here w₃⁺ is the weight of {3|d ≠ 0, d/3 ≡ u₁ − v₁ mod 3}.
+
+**Consequence.** L0 gives R_m ≥ (1−A₂)Q_{m−1} ≥ (1−A₂)Q_{m−2}. Hence **A₂ + 9w₃⁺ ≥ 1 for every θ**, so the depth-2 closure cannot work on the plus half.
+- Table: 1.247 at θ = ½, 1.026 at 0.8, 1.0003 at 0.98.
+- The reason is structural. On the plus half every transversal collision ball sits at g = 1, so after localization T1 and T2 contribute nothing, and all of R_m is CS-bounded mass. The 2-digit additive coincidences a + 3u₁ ≡ b + 3v₁ (mod 9) carry it all.
+
+### 6.2 T3+ (DRAFT derivation; the formula is VERIFIED numerically)
+
+**Statement.** On the class-1 cosets z ≡ 3w₀ (mod 9), i.e. g ≡ 4 (w₀ = 1) or 7 (w₀ = 2) mod 9, the quotient of Ψ is constant mod 27 and equals
+
+  κ = d + 24(u₁−v₁) − 18w₀(u₁² − v₁²) + 18(u₂ − v₂) (mod 27).
+
+- Derivation: DQ carried one digit further. Within a coset of 9Z₃ the factors (e^x − 1)/x and log(1+x)/x are ≡ 1 mod 9, e^{−u₁z′} ≡ 1 − 3u₁w₀ (mod 9), and W ≡ 4 (mod 9).
+
+**Consequences.**
+- If κ ≡ 9·unit: Ψ is a 1/9-similarity on the coset, and each pair contributes ≤ 81·3^{−m} relative to the coset.
+- If κ ≡ 0: CS with 27Q_{m−3}.
+- The class-1 closure needs A₂ + 27w₄⁺(w₀) < 1 on both cosets.
+
+**Check** (`e220 t3`: 300 random pairs, m = 7, both class-1 cosets, 243 residues each):
+
+| predicted type | (pair, coset) cases | colliding residues per case | prediction |
+|---|---|---|---|
+| T1 / T2 | 174 | always 0 | 0 |
+| T3 | 295 | 0 or 9 | 0 or 9 |
+| T4 (κ ≡ 0) | 131 | 0, 27, 54, 81 | unconstrained |
+
+No violations.
+
+**The depth-3 closure FAILS.** A₂ + 27w₄⁺ is 1.258 / 1.277 (the two cosets) at θ = ½, 1.136 / 1.148 at 0.6, 1.026 / 1.027 at 0.8, and 1.0016 at 0.95. That is essentially the depth-2 value, so the extra digit gains nothing.
+
+Deeper classes C(+,k), k ≥ 2, need their own expansion. Their low digits are governed by the "additive" law Σ3^{l−1}a_l (g → 1 limit: (Y_g + ½)/log g → −Σ_i 3^i S_{i+1}).
+
+### 6.3 Wall W+ (first named wall of Bet 2′)
+
+**Mechanism (INFERENCE, consistent with the r = 2, 3 numbers).** At g → 1 the family degenerates to the *additive* IFS y ↦ a + 3y. In the z-expansion F ≈ z·D, with D ∝ Σ_l 3^{l−1}(a^u_l − a^v_l).
+- The additive IFS has **exact overlaps**. Example: (1,2,…) and (4,1,…), since 1 + 3·2 = 4 + 3·1. Another: (1,6) and (2,3).
+- For a pair with D = 0 in Z, the first-order coset quotient vanishes **at every depth r**. So the CS-bounded weight 3^r w_{r+1}⁺ never falls below the weight of these exact additive coincidences, and every depth-r closure of this kind fails, as at r = 2 (proved, B+) and r = 3 (numerics).
+- On the minus half the sign ε^{S} breaks these coincidences. That is why 9w₃⁻ is tiny there (0.010 at θ = ½).
+
+**Wall W+.** A **second-order transversality** in g on the plus half is needed: control of Ψ ≈ z²·M₂ + … (M₂ = Σ3^i((S^u)² − (S^v)²)) for pairs whose additive first difference vanishes. This is a "double zero at g = 1" problem, the 3-adic analogue of the double-zero condition defining Solomyak's transversality constant α(𝓑_Γ) (SOURCED via Baker, Thm 2.1).
+- Equivalently, some genuinely averaged input beyond CS is needed for those pairs, in the spirit of Peres–Solomyak, where the λ-integral is used for every pair.
+- **CONJ** (supported by the numerics): sup_m E_{C(+,1)} R_m < ∞ for every θ > ½. Exact class averages: 0.7187 at θ = ½, 0.923 at 0.55, 1.142 at 0.6, 1.6045 at 0.7, 2.0787 at 0.8, flat to 4 digits for n = 5..9.
+
+## 7. Z₃ against R: what is easier, what is harder
+
+**Easier.**
+- **Exactness.** Transversality is an *isometry or similarity statement*, not an inequality with constants. Collision sets are single balls, and their Haar measures are exact (T1, T2).
+- **No transversality interval.** T1 holds for *all* g in a half. On R, δ-transversality is restricted to intervals such as Solomyak's [½, 2^{−2/3}] (SOURCED, Varjú §2.3).
+- **Exact factorization.** Y_{wx} − Y_{wy} = 3^{|w|}g^{−S(w)}(Y_x − Y_y), with a unit factor (L2). The first-difference structure costs nothing.
+- **Compact, discrete parameter space.** Haar on the compact group Z₃^× with the log isometry, and Q_n depends only on g mod 3^n. So E_g Q_n is an exact finite average over 2·3^{n−1} units, and can be computed exactly.
+
+**Harder.**
+- **No fixed class of power series.** g enters through g^{−S} with unbounded exponents S. The z-derivative of Y is 1-Lipschitz, but its leading term is −ω₁ε^{ω₁}. When 3 | d, transversality is *locked* by whole digits.
+  - The degeneracy is digit arithmetic (classes of letters mod 3^r, additive coincidences Σ3^{l−1}d_l ≡ 0), not an analytic double zero.
+  - The required depth grows, and beyond depth 2 the quotient depends on g (§6.2).
+- **The atom at g = 1.** All pairs collide at g = 1, and every transversal collision ball on the plus half sits there. So averaging over g buys nothing at depth ≤ 2 on that half (B+). The support also shrinks near 1 (L3).
+- **The order of g mod 3^n.** ord(g mod 3^m) = 3^{max(m−k,0)} on C(+,k), and twice that on C(−,k) (for g ≠ ±1).
+  - Letters a ≡ a′ mod ord give the same map mod 3^m. The cost is θ^{ord}, negligible for fixed k.
+  - Deep classes have small ord and many fold coincidences, which is the same as the support shrinking.
+  - LTE (v₃(g^d − 1) = v₃(z) + v₃(d)) is what makes the obstruction depend on letter residues mod 3^r.
+- **No real-analytic tools.** The Erdős–Kahane and Fourier-decay parts of Shmerkin–Solomyak have no analogue yet. Here they would only be needed for the stretch goal (a.c. for θ > θ₁).
+
+## 8. Numerics (e220; raw output in experiments/data/e220_bet2p.txt)
+
+**Validation.** The FFT/discrete-log push-forward with exact letter folding agrees with brute force to 2e−15 (n ≤ 4, 12 values of g, 5 values of θ). Q₁(2) = 5/3 and Q₂(2) = 15/7 at θ = ½ (Pratiher's c₁, c₂).
+
+**Exact averages over all 13122 units mod 3^9.** R_n is shown at n = 9.
+
+| θ | A₂ | E_all R₉ (growing) | E_{G₁}R_n, n = 5..9 | E_{G₁}Q₉ | E_{G₃}R₉ | Q₉(2) |
+|---|---|---|---|---|---|---|
+| 0.50 | 1 | 3.70 (+0.38/level) | 0.5924 → 0.5944 | 7.17 (linear) | 1.209 (slowly rising) | 5.398 (linear, +0.466) |
+| 0.55 | 0.871 | 4.25 | 0.7394 → 0.7407 | 4.632 | 1.424 | 3.251 |
+| 0.60 | 0.750 | 4.85 | 0.8956 → 0.8963 | 3.464 | 1.664 | 2.343 |
+| 0.70 | 0.529 | 6.17 | 1.22586 → 1.22596 | 2.6035 | 2.2086 | 1.7426 |
+| 0.80 | 0.333 | 7.60 | 1.56802 → 1.56803 | 2.3520 | 2.8063 | 1.57576 |
+
+**Class averages at n = 9.**
+- R(C(+,k)) ≈ 3^{k−1}·R(C(+,1)). At θ = 0.8: 2.079, 6.243, 18.755, 56.33. At θ = ½ the deeper classes are still rising.
+- R(C(−,k)) grows ≈ ×1.6 per k. At θ = ½: 0.470, 0.783, 1.310, 2.193. Summable against 3^{−k}.
+
+**Monte Carlo at N = 11** (500 random units mod 3^11).
+- E_{G₁}R_n at n = 9, 10, 11:
+  - θ = ½: 0.5941, 0.5940, 0.5941 (standard error 0.008);
+  - θ = 0.55: 0.7392 (s.e. 0.010);
+  - θ = 0.8: 1.5635 (s.e. 0.028).
+- Flat through n = 11. On G₁ it agrees with the exact mod-3^9 values within the standard error.
+- The sample never hits g ≡ 1 mod 3^n, so its E_all columns miss the T1 mass that sits there. That is expected.
+
+**Verdict (VERIFIED, n ≤ 9 exact, n ≤ 11 MC).** As (T_G) predicts:
+- the localized averages are **bounded in n for every θ > ½ tested**, with R flat to 4–6 digits from n ≈ 5;
+- at θ = ½ they **grow linearly**.
+
+The unlocalized averages grow, as L3 says they must.
+
+**Caveats.**
+- n ≤ 9 is small.
+- At θ = ½ the deeper classes (k ≥ 3) are still drifting, but they carry weight 3^{−k}.
+- The transversality *prediction* is proved only for the 3 ∤ d part (exact match) and for the minus half (Theorem A bound, satisfied with a 2% margin at θ ≥ 0.7).
+
+## 9. Lemma ledger
+
+| id | statement | status |
+|---|---|---|
+| L0 | Q_n increases; sup Q_n < ∞ ⟺ L² density | PROVED (standard) |
+| L1 | sup_n E_G Q_n < ∞ ⇒ L² for a.e. g ∈ G | PROVED |
+| L2 | Q_n = A₂^n + ΣA₂^{n−m}R_m, per g; first-difference factorization | PROVED (= generic E4g, per g) |
+| L3 | E_all Q_n ≥ n+1; localization necessary | PROVED; VERIFIED |
+| (T^pair) unweighted | false (LTE locking) | PROVED |
+| E, DQ, (★) | exp/log facts; difference quotients mod 3, mod 9 | PROVED |
+| T1 | 3 ∤ d: Ψ isometry; collision set = one ball; plus-half ball at g = 1 | PROVED; VERIFIED (exact) |
+| T2 | 3 \| d, σ ≢ 0: 1/3-similarity; collision measure 3^{−(m−2)} or 0 | PROVED; VERIFIED (exact) |
+| Z | minus-half non-colliding types | PROVED; VERIFIED |
+| CS | R^{T3} ≤ 9w₃Q_{m−2} | PROVED; VERIFIED |
+| **Thm A** | ρ₋(θ) < 1 (θ > 0.50397) ⇒ a.e. g ≡ 2 (3) has an L² density, E‖f_g‖² ≤ B(θ) | **PROVED (paper, unaudited)**; the threshold is a numerical root |
+| B+ | depth-2 closure impossible on the plus half: A₂ + 9w₃⁺ ≥ 1 | PROVED |
+| T3+ | class-1 cosets: quotient ≡ κ (mod 27) | DRAFT derivation; VERIFIED (300 pairs, 0 violations) |
+| depth-3 closure on the plus half | A₂ + 27w₄⁺ ≥ 1.0016 for θ ≤ 0.95: fails | VERIFIED (numbers); mechanism (exact additive overlaps) INFERENCE |
+| θ = ½, all g ≠ ±1 | no L² density (E7g transfer) | DRAFT |
+| W+ | plus-half averaged transversality at depth ≥ 3 | **first named wall**; CONJ (numerics support) |
+| stretch | a.e. g gives a.c. for θ > θ₁ | CONJ, untouched |
+
+## 10. Literature
+
+- **SOURCED** (this session, via web fetch of the ar5iv HTML). P. Varjú, *Recent progress on Bernoulli convolutions*, arXiv:1608.04210. As read:
+  - Thm 2.6 (Solomyak): L² density for a.e. λ ∈ (½,1);
+  - §2.3: the transversality interval [½, 2^{−2/3}], "no more than a single zero" is essential, and the criterion P(|ΣX_jλ^j − ΣX′_jλ^j| < r) ≤ Cr ⇒ L² density, with Peres–Solomyak cited for details;
+  - Thm 4.10 (Shmerkin): the exceptional set has Hausdorff dimension 0;
+  - no λ > Σp² threshold is stated there.
+- **SOURCED** (this session, partial HTML). S. Baker, arXiv:1901.07875, Thm 2.1 as quoted: L² density for a.e. λ ∈ (1/l, α(𝓑_Γ)), where α is defined via double zeros g(λ) = g′(λ) = 0. The rest of the paper was not read.
+- **from memory / bibliographic only:**
+  - Solomyak, Ann. Math. 1995;
+  - Peres–Solomyak, Math. Res. Lett. 3 (1996) 231–239. The citation was confirmed by search; the text was not read.
+  - The biased Bernoulli threshold λ > p² + (1−p)² for a.e.-λ L² density.
+  - Shmerkin–Solomyak 2016. Project-SOURCED in gc_attack_C.md, not re-read this session.
+
+## 11. Next steps (no queue; one item at a time per workstream rules)
+
+1. Fresh-agent audit of DQ, T1, T2, CS and Theorem A, and a symbolic closed form of ρ₋(θ) (exact rational check of the root bracket [0.5039, 0.5040]).
+2. W+: write the second-order (z²) expansion of Ψ for exact-additive-overlap pairs on the class-1 cosets, and test whether the averaged collision mass of those pairs is O(3^{−m}).
+3. Depth-3 refinement on the minus half, to push θ\*₋ toward ½.
+4. Wall W+.

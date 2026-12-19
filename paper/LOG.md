@@ -2269,3 +2269,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Orders (7), item 1 LEAN: Tao's Lemma 1.12 (2026-12-19).** `ETao.syr_eq_lawK`: syr = word-sum law of Tao's series Σ 3^i (2⁻¹)^(a₀+…+a_i) in ZMod 3^n, for any weights. `ETaoLimit.tao_law_hasSum`: Geom(½) letters, all words, convergent; mass 1; `tao_L2_mass_tendsto`: 3^n Σ P(Syrac≡x)² → ∞. Standard axioms, leanchecker, audits clean. Caveat: no probability space in Lean; word sum = P(·) is a modelling step.
 - **PRIOR-ART CORRECTION (2026-12-19).** El Jaouhari's Lean repo (e4a195f, which we replayed 2026-12-18) already proves linear growth of collisionEnergy = (2/3)Q_n (`collisionEnergy_linear` + `atom_floor`) and no L² density (`model_not_memLp_two`), via Tao's mixing. Our headline is not new as a result; it is a mixing-free proof. Orders (7) items 2 and E9 are covered by that prior art. A direct axiom print is blocked: build artifacts deleted, disk 97%.
 - **Orders (7) item 4: E7g LEAN (2026-12-19).** `EGen.generic_unbounded` (compatible data, δ ≥ 0 with Σδ ≤ D, multiplicity, P ≥ 0, mass 1 ⇒ Q unbounded); headline re-derived as instance. Kernel: dropping multiplicity is false (U135: Q ≡ 3). Fresh audit: faithful. DRAFT: compatibility and summability are not needed (single-data recursion Q_{m+1} ≥ (A₂−c)Q_m + cK).
+- **Bet 2′ outline (2026-12-19, orders (7) item 3).** `paper/bet2prime_outline.md`, `e220_bet2p_collisions.py`.
+  - Theorem A (DRAFT, paper proof, unaudited): for Haar-a.e. g ≡ 2 mod 3, μ_{θ,g} has an L² density when ρ₋(θ) = A₂ + 9w₃⁻ < 1, i.e. θ > θ*₋ ≈ 0.50397. The loss against ½ is one Cauchy–Schwarz step.
+  - Transversality T1 (3 ∤ d: isometry) and T2 (3 | d: 1/3-similarity) are PROVED on paper.
+  - Localization to one residue class of g is necessary: averaged over all units, E Q_n ≥ n + 1.
+  - Wall W+: the g ≡ 1 half needs second-order transversality; the additive degeneration at g = 1 has exact overlaps.
+  - Numerics: exact averages over units mod 3⁹ match T1/T2; localized E Q_n is flat for θ > ½ and grows linearly at θ = ½.
+  - Next: fresh-agent audit of T1, T2 and Theorem A.
