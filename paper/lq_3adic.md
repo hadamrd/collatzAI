@@ -1592,3 +1592,13 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - The violators j = 366, 3036 (v = 1) and 5311 (v = 0) **share their first residues with large positive shells** (for example S₃..S₅ = +0.101, +0.034, +0.061 for 120, 366 and 3036, which agree up to sign mod 3^c), and then keep finding positive S_c in each deeper shell. For 5311 that is 9 consecutive positive shells, total +0.396 against 0.333.
   - INFERENCE: the sup over all j is a sup over 3-adic paths that greedily stay aligned with positive shell phases, and its value grows with depth. A fixed small j cannot follow such a path, because its residues are frozen (j mod 3^c = j for c > log₃ j), so its deep shells are evaluated at a tiny phase.
   - That reduces H_trunc to: **for fixed small j, Σ_{c ≥ log₃ j + O(1)} S_c(j) stays below R_{v+1}/2 minus the shallow-shell part.** Since S_c(j) ≈ (mass of shell c, which is R_c) × (average of cos(2πk′j/3^c) over the shell spectrum), this is a statement about the low-k′ angular profile of each conductor shell of μ in multiplicative coordinates. GAP: no proof.
+
+**Items 104 + 108: exact integer law (no gcds) and an exact certificate of H_trunc through m = 10 (VERIFIED exactly; `experiments/e143_exact_int.py`).**
+- **Method.** μ_n = N_n/D_n with D_n = D_{n−1}·2^T(2^T−1), T = 2·3^{n−1}. The backward recursion H[L] = 2^{T−1}(2^T−1)N_{n−1}[·] + H[L+1]/2 stays integral (H[L] is divisible by 2^{L+1}; asserted). The mass check ΣN_n = D_n is exact at every level.
+- **Validation.** The integer law equals the e138 Fraction law entry by entry at levels 1–6. The m = 7 and m = 9 margins agree with e138 and e142.
+- **Cost.** Levels ≤ 10 take 7 s, versus more than 2 CPU-h for Fractions at m = 10 (item 99). D₁₀ has 118 096 bits; peak memory 804 MB.
+- **Certificate (exact integer comparison, θ = ½).**
+  - m = 9, j ≤ 30: all margins positive, worst +0.037362929587 at j = 9.
+  - m = 10, j ≤ 12: all positive, worst +0.034194224420 at j = 9. Q₁₀ = 5.865789026498 (exact rational; float shown).
+  - With item 97 (m ≤ 9, j ≤ 30), **H_trunc (K_m(T_j) ≤ Q_{v₃(j)} for j ≤ m+1) is exactly certified for every m ≤ 10.** So the corrected implication of item 103/107 gives R_n ≤ 0.688 + 1/6 exactly for n ≤ 11. That is a finite statement; the bound for all n remains CONJECTURE.
+  - The binding state is j = 9 at every m ≥ 8, with margins 0.0202 (m = 8, item 97), 0.0374 (9) and 0.0342 (10). Item 94's float values to m = 17 stay ≥ 0.020.

@@ -2020,3 +2020,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CORRECTION: the all-j form also fails at θ = 0.52 (from m = 11). Clean at 0.45/0.48/0.55/0.6.
   - H_trunc exhaustively VERIFIED for m ≤ 14 (smallest violator 366 at ½). The v₀ sup looks saturating (INFERENCE).
   - Items 111–113 queued.
+- **Items 104 + 108.** Exact integer law (no gcds; 7 s to level 10). H_trunc exactly certified for every m ≤ 10 (m = 10: worst +0.034194 at j = 9).
