@@ -2246,3 +2246,33 @@ Findings (VERIFIED):
 - INFERENCE: the clean-regime excess is a *coherent sum over resolutions*, dominated by d ≈ 3–6, which is beyond the d = 2 range where the closed model is accurate.
 - INFERENCE (extrapolation): with per-d maxima ≈ 0.06·0.78^{d−4} for d ≥ 4, the clean-regime sum at ½ is about 0.24 + 0.11 ≈ 0.35. That gives a sup excess ≈ +0.1 over Q_v at large v, consistent with the δ ≈ 0.12–0.15 allowed by data (item 112).
 - SPECULATION: each fixed-d term eventually decays, at max(|ĝ_d|, ω₁) per level with |ĝ_d| → 1 as d grows. The undecayed terms are those with d ≳ log₉ v, so the sup excess might shrink slowly, like a small power of v. Untested; it would need v ≫ 10.
+
+#### Item 145 — the T₁ sector is exactly θ × the halved 2Z+1 sector (refined halving); items 144–145 reduce to 143 (e169)
+
+**Refined halving identity (PROVED; VERIFIED to ≤ 1.4e−8 at θ = ½, 0.6 and w = 6, 8, 10, the float32 stationarity floor).**
+
+  G^{T₁}_w(Y/2 mod 3^w, δ) = θ·G^{2Z+1}_w(Y, δ).
+
+- **Proof.** T₁(Y/2) = 2Y+1, so the second members coincide. By the tower identity, μ(z/2) = θμ(z) + p₁μ((z−1)/3)·1[z ≡ 1 (3)].
+- On the support of 2Z+1 pairs Y ≡ 2 (mod 3), because Y ≡ 1 forces 2Y+1 ≡ 0. So the extra term vanishes.
+- The top block maps t ↦ t/2 with a carry, which is a bijection.
+- LEAN: the integer cores `halve_t1` and `pair_support` (omega). This is the refined form of the operator-level halving of items 59 and 69.
+
+**Exact predecessor decomposition (PROVED; e169).** For a target ψ_T(Y) = m_T·Y + a_T:
+
+  G^T_w(2^{−b}(3W+1), δ) = Σ_{valid (b,b′)} p_b p_b′·G^{P}_{w−1}(W, 2^{b′}δ),  ψ_P(W) = 2^{b′−b}m_T·W + (2^{b′−b}m_T + 2^{b′}a_T − 1)/3.
+
+- The valid pairs are those where the constant is a 3-adic integer:
+  - for 2Z+1, b and b′ both odd: (1,1) loop, (3,1) → (W+1)/2, (1,3) → 8W+5, (3,3) → 2W+3, …
+  - for T₁, b even and b′ odd: the same predecessor states with b ↦ b+1, weight × θ. The e169 output sequences are identical term by term, as the halving identity requires.
+- **VERIFIED (θ = 0.6, L = 3, w = 9).** The eight heaviest predecessors reproduce the target's non-constant part with norm ratio 0.9966 and cos +0.9999.
+  - The loop or (2,1) term alone gives 1.0064 / +0.9972, i.e. ≈ 7.5% of the direction is missing.
+  - That is the non-constant inflow of item 138.
+- Item 145's criterion was "norm 1 ± 0.01 with the true predecessors": **CONFIRMED**.
+
+**Consequences.**
+- The three-sector model is really two sectors: identity and 2Z+1, with T₁ = θ·halved 2Z+1 at the same depth.
+- Item 144's "true T₁ fixes θ = 0.6" means "using the true 2Z+1 one level later fixes it". Map A was effectively h∘LOOP and dropped exactly one step of inflow.
+- So at both θ the **only** missing piece is the non-constant inflow into 2Z+1 from (W+1)/2, 8W+5, 2W+3, …
+- **Self-loops among these predecessors (PROVED).** For a b = b′ loop, a_T(3 − 2^b) = m_T − 1. Of the states above, only 2Z+1 (b = 1) and (Z+1)/2 (b = 2, relative weight θ²(1−θ²)) have self-loops; 8W+5 and 2W+3 do not.
+- Item 143 is now: close the inflow using the (Z+1)/2 loop and the loop-free links.

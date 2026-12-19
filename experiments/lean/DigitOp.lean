@@ -63,3 +63,9 @@ theorem t1_pred_parity : (List.range 20).all (fun b => (List.range 20).all (fun 
 theorem loop_2z1 (W W' Y Y' : Int) (h1 : 2*Y = 3*W + 1) (h2 : 2*Y' = 3*W' + 1) (h : W' = 2*W + 1) : Y' = 2*Y + 1 := by omega
 theorem link_2z1_t1 (W W' Y Y' : Int) (h1 : 4*Y = 3*W + 1) (h2 : 2*Y' = 3*W' + 1) (h : W' = 2*W + 1) : Y' = 4*Y + 1 := by omega
 theorem link_t1_id (Y Y' Z Z' : Int) (h1 : 2*Z = 3*Y + 1) (h2 : 8*Z' = 3*Y' + 1) (h : Y' = 4*Y + 1) : Z' = Z := by omega
+
+/-! item 145: refined halving.  If (Y, 2Y+1) is a 2Z+1 pair then (Y/2, 4(Y/2)+1) is a T₁ pair with the same second member;
+    on the support of 2Z+1 pairs (Y ≡ 2 mod 3, so 2Y+1 ≢ 0) the extra branch term of μ(z/2) = θμ(z) + p₁μ((z−1)/3)1[z≡1]
+    vanishes, giving G^{T₁}_w(Y/2, δ) = θ G^{2Z+1}_w(Y, δ) (VERIFIED to 1e-8, e169 check). Integer cores: -/
+theorem halve_t1 (Y Yh : Int) (h : 2*Yh = Y) : 4*Yh + 1 = 2*Y + 1 := by omega
+theorem pair_support (Y : Int) : (Y % 3 = 1 → (2*Y + 1) % 3 = 0) ∧ (Y % 3 = 2 → (2*Y + 1) % 3 = 2) := by omega
