@@ -156,6 +156,24 @@ Equivalently the minimum density loses less than a factor g(λ) ≈ 1 + 0.156(2�
 3. Aim first for a weak quantitative statement: min d_n ≥ n^{−A} at λ = 2, or δ(λ) ≤ c·(2−λ) with c < 0.156.
 4. Break attempts: search for 3-adic roots built digit by digit (greedy adversary) with a definite loss per level.
 
+**Side-branch status (item 195, 2026-12-19).**
+- The s_k/σ side branch (items 56–194) has reached **diminishing returns**.
+- Its best output is an INFERENCE, not a proof: for geometric weights, the identity-envelope and near-T₁ amplitudes decay per 3-adic digit at 1 − θ². That was pre-registered and held at 0.6 and 0.7. The decoupled envelope sum is ≈ 0.96 < 3/2 at ½.
+- Items 187–194 mostly falsified candidate mechanisms:
+  - the loop share, which breaks for p₂-dominant weights;
+  - the unwinding (only ≈ 72% loop);
+  - walk mixing;
+  - the max of the translation shells, which is stationary at u → ±1/4.
+- A proof of its GAP (i), a uniform-in-c bound E(d) ≤ C(1 − θ² + ε)^d, would need a cancellation estimate on the overlap between the walk weights and the shell profile. Nothing in hand points to one.
+- Even if proved, it would give sup s_k < ∞ at θ = ½ (upper tail only), and **it would not advance (MIN), KL-conj or G**.
+
+**Open (MIN)-path items, in this file and in LOG:**
+- (a) Exp 32's (EQ) imbalance η_g is unresolved beyond level 12. It needs an evaluator with depth > 40; it is compatible with η ≈ 1.3/n.
+- (b) Step 3 of the plan above: a weak quantitative floor, min d_n ≥ n^{−A} at λ = 2. Exp 41 measures exponents 0.18–0.70 but nothing is proved.
+- (c) Steps 1–2: the recursion of the minimiser, and the multi-scale sibling-protection inequality.
+- (d) The El Jaouhari audit is done: leanchecker passed 390/390 and a replication report was drafted, not sent. Using its q = ½ floor claim on the (MIN) side is blocked on the user's go-ahead for any contact.
+- Redirecting the queue to (MIN) is the user's call; it was asked on 2026-12-19.
+
 ## 5b. Parked: work plan for (H) (side branch, L² only)
 
 **Progress (2026-11-30).**
