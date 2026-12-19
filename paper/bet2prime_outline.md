@@ -245,6 +245,19 @@ It suffices to prove:
 
 > **Lemma D (CONJ).** For every θ > ½, the coset average E_B f_r(B) = 3^{−(r−2)} Σ_B f_r(B) tends to 0 as r → ∞.
 
+**Weaker sufficient form (orders (9) item 1, PROVED given A_r).**
+
+> **Lemma D′ (CONJ).** For each θ > ½, Haar(NC_r) → 0, where NC_r is the union of the non-closing depth-r cosets (A₂ + f_r(B) ≥ 1).
+
+*Lemma D′ ⇒ a.e. theorem.*
+- Let Bad = {g ≡ 2 (3): μ_g has no L² density}.
+- For every closing coset B, at any depth, Bad ∩ B is null (A_r + L1).
+- There are countably many cosets, so N₀ := ⋃_{B closing}(Bad ∩ B) is null.
+- At each depth r, every g lies in exactly one coset, which either closes or is part of NC_r. Hence Bad \ N₀ ⊂ ⋂_r NC_r, and Haar(Bad) ≤ inf_r Haar(NC_r) = 0.
+- No nesting of cosets is needed. ∎
+
+*Lemma D ⇒ Lemma D′* by Markov: Haar(NC_r)/Haar(half) = P_B(f_r ≥ 1 − A₂) ≤ E_B f_r/(1 − A₂). D′ is weaker, since it tolerates a few cosets with large f.
+
 By Fatou, Lemma D gives liminf_r f_r = 0 a.e. Together with θ < ½ ⇒ A₂ > 1 ⇒ Q_n → ∞ for every g, Lemma D would give the target: **for a.e. g ≡ 2 mod 3, L² density ⟺ θ > ½**. The exact point θ = ½ needs the DRAFT E7g transfer.
 
 **Numerics** (VERIFIED, `experiments/e222_thmA_depth.py`, letters ≤ 10). The truncation undercounts slightly: at r = 4, letters ≤ 14 give a 2.5% larger mean.
@@ -259,6 +272,37 @@ By Fatou, Lemma D gives liminf_r f_r = 0 a.e. Together with θ < ½ ⇒ A₂ > 1
 - The maximum sits on the coset shrinking to g = −1. There Y = Σ 3^i(±1) is singular, so no uniform version can reach ½. The a.e. version does not need one.
 - At θ = 0.501 (1 − A₂ = 0.0027), the share of cosets with A₂ + f_r < 1 is 0%, 0%, 55.6%, 92.6% for r = 2..5. At θ = 0.505 it is 100% from r = 2.
 - Not yet a theorem: a positive-measure result below 0.50397 would need a rigorous bound on the letter truncation.
+
+**Torsion lemma at g = −1 (PROVED; orders (9) item 2).** Let s := v₃(g+1) ≥ 1, i.e. h = g⁻¹ ≡ −1 (mod 3^s).
+- For n ≤ s, Y mod 3^n = Σ_{i<n} 3^i ε_i, with ε_i = (−1)^{A_i}.
+- The map ε ↦ Σ 3^i ε_i is injective on {±1}^n mod 3^n: the first differing digit contributes ±2·3^i.
+- ε is a Markov chain that flips with probability π = P(letter odd) = 1/(1+θ).
+- Hence **Q_n(g) = (3ρ₀)^n for n ≤ s**, with ρ₀ = π² + (1−π)². At θ = ½ this is (5/3)^n.
+
+Since 3ρ₀ ≥ 3/2 > 1, every μ_g in the shell v(g+1) = s has ‖f_g‖₂² ≥ (3ρ₀)^s. The density exists there, but its norm is unbounded as g → −1. That is why no bound uniform in the coset can reach ½. The shell has relative Haar mass 2·3^{−s}, so the average Σ_s 3^{−s}(3ρ₀)^s = Σ ρ₀^s stays finite, consistent with Theorem A.
+
+**Certified closing depths (orders (9) items 2 and 4; `experiments/e224_closing_depth.py`).**
+
+Method:
+- Signatures are log-free: (Y_w(g₀), D_w) mod 3^r, propagated by an exact letter recursion over 3^{2(r−1)} states.
+- It reproduces e222 exactly: 0.009841, 0.004979, 0.002294.
+- Letters ≤ 30, with the rigorous tail bound f ≤ f^T + 3^r E(2M^T + E), where E = 1 − (1−θ^30)^r ≈ 7·10⁻⁹.
+- "Certified" means certified given Theorem A_r (i.e. given DQ_r) and float64 rounding.
+
+Closing depth of each depth-7 coset (g mod 3⁶), tabulated by s = v₃(g+1):
+
+| θ = 0.501 (1 − A₂ = 0.00266) | s = 1 | 2 | 3 | 4 | 5 | ≥ 6 |
+|---|---|---|---|---|---|---|
+| # cosets | 162 | 54 | 18 | 6 | 2 | 1 |
+| closing depth | 4 (135), 5 (27) | 5 | 5 (9), 6 (9) | 6 | 7 | **certified fail** at depth 7 |
+
+- At θ = 0.51 and 0.52 every coset closes at depth 2. Theorem A already covers these, so they say nothing about C(θ).
+- **The prediction holds at θ = 0.501.**
+  - The closing depth grows with s, roughly s + 2 to s + 3.
+  - The only non-closing coset at depth 7 is the one containing −1.
+  - No non-closing coset appears far from −1.
+- Mean f_r at θ = 0.501, r = 2..7: 0.0102, 0.0052, 0.0024, 0.0011, 0.00044, 0.00020. The ratio is about 0.45 per level.
+- **Consequence (certified given A_r).** At θ = 0.501, which is below θ\*₋ = 0.50397, a.e. g in a set of relative Haar measure 242/243 of the minus half has an L² density. This is the first result below the Theorem A threshold, but it is only positive-measure, not a.e.
 
 **Mechanism for D (INFERENCE, partly DRAFT).**
 - *Nesting.* If an (r+1)-pair is charged on a child coset B′ ⊂ B, then its r-truncation is charged on B.

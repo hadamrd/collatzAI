@@ -1,6 +1,11 @@
 # Lean plan for Theorem A (Bet 2′, orders (8) item 2, 2026-12-19)
 
-Status: PLAN. No Lean is written yet. This plan was started after the 1a audit came back clean (2026-12-19).
+Status (2026-12-19, orders (9) item 5): **A2–A5 are LEAN** in `experiments/lean/BetT1.lean`.
+- Theorems: `pow_sub_pow_eq`, `Sg_mod3`, `D_sub_D`, `Uq_mod3`, `T1_factor`, `T1_root_unique`, `T1_card_le_one`, `Z_parity`.
+- Standard axioms only; leanchecker replay passed; peak 3.5 GB.
+- Audit so far: e225 exact Python (471 T1 pairs, BAD = 0, every pair has exactly one root; wrong variants W1 and W2 fail), plus kernel `decide` instances in BetT1Audit.lean (d = 4: one root at level 4; wrong variant d = 6: three roots at level 3).
+- The fresh-agent statement audit is still pending.
+- Side fact (e225): T1 also holds on the plus half h ≡ 1, with no parity condition, since U ≡ a − b (mod 3).
 
 ## Prior-art grep (standing rule, 2026-12-19)
 

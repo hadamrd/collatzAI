@@ -2285,3 +2285,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Numerics (e222): at θ = ½, E_B f_r = 0.0098, 0.0050, 0.0023, 0.0011 for r = 2..5, a ratio of about 0.47 per level. At θ = 0.501, depth-5 cosets close on 92.6% of g.
     - The uniform one-step bound λ₁ = A₂(1+θ⁶)/(1−θ⁶) only works for θ > 0.51365. The next attack is a k-step window.
   - 2: Lean plan in `bet2prime_lean_plan.md`. Prior-art grep of El Jaouhari's repo and Pratiher: none. Key simplification: T1 in g-coordinates needs no p-adic log (h^A − h′^A = (h−h′)S_A, S_A ≡ A(−1)^{A−1} mod 3).
+- 2026-12-19, orders (9).
+  - Item 1: Lemma D′ (Haar(NC_r) → 0) implies the a.e. theorem. PROVED given A_r: the bad set lies in ⋂_r NC_r up to a null set; no nesting is needed.
+  - Items 2 and 4, certified closing depths (e224, log-free signatures, letters ≤ 30 with a rigorous tail bound).
+    - At θ = 0.501 the closing depth grows with s = v₃(g+1): s = 1 → 4–5, s = 2 → 5, s = 3 → 5–6, s = 4 → 6, s = 5 → 7.
+    - The only depth-7 coset that fails is the one containing −1. The director's torsion-localization prediction holds.
+    - Certified given A_r: at θ = 0.501 (< 0.50397), a.e. g on 242/243 of the minus half has an L² density.
+    - Torsion lemma PROVED and VERIFIED (e226): Q_n(g) = (3ρ₀)^n for n ≤ v₃(g+1).
+  - Item 5: BetT1.lean is LEAN (T1 isometry, at most one root mod 3^k, Z parity): standard axioms, leanchecker passed, e225 + decide instances. Prior-art grep: none. Fresh-agent audit pending.
