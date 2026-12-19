@@ -24,9 +24,9 @@ Nothing here is LEAN, and nothing here is a statement about Collatz. g = 2 is on
    - The first named wall is **W+**: second-order (double-zero) transversality on the g ≡ 1 half. The g → 1 limit is the additive IFS y ↦ a + 3y, whose exact overlaps (e.g. 1 + 3·2 = 4 + 3·1) make the first-order g-derivative vanish at every depth.
 3. **Localization is necessary (PROVED).** Averaged over all units, E_g Q_n ≥ n + 1 for every θ. Near g = 1 the support of μ_g shrinks to a ball of radius 3^{−v(g−1)}. On the g ≡ 2 half no localization is needed.
 4. **Numerics (VERIFIED, exact averages over all units g mod 3^9).**
-   - On G₁ and G₂ (and on the minus half), the localized averages E_{G_K} R_n settle by n ≈ 4–5 to 4–6 digits.
+   - On G₁ and G₂ (and on the minus half), the localized averages E_{G_K} R_n settle by n ≈ 4–5 to 4–6 digits for θ ≥ 0.6. At θ ≤ 0.55 they still drift (audit: E_{G₁}R goes 0.59235 → 0.59436 at θ = ½).
    - On G₃ they still creep up at θ ≤ 0.55, by about 1% per level at n = 9, because of class C(+,3).
-   - So E_{G_K} Q_n converges for θ ∈ {0.55, 0.6, 0.7, 0.8} and grows linearly at θ = ½ (slope ≈ 0.594 on G₁).
+   - Numerical evidence only (n ≤ 9 cannot verify convergence): E_{G_K} Q_n looks bounded for θ ∈ {0.55, 0.6, 0.7, 0.8} and grows linearly at θ = ½ (slope ≈ 0.594 on G₁). On G₃ at θ = 0.55, R is still rising (1.4164 → 1.4238).
    - The averages over all units grow without bound (§8).
 
 ## 1. Setting and target
@@ -204,6 +204,72 @@ From DQ: **(Ψ(z) − Ψ(z′))/(z − z′) ≡ d − 3(u₁ε^{u₁} − v₁�
 2. The decomposition must treat the fold letters a ≡ b mod L as genuine a ≠ b pairs. It does, because the proof uses infinite letters.
 3. The DQ congruences are used for *all* z ≠ z′ in 3Z₃, not only nearby ones. That is the point that makes T1 and T2 global.
 
+**Audit (orders (8) 1a, 2026-12-19).** A fresh adversarial agent found no error in E, DQ, T1, T2, Z, CS, the recursion, or the monotone/Fatou step. It used an independent script, sharing no code with e220.
+- T1/T2/Z collision counts: brute force at m = 6, zero violations.
+- Recursion: holds with the true E₋Q_n at every m = 2..6.
+- θ\*₋ = 0.503973: reproduced by independent bisection.
+- Corrections it found were cosmetic or labelling only (§0 item 4, §6.3, §8); they are fixed in place.
+
+## 5b. Depth r: Theorem A_r per coset, and the sharp theorem reduced to one decay lemma (orders (8) 1c, 2026-12-19)
+
+**Status.** Theorem A_r: PROVED (paper, DRAFT level: the DQ_r sketch below needs a written proof); its key classification is VERIFIED by brute force. Reduction: PROVED, given A_r. Lemma D: **CONJ**, with VERIFIED numerics. The gap 0.50397 → ½ is **not** closed. What remains is exactly one lemma.
+
+**Setup.**
+- Fix r ≥ 2. A depth-r coset is B = {g ≡ g₀ mod 3^{r−1}} inside the minus half. There are 3^{r−2} of them; for r = 2, B is the whole half. Put z₀ = log(−g₀).
+- For an r-block w = (a, u₁, …, u_{r−1}), let ℓ_w(z) = −az + log W_u(z), where W_u = 1 + 3Y_u is built from the r−1 letters.
+- The signature of w on B is σ_B(w) = (a mod 2, ℓ_w(z₀) mod 3^r, q_w mod 3^r). Here q_w = (ℓ_w(z₁) − ℓ_w(z₀))/3^{r−1} and z₁ = z₀ + log(1+3^{r−1}); this differs from the true difference quotient by a fixed unit.
+
+**Lemma DQ_r** (DRAFT sketch). Take full words extending r-blocks w, w′, and z, z′ ∈ B. Then:
+- (Ψ(z) − Ψ(z′))/(z − z′) ≡ unit·(q_w − q_{w′}) (mod 3^r);
+- Ψ(z) ≡ ℓ_w(z) − ℓ_{w′}(z) (mod 3^r).
+
+Why: (e^h − 1)/h ≡ 1 (mod 3^{r−1}) when v(h) ≥ r−1; the log W term carries a factor 3; letters beyond the block enter only at 3^r. Every pair with a ≠ b, a ≡ b (mod 2) then falls into one of three cases. (Pairs with a ≢ b mod 2 never collide.)
+- (i) k := v(q_w − q_{w′}) < r. Then Ψ is a 3^{−k}-similarity on B, and at most 3^k residues g mod 3^m in B collide at level m. The contribution to E_B R_m is bounded in m.
+- (ii) q ≡ 0 but ℓ_w(z₀) ≢ ℓ_{w′}(z₀) (mod 3^r). No collision at any level ≥ r.
+- (iii) Both congruent: the pair is **charged**. Cauchy–Schwarz on r-blocks gives 3^m⟨ν_w, ν_{w′}⟩ ≤ 3^r Q_{m−r}(g), pointwise in g.
+
+VERIFIED (`experiments/e223_depthr_classify_check.py`):
+- r = 3, m = 7: 2398 random biased pairs, including 199 charged; r = 4, m = 8: 245 pairs. BAD = 0 in both.
+- (i) is sharp: the wrong variant "≤ 3^{k−1}" is violated by 426 pairs.
+- (ii)/(iii): "collides at level min(m, 2r−1)" is constant on B in every tested case.
+
+**Theorem A_r.** Let w_r(B) be the weight of charged pairs, and f_r(B) := 3^r w_r(B). For m ≥ r,
+
+  E_B Q_m ≤ A₂ E_B Q_{m−1} + f_r(B) E_B Q_{m−r} + c_B.
+
+All three terms live on **the same coset B**: L2 is exact per g, and CS holds pointwise. So if A₂ + f_r(B) < 1, then sup_m E_B Q_m < ∞, and by L1 a.e. g ∈ B has an L² density. For r = 2 this is Theorem A; e222 reproduces f₂ = 9w₃⁻ = 0.010084.
+
+**Reduction (PROVED, given A_r).** Let θ > ½. Suppose that for a.e. g, liminf_r f_r(B_r(g)) < 1 − A₂(θ). Then a.e. g ≡ 2 (mod 3) has an L² density, because each such g lies in a good coset, and there are countably many cosets.
+
+It suffices to prove:
+
+> **Lemma D (CONJ).** For every θ > ½, the coset average E_B f_r(B) = 3^{−(r−2)} Σ_B f_r(B) tends to 0 as r → ∞.
+
+By Fatou, Lemma D gives liminf_r f_r = 0 a.e. Together with θ < ½ ⇒ A₂ > 1 ⇒ Q_n → ∞ for every g, Lemma D would give the target: **for a.e. g ≡ 2 mod 3, L² density ⟺ θ > ½**. The exact point θ = ½ needs the DRAFT E7g transfer.
+
+**Numerics** (VERIFIED, `experiments/e222_thmA_depth.py`, letters ≤ 10). The truncation undercounts slightly: at r = 4, letters ≤ 14 give a 2.5% larger mean.
+
+| θ = ½ | r = 2 | 3 | 4 | 5 |
+|---|---|---|---|---|
+| mean_B f_r | 0.00984 | 0.00498 | 0.00229 | 0.00107 |
+| ratio | — | 0.506 | 0.461 | 0.467 |
+| max_B f_r (coset g ≡ −1) | 0.00984 | 0.00713 | 0.00574 | 0.00482 |
+
+- The mean decays geometrically, at about 0.47 per level.
+- The maximum sits on the coset shrinking to g = −1. There Y = Σ 3^i(±1) is singular, so no uniform version can reach ½. The a.e. version does not need one.
+- At θ = 0.501 (1 − A₂ = 0.0027), the share of cosets with A₂ + f_r < 1 is 0%, 0%, 55.6%, 92.6% for r = 2..5. At θ = 0.505 it is 100% from r = 2.
+- Not yet a theorem: a positive-measure result below 0.50397 would need a rigorous bound on the letter truncation.
+
+**Mechanism for D (INFERENCE, partly DRAFT).**
+- *Nesting.* If an (r+1)-pair is charged on a child coset B′ ⊂ B, then its r-truncation is charged on B.
+- *Two conditions per level.* The new letters x, y, appended after partial sums T and S, enter only at digit r. They must satisfy:
+  - D1: c₁ + (−1)^{T+x} − (−1)^{S+y} ≡ 0;
+  - D2: c₂ + [−(T+x)(−1)^{T+x} + (S+y)(−1)^{S+y}] ≡ 0 (mod 3).
+  This is one parity condition and one mod-3 condition. Heuristically it costs 1/6, so the ratio is 3/6 = ½; the observed ratios are 0.46–0.51.
+- *The uniform one-step bound fails.* The worst state (T ≡ S mod 6, c₁ = c₂ = 0) passes with probability Σ_j q_j², where q_j = P(x ≡ j mod 6). This gives E f_{r+1} ≤ λ₁ E f_r with λ₁ = A₂(1+θ⁶)/(1−θ⁶), checked exactly by enumerating all states. λ₁ < 1 only for θ > 0.51365, which is worse than Theorem A.
+  - The excess over A₂ comes from letters x ≠ y with x ≡ y (mod 6). Their difference shows up only at digit r + 1 + v((x−y)/6) + …, where it meets a coset digit.
+  - **Attack line:** a k-step window with letters taken mod 2·3^k should give λ_k → A₂ < 1 for every θ > ½. That would prove D.
+
 ## 6. The plus half (g ≡ 1 mod 3): barrier, DRAFT depth 3, wall
 
 ### 6.1 B+ (barrier, PROVED)
@@ -244,13 +310,13 @@ Deeper classes C(+,k), k ≥ 2, need their own expansion. Their low digits are g
 ### 6.3 Wall W+ (first named wall of Bet 2′)
 
 **Mechanism (INFERENCE, consistent with the r = 2, 3 numbers).** At g → 1 the family degenerates to the *additive* IFS y ↦ a + 3y. In the z-expansion F ≈ z·D, with D ∝ Σ_l 3^{l−1}(a^u_l − a^v_l).
-- The additive IFS has **exact overlaps**. Example: (1,2,…) and (4,1,…), since 1 + 3·2 = 4 + 3·1. Another: (1,6) and (2,3).
+- The additive IFS has **exact overlaps**. Example: (1,2,…) and (4,1,…), since 1 + 3·2 = 4 + 3·1. Others: (1,6)/(4,5) and (2,3)/(5,2). (Audit 2026-12-19: the earlier example (1,6)/(2,3) was wrong under the convention a₁ + 3a₂.)
 - For a pair with D = 0 in Z, the first-order coset quotient vanishes **at every depth r**. So the CS-bounded weight 3^r w_{r+1}⁺ never falls below the weight of these exact additive coincidences, and every depth-r closure of this kind fails, as at r = 2 (proved, B+) and r = 3 (numerics).
 - On the minus half the sign ε^{S} breaks these coincidences. That is why 9w₃⁻ is tiny there (0.010 at θ = ½).
 
 **Wall W+.** A **second-order transversality** in g on the plus half is needed: control of Ψ ≈ z²·M₂ + … (M₂ = Σ3^i((S^u)² − (S^v)²)) for pairs whose additive first difference vanishes. This is a "double zero at g = 1" problem, the 3-adic analogue of the double-zero condition defining Solomyak's transversality constant α(𝓑_Γ) (SOURCED via Baker, Thm 2.1).
 - Equivalently, some genuinely averaged input beyond CS is needed for those pairs, in the spirit of Peres–Solomyak, where the λ-integral is used for every pair.
-- **CONJ** (supported by the numerics): sup_m E_{C(+,1)} R_m < ∞ for every θ > ½. Exact class averages: 0.7187 at θ = ½, 0.923 at 0.55, 1.142 at 0.6, 1.6045 at 0.7, 2.0787 at 0.8, flat to 4 digits for n = 5..9.
+- **CONJ** (supported by the numerics): sup_m E_{C(+,1)} R_m < ∞ for every θ > ½. Exact class averages: 0.7187 at θ = ½, 0.923 at 0.55, 1.142 at 0.6, 1.6045 at 0.7, 2.0787 at 0.8. Flat to 4 digits for n = 5..9 only at θ ≥ 0.7; at θ = ½ it goes 0.7146 → 0.7187 and at 0.55 0.9205 → 0.9231 (audit correction).
 
 ## 7. Z₃ against R: what is easier, what is harder
 
@@ -298,7 +364,7 @@ Deeper classes C(+,k), k ≥ 2, need their own expansion. Their low digits are g
 - The sample never hits g ≡ 1 mod 3^n, so its E_all columns miss the T1 mass that sits there. That is expected.
 
 **Verdict (VERIFIED, n ≤ 9 exact, n ≤ 11 MC).** As (T_G) predicts:
-- the localized averages are **bounded in n for every θ > ½ tested**, with R flat to 4–6 digits from n ≈ 5;
+- the localized averages look **bounded in n for every θ > ½ tested** (numerical evidence, not VERIFIED convergence), with R flat to 4–6 digits from n ≈ 5 for θ ≥ 0.6 and still drifting slowly at θ ≤ 0.55;
 - at θ = ½ they **grow linearly**.
 
 The unlocalized averages grow, as L3 says they must.
@@ -322,7 +388,11 @@ The unlocalized averages grow, as L3 says they must.
 | T2 | 3 \| d, σ ≢ 0: 1/3-similarity; collision measure 3^{−(m−2)} or 0 | PROVED; VERIFIED (exact) |
 | Z | minus-half non-colliding types | PROVED; VERIFIED |
 | CS | R^{T3} ≤ 9w₃Q_{m−2} | PROVED; VERIFIED |
-| **Thm A** | ρ₋(θ) < 1 (θ > 0.50397) ⇒ a.e. g ≡ 2 (3) has an L² density, E‖f_g‖² ≤ B(θ) | **PROVED (paper, unaudited)**; the threshold is a numerical root |
+| **Thm A** | ρ₋(θ) < 1 (θ > 0.50397) ⇒ a.e. g ≡ 2 (3) has an L² density, E‖f_g‖² ≤ B(θ) | **PROVED (paper)**; fresh adversarial audit 2026-12-19 found no error (independent script, T1/T2/Z brute force at m = 6, recursion checked m = 2..6). The threshold is a numerical root; monotonicity of ρ₋ only on a grid |
+| DQ_r | depth-r classification on cosets mod 3^{r−1} (similarity / never / charged) | DRAFT sketch; VERIFIED (e223: r = 3, 4; 0 BAD; wrong variant fails 426×) |
+| Thm A_r | per coset: E_B Q_m ≤ A₂E_BQ_{m−1} + f_r(B)E_BQ_{m−r} + c_B; A₂ + f_r(B) < 1 ⇒ L² a.e. on B | PROVED (paper, given DQ_r) |
+| Reduction | Lemma D ⇒ for a.e. g ≡ 2 (3), L² density for every θ > ½ | PROVED (given A_r) |
+| **Lemma D** | coset average E_B f_r → 0 for θ > ½ | **CONJ**; VERIFIED r ≤ 5 (ratio ≈ 0.47/level at θ = ½); the uniform one-step bound gives θ > 0.51365 only |
 | B+ | depth-2 closure impossible on the plus half: A₂ + 9w₃⁺ ≥ 1 | PROVED |
 | T3+ | class-1 cosets: quotient ≡ κ (mod 27) | DRAFT derivation; VERIFIED (300 pairs, 0 violations) |
 | depth-3 closure on the plus half | A₂ + 27w₄⁺ ≥ 1.0016 for θ ≤ 0.95: fails | VERIFIED (numbers); mechanism (exact additive overlaps) INFERENCE |
@@ -346,7 +416,8 @@ The unlocalized averages grow, as L3 says they must.
 
 ## 11. Next steps (no queue; one item at a time per workstream rules)
 
-1. Fresh-agent audit of DQ, T1, T2, CS and Theorem A, and a symbolic closed form of ρ₋(θ) (exact rational check of the root bracket [0.5039, 0.5040]).
+0. (2026-12-19) Prove Lemma D (§5b): a k-step window, letters mod 2·3^k, aiming at λ_k → A₂. This is the only step left for the sharp minus-half theorem.
+1. ~~Fresh-agent audit of DQ, T1, T2, CS and Theorem A~~: done 2026-12-19, clean. Still open: a symbolic closed form of ρ₋(θ), with an exact rational check of the root bracket [0.5039, 0.5040].
 2. W+: write the second-order (z²) expansion of Ψ for exact-additive-overlap pairs on the class-1 cosets, and test whether the averaged collision mass of those pairs is O(3^{−m}).
-3. Depth-3 refinement on the minus half, to push θ\*₋ toward ½.
+3. ~~Depth-3 refinement on the minus half~~: done for every depth r (§5b). Uniform in the coset it gives only θ\*_5 ≈ 0.503; per coset it reduces the sharp result to Lemma D.
 4. Wall W+.

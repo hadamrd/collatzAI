@@ -2276,3 +2276,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Wall W+: the g ≡ 1 half needs second-order transversality; the additive degeneration at g = 1 has exact overlaps.
   - Numerics: exact averages over units mod 3⁹ match T1/T2; localized E Q_n is flat for θ > ½ and grows linearly at θ = ½.
   - Next: fresh-agent audit of T1, T2 and Theorem A.
+- 2026-12-19, orders (8) items 1a, 1b, 1c and 2 (Bet 2′, Theorem A).
+  - 1a: a fresh adversarial audit of T1, T2, Z, CS and Theorem A came back **clean**. It used an independent script: T1/T2/Z brute force at m = 6, the recursion checked at m = 2..6, θ\*₋ = 0.503973 reproduced. The only errors were cosmetic or labelling (two overstated "converges"/"flat to 4 digits" claims, a wrong overlap example); all are fixed in bet2prime_outline.md.
+  - 1b: prior-art search (`bet2prime_prior_art.md`). No p-adic transversality or a.e.-multiplier result was found. The closest is El Jaouhari's Zenodo note: Tao's law (g = 2, θ = ½) is in L^q exactly for q < 2. That is one point, consistent with ½ being the L² threshold.
+  - 1c: the gap is **not closed**; it is reduced to one conjecture (Lemma D).
+    - Depth-r Theorem A_r per coset mod 3^{r−1}. PROVED on paper, given the DQ_r classification, which is VERIFIED by brute force (e223, 0 BAD, wrong variant fails).
+    - Lemma D (CONJ): the coset-average Cauchy–Schwarz loss E_B f_r → 0. Lemma D implies L² for a.e. g ≡ 2 (3) for every θ > ½.
+    - Numerics (e222): at θ = ½, E_B f_r = 0.0098, 0.0050, 0.0023, 0.0011 for r = 2..5, a ratio of about 0.47 per level. At θ = 0.501, depth-5 cosets close on 92.6% of g.
+    - The uniform one-step bound λ₁ = A₂(1+θ⁶)/(1−θ⁶) only works for θ > 0.51365. The next attack is a k-step window.
+  - 2: Lean plan in `bet2prime_lean_plan.md`. Prior-art grep of El Jaouhari's repo and Pratiher: none. Key simplification: T1 in g-coordinates needs no p-adic log (h^A − h′^A = (h−h′)S_A, S_A ≡ A(−1)^{A−1} mod 3).

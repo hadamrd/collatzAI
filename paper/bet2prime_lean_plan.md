@@ -1,0 +1,63 @@
+# Lean plan for Theorem A (Bet 2′, orders (8) item 2, 2026-12-19)
+
+Status: PLAN. No Lean is written yet. This plan was started after the 1a audit came back clean (2026-12-19).
+
+## Prior-art grep (standing rule, 2026-12-19)
+
+- **El Jaouhari's repo** (`sources/eljaouhari_audit/repo`, 392 .lean files, `conditioned-residue-laws` skipped). Grepped for transvers*, isometr*, Haar, averag*, ae_, generic, multiplier, θ/theta, geometric/biased weights, and `(g : ZMod|PadicInt)`.
+  - **None.** The "isometry" hits are an L¹ lift isometry for Tao's law (Section6/UniformLift).
+  - The `(g : …)` hits are test functions, not multipliers.
+  - Every law there is Tao's (multiplier 2, θ = ½). Nothing averages over the multiplier, and no other weights appear.
+- **Pratiher** (arXiv:1608.03600, per our notes): c_n for Tao's law only. **None.**
+- **Literature** (`paper/bet2prime_prior_art.md`): no p-adic transversality or a.e.-parameter result was found.
+
+## Design choices
+
+1. **Finite level throughout.** Y_w(g) mod 3^n depends only on g mod 3^n. So the average E_g Q_n over units g ≡ 2 (mod 3) in ZMod(3^n) is a finite average, the same style as the E-chain.
+2. **g-coordinates, no p-adic log.** Put h = g⁻¹ (h ≡ −1 mod 3 on the minus half) and Y_w = Σ_{i<n} 3^i h^{A_i}, where A_i = a + u₁ + … + u_i.
+   - The key identity is h^A − h′^A = (h − h′)·S_A(h, h′), with S_A ≡ A(−1)^{A−1} (mod 3).
+   - This replaces the exp/log difference quotients (DQ) by polynomial congruences.
+   - T1 then needs only mod 3. T2 needs mod 9: the next term of S_A plus the i = 1 term.
+3. **Generic weights.** Letters run over 1..L with arbitrary weights P (Σ P = 1, P ≥ 0), as in ETao/EGen.
+   - Theorem A then holds for any P with ρ(P) := 3ΣP² + 9w₃(P) < 1, where w₃(P) is the T3 weight.
+   - Geometric weights become a corollary with no fold issue, since the letters are genuine.
+4. **The measure-theoretic a.e. step is a separate file**, or is parked. The headline Lean target is the finite averaged bound.
+
+## Lemma chain
+
+| # | name (file) | statement (finite) | difficulty |
+|---|---|---|---|
+| A0 | `Yg`, `lawg`, `Qg` (BetDefs) | Law of Y_w(h) mod 3^n over words in (Fin L)^n with weights ∏P. Q_n(h) = 3^n Σ_x law². | defs; reuse ETao's `ser`/`lawK` with 2⁻¹ replaced by a general unit h |
+| A1 | `Qg_step` (BetExp) | Q_{n+1}(h) = 3ΣP²·Q_n(h) + R_{n+1}(h), where R is the sum over first-letter pairs a ≠ b of 3^{n+1}·#collisions·weights | port E4g/EQexp to multiplier h; check whether EQexp used anything specific to 2 |
+| A2 | `geom_sub` (BetT1) | h^A − h′^A = (h − h′)·S_A, and S_A ≡ A·(−1)^{A−1} (mod 3) when h ≡ h′ ≡ −1 (mod 3) | easy (Finset geometric sum) |
+| A3 | `T1_isometry` (BetT1) | If a ≡ b (mod 2) and 3 ∤ (b − a), then for h ≡ h′ ≡ −1 (mod 3): D(h) − D(h′) = (h − h′)·unit in ZMod(3^n) | medium |
+| A4 | `T1_count` (BetT1) | Under A3: #{h ∈ ZMod(3^n), h ≡ 2 (mod 3), D(h) = 0} ≤ 1 | easy from A3 (injectivity) |
+| A5 | `Z_parity` (BetT1) | a ≢ b (mod 2) ⇒ D(h) ≢ 0 (mod 3) | easy |
+| A6 | `T2_*` (BetT2) | 3 ∣ d with σ ≢ 0 (mod 3): D(h) − D(h′) = 3(h − h′)·unit, so #zeros ≤ 3; Z-type 6 ∣ d with u₁ ≢ v₁ (mod 2) gives no zeros | medium–hard (mod-9 bookkeeping; σ in g-coordinates must be rederived and checked against e220 classes) |
+| A7 | `block_CS` (BetCS) | 3^m⟨ν_w, ν_{w′}⟩ ≤ 9·Q_{m−2}(h) for 2-blocks | medium; reuse ball_cauchy_schwarz (E6g) |
+| A8 | `avg_recursion` (BetThmA) | x_m ≤ A₂x_{m−1} + 9w₃x_{m−2} + c, where x_m = average of Q_m over h ≡ 2 (mod 3) in ZMod(3^m) | medium. Needs E_{h mod 3^m} Q_{m−1}(h) = x_{m−1}: an average over a finer modulus of a coarser function |
+| A9 | `thmA_finite` (BetThmA) | ρ < 1 ⇒ ∀m, x_m ≤ B | easy (two-term linear recurrence) |
+| A10 | `thmA_geom` (BetThmA) | geometric weights truncated at L: explicit ρ(θ, L), and the bound for θ ≥ 0.6 by norm_num at fixed rationals | optional; norm_num on rationals |
+| A11 | (parked) a.e. step | Haar on Z₃ˣ, Q_n(g) monotone in n, Fatou ⇒ L² density for a.e. g | heavy Mathlib measure theory; separate later decision |
+
+## Audit plan (Standard of truth, per lemma)
+
+- **Exact Python check.** Fractions values of x_m for small L and n, and a brute-force count of T1 zeros (one per pair) and T2 zeros (≤ 3), as in e220/e223.
+- **Wrong variants that must fail:**
+  - T1 with 3 ∣ d: the count can be 3;
+  - CS with factor 3 in place of 9;
+  - the recursion without the 9w₃ term at θ = 0.6.
+- **Fresh-agent check** that the Lean statement is not weaker than claimed. Points it must check:
+  - the averages range over h ≡ 2 (mod 3);
+  - Q is the 3^n-normalized collision energy;
+  - the weights are arbitrary but sum to 1.
+
+## Risks
+
+- A6 (T2 in g-coordinates) is the only real unknown. It must be rederived on paper first and checked numerically against the e220 type split before any Lean.
+- Memory: EQexp peaked at 3.44 GB. Keep the A1 file small and split proofs into separate files, staying under the 4 GB cap.
+- A8 (the average over a finer modulus) is the step most likely to need a new counting lemma: the fibres of ZMod(3^m) → ZMod(3^{m−1}) restricted to h ≡ 2 (mod 3).
+
+## Order
+
+Do A0 → A2 → A3 → A4 → A5 first (BetT1). It is a self-contained, Lean-able transversality lemma and the most novel piece. Then A1, A7, A8, A9, then A6. Start with A2/A3 next session.

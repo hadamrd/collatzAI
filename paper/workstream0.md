@@ -172,3 +172,8 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
       - compatibility or summability: the conclusion **survives**.
     - **DRAFT strengthening (agent; not yet in Lean).** Apply E4g and E6g to the single data (L(n+1), P(n+1)) at all levels m ≤ n+1, with c = 3p²K. Then Q_{m+1} ≥ (A₂ − c)Q_m + cK, so Q_{n+1} ≥ F − (F−1)(1−c)^{n+1} with F ≥ cK/(δ_n + c) → K. Unboundedness therefore needs only P ≥ 0, mass 1, multiplicity and δ_n → 0: no compatibility and no summability. Compatibility (E3) is still what makes Q a single monotone sequence (Q_mono). Paper fix: E7g's δ_n ≥ 0 is now stated explicitly.
 
+- 2026-12-19, director's orders (8) (Bet 2′ Theorem A). Details are in `bet2prime_outline.md` §5 audit note and §5b, and in `bet2prime_lean_plan.md`.
+  - Rule added: grep El Jaouhari's repo and Pratiher before any Lean target. For the Theorem A chain the grep found **none** (logged in the plan).
+  - 1a clean. 1b no prior art. 1c reduced to Lemma D (CONJ).
+  - Item 2 plan: A0–A11, BetT1 first.
+  - No Lean was written this session.
