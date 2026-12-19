@@ -2300,3 +2300,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - μ_θ has no invariance beyond stationarity. It is not invariant under y ↦ uy or y ↦ y + t when θ < 2/3 (PROVED in the note); θ ≥ 2/3 is open. The halving, ladder and Syracuse identities are identities between maps, not invariances of μ.
     - The closest theorem is Einsiedler–Lindenstrauss ×2×3 rigidity on the solenoid (ℝ×ℚ₂×ℚ₃)/ℤ[1/6]. Its failing hypothesis: stationary measure of a solvable affine walk, with no equivariant lift.
   - Lean: T1 plus half is LEAN in BetT1 (`root_unique_of_factor`, `T1_factor_plus`, `T1_card_le_one_plus`; no parity condition). Standard axioms, leanchecker passed, e225 (550 pairs, BAD = 0), plus a decide instance. This closes audit narrowing (b).
+  - Track X (agent, `trackX_cycles.md`, e227; exact ν_n, n ≤ 14): the conjecture **as stated is FALSIFIED both ways.**
+    - A non-cycle point with anomalous scaling: −1/2. PROVED: ν_n(−1/2) = θ·ν_n(−1).
+    - Cycle points with typical scaling: every cycle with P(w)^{1/|w|} < 1/3.
+    - Where α_w < 1 the formula holds, as the PROVED upper bound.
+    - Amended CONJ: dim(x) = min(typical, inf α_w over x = φ_u(fix φ_w)).
+    - argmax ν_n = −1 for every n ≤ 14.
+    - The L^q "sum over cycles" reduces to the existing τ(q) = min(q−1, T(q)) conjecture.
