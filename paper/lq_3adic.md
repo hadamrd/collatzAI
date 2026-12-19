@@ -3200,3 +3200,35 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 | 0.4 | 0.816 | 0.840 | censored |
 
 **Status: INFERENCE (two uncensored pre-registered confirmations).** For θ ≥ ½ the s-normalized identity envelope decays asymptotically by 1 − θ² per 3-adic digit. No mechanism is derived (item 187).
+
+#### Item 187 — which "1 − θ²"? Non-geometric weights select the (1,1)-loop share p₁²/Σp_a² (e187 new generator, e186, law16)
+
+**Generator (VERIFIED).** e187 (`experiments/c/e187_w2law.c`) uses the weights p₁, p₂, and q·t^{a−3} for a ≥ 3, with the same log-coordinate method as e90.
+- With geometric parameters it reproduces law14_0.5 and law14_0.6 **bit-for-bit** (0 of 4.78M entries differ).
+- On the new law, e185 (level-c FFT) and e186 (duality) agree to 7 digits at (14,6) and (14,7).
+
+**Pre-registered** (QUEUE.md, commit e168c6e, before any code or data). The weights are p₁ = 0.5, p₂ = 0.1, p_a = 0.2·0.5^{a−3} for a ≥ 3; A₂ = 0.940. The three readings of 1 − θ² separate as:
+- p₁²/Σp² = **0.798**;
+- P(a ≤ 2) = 0.600;
+- p₁/P(odd) = 0.652.
+The prediction was E(8)/E(7) = 0.798 ± 0.04.
+
+**Data (VERIFIED; every argmax is at the clean boundary c = 2d − 1, so nothing is censored).**
+
+| | E(4) | E(5) | E(6) | E(7) | E(8) |
+|---|---|---|---|---|---|
+| value | 0.1765 | 0.1026 | 0.0893 | 0.0734 | 0.0573 |
+| at c | 7 | 9 | 11 | 13 | 15 |
+
+- Successive ratios: 0.581, 0.870, 0.822, **0.781**.
+- **CONFIRMED.** The miss is 0.017; the rivals miss by 0.18 and 0.13 and are excluded.
+- Caveat: the ratios 0.870 → 0.822 → 0.781 are still falling. They could undershoot 0.798 at d = 9, which is not computable on law16.
+
+**Near-T₁ on the same law (e178; greedy lower bound; INFERENCE — the height definition was chosen after seeing the data).**
+- Plateau-mean κ over c ∈ [k+2, 2k+1]: 0.0327, 0.0265, 0.0222, 0.0175 for k = 3..6, ratios 0.81, 0.84, 0.79.
+- Jump κ at c = k+1: ratios 0.89, 0.72, 0.77.
+- Both are consistent with 0.798, and neither fits 0.60 or 0.65.
+
+**Reading (INFERENCE).** The common per-digit factor of both neighbourhoods is the share of the (1,1) self-loop in the total collision weight: 3p₁²/A₂ = p₁²/Σ_a p_a².
+- That is the near-T₁ chain step (2,1)·(1,1)^{k−1} of item 173. For geometric weights it equals 1 − θ².
+- It is not yet excluded that the factor is instead the *heaviest* loop's share, max_b p_b²/Σp², since here p₁ is the largest weight. Item 189 separates the two.

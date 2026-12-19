@@ -281,7 +281,7 @@
    - An argmax at c = 16 is reported as censored.
    - Rivals reported but not scored: 3p₁² (0.48 / 0.27) and |ĝ|².
 186. [x] RESULT: done. The ROADMAP side-branch line now records both neighbourhood rates = 1−θ² (INFERENCE) and the envelope sum ≈0.96; sigma_status has the item 183–185 update table. The mechanism item (187) was already queued. **If 185 survives: update the ROADMAP side-branch line and sigma_status.** Both neighbourhood rates (identity envelope, near-T₁ depth) = 1 − θ², with statuses. Then queue a mechanism item for why refining one 3-adic digit costs the a = 1 branch weight. If 185 is falsified, record which rival fits instead.
-187. [ ] **Which "1 − θ²"? A non-geometric weight test (replaces the geomg plan; sharpened 2026-12-19 before any code or data).** For geometric weights, 1 − θ² coincides with three different expressions:
+187. [x] RESULT: CONFIRMED. E(8)/E(7) = 0.781 vs p₁²/Σp² = 0.798 (uncensored; rivals 0.600 and 0.652 excluded). Near-T₁ heights consistent (~0.80, post hoc). New generator e187 is bit-exact against e90. Factor = (1,1)-loop share (INFERENCE). **Which "1 − θ²"? A non-geometric weight test (replaces the geomg plan; sharpened 2026-12-19 before any code or data).** For geometric weights, 1 − θ² coincides with three different expressions:
    - p₁²/Σp_a², the near-T₁ (1,1)-loop weight 3p₁² normalized by A₂ = 3Σp_a² (items 170, 173);
    - P(a ≤ 2) = p₁ + p₂;
    - p₁/P(a odd).
@@ -292,3 +292,10 @@
    - Also report the near-T₁ normalized depth ratio, if cheap (e178 with these weights), against the same 0.798.
    - Censoring rule as in 184/185.
 188. [ ] **θ < ½ envelope (only if cheap).** Is sup_c A(c,d) even finite uniformly in c for θ = 0.4, given that the drift is > 1? Use law17 at 0.4 only if generation fits ≤ 1.5 GB (law17 at ½ used 1.39 GB in e186). Otherwise record it as an open question.
+189. [ ] **(1,1) loop or heaviest loop?** Use the weights p₁ = 0.3, p₂ = 0.4, p_a = 0.12·0.6^{a−3} for a ≥ 3 (Σp² = 0.2725, A₂ = 0.8175). Then p₁²/Σp² = **0.330**, while the heaviest-loop share p₂²/Σp² = 0.587.
+   - Make law16 with e187 and run e186 (all clean c ≤ 16, d = 4..8); censoring rule as before.
+   - Pre-registered: E(8)/E(7) = 0.330 ± 0.05. Falsified if the miss is > 0.05; if it is, check whether 0.587 fits (±0.05).
+   - Also report E(7)/E(6). With fast decay, flag if E(8) < 1e−3, where float32 law noise may matter.
+190. [ ] **Mechanism for the identity envelope: one (1,1) step per digit?** Adapt e184 (dominant predecessor chain) to identity-neighbourhood states j = 3^v j′ at the envelope argmax (c = 2d−1 to 2d+1, d = 5..8, ½).
+   - Pre-registered: the dominant chain gains exactly one (1,1) loop step per extra digit, mirroring item 173's (2,1)·(1,1)^{k−1}.
+   - Falsified if the (1,1) count does not increase by one per d, or if another loop type dominates.
