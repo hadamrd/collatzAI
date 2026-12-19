@@ -1726,3 +1726,18 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - Data: D_c = 0.314, 0.249, 0.176, 0.170, 0.157, 0.134, 0.132, 0.142, 0.142, 0.134, 0.123, 0.119 for c = 2..13. It plateaus near 0.12–0.14 with only slow decay, so Σ mass_c D_c grows about linearly (already ≈ 0.86 by c = 13).
   - The true worst excess (sup over j of the sum) saturates near 0.12 (items 111, 114). That is far below the sum of the per-shell sups.
   - **So H_δ is a cross-shell statement.** The phases cos(2πk′j/3^c) of one j cannot be near-maximal in many shells simultaneously, because the near-maximizers j_c of different shells are incompatible 3-adically. Any proof must use this phase incoherence between conductor shells (GAP). The aligned-path violators of item 110 are j that manage partial alignment over about 9 shells.
+
+**Item 119: the ladder excess is a martingale on the 3-adic tree with zero-sum children and geometrically decaying spread. An independent branching-random-walk model predicts the observed saturation to about 10% (PROVED structure; VERIFIED numerics, `experiments/e152_brw.py`, law14, θ = ½, m = 13, unit class j).**
+- **Exact structure (PROVED).**
+  - (a) S_c(j) depends on j mod 3^c: a node at depth c of the ternary tree.
+  - (b) **Zero-sum children:** Σ_{t=0}^{2} S_c(j + t·3^{c−1}) = 0 for every j, since Σ_t e^{2πik′t/3} = 0 for a unit k′. The empirical sibling correlation is exactly −0.500 at every c.
+  - (c) **Orthogonality:** Σ_j S_c(j)S_{c′}(j) = 0 for c ≠ c′ (characters of distinct conductors). The empirical cross-shell correlation is 0.000.
+  - Hence E(j) := Σ_{c=2}^{m} S_c(j) is a martingale along the tree (filtration j mod 3^c), and the comparison excess for v₃(j) = 0 is E(j) − 1/3.
+- **Spread (VERIFIED).** s_c := sd over units j of S_c(j) = 0.1347, 0.0709, 0.0386, 0.0224, 0.0146, 0.0086, 0.0050, 0.0030, 0.0017, 0.0010, 0.0006, 0.00035 for c = 2..13.
+  - The ratio is ≈ 0.58 ≈ 1/√3: s_c ≈ C·3^{−c/2}. This is the Parseval signature of a shell spectrum spread evenly over about 3^c frequencies.
+- **Maximum.** The actual max_j E(j) is 0.4065 (j = 526130), i.e. excess +0.0731, equal to item 114's δ₀(13).
+  - An independent Gaussian BRW with these spreads and zero drift predicts max ≈ Σ_c s_c√(2 ln 3) = 0.447, which is finite because s_c is geometric.
+  - The per-shell values are **heavy-tailed**: max/sd ≈ 60 at c = 13 (max 0.0212). That is the plateau of D_c (item 118).
+  - The path maximum is nonetheless close to the BRW prediction. INFERENCE: heavy-tail events at different depths do not stack along one path; the zero-sum children make a big positive value at a node force negative siblings.
+- **Reformulation of H_δ (CONJECTURE).** The tree martingale E with zero-sum children and increments of size ≲ 3^{−c/2} (in L²) has a uniformly bounded maximum over paths. A deterministic proof would need a sub-Gaussian / Chernoff-type control of the increments along paths, i.e. exponential moments over the children, not just L² (GAP).
+  - The heavy tails are the obstacle. The next falsification target is to locate them (item 121): are the per-shell maximizers at j near small integers (slow modes) or at "random" j?

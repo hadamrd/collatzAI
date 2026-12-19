@@ -2035,3 +2035,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 118.** σ = 2/3 + Σ_c ρ_c with ρ_c = R_{c+1} − R_c = 2∫h dP^{(c)} (PROVED/VERIFIED). Shell spectra equidistribute in angle.
   - The shell discrepancy plateaus at about 0.13, so H_δ cannot be proved shell-by-shell; it needs cross-shell phase incoherence.
   - Items 119–120 queued.
+- **Item 119.** The ladder excess is a tree martingale (zero-sum children, orthogonal shells; PROVED). Spread ~3^{−c/2}; the BRW prediction 0.447 matches the actual max 0.4065. Heavy-tailed increments. Item 121 queued.
