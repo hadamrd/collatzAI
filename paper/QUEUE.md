@@ -22,7 +22,7 @@
 - **Scope flag = redirect, never idle.** If a result suggests the line no longer serves the target, log the flag and move to the next (MIN)/KL/G item. If none exists, write a checkpoint that derives new (MIN) items from ROADMAP §5.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 5 / 10** *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 6 / 10** *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 
@@ -382,7 +382,7 @@
 206. [x] RESULT: FALSIFIED at 0.55 (R₈ = 0.259 < 0.3, though the last three values are flat at 0.26); holds at 0.7 (R₈ = 0.858 and rising; m_n converges to ≈ 0.36, i.e. a positive infimum). R_k increases with q, and ½ looks critical. `[(MIN)/T21, all q]` **Is R_k uniform in q ∈ (½, 1)?** Measure at q = 0.55 and 0.7 with law16, k ≤ 8. T21 needs δ_q = 0 for every q in (½, 1).
    - Pre-registered: R_8(q) ≥ 0.3 at both q. Falsified if either is lower.
 207. [x] RESULT: consolidated into doubling_route.md §7 and ROADMAP §5. Self-check: withdrew "positive infimum at 0.7" (0.96 per doubling is consistent with n^−0.06). ML recast as Push_k(1_thick) (exactly computable). Items 208–212 appended. `[(MIN) checkpoint]` Consolidate items 203–206. Append ≤ 5 (MIN) items, at least one of them a proof attempt.
-208. [ ] `[(MIN) doubling, falsification]` **Measure ML directly.**
+208. [x] RESULT: the pre-registered test PASSED but degenerately (no unit is thin at 0.6, ε=0.25, so W = the unit-landing weight). Non-degenerate ε=0.5 is flat ≈ 0.22 at 0.6. NEW: shift-Harnack lemma PROVED + VERIFIED (sharp), giving U_k ≥ (q²+q⁴)/(1+q²+q⁴) uniformly in k. R = U·C with C ≈ 1.005 at 0.6 and 0.49 at ½; the open part is C. `[(MIN) doubling, falsification]` **Measure ML directly.**
    - W_ε(x) = Push_k(1_{f_k ≥ ε})(x)/f_k(x̄): propagate the measure 1_{f_k≥ε}·Haar_k for k steps (discrete-log FFT, as in e41).
    - Record min_x W_ε for ε ∈ {0.25, 0.5}, k ≤ 7, at q = 0.6 and ½. Also record W_ε at the R_k argmin.
    - Pre-registered: at q = 0.6, ε = 0.25, min_x W_ε ≥ 0.15 for every k ≤ 7, with no geometric decay (W_7/W_4 ≥ 0.8). Falsified otherwise.
@@ -390,7 +390,7 @@
 209. [ ] `[(MIN) doubling, PROOF ATTEMPT]` **Scale induction for ML.** Iterate (S1): P^{(2k)}_{x̄} at scale 2k factors through two scale-k operators.
    - Try to prove: ML(k) together with a bound on Haar(S_ε at scale k) ⇒ ML(2k) with constants degrading by at most (1 − O(1/k)).
    - Deliverable: either the proof, or the exact failing inequality written as a precise new missing lemma, recorded in doubling_route.md §5.
-210. [ ] `[(MIN) LEAN]` **Formalize the finite skeleton of whatever 209 yields.** At minimum: the averaging bound P g ≥ ε·W_ε for 0 ≤ g, with g ≥ ε on the counted set (finite weighted sums, Nat/Int scaled). Check the axioms.
+210. [ ] `[(MIN) LEAN]` **Formalize the shift-Harnack core:** the folded-geometric shift inequality (Nat-scaled, n ≤ d), and the propagation of pointwise inequalities through a nonnegative kernel. Then formalize the finite skeleton of whatever 209 yields. At minimum: the averaging bound P g ≥ ε·W_ε for 0 ≤ g, with g ≥ ε on the counted set (finite weighted sums, Nat/Int scaled). Check the axioms.
 211. [ ] `[(MIN) doubling]` **Structure of the R_k minimizers.** Find the 3-adic digits of the argmin (x̄, t) for k ≤ 8 at q = ½ and 0.6.
    - Is the argmin near −1/−2 (the Exp 41 thin points), or a different family?
    - Is t at the argmin itself a thin point of f_k? That is the self-referential structure that 209 must handle.

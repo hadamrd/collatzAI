@@ -82,3 +82,41 @@ For a word w = (a₁,…,a_k) let F_w = φ_{a_k}∘…∘φ_{a₁} with φ_a(y) 
 - So ML is a statement about pushing the *indicator* of the thick set, and it is exactly computable with the same level-by-level FFT as the law.
 
 **Next.** Item 208 measures ML. Item 209 attempts the scale induction.
+
+## 8. Item 208: measuring ML, and the shift-Harnack lemma
+
+**Measurement (VERIFIED; `e195_ml_weight.py`).**
+- Cross-checks: R_k from Push_k(f_k) matches e193 to every printed digit; Push_k(1) = f_k(x̄) to 1e−14.
+- min_x W_ε by q and ε:
+
+| k | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| q=0.6, ε=0.25 | 0.329 | 0.377 | 0.397 | 0.413 | 0.422 | 0.430 | 0.436 |
+| q=0.6, ε=0.5 | 0.329 | 0.172 | 0.199 | 0.218 | 0.219 | 0.217 | 0.221 |
+| q=½, ε=0.25 | 0.238 | 0.264 | 0.094 | 0.099 | 0.092 | 0.085 | 0.078 |
+| q=½, ε=0.5 | 0.238 | 0.085 | 0.079 | 0.071 | 0.031 | 0.031 | 0.031 |
+
+- The pre-registered test (q = 0.6, ε = 0.25: ≥ 0.15 and W₇/W₄ ≥ 0.8) **PASSED**, but **degenerately**. No unit has f_k < 0.25 at q = 0.6, k ≤ 7, so the "thin set" is just the non-units. W is then the weight of compatible words whose inner image is a unit, U_k.
+- The non-degenerate case at 0.6 is ε = 0.5, where 11–12% of units are thin. There min W is flat at ≈ 0.22 (k = 4..7). At ½, fixed-ε ML drifts down slowly, consistent with R_k ≈ k^{−0.45}.
+
+**Shift-Harnack lemma (PROVED; VERIFIED, `e196_shift_harnack.py`).**
+- *Statement.* Let y, y′ be residues mod 3^j and Push_s(y) the s-step push-forward of the uniform measure on the class y mod 3^j. Write 1 + 3y = 2^{d(y)} mod 3^{j+1}; this is possible because 1 + 3y ≡ 1 mod 3 lies in ⟨4⟩, and d is even, 0 ≤ d < L = 2·3^j. Then for every s ≥ 1 and every x:
+  Push_s(y′)(x) ≥ q^{e}·Push_s(y)(x),  e = (d(y′) − d(y)) mod L.
+- *Proof.*
+  - The first step sends class y to 2^{−a}·2^{d(y)}·(uniform on 1 + 3^{j+1}ℤ), so in log coordinates the letter a acts as a shift by d − a.
+  - The folded geometric law P_L(r) ∝ q^{r−1} (r = 1..L) satisfies P_L(r + e mod L) ≥ q^e·P_L(r): equality when there is no wrap-around, and a ratio q^{e−L} ≥ q^e otherwise.
+  - So the level-(j+1) measures obey Push₁(y′) ≥ q^e·Push₁(y). All later steps apply the same positive linear operator, which preserves pointwise inequalities. ∎
+- *Check.* The minimum ratio is ≥ 1 for s ≤ 9 at q = ½, 0.6, 0.8 (j = 1) and for s ≤ 7 at q = ½ (j = 2). It is exactly 1 at s = 1 (sharp).
+
+**Corollary U (PROVED).** Take j = 1, so d = (0, 2, 4).
+- Push(0) ≤ Push(1)/q² and Push(0) ≤ Push(2)/q⁴. Hence the conditional probability that the inner digit is 0 is at most 1/(1 + q² + q⁴), and
+  U_k(x) ≥ u(q) := (q² + q⁴)/(1 + q² + q⁴)  for all k and x.
+- This equals 0.238 at ½ and 0.329 at 0.6. It is sharp at k = 1 and VERIFIED equal to min W there.
+- The data show U_k increasing in k: 0.283 at ½, 0.446 at 0.6, 0.665 at 0.8 by k = 9.
+- In words: **the backward words compatible with any x can never put more than 1/(1+q²+q⁴) of their weight on non-units.** This is the one-digit, quenched non-conspiracy statement, proved uniformly in k.
+
+**Decomposition R_k = U·C (VERIFIED at the argmin).** Let C be the p̃-mean of f_k over the unit inner images.
+- q = 0.6: R₇ = 0.4385 and U = 0.4362 at the same x, so C ≈ 1.005. The R-minimizer *is* the U-minimizer. Up to k = 7 the doubling minimum at 0.6 is a mod-3 effect, with no thin-point conspiracy.
+- q = ½: C ≈ 0.139/0.281 ≈ 0.49 at the argmin. Here thin units contribute.
+- **What remains of DI:** C ≥ c, i.e. the conditional law of the full inner residue Y mod 3^k, restricted to units, is not concentrated on the thin set.
+  - Shift-Harnack with j > 1 compares only classes, with constants q^{e}, where e can be as large as 2·3^j. It cannot reach depth k by itself.
