@@ -1910,3 +1910,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - `two_branch`: the summed two-branch square identity.
   - `solve_same_level`: the cleared "solve for Q" step behind R_m = (2θ/(1+θ))L_m.
   - The link to the bijection and ball identity is in prose (PairRec/Carry cover those pieces).
+- **Item 66 plus a self-caught CORRECTION.**
+  - Dilation split VERIFIED: D_m(2,0) = (3/4)D_{m−1} + I_m, with I_m ≈ 0.366 at θ = ½.
+  - While building a Fatou proof of positivity, I found that phase_diagram §1c (T38, 2026-12-18) already has the ladder identity (= items 61/63's closed form) and the dichotomy theorem (Q_n ≥ cn − C if μ is non-singular). With Tao, linear growth at θ = ½ is PROVED.
+  - So items 57/63's "missing lemma" claims were wrong and are now corrected. Pratiher's Conj 5.7 is settled qualitatively in our notes; only σ is open.
+  - Genuinely new from items 59–66: the halving identities and the two-branch interpretation.
+  - Items 67 (consolidation) and 68 queued.

@@ -88,7 +88,7 @@ The admissibility condition and the image point are LEAN (`pair_collision`).
 - **Pratiher, arXiv:1608.03600 (v9, preprint).** Studies c_k = 3^k Σπ_k², which is our Q_k at θ = ½ (values cross-checked: 5/3, 15/7, c₁₆ = 8.684948).
   - Proves c_k = c_{k−1} + s_k (Parseval): the θ = ½ case of §2. Also proves submultiplicativity and γ ≤ 1.1447.
   - *Conjectures* s_k → 0.47 and no L² density (Conj 5.7), and leaves the boundedness of c_k open.
-  - §3 proves that open point (no L² density at θ = ½); §2 generalizes the recursion to all θ.
+  - §3 proves that open point (no L² density at θ = ½), and the dichotomy (phase_diagram §1c, T38) with Tao gives c_k ≥ ck − C. §2 generalizes the recursion to all θ.
 - **Kleptsyn–Pollicott–Vytnova, Adv. Math. 2022 (arXiv:2102.07714), Thm 1.17.** A pair-difference operator with a Collatz–Wielandt-type D₂ lower bound for Bernoulli convolutions. §4 is a 3-adic, cell-constant, exact-arithmetic adaptation of this idea.
 
 ## 6. Open

@@ -985,3 +985,20 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - s₂ = 10/21 = c₂ − c₁;
   - exact s₇ = 0.465491 < s₆ = 0.466169, matching their remark "s₇ < s₆";
   - with item 56, s₁₆ matches as well.
+
+**CORRECTION (self-caught, 2026-12-19): items 57, 61, 63 and 66 partly rediscover phase_diagram.md §1c (ROADMAP T38, 2026-12-18).**
+- **Ladder identity = our closed form.** §1c proved S_n − S_{n−1} = 3Σ_{d≥1}4^{−d}Γ_{n−1}(d) at θ = ½, and S_n = A₂[S_{n−1} + 3Σθ^{2d}Γ_{n−1}(d)] in general, with Γ_m(d) = E_Haar[D_m·D_m∘T_d] and T_d y = 4^d y + (4^d−1)/3 (LEAN core `LadderL2.lean`).
+  - Item 63's unfolding L_m = 3Σ_j p_{2j}K_{m−1}(4^jZ + (4^j−1)/3) is **the same identity** in another normalization: the states 4^jZ + (4^j−1)/3 are exactly T_j.
+  - Item 61's two-branch form R_m = (2θ/(1+θ))L_m is an equivalent repackaging. It adds the interpretation as the overlap of the h- and φ₁-branches of the two-map form.
+- **The "missing lemma" was not missing.** §1c's dichotomy theorem already proves, at θ = ½: S_n → ∞ unconditionally, and **if μ is not singular then lim inf OFF_n > 0, so S_n ≥ cn − C**. The proof uses martingale convergence plus Fatou on ∫f·f∘T_d.
+  - With Tao's Prop 1.14 (μ_{1/2} ≪ Haar, SOURCED) this gives **Q_n ≥ cn − C at θ = ½. PROVED given Tao.**
+  - So item 57's "OPEN; the precise missing lemma for Pratiher's Conj 5.7 (lower half)" and item 63's "missing lemma … GAP" are **wrong**. The lower half of Pratiher's Conj 5.7 (c_k ≥ ck − C) is proved in our notes, given Tao.
+  - Item 66's planned route (Fatou on ∫g(u)g(2u)du plus a support/ergodicity argument for U = Z+1) is an **alternative proof sketch** of the same fact: τ(u) = (u+1)/2 preserves supp g, ×2 is ergodic on 3-adic spheres, and supp g ⊇ 3ℤ₃. It is not needed.
+- **What remains genuinely new from items 59–66:**
+  - the same-level halving identities K(χ) = θK(χ∘h) for α/2 + β ≡ 0 (mod 3), including K(4Z+1) = θK(2Z+1) (PROVED, VERIFIED to 6 digits);
+  - the two-branch (h vs φ₁) interpretation of the excess;
+  - the exact rational checks;
+  - the dilation-split bookkeeping (VERIFIED);
+  - the numerical K values at feed states.
+- **Pratiher comparison, updated.** Our results settle **both halves of the qualitative content of their Conj 5.7**, given Tao's Prop 1.14: c_k → ∞ (endpoint theorem / dichotomy part 1, unconditional) and c_k ≥ ck − C (dichotomy part 2). What stays open is the precise asymptotic s_k → σ ≈ 0.476 (item 56 favours convergence numerically).
+- **Process lesson.** Check ROADMAP.md and phase_diagram.md before labelling a lemma "missing" or a result "new".
