@@ -2030,3 +2030,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CORRECTION: clean-regime violations exist for v ≥ 5 (item 109's no-violation claim was a small-m artefact).
   - Item 116 queued.
 - **Item 115: LEAN OK.** `wsum_add_const` (no axioms) formalizes H_δ ⟹ R_n ≤ 0.688 + 2δ/3.
+- **Item 116.** Stationarity holds: the excess at fixed depth beyond v is flat in v (v ≥ 2) and shifts down smoothly toward the window edge. Items 117 (right-edge drift) and 118 (angular shell profile) queued.

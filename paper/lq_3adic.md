@@ -1686,3 +1686,19 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - `onesW`: 3·Σ_{j=1}^{J} 4^{J−j} + 1 = 4^J, decided for J = 1, 4, 8. So the δ coefficient at θ = ½ is 2·Σ_j 4^{−j} = 2/3.
 - Translation: B_j = Q_{v₃(j)}, w_j = 4^{−j} (scaled), K_j = K_{n−1}(T_j) for all j ≥ 1. With item 92's weight sum this gives H_δ ⟹ R_n ≤ 0.688 + 2δ/3 for every n.
 - `trunc_bound`/`tail_check` (item 107) are kept for the finite-range H_trunc statements, but H_δ is now the conjectural hypothesis (item 112).
+
+**Item 116: the stationarity picture survives. The excess at fixed depth beyond v does not grow with v (VERIFIED; per-v worst margins from e149 at ½ and 0.505, 0.515 with law14, m ≤ 14; 0.52 with law16, m ≤ 16).**
+- **θ = ½: δ_v(v+d) for v = 0..7.**
+
+  | d | v = 0 | v = 1 | v = 2..7 |
+  |---|---|---|---|
+  | 7 | +.008 | +.054 | +.014 −.004 +.014 +.021 +.026 +.010 |
+  | 8 | +.025 | +.069 | +.038 +.019 +.037 +.039 +.039 |
+  | 10 | +.051 | +.090 | +.072 +.049 +.070 |
+
+  - Flat in v for v ≥ 2, with a persistent dip at v = 3. Class v = 1 is elevated (its first-separation threshold is the smallest relative to its deep-shell weights) and v = 0 is low.
+  - At the shallow depths d = 4–6 the excess *decreases* for large v (d = 4: −0.078 at v = 4 → −0.137 at v = 10). These are clean-regime levels, where the first-separation term dominates.
+  - So nothing grows with v at fixed d: the falsification target of item 116 is not met.
+- **Toward the window edge the profile shifts down smoothly.** At d = 8, v = 2..6: ½ gives +0.019..+0.039; 0.505 gives +0.004..+0.022; 0.515 gives −0.017..−0.003; 0.52 gives −0.025..−0.012. That is a near-uniform downward shift of about 0.017 per 0.005 in θ, which explains the right edge θ₂ ≈ 0.52–0.53 at m ≤ 16. At 0.52 only v = 1 (+0.003 at d = 9, +0.005 at d = 10) and v = 2, 4, 5 at d = 10 (≈ 0) are positive.
+  - INFERENCE: as d grows the profile still rises slowly (v = 1 at 0.52: −0.004, +0.003, +0.005 at d = 8, 9, 10), so θ₂(m) may drift right a little with m. That is item 117.
+- **Status of H_δ.** Consistent with δ ≈ 0.12–0.15 across the window, with the maximum at θ = ½ and class v = 1 (CONJECTURE).
