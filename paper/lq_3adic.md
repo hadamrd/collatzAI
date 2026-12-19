@@ -1887,3 +1887,13 @@ Setup: z = y + 3^v t, with top block t ∈ Z/3^L. W_v(u₀, k) is the sum over y
 - It contracts only through phase mixing over the geometric law of a. That mixing is slow (gap ~9^{−L}) and vanishes at fine resolution.
 - So there is no uniform-in-resolution spectral gap on this side. Any bound must use the inflow X or the mass bookkeeping instead.
 - Open consistency question: item 122 found a stationary 12–15% coarse shell non-uniformity, while W tends to an orbit-constant limit (item 129).
+- **LEAN (`DigitOp.lean`, core Lean 4, compiles).**
+  - Theorems:
+    - `branch_top`: the in-branch top-block identity;
+    - `gen27`, `gen81`: 2 generates the units mod 27 and 81, with order 18 and 54;
+    - `lift_bij27`: for each a mod 18, y ↦ 2^a y is a bijection onto the u₀-classes mod 27, which is the fact behind the closed marginal recursion;
+    - `geom_weight`: (1+θ)Σ_{a<n}(1−θ)²θ^{2a} = (1−θ)(1−θ^{2n}).
+  - Axioms: the decide facts use none; `branch_top` uses propext and Quot.sound; `geom_weight` uses propext, Classical.choice and Quot.sound (via grind).
+  - Translation: `geom_weight` is a polynomial identity stated over Int; it therefore holds in Z[θ], in particular at θ = ½.
+  - The eigenvalue statement itself (characters of ⟨2⟩ are eigenvectors of the marginal operator) is one-line multiplicativity and is not formalised.
+

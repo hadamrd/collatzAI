@@ -1,0 +1,52 @@
+/-
+  DigitOp.lean — core Lean 4, no Mathlib.  (paper/lq_3adic.md §11.5, item 127)
+
+  Finite facts behind the exact digit-side transfer operator W_v = D W_{v-1} + X_v (e158):
+  * `branch_top`  : 2^a (y + 3^v t) - 1 = (2^a y - 1) + 3 * (2^a * 3^(v-1) * t)  for v ≥ 1, i.e. inside one branch
+                    the top block of Y = (2^a z - 1)/3 at depth v-1 is the top block of z multiplied by 2^a (plus a carry).
+  * `gen27`, `gen81` : 2 generates the units mod 27 (order 18) and mod 81 (order 54), so unit characters are indexed by
+                    r mod ord and the marginal of D is diagonal in them.
+  * `lift_bij27`  : for every a mod 18, y ↦ 2^a y mod 27 maps {y < 27 : 2^a y ≡ 1 mod 3} bijectively onto
+                    {u < 27 : u ≡ 1 mod 3}  (this is why summing over u0 closes the recursion on the marginal).
+  * `geom_weight` : (1+θ) Σ_{a<n} (1-θ)^2 θ^(2a) = (1-θ)(1-θ^(2n))  over Int, i.e. Σ p_a^2 = (1-θ)/(1+θ) in the limit.
+-/
+
+theorem branch_top (a v y t : Nat) (hv : 1 ≤ v) (hy : 1 ≤ 2^a * y) :
+    2^a * (y + 3^v * t) - 1 = (2^a * y - 1) + 3 * (2^a * 3^(v-1) * t) := by
+  have h3 : 3^v = 3 * 3^(v-1) := by
+    cases v with
+    | zero => omega
+    | succ n => simp [Nat.pow_succ, Nat.mul_comm]
+  rw [h3, Nat.mul_add]
+  have : 2^a * (3 * 3^(v-1) * t) = 3 * (2^a * 3^(v-1) * t) := by
+    simp only [Nat.mul_assoc, Nat.mul_left_comm]
+  omega
+
+/-- every unit mod 27 is a power 2^r, r < 18, and 2^18 ≡ 1 with no smaller positive exponent -/
+theorem gen27 : (List.range 27).all (fun u => u % 3 == 0 || (List.range 18).any (fun r => 2^r % 27 == u)) = true ∧
+    2^18 % 27 = 1 ∧ (List.range 18).all (fun r => r == 0 || 2^r % 27 != 1) = true := by decide
+
+theorem gen81 : (List.range 81).all (fun u => u % 3 == 0 || (List.range 54).any (fun r => 2^r % 81 == u)) = true ∧
+    2^54 % 81 = 1 ∧ (List.range 54).all (fun r => r == 0 || 2^r % 81 != 1) = true := by decide
+
+/-- image list of the lift map, for a given a -/
+def liftImg (a : Nat) : List Nat :=
+  ((List.range 27).filter (fun y => (2^a * y) % 3 == 1)).map (fun y => (2^a * y) % 27)
+
+theorem lift_bij27 : (List.range 18).all (fun a =>
+    (liftImg a).length == 9 &&
+    (List.range 27).all (fun u => u % 3 != 1 || (liftImg a).count u == 1)) = true := by decide
+
+def gsum (θ : Int) : Nat → Int
+  | 0 => 0
+  | n+1 => gsum θ n + (1-θ)^2 * θ^(2*n)
+
+theorem geom_weight (θ : Int) (n : Nat) : (1+θ) * gsum θ n = (1-θ) * (1 - θ^(2*n)) := by
+  induction n with
+  | zero => simp [gsum]
+  | succ n ih =>
+    simp only [gsum]
+    have e : θ^(2*(n+1)) = θ^(2*n) * θ * θ := by
+      rw [show 2*(n+1) = 2*n + 1 + 1 by omega, Int.pow_succ, Int.pow_succ]
+    rw [e, Int.mul_add, ih]
+    grind
