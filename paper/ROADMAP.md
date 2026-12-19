@@ -156,6 +156,12 @@ Equivalently the minimum density loses less than a factor g(λ) ≈ 1 + 0.156(2�
 3. Aim first for a weak quantitative statement: min d_n ≥ n^{−A} at λ = 2, or δ(λ) ≤ c·(2−λ) with c < 0.156.
 4. Break attempts: search for 3-adic roots built digit by digit (greedy adversary) with a definite loss per level.
 
+**Progress: the doubling route (items 203–207, 2026-12-19; `doubling_route.md`).**
+- m_{2k} ≥ R_k·m_k with R_k = min_x f_{2k}(x)/f_k(x mod 3^k). A uniform R_k ≥ c gives a polynomial floor (LEAN `Doubling.lean`). R_k ≥ k^{−A} is still enough for δ_q = 0.
+- Exact operator form (S1): R_k = min_{x̄,t} (P_{x̄}f_k)(t), a quenched average of f_k over the affine images of t under the backward words compatible with x̄ (PROVED; VERIFIED to 8e−7).
+- Data (VERIFIED, k ≤ 8): R_k flattens at ≈ 0.26 (q = 0.55) and is flat at ≈ 0.44 (0.6); it rises to 0.86 (0.7); at ½ it decays like k^{−0.45}. So the data favour DI(q): R_k ≥ c(q) > 0, with c(q) ↓ as q ↓ ½.
+- Reduced to the missing lemma ML(q) ("no conspiracy" of affine images into the thin set). The L²→L^∞ step is where the obvious argument fails.
+
 **Side-branch status (item 195, 2026-12-19).**
 - The s_k/σ side branch (items 56–194) has reached **diminishing returns**.
 - Its best output is an INFERENCE, not a proof: for geometric weights, the identity-envelope and near-T₁ amplitudes decay per 3-adic digit at 1 − θ². That was pre-registered and held at 0.6 and 0.7. The decoupled envelope sum is ≈ 0.96 < 3/2 at ½.
@@ -172,7 +178,7 @@ Equivalently the minimum density loses less than a factor g(λ) ≈ 1 + 0.156(2�
 - (b) Step 3 of the plan above: a weak quantitative floor, min d_n ≥ n^{−A} at λ = 2. Exp 41 measures exponents 0.18–0.70 but nothing is proved.
 - (c) Steps 1–2: the recursion of the minimiser, and the multi-scale sibling-protection inequality.
 - (d) The El Jaouhari audit is done: leanchecker passed 390/390 and a replication report was drafted, not sent. Using its q = ½ floor claim on the (MIN) side is blocked on the user's go-ahead for any contact.
-- Redirecting the queue to (MIN) is the user's call; it was asked on 2026-12-19.
+- The queue was redirected to (MIN) on 2026-12-19 (the user asked for autonomous driving): see the doubling route above.
 
 ## 5b. Parked: work plan for (H) (side branch, L² only)
 
