@@ -3311,3 +3311,24 @@ The argmax is found by FFT, and S_c(ψ)/s_c reproduces A(c,d) to all digits.
 **Reading (INFERENCE).**
 - The first-step loop share is high (≈ 0.93–0.97). But the cross terms (b ≡ b′ mod 2, b ≠ b′: the X inflow of item 129) accumulate over the v steps and carry ≈ 25–30% of the envelope at d = 5–7.
 - The loop fraction looks stable at ≈ 0.72 for d ≥ 5. If it stays stable, the envelope's d-rate equals the rate of the loop image L(d). That would make the d-rate a mixing property of the multiplicative unit walk w_d. Item 192 tests the stability.
+
+#### Item 191 — weights b (p₂ > p₁): the envelope ratio does NOT settle by d = 9 (0.820 → 0.556), and near-T₁ shows no clean plateau law (e187 law17/law14, e186, e178)
+
+**Envelope (VERIFIED, w2law17_b; peak 1.39 GB; the law was deleted afterwards).**
+- E(8) over c ≤ 17 is 0.01074, attained at c = 15. The values at c = 16 and 17 are 0.00702 and 0.00685.
+- E(9) = 0.00597 at c = 17. That is the boundary c = 2d − 1, which for these weights has always been the argmax.
+- Ratio sequence for d = 4→9: 0.516, 0.438, 0.616, 0.820, **0.556**. It oscillates and is not monotone.
+- **Pre-registered settling clause** (|E(9)/E(8) − E(8)/E(7)| < 0.05; QUEUE.md commit c6b35df): **FALSIFIED** (0.26). So no asymptotic rate can be claimed for weights b at d ≤ 9.
+- The two-step ratios E(d+2)/E(d) are 0.226, 0.270, 0.505, 0.456, which are also not settled. INFERENCE: with p₂ dominant, a period-2 structure is present (2² ≡ 1 mod 3).
+
+**Near-T₁ on weights b (e178 greedy, law14; the height definition is item 187's).**
+- κ plateau means for k = 3..6: 0.036, 0.011, 0.012, 0.003. The ratios (0.30, 1.15, 0.27) are erratic, and the jump heights (0.134, 0.032, 0.007, 0.015) are erratic too.
+- The cumulative K − K₁ along these paths is negative (−0.10 to −0.15): there is no near-T₁ threat for these weights.
+- The clean plateau-height law of items 161–168 does **not** carry over when p₁ is not dominant (VERIFIED as "no clean law", for k ≤ 6).
+
+**Consequence (INFERENCE).**
+- The clean per-digit picture holds for geometric weights and for one p₁-dominant family:
+  - identity envelope E(d+1)/E(d) → 1 − θ² (geometric), or ≈ p₁²/Σp² (p₁-dominant);
+  - near-T₁ heights scale the same way.
+- With p₂ > p₁ neither neighbourhood has a settled rate by d = 9.
+- So the geometric 1 − θ² law is a property of the Collatz-type weights, not a universal loop-share law. No mechanism is identified.

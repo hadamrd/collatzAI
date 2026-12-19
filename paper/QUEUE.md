@@ -302,10 +302,16 @@
    - Define L = Σ over loop-only paths of length v of Π(3p_{b_i}²)·S_{c−v}(endpoint), merging endpoints by multiset.
    - Pre-registered H_unwind: at the envelope argmax (c = 2d−1, d = 4..7, ½, law14), |L/S_c(ψ) − 1| ≤ 0.10. Falsified if any d exceeds 0.10.
    - If it is falsified, report the split between L and the non-loop remainder: that would mean the X inflow carries the envelope, consistent with item 129.
-191. [ ] **Weights-b asymptote: law17 (e187 at N = 17, ≈ 0.9 GB; e186 ≈ 1.4 GB).** Compute E(9) (boundary c = 17) and E(8) over c ≤ 17.
+191. [x] RESULT: settling FALSIFIED. E(9)/E(8) = 0.556 vs E(8)/E(7) = 0.820; the sequence oscillates (0.52, 0.44, 0.62, 0.82, 0.56). Near-T₁ on weights b has no clean plateau law (ratios 0.30, 1.15, 0.27). The 1−θ² picture is specific to geometric / p₁-dominant weights. **Weights-b asymptote: law17 (e187 at N = 17, ≈ 0.9 GB; e186 ≈ 1.4 GB).** Compute E(9) (boundary c = 17) and E(8) over c ≤ 17.
    - Pre-registered (no target value, since none survives): the ratio settles, |E(9)/E(8) − E(8)/E(7)| < 0.05. Falsified if it moves by more, in which case no asymptotic claim can be made at d ≤ 9.
    - Also check the near-T₁ depth ratio on weights b (e178, law14). If near-T₁ still follows p₁²/Σp² = 0.33 while the identity envelope does not, the two neighbourhood rates are distinct after all. Report it either way.
 192. [ ] **Is the loop share stable, and does the walk's non-uniformity set the rate?** Both parts at ½.
    - (a) Pre-registered: L/S_c at (15,8) (law16_0.52 is not ½, so use law17_0.5 restricted to c ≤ 15, or law16_0.5 if one is generated) is within 0.05 of 0.72. Falsified otherwise.
    - (b) Compute the walk law w_d on the units mod 3^d. Pre-registered: the decay of max_j |Σ_u (w_d(u) − 1/φ)e(uj/3^d)|, the largest nontrivial Fourier coefficient, from d to d+1 tracks E(d+1)/E(d) (0.81, 0.78, 0.75 for d = 5→8) within 0.05. Falsified otherwise.
    - Cost: K at c = 15 by direct dots, with ≈ 4400 endpoints at level 8. Moderate; check the time on d = 7 first.
+193. [ ] **Consolidate items 183–192 in sigma_status (internal).** Cover:
+   - geometric: envelope ratio → 1 − θ² (pre-registered at 0.6, 0.7), finite at 0.4;
+   - non-geometric: p₁-dominant matches p₁²/Σp²; p₂-dominant shows no settled rate;
+   - loop-unwinding share ≈ 0.72, with X ≈ 28%;
+   - an honest GAP list for a uniform E(d) bound;
+   - a ROADMAP line edit if needed.
