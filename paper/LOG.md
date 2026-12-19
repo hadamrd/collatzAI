@@ -1979,3 +1979,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 89.** Internal note paper/sigma_status.md: what is proved, the data to k = 19, the pre-registered tests with commits, the mechanism, and σ ≈ 0.475 ± 0.002. Items 90 (positivity of D_k) and 91 (literature check for an O(1) bound on s_k) queued.
 - **Item 90: dead end for a proof.** Above ½ the early negative D transient comes from the dilation state's initial increments (dD₃ flips sign at θ₊ ∈ (0.50, 0.52)), not from the inflow, which is positive from m ≈ 8 at every θ.
   - θ = ½ is inside a positivity interval with a small margin, and s₇ < s₆. No criticality-specific monotonicity mechanism exists.
+- **Item 91.** No O(1) bound on s_k exists in our sources.
+  - PROVED reduction: uniform decorrelation sup_m K_m(T_j) ≤ C(1+v₃(j)) gives sup s_k ≤ 0.698C, using v₃(4^j − 1) = 1 + v₃(j).
+  - The K₁₈(T_j) data stratify cleanly by v₃(j) (about 0.65 + 0.7v₃), supporting the condition. Items 92 (out-of-sample stratification test) and 93 (LEAN period-3 step) queued.

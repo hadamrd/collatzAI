@@ -1316,3 +1316,20 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **Pre-registered outcome.** A positivity proof would have to be a quantitative inequality valid on an interval [·, θ₊), not a mechanism tied to criticality. The margin at ½ is small (dD₃ = 0.018 against a jump of about 0.022 between ½ and 0.52).
 - **Caution.** The R-level increment D₇ at ½ is negative (s₇ < s₆, Pratiher; our e129). So "s_k monotone" is false and only eventual positivity (k ≥ 8, observed to k = 19) is on the table. Dilation-state positivity does not transfer to R directly: R also sums the j ≥ 2 states, whose early oscillations (period 2, item 72) cause the k = 7 dip.
 - **Conclusion (INFERENCE).** A soft monotonicity route to s_k → σ is unpromising. The eventual positivity of the inflow (dI > 0 from m ≈ 8 at every θ tested) is collective, like its rate (item 85). Recorded as a dead end for a proof; useful as an empirical regularity.
+
+**Item 91: no O(1) bound on s_k is known (to us); a precise sufficient condition, with supporting data.**
+- **Literature check (SOURCED and our notes).**
+  - Pratiher Thm 5.6 gives only submultiplicativity c_{a+b} ≤ c_a c_b (exponential bounds).
+  - El Jaouhari's E_n ≤ 8n² (phase_diagram refs) corresponds to s_k = O(k) at best.
+  - phase_diagram §1c lists "S_n ≤ C·n (OFF_n bounded)" as **open**.
+  - No uniform O(1) upper bound on s_k exists in our sources. A wider search was not done (no new downloads this item).
+- **Reduction (PROVED, short).** s_n = 2Σ_j 4^{−j}K_{n−1}(T_j), and T_j(z) − z = (4^j − 1)(3z+1)/3 with v₃(4^j − 1) = 1 + v₃(j) (lifting the exponent). So T_j is at 3-adic distance 3^{−v₃(j)} from the identity.
+  - **If sup_m K_m(T_j) ≤ C·(1 + v₃(j)) for all j, then sup_n s_n ≤ 2C·Σ_j 4^{−j}(1 + v₃(j)) = 0.6984·C < ∞.**
+  - This is the "uniform decorrelation" Γ_m(d) ≤ C(1 + v₃(d)) of phase_diagram §1c, in ladder-state form.
+  - Any subexponential growth (≤ a^j with a < 4) would also do.
+- **Data (VERIFIED, K₁₈(T_j) from item 80; j ≥ 11 accurate to about 1–2% because of the letter truncation there):**
+  - v₃(j) = 0 (j = 1, 2, 4, 5, 7, 8, 10, 11): K ∈ [0.43, 0.86];
+  - v₃(j) = 1 (j = 3, 6, 12): K ∈ [1.24, 1.52];
+  - v₃(j) = 2 (j = 9): K = 2.11.
+  - **Clean stratification by v₃(j), about 0.65 + 0.7·v₃(j)**, exactly the shape the condition needs. The near-diagonal ladder states inherit the diagonal's linear growth at the coarse scale 3^{−v₃(j)}: K(T_{3^v}) tracks Q at depth about v (cf. §1c, Γ(3^v) ≈ (2/3)S_v + const).
+- **Caution.** Boundedness of s_k would not by itself give convergence. And proving the decorrelation bound is the hard part: it is a uniform-in-m mixing statement for pair densities, the same difficulty as before.
