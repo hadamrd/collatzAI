@@ -1968,3 +1968,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 85.** I derived and verified (≤ 2e−9) the chain into the dilation state: translation Z−1 → 2Z−1 → G → E → 2Z+1, via E = θ(1−θ)θG, G = 3(1−θ)K(2Z−1) + θH, K(2Z−1) = θK(Z−1).
   - E has no self-loop (the pre-registered falsification fired). It decays at 0.82 ± 0.01; the translation state alternates around 0.84.
   - So the slow rate is collective. Items 86 (multi-state DMD) and 87 (LEAN chain identities) queued.
+- **Item 86 (partial).** Multi-state DMD of the shell increments.
+  - The pure dilation states K(2^k z) leak the diagonal's linear growth (an eigenvalue-1 mode; I had wrongly included them).
+  - Without them, the leading decaying eigenvalue is 0.80–0.81 (amplitude-weighted) or 0.84–0.86 (normalized): several modes in 0.78–0.9, pre-asymptotic. The 0.84 ± 0.03 prediction is a borderline pass; the negative mode is not robust.
+- **Item 87: LEAN OK.** EChain.lean (the chain identities' integer cores). Items 88 (protocol test at θ = 0.6) and 89 (internal status note) queued.

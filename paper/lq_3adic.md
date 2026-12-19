@@ -1258,3 +1258,24 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - K(2Z+1): 0.911 → 0.883, still falling (item 82).
   - The total inflow dI's ratio of about 0.85 (item 82) is a mix of E's ≈ 0.82 with slower hh/F parts.
 - **Reading (INFERENCE).** Each link of the chain inherits its rate from the next. The states do not close (item 73: the slope-valuation walk). So r₂ is a collective spectral quantity of the shell dynamics d_m = L d_{m−1} (item 75), not attributable to a single loop. The next tool is a multi-state mode decomposition (item 86), not further hand localization.
+
+**Item 86: multi-state DMD of the shell increments (VERIFIED numerics, `experiments/e136_dmd.py`, law17, θ = ½, 41 states, m = 9..17; PARTIAL).**
+- **A robust eigenvalue 1.000 appeared, from my state-set error.** The pure dilations K(2z), K(4z), K(8z) have non-decaying increments 0.2363, 0.1188, 0.0594 ≈ θ^k R_m.
+  - Reason: Z = Y/2 with probability θ, so K(2^k z) contains θ^k Q_m plus decaying parts. That is the diagonal's linear growth leaking into its h-images (INFERENCE from the branch structure; the numbers match θ^k R₁₇ to 0.2%).
+  - These states should have been excluded along with the diagonal.
+- **Without them (38 states):**
+  - amplitude-weighted DMD: leading eigenvalue **0.797–0.812**, stable across all windows (m₀ = 9..12) and ranks 2–6;
+  - row-normalized DMD (each state scaled to unit maximum): **0.84–0.86** at rank ≥ 3 (ranks 1–2 unstable, 0.80/0.91);
+  - single-state ratios at m = 17 range over 0.73–0.95.
+  - So **several modes with rates 0.78–0.9 coexist and m ≤ 17 is pre-asymptotic.** The leading decaying shell eigenvalue lies in about [0.80, 0.86], with the value depending on weighting.
+- **Scoring:**
+  - leading eigenvalue 0.84 ± 0.03: amplitude DMD at the lower edge (0.81), normalized DMD inside. **Borderline pass.**
+  - negative mode near −0.4 to −0.5: it appears only at high rank and wanders (−0.40 to −0.77). **Not robustly identified.**
+  - falsification clause (instability or leading > 0.9): the leading eigenvalue is stable within each weighting but differs between weightings, and the subleading spectrum is unstable. **The finite-state linear picture is adequate only for the leading rate, to ±0.03.**
+- Consequence: consistent with E ≈ 0.82 and dI ≈ 0.85 (items 82/85). Nothing in the DMD suggests a decaying mode with rate > 0.9, so the σ extrapolations (validated out-of-sample, items 79/80) stand.
+
+**Item 87: LEAN EChain.lean (core Lean; axioms propext, Quot.sound).**
+- `e_phi1_empty`: 3y + 1 ≠ 3z′ − 1 + 3k (E's φ₁ branch is empty).
+- `g_phi1_branch_mod`: 3w + 1 = 6z′ − 2 + 2(3t)k ⟹ w = 2z′ − 1 + 2tk (the slope-2 state one level down).
+- `g_h_branch`: the H state.
+- These are the integer cores of item 85's chain identities.
