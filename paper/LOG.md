@@ -1866,3 +1866,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Their c_k = c_{k−1} + s_k is our recursion at θ = ½ (prior art); s₁₆ = 0.47135 matches our R₁₆.
   - They leave boundedness and L² density open (Conj 5.7). Our endpoint theorem proves no L² density, answering the question they leave open.
   - Cite them, and cite KPV for the certificate method.
+- **Item 57 (theory): NEGATIVE.** Reverse Cauchy–Schwarz on the shared ball 2 + 3ℤ₃ cannot make the endpoint theorem quantitative; the bound is useless once Q_{n−1} > 4/3.
+  - The missing lemma for Q_n ≥ cn at θ = ½ (lower half of Pratiher's Conj 5.7) is K_m(y_{aa′}) ≥ c uniformly, e.g. at the 4Z+1 state.
+  - Items 58 (Lean, file written) and 59 queued.

@@ -95,4 +95,11 @@
 55. [ ] **Exact CAP at θ = ½ (directed rounding, e101r, j = 4).** The float64 bound dim₂ μ_{1/2} ≥ 0.93215 would give γ = lim c_k^{1/k} ≤ 3^{0.068} ≈ 1.077, against Pratiher's 1.1447. Make it rigorous with E101_RIG = 1/2 at j = 4, capped, one job. Falsification check: the rigorous ρ must stay < 3^{1−0.93} = 1.0800.
 56. [ ] **θ = ½: R_m convergence vs log growth at N = 17 (chunked).** Their s_k table (s₁₆ = 0.47135) gives an independent data series. Fit both models on their s_k (k ≤ 16, from §5 Table 4) plus our N = 17 value. A float32 law at N = 17 is 516 MB, so use chunked sums under 1.5 GB. Pre-register: harmonic predicts s₁₇ − s₁₆ ≈ 0.0087/17 = 5.1e−4, geometric ≈ 0.91 × 5.2e−4 = 4.8e−4. That difference is too close to separate cleanly, so also fit on m ≥ 10.
 
+57. [x] RESULT: NEGATIVE for the natural route. Reverse Cauchy–Schwarz on the shared ball 2 + 3ℤ₃ gives a cross-term bound that is useless once Q_{n−1} > 4/3, i.e. from n = 2. The missing lemma is K_m(y_{aa′}) ≥ c uniformly (e.g. the Syracuse state 4Z+1) (§11.5). **Theory: quantitative endpoint, Q_n ≥ c·n at θ = ½?** This would PROVE part of Pratiher's Conj 5.7. Needs R_n ≥ c > 0, i.e. the difference laws ν_α = law(Z − αZ′) have densities bounded below near the feed points y_{aa′}.
+  - Ruled out already: (i) finite-truncation sub-solutions, because the restricted SCC root at θ = ½ must be ≤ 1 (else R_n would grow exponentially, contradicting the data); (ii) Cauchy–Schwarz on ν̂ = μ̂·μ̂(α·), which only gives Σ|ν̂| ≲ Q_n.
+  - Try: make the martingale/Fatou proof of §9.5 quantitative via the disjoint-support step (the mass that F_a puts in 2 + 3ℤ₃). Falsify any claimed bound against R_m ≈ 0.47.
+58. [ ] **LEAN: lower half of the recursion.** For nonnegative terms, (Σ_a x_a)² ≥ Σ_a x_a², so dropping cross terms gives Q_n ≥ A₂Q_{n−1} once combined with PairRec's `diagonal` bijection. Core Lean, Nat form, with a non-vacuity example. This also formalizes Pratiher's Thm 5.6(i) inequality c_k ≥ c_{k−1}.
+
+59. [ ] **Is K_m(4Z+1) bounded below at θ = ½? (numerics, then theory).** Compute K_m(¼, −¼) for m ≤ 14 from law14_0.5 (e108 with A = 4, C = 1, printing raw K_m). Pre-register: bounded away from 0 and convergent. If it decays to 0, the missing lemma of item 57 is false for that state and a different feed pair must carry R_n.
+
 ## Done

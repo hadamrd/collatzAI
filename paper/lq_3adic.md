@@ -869,3 +869,18 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **Other results:** Thm 5.6(ii) c_{a+b} ≤ c_a c_b; Thm 5.6(iii) γ = inf c_k^{1/k} (Fekete); Thm 5.3 c_k ≤ 2^k; Cor 5.9 γ ≤ 1.1447 from c₁₆.
 - **Conjecture 5.7:** "s_k → σ ≈ 0.47 … no square-integrable density." They also write that Thm 5.6 "alone does not decide whether c_k is bounded".
 - **Novelty check.** They do **not** prove c_k → ∞ or the absence of an L² density. Our endpoint theorem (§9.5) does, unconditionally at θ = ½ (A₂ = 1). So it remains our contribution, to be stated as resolving the boundedness question they leave open. INFERENCE about novelty, limited to this paper.
+
+**Item 57: can the endpoint theorem be made quantitative (Q_n ≥ cn at θ = ½)? (sketch; NEGATIVE for the natural route)**
+- **What the qualitative proof uses.** For odd a, φ_a(ℤ₃) = 2^{−a}(1 + 3ℤ₃) is the *whole* ball B = 2 + 3ℤ₃. So the pieces F_a = 3f∘φ_a⁻¹ (a odd) all live on B. If f ∈ L² and A₂ = 1, the cross terms vanish, the supports are pairwise disjoint, and infinitely many disjoint sets of measure |supp f|/3 cannot fit in B.
+- **Natural quantitative route: reverse Cauchy–Schwarz on B at level n.** With unit-mass pieces g_a:
+  - ‖Σ_{a odd} p_a g_a‖² ≥ (P_odd)²/|B| = 3P_odd², where P_odd = 1/(1+θ);
+  - the diagonal part is Σ_odd p_a²‖g_a‖² = 3Q_{n−1}Σ_odd p_a²;
+  - so the cross part is ≥ 3P_odd² − 3Q_{n−1}Σ_odd p_a².
+  - This is positive only while Q_{n−1} < P_odd²/Σ_odd p_a². At θ = ½ that threshold is (4/9)/(1/3) = 4/3, and Q₁ = 5/3 already exceeds it. **No lower bound on R_n survives for n ≥ 2: FAILS.**
+- **Ruled out:**
+  - finite-truncation sub-solutions (a finite SCC root ≥ 1 at θ = ½ would make R_n grow exponentially, contrary to the data, which sit at 0.47);
+  - Fourier Cauchy–Schwarz;
+  - the reverse Cauchy–Schwarz above.
+- **What a proof needs (INFERENCE).** A lower bound on the *local* overlap ⟨g_a, g_{a′}⟩ for a ≠ a′ that does not degrade as ‖g_a‖ grows. Equivalently, the difference laws ν_α = law(Z − αZ′) must have densities bounded below at the feed points: K_m(y_{aa′}) ≥ c uniformly in m.
+  - A natural target is the Syracuse pair (a, a+2), where y = 4Z+1 (§11.4). We need K_m(¼, −¼) ≥ c > 0 for all m. Numerically K_m(4Z+1) at θ = ½ is bounded and does not decay (κ_m·Q_m ≈ 0.94-ratio data, §11.3); a proof is open.
+- Status: OPEN; this is the precise missing lemma for Pratiher's Conj 5.7 (lower half).
