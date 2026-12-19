@@ -124,8 +124,10 @@ Claim labels follow the project rules: PROVED, LEAN, VERIFIED, SOURCED, INFERENC
 | H_trunc for all m | likely FALSE (INFERENCE, j = 366) | 112 |
 | H_δ with δ ≈ 0.12–0.15 | CONJECTURE (data m ≤ 16) | 112 |
 | shell angular equidistribution | VERIFIED (all θ tested) | 120 |
-| coarse rotating profile (×(−1/2), d ≤ 5) | VERIFIED; derivation GAP | 122, 124 |
-| digit-side convergence ≈ 0.82/level, k ↦ 2k transport | VERIFIED (θ = ½, 0.6; L = 3); operator GAP | 125 |
+| coarse rotating profile (×(−1/2), d ≤ 5) | rotation VERIFIED, = transport by 2^{−a} (127); 'stationary' FALSIFIED: decays geometrically, rate set by inflow X (129) | 122, 124, 127, 129 |
+| shell coarse profile = u₀-twisted digit spectrum | PROVED (clean regime), VERIFIED ≤6e−15 | 129 |
+| digit-side diagonal operator D: marginal eigenvalues \|ĝ(2πr/ord)\|, even r only | PROVED; LEAN finite facts `DigitOp.lean` | 127, 129 |
+| digit-side convergence, k ↦ 2k transport | VERIFIED; the '0.82' rate is pre-asymptotic (asymptote 0.910 at ½, L = 3) | 125, 127 |
 | uniform Chernoff over siblings | FALSE (log-mgf ~ 3^{c/2}) | 121 |
 | **sup s_k < ∞; s_k → σ** | **OPEN** | — |
 
@@ -133,5 +135,5 @@ Claim labels follow the project rules: PROVED, LEAN, VERIFIED, SOURCED, INFERENC
 - Bounding sup s by H_δ needs control of Σ_{c ≥ v+2} S_c(j) that is uniform in j.
 - The fine part is sub-Gaussian, ~3^{−c/2} per shell, and summable.
 - The coarse part is a stationary profile of fixed size (~10–15% non-uniformity per shell, ∝ shell mass), so by itself it does not give a uniform δ.
-- What is missing is a derivation of that coarse profile from the IFS: item 127, the digit-side transfer operator. With it, the profile's contribution becomes a computable constant rather than a data fit.
+- *Update (items 127–129).* The coarse profile is not stationary. It is a transient, transported by the exact diagonal operator D and sustained by the cross-branch inflow X; it decays geometrically at each resolution, with a rate tending to 1 as the resolution refines. The missing piece is now a closed model of X (item 131).
 - None of this is a proof of anything about Collatz, or of Pratiher's Conj 5.7.
