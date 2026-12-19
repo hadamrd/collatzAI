@@ -37,26 +37,32 @@ Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
 
 **S3 (log-likelihood walk). ROUTINE.**
 - log(3^k P(ω|k)) = Σ_{i≤k} X_i with X_i := log 3 + log p_{ω_i} iid.
-- E X_i = log 3 − H(θ) and Var X_i = σ²(θ) > 0. All exponential moments are finite, since the tail of log p_a is linear in a.
+- E X_i = log 3 − H(θ) and Var X_i = σ²(θ) > 0. Only a finite variance is used.
+  - *Audit fix:* not all exponential moments are finite; E e^{tX} = 3^t Σ p_a^{1+t} diverges for t ≤ −1.
 
 **S4 (walk escapes upward). PROVED** (classical; cite).
 - θ < θ₁: E X > 0, so Σ X_i → +∞ a.s. (strong law of large numbers).
 - θ = θ₁: E X = 0 and σ² > 0, so lim sup_k Σ_{i≤k} X_i = +∞ a.s.
-  - The CLT gives P(S_k > M√k) → P(Z > M) > 0.
-  - {lim sup S_k/√k > M} is exchangeable, so by Hewitt–Savage it has probability 0 or 1. By reverse Fatou it is ≥ P(Z > M) > 0, hence it is 1. (Alternatively, the law of the iterated logarithm.)
+  - The CLT gives P(S_k > M√k) → P(Z > M/σ) > 0.
+  - {S_k > M√k infinitely often} is a tail event, so by Kolmogorov's 0–1 law (or Hewitt–Savage) it has probability 0 or 1. By reverse Fatou it is ≥ P(Z > M/σ) > 0, hence it is 1. (Alternatively, Chung–Fuchs or the law of the iterated logarithm.)
 
 **S5 (differentiation). PROVED** (classical; cite).
 - If μ = f·m with f ∈ L¹(m), then f_k = E_m[f | 𝓕_k] → f m-a.e. (Lévy's upward theorem on the 3-adic filtration).
 - Hence the limit is finite m-a.e., and so μ-a.e. because μ ≪ m.
 
-**S6 (assembly). PROVED.**
+**S6 (assembly: μ_θ ⊥ m). PROVED** (fixed after the fresh-agent audit).
 - For θ ≤ θ₁, S2 and S4 give lim sup_k f_k(Y) = +∞ for P-a.e. ω.
 - The set E = {y : lim sup f_k(y) = ∞} is Borel, since the f_k are simple, and Y^{−1}(E) has P-measure 1. So μ(E) = 1. No injectivity of the coding map is needed.
-- If μ ≪ m, S5 gives μ(E) = 0, a contradiction. ∎
+- For *any* finite μ, f_k = 3^k μ(cell) is a nonnegative martingale under m. So it converges m-a.e. to a finite limit (Doob), and m(E) = 0.
+- Hence μ ⊥ m: μ is **singular**, not merely "not absolutely continuous".
+  - The first version of S6 used S5 and proved only "not ≪ m". That gap is fixed, and S5 is no longer needed for Part I. ∎
 
 **Remarks.**
 - σ² > 0 is essential. The Bernoulli convolution at λ = ½ with fair coins has entropy = log 2 and is Lebesgue, and there X_i ≡ 0.
-- The phase diagram had θ < θ₁ via Kakutani or the Rényi bound. S1–S6 cover θ = θ₁ as well. This is a new claim and must be checked by a fresh agent before it is used.
+- The phase diagram had θ < θ₁ via Kakutani or the Rényi bound. S1–S6 cover θ = θ₁ as well.
+- **Fresh-agent audit (2026-12-19):** S1–S5 OK. S6 had a statement gap (it proved only "not ≪"), now fixed. Two wording slips (S3 moments, S4 normalization) are fixed. θ₁ = 0.390910…, σ²(θ₁) ≈ 0.930. The boundary case stands.
+- After the E-chain headline, Part I becomes Workstream 0 item 2 (Lean). Lean needs: a nonnegative martingale converges a.e. (Mathlib has submartingale convergence), and lim sup = +∞ for a mean-zero, positive-variance iid walk.
+  - If Mathlib lacks the latter, first find a finite-level reformulation, e.g. via a quantitative anti-concentration bound P(max_{k≤N} S_k ≤ M) → 0.
 
 ## 2. Part II: absolutely continuous for θ > θ₁
 
@@ -126,6 +132,19 @@ Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
     - the diagonal w = w′ contributes ≤ 3^n·max P(w)·P(G_{n,l}) ≤ P(G_{n,l}), by A5;
     - pairs placed at random contribute ≈ P(G_{n,l})².
   - So the condition says: among typical heads with the same total, offsets mod 3^n collide at most n^{O(1)} times more often than the diagonal allows.
+- **Observation (PROVED; director's order 2 of 2026-12-19; also checked numerically).** Tao's archimedean route is closed at every θ ≠ ½.
+  - Archimedean injectivity of O_k mod 3^n needs the typical total l ≈ κn·E[a] to satisfy l ≤ n·log₂3, i.e. **κ·E[a] ≤ log₂3**.
+  - The entropy condition of A5 needs **κ·H > log 3**.
+  - Both hold only if H/E[a] > log 3/log₂3 = ln 2.
+  - For Geom(θ), H = h(θ)/(1−θ) and E[a] = 1/(1−θ), so **H/E[a] = h(θ)**, the binary entropy, and h(θ) ≤ ln 2 with equality only at θ = ½. So the two windows are disjoint for every θ ≠ ½:
+
+    | θ | 0.42 | 0.45 | 0.48 | 0.5 | 0.55 | 0.6 |
+    |---|---|---|---|---|---|---|
+    | entropy: κ > | 0.9366 | 0.8781 | 0.8251 | 0.7925 | 0.7184 | 0.6530 |
+    | injectivity: κ ≤ | 0.9193 | 0.8717 | 0.8242 | 0.7925 | 0.7132 | 0.6340 |
+
+  - At θ = ½ the windows meet at κ = log₂3/2. Tao's polynomial slack, the n^{O(C²)} in the gate, is exactly what lets the proof through there.
+  - **Consequence:** off ½, GC cannot come from archimedean size. It must be a **purely 3-adic** equidistribution/collision statement. This is the reason Part II reduces to GC.
 - *Why it is the crux.*
   - **Archimedean injectivity is gone.** For θ ≠ ½ the typical head needs e^{kH} ≥ 3^n words. Then its total l ≈ k/(1−θ) exceeds n·log₂3, so the integer numerators of O_k are no longer < 3^n, and injectivity mod 3^n by size fails. (At θ = ½ the two thresholds coincide exactly.)
   - **The gate is necessary.** For θ < ½ the ungated L²-dimension of μ_θ is < 1, because atypical words (the 3p₁² self-loop, lq_3adic §11) create excess collisions. GC must use typicality.
@@ -148,7 +167,7 @@ Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
 | S3 | log-likelihood is an iid walk, σ² > 0 | ROUTINE |
 | S4 | SLLN / lim sup = +∞ at zero drift | PROVED (classical) |
 | S5 | Lévy upward: f_k → f a.e. | PROVED (classical) |
-| S6 | singular for θ ≤ θ₁ (boundary included) | PROVED (new at θ = θ₁; needs a fresh-agent check) |
+| S6 | singular (μ ⊥ m) for θ ≤ θ₁, boundary included | PROVED (new at θ = θ₁). Fresh-agent audit 2026-12-19: correct after the S6 martingale fix |
 | A1 | L¹-Cauchy ⇒ a.c. | PROVED |
 | A2 | polynomial chain ⇒ L¹-Cauchy | PROVED |
 | A3 | head/tail L¹ inequality, per l-class | ROUTINE |
@@ -158,3 +177,27 @@ Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
 | A7 | assembly | PROVED given A3–A6 |
 
 Net: **singular for θ ≤ θ₁** is outline-complete (DRAFT). **a.c. for θ > θ₁** ⟸ GC(θ) + A4(θ); GC is the only OPEN lemma.
+
+## 5. GC kill test (director's order 2; numerics test the named step GC). PRE-REGISTRATION, written before any computation
+
+**Statistic.** Fix θ and n. Within a class (k, l), every head has probability (1−θ)^k θ^{l−k}, so the weights are uniform and θ only selects the typical class.
+- l = l*(k) is the most probable total, the mode of A_k.
+- k = the smallest integer with N := C(l−1, k−1) ≥ 3^n. This is the entropy condition of A5, met at the threshold; then 1 ≤ N/3^n is bounded.
+- c(x) = #{heads in the class with O_k ≡ x mod 3^n}.
+
+Reported per (θ, n):
+- **R = Σ_x c(x)²/N**: the collision ratio against the diagonal (the order's statistic);
+- the random baseline R₀ = 1 + (N−1)/3^n;
+- **E = (R − 1)·3^n/(N − 1)**: off-diagonal coincidences relative to random placement.
+- GC's per-class condition is equivalent to F := 3^n Σ(c/N)² ≈ 3^n/N + E ≤ n^{O(1)}. With k at the threshold, R ≈ 1 + E·N/3^n, so R and E agree up to a bounded factor.
+
+**Prediction (GC).** R ≤ n^C and E ≤ n^C, with C fixed.
+
+**Kill rule.**
+- GC is killed at θ if E (equivalently R) grows exponentially in n. Operationally: the successive ratios E_{n+1}/E_n stay ≥ 1.10 over the last 5 values of n with no downward trend, and E ≥ 5 at the largest n.
+- Anything bounded, or with ratios trending to 1, is consistent with GC (not a proof).
+- θ ∈ {0.42, 0.45, 0.48, 0.55, 0.6}, with n as large as fits the caps (≈ 14).
+
+**Code.** `experiments/e202_gc_test.py`.
+- Exact integer counts by a DP over the head recursion O_k(a₁…a_k) = φ_{a₁}(O_{k−1}(a₂…a_k)), with O₀ = 0 mod 3^{n−k}.
+- Validated against brute-force enumeration for small n.

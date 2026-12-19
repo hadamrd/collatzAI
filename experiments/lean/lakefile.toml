@@ -1,0 +1,14 @@
+# Own Lake project for the collatzAI Lean files (Lean hygiene, director's order 2026-12-19 (2)).
+# Mathlib pinned to an exact revision; no dependency on any grh-compact module.
+name = "CollatzLean"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+# Library modules built by `lake build <Module>`; E-chain files are added as roots when created.
+[[lean_lib]]
+name = "Collatz"
+srcDir = "."
+roots = ["PhaseEdgesQ"]
