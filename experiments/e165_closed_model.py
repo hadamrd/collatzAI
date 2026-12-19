@@ -38,6 +38,8 @@ truthW = {v: spec(Gstate(v, 1, 0), v).real for v in range(v0-1, min(vmax, tmax)+
 print(f"theta={th} L={L} v0={v0}")
 prm, prt = None, None
 for v in range(v0+1, vmax+1):
+    if os.environ.get('E165_TRUEV'):                          # diagnosis: true 2Z+1 sector each level (inflow included)
+        V = spec(Gstate(v-2, 2, 1), v-2).ravel()
     X = (TW@(OPB@(OPA@V))).real                              # uses V_{v-2}
     Wm = D@Wm + X; V = LOOP@V
     nm, mm = twist_nonu(Wm.reshape(nU, B), v); line = f" v={v}: model twisted rate "

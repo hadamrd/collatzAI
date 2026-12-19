@@ -2171,3 +2171,22 @@ Only (ii) reaches the coarse shell profile, through the chain T₁ → identity.
   This is a damped transient. D's homogeneous modes (0.655) decay relative to the ω₁-forced response by (0.655/0.75)^n, and its phases interfere. The asymptote is 1 − θ²; this is untestable without a law of depth ≥ 22.
 
 **Status.** At resolution 3², the coarse shell profile at θ = ½ is now *explained*: a closed linear model built from exact maps (PROVED), driven by the digit non-uniformity of the 2Z+1 state, with only an initial condition taken from data. The remaining approximation, VERIFIED small, is dropping the orbit-constant inflows (≤ 1.5%).
+
+#### Item 140 — the closed three-sector model at L = d = 3: FALSIFIED (pre-registered); diagnosis
+
+**Pre-registered predictions (e165, L = 3, iterated from truth at v₀ = 6).**
+- **(i) θ = ½, v = 12–14 within 0.005 of law17: FAILED.** Model 0.9074, 0.9063, 0.9054 vs truth 0.9150, 0.9136, 0.9124. The miss is ≈ 0.007 and systematically low. X stays at cos 0.991–0.999.
+- **(ii) θ = 0.6, peak at v = 11 ± 1 of height 0.8847 ± 0.01: FAILED.** The model has no peak (≈ 0.83–0.84 throughout), and its X drifts from the truth (cos 0.988 → 0.855 by v = 11).
+
+**Diagnosis (VERIFIED).** I replaced the closed 2Z+1 evolution (LOOP only) by the *true* 2Z+1 sector at each level, which includes its inflow.
+- θ = ½: d = 3 rates 0.9135, 0.9140, 0.9144, 0.9140, 0.9134, 0.9127 (v = 8..13) vs truth 0.9168, 0.9168, 0.9163, 0.9157, 0.9150, 0.9136.
+  - The miss is ≤ 0.0017 at v ≥ 11, so at ½ **the whole d = 3 error is the dropped 2Z+1 inflow**.
+  - Its non-constant part is only ~1.5% per level (item 138), but it accumulates in D's slow r = 2 mode at L = 3.
+- θ = 0.6: still 0.8620 vs 0.8847 at v = 11, a miss of 0.02. One step from the true 2Z+1 sector, the model X has cos 0.98–0.996 and norm ratio 0.92–1.02 (e164). The missing ~5% of X lands in D's slow mode.
+  - INFERENCE: the missing pieces are the s = 2 tower ((1,5), the T₂ sector, with share ≈ 0.02–0.036 of |N W| at 0.6, item 131) and the other T₁ predecessors (4,3), (2,3), (4,1).
+
+**Status.**
+- The three-sector model is quantitatively valid at d = 2, θ = ½ (item 139).
+- At d = 3, θ = ½ it needs the 2Z+1 inflow. That is the sigma slow-mode chain translation → 2Z−1 → G → E → 2Z+1 (item 85), now at the refined level.
+- At θ = 0.6 it also needs the T₂ sector.
+- This links the two phenomena more tightly. The same inflow that carries the s_k slow mode supplies the residual of the coarse profile at finer resolution (INFERENCE).
