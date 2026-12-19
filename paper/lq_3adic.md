@@ -1958,3 +1958,26 @@ The mass-normalised decay rate of |N X_v| (the orbit-non-constant part of the cr
 - The X mass share itself is erratic: at 0.52 it changes sign, so X's k ≠ 0 mass crosses zero. Only the non-constant norm has a clean rate.
 - **Consistency with item 129 at d = 2.** If the true rate is max(D rate, X rate), it should be 0.75 at ½ and 0.64 at 0.6. Observed: 0.78 and 0.645 (consistent).
 - **Not explained at d = 3.** The truth (0.94 at ½, 0.89 at 0.6) is slower than both D (0.910, 0.842) and X (0.75, 0.66). Either the projection of X on the twisted r = 2 mode decays more slowly than |N X|, or the regime is pre-asymptotic. Queued in item 132.
+
+#### Item 131 (scoped) — anatomy of the inflow X: an exact θ²-tower over the (1, 1+2s) cross terms (e160)
+
+**Tower identity (PROVED).** y_{a+1}(z) = y_a(2z), so β_{a+1}(z) = θ·β_a(2z) and the parity conditions agree.
+- The map z ↦ 2z sends the low class to u₀ ↦ 2u₀ − 1 and the top block to t ↦ 2t + c(y). The carry phase cancels in a cross term, because both branches are evaluated at the same z.
+- Hence X^{(a+1,a′+1)}(2u₀−1, 2^{−1}k) = θ²·X^{(a,a′)}(u₀,k). This map is a permutation, so it preserves norms and commutes with the orbit projector. So
+
+  X_v = Σ_{s≥1} Σ_{a≥1} θ^{2(a−1)} Π^{a−1} X_v^{(1,1+2s)}.
+
+**VERIFIED (law14, L = 3, v = 4..9, θ = 0.4, ½, 0.6).**
+- Within each tower the share ratios are exactly θ²: 0.160, 0.250, 0.360. The decay rates are identical at every v.
+- (1,3), i.e. s = 1, dominates: it accounts for 93–99% of |N X|. The (1,5) family is small and erratic, with sign changes.
+- The mass-normalised rate of (1,3) against 1 − θ²:
+
+  | θ | rate of (1,3) | 1 − θ² |
+  |---|---|---|
+  | 0.4 | 0.822 → 0.832 (rising) | 0.84 |
+  | ½ | 0.747–0.760 | 0.750 |
+  | 0.6 | 0.63–0.70, oscillating (mean 0.662) | 0.64 |
+
+  The INFERENCE "rate ≈ 1 − θ²" holds to ≈ 0.02 but is not exact.
+- **Meaning.** The (1,3) term is the cross-spectrum between the Y-branches a = 1 and a = 3. Since u_{Y₃} = 4u_{Y₁}, these are pairs at the ladder state T₁ refined by digits. So the inflow into the identity sector is fed by the near-T₁ sector.
+- The closed (identity + near-T₁ + …) system is not built; it is queued as item 133.
