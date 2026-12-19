@@ -1809,3 +1809,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Reading (INFERENCE): one strongly connected off-diagonal component, whose radius ρ_off ≥ 3p₁² is raised by level repulsion with the "1" mode.
   - The dim₂ formula log₃((1+θ)/(1−θ)) survives, since it needs only ρ_off < A₂ (margin 1.03 vs 1.225).
   - Items 41 (BFS connectivity) and 42 (direct ρ_off) queued.
+- **Items 37–38 (e111).**
+  - The b = 2 loop family grows toward 3p₁² from below, so it is fed and in the same component.
+  - Self-caught error: states Z′ = AZ + C with A not a power of 2 change identity with the level (primitive root), so the e109 7Z+1 / 5Z+1 rows are void.
+  - The second mode is not resolvable at float32.

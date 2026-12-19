@@ -717,3 +717,19 @@ New laws: θ = 0.35 and 0.45 at N = 14, θ = 0.42 at N = 16. Two columns are tra
   - That pattern fits level repulsion between the loop (3p₁²) and the generic "1" mode, which become degenerate at θ = 0.4226.
 - **What survives.** The q = 2 conjecture, and the sharp formula dim₂ = log₃((1+θ)/(1−θ)) for θ < ½, need only ρ_off(θ) < A₂. The margin is large (≈ 1.03 vs 1.2254 at θ = 0.42), so the formula is **not** falsified.
 - The correct target statement is: **ρ_off(θ) < A₂ for θ < ½**, where ρ_off is the spectral radius of 𝓛 on the feed-closure of {y_{aa′}}.
+
+**Items 37–38 (VERIFIED, `experiments/e111_states.py`, N = 14).**
+
+Growth K_m/K_{m−1}, last four levels:
+
+| state | θ = 0.2 (3p₁² = 1.92) | θ = 0.3 (3p₁² = 1.47) |
+|---|---|---|
+| b = 1 loops 2Z+1, 4Z+3, 8Z+7 | 1.9200–1.9201 | 1.4704–1.4717 |
+| b = 2 family 2Z−1, 4Z−3, 16Z−15 (own loop weight 3p₂² = 0.077 / 0.132) | 1.87 → 1.916, 1.913 → 1.918, 1.84 → 1.913 (rising) | 1.37 → 1.446, 1.445 → 1.460, … |
+| b = 3 family 16Z−3 | 1.9198 | 1.4681 |
+| other 2Z ± 3 | rising toward 1.92 | rising toward 1.47 |
+
+- **The b = 2 loop is fed and sits in the same component.** Its growth approaches 3p₁² from below instead of 3p₂². This is consistent with one off-diagonal component dominated by the b = 1 loop.
+- **Caveat (a self-caught error in the e109 reading).** A state Z′ = AZ + C with A not a power of 2 (7Z+1, 5Z+1) is *not* a fixed state across levels. Since 2 is a primitive root mod 3^m, A ≡ 2^{k_m} mod 3^m with k_m changing with m. Their "growth" (7Z+1: 1.9224, rising above 3p₁²) is therefore not the growth of a single state and must be disregarded.
+  - The item-36 statement "generic states grow at the same rate" holds for the genuine 2^k states listed here.
+- **Item 37 (second mode).** At θ ≤ 0.2 the residual is at float32 noise, so it cannot be resolved. At θ = 0.3 and 0.35 the subleading rate is about 0.97 r₁ and 0.94 r₁. That is far from the naive candidates 3p₂² = 3p₁p₃ ≈ 0.13–0.16: the approach is a near-r₁ polynomial or cluster, not a separate loop. Resolving it needs float64 or exact laws.
