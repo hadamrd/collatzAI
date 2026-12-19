@@ -2292,4 +2292,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - The only depth-7 coset that fails is the one containing −1. The director's torsion-localization prediction holds.
     - Certified given A_r: at θ = 0.501 (< 0.50397), a.e. g on 242/243 of the minus half has an L² density.
     - Torsion lemma PROVED and VERIFIED (e226): Q_n(g) = (3ρ₀)^n for n ≤ v₃(g+1).
-  - Item 5: BetT1.lean is LEAN (T1 isometry, at most one root mod 3^k, Z parity): standard axioms, leanchecker passed, e225 + decide instances. Prior-art grep: none. Fresh-agent audit pending.
+  - Item 5: BetT1.lean is LEAN (T1 isometry, at most one root mod 3^k, Z parity): standard axioms, leanchecker passed, e225 + decide instances. Prior-art grep: none. Fresh-agent statement audit: faithful for the Theorem A use; narrower in (a) ≤ 1 not = 1, (b) no plus half, (c) Z only for odd d. Logged in the Lean plan.

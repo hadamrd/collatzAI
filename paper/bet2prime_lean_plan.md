@@ -4,7 +4,12 @@ Status (2026-12-19, orders (9) item 5): **A2–A5 are LEAN** in `experiments/lea
 - Theorems: `pow_sub_pow_eq`, `Sg_mod3`, `D_sub_D`, `Uq_mod3`, `T1_factor`, `T1_root_unique`, `T1_card_le_one`, `Z_parity`.
 - Standard axioms only; leanchecker replay passed; peak 3.5 GB.
 - Audit so far: e225 exact Python (471 T1 pairs, BAD = 0, every pair has exactly one root; wrong variants W1 and W2 fail), plus kernel `decide` instances in BetT1Audit.lean (d = 4: one root at level 4; wrong variant d = 6: three roots at level 3).
-- The fresh-agent statement audit is still pending.
+- Fresh-agent statement audit (2026-12-19): **faithful for Theorem A's use**. Its Python check found 0 mismatches between counting g and counting h on 300 pairs. Narrower than the paper in three listed ways:
+  - (a) a bound ≤ 1, not = 1: existence of the root is not formalized, so the exact equalities E R^{T1} = 3P(T1⁻) are not covered. Fix: injective ⇒ bijective on the 3^{k−1} classes.
+  - (b) the plus half is not covered;
+  - (c) only the odd-d case of Z is covered; the 6 ∣ d, u₁ ≢ v₁ case belongs with T2.
+  - The g ↔ h = g⁻¹ bijection on residues ≡ 2 (mod 3) is trivial but not in Lean.
+  - Next small items: (a) and (b).
 - Side fact (e225): T1 also holds on the plus half h ≡ 1, with no parity condition, since U ≡ a − b (mod 3).
 
 ## Prior-art grep (standing rule, 2026-12-19)
