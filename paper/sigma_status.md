@@ -175,7 +175,7 @@ At fine resolution the D-transported part decays only at |ĝ| → 1, so a unifor
 | tail-inclusive Σ-max ≤ 0.05 | FALSIFIED (≈ +0.09); the tail shells are in the non-clean regime | 150 |
 | small v (0, 1): the excess (up to +0.110 at (1,14)) is carried by low conductor shells c = 3..6, not coherent sums | VERIFIED; coherent-sum structure FALSIFIED at v = 0, 1 | 151 |
 | H_Ψ: Σ_{c ≥ v+2} S_c(j) ≤ Ψ·max_{c ≤ m} s_c, Ψ < 3/2 ⇒ sup s < ∞ | PROVED (conditional; uses overlap formula and `wsum_add_const`); LEAN `psi_bound` for the induction step (`PsiBound.lean`, 154) | 151 |
-| H_Ψ (all j) with Ψ ≈ 0.64 | **AT RISK** (item 159): sup Ψ = 0.620 at m ≤ 15, but a near-T₁ path has non-decaying shells ≈ 0.012 (c ≤ 17), so the all-j sup may be unbounded; '→ 0.64' withdrawn | 151, 153, 159 |
+| H_Ψ (all j) with Ψ ≈ 0.64 | CONJECTURE; sup Ψ = 0.620 at m ≤ 15. The near-T₁ threat (159) is bounded: plateaus end at 2k+1 with heights ×0.745/k (161) | 151, 153, 159, 161 |
 | H_Ψ,trunc (j ≤ n) | live proof target; suffices by item 151 + item-103 tail term; scan queued (162) | 151, 159 |
 
 ### Logic flow, as it now stands
@@ -197,7 +197,7 @@ Nothing in this section proves anything about Collatz, about Pratiher's Conj 5.7
 3. **But not every direction behaves this way (159–160).** Near T₁, i.e. j → ±1 3-adically, the greedy best-descendant gain per level is ≈ κ(θ)·s_c, with κ ≈ 0.025–0.035 at ½.
    - Off ½ this decays at A₂ < 1 and is harmless.
    - At ½, where A₂ = 1, it does not decay for c ≤ 17.
-   - So **the all-j forms H_δ / H_Ψ may be false at ½** (CONJECTURE, pending item 164 on whether κ_c → 0).
+   - So the all-j forms H_δ / H_Ψ looked at risk at ½. *Resolved by items 161/164 (INFERENCE):* each near-T₁ path of depth k plateaus only until c = 2k+1, with heights ∝ 0.745^k. The contribution is bounded and the threat recedes; the 2k+1 rule beyond the data is assumed.
 4. **The proof-relevant hypotheses are the truncated ones** (j ≤ n; item 103's tail term handles j > n).
    - H_trunc is VERIFIED to m ≤ 17 (item 94), and H_Ψ,trunc is to be scanned (item 162).
    - The near-T₁ residue paths correspond to integers j ≈ 3^m with weight ≈ 4^{−3^m}, so they are invisible to the overlap sum.

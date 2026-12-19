@@ -2584,7 +2584,7 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - The literal j = 1 path is *not* the issue: K_m(T₁) − K₁ = 0.0642 at m = 17, with increments ≈ ×0.9 per level. Single separations j = 1 + 3^k jump by ±0.026, 0.022, 0.016, 0.012 at c = k+1 (k = 7..10, ×0.77) and then settle.
 - The non-decaying gain comes from the *greedy path through the near-T₁ subtree*. Sibling spreads there are ≈ 0.018 per level (c = 16, 17), against 0.003 along j*.
 
-**Verdict: FALSIFIED.**
+**Verdict: FALSIFIED.** *(Consequences below partly withdrawn by items 161/164: the plateau ends at c = 2k+1 and heights fall ×0.745 per k, so the near-T₁ contribution is bounded.)*
 - j*₁'s tail ratio over c = 13..17 is ≈ 0.97–1.0, which is ≥ 0.9.
 - At ×0.974 per level, j*₁ would reach Σ S ≈ 0.61 and overtake j* (≈ 0.42).
 - At a constant 0.012 per level, Σ S reaches 1 (i.e. Ψ = 3/2) near m ≈ 86, and sup_j K_m(T_j) − Q₀ would be unbounded.
@@ -2624,3 +2624,42 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - If κ stays bounded below at ½, then sup_j (K_m(T_j) − Q₀) ≳ κ·(Q_m − Q_{m₀}), which grows linearly in m. The all-j H_δ and H_Ψ would then be FALSE at ½, and the critical point would be precisely where the all-j uniform forms break.
 - The ½-specific feature (A₂ = 1) is the same one that makes Q_m → ∞ (no L² density) and the ladder comparison tight (items 94–103).
 - None of this affects the truncated forms (item 159). Nothing about Collatz is proved.
+
+#### Items 161 + 164 — near-T₁ plateaus end at c = 2k+1 with heights ×0.745 per k: the item-159 threat is bounded (e178, law17, ½)
+
+**Method.** For each separation depth k, start at j = 1 + t·3^k (t = 1, 2; the better is kept), i.e. separated from 1 exactly at level k+1. Then extend greedily (best of 3 children) to c = 17 with direct dot products.
+
+**Data (VERIFIED).** S_c along the path:
+- a jump at c = k+1 (0.064, 0.047, 0.035, 0.026, 0.020, 0.015, 0.011 for k = 4..10, i.e. ×0.74);
+- a dip at k+2;
+- then a **plateau** from c ≈ k+3, followed by decay ≈ ×0.75.
+
+| k | plateau (c) | plateau ends | h_k (mean) | h_k/h_{k−1} | Σ S at c = 17 |
+|---|---|---|---|---|---|
+| 4 | 7–9 | **9** | 0.0430 | | 0.337 |
+| 5 | 8–11 | **11** | 0.0320 | 0.74 | 0.293 |
+| 6 | 9–13 | **13** | 0.0236 | 0.74 | 0.250 |
+| 7 | 10–15 | **15** | 0.0175 | 0.74 | 0.210 |
+| 8 | 11–17 | ≥ 17 | 0.0127 | 0.73 | 0.171 |
+| 9 | 12–17 | ≥ 17 | 0.0095 | 0.75 | 0.134 |
+| 10 | 13–17 | ≥ 17 | 0.0071 | 0.75 | 0.109 |
+
+- **The plateau ends at c = 2k+1 at all four k where the end is visible (k = 4–7).** This is the near-T₁ analogue of the clean regime m ≤ 2v+1 around the identity.
+- The k = 8 path (j*₁ of item 159) looked flat only because its plateau ends exactly at c = 17, the data edge.
+
+**Item 161 pre-registered** (h_{k+1}/h_k ≤ 0.85 with the stretch growing ~linearly in k): **CONFIRMED.**
+- h_{k+1}/h_k = 0.73–0.75 for k = 4..10.
+- The stretch length is k − 2, i.e. from k+3 to 2k+1.
+
+**Item 164 pre-registered** (falsified 'κ bounded below' if κ_c falls by > 30% from c = 12 to 17 on *every* path): **NOT FIRED by its letter.**
+- The k = 8, 9, 10 paths are still inside their plateaus at c ≤ 17.
+- The k ≤ 7 paths fall 54–75%.
+- The criterion was ill-posed: κ along a fixed path is bounded below only until c = 2k+1. The relevant question is the scaling of h_k, which is geometric. I count this as a defect of the pre-registration, not as support.
+
+**Reading (INFERENCE).**
+- The near-T₁ contribution of depth k is ≈ jump + (k−2)·h_k + tail, with h_k ≈ 0.043·0.745^{k−4}. That is bounded, and it decreases to 0 as k → ∞.
+- So the all-residue sup is **not** driven to infinity by this mechanism. The largest near-T₁ value is at small k: k = 4 gives ≈ 0.337 + ≈ 0.009 tail ≈ 0.35, below the leader j* (≈ 0.42).
+- Projected finals: k = 8 ≈ 0.21, k = 9 ≈ 0.18, k = 10 ≈ 0.16, assuming decay ×0.75 after 2k+1.
+- **This partially withdraws item 159's consequence.** The pre-registered falsification of 159 fired legitimately (a tail ratio ≥ 0.9 at c ≤ 17), but the "all-j sup may be unbounded" reading is now unlikely. The item-153 extrapolation sup Ψ → ≈ 0.64 is *restored as INFERENCE*, with the caveat that it now rests on the 2k+1 rule holding beyond the data.
+- SPECULATION: the ratio 0.745 ≈ 1 − θ² = 0.75 is the 2Z+1 loop modulus (item 139; T₁ = θ·halved 2Z+1, item 145). The heights would then be the T₁-sector inflow transported k times. This is testable off ½ (item 165).
+- The truncated forms remain the proof target either way.
