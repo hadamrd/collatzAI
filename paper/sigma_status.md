@@ -52,3 +52,11 @@ Claim labels follow the project rules: PROVED, LEAN, VERIFIED, SOURCED, INFERENC
 ## What a proof would need (open)
 - A uniform bound on the shell increments, sup_k s_k < ∞ (convergence would follow from monotonicity if D_k stays ≥ 0, itself unproved).
 - Equivalently, a spectral-gap-type statement for the shell dynamics restricted away from the diagonal and its h-images. Note that the diagonal leak makes K(2^k z) carry θ^k s_k (item 86).
+
+## Addendum (items 90–94)
+- D_k positivity at ½ has a small margin and no structural mechanism (item 90).
+- **Ladder comparison conjecture** K_m(T_j) ≤ Q_{v₃(j)}:
+  - it would imply sup s_n ≤ 0.688 (PROVED implication);
+  - it holds at θ = ½ for about 55 values of j and all m ≤ 17 (worst margin 0.020 at j = 9, m = 8);
+  - it **fails at θ = 0.48**, so it is quantitative, not structural (items 92, 94).
+- No O(1) bound on s_k is known (item 91).

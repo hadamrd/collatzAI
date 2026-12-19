@@ -1986,3 +1986,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - New pattern: **K(T_j) < Q_{v₃(j)} for all 17 tested j.** As the "ladder comparison conjecture" it would give sup s_n ≤ 0.688 (proved implication), i.e. S_n = Θ(n) given Tao.
   - It is false for general near-diagonal states, so it is ladder-specific. Item 94 (stress test, falsification first) queued.
 - **Item 93: LEAN OK.** LTEStep.lean: 4^j mod 9 has period 3, so v₃(4^j − 1) = 1 iff 3 ∤ j. The general LTE is a Lean GAP.
+- **Item 94.** The ladder comparison conjecture survives at θ = ½ (about 55 j, m ≤ 17, worst margin 0.020 at j = 9, m = 8) and at 0.52–0.6.
+  - It FAILS at θ = 0.48 (K₈(T₉) > Q₂ by 0.027): a θ-sensitive quantitative inequality, not structural.
+  - Items 95 (locate θ_c) and 96 (what a CAP route would need) queued; sigma_status.md has an addendum.

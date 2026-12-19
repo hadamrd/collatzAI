@@ -1360,3 +1360,17 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - `nine_dvd_four_pow_sub_one_iff`: 9 ∣ 4^j − 1 ⟺ 3 ∣ j.
 - `v3_exact_one`: v₃(4^j − 1) = 1 exactly when 3 ∤ j. Decide-checked: 4⁹ ≡ 1 (mod 27), 4³ ≢ 1 (mod 27).
 - The full lifting-the-exponent statement v₃(4^j − 1) = 1 + v₃(j) for all j is a **GAP in Lean** (standard, PROVED on paper). The v₃(j) = 0 case, which covers 2/3 of the ladder weight, is machine-checked.
+
+**Item 94: stress test of the ladder comparison conjecture. It survives at θ = ½ but FAILS at θ = 0.48 (VERIFIED, `experiments/e137_ladder_cmp.py`).**
+- Tested: K_m(T_j) ≤ Q_{v₃(j)} for every m > v₃(j) (for m ≤ v₃(j) it holds with equality at m = v₃(j), item 92(c)). j = 1..40 plus j = c·3^v (c ∈ {1, 2, 4}, v ≤ 6), about 55 values.
+- **θ = ½ (law17, m ≤ 17): no violation.**
+  - Worst margin **+0.0202 at j = 9, m = 8**; asymptotic margin for j = 9 is +0.031.
+  - All other j have margin ≥ 0.085 (minimum over m). Large-v₃ states (j = 81..2916) settle at margins of 0.24–0.29, i.e. K ≈ Q_v − 0.27 (item 92's pattern, now to v₃ = 6).
+- **θ = 0.52 / 0.55 / 0.6 (law14): no violation.** Worst margins +0.046 / +0.060 (j = 9, m = 8) and +0.018 (j = 2916, m = 8).
+- **θ = 0.48: VIOLATION.** K₈(T₉) exceeds Q₂ by **0.0272**, at the same binding spot (j = 9, m = 8).
+  - float32 accuracy (about 1e−6) is far below these margins. The exact-rational check (c) was skipped as unnecessary at this size.
+- **Reading.**
+  - The conjecture is θ-dependent and holds on an interval of θ containing ½ (validity edge somewhere in (0.48, 0.5)). At ½ the margin is only 0.020, at one finite level (m = 8) of one state (T₉).
+  - Like D-positivity (item 90), it is a **quantitative inequality with a small margin, not a structural one**.
+  - It is still useful as a target: at θ = ½ it would give sup s_n ≤ 0.688. But a proof must be quantitative and θ-sensitive near ½; no soft argument can work, since the inequality fails at 0.48.
+- **Possible repair (SPECULATION).** For θ < ½, Q_v grows like A₂^v, so a θ-uniform version should compare against a θ-adapted quantity. Not pursued.
