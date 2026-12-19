@@ -161,6 +161,11 @@ Equivalently the minimum density loses less than a factor g(λ) ≈ 1 + 0.156(2�
 - Exact operator form (S1): R_k = min_{x̄,t} (P_{x̄}f_k)(t), a quenched average of f_k over the affine images of t under the backward words compatible with x̄ (PROVED; VERIFIED to 8e−7).
 - Data (VERIFIED, k ≤ 8): R_k flattens at ≈ 0.26 (q = 0.55) and is flat at ≈ 0.44 (0.6); it rises to 0.86 (0.7); at ½ it decays like k^{−0.45}. So the data favour DI(q): R_k ≥ c(q) > 0, with c(q) ↓ as q ↓ ½.
 - Reduced to the missing lemma ML(q) ("no conspiracy" of affine images into the thin set). The L²→L^∞ step is where the obvious argument fails.
+- **Items 208–212.**
+  - Shift-Harnack / Corollary U (PROVED; LEAN `ShiftHarnack.lean`): compatible words never put more than 1/(1+q²+q⁴) of their weight on non-units.
+  - R_k is attained at the heavy spike −1 / −1/2 (VERIFIED). Hence the reduction (PROVED): m_{2k} ≥ min(R♭_k(θ), θ·u(q))·m_k, where R♭ is the doubling ratio over thin parents f_k(x̄) ≤ θ.
+  - **Current open target: DI♭(q), R♭_k(θ) ≥ c(q) for q ∈ (½, 1).** It is VERIFIED flat (≈ 0.64) at q = 0.6 for k ≤ 8.
+  - Meta-lemma (PROVED): any proof must use a number of outer letters proportional to the inner window.
 
 **Side-branch status (item 195, 2026-12-19).**
 - The s_k/σ side branch (items 56–194) has reached **diminishing returns**.

@@ -190,3 +190,24 @@ Probabilistic form (PROVED, as in (S1)): with Y uniform and a outer letters,
 - At q = 0.6, R♭ is flat at ≈ 0.64 for k ≥ 3, against R_k ≈ 0.44.
 - So the spike accounts for part of R_k's decay at ½, but not all of it. The doubling minimum among thin parents also drifts slowly at the critical point.
 - For q ∈ (½, 1), which is all T21 needs, both R and R♭ look bounded.
+
+## 11. Checkpoint 212 (consolidation of items 208–211)
+
+**Proved in this stretch.**
+- Shift-Harnack lemma and Corollary U: every x puts at most 1/(1+q²+q⁴) of its compatible-word weight on non-units, uniformly in k. LEAN core in `ShiftHarnack.lean`.
+- Window-shift inequality (dominated by the chain rule; a dead end).
+- Meta-lemma: lower bounds uniform in the outer length are capped by m_{b+1}.
+
+**Learned (VERIFIED).**
+- R_k = U·C. At 0.6, C ≈ 1.
+- ρ(n, n+b) is monotone in both arguments, and ≈ Φ(b/n) at 0.6.
+- R_k is attained at the spike −1 / −1/2. The thin-parent ratio R♭ is ≈ 2× R_k: flat at 0.6, slow drift at ½.
+
+**New reduction (PROVED here; item 213 verifies and stress-tests it).**
+- Statement: m_{2k} ≥ min(R♭_k(θ), θ·u(q))·m_k for all θ > 0.
+- Proof. Take x = x̄ + 3^k t with x̄ a unit.
+  - If f_k(x̄) ≤ θ, then f_{2k}(x) ≥ R♭_k(θ)·f_k(x̄) ≥ R♭_k(θ)·m_k.
+  - If f_k(x̄) > θ, then by (S1), f_{2k}(x) = f_k(x̄)·Σ_w p̃_w f_k(y_w) ≥ f_k(x̄)·U(x)·m_k > θ·u(q)·m_k. Here only unit images count, each unit has f_k ≥ m_k, and U(x) ≥ u(q) by Corollary U. ∎
+- **So the spike, which is where R_k is attained, is harmless for (MIN).** Only thin parents matter: DI♭(q) ⇒ polynomial floor ⇒ δ_q = 0.
+- Status of DI♭ (data, k ≤ 8): flat at q = 0.6 (≈ 0.64); slow drift at ½ (critical); q = 0.55 and 0.7 are in item 215.
+- Nothing here proves (MIN). The open statement is now DI♭(q) for q ∈ (½, 1).
