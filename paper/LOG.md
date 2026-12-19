@@ -2263,3 +2263,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - CONJ SM (spectral mixing on the reachable subspace).
   - Wedge numerics: the R0 max criterion is impossible for θ ≤ 0.78.
   - Details in paper/bet1prime*.md.
+- **E3 LEAN (2026-12-19, cron E-chain).** EFold.lean: fold invariance under 2^L ≡ 1 mod 3^n. Spec corrected (L′ > 0). Added two_pow_order (2^(2·3^n) ≡ 1 mod 3^(n+1)) and the m = 3 instance. Replay passed; Python, kernel wrong variants and fresh-agent audit clean. The E6′ spec was switched to ModEq.

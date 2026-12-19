@@ -25,11 +25,11 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
 
 **Lemmas.** Worked by the cron one per firing, in this order; no additions, no branching.
 - E2. **LEAN** (`EPfold.lean`). Pfold basics: nonnegative, Σ_{a<L} Pfold = 1, Pfold L a ≥ 2^{−a} for 1 ≤ a < L. Plus a replay and audit of PhaseEdgesQ (`syr`, `branch_sum`).
-- E3. Fold invariance: syr L′ (Pfold L′) n = syr L (Pfold L) n when L ∣ L′ and 2^L ≡ 1 mod 3^n.
+- E3. **LEAN** (`EFold.lean`). Fold invariance: syr L′ (Pfold L′) n = syr L (Pfold L) n when L ∣ L′, **L′ > 0** (needed: L ∣ 0), and 2^L ≡ 1 mod 3^n.
 - E4. Q-expansion: Σ_x g_a(x)² = Σ_y syr_n(y)² (via branch_sum), and Q_{n+1} = 3Σ_a P(a)²Q_n + X_n with X_n ≥ 0.
 - E5. Diagonal bound: 3·Σ_{a<L} Pfold L a² ≥ 1 − 4^{1−L}.
 - E6. Cauchy–Schwarz on the ball: odd-letter branches are supported on x % 3 = 2 (3^n of the 3^{n+1} residues), so 3K² ≤ 3^{n+1}·Σ_x G(x)².
-- E6′. **syr ↔ Tao link** (director's orders (5): required before the headline). Statement: for n ≥ 1, L with 2^L % 3^n = 1 (e.g. L = 2·3^{n−1}), and every x,
+- E6′. **syr ↔ Tao link** (director's orders (5): required before the headline). Statement: for n ≥ 1, L ≥ 1 with `2 ^ L ≡ 1 [MOD 3 ^ n]` (ModEq, as in E3; e.g. L = 2·3^{n−1}, by `two_pow_order`), and every x,
   `Tendsto (fun K => syr K (fun a => if a = 0 then 0 else (1/2)^a) n x) atTop (𝓝 (syr L (Pfold L) n x))`.
   - That is: the folded law is the limit of Tao's Lemma 1.12 recursion with Geom(½) letters a ≥ 1 truncated at K.
   - Proof idea: letters a and a + L give the same child at every level m ≤ n, since ord(2 mod 3^m) ∣ ord(2 mod 3^n) ∣ L. Group the letters by residue mod L; each group's weights sum, as K → ∞, to Pfold (EPfoldSeries.Pfold_hasSum / Pfold_zero_hasSum).
@@ -93,4 +93,21 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - (a) E5 wrong variant: now θ > ½ (folded Geom(2/3), done in 9b09da0).
   - (b) Link lemma E6′ (syr ↔ Tao) added before the headline.
   - (c) EPfold split into EPfold (core, 3.4 GB peak) and EPfoldSeries (exact-fold HasSum, 3.9 GB). Both rebuilt, standard axioms, leanchecker passed; E2 stays LEAN. Build memory rule added.
+- 2026-12-19, **E3 LEAN**: `experiments/lean/EFold.lean`, imports only the light EPfold core plus FieldSimp and Field.GeomSum; peak 3.47 GB.
+  - Theorems:
+    - syr_fold_invariance (L′ = m·L, m ≥ 1, `2^L ≡ 1 [MOD 3^n]`);
+    - syr_fold_invariance_dvd (L ∣ L′, L′ > 0);
+    - helpers Pfold_fold_sum, sum_range_mul_split, geom_fold, Pfold_geom;
+    - audit fixes two_pow_order (2^(2·3^n) ≡ 1 mod 3^(n+1), via cube_lift) and syr_fold_three (the m = 3 instance used by the Q-expansion).
+  - Replay passed twice, before and after the audit fixes: no sorry, standard axioms, leanchecker.
+  - **Spec correction:** "L ∣ L′" alone is false at L′ = 0 (L ∣ 0, and syr 0 _ (n+1) = 0), so L′ > 0 was added.
+  - Statement audit:
+    - (a) `e213_e3_audit.py` (independent Python, offset formula): the laws are equal in 7 cases with 2^L ≡ 1, up to n = 3.
+    - (b) Wrong variants differ: 4 cases with 2^L ≢ 1, plus L′ = 0. Kernel-checked in `EFoldAudit.lean`. The order is sharp: 2^(3^n) ≢ 1 (decide; Python n ≤ 12).
+    - (c) Fresh agent: all statements OK and non-vacuous. Its probe `e214_e3probe_general.py` confirms that the hypothesis is sharp and that the L(n+1) = 3·L(n) step is covered.
+  - The agent's three downstream gaps, and what was done:
+    - (1) Missing order lemma: added (two_pow_order).
+    - (2) E6′ used `%` (false at n = 0): the spec is switched to ModEq.
+    - (3) Suggestion for E6′: the proof works for *any* weights, syr (m·L) P′ n = syr L (b ↦ Σ_{j<m} P′(j·L+b)) n. The probe confirms it with random weights. That general form gives E6′ its grouping directly.
+  - Failures: 0. Next: E4.
 
