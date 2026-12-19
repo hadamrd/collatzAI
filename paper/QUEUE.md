@@ -22,7 +22,7 @@
 - **Scope flag = redirect, never idle.** If a result suggests the line no longer serves the target, log the flag and move to the next (MIN)/KL/G item. If none exists, write a checkpoint that derives new (MIN) items from ROADMAP §5.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 1 / 10** *(reset at checkpoint 212)* *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 2 / 10** *(reset at checkpoint 212)* *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 
@@ -402,7 +402,7 @@
    - Prove m_{2k} ≥ min(R♭_k(θ), θ·u(q))·m_k for every θ > 0, with u(q) = (q²+q⁴)/(1+q²+q⁴) from Corollary U.
    - Corollary: DI♭(q), meaning ∃θ, c with R♭_k(θ) ≥ c for all k, implies a polynomial floor, hence δ_q = 0.
    - VERIFY the bound against the actual m_{2k}/m_k at ½ and 0.6, and try to break it, e.g. at a parent where U is attained but C is small.
-214. [ ] `[(MIN) LEAN]` **Formalize the 213 reduction** in its abstract finite form (Nat-scaled, core Lean). Combine with Doubling.lean to get "DI♭ ⇒ polynomial floor". Check the axioms.
+214. [x] RESULT: LEAN ThinParent.lean (thin_parent_reduction, thin_parent_floor: DI♭ ⇒ polynomial floor end to end; standard axioms; non-vacuity instance). The GAP is the hand translation of the hypotheses (S1) and U. `[(MIN) LEAN]` **Formalize the 213 reduction** in its abstract finite form (Nat-scaled, core Lean). Combine with Doubling.lean to get "DI♭ ⇒ polynomial floor". Check the axioms.
 215. [ ] `[(MIN)/T21, falsification]` **R♭ across q and θ.** Measure R♭_k(θ) for θ ∈ {0.5, 0.75, 1, 1.5} at q = 0.55, 0.7 (law16, k ≤ 8), plus q = ½ (law17).
    - Pre-registered: at q = 0.55, R♭₈(1)/R♭₄(1) ≥ 0.9. Falsified if lower.
    - Also: is there any θ at which R♭ at ½ is flat (R♭₈/R♭₅ ≥ 0.95)?

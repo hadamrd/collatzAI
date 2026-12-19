@@ -219,3 +219,9 @@ Probabilistic form (PROVED, as in (S1)): with Y uniform and a outer letters,
   - q = ½, k = 8: 0.278 (θ = 1.5) against the actual m₁₆/m₈ = 0.572.
   - q = 0.6, k = 8: 0.616 (θ = 3) against the actual 0.831.
 - Break attempt: the theorem is checked at every parent, including those where U(x) is minimal. No counterexample, as expected for a proved statement. The numerical check guards against an error in the translation from math to code.
+
+**LEAN (item 214, `ThinParent.lean`; axioms propext, Classical.choice, Quot.sound).**
+- `heavy_branch`, `thin_branch`, `thin_parent_reduction`: the per-lift statement, Nat-scaled, with positive denominators.
+- `thin_parent_floor`: with uniform constants, m non-increasing, and m(2k) attained at some unit lift, it gives κ^j·m(1) ≤ m(n) for n ≤ 2^j. That is **DI♭ ⇒ polynomial floor**, checked end to end. A non-vacuity instance is included.
+- GAP (translation, checked by hand): the hypotheses hS1 (= (S1)), hU (= Corollary U), hunit and hm are supplied by the paper proofs. They are not derived from the Syracuse map inside Lean.
+
