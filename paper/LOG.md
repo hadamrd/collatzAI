@@ -2037,3 +2037,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Items 119–120 queued.
 - **Item 119.** The ladder excess is a tree martingale (zero-sum children, orthogonal shells; PROVED). Spread ~3^{−c/2}; the BRW prediction 0.447 matches the actual max 0.4065. Heavy-tailed increments. Item 121 queued.
 - **Item 120.** The shell identity holds for all θ (PROVED/VERIFIED). Angular equidistribution of the shells is universal; the ½ transition is a shell-mass effect (∝ A₂^c).
+- **Item 121.** The heavy tails are each shell's coarse angular profile (resolution 3^4–3^5, stationary ~10% non-uniformity). A uniform Chernoff bound fails (max log-mgf grows like 3^{c/2}; the mean is constant). Items 122–123 queued.

@@ -1755,3 +1755,29 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - The first moment ⟨cos φ⟩_c decays at every θ: 0.0085 (0.45), 0.0027 (½), −0.0037 (0.6) at c = 13.
 - **Reading.** The multiplicative spectrum of μ_θ equidistributes inside every conductor shell at every θ tested, and the L² dimension enters only through the shell masses (∝ A₂^c below ½). So the ½ transition is a mass effect, not an angular effect. INFERENCE: a proof of σ(½) < ∞ (equivalently, convergence of Σρ_c) needs a summable rate for ⟨h_θ⟩_c, i.e. quantitative equidistribution of the shells. At ½ the observed ⟨h⟩_c ≈ 1.4e−3 is not yet decaying clearly at c ≤ 13 (ρ_c ≈ 6–8e−4 with masses 0.47). So sup R < ∞ needs ρ_c summable, which the data cannot yet distinguish from ρ_c → const > 0 (that would give R_n ~ linear, contradicting Pratiher's s_k → 0.47).
   - D_n-type increments (item 80: D₁₉ = R₂₀ − R₁₉ ≈ 3.6e−4) are exactly ρ₁₉. They decay (Jordan form, items 74–80), which is the evidence that Σρ_c converges.
+
+**Item 121: the heavy tails are the coarse angular profile of each shell. A uniform Chernoff bound on the tree martingale FAILS (VERIFIED, `experiments/e153_heavy_tails.py`, law14, θ = ½, c = 7..13).**
+- **Location.** Apart from the trivial j = 0 (S = mass ≈ 0.47), the top-10 values of S_c(j) sit at j with high 3-adic valuation, v₃(j) ≈ c − 4 or c − 5:
+
+  | c | v₃ of the top j | top S |
+  |---|---|---|
+  | 13 | 9, 9, 9, 8, 8 | 0.056 |
+  | 12 | 8, 8, 7, 7 | — |
+  | 11 | 7, 7, 6, 8 | — |
+  | 10 | 6, 5, 7, 6 | — |
+  | 9 | 5, 6, 4, 5 | — |
+
+  Each value appears twice (j and −j). The magnitudes are 0.05–0.066 at every c, which is the D_c plateau.
+  - For such j, cos(2πk′j/3^c) depends only on k′ mod 3^{c−v₃(j)}, with 3^{c−v₃(j)} = 81–243. **So the heavy tails are the non-uniformity of the shell's angular profile at a fixed coarse resolution of about 3^4–3^5 bins, about 10–14% of the mass, stationary in c.** The 12-bin profile is uniform to ≤ 1% (item 118); this structure is finer.
+- **Consequence for the ladder excess.** For class v the dominant contributions come from shells c = v + d with small d (2 ≲ d ≲ 6), seen at angular resolution 3^d.
+  - This explains the stationarity of the per-class profile (item 116): it is the stationary coarse angular profile of the shells.
+  - It also explains the onset depth d ≈ 7 (item 114): enough coarse-profile terms have to align.
+  - The fine-resolution part (d large) is the generic sub-Gaussian part with spread s_c ≈ C·3^{−c/2}.
+- **Exponential moments.** The sibling log-mgf A_c(λ) at λ = λ₀·3^{c/2}:
+  - Its **mean over parents is constant in c**: 0.019, 0.15, 0.84 for λ₀ = 0.3, 1, 3 at every c = 7..13. That is sub-Gaussian at the natural scale.
+  - Its **maximum over parents grows like 3^{c/2}** (λ₀ = 1: 20.7, 36.6, 64.4, 112, 196, 341, 592), driven by the about 0.35% of parents whose max child exceeds 10 sd.
+  - So the falsification criterion of item 121 is met for the maximum: no uniform Chernoff bound exists.
+- **Proof strategy implied (SPECULATION).** Split each shell into a coarse part (resolution 3^d, d ≤ d₀) and a fine part.
+  - (a) The coarse part is a stationary, finite-dimensional profile, so the class-v excess from shells v+2..v+d₀ is a fixed finite computation in the limit. The current data suggest it stays below the first-separation slack R_{v+1}/2 plus δ.
+  - (b) The fine part is a sub-Gaussian tree martingale with summable scale 3^{−c/2}. Its path maximum is bounded via Chernoff with mean-type (not max-type) mgf.
+  - Both need proofs about μ_θ in multiplicative coordinates (GAP).
