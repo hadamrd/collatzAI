@@ -3049,3 +3049,35 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - What H_Ψ needs is a uniform-in-c bound Σ_d sup_c A(c,d) < ∞, not a rate at one c.
 - The fixed-d drift is < 1 on average but exceeds 1 in places (1.075 at d = 6, c = 11→12, ½). So it is an open question whether sup_c A(c,d) sits at the clean boundary c = 2d−1. Queued as item 180.
 - The resolution ratios at fixed c were all ≤ 0.885 for d ≥ 4. At d = 3→4 they were > 1 (1.09 and 1.25 at law10, c = 8, 9). A "monotone resolution decay for d ≥ 4" lemma candidate is queued as item 181, on unseen θ.
+
+#### Item 180 — uniform-in-c envelope of the identity amplitude: clause (a) FALSIFIED marginally at ½; clause (b) holds; the decoupled envelope sum is ≈ 1.0 < 3/2 (e185, law14)
+
+**Data (VERIFIED).** A(c,d) was computed for every clean (c,d) with c ≤ 14 and d = 2..7; the full printout is in the run log. Each entry below is the envelope E(d) = max_c A(c,d) with its argmax c. Entries marked "c = 14" sit at the edge of the computed range, so they are censored (lower bounds).
+
+| d | 2d+1 | ½: E(d) at c | 0.6: E(d) at c |
+|---|---|---|---|
+| 2 | 5 | 0.2189 at c = 3 | 0.1213 at c = 3 |
+| 3 | 7 | 0.1506 at c = 5 | 0.1313 at c = 5 |
+| 4 | 9 | **0.1418 at c = 10** (c = 9: 0.1415) | 0.1108 at c = 9 |
+| 5 | 11 | 0.1024 at c = 11 | 0.0725 at c = 10 |
+| 6 | 13 | 0.0830 at c = 13 | 0.0516 at c = 12 |
+| 7 | 15 | 0.0643 at c = 14 (censored) | 0.0360 at c = 13 |
+
+**Pre-registered clauses** (QUEUE.md, commit 0a2cbb8, before the run). Partial overlap: the c = 10..14, d ≥ 4 values had been seen in item 179; the d = 2, 3 and c ≤ 9 values had not.
+
+- **(a) The sup over c is attained at c ≤ 2d+1: FALSIFIED at ½, d = 4.** The argmax is c = 10 = 2d+2, but only by 0.19% over c = 9.
+  - It holds at every d at 0.6, and at every other d at ½.
+  - Honest reading: at ½ the sup sits at c ≈ 2d+1 to 2d+2, i.e. just inside the clean regime past its boundary c = 2d−1. It does not sit at the boundary itself.
+- **(b) The envelope decays (mean ratio ≤ 0.85, every ratio ≤ 0.97, d = 3→7, ½): NOT falsified.**
+  - Ratios at ½: 0.942, 0.722, 0.811, 0.775; mean **0.812**.
+  - Ratios at 0.6: 0.844, 0.654, 0.712, 0.698.
+
+**Decoupled envelope sum (INFERENCE; the tail beyond d = 7 is extrapolated geometrically).**
+- Bound S_c(3^v j′) ≤ E(c−v)·max s separately for each d, i.e. allow a different worst character at each resolution.
+- Then the clean-regime identity-neighbourhood part of Σ_{c≥v+2} S_c is at most Σ_{d≥2} E(d)·max s.
+- Σ_{d=2..7} E = 0.761 at ½. The geometric tail at 0.79 adds ≈ 0.24, so the total is **≈ 1.0 < 3/2**. At 0.6 the sum is 0.52 + 0.08 ≈ 0.61.
+- So even a decoupled, pessimistic bound fits inside the H_Ψ budget in this regime. It is ≈ 3× the true identity-neighbourhood Ψ_trunc, because the worst characters differ across d and do not add coherently.
+- Caveats:
+  - E(7) at ½ is censored at c = 14, so (a) predicts its true sup lies at c ≈ 15–16, outside the computed range.
+  - This covers only the clean regime m ≤ 2v+1 around the identity.
+  - The extrapolated tail is the weakest step. Item 183 extends to d = 8, 9 via the twisted duality on law17.
