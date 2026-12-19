@@ -1303,3 +1303,16 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - all are finite.
 - **Corrected statement (INFERENCE): σ ≈ 0.475 ± 0.002** (range of surviving-model estimates for M = 16..19: [0.4747, 0.4769]). Conservatively σ ∈ [0.4726, 0.477]. The intercept is correspondingly C ≈ 1.07 ± 0.04.
 - **Lesson:** an error bar for an extrapolation needs a backtest across cutoffs, not only a spread across models.
+
+**Item 90: positivity of D_k at θ = ½ has no structural reason; it is quantitative with a small margin (VERIFIED numerics, e128 on law14 at θ = 0.5/0.52/0.55; early levels from law14 marginals).**
+- **Where the negative transient above ½ comes from.** The branch-resolved inflow (dhh, dE, dF) has the same shape at θ = 0.5, 0.52 and 0.55: dE > 0, dF < 0 early and decaying, total dI > 0 from m ≈ 8–10.
+  - The sign of dD is decided by the **initial increments** of the dilation state, which then decay through the 3p₁² self-loop until the positive inflow wins.
+  - dD₇ = +5.4e−3 (½), −8.0e−4 (0.52), −2.8e−3 (0.55).
+- **Early levels of K_m(2Z+1):**
+  - θ = ½: 4/3, 68/49 = 1.38776, 1.40606, …; dD_m > 0 for all m = 2..8 (+5.4e−2, +1.8e−2, +8.0e−3, …);
+  - θ = 0.52: dD₂ = +2.4e−2, then **dD₃..dD₉ < 0**, positive again from m = 10;
+  - θ = 0.48: positive throughout, larger.
+  - So the sign of dD₃ flips at some θ₊ ∈ (0.50, 0.52). **θ = ½ is inside the positivity interval, not at its edge.**
+- **Pre-registered outcome.** A positivity proof would have to be a quantitative inequality valid on an interval [·, θ₊), not a mechanism tied to criticality. The margin at ½ is small (dD₃ = 0.018 against a jump of about 0.022 between ½ and 0.52).
+- **Caution.** The R-level increment D₇ at ½ is negative (s₇ < s₆, Pratiher; our e129). So "s_k monotone" is false and only eventual positivity (k ≥ 8, observed to k = 19) is on the table. Dilation-state positivity does not transfer to R directly: R also sums the j ≥ 2 states, whose early oscillations (period 2, item 72) cause the k = 7 dip.
+- **Conclusion (INFERENCE).** A soft monotonicity route to s_k → σ is unpromising. The eventual positivity of the inflow (dI > 0 from m ≈ 8 at every θ tested) is collective, like its rate (item 85). Recorded as a dead end for a proof; useful as an empirical regularity.

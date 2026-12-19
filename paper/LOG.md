@@ -1977,3 +1977,5 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Corrected: σ ≈ 0.475 ± 0.002, C ≈ 1.07 ± 0.04. The Jordan/two-rate models still beat geometric out-of-sample at most cutoffs.
   - phase_diagram §1d and the item 84 header are corrected.
 - **Item 89.** Internal note paper/sigma_status.md: what is proved, the data to k = 19, the pre-registered tests with commits, the mechanism, and σ ≈ 0.475 ± 0.002. Items 90 (positivity of D_k) and 91 (literature check for an O(1) bound on s_k) queued.
+- **Item 90: dead end for a proof.** Above ½ the early negative D transient comes from the dilation state's initial increments (dD₃ flips sign at θ₊ ∈ (0.50, 0.52)), not from the inflow, which is positive from m ≈ 8 at every θ.
+  - θ = ½ is inside a positivity interval with a small margin, and s₇ < s₆. No criticality-specific monotonicity mechanism exists.
