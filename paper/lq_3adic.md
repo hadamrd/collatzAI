@@ -754,3 +754,13 @@ Growth K_m/K_{m−1}, last four levels:
   - At θ = 0.2 the restricted root, 1.92008, is above 3p₁² and matches e110's R ratio of 1.9201, so path entropy adds about 1e−4. This is not yet certified; a Collatz–Wielandt sub-solution is queued as item 43.
   - Near the crossing, the restricted set does **not** reproduce the ≈ 1.03 rate. That is consistent with the level-repulsion reading: the competing "1" mode lives on generic, high-height states that the truncation removes. Consistent, but not a confirmation.
   - **No falsification:** every lower bound is far below A₂.
+
+**Item 43: θ = ½ at N = 16 (VERIFIED numerics; verdict UNDECIDED).**
+- R_m for m = 10..16: 0.4674, 0.4682, 0.4689, 0.4696, 0.4703, 0.4708, 0.4714.
+- Increments D_m (m = 11..16): 7.81, 7.73, 6.74, 6.39, 5.73, 5.24 (×10⁻⁴).
+- Two fits:
+  - geometric (ratio ≈ 0.91) ⇒ R_m → R_∞ ≈ 0.477;
+  - harmonic (m·D_m = 0.0086, 0.0093, 0.0088, 0.0089, 0.0086, 0.0084, roughly flat) ⇒ R_m ≈ 0.009·log m + const.
+- The 5-step decay factor is 0.671, between the two models' predictions (0.62 geometric, 0.69 harmonic). **N = 16 cannot decide.**
+- **Amendment to §9.3.** "Q_n ≈ 0.466n" becomes: Q_n = (0.47 ± 0.01)·n + o(n), possibly with an n log n term of coefficient ≲ 0.009. The endpoint theorem (Q_n → ∞) is unaffected.
+- Mechanism note (INFERENCE): at θ = ½, 3p₁² = 0.75 < 1, so the slow approach is the generic "1" mode. A c/m approach would indicate spectrum accumulating at 1 (no gap), as expected for a Haar-invariant Markov dual.

@@ -1827,3 +1827,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Restricted Perron lower bound: 1.92008 at θ = 0.2 (above 3p₁² = 1.92, matching R ratio 1.9201). Near the crossing it falls toward 3p₁²; the 1.03 is not reproduced, consistent with that rate coming from generic high-height states.
   - No falsification (all ≪ A₂).
   - Items 43–47 queued.
+- **Item 43 (θ = ½, N = 16): UNDECIDED.**
+  - R_m = 0.4708, 0.4714 at m = 15, 16, still rising.
+  - The increments fit both geometric decay (0.91, R_∞ ≈ 0.477) and harmonic decay (≈ 0.009 log m).
+  - Amended the §9.3 reading to Q_n = (0.47 ± 0.01)n + o(n). The endpoint theorem is unaffected.
