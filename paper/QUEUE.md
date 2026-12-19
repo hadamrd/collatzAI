@@ -22,7 +22,7 @@
 - **Scope flag = redirect, never idle.** If a result suggests the line no longer serves the target, log the flag and move to the next (MIN)/KL/G item. If none exists, write a checkpoint that derives new (MIN) items from ROADMAP §5.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 0 / 10** *(reset: user replied 'ok')* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 1 / 10** *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 
@@ -371,7 +371,7 @@
 - D_{2k}(x)/D_k(x) is the average of D_k over the endpoints of x's depth-k backward tree. So R_k ≥ c says: no backward tree feeds mostly into thin points. That is quenched mixing at one scale.
 - Item 198's thin chain gives ≈ 2^{−0.8} ≈ 0.57 for this ratio.
 
-203. [ ] `[(MIN) doubling]` **Measure R_k exactly.** Use law17_0.5 (k ≤ 8) and law16_0.6 (k ≤ 8); also record the argmin x.
+203. [x] RESULT: at ½, R_k = 0.286 → 0.131 (k ≤ 8, ≈ k^−0.45); R₈/R₅ = 0.795, pre-registration marginally FALSIFIED. At 0.6, R_k is FLAT ≈ 0.43–0.45. Any R_k ≥ k^−A already gives δ_q = 0; doubling conjecture DI(q) stated. `[(MIN) doubling]` **Measure R_k exactly.** Use law17_0.5 (k ≤ 8) and law16_0.6 (k ≤ 8); also record the argmin x.
    - Pre-registered: R_k does not decay geometrically, i.e. R_8/R_5 ≥ 0.8 at ½. Falsified if R_{k+1}/R_k < 0.9 for every k = 4..7.
    - Also check that R_k ≤ min over the thin chain (sanity).
 204. [ ] `[(MIN) doubling, LEAN]` **Abstract doubling lemma.** Non-increasing m with b·m(2k) ≥ a·m(k) for all k ⇒ b^j·m(n) ≥ a^j·m(1) for n ≤ 2^j. This is the formal core of "doubling ⇒ polynomial floor". Nat-scaled form, core Lean; check the axioms.

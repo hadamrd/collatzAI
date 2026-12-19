@@ -2152,3 +2152,24 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - (b) At n ≤ 14 the least-atom series is dominated by a θ-independent structural oscillation, plausibly the wandering argmin (phase_diagram §1c). θ_min cannot be located by curve fitting.
   - (c) A "robust MIN with margin" (θ_min < ½ strictly) needs a structural argument, not more levels. Two more levels (law16) would not change (b).
 - **2026-12-19, scope flag: grind paused, awaiting user.** The user objected to markdown-only output with no proofs. I asked them to choose: proof-only attempt at the polynomial floor (with a Lean fallback), or stop. Item 200's computation is not run until they decide.
+
+## 2026-12-19 — Item 203 [(MIN) doubling]: the doubling ratio R_k = min_x D_{2k}(x)/D_k(x) (e193)
+
+- **Data (VERIFIED, exact laws).**
+
+  | k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+  |---|---|---|---|---|---|---|---|---|
+  | ½ (law17) | 0.286 | 0.219 | 0.183 | 0.179 | 0.165 | 0.142 | 0.139 | 0.131 |
+  | 0.6 (law16) | 0.435 | 0.427 | 0.408 | 0.433 | 0.437 | 0.425 | 0.438 | 0.446 |
+
+  - Sanity check: R_k ≤ m_{2k}/m_k holds throughout (½: 0.57 at k = 8).
+  - The minimizing x is the same at both θ for k = 2, 3, 5, 7 (35, 53, 3401, 2694383).
+- **Pre-registered** (½): R₈/R₅ ≥ 0.8. **FALSIFIED marginally (0.795).** The clause "every step < 0.9" did not fire: the steps are 0.98, 0.92, 0.86, 0.98, 0.95.
+- **Key observation (PROVED, elementary; formal core is item 204).**
+  - m_{2k} ≥ R_k·m_k, so m_{2^j} ≥ m₁·Π_{i<j} R_{2^i}.
+  - So **any polynomial bound R_k ≥ k^{−A} already gives m_n ≥ n^{−(A/2)log₂n}·C**, which is subexponential, i.e. δ_q = 0. A uniform R_k ≥ c gives a true polynomial floor.
+  - The target is weaker than "m_n polynomial": R_k is allowed to decay polynomially.
+- **Reading (INFERENCE).**
+  - At ½, R_k ≈ k^{−0.45} (k = 4..8), compatible with δ_{1/2} = 0.
+  - At **q = 0.6, R_k is flat at ≈ 0.43–0.45**: a uniform doubling constant. T21 needs δ_q = 0 only for q ∈ (½, 1), and there the data support the strongest form.
+  - **Doubling inequality conjecture DI(q):** R_k(q) ≥ c(q) > 0 for all k, q ∈ (½, 1). DI(q) ⇒ polynomial floor ⇒ δ_q = 0, and for all q this gives G via T21. CONJECTURE, VERIFIED k ≤ 8 at q = 0.6.
