@@ -292,3 +292,19 @@ Nothing here proves anything about Collatz, about Pratiher's Conj 5.7, or uncond
    - (iv) Outside the clean regime (m > 2v+1) and away from the identity and T₁, the near-ladder-state picture is still only INFERENCE (item 169 GAP (d)).
 
 Scope: this is the upper-tail side branch (ROADMAP §1). It does not bear on (MIN) or G, and nothing here proves anything about Collatz.
+
+### Update (items 183–185): one per-digit rate for both neighbourhoods
+
+| piece | status | item |
+|---|---|---|
+| A(c,d) via twisted duality, no level-c FFT; law17 = law14 to 1e−7 | VERIFIED | 183 |
+| E(7) final at c = 14 (½); sup location c − 2d = +2, +1, +1, 0, 0 for d = 4..8 | VERIFIED (item 180's 'censored' claim withdrawn) | 183 |
+| E(8)/E(7) = 1 − θ²: ½ 0.753 (post hoc), 0.52 0.732 (censored), 0.6 **0.641**, 0.7 **0.520** (pre-registered, uncensored) | INFERENCE | 183–185 |
+| rivals \|ĝ\|², 3p₁², A₂-fits | excluded (½, 0.6) | 184–185 |
+| θ = 0.4: sup over c still rising at c = 16 | INCONCLUSIVE (censored) | 185 |
+
+**Reading (INFERENCE).** For θ ≥ ½, the near-T₁ heights (∝ (1 − θ²)^k, items 165–168) and the identity-neighbourhood envelope (E(d+1)/E(d) → 1 − θ²) decay by the same per-digit factor.
+- That factor is the a = 1 share of the odd-a branch class, p₁/Σ_{a odd} p_a = 1 − θ².
+- The decoupled identity envelope sum is ≈ 0.96 < 3/2 at ½. A proof would need E(d) ≤ C(1 − θ² + ε)^d uniformly in c.
+- The mechanism is item 187; it is not derived.
+- Scope as before: upper-tail side branch only, and nothing here proves anything about Collatz.

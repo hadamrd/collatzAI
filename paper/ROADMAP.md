@@ -29,8 +29,9 @@ side branch (upper tail of the density; NOT needed for KL-conj):
       L²-THEOREM (d_λ ∈ L² for λ < λ_sym)  ⇐  Thm 9 (COND)  ⇐  (H) reflection decorrelation  (parked)
       at θ = ½ (the critical point): sup s_k < ∞  ⇐  H_Ψ,trunc  [reduction PROVED, LEAN psi_bound; VERIFIED m ≤ 17]
                                     (items 151–174: sigma_status.md; near-T₁ structure partly PROVED in CrossSep.lean)
+                                    (items 176–185: both neighbourhood rates — near-T₁ depth and identity envelope — decay per 3-adic digit at 1 − θ² [INFERENCE, pre-registered at 0.6, 0.7]; decoupled identity envelope sum ≈ 0.96 < 3/2 at ½ [INFERENCE])
 ```
-**Note (2026-12-19).** The sup s_k / s_k → σ work (items 56–174) is on this **upper-tail side branch**. It is not on the (MIN) path to G. It was pursued as the overnight queue's line; it does not advance KL-conj.
+**Note (2026-12-19).** The sup s_k / s_k → σ work (items 56–185) is on this **upper-tail side branch**. It is not on the (MIN) path to G. It was pursued as the overnight queue's line; it does not advance KL-conj.
 
 **Reorientation (2026-11-30).** Theorem 13 removes the min over lifts from the KL system. KL-conj is governed by the
 *lower* tail of the stationary density only. The −1 spike, L² and (H) concern the upper tail: they are a side branch.
