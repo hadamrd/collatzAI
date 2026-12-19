@@ -1972,3 +1972,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The pure dilation states K(2^k z) leak the diagonal's linear growth (an eigenvalue-1 mode; I had wrongly included them).
   - Without them, the leading decaying eigenvalue is 0.80–0.81 (amplitude-weighted) or 0.84–0.86 (normalized): several modes in 0.78–0.9, pre-asymptotic. The 0.84 ± 0.03 prediction is a borderline pass; the negative mode is not robust.
 - **Item 87: LEAN OK.** EChain.lean (the chain identities' integer cores). Items 88 (protocol test at θ = 0.6) and 89 (internal status note) queued.
+- **Item 88: CORRECTION.** A cutoff backtest at θ = ½ (fit on m ≤ M for M = 14..19) moves the σ estimate over 0.4733–0.4769.
+  - Items 80/84's ±0.0002 was only the between-model spread and understated the uncertainty about 10×.
+  - Corrected: σ ≈ 0.475 ± 0.002, C ≈ 1.07 ± 0.04. The Jordan/two-rate models still beat geometric out-of-sample at most cutoffs.
+  - phase_diagram §1d and the item 84 header are corrected.

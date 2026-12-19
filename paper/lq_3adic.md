@@ -1231,7 +1231,7 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - The j = 1 term ¼·dD₁₈ = 3.53e−4 carries 98% of D₁₉ = 3.59e−4.
 - Open: what fixes r₂? The inflow is mostly the slope-3 mixed branch E (item 73). Its own decay presumably comes from a further self-loop or convolution: one more level of the same localization.
 
-**Item 84: σ and the intercept with tail control (INFERENCE; data VERIFIED).**
+**Item 84: σ and the intercept with tail control (INFERENCE; data VERIFIED). [Error bar CORRECTED by item 88: ±0.0002 → ±0.002.]**
 - Data: c₁₂..c₁₆ (Pratiher = ours, item 77), c₁₇ = 9.1567688 (ours), c₁₈ = 9.6290023, c₁₉ = 10.1015949 (items 79/80).
 - Tails Σ_{m>19}D_m come from the surviving models (Jordan, two-rate with r₁ = 3/4), fitted on m ≥ 13/14/15:
   - **σ ∈ [0.47449, 0.47488]**, i.e. **σ = 0.4747 ± 0.0002** (model spread);
@@ -1279,3 +1279,27 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - `g_phi1_branch_mod`: 3w + 1 = 6z′ − 2 + 2(3t)k ⟹ w = 2z′ − 1 + 2tk (the slope-2 state one level down).
 - `g_h_branch`: the H state.
 - These are the integer cores of item 85's chain identities.
+
+**Item 88: a backtest of the σ protocol at θ = ½ FALSIFIES the ±0.0002 error bar (CORRECTION to items 80/84).**
+- Change of plan, recorded: instead of the θ = 0.6 proxy, I backtested at θ = ½ itself. That is stronger and needs no compute.
+  - Fit each model on m = M−5..M only, extrapolate σ, and compare its D predictions for M+1..19 with the known values.
+  - R₉..R₁₆ come from law14/17 (they agree with Pratiher to 6 digits); R₁₇..R₁₉ from items 56/79/80.
+
+| cutoff M | σ Jordan | σ two-rate | σ geometric | max |D_pred − D_obs| over M+1..19 (J / T / G) |
+|---|---|---|---|---|
+| 14 | 0.47334 | 0.47341 | 0.48727 | 9.2e−5 / 8.6e−5 / 1.9e−4 |
+| 15 | 0.47375 | 0.47377 | 0.48240 | 6.0e−5 / 5.9e−5 / 1.4e−4 |
+| 16 | 0.47489 | 0.47510 | 0.47756 | 5.3e−6 / 5.7e−6 / 5.7e−5 |
+| 17 | 0.47650 | 0.47688 | 0.47650 | 3.1e−5 / 3.5e−5 / 3.1e−5 |
+| 18 | 0.47470 | 0.47479 | 0.47645 | 2.7e−6 / 3.3e−6 / 2.7e−5 |
+| 19 | 0.47479 | 0.47487 | 0.47573 | — |
+
+- **The pre-registered falsification fired.** The surviving-model σ moves by up to 0.0035 between cutoffs, and by 0.0019 among M = 16..19.
+  - At M = 17 the Jordan fit degenerates to the geometric one (b → 0).
+  - Items 80/84's "σ = 0.4747 ± 0.0002" was the spread *between models at one cutoff*. That understates the extrapolation uncertainty about 10×.
+- What survives:
+  - the Jordan/two-rate models beat geometric out-of-sample at most cutoffs (M = 14, 15, 16, 18);
+  - the σ estimates are not monotone in M, so no trend towards divergence;
+  - all are finite.
+- **Corrected statement (INFERENCE): σ ≈ 0.475 ± 0.002** (range of surviving-model estimates for M = 16..19: [0.4747, 0.4769]). Conservatively σ ∈ [0.4726, 0.477]. The intercept is correspondingly C ≈ 1.07 ± 0.04.
+- **Lesson:** an error bar for an extrapolation needs a backtest across cutoffs, not only a spread across models.
