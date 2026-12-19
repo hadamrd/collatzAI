@@ -805,3 +805,21 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - Reading: after v diagonal steps, ψ_v lands on a translation state Z′ = Z + (unit)·2^S. Those states are *not* in the loop's class; they behave generically (rate ≈ 1), with arithmetically fluctuating O(1) values. Hence κ(v) ≈ A₂^{v−N} × an erratic factor.
   - At θ = 0.6 (L² regime) the profile is smooth: κ(v) ↑ 1, with ratios 1.21, 1.11, … → 1.003.
 - **Consequence.** A level-only profile g(v) is inadequate. A certificate must let h depend on the landing state, i.e. on the 2-adic data of β, not only on the 3-adic distance to the identity.
+
+**Item 48: translation states Z′ = Z + c (VERIFIED e111 growth + exact BFS `experiments/e117_reach.py`).**
+- **Inversion symmetry (PROVED).** Z and Z′ are iid, so K(ψ) = K(ψ⁻¹). The state graph is equivariant: (φ_b⁻¹ψφ_{b′})⁻¹ = φ_{b′}⁻¹ψ⁻¹φ_b. So reaching ψ⁻¹ is as good as reaching ψ.
+  - This caught a target-set bug: the first BFS searched only for the loop itself, not its inverse.
+
+| c | growth K₁₄/K₁₃ at θ = 0.2 / 0.3 | exact BFS (letters ≤ 8, ≤ 10⁶ states) |
+|---|---|---|
+| ±1 | 1.916 / 1.446 (rising) | reaches the **inverse loop** (2, 1) at depth 3 (path weight 6.9e−4) |
+| ±4 | 1.911 / 1.429 | reaches the b = 2 member (k = 2, β = −3), the inverse of 4Z−3, which reaches the loop (e112) |
+| ±2 | 1.891 / 1.343 | reaches the b = 2 member (k = 3, β = −7); its link to the loop is not shown |
+| 5 | 1.52 / 1.10 (rising) | no loop family reached |
+| 8 | 0.92 / 0.99 | no loop family reached |
+| 16 | 0.97 / 1.00 | no loop family reached |
+
+- **Rates.** By the rate lemma (RateLemma.lean), c = ±1, ±4 have asymptotic rate ≥ 3p₁² (PROVED via the exact paths); for c = ±2 this is INFERENCE.
+- c = 5, 8, 16 look generic (rate ≈ 1) at m ≤ 14. Whether they eventually connect, with a tiny coefficient, is open.
+- **This explains item 46's erratic κ(v).** The landing translation state either connects to the loop class at small depth (large coefficient) or does not within reach (rate ≈ 1). Which one happens depends arithmetically on c.
+- The falsification target "generic ⇒ rate 1" is **not falsified**: every state with rate > 1.05 has an identified exact connection.

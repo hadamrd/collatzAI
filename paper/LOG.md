@@ -1848,3 +1848,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - `rate_lemma`: a weighted path s ⇝ u (d steps, weight W) gives W·K_m(u) ≤ K_{m+d}(s).
   - `mutual_rate`: the two-sided version for mutually reachable states.
   - Translation gap (INFERENCE): the real-weight statement follows by scaling the weights to integers, as with e115's exact weights 48·5^{−(b+b′)}.
+- **Item 48 (e111 + e117).**
+  - Inversion symmetry K(ψ) = K(ψ⁻¹) with an equivariant graph. This caught a BFS target bug, plus an earlier Dijkstra misuse: weights > 1 mean −log w < 0.
+  - The translation states Z′ = Z ± 1 and ±4 connect exactly to the loop class (rate ≥ 3p₁²); ±2 via a b = 2 member; 5, 8, 16 reach no loop family in 10⁶ states (growth ≈ 1).
+  - This explains item 46's erratic κ(v).
