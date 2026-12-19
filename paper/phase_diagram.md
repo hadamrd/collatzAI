@@ -154,7 +154,7 @@ Notation:
 - El Jaouhari's linear lower bound assumes a least atom ℓ > 0. That assumption implies μ ≥ ℓ·Haar_units, hence non-singularity. **Our part 2 needs only non-singularity**: strictly weaker, and no ℓ.
 - What remains open here: whether μ is absolutely continuous. That is exactly the "L^q for q < 2" half.
 
-### 1d, L² at θ = ½: consolidated status (2026-12-19; items 52–68)
+### 1d, L² at θ = ½: consolidated status (2026-12-19; items 52–83)
 
 Notation: Q_n = S_n = 3^n Σμ_n², equal to Pratiher's c_n; R_n = OFF_n = Q_n − Q_{n−1}, equal to Pratiher's s_n.
 
@@ -165,7 +165,11 @@ Notation: Q_n = S_n = 3^n Σμ_n², equal to Pratiher's c_n; R_n = OFF_n = Q_n �
 | Q_n → ∞, i.e. **no L² density** | PROVED, unconditional (endpoint theorem / dichotomy part 1) | lq §9.5, §1c |
 | **Q_n ≥ cn − C** | PROVED given Tao's Prop 1.14 (μ ≪ Haar, SOURCED), via the dichotomy part 2 | §1c |
 | γ = lim Q_n^{1/n} ≤ 1.0734097, i.e. dim₂ ≥ 0.935518511 | **CAP** (directed rounding, j = 4); improves Pratiher's 1.1447 | item 55 |
-| R_n → σ ≈ 0.476 (Pratiher Conj 5.7: σ ≈ 0.47) | OPEN. N = 17 data favour convergence over log growth (INFERENCE); R₁₆ = 0.471352 matches Pratiher's s₁₆ | items 43, 56 |
+| R_n → σ ≈ 0.475 (Pratiher Conj 5.7: σ ≈ 0.47) | OPEN, with strong numerical support. R₁₈ = 0.4722335 (from law17 via the overlap formula). A pre-registered (a+bm)r^m (r ≈ 0.80) prediction hit to 1.5e−6; the geometric and harmonic (log-growth) predictions missed by 2–3e−5. σ ≈ 0.4747–0.4751 (INFERENCE) | items 43, 56, 70, 74, 76, 79 |
+| Our c_k, s_k agree with Pratiher's independent 1e−23 pipeline (Table 4, k ≤ 16) to all printed digits; new values c₁₇ = 9.1567688, s₁₈ = 0.4722335 | VERIFIED | items 77, 79 |
+| The slow mode of s_k lives in the dilation pair state 2Z+1 (about 90% of D_n). Its shape (a+bm)r^m, with r ≈ 0.80 at ½, 0.794 at 0.51 and 0.79 at 0.52, is continuous through ½. Candidate mechanism: the 3p₁² self-loop convolved with an inflow rate ≈ 0.84 | VERIFIED numerics; INFERENCE in the reading | items 70, 72–76, 80–82 |
+| Halving identities are identities of the pair *operator* ((Lk)(α,β) = θ(Lk)(α/2,β) for every k), so they cannot sharpen certificates | PROVED; LEAN `HalvingOp.lean` | item 69 |
+| Finite-depth (cell-averaged) operators are stationary after j steps (T_j^m 1 = K_j); their gap closes with j at every θ. Not a route to σ | PROVED; LEAN `Marginal.lean`; VERIFIED (j ≤ 4, ARPACK) | items 75, 78, 81 |
 | Same-level halving identities K(χ) = θK(χ∘h) when α/2 + β ≡ 0 (mod 3), e.g. K(4Z+1) = θK(2Z+1) | PROVED (two-map form plus unit support); VERIFIED to 6 digits; refines the inequality `syr_half_ladder` (LOG, μ ≥ θ h_*μ) | items 59, 60; LEAN algebra `Halving.lean` |
 | Prior art: Pratiher arXiv:1608.03600 (same c_k; Thm 5.6; Conj 5.7); KPV 2022 (pair-difference certificate) | SOURCED | lq §14 |
 
