@@ -1928,3 +1928,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Constrained certificates give the identical ρ̂ = 1.101991939 at θ = ½, j = 3 (e126, all four modes).
   - LEAN: HalvingOp.lean (`shift_sum`, `branch_vanish`).
   - The identities are a redundancy of L (state-space reduction only); they cannot improve γ.
+- **Item 70.** The overlap formula gives σ ≈ 0.4767 ± 0.0014, consistent with item 56.
+  - Break-test: almost all the uncertainty, and about 90% of D₁₄, comes from the single state 4Z+1 (= θ·2Z+1, the dilation state). Its increments fit m^{−1.09} better than geometric, so log growth is not excluded at m ≤ 14.
+  - The overlap route adds no precision over item 56.
+  - Net: Pratiher's Conj 5.7 concentrates numerically on convergence of K_m(2Z+1). Item 73 queued to localize further.

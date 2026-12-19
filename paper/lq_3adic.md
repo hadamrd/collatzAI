@@ -1032,3 +1032,20 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **Consequence.** The halving identities are a symmetry (redundancy) of L. They could shrink the state space (about half the states are determined by partners) but cannot lower ρ_j.
   - Improving γ ≤ 1.07341 still needs larger j or non-cell-constant h.
   - The queue item's "falsification: constrained ρ larger" could not occur: with the min form M ≤ L, so ρ_M ≤ ρ_L always. The real outcome is ρ_M = ρ_L.
+
+**Item 70: σ through the overlap formula; the slow mode is the single dilation state (VERIFIED numerics, `experiments/e127_sigma_overlap.py`, law14, θ = ½).**
+- Identity check: R₁₄ = (2/3)L₁₄ = 2Σ_{j≤10}4^{−j}K₁₃(T_j) = 0.470254, equal to the direct value to 6 digits. VERIFIED.
+- Per-j limits (Aitken on m = 11..13):
+  - K(T₁ = 4Z+1) ≈ 0.7399;
+  - K(T₂) = 0.47327, K(T₃) = 1.23703 (both converged to 4–5 digits);
+  - j = 4..10 converged to about 3 digits, with weights ≤ 8e−3.
+- **σ ≈ 0.47671 ± 0.00144** (heuristic error bar from triple-to-triple Aitken drift), consistent with item 56's 0.476. The pre-registered inconsistency did not occur.
+- **Break-test of the error bar.** Almost all of the uncertainty is in j = 1.
+  - K_m(4Z+1), m = 2..14: 0.6939 … 0.7281. The increments d_m shrink with ratio ≈ 0.90.
+  - For m ≥ 8 a power law d_m ∝ m^{−1.09} fits better (residual 1.75e−3) than a geometric one (3.87e−3).
+  - m·d_m = 0.0165, 0.0167, 0.0165, 0.0161 for m = 11..14: flat to slightly falling, so harmonic (log) growth is not excluded at this depth.
+  - The power-law extrapolation would give K_∞(4Z+1) ≈ 0.91 and σ ≈ 0.56; that extrapolation is fragile.
+  - Conclusion: **the overlap route adds no precision over item 56**, whose m ≤ 17 data show m·D_m falling.
+- **Structural finding (INFERENCE from data; the decomposition itself is PROVED).** At m = 14, the j = 1 term contributes ½·d₁₄ ≈ 5.7e−4 of D₁₄ = 6.39e−4, about 90%. The j ≥ 2 terms are already converged.
+  - With K(4Z+1) = θK(2Z+1) (item 59), **whether σ is finite is, numerically, the question whether the dilation pair density K_m(2Z+1) = 3^m P(U′ ≡ 2U) converges.**
+  - Pratiher's Conj 5.7 (s_k → 0.47) thus concentrates on one pair state.
