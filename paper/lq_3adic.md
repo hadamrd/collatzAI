@@ -2293,3 +2293,42 @@ Findings (VERIFIED):
   - (Z+1)/2 is the transpose of 2Z−1, the state in item 85's chain, which is itself related to the translation state Z−1 by halving.
   - So the residual of the coarse-profile model at d = 3 is fed by the **same translation → 2Z−1 → … → 2Z+1 chain that carries the s_k slow mode**. That connection is now concrete at the digit level (INFERENCE from the exact predecessor structure; the rates are not yet matched).
 - Follow-up queued as item 148: a multi-state closure with an explicit truncation.
+
+#### Item 147 — pre-registered per-d maxima at v = 8 (law17, coset method e170): FALSIFIED on 2 of 4 counts
+
+**Method (VERIFIED).** For j = 3^v j′, K_c(T_j) is a sum over 3^v coset autocorrelations of length 3^{c−v}, so there is no 3^c FFT; peak memory was 1.43 GB at c = 17.
+- On law14 at (7,14) it reproduces e168 exactly (worst +0.00962 at j = 1038825, identical per-d values).
+- The first-separation check K_{v+1} = (3Q_v − Q_{v+1})/2 holds to 6 digits, and the identity residual is ≤ 3.8e−8.
+
+**Results (½, v = 8; base (Q_v − Q_{v+1})/2 = −0.2333).**
+
+| m | #j | #violations | worst excess | at j |
+|---|---|---|---|---|
+| 15 | 1458 | 0 | −0.0138 | 5616216 |
+| 16 | 4374 | 2 | +0.0090 | 19965123 |
+| 17 | 13122 | 4 | **+0.0262** | 66128319 |
+
+- Per-d all-j maxima: d2 0.0126, d3 0.0431, d4 0.0575, d5 0.0440, d6 0.0378, d7 0.0297, d8 0.0228, d9 0.0172.
+- The worst j has d3 = 0.0378, *below* the d3 maximum. All its other d values equal the maxima.
+
+**Pre-registered scoring.**
+
+| prediction | observed | verdict |
+|---|---|---|
+| d4 ∈ [0.058, 0.068] | 0.0575 | **MISS** (by 0.0005) |
+| d5 ∈ [0.042, 0.050] | 0.0440 | pass |
+| d2 < 0.018 | 0.0126 | pass |
+| simultaneous maxima at every d | fails at d3 | **MISS** |
+
+Verdict: **FALSIFIED.**
+
+**What the data say instead (VERIFIED, v = 3..8 at ½).**
+- The decay front moves to larger d as v grows.
+  - d4 maxima are 0.051, 0.062, 0.066, 0.066, 0.063, 0.058 for v = 3..8. They rise to a peak at v ≈ 5–6, then decay (≈ ×0.92 per v at v = 8).
+  - d2 and d3 already decay, and d ≥ 5 is still ≈ flat: d5 0.047 → 0.044, d6 0.039 → 0.038, d7 0.030.
+  - This is consistent with the INFERENCE of item 142 that each fixed-d term eventually decays and the large-d terms decay later.
+- New resolutions continue the geometric tail: d8/d7 = 0.77 and d9/d8 = 0.75, matching the ×0.78 extrapolation.
+- Simultaneous alignment is approximate, not exact. At v = 8 one resolution (d3) peaks elsewhere, costing 0.0053.
+- Violations persist and are not shrinking yet: the worst excess is +0.026 at (8,17), comparable to +0.0264 at (6,13).
+  - The upper bound from the per-d maxima is Σ = 0.2647, i.e. a margin of +0.031 over the base.
+  - **H_δ at δ ≈ 0.03–0.04 is consistent with v ≤ 8 (CONJECTURE). It is not falsified.**
