@@ -1393,3 +1393,13 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - So **(iii) cannot come from the existing finite-depth certificate technology**. A genuinely new ingredient is required, e.g. a quantitative mixing estimate in m (Tao-type decay of μ̂ on shells) strong enough to give uniform bounds on the fine-shell cross-correlations.
   - Status: OPEN, with no route in hand. INFERENCE: this is where the difficulty of Pratiher's Conj 5.7 lives.
 - What *is* within reach: certify the inequality on a finite box (i), and the conditional theorem "ladder comparison ⟹ sup s_n ≤ 0.688" (PROVED, item 92).
+
+**Item 97: exact-rational certification of the ladder comparison on the box m ≤ 9, j ≤ 30 at θ = ½ (CAP, finite box; `experiments/e138_exact_ladder.py`).**
+- Exact laws μ_m for m ≤ 9 via e90's log-coordinate recursion in rationals. The closure G[T−1] = Σ_{a≤T}p_aν[…]/(1 − θ^T) is exact for geometric letters, and each level asserts Σμ_m = 1 exactly.
+  - Exact Q_m = 1, 5/3, 15/7, 2.604431823, 3.068646232, 3.534161151, 4.000329912, 4.465821342, 4.931742463, 5.398401609, matching Pratiher's c_k to all printed digits.
+- **Result: K_m(T_j) < Q_{v₃(j)} holds exactly for all j ≤ 30 and v₃(j) < m ≤ 9.**
+  - Worst exact margin **+0.020149857881 at (j, m) = (9, 8)**, which agrees with the float32 pipeline (item 94: +0.02015) to better than 1e−6. The pre-registered float/exact disagreement did not occur.
+  - Exact j = 9 profile, m = 3..9: +0.2308, +0.1994, +0.1725, +0.0994, +0.0535, **+0.0201**, +0.0374.
+- Scope: this certifies the binding level m = 8 exactly. Beyond m = 9 the float pipeline (m ≤ 17, items 94/92) shows margins ≥ 0.020 everywhere tested, and the j = 9 asymptotic margin is 0.031.
+- The conjecture for all m remains OPEN. The conditional theorem (conjecture ⟹ sup s_n ≤ 0.688) is PROVED, item 92.
+- Runtime: level 9 in 6 s and the whole box in minutes, so extending to m = 11–12 is cheap (item 99).
