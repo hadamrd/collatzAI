@@ -1855,3 +1855,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 49 (e118).**
   - Exact rational Q_m, R_m at θ = 1/5 (m ≤ 7) validate the float32 law pipeline: ≤ 1e−8 relative in Q, ≤ 1e−6 absolute in R.
   - Items 50 (growing-cap falsification of ρ_off < A₂), 51 (certify the near-crossing excess) and 52 (literature) queued.
+- **Item 52: literature (agent).**
+  - PRIOR ART: Pratiher arXiv:1608.03600's c_k is exactly our Q_m at θ = ½ (VERIFIED: 5/3, 15/7, c₁₆ = 8.684948 = our e^{2.16159…}). Their Conjecture 5.7, c_k ≈ 0.47k, pre-dates our observation.
+  - Our endpoint theorem proves no L² density at θ = ½ outright. Their full text still needs checking (item 53).
+  - Kleptsyn–Pollicott–Vytnova 2022 is prior art for the pair-difference certificate method.
+  - No p-adic L^q theory found.

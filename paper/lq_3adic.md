@@ -831,3 +831,23 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - R_m = 1/6, 0.069892473118, 0.129354022875, 0.247881707926, 0.475777187276, 0.913146018207, 1.753105838701.
 - **Comparison.** The float32 law (law14_0.2.bin) agrees to ≤ 1e−8 relative in Q_m and ≤ 1e−6 absolute in R_m. Propagated to m = 14, R ratios are good to about 1e−5, which supports the 4-digit claims in §11.5.
 - Exact R ratios: 1.8508, 1.9163, 1.9194, 1.9193, 1.9198 → (float: 1.92008 by m = 14, the CAP-certified > 1.92 regime).
+
+## 14. Prior art found by the item-52 literature survey (SOURCED via agent; key numbers cross-checked VERIFIED)
+
+- **Pratiher, "Residue Automata Modulo 3^k, Syracuse Random Variables, and Terminal-Branch Bias…", arXiv:1608.03600** (unrefereed preprint, v9 dated 2026-12-17; SOURCED via agent from the HTML).
+  - Its c_k = 3^k Σπ_k(x)² **is our Q_m at θ = ½**.
+  - Thm 5.6 (proved): c_k is non-decreasing and submultiplicative, with c_k ≤ 2^k.
+  - Cor 5.9 (computer-assisted): γ = lim c_k^{1/k} ≤ 1.1447.
+  - Conj 5.7: c_k ≈ 0.47k, hence γ = 1 and no L² density.
+  - **Cross-check (VERIFIED).** Our exact Q₁ = 5/3 and Q₂ = 15/7 match their c₁ and c₂. Our float Q₁₆ = e^{2.1615914776} = 8.6849486 matches their c₁₆ ≈ 8.684948.
+  - **Consequences for our claims:**
+    - The observation "Q_n ≈ 0.47n at θ = ½" (§9.3, §11.5 item 43) is **not new**; it is their Conjecture 5.7. Item 43 adds that N = 16 cannot decide between convergence of R_m and slow log growth.
+    - Our **endpoint theorem** (§9.5) *proves* no L² density at θ = ½ unconditionally (A₂ = 1), which they state only as a consequence of the conjecture. This needs re-checking against the full text: they may prove it elsewhere.
+    - Our float64 j = 4 certificate dim₂ μ_{1/2} ≥ 0.93215 corresponds to γ ≤ 3^{0.06785} ≈ 1.077, sharper than their 1.1447. It is not an exact CAP at θ = ½; exact CAPs exist only at 3/5, 4/5, 9/10.
+- **Kleptsyn–Pollicott–Vytnova, "Uniform lower bounds on the dimension of Bernoulli convolutions", Adv. Math. (2022), arXiv:2102.07714, Thm 1.17** (SOURCED via agent).
+  - The operator D^{(2)}_α on the *difference of two independent copies*: if ψ > 0 with D^{(2)}_α ψ < ψ on an admissible interval, then D₂ ≥ α.
+  - **This is prior art for our pair-operator certificate method (§9.4) on ℝ.** Our 3-adic version, with cell-constant h and exact arithmetic, is an adaptation and should cite it.
+- **Hare–Vávra, arXiv:2307.07375** (p-adic self-similar sets and measures, finite type, maps ±p^k x + d). No L^q results, and our multipliers 3·2^{−a} are outside their class.
+- **Rutar (ETDS 2022, arXiv:2008.00197).** Countable transition graphs for self-similar measures on ℝ; an essential class need not exist in the infinite case. This is the closest framework to our infinite state graph. No D₂ spectral formula there.
+- **Shmerkin (Annals 2019).** D(μ, q) for all q under exponential separation on ℝ, partly SOURCED. **No non-archimedean analogue was found.**
+- **Not found:** any transfer-operator treatment of the Syracuse measure's dimension besides Pratiher. Feng 2005, Lau–Ngai and Feng–Wang are UNVERIFIED (PDFs not readable).
