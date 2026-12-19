@@ -1897,3 +1897,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - 3 ∤ φ_a(y) (unit support);
   - the pointwise mixture-square identity.
   - Gap: the probabilistic assembly (mass decomposition) is not formalized.
+- **Item 63 (e123).**
+  - L_m unfolds exactly into the feed states 4^jZ + (4^j−1)/3 (PROVED, VERIFIED).
+  - Lower bound R_m ≥ (6θ³(1−θ)/(1+θ))·K_{m−1}(2Z+1).
+  - At θ = ½, Q_n ≥ cn ⇐ inf_m K_m(2Z+1) > 0. In dilation form, U = Z+1 is stationary for {(3/2)u, (u+1)/2} and K_m(2Z+1) is the overlap of law(U) with its dilate by 2 (GAP).
+  - Item 66 queued.

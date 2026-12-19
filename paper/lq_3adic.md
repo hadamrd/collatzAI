@@ -950,3 +950,24 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - (b) The q = 2 conjecture for θ < ½ ⇔ L_m/Q_{m−1} → 0.
   - (c) This answers item 61's question differently than planned. The 2-letter operator does not shrink the state space in general, since halving applies at most once per side (item 60). But for the diagonal it collapses everything into one overlap.
   - Relation to Pratiher: their s_k is a Fourier sum over unit frequencies at θ = ½. Ours is the physical-space form for all θ; they are presumably equal via Parseval (not checked).
+
+**Item 63: unfolding L_m, and the missing lemma moved to the loop state (PROVED; VERIFIED `experiments/e123_L_decomp.py`).**
+- Points ≡ 1 (mod 3) come only from even letters. φ_a(Y) ≡ 1 + 3y (mod 3^m) ⇔ Y ≡ 2^a y + (2^a−1)/3 (mod 3^{m−1}). Hence
+
+  **L_m = 3 Σ_{j≥1} p_{2j}·K_{m−1}(4^j Z + (4^j−1)/3)**
+
+  i.e. exactly the feed states 4Z+1, 16Z+5, 64Z+21, …
+  - VERIFIED: θ = 0.3 to about 1e−8 at m = 6, 10, 14. At θ = ½ the residual is 2.6e−5, which is the j > 8 tail.
+- **Lower bound (PROVED).** Keep j = 1 and use item 59's identity K(4Z+1) = θK(2Z+1):
+
+  **L_m ≥ 3θ²(1−θ)·K_{m−1}(2Z+1)**, so **R_m ≥ (6θ³(1−θ)/(1+θ))·K_{m−1}(2Z+1)**.
+
+  - At θ = ½ this captures 77% of L_m (0.545 of 0.705); at θ = 0.3 it captures 99.98%.
+- **Reduction chain (PROVED).** At θ = ½: inf_m K_m(2Z+1) > 0 ⇒ R_m ≥ c > 0 ⇒ Q_n ≥ cn, the lower half of Pratiher's Conj 5.7.
+  - Numerically K_m(2Z+1) rises 1.333 → 1.456 (m ≤ 14, θ = ½), so the hypothesis is plausible.
+- **Dilation form (PROVED, direct).** With U = Z + 1:
+  - φ₁ becomes the pure dilation u ↦ (3/2)u, since −1 is φ₁'s fixed point;
+  - h becomes u ↦ (u+1)/2;
+  - so law(U) is stationary for {(3/2)·, (·+1)/2} with weights {1−θ, θ};
+  - and **K_m(2Z+1) = 3^m P(U′ ≡ 2U mod 3^m)**, the L²-overlap of law(U) with its dilate by 2.
+  - The missing lemma is therefore "law(U) and 2_*law(U) have non-vanishing L² overlap at every scale". GAP; no proof yet.
