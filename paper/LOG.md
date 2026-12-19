@@ -1976,3 +1976,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Items 80/84's ±0.0002 was only the between-model spread and understated the uncertainty about 10×.
   - Corrected: σ ≈ 0.475 ± 0.002, C ≈ 1.07 ± 0.04. The Jordan/two-rate models still beat geometric out-of-sample at most cutoffs.
   - phase_diagram §1d and the item 84 header are corrected.
+- **Item 89.** Internal note paper/sigma_status.md: what is proved, the data to k = 19, the pre-registered tests with commits, the mechanism, and σ ≈ 0.475 ± 0.002. Items 90 (positivity of D_k) and 91 (literature check for an O(1) bound on s_k) queued.
