@@ -1943,3 +1943,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 75.** Finite-depth coarse-grainings are blind to the slow mode. The cell-averaged operator satisfies T_j^m 1 = K_j for m ≥ j (PROVED: averaging over a cell gives the depth-j marginal; VERIFIED at j = 3).
   - The 0.91 rate is the decay of the shell increments d_m = L d_{m−1} at growing resolution, i.e. the Fourier shell-energy differences. It is not a finite-matrix eigenvalue.
   - Items 76 (θ = 0.51 at N = 17, continuity of the rate) and 77 (Pratiher's s_k table as an independent check) queued.
+- **Item 76.** θ = 0.51 at N = 17 shows the (a+bm)r^m bump with r ≈ 0.794. But the same form fits the θ = ½ data with r ≈ 0.80 (better than geometric for R), so the rate looks continuous through ½. The "0.91" was the slow approach of a Jordan-type mode.
+  - The T₃ cell double eigenvalue 0.806/0.796/0.786 tracks the fitted r in θ. Item 78 (j = 4 via a C matvec + ARPACK) tests whether that is a coincidence.
+  - σ ∈ [0.474, 0.477] under both readings; log growth fits worst throughout.

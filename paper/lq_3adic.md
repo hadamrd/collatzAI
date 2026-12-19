@@ -1113,3 +1113,27 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - On the diagonal, R_m (θ = ½) is the Fourier shell energy Σ_{|ξ| = 3^m}|μ̂(ξ)|².
   - The 0.91 rate is therefore the asymptotic decay of D_m = shell(m) − shell(m−1). That is a property of L on functions of increasing resolution, not an eigenvalue of any fixed finite truncation.
 - **Consequence for item 74's open question.** Continuity of r(θ) through ½ can only be tested by deeper exact laws (item 76), not by finite-depth spectra.
+
+**Item 76: θ = 0.51 at N = 17; the "bump" form also fits θ = ½, and r(θ) looks continuous (VERIFIED numerics; INFERENCE in the reading).**
+- law17 at θ = 0.51 (e90, peak 0.89 GB under cap). e110c gives R, D; e129 in f32 mode (float32 storage, float64 accumulation) gives the K increments.
+  - f32 mode validated on law16 at 0.52: it reproduces the float64 increments to 3–4 digits.
+- θ = 0.51:
+  - D_m = +4.2e−6, 1.37e−4, 2.76e−4, 3.34e−4 (peak at m = 12), 3.02, 3.10, 2.86, 2.67, 2.41 (×10⁻⁴), for m = 9..17.
+  - K(4Z+1) increments plateau at about 6.3e−4 (m = 10–12), then fall with ratios **0.956, 0.935, 0.912, 0.893, 0.883**, steadily decreasing.
+- **Model fits** (rms relative to the maximum increment):
+
+| data | geometric r (rms) | (a+bm)r^m: r (rms) | a/(m+c) (rms) |
+|---|---|---|---|
+| 0.51 K(4Z+1), m ≥ 11 (7 pts) | 0.933 (0.037) | **0.794 (0.001)** | (0.044) |
+| 0.51 R, m ≥ 11 | 0.970 (0.066) | **0.795 (0.032)** | (0.067) |
+| ½ K(4Z+1), m ≥ 9 (6 pts) | 0.912 (0.006) | 0.905 (0.006) | (0.010) |
+| ½ R, m = 13..17 (5 pts) | 0.913 (0.013) | **0.803 (0.007)** | (0.018) |
+
+- **Pre-registered outcome.** 0.51 shows the bump with r ≈ 0.79, which was the "jump" branch. But the re-fit shows that **the θ = ½ data are equally or better described by the same (a+bm)·r^m form with r ≈ 0.80**.
+  - The "stable 0.91 ratio" at ½ is then the slow approach r·(m+1+c)/(m+c) of a Jordan-type mode.
+  - So the jump reading is not forced. The simplest consistent picture is **one slow mode with r(θ) ≈ 0.80 (½), 0.795 (0.51), 0.79 (0.52), continuous through ½**. INFERENCE: 5–7 data points per fit, 3 parameters.
+- **Coincidence to test.** The depth-3 cell operator T₃ has a (semisimple) double eigenvalue **0.8057 (½), 0.7961 (0.51), 0.7860 (0.52), 0.7532 (0.55)**, tracking the fitted r closely.
+  - Caveats: the cell spectra are nested and not stable in j (the top sub-unit eigenvalue is 1/3 at j = 2 and 0.806 at j = 3). A semisimple double eigenvalue gives no (a+bm) bump in a single coordinate. Item 75 showed finite-depth T_j cannot carry the shell dynamics.
+  - So this may be a coincidence (item 78).
+- **σ.** Both readings are finite: R₁₇ plus the Jordan tail (r = 0.803) gives σ ≈ 0.4747; the geometric tail (0.913) gives 0.4768. Range **σ ∈ [0.474, 0.477]**, consistent with Pratiher's 0.47. The log-growth model has the worst rms in every row.
+- law17 was deleted afterwards, as pre-registered.

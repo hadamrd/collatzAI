@@ -44,3 +44,11 @@ oo = np.argsort(-np.abs(wt))
 print("modes by weight in T^m 1 at 4Z+1: " + ', '.join(f"{w[i].real:.4f}{w[i].imag:+.3f}i (wt {abs(wt[i]):.2e})" for i in oo[:10]))
 real_near = sorted([w[i].real for i in range(nS) if abs(w[i].imag) < 1e-9 and 0.8 < w[i].real < 0.99])
 print("real eigenvalues in (0.8, 0.99): " + ', '.join(f"{x:.4f}" for x in real_near))
+
+# defectiveness check for the leading non-unit eigenvalue(s)
+lam = [w[i] for i in o if abs(abs(w[i]) - 1) > 1e-6][0]
+for tol in (1e-6,):
+    M_ = T - lam.real*np.eye(nS)
+    sv = np.linalg.svd(M_, compute_uv=False); sv2 = np.linalg.svd(M_ @ M_, compute_uv=False)
+    print(f"leading sub-unit eig {lam.real:.6f}: algebraic mult ~{sum(abs(w - lam) < 1e-4)}; "
+          f"nullity(T-l) ~{sum(sv < 1e-7*sv[0])}, nullity((T-l)^2) ~{sum(sv2 < 1e-7*sv2[0])}; smallest sv {sv[-3:]}")
