@@ -2491,3 +2491,31 @@ The open content is unchanged: a uniform-in-m bound on the v = 0 shell sums, a f
 - INFERENCE: along j* the tail beyond c = 15 is ≈ 0.0031·0.762/0.238 ≈ 0.010, giving Ψ_∞(j*) ≈ 0.635.
 - The remaining risk to H_Ψ is a *lineage switch*: another 3-adic direction with a slower tail overtaking j* at larger m. Before m = 8 switches did happen, so this is not hypothetical. Queued as item 159.
 - SPECULATION: if the sup is attained along finitely many directions with geometric tails, H_Ψ reduces to (i) finitely many low shells (item 157) plus (ii) a uniform geometric tail bound ≈ 0.78 per shell. (ii) would be the D-transport rate at d ≥ 4 (items 142, 147). Not proved.
+
+#### Item 157 — exact low-conductor certificate (e174, exact rationals, θ = ½)
+
+**Method.** Shells are level-independent (item 123), so for v₃(j) = v, Σ_{c=v+2}^{m} S_c(j) = K_m(T_j) − K_{v+1}(T_j). Its max over j is an exact rational computed from the exact law mod 3^m (the e138 recursion), using integer arithmetic over a common denominator. It runs in 3 s for m ≤ 7 and 220 s at m = 8 (denominators up to 8725 bits, 86 MB).
+
+**Exact maxima (PROVED by exact computation; floats of the exact rationals).**
+
+| m | v = 0: max Σ_{c=2..m} S_c | argmax j | Ψ | v = 1: max Σ_{c=3..m} S_c | argmax j | Ψ |
+|---|---|---|---|---|---|---|
+| 5 | 0.285878533158 | 112 | 0.42882 | 0.195835488782 | 120 | 0.29375 |
+| 6 | 0.310881079112 | 131 | 0.46632 | 0.249243503477 | 120 | 0.37387 |
+| 7 | 0.340966879137 | 937 | 0.51145 | 0.268494790567 | 609 | 0.40274 |
+| 8 | **0.358256846122** | 1250 | 0.53739 | **0.292471538049** | 3036 | 0.43871 |
+
+- Floats of the exact Q₀..Q₇ are 1, 1.666666666667, 2.142857142857, 2.604431823198, 3.068646231616, 3.534161151368, 4.000329912369, 4.465821342206.
+- s₁ = 2/3 is asserted exactly in the script. Q₂'s float is consistent with 15/7, i.e. s₂ = 10/21, but the fraction itself was not printed.
+
+**Pre-registered falsification** (exact vs float disagreement > 1e−9): **NOT FIRED.**
+- The float pipeline (law14, float32 stored, float64 sums) differs from exact by +1.5e−10, +2.8e−10, +4.6e−10 and +5.6e−10 at the four m ≤ 7 certificate points. At m = 8 it agrees to all 5 printed digits (Ψ 0.53739 / 0.439).
+- This is at the float32 storage floor, and all differences are positive, i.e. systematic.
+- Control: a different law file (law14g5) differs by 0.15–0.43, so the comparison discriminates.
+
+**Reduction this gives (PROVED arithmetic, conditional).**
+- For every j with v₃(j) = 0 and every m ≥ 8: Σ_{c=2}^{m} S_c(j) ≤ 0.358256846122 + Σ_{c=9}^{m} S_c(j). For v = 1 the constant is 0.292471538049.
+- So H_Ψ (Ψ < 3/2, i.e. shell sum < 1) at v = 0 and v = 1 follows from a **fine-tail bound**: Σ_{c≥9} S_c(j) ≤ 0.641 (v = 0) or ≤ 0.707 (v = 1), uniformly in j and m.
+- Observed tail along j* (item 156): Σ_{c=9}^{15} = 0.055, plus ≈ 0.010 extrapolated. That is a factor ≈ 10 margin (INFERENCE beyond m = 15).
+- This bound is not attained at j*, since the low part and the tail peak at different j. Using the max of each separately is a valid upper bound, not a tight one.
+- The remaining GAP for v ≤ 1 is now purely the fine tail c ≥ 9 (and the clean-regime coherent sum for v ≥ 2).

@@ -28,12 +28,15 @@ for m in range(2, mmax+1):
     K = Kc(m); M = 3**m
     assert abs(K[0]-Q[m]) < 1e-6*Q[m], (K[0], Q[m])
     Sm = max(s[c] for c in range(1, m+1))
-    best = (-9, None, None); perv = []
+    best = (-9, None, None); perv = []; exmax = (-9, None, None)
     for v in range(0, m-1):
         jp = np.arange(1, 3**(m-v)); jp = jp[jp % 3 != 0]; j = 3**v*jp
         num = K[j] - Q[v] + s[v+1]/2
         i = int(np.argmax(num)); ps = num[i]/Sm
         perv.append(f"v{v}:{ps:.3f}")
         if ps > best[0]: best = (ps, int(j[i]), v)
+        ex = num[i] - s[v+1]/2                       # = max_j K_m(T_j) - Q_v at this v (same argmax)
+        if ex > exmax[0]: exmax = (ex, int(j[i]), v)
     del K
-    print(f"m={m:2d} S_m={Sm:.4f}  sup Psi={best[0]:.4f} at j={best[1]} (v={best[2]})   per-v: " + ' '.join(perv), flush=True)
+    print(f"m={m:2d} S_m={Sm:.4f}  sup Psi={best[0]:.4f} at j={best[1]} (v={best[2]})   max excess K-Q_v={exmax[0]:+.5f} (j={exmax[1]}, v={exmax[2]})"
+          f"   per-v Psi: " + ' '.join(perv), flush=True)
