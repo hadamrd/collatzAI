@@ -2009,3 +2009,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - What survives: the truncated hypothesis (j ≤ m+1) gives sup R ≤ 0.688 + 1/6 < 0.86 (PROVED), and is VERIFIED to m ≤ 17. The smallest violator is ≥ 120.
   - phase_diagram §1d and sigma_status corrected. Items 106–108 queued.
 - **Item 107: LEAN OK.** `trunc_bound` and `tail_check` in CondBound.lean formalize the arithmetic of the corrected (truncated) implication H_trunc ⟹ sup R ≤ 0.86.
+- **Item 105: PROVED + LEAN.** First-separation identity 2K_{v+1}(T_j) = 3Q_v − Q_{v+1} for v₃(j) = v, any law. T_j mod 3^{v+1} is a top-digit shift, and (a+b+c)² = Σa² + 2e₂.
+  - So the first-separation comparison is just Q monotonicity. ρ_∞ = (3−A₂)/(2A₂) below ½ (data match: 0.4276/0.4286 at 0.3), 1 above.
+  - FirstSep.lean (`sum_sq3`, `first_sep_le`, `shiftOK`).

@@ -1503,3 +1503,38 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - Qm = Q_{n−1} ≤ 3^{n−1} comes from `pair_le_diag` and Σμ² ≤ max μ ≤ 1.
   - Combined with item 92's weight sum, this gives the corrected statement: H_trunc ⟹ sup_n R_n ≤ 0.688 + 1/6.
   - The Lean file proves the inequality algebra only. The overlap formula and `pair_le_diag` are proved elsewhere (paper and the earlier Lean files), and H_trunc itself is a CONJECTURE, VERIFIED to m ≤ 17.
+
+**Item 105: the first-separation ratio has a CLOSED FORM. ρ_v = (3 − Q_{v+1}/Q_v)/(2·max(A₂,1)) exactly, so the first separation never violates the comparison (PROVED, elementary; LEAN `experiments/lean/FirstSep.lean`; VERIFIED `experiments/e144_first_sep.py`).**
+- **Top-digit shift.** For v₃(j) = v, lifting the exponent gives 4^j − 1 = 3^{v+1}·ε with 3 ∤ ε. Then T_j(z) − z = (4^j−1)(3z+1)/3 = 3^v·ε·(3z+1) ≡ ±3^v (mod 3^{v+1}) for every z. So at level v+1, T_j is a cyclic shift of the top 3-adic digit.
+  - LEAN: `shiftOK` is decided for v ≤ 2, all j < 3^{v+1}.
+- **Identity, valid for ANY probability measure on Z₃.** Write a_d(y) = μ_{v+1}(y + d·3^v) for y mod 3^v and d ∈ Z/3. A cyclic shift on three digits meets every unordered pair once, so
+  - K_{v+1}(T_j) = 3^{v+1}Σ_y(a₀a₁ + a₁a₂ + a₂a₀);
+  - Q_v = 3^vΣ_y(a₀ + a₁ + a₂)²;
+  - Q_{v+1} = 3^{v+1}Σ_y(a₀² + a₁² + a₂²).
+  - Hence **2·K_{v+1}(T_j) = 3Q_v − Q_{v+1}**. LEAN: `sum_sq3`, the summed form of (a+b+c)² = Σa² + 2e₂.
+- **Consequences.**
+  1. K_{v+1}(T_j) ≤ Q_v ⟺ Q_{v+1} ≥ Q_v, which is Cauchy–Schwarz. LEAN: `first_sep_le`, from 2ab ≤ a² + b².
+     - So the raw comparison never fails at the first-separation level, for any θ.
+     - At θ = ½ (A₂ = 1) the first-separation margin is exactly (Q_{v+1} − Q_v)/2 = R_{v+1}/2. That explains the ≈ 0.233 = s/2 seen at m = v+1 in items 103 and 94.
+  2. For θ < ½ (g = A₂ > 1), Q_{v+1} = A₂Q_v + R_{v+1} ≥ A₂Q_v gives ρ_v ≤ (3 − A₂)/(2A₂) < 1, for every v (PROVED).
+     - This bound is attained in the limit iff R_{v+1}/Q_v → 0. That is INFERENCE from γ = A₂ below ½, which is itself not proved here.
+     - Item 101's "peak ratio creeping up to about 0.91 at 0.48" is this: (3 − 1.05405)/(2·1.05405) = 0.9231. At 0.45 the limit is 0.8182 (item 101 extrapolated about 0.81).
+  3. For θ ≥ ½, ρ_v → 1 iff Q_{v+1}/Q_v → 1, i.e. iff Q_v grows subexponentially. At ½ the first-separation margin R_{v+1}/2 does not shrink.
+     - At θ > ½ the margin (Q_{v+1} − Q_v)/2 → 0 as Q converges. That is the ×0.74 ≈ A₂ decay of item 103's high-v margins at 0.6.
+- **So item 105's falsification target (ρ_∞ ≥ 1 for θ < ½) is impossible.** The content of the ladder comparison sits entirely at levels m ≥ v+2, beyond first separation.
+  - This matches item 103: every all-j violation at ½ occurs at m ≥ v+5 (for example j = 120, v = 1, m = 6).
+- **Numerical check (e144, law14, v ≤ 12, 8 values of θ).**
+  - The identity holds to float32 rounding: max |error| ≤ 1.3e−5 at θ = 0.3 (where Q is large), ≤ 4e−7 elsewhere.
+  - Both residues j = 3^v and 2·3^v agree, as inversion symmetry T_{−j} = T_j⁻¹ requires.
+  - Data vs predicted ρ_∞ = (3−A₂)/(2A₂), using a geometric-tail extrapolation of the data:
+
+    | θ | data (extrapolated) | predicted |
+    |---|---|---|
+    | 0.3 | 0.4276 | 0.4286 |
+    | 0.4226 | 0.7312 | 0.7319 |
+    | 0.45 | 0.8161 | 0.8182 |
+    | 0.48 | 0.9149 | 0.9231 (slower) |
+
+  - At θ ≥ ½ the predicted limit is 1. The data reach 0.9655 (½), 0.9787 (0.52), 0.9986 (0.6) and 1.0000 (0.8).
+  - At ½ the deficit 1 − ρ_v = R_{v+1}/(2Q_v) ≈ 0.47/(2(0.47v + 1.2)) decays like 1/v, not geometrically. The "geometric-tail limit 0.98" printed by e144 at ½ is a mis-specified fit; I discard it.
+- LEAN OK: `sum_sq3`, `first_sep_le` (axioms propext, Quot.sound), `shiftOK` decided for v = 0, 1, 2.
