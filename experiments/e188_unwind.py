@@ -6,9 +6,12 @@ L = sum over loop-only paths of prod(3 p_b^2) * S_d(endpoint).  Compare with S_c
 usage: law.bin N "c:d,c:d,..." BMAX"""
 import sys, numpy as np
 path, N = sys.argv[1], int(sys.argv[2]); pairs = [tuple(int(x) for x in s.split(':')) for s in sys.argv[3].split(',')]; BMAX = int(sys.argv[4])
-mu = np.fromfile(path, dtype=np.float32).astype(np.float64); mu /= mu.sum()
-lv = {N: mu}
+mu = np.fromfile(path, dtype=np.float32); mu /= np.float32(np.sum(mu, dtype=np.float64))
+lv = {N: mu}; del mu
 for k in range(N-1, 0, -1): lv[k] = lv[k+1].reshape(3, -1).sum(axis=0)
+CM = max(c for c, _ in pairs)
+for k in [k for k in lv if k > CM]: del lv[k]
+for k in list(lv): lv[k] = lv[k].astype(np.float64)
 lv[0] = np.array([1.0])
 # weights from the law itself would need theta; read them from argv-free convention: geometric theta from env, else 1/2
 import os
@@ -38,7 +41,11 @@ def argmax_jp(c, d):
     G = np.bincount(kp % B, weights=P[kp], minlength=B); ch = np.fft.fft(G).real
     R = np.array([r for r in range(B) if r % 3]); i = int(np.argmax(ch[R])); return int(R[i]), ch[R][i]/s_c, s_c
 for c, d in pairs:
-    v = c - d; jp, A, s_c = argmax_jp(c, d); j = 3**v*jp; M = 3**c
+    v = c - d; JP = dict(tuple(int(x) for x in t.split(':')) for t in os.environ.get('E188_JP', '').split(',') if t)
+    if c in JP:                                                        # memory guard: skip the level-c FFT, j' given (e.g. from e186)
+        jp = JP[c]; s_c = 3**c*float(lv[c] @ lv[c]) - 3**(c-1)*float(lv[c-1] @ lv[c-1]); A = float('nan')
+    else: jp, A, s_c = argmax_jp(c, d)
+    j = 3**v*jp; M = 3**c
     a, beta = pow(4, j, M), ((pow(4, j, 3*M) - 1)//3) % M
     Sc = S(c, a, beta)
     full1 = sum(3*w*S(c-1, aP, bP) for _, _, aP, bP, w in preds(a, beta, c))
@@ -52,6 +59,11 @@ for c, d in pairs:
                 new[(aP, bP)] = new.get((aP, bP), 0.0) + wt*3*w
         states = new
     L = sum(wt*S(d, aa, bb) for (aa, bb), wt in states.items())
+    B = 3**d; w = np.zeros(B)
+    for (aa, bb), wt in states.items(): w[bb % B] += wt
+    U = np.array([u for u in range(B) if u % 3]); wt_ = w.copy(); wt_[U] -= w[U].sum()/len(U)
+    F = np.abs(np.fft.fft(wt_))[U].max()/w[U].sum()
+    print(f"   walk law on units mod 3^{d}: max nontrivial |Fourier| / mass = F({d}) = {F:.6e}", flush=True)
     units = all(bb % 3 for (_, bb) in states) and all(aa % 3**d == 1 for (aa, _) in states)
     print(f"c={c} d={d} v={v}: j'={jp} A={A:.6e} S_c/s_c={Sc/s_c:.6e}; 1-step recursion {full1/Sc:.6f} (loop share {loop1/Sc:+.4f}); "
           f"#endpoints={len(states)} unit-translations={units}; L/S_c={L/Sc:+.4f}; total loop weight={sum(states.values()):.6f}", flush=True)

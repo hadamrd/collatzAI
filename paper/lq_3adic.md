@@ -3332,3 +3332,25 @@ The argmax is found by FFT, and S_c(ψ)/s_c reproduces A(c,d) to all digits.
   - near-T₁ heights scale the same way.
 - With p₂ > p₁ neither neighbourhood has a settled rate by d = 9.
 - So the geometric 1 − θ² law is a property of the Collatz-type weights, not a universal loop-share law. No mechanism is identified.
+
+#### Item 192 — the loop share is stable (≈ 0.70–0.75, d = 5..8); the unit walk's non-uniformity does NOT set the rate (e188, law17_0.5)
+
+**Run.** e188 was made memory-safe: it keeps only levels ≤ max c, and E188_JP skips the level-c FFT. The first attempt at c = 15 hit the 1.5 GB cap in that FFT. I reran it with j′ = 475 taken from e186; S_c/s_c = 0.047665 reproduces e186's A(15,8). Peak 1.18 GB.
+
+**Data (VERIFIED).**
+
+| d | (c) | L/S_c | first-step loop share | F(d) = max nontrivial \|ŵ_d\|/mass | F(d)/F(d−1) | E(d)/E(d−1) |
+|---|---|---|---|---|---|---|
+| 5 | 9 | 0.697 | 0.969 | 0.5894 | — | 0.722 |
+| 6 | 11 | 0.751 | 0.926 | 0.5600 | 0.950 | 0.811 |
+| 7 | 13 | 0.717 | 0.929 | 0.5303 | 0.947 | 0.775 |
+| 8 | 15 | **0.701** | 0.940 | 0.5035 | 0.949 | 0.753 |
+
+**Pre-registered** (QUEUE.md, commit 38872de):
+- **(a) L/S_c at (15,8) within 0.05 of 0.72: NOT falsified (0.701).** The loop-only image carries a stable ≈ 70–75% of the identity envelope for d = 5..8.
+- **(b) F(d+1)/F(d) tracks E(d+1)/E(d) within 0.05: FALSIFIED.** The walk's largest nontrivial Fourier coefficient decays at ≈ 0.95 per digit, against the envelope's 0.81 → 0.75.
+
+**Reading (INFERENCE).**
+- L = Σ_u w_d(u)·S_d(z + u) decays like the envelope. Its walk weights w_d stay strongly non-uniform (F ≈ 0.5).
+- So the decay is carried by the unit-translation shells S_d(z + u) themselves, i.e. by how their Fourier mass at level d is spread. It is not carried by mixing of the walk.
+- That moves the question to the level-d shell profile of pure translations. This is the "v = 0" object, whose maxima over u are the first-separation / near-T₁ family. That is consistent with both neighbourhoods sharing the rate, but it is not yet a mechanism.
