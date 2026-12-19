@@ -1890,3 +1890,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - PROVED via the two-map split; VERIFIED to about 1e−9 / 1e−6 at θ = 0.3, 0.5, 0.7.
   - At θ = ½, L₂ = 5/7 and L_m → ≈ 0.71.
   - The missing lemma for Q_n ≥ cn is now the single inequality L_m ≥ c. Items 63–65 queued.
+- **Item 62, LEAN (Halving.lean).** Core facts for the halving identity and the two-branch closed form:
+  - φ_{a+1} = h∘φ_a;
+  - the φ₁-branch lands in 3ℤ;
+  - the h-branch gives 4z+1 = 2y+1;
+  - 3 ∤ φ_a(y) (unit support);
+  - the pointwise mixture-square identity.
+  - Gap: the probabilistic assembly (mass decomposition) is not formalized.
