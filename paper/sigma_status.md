@@ -287,7 +287,7 @@ Nothing here proves anything about Collatz, about Pratiher's Conj 5.7, or uncond
    - The decoupled sum Σ_d E(d)·max s ≈ 1.0·max s fits inside the H_Ψ budget (3/2) even without coherence between resolutions. The coherent truth is ≈ 3× smaller (Ψ_trunc = 0.30).
 4. **GAP.**
    - (i) Prove that E(d) decays geometrically, i.e. a uniform-in-c bound on the characters of g_c^{(d)}. This needs cancellation, not amplitude; no mechanism has been identified.
-   - (ii) Item 183: uncensor E(7) and measure E(8), E(9) (law17, via duality).
+   - (ii) *Done in item 183:* E(7) = 0.0643 is final; E(8) = 0.0484; E(9) ≥ 0.0364. Ratios 0.753 and 0.752; decoupled sum ≈ 0.96 (INFERENCE, tail). Whether the ratio → 1 − θ² is item 184.
    - (iii) The fixed-v d-rate constant itself remains unexplained. It is now known to be a composite (resolution × drift), so a single-mechanism constant was probably the wrong target.
    - (iv) Outside the clean regime (m > 2v+1) and away from the identity and T₁, the near-ladder-state picture is still only INFERENCE (item 169 GAP (d)).
 

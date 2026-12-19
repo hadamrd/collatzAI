@@ -3078,7 +3078,7 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - Σ_{d=2..7} E = 0.761 at ½. The geometric tail at 0.79 adds ≈ 0.24, so the total is **≈ 1.0 < 3/2**. At 0.6 the sum is 0.52 + 0.08 ≈ 0.61.
 - So even a decoupled, pessimistic bound fits inside the H_Ψ budget in this regime. It is ≈ 3× the true identity-neighbourhood Ψ_trunc, because the worst characters differ across d and do not add coherently.
 - Caveats:
-  - E(7) at ½ is censored at c = 14, so (a) predicts its true sup lies at c ≈ 15–16, outside the computed range.
+  - E(7) at ½ is censored at c = 14, so (a) predicts its true sup lies at c ≈ 15–16, outside the computed range. *(Forward note, item 183: wrong — law17 shows E(7) is attained at c = 14 and is final for c ≤ 17.)*
   - This covers only the clean regime m ≤ 2v+1 around the identity.
   - The extrapolated tail is the weakest step. Item 183 extends to d = 8, 9 via the twisted duality on law17.
 
@@ -3103,3 +3103,37 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 **Verdict (INFERENCE).** "A(c,d+1) ≤ ρ·A(c,d) for d ≥ d₀ with fixed d₀" is not uniform in c, and should fail for d₀ = 4 at larger c. It passes here only because c ≤ 14.
 - This does not harm the uniform bound. The cells where the ratio exceeds 1 are deep in the clean regime (v ≫ d), where A itself is small: A(14,2) = 0.010, A(14,3) = 0.066, against E(2) = 0.219 and E(3) = 0.151.
 - The lemma form that matters is the envelope decay E(d+1) ≤ ρE(d) (items 180, 183), not monotonicity at fixed c.
+
+#### Item 183 — the envelope uncensored to d = 9 on law17 (½): location clause FALSIFIED (E(7) is final at c = 14); decay clause holds (0.753, 0.752) (e186)
+
+**Method (VERIFIED).** A(c,d) is computed from the twisted duality alone, with no level-c FFT (e186; chunked; peak 1.39 GB).
+- Validation on law14 reproduced e185 to all printed digits.
+- law17 at c = 13, 14 matches law14 to ≈ 1e−7 relative, well inside the pre-set 1e−3.
+
+**Data at ½ (VERIFIED).**
+
+| d | c = 13 | 14 | 15 | 16 | 17 | E(d) (c ≤ 17) | at c |
+|---|---|---|---|---|---|---|---|
+| 4 | 0.1193 | 0.1159 | 0.1095 | 0.1060 | 0.1033 | 0.1418 | 10 |
+| 5 | 0.0938 | 0.0944 | 0.0930 | 0.0889 | 0.0890 | 0.1024 | 11 |
+| 6 | 0.0830 | 0.0805 | 0.0756 | 0.0756 | 0.0739 | 0.0830 | 13 |
+| 7 | 0.0623 | **0.0643** | 0.0631 | 0.0598 | 0.0550 | 0.0643 | 14 |
+| 8 | — | — | 0.0477 | **0.0484** | 0.0470 | 0.0484 | 16 |
+| 9 | — | — | — | — | 0.0364 | ≥ 0.0364 (censored) | 17 |
+
+**Pre-registered** (QUEUE.md, commit 76a5143).
+- **(a) E(7) attained at c ∈ {15, 16}: FALSIFIED.** It is attained at c = 14 = 2d, so item 180's "censored" caveat for E(7) was wrong.
+  - Across d, the sup sits at c = 10, 11, 13, 14, 16 for d = 4..8, i.e. c − 2d = +2, +1, +1, 0, 0.
+  - So the sup moves towards the boundary c = 2d−1 relative to 2d. It does not move away from it.
+- **(b) E(8)/E(7) ≤ 0.85 and E(9)/E(8) ≤ 0.85: NOT falsified.** The ratios are 0.753 and 0.752.
+  - E(9) is a lower bound: only the boundary c = 17 is computable.
+  - At d = 7 and 8 the boundary value is 3.1% and 1.6% below the sup, so E(9)/E(8) ≲ 0.77 (INFERENCE).
+
+**Envelope at ½, d = 2..9:** 0.2189, 0.1506, 0.1418, 0.1024, 0.0830, 0.0643, 0.0484, ≥ 0.0364.
+- Ratios: 0.688, 0.942, 0.722, 0.811, 0.775, **0.753, 0.752**.
+- Decoupled sum: Σ_{d≤9} = 0.846. A geometric tail at 0.75 adds ≈ 0.11, so the total is **≈ 0.96 < 3/2** (INFERENCE: tail extrapolated).
+
+**Observation (SPECULATION until tested).** The last two ratios equal 1 − θ² = 0.75 to 0.003.
+- That is the near-T₁ depth rate (items 165–168) and the X-inflow rate (item 130).
+- If it holds, the identity envelope and the near-T₁ heights decay by the same per-digit factor, the a = 1 branch weight.
+- This is two data points at one θ, read after seeing the data. Item 184 tests it out of sample at 0.52 and 0.6.
