@@ -314,3 +314,34 @@ Scope: this is the upper-tail side branch (ROADMAP §1). It does not bear on (MI
 - With p₂ > p₁ (0.3, 0.4, tail 0.6) the ratio is 0.820 and rising, against p₁²/Σp² = 0.33 (item 189). So "(1,1)-loop share" is not the general law.
 - The geometric statement E(d+1)/E(d) → 1 − θ² stands (INFERENCE), and its mechanism is open again.
 - θ = 0.4: the sup over c is finite at c ≈ 2d+2 (item 188).
+
+## Consolidation of items 183–192 (item 193): the identity envelope
+
+| piece | status | item |
+|---|---|---|
+| A(c,d) from the twisted duality alone (no level-c FFT); law17 = law14 to 1e−7 | VERIFIED | 183 |
+| geometric weights: E(d+1)/E(d) → 1 − θ²; 0.6: 0.641, 0.7: 0.520 (pre-registered, uncensored); ½: 0.753 (post hoc); 0.52: 0.732 (censored) | INFERENCE | 183–185 |
+| θ = 0.4: sup over c finite at c ≈ 2d+2; E(8)/E(7) ≥ 0.830 vs 0.84 | INFERENCE (censored) | 188 |
+| non-geometric, p₁ dominant: ratio 0.781 vs p₁²/Σp² = 0.798 | VERIFIED match (pre-registered) | 187 |
+| non-geometric, p₂ dominant: no settled rate (0.52, 0.44, 0.62, 0.82, 0.56); no clean near-T₁ law | VERIFIED; the "(1,1)-loop share" law FALSIFIED as general | 189, 191 |
+| exact loop unwinding: after v (b,b) loops the state is a unit translation; endpoints = all units mod 3^d | PROVED (structure) + VERIFIED | 190 |
+| loop-only image carries 0.70–0.75 of the envelope (d = 5..8); X inflow ≈ 25–30% | VERIFIED | 190, 192 |
+| walk non-uniformity sets the rate | FALSIFIED (≈ 0.95/digit vs 0.75–0.81) | 192 |
+| decoupled envelope sum Σ_d E(d) ≈ 0.96 < 3/2 at ½ | INFERENCE (geometric tail beyond d = 9) | 183 |
+
+### Logic flow
+
+1. **Exact structure (PROVED).**
+   - Envelope values are character sums of one coarse profile, which is a twisted digit spectrum (179).
+   - Loops unwind the identity state to unit translations at level d (190).
+2. **What carries the decay (VERIFIED, ½).**
+   - About 72% of the envelope is Σ_u w_d(u)·S_d(z + u), with w_d far from uniform (F ≈ 0.5).
+   - The d-decay therefore sits in the unit-translation shells S_d(z + u), not in walk mixing (192).
+3. **Rate (INFERENCE, geometric weights only).** 1 − θ² per digit, the same as the near-T₁ heights. It is not a general loop-share law: p₂-dominant weights break it (189, 191).
+4. **GAP.**
+   - (i) A uniform-in-c bound E(d) ≤ C(1 − θ² + ε)^d.
+   - (ii) A bound on the unit-translation shells max_u S_d(z + u)/s_d. Item 194 measures their rate.
+   - (iii) Control of the ≈ 28% X-inflow share.
+   - (iv) θ < ½ and the extrapolated tail beyond d = 9.
+
+Scope: upper-tail side branch (ROADMAP §1); nothing here proves anything about Collatz.

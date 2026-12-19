@@ -309,9 +309,14 @@
    - (a) Pre-registered: L/S_c at (15,8) (law16_0.52 is not ½, so use law17_0.5 restricted to c ≤ 15, or law16_0.5 if one is generated) is within 0.05 of 0.72. Falsified otherwise.
    - (b) Compute the walk law w_d on the units mod 3^d. Pre-registered: the decay of max_j |Σ_u (w_d(u) − 1/φ)e(uj/3^d)|, the largest nontrivial Fourier coefficient, from d to d+1 tracks E(d+1)/E(d) (0.81, 0.78, 0.75 for d = 5→8) within 0.05. Falsified otherwise.
    - Cost: K at c = 15 by direct dots, with ≈ 4400 endpoints at level 8. Moderate; check the time on d = 7 first.
-193. [ ] **Consolidate items 183–192 in sigma_status (internal).** Cover:
+193. [x] RESULT: done. sigma_status has the item 183–192 table, the 4-step logic flow and GAP (i)–(iv); the ROADMAP line is still accurate (geometric rate 1−θ², INFERENCE). **Consolidate items 183–192 in sigma_status (internal).** Cover:
    - geometric: envelope ratio → 1 − θ² (pre-registered at 0.6, 0.7), finite at 0.4;
    - non-geometric: p₁-dominant matches p₁²/Σp²; p₂-dominant shows no settled rate;
    - loop-unwinding share ≈ 0.72, with X ≈ 28%;
    - an honest GAP list for a uniform E(d) bound;
    - a ROADMAP line edit if needed.
+194. [ ] **Rate of the unit-translation shells (the v = 0 column).** Let T(d) = max over units u mod 3^d of S_d(z + u)/s_d. This is exact via the natural-coordinate autocorrelation (an FFT of μ_d), with d ≤ 14 on law14 at ½ and 0.6.
+   - Pre-registered: T(d+1)/T(d) at d = 12→13 and 13→14 lies within 0.04 of 1 − θ² (0.75 / 0.64) at both θ.
+   - Rival noted in advance: √(1 − θ²) (0.866 / 0.80). Envelope states sit at c ≈ 2d, so a per-level rate of √(1−θ²) would give 1−θ² per digit.
+   - Falsified if neither fits within 0.04 at either θ; say which fits.
+195. [ ] **(Back to the main path?)** Write a one-paragraph status for the user on whether the side branch has reached diminishing returns: what a proof of GAP (i) would need, and what (MIN)-path items exist in ROADMAP. Internal note only. The redirect remains the user's call.
