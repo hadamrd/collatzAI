@@ -2151,3 +2151,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - (a) Exp 70's "exponential wins for θ ≤ 0.35" is window-dependent and not robust. Weakened.
   - (b) At n ≤ 14 the least-atom series is dominated by a θ-independent structural oscillation, plausibly the wandering argmin (phase_diagram §1c). θ_min cannot be located by curve fitting.
   - (c) A "robust MIN with margin" (θ_min < ½ strictly) needs a structural argument, not more levels. Two more levels (law16) would not change (b).
+- **2026-12-19, scope flag: grind paused, awaiting user.** The user objected to markdown-only output with no proofs. I asked them to choose: proof-only attempt at the polynomial floor (with a Lean fallback), or stop. Item 200's computation is not run until they decide.
