@@ -292,10 +292,13 @@
    - Also report the near-T₁ normalized depth ratio, if cheap (e178 with these weights), against the same 0.798.
    - Censoring rule as in 184/185.
 188. [x] RESULT: (a) NOT falsified: A(17,7) < A(16,7), so E(7) = 0.0815 peaks at c = 16 = 2d+2. (b) censored: E(8)/E(7) ≥ 0.830 vs 0.84; E(7)/E(6) = 0.831. The sup over c is finite at a fixed offset for θ = 0.4 (INFERENCE). **θ < ½ envelope (only if cheap).** Is sup_c A(c,d) even finite uniformly in c for θ = 0.4, given that the drift is > 1? Use law17 at 0.4 only if generation fits ≤ 1.5 GB (law17 at ½ used 1.39 GB in e186). Otherwise record it as an open question. *Sharpened 2026-12-19, after generating law17_0.4 (peak 892 MB) and before running e186:* (a) A(c,7) peaks at some c ≤ 16, i.e. A(17,7) < A(16,7). (b) E(8)/E(7) over c ≤ 17 is within 0.04 of 1−θ² = 0.84 if uncensored; if E(8)'s argmax is c = 17, report it as censored. Falsified if (a) fails (the sup is still rising at c = 17) or if an uncensored (b) misses.
-189. [ ] **(1,1) loop or heaviest loop?** Use the weights p₁ = 0.3, p₂ = 0.4, p_a = 0.12·0.6^{a−3} for a ≥ 3 (Σp² = 0.2725, A₂ = 0.8175). Then p₁²/Σp² = **0.330**, while the heaviest-loop share p₂²/Σp² = 0.587.
+189. [x] RESULT: BOTH FALSIFIED. With p₂ > p₁, E(8)/E(7) = 0.820 (uncensored), against 0.330 and 0.587; the ratios 0.438 → 0.616 → 0.820 are still rising. Item 187's (1,1)-loop reading is refuted as a general law; the geometric 1−θ² result stands. **(1,1) loop or heaviest loop?** Use the weights p₁ = 0.3, p₂ = 0.4, p_a = 0.12·0.6^{a−3} for a ≥ 3 (Σp² = 0.2725, A₂ = 0.8175). Then p₁²/Σp² = **0.330**, while the heaviest-loop share p₂²/Σp² = 0.587.
    - Make law16 with e187 and run e186 (all clean c ≤ 16, d = 4..8); censoring rule as before.
    - Pre-registered: E(8)/E(7) = 0.330 ± 0.05. Falsified if the miss is > 0.05; if it is, check whether 0.587 fits (±0.05).
    - Also report E(7)/E(6). With fast decay, flag if E(8) < 1e−3, where float32 law noise may matter.
 190. [ ] **Mechanism for the identity envelope: one (1,1) step per digit?** Adapt e184 (dominant predecessor chain) to identity-neighbourhood states j = 3^v j′ at the envelope argmax (c = 2d−1 to 2d+1, d = 5..8, ½).
    - Pre-registered: the dominant chain gains exactly one (1,1) loop step per extra digit, mirroring item 173's (2,1)·(1,1)^{k−1}.
    - Falsified if the (1,1) count does not increase by one per d, or if another loop type dominates.
+191. [ ] **Weights-b asymptote: law17 (e187 at N = 17, ≈ 0.9 GB; e186 ≈ 1.4 GB).** Compute E(9) (boundary c = 17) and E(8) over c ≤ 17.
+   - Pre-registered (no target value, since none survives): the ratio settles, |E(9)/E(8) − E(8)/E(7)| < 0.05. Falsified if it moves by more, in which case no asymptotic claim can be made at d ≤ 9.
+   - Also check the near-T₁ depth ratio on weights b (e178, law14). If near-T₁ still follows p₁²/Σp² = 0.33 while the identity envelope does not, the two neighbourhood rates are distinct after all. Report it either way.

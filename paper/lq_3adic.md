@@ -3229,7 +3229,7 @@ The prediction was E(8)/E(7) = 0.798 ± 0.04.
 - Jump κ at c = k+1: ratios 0.89, 0.72, 0.77.
 - Both are consistent with 0.798, and neither fits 0.60 or 0.65.
 
-**Reading (INFERENCE).** The common per-digit factor of both neighbourhoods is the share of the (1,1) self-loop in the total collision weight: 3p₁²/A₂ = p₁²/Σ_a p_a².
+*(Forward note, item 189: this reading is FALSIFIED as a general law. With p₂ > p₁ the ratio is 0.820, not p₁²/Σp² = 0.330.)* **Reading (INFERENCE).** The common per-digit factor of both neighbourhoods is the share of the (1,1) self-loop in the total collision weight: 3p₁²/A₂ = p₁²/Σ_a p_a².
 - That is the near-T₁ chain step (2,1)·(1,1)^{k−1} of item 173. For geometric weights it equals 1 − θ².
 - It is not yet excluded that the factor is instead the *heaviest* loop's share, max_b p_b²/Σp², since here p₁ is the largest weight. Item 189 separates the two.
 
@@ -3253,3 +3253,31 @@ The prediction was E(8)/E(7) = 0.798 ± 0.04.
 **Reading (INFERENCE).**
 - For θ < ½ (A₂ > 1) the sup over c sits at a fixed offset c ≈ 2d+2 (d = 6, 7). So sup_c A(c,d) is finite at each d. This is not a growth with c.
 - The per-digit rate is consistent with 1 − θ² from below (0.831, ≥ 0.830). At θ ≥ ½ the approach was from above.
+
+#### Item 189 — (1,1) loop or heaviest loop? BOTH FALSIFIED: with p₂ > p₁ the envelope ratio is 0.820 at d = 8 and still rising (e187, e186, law16)
+
+**Law.** e187 weights p₁ = 0.3, p₂ = 0.4, p_a = 0.12·0.6^{a−3} for a ≥ 3 (Σp² = 0.2725, A₂ = 0.8175). Mass is 1 to 1e−9.
+
+**Data (VERIFIED; each envelope value is at the clean boundary c = 2d − 1, so nothing is censored).**
+
+| | E(4) | E(5) | E(6) | E(7) | E(8) |
+|---|---|---|---|---|---|
+| value | 0.0940 | 0.0485 | 0.0213 | 0.0131 | 0.0107 |
+| at c | 7 | 9 | 11 | 13 | 15 |
+
+- Successive ratios: 0.516, 0.438, 0.616, **0.820**.
+- E(8) = 0.0107 > 1e−3, so float32 noise is not an issue.
+- Oddity: at c = 15, A(15,8) = 0.0107 > A(15,7) = 0.0079.
+
+**Pre-registered** (QUEUE.md, commit 535c453): E(8)/E(7) = p₁²/Σp² = 0.330 ± 0.05, with the heaviest-loop rival p₂²/Σp² = 0.587 ± 0.05.
+- **Both FALSIFIED.** 0.820 misses 0.330 by 0.49 and 0.587 by 0.23.
+- The ratios are not settled. They rise through 0.438 → 0.616 → 0.820, moving away from 0.33.
+
+**Consequences (honest).**
+- Item 187's reading, "the per-digit factor is the (1,1)-loop share p₁²/Σp²", is **refuted as a general law**. It held for geometric weights (where it equals 1 − θ²) and for one family with p₁ dominant. It fails when p₂ > p₁.
+- The geometric-weight statement E(d+1)/E(d) → 1 − θ² (items 183–185) is unaffected. Its mechanistic reading is now unknown again.
+- Post-hoc candidates for weights b are *not* adopted:
+  - p₂/P(even) = 0.78;
+  - (p₁² + p₂²)/Σp² = 0.917.
+- The asymptote needs d ≥ 9 (item 191).
+- INFERENCE: with p₂ dominant, a different (even-a) structure may control the identity envelope, and convergence is slower. The near-T₁ (1,1)-chain picture of item 173 depends on p₁ being the largest weight, which has not been checked in general.

@@ -308,3 +308,9 @@ Scope: this is the upper-tail side branch (ROADMAP §1). It does not bear on (MI
 - The decoupled identity envelope sum is ≈ 0.96 < 3/2 at ½. A proof would need E(d) ≤ C(1 − θ² + ε)^d uniformly in c.
 - The mechanism is item 187; it is not derived.
 - Scope as before: upper-tail side branch only, and nothing here proves anything about Collatz.
+
+**Update (items 187–189).**
+- Non-geometric weights with p₁ dominant (0.5, 0.1, tail 0.5) gave an envelope ratio of 0.781, matching p₁²/Σp² = 0.798 (item 187).
+- With p₂ > p₁ (0.3, 0.4, tail 0.6) the ratio is 0.820 and rising, against p₁²/Σp² = 0.33 (item 189). So "(1,1)-loop share" is not the general law.
+- The geometric statement E(d+1)/E(d) → 1 − θ² stands (INFERENCE), and its mechanism is open again.
+- θ = 0.4: the sup over c is finite at c ≈ 2d+2 (item 188).
