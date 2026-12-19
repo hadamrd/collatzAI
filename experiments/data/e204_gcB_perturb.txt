@@ -1,0 +1,18 @@
+[run_capped] pid 19264: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 900s :: python e204_gcB_family2.py 0.5 20 --perturb 20
+theta=0.5  predicted rate I = 0.05498
+j=  20 s=1: max 8.884593e-03 at D=5
+perturb at j=20: base |chi|=8.884593e-03 (D=5)
+  best single-digit perturbation: 8.884593e-03  (no improvement)
+  hill-climb 0: 6.415132e-05  (family 8.884593e-03)
+  hill-climb 1: 2.491591e-05  (family 8.884593e-03)
+  hill-climb 2: 2.892914e-05  (family 8.884593e-03)
+[run_capped] exit=0 peak job memory=143 MB incl. this wrapper (cap 410 MB)
+[run_capped] pid 35148: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 900s :: python e204_gcB_family2.py 0.45 30 --perturb 30
+theta=0.45  predicted rate I = 0.02130
+j=  30 s=1: max 1.075805e-02 at D=6
+perturb at j=30: base |chi|=1.075805e-02 (D=6)
+  best single-digit perturbation: 1.075805e-02  (no improvement)
+  hill-climb 0: 3.696610e-05  (family 1.075805e-02)
+  hill-climb 1: 3.840900e-06  (family 1.075805e-02)
+  hill-climb 2: 8.842022e-07  (family 1.075805e-02)
+[run_capped] exit=0 peak job memory=142 MB incl. this wrapper (cap 410 MB)

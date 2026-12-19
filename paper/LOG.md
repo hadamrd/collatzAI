@@ -2225,3 +2225,14 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Complex weights give no "complex Prop 1.17". The numerics show no decay in t.
   - IrrQ is bounded numerically (≤ 0.47 at ½, ≤ 0.60 at 0.6, n ≤ 13). CONJ D5.
   - **Wall W_D = polynomial off-diagonal transient of the pair operator 𝓛, the same as A's OD.** Positivity certificates cannot give it. Details in paper/gc_attack_D.md.
+- **Attack B result (2026-12-19): entropy route.** No proof. A new reduction that bypasses GC/GC_G/OD.
+  - **Entropy cannot give F bounds** (PROVED, by example). With polynomial Fourier decay the entropy route cannot close: the head's deficit is bounded below by a constant, because the digits mod 9 are never uniform.
+  - **Theorem B1 (PROVED reduction; agent-checked, not yet independently re-checked):** E1 (exponential Fourier decay δ_j ≤ e^{−cj}) + H\* (Shannon deficit of O_k mod 3^n given A_k ≤ n/(log n)^{1+ε} for iid heads, k = κn) ⇒ μ_θ ≪ Haar.
+    - No gate, no L² bound on the head.
+    - Immune to A's counterexample (checked at n = 300, l = 510).
+  - **B1′:** with E1, GC_G/OD only needs e^{βn} rather than n^C (β ≈ 0.005 at θ = 0.45).
+  - **E1 is CONJ.** For j ≤ 13 the exhaustive maximum lies on "wedge" characters ξ = 2^r, r ≈ j·log₂3 − D. Extending that family to j = 400 gives a superpolynomial lower bound on δ_j, at a rate ≈ KL(Geom(θ_dyn) ‖ Geom(θ)). That is evidence that polynomial decay is not sharp, not a proof of exponential decay.
+  - **Walls.**
+    - E1: chains of black triangles reduce (DRAFT) to large partial quotients of 2^Δ/3^m. That is a Diophantine input beyond Baker.
+    - H\*: the rate (log n)^{−1−ε}; uniform entropy dimension (U) is not effective.
+  - Details in paper/gc_attack_B.md.

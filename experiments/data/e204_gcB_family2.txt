@@ -1,0 +1,39 @@
+[run_capped] pid 33064: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 1500s :: python e204_gcB_family2.py 0.5 20,40,60 --s --perturb 20
+theta=0.5  predicted rate I = 0.05498
+j=  20 s=1: max 8.884593e-03 at D=5 | s=5:3.12e-03 | s=7:2.05e-03 | s=11:3.77e-03 | s=13:1.96e-03 | s=17:2.70e-03 | s=19:1.86e-03 | s=23:2.47e-03 | s=25:1.31e-03 | s=29:1.05e-03 | s=31:1.06e-03 | s=35:9.60e-04 | s=37:1.77e-03 | s=41:3.90e-04
+j=  40 s=1: max 1.383199e-03 at D=6  local rate 0.09300 | s=5:3.25e-04 | s=7:1.57e-04 | s=11:4.43e-04 | s=13:4.59e-04 | s=17:3.50e-04 | s=19:2.90e-04 | s=23:2.68e-04 | s=25:3.01e-04 | s=29:1.86e-04 | s=31:1.30e-04 | s=35:9.65e-05 | s=37:2.74e-04 | s=41:7.30e-05
+j=  60 s=1: max 2.828142e-04 at D=6  local rate 0.07937 | s=5:5.33e-05 | s=7:2.53e-05 | s=11:7.96e-05 | s=13:9.40e-05 | s=17:6.73e-05 | s=19:5.21e-05 | s=23:6.31e-05 | s=25:7.12e-05 | s=29:3.91e-05 | s=31:2.40e-05 | s=35:2.66e-05 | s=37:6.40e-05 | s=41:1.96e-05
+perturb at j=20: base |chi|=1.065860e-03 (D=0)
+  best single-digit perturbation: 1.065860e-03  (no improvement)
+  hill-climb 0: 6.415132e-05  (family 1.065860e-03)
+  hill-climb 1: 2.491591e-05  (family 1.065860e-03)
+  hill-climb 2: 2.892914e-05  (family 1.065860e-03)
+[run_capped] exit=0 peak job memory=143 MB incl. this wrapper (cap 410 MB)
+[run_capped] pid 9668: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 1500s :: python e204_gcB_family2.py 0.5 100,200,300,400
+theta=0.5  predicted rate I = 0.05498
+j= 100 s=1: max 1.593621e-05 at D=6
+j= 200 s=1: max 2.727375e-08 at D=6  local rate 0.06370
+j= 300 s=1: max 7.424733e-11 at D=6  local rate 0.05906
+j= 400 s=1: max 2.302212e-13 at D=6  local rate 0.05776
+[run_capped] exit=0 peak job memory=143 MB incl. this wrapper (cap 410 MB)
+[run_capped] pid 36564: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 1500s :: python e204_gcB_family2.py 0.6 100,200,300,400
+theta=0.6  predicted rate I = 0.17147
+j= 100 s=1: max 1.757439e-10 at D=5
+j= 200 s=1: max 1.546700e-17 at D=4  local rate 0.16246
+j= 300 s=1: max 1.149009e-24 at D=4  local rate 0.16415
+j= 400 s=1: max 1.659847e-31 at D=4  local rate 0.15750
+[run_capped] exit=0 peak job memory=142 MB incl. this wrapper (cap 410 MB)
+[run_capped] pid 5472: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 1500s :: python e204_gcB_family2.py 0.45 100,200,300,400
+theta=0.45  predicted rate I = 0.02130
+j= 100 s=1: max 5.247867e-04 at D=8
+j= 200 s=1: max 2.415989e-05 at D=8  local rate 0.03078
+j= 300 s=1: max 1.647194e-06 at D=8  local rate 0.02686
+j= 400 s=1: max 1.320346e-07 at D=8  local rate 0.02524
+[run_capped] exit=0 peak job memory=143 MB incl. this wrapper (cap 410 MB)
+[run_capped] pid 23612: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 1500s :: python e204_gcB_family2.py 0.42 100,200,300,400
+theta=0.42  predicted rate I = 0.00855
+j= 100 s=1: max 2.345483e-03 at D=9
+j= 200 s=1: max 3.905144e-04 at D=10  local rate 0.01793
+j= 300 s=1: max 9.454159e-05 at D=11  local rate 0.01418
+j= 400 s=1: max 2.682721e-05 at D=10  local rate 0.01260
+[run_capped] exit=0 peak job memory=143 MB incl. this wrapper (cap 410 MB)

@@ -1,0 +1,60 @@
+[run_capped] pid 29900: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 600s :: python e204_gcB_headH.py 0.42 0.95 4 14
+theta=0.42 kappa=0.95  kappa*H=1.1143  kappa*H2=0.8506  log3=1.0986
+  n   k     D1 (Shannon)   D2 (Renyi-2 = log F_head)   symbolic Renyi-2 floor n log3 - k H2
+  4   4       1.1022          1.5238                  +0.8129
+  5   5       1.2414          1.8034                  +1.0161
+  6   6       1.3630          2.0699                  +1.2194
+  7   7       1.4713          2.3258                  +1.4226
+  8   8       1.5696          2.5733                  +1.6258
+  9   9       1.6597          2.8138                  +1.8291
+ 10  10       1.7432          3.0485                  +2.0323
+ 11  11       1.8210          3.2785                  +2.2355
+ 12  12       1.8940          3.5044                  +2.4387
+ 13  13       1.9628          3.7270                  +2.6420
+ 14  14       2.0279          3.9468                  +2.8452
+[run_capped] exit=0 peak job memory=217 MB incl. this wrapper (cap 410 MB)
+[run_capped] pid 30032: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 600s :: python e204_gcB_headH.py 0.45 0.95 4 14
+theta=0.45 kappa=0.95  kappa*H=1.1886  kappa*H2=0.9209  log3=1.0986
+  n   k     D1 (Shannon)   D2 (Renyi-2 = log F_head)   symbolic Renyi-2 floor n log3 - k H2
+  4   4       0.9873          1.3639                  +0.5168
+  5   5       1.0929          1.5880                  +0.6461
+  6   6       1.1823          1.7967                  +0.7753
+  7   7       1.2599          1.9929                  +0.9045
+  8   8       1.3284          2.1793                  +1.0337
+  9   9       1.3897          2.3577                  +1.1629
+ 10  10       1.4451          2.5292                  +1.2921
+ 11  11       1.4957          2.6952                  +1.4213
+ 12  12       1.5420          2.8563                  +1.5505
+ 13  13       1.5847          3.0134                  +1.6798
+ 14  14       1.6243          3.1669                  +1.8090
+[run_capped] exit=0 peak job memory=217 MB incl. this wrapper (cap 410 MB)
+[run_capped] pid 17932: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 600s :: python e204_gcB_headH.py 0.48 0.95 4 14
+theta=0.48 kappa=0.95  kappa*H=1.2649  kappa*H2=0.9937  log3=1.0986
+  n   k     D1 (Shannon)   D2 (Renyi-2 = log F_head)   symbolic Renyi-2 floor n log3 - k H2
+  4   4       0.8851          1.2143                  +0.2106
+  5   5       0.9626          1.3868                  +0.2632
+  6   6       1.0260          1.5424                  +0.3159
+  7   7       1.0791          1.6844                  +0.3685
+  8   8       1.1245          1.8156                  +0.4211
+  9   9       1.1640          1.9380                  +0.4738
+ 10  10       1.1986          2.0530                  +0.5264
+ 11  11       1.2293          2.1618                  +0.5791
+ 12  12       1.2566          2.2653                  +0.6317
+ 13  13       1.2811          2.3640                  +0.6844
+ 14  14       1.3031          2.4588                  +0.7370
+[run_capped] exit=0 peak job memory=217 MB incl. this wrapper (cap 410 MB)
+[run_capped] pid 36452: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 600s :: python e204_gcB_headH.py 0.55 0.95 4 14
+theta=0.55 kappa=0.95  kappa*H=1.4527  kappa*H2=1.1749  log3=1.0986
+  n   k     D1 (Shannon)   D2 (Renyi-2 = log F_head)   symbolic Renyi-2 floor n log3 - k H2
+  4   4       0.6953          0.9156                  -0.5526
+  5   5       0.7277          0.9927                  -0.6908
+  6   6       0.7515          1.0543                  -0.8289
+  7   7       0.7693          1.1039                  -0.9671
+  8   8       0.7831          1.1448                  -1.1052
+  9   9       0.7939          1.1789                  -1.2434
+ 10  10       0.8025          1.2076                  -1.3815
+ 11  11       0.8093          1.2318                  -1.5197
+ 12  12       0.8149          1.2524                  -1.6578
+ 13  13       0.8193          1.2700                  -1.7960
+ 14  14       0.8230          1.2851                  -1.9341
+[run_capped] exit=0 peak job memory=217 MB incl. this wrapper (cap 410 MB)
