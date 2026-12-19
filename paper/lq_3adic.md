@@ -1243,3 +1243,18 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - Lower: σ ≥ R₁₉ = 0.47259 if D_m stays positive; it has been positive for every m ≥ 8 at ½.
   - Upper: about 0.4761 (the geometric tail with the slowest observed ratio, already rejected out-of-sample).
   - So σ ∈ [0.4726, 0.4761] conservatively, and 0.4747 ± 0.0002 model-best.
+
+**Item 85: the inflow chain into the dilation state; no self-loop fixes r₂ (PROVED identities, VERIFIED to ≤ 2e−9, `experiments/e135_inflow_chain.py`, law17, θ = ½).**
+- **Derivation** (two-map form, Z at level m, Z′ at level m−1). Let E_raw = 3^m P(Z ≡ (3Z′−1)/2), so that E = θ(1−θ)E_raw.
+  - **E_raw = θ·G_m**, with G_m = 3^m P(Y ≡ 3Z′ − 1). The φ₁ branch of Z would need 3(Y − Z′) ≡ −2 (mod 3), which is impossible.
+  - **G_m = 3(1−θ)·K_{m−1}(2Z−1) + θ·H_m**, with H_m = 3^m P(W ≡ 6Z′ − 2). Here Y = (3W+1)/2 gives W ≡ 2Z′ − 1 at level m−1, and Y = W/2 gives H.
+  - **K(2Z−1) = θ·K(Z−1)** (halving, β ≡ α mod 3), the translation state.
+  - All three residuals are ≤ 2.3e−9 for m = 10..17. VERIFIED.
+- So the drift reaches 2Z+1 along translation (Z−1) → 2Z−1 → G → E → dilation (2Z+1), plus side inflows (H, hh, F).
+- **E has no self-loop.** Pre-registered falsification: "if r₂ comes from an E self-loop, c_E is within 0.02 of 0.85". It fires. There is no such loop, and E simply inherits its rate from upstream.
+- Increment ratios (m = 12..17):
+  - E and G: 0.824, 0.806, 0.815, 0.826, 0.821, i.e. **0.82 ± 0.01**;
+  - K(Z−1): **0.805, 0.872, 0.810, 0.858, 0.822**, a period-2 alternation (a negative-eigenvalue component) around about 0.84;
+  - K(2Z+1): 0.911 → 0.883, still falling (item 82).
+  - The total inflow dI's ratio of about 0.85 (item 82) is a mix of E's ≈ 0.82 with slower hh/F parts.
+- **Reading (INFERENCE).** Each link of the chain inherits its rate from the next. The states do not close (item 73: the slope-valuation walk). So r₂ is a collective spectral quantity of the shell dynamics d_m = L d_{m−1} (item 75), not attributable to a single loop. The next tool is a multi-state mode decomposition (item 86), not further hand localization.

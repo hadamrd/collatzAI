@@ -1965,3 +1965,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 84.** σ = 0.4747 ± 0.0002 (conservatively [0.4726, 0.4761]) and c_k ≈ 0.4747k + 1.07, using model-controlled tails from c₁₂..c₁₉.
   - The pre-registered drift criterion was mis-specified and has been replaced by intercept agreement across models, which holds to ±0.006.
   - phase_diagram §1d updated.
+- **Item 85.** I derived and verified (≤ 2e−9) the chain into the dilation state: translation Z−1 → 2Z−1 → G → E → 2Z+1, via E = θ(1−θ)θG, G = 3(1−θ)K(2Z−1) + θH, K(2Z−1) = θK(Z−1).
+  - E has no self-loop (the pre-registered falsification fired). It decays at 0.82 ± 0.01; the translation state alternates around 0.84.
+  - So the slow rate is collective. Items 86 (multi-state DMD) and 87 (LEAN chain identities) queued.
