@@ -1794,3 +1794,10 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - SPECULATION: the ×2 rotation is the spectral trace of the IFS step X = 2^{−a}(3X′+1), a multiplication by powers of 2, under which one level of depth corresponds to one factor of 2 in frequency. Compare the operator-level halving identity K(χ) = θK(χ∘h) of items 59/69. Deriving it exactly is item 124.
 - **Consequence for H_δ.** In the rotating frame the class-v excess at depth d is a Fourier coefficient of a fixed profile, ĝ_∞^{(d)} at a frequency multiplied by (−2)^{±c}.
   - A j that stays aligned over many shells must hit peaks of ĝ_∞ along the orbit j′·(−2)^c in (Z/3^d)^×. Since −2 has large multiplicative order mod 3^d (2·3^{d−1}), such alignment is only partial. That is a concrete mechanism for the bounded path maximum (CONJECTURE).
+
+**Item 123: level-independence of the shells is exact (PROVED, two lines; this replaces the queued rational check).**
+- The map i ↦ z_i = (4^i − 1)/3 mod 3^m is a bijection Z/3^m → Z/3^m, and z_i mod 3^{m−1} depends only on i mod 3^{m−1}, since 4^i mod 3^m depends on i mod 3^{m−1} (4 has order 3^{m−1}).
+- So ν_{m−1} is the push-forward of ν_m under i ↦ i mod 3^{m−1}, and the unnormalized DFTs satisfy F_{m−1}(k) = F_m(3k).
+- Hence P_m(3^{m−c}k′) = P_c(k′) for every shell c ≤ m: an exact identity, not approximate.
+- Consequences: K_m(T_j) = Σ_{c ≤ m} S_c(j) with S_c independent of m (used in items 112–122), shell mass = Q_c − Q_{c−1}, and S_m(j) = K_m(T_j) − K_{m−1}(T_j).
+- Float check: the e151 shell masses equal Q_c − Q_{c−1} to all printed digits at every c ≤ 13.
