@@ -1165,3 +1165,26 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **Reading (INFERENCE).** The cell-averaged operator has Perron eigenvalue 1 (its fixed point is K_j). Its gap 1 − λ₂ = 0.667, 0.194, 0.026 shrinks with j at all θ.
   - This is the "slow mixing on finer cells" phenomenon, akin to Pratiher's linear-in-k mixing times (Cor. 5.9, SOURCED). It has nothing to do with the critical point or with the shell rate of item 76.
   - Finite-depth spectra are a dead end for σ; the route closes here.
+
+**Item 79: R₁₈ at θ = ½, pre-registered test: the Jordan reading wins (VERIFIED, `experiments/e132_R18.py`, law17, f32 storage with float64 accumulation).**
+- Route: the even-letter branch gives μ₁₈ on 1 + 3ℤ from μ₁₇, so R₁₈ = (2/3)·3Σ_j p_{2j}K₁₇(T_j) needs only law17 (PROVED, item 63's identity). Truncation at j ≤ 15 leaves a last term of 2.7e−9.
+- Validation:
+  - the same route at n = 17 gives R₁₇ = 0.4718202 (item 56: 0.471820);
+  - Q₁₆ = 8.6849485 (Pratiher's c₁₆ = 8.684948);
+  - Q₁₇ = 9.1567688 (new; c₁₇).
+- **Result: R₁₈ = 0.4722335, so D₁₈ = 4.133e−4** (ratio 0.882).
+- **Scoring against the predictions committed in 8518e7c:**
+  - Jordan (a+bm)r^m, r = 0.8028: R₁₈ = 0.472232, a miss of **1.5e−6** (inside the 3e−6 tolerance). **Passes.**
+  - Geometric, r = 0.9134: 0.472255, a miss of **2.2e−5**. **Rejected.**
+  - Harmonic (D₁₇·17/18): D₁₈ = 4.43e−4, a miss of 3e−5. **Rejected, the worst of the three.**
+- Refit on m = 13..18:
+  - Jordan r = 0.8041 (rms 0.006) vs geometric 0.908 (rms 0.016);
+  - **σ ≈ 0.4747** (m ≥ 13 fit) to 0.4751 (m ≥ 14);
+  - new prediction under the Jordan fit: D₁₉ = 3.62e−4.
+- **Status.** This is a genuine out-of-sample confirmation of the Jordan-type slow mode with r ≈ 0.80, continuous with θ = 0.51/0.52 (item 76). It supports s_k → σ ≈ 0.475 (Pratiher's Conj 5.7: 0.47).
+  - Still INFERENCE, not proof: one out-of-sample point, a 3-parameter model, and no mechanism yet for the double root.
+  - The (a+bm) form needs a Jordan block or two nearly equal rates in the shell dynamics. Its origin is open.
+
+**Item 81: LEAN Marginal.lean (core Lean; axioms propext, Classical.choice, Quot.sound).**
+- `lift_count`: for b < n and k > 0, #{t < k : x mod nk = b + nt} = [x mod n = b]. This is the finite core of item 75's "averaging K_m over a depth-j cell gives K_j" (n = 3^j, k = 3^{m−j}).
+- Helpers `cnt_zero` and `cnt_one`; two decide-checked examples.

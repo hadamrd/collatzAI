@@ -1950,3 +1950,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 78: coincidence.** The j = 4 cell spectrum (C matvec + ARPACK, validated) has new top eigenvalues 0.974 and 0.903, so the T₃ ≈ slow-rate match was a depth artifact.
   - The gap closes with j at every θ (0.970 at 0.52 and 0.965 at 0.55, both above A₂), which falsifies my follow-up "accumulates at A₂" guess.
   - The finite-depth spectral route to σ is closed.
+- **Item 79: pre-registered test passed by the Jordan reading.** R₁₈ = 0.4722335, computed from law17 via the overlap formula (validated: R₁₇ and Pratiher's c₁₆ reproduced).
+  - The Jordan (a+bm)r^m prediction missed by 1.5e−6; geometric missed by 2.2e−5 and harmonic by 3e−5 (both rejected).
+  - The slow mode is r ≈ 0.80 with a double-root shape, continuous with 0.51/0.52. σ ≈ 0.475.
+  - Next pre-registered test: D₁₉ (item 80).
+- **Item 81: LEAN OK.** Marginal.lean (`lift_count`), the marginalization identity behind item 75.
