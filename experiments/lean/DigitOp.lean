@@ -50,3 +50,9 @@ theorem geom_weight (θ : Int) (n : Nat) : (1+θ) * gsum θ n = (1-θ) * (1 - θ
       rw [show 2*(n+1) = 2*n + 1 + 1 by omega, Int.pow_succ, Int.pow_succ]
     rw [e, Int.mul_add, ih]
     grind
+
+/-- item 133: a T₁ pair (Y, 4Y+1) has a predecessor pair through branches (b, b′) only if b is even and b′ is odd.
+    Integer form of 3W′+1 = 2^(b′−b+2)(3W+1) + 2^b′ read mod 3 after multiplying by 2^b:
+    2^b ≡ 2^(b′+2) + 2^(b′+b) (mod 3). Checked for all b, b′ < 20; the pattern has period 2 in each variable. -/
+theorem t1_pred_parity : (List.range 20).all (fun b => (List.range 20).all (fun b' =>
+    (2^b % 3 == (2^(b'+2) + 2^(b'+b)) % 3) == (b % 2 == 0 && b' % 2 == 1))) = true := by decide

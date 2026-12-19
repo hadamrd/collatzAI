@@ -2008,3 +2008,21 @@ The mass-normalised decay rate of |N X_v| (the orbit-non-constant part of the cr
 - (ii) the inflow X, a θ²-tower dominated by the near-T₁ sector and decaying at ≈ 1 − θ².
 
 The asymptotic rate at resolution 3^d is max(|ĝ(2π·2/ord_d)|, rate of X). That gives X at d = 2 and D at d ≥ 3. It tends to 1 as d grows, so there is no resolution-uniform decay. This is the precise form of the obstruction to a uniform δ in H_δ from this side (INFERENCE).
+
+#### Item 133 — the near-T₁ sector (source of X) has no self-loop (algebra, brute force, LEAN)
+
+**PROVED.** Suppose (Y, Y′ = 4Y+1) is a T₁ pair with Y = 2^{−b}(3W+1) and Y′ = 2^{−b′}(3W′+1). Then
+
+  3W′ + 1 = 2^{b′−b+2}(3W+1) + 2^{b′}.
+
+- Reading this mod 3 with 2^n ≡ (−1)^n gives (−1)^{b′−b} + (−1)^{b′} ≡ 1. This holds iff b′ − b and b′ are both odd, i.e. **b even and b′ odd**.
+- The predecessor state is then W′ = 2^{b′−b+2}W + (2^{b′−b+2} + 2^{b′} − 1)/3: an affine state with an odd power-of-2 dilation.
+- It is never a ladder state 4^s, never the identity, and never T₁ itself.
+- So the T₁ sector has **no self-loop**, and it is fed only by odd-dilation affine states.
+- VERIFIED by brute force (mod 3⁶, b, b′ ≤ 10): the only admissible parity pattern is (b even, b′ − b odd).
+- LEAN: `t1_pred_parity` in `DigitOp.lean`, decided for b, b′ < 20, no axioms.
+
+**Pre-set falsification met.** Item 133 asked whether the 1 − θ² rate of X comes from a near-T₁ self-loop. There is none, so that explanation is FALSIFIED.
+- Status of "X rate ≈ 1 − θ²": it stays an empirical INFERENCE, approximate to ±0.02 (0.4, ½, 0.6) and inconclusive at 0.7.
+- If it is real, it must be a property of a longer cycle in the affine pair-state graph of item 80 (identity ← T₁ ← (2^{odd}, β) ← …). That graph is the same object whose DMD gave the sigma slow mode (items 80, 86). The two rates differ (item 130), so they are different cycles or modes of that graph.
+- No further derivation this round.
