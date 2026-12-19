@@ -2597,3 +2597,30 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
   - The near-T₁ path consists of residues of integers j ≈ 3^m with weight ≈ 4^{−3^m}, so it is invisible to the truncated form.
 - So **the proof-relevant hypothesis is H_Ψ,trunc (j ≤ n)**, as for H_trunc in item 103. Its data are H_trunc VERIFIED to m ≤ 17 (item 94), and every small-j margin is large.
 - The sup over *all residues* is the wrong target for a proof. It also mixes in the near-T₁ subtree's structure, the same T₁ sector that carries 93–99% of the inflow X (item 131). INFERENCE: the non-decaying spreads near T₁ are the digit-level D-transport slow phase (|ĝ| → 1 at fine resolution, item 127) seen through the T₁ sector.
+
+#### Item 160 — fine-tail rate vs θ: CONFIRMED for the leader; the near-T₁ increments track the shell mass, κ(θ)·s_c (e175, law14)
+
+**Pre-registered (leader path).**
+- Claim: the tail ratio increases monotonically toward ½ and none exceeds 0.78.
+- Observed (VERIFIED, m ≤ 14, last 5 increments): 0.455 (θ = 0.6), 0.62 (0.55), 0.70 (0.52), 0.753 (½).
+- **CONFIRMED.**
+
+**Near-T₁ lineage (class ≡ ±1 mod 3⁷), for comparison.**
+
+| θ | A₂ | increments m = 11..14 | ratio | s_c ratio | increment / s_c |
+|---|---|---|---|---|---|
+| ½ | 1.000 | 0.0161, 0.0173, 0.0174, 0.0164 | ≈ 1.0 | 1.001 | 0.034–0.037 |
+| 0.52 | 0.947 | 0.0074, 0.0074, 0.0071, 0.0063 | ≈ 0.95 | 0.948 | 0.031–0.033 |
+| 0.55 | 0.871 | 0.0021, 0.0019, 0.0017, 0.0014 | ≈ 0.87 | 0.871 | 0.026–0.027 |
+| 0.6 | 0.750 | 0.0002, 0.0001, 0.0001, 0.0001 | (rounding) | 0.748 | ≈ 0.015 (noisy) |
+
+- Data are VERIFIED. The reading is INFERENCE.
+- The near-T₁ best-descendant gain per level is ≈ κ(θ)·s_c, a nearly fixed fraction of the shell mass. So it decays at the shell-mass rate s_c/s_{c−1} → A₂ = 3(1−θ)/(1+θ), the L² growth multiplier.
+- At ½, A₂ = 1 and s_c → σ ≈ 0.47, so the gain does not decay. This explains item 159.
+- On law17 (class mod 3⁸, c = 15–17) the fraction is ≈ 0.025, so κ may drift down slowly at ½. Whether Σ_c κ_c·s_c diverges (κ ↛ 0) or converges is not decidable from c ≤ 17.
+- Off ½ (θ > ½) the near-T₁ lineage is harmless: its gain sums geometrically and it stays far below the leader (at 0.55 its B is even negative).
+
+**Reading (INFERENCE).**
+- If κ stays bounded below at ½, then sup_j (K_m(T_j) − Q₀) ≳ κ·(Q_m − Q_{m₀}), which grows linearly in m. The all-j H_δ and H_Ψ would then be FALSE at ½, and the critical point would be precisely where the all-j uniform forms break.
+- The ½-specific feature (A₂ = 1) is the same one that makes Q_m → ∞ (no L² density) and the ladder comparison tight (items 94–103).
+- None of this affects the truncated forms (item 159). Nothing about Collatz is proved.
