@@ -1,0 +1,25 @@
+[run_capped] pid 26972: mem<=0.5 GB, cpu<=10% of machine, below-normal, timeout 1500s :: python e211_K_blockmajorant.py fam 80,120 2 8 0.9 0.95 0.99
+theta=0.9 K=2 Bmax=341
+  j=  80  max_d F_up=7.3188e-14  F_lo=2.1258e-19  at d=3  rate_up=-log(F_up)/j=0.3781
+  j= 120  max_d F_up=1.0453e-13  F_lo=4.3996e-29  at d=4  rate_up=-log(F_up)/j=0.2491
+theta=0.95 K=2 Bmax=700
+  j=  80  max_d F_up=4.4747e-14  F_lo=7.7559e-28  at d=3  rate_up=-log(F_up)/j=0.3842
+  j= 120  max_d F_up=6.0087e-14  F_lo=1.1668e-40  at d=4  rate_up=-log(F_up)/j=0.2537
+theta=0.99 K=2 Bmax=3569
+  j=  80  max_d F_up=1.8730e-14  F_lo=1.5766e-44  at d=2  rate_up=-log(F_up)/j=0.3951
+  j= 120  max_d F_up=2.1966e-14  F_lo=8.2893e-66  at d=3  rate_up=-log(F_up)/j=0.2621
+[run_capped] exit=0 peak job memory=451 MB incl. this wrapper (cap 512 MB)
+[run_capped] pid 2352: mem<=0.5 GB, cpu<=10% of machine, below-normal, timeout 2400s :: python e211_K_blockmajorant.py fam 40,80,120 4 8 0.9 0.95 0.99
+theta=0.9 K=4 Bmax=398
+  j=  40  max_d F_up=2.6244e-14  F_lo=4.1229e-15  at d=3  rate_up=-log(F_up)/j=0.7818
+  j=  80  max_d F_up=3.6933e-14  F_lo=7.6601e-29  at d=4  rate_up=-log(F_up)/j=0.3866
+  j= 120  max_d F_up=5.1939e-14  F_lo=4.0767e-42  at d=5  rate_up=-log(F_up)/j=0.2549
+theta=0.95 K=4 Bmax=816
+  j=  40  max_d F_up=1.5321e-14  F_lo=3.3856e-21  at d=3  rate_up=-log(F_up)/j=0.7952
+  j=  80  max_d F_up=2.3160e-14  F_lo=5.8611e-41  at d=3  rate_up=-log(F_up)/j=0.3925
+  j= 120  max_d F_up=3.0840e-14  F_lo=9.4521e-61  at d=4  rate_up=-log(F_up)/j=0.2592
+theta=0.99 K=4 Bmax=4155
+  j=  40  max_d F_up=1.0097e-14  F_lo=8.7990e-35  at d=2  rate_up=-log(F_up)/j=0.8057
+  j=  80  max_d F_up=1.1105e-14  F_lo=5.8833e-67  at d=2  rate_up=-log(F_up)/j=0.4016
+  j= 120  max_d F_up=1.2577e-14  F_lo=3.0391e-98  at d=3  rate_up=-log(F_up)/j=0.2667
+[run_capped] exit=0 peak job memory=452 MB incl. this wrapper (cap 512 MB)

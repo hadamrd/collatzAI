@@ -53,5 +53,33 @@ Notation:
 - B's I(θ) overestimates the rate by 15–25% for θ ≥ 0.75. The wedge rate is closer to 0.78·I(θ).
 
 
-## Route K (Korobov): see bet1prime_K.md (agent)
-## Route W (OD / W_D for θ > ½): see bet1prime_W.md (agent)
+## Route K (Korobov), result: NAMED WALL (details in bet1prime_K.md)
+
+Agent-proved, not yet independently audited.
+- **Verdict:** Korobov-type bounds give no θ₀ for any fixed θ < 1. The problem is not a too-small rate: they give no exponential decay at all.
+- **Input (SOURCED):** Kerr–Mérai–Shparlinski arXiv:2001.03380, Cor. 2.12. The saving is exp(−c(log M)³/(log q^γ)²) for orbit segments of length M mod q^γ. Subgroup bounds (BGK, Bourgain) are empty mod 3^n: every 3-power subgroup sum is exactly 0.
+- **Walls:**
+  - **W1 (length, PROVED):** each exponent in χ_j ranges over a window of length a_i + a_{i+1} − 1, independent of j. The total provable saving is exp(O(log³ j)). The 3-adic polynomial reduction works, but its degree is as large as the variable's range, giving exp(O(log² j)).
+  - **W2 (wedge, PROVED):** for ξ = 2^r, no ξ-uniform bound holds on windows shorter than m·log₂3 − O(1). This kills any per-level gain; at best the decay is stretched-exponential.
+  - **W3 (INFERENCE):** the best "decouple pairs and bound short sums" majorant has rate ≈ 0.55 at θ = 0.9 (borderline) and ≲ 0.74 at 0.95. 4-letter blocks reach 0.76 at θ = 0.9, but no exponential-sum theorem covers multi-level blocks.
+- **What is missing:** Prop K6 (PROVED). A "few bad windows" hypothesis BB gives an explicit r. BB is attack B's Diophantine black-budget statement, not an exponential-sum statement.
+
+## Route W (OD / W_D for θ > ½), result: NAMED WALL (details in bet1prime_W.md)
+
+Agent-proved, not yet independently audited.
+- **Verdict:** sup_n Q_n < ∞ is not proved for any θ₀ < 1.
+- **What was proved:**
+  - Exact structure: E_{k+1} = A₂∫P_{θ²} dS_k, where S_k is the multiplicative spectrum of 1 + 3Y and P is the Poisson kernel (W2.2). The level maps are exact (W2.3).
+  - W3: the contraction λ₁(θ) has λ₁ − 1 ≈ (2/3)(1−θ)² > 0, so it never contracts. It gives dim₂ ≥ 1 − log₃λ₁.
+  - W4: R_j ≥ (1−A₂)Q_j, so "expand then Cauchy–Schwarz" never closes.
+  - Lyapunov idea (i) fails (INFERENCE): the worst-case growth exceeds 1, with smooth extremal vectors.
+- **The wall (W):** limsup_k ∫P_{θ²} dσ_k < 1/A₂ = (1+θ)/(3(1−θ)), where σ_k is the normalized spectrum. Numerically the left side is 0.98–0.995 against thresholds 1.33–6.3. So the true law satisfies it with a huge margin, but no bound valid for all vectors in range(T_k) gives it.
+- **CONJ SM (spectral mixing):** from level 3 or 4 on, the growth over the reachable subspace converges to A₂ (θ = 0.55–0.9).
+- **Conditional (W6′):** if the digit discrepancy of irreducible pairs is summable, there is an L² density for θ > ½, and Q_n = O(n) at ½.
+
+## Status after orders (5)
+
+Both routes are at named walls; there is no theorem.
+- K's wall is Diophantine (BB, the same as attack B's).
+- W's wall is the spectral statement (W) / SM, which is true with a large numerical margin.
+- Both say the true law is far better than any worst-case vector or worst-case window. The missing ingredient is a way to use that the law itself is "reachable" or typical.

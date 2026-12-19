@@ -2254,3 +2254,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Noted for E7: the 3^{−a} wrong variant in the audit spec is wrong (3ΣP² = 3/2 > 1).
 - **E7 audit spec fixed (2026-12-19).** The wrong variant 2(a) is now folded Geom(2/3) letters: E5 is false at L = 6 (3ΣP² = 2379/3325) and at L = 18; at L = 2 it still holds. The old 3^{−a} variant satisfied E5 (3/2 > 1). The spec no longer claims Q_n is bounded for the variant; that is open.
 - **Orders (5), 2026-12-19: pivot to θ > ½ (Bet 1′).** paper/bet1prime.md: R0 Parseval reduction PROVED (max decay rate > ½ log 3 ⇒ L² density). Routes K (Korobov) and W (OD/W_D) launched. Workstream 0: E6′ syr↔Tao link lemma added; EPfold split (core 3.4 GB / series 3.9 GB), replayed; build-memory rule.
+- **Orders (5) results (2026-12-19).** Neither route gave a theorem.
+  - Route K, NAMED WALL: Korobov/KMS bounds give no exponential decay at any fixed θ < 1.
+    - The sum windows have j-independent length; the wedge characters force windows of length ≥ m·log₂3.
+    - What remains is the Diophantine "few bad windows" BB, the same as attack B's.
+  - Route W, NAMED WALL (W): limsup ∫P_{θ²}dσ_k < (1+θ)/(3(1−θ)).
+    - Numerically 0.98–0.995 against 1.33–6.3, so it is true with a big margin, but no worst-case-vector bound gives it.
+    - CONJ SM (spectral mixing on the reachable subspace).
+  - Wedge numerics: the R0 max criterion is impossible for θ ≤ 0.78.
+  - Details in paper/bet1prime*.md.

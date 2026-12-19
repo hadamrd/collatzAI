@@ -1,0 +1,26 @@
+[run_capped] pid 29324: mem<=0.5 GB, cpu<=10% of machine, below-normal, timeout 1500s :: python e211_K_blockmajorant.py fam 20,40,80,120,160 2 8 0.9 0.95 0.98 0.99
+theta=0.9 K=2 Bmax=341
+  j=  20  max_d F_up=7.0535e-06  F_lo=7.0529e-06  at d=2  rate_up=-log(F_up)/j=0.5931
+  j=  40  max_d F_up=1.7123e-09  F_lo=1.7685e-10  at d=8  rate_up=-log(F_up)/j=0.5046
+  j=  80  max_d F_up=3.3454e-09  F_lo=1.3178e-19  at d=8  rate_up=-log(F_up)/j=0.2439
+  j= 120  max_d F_up=5.1031e-09  F_lo=2.8624e-29  at d=8  rate_up=-log(F_up)/j=0.1591
+  j= 160  max_d F_up=6.0064e-09  F_lo=2.3426e-38  at d=8  rate_up=-log(F_up)/j=0.1183
+theta=0.95 K=2 Bmax=700
+  j=  20  max_d F_up=6.1677e-08  F_lo=6.1260e-08  at d=2  rate_up=-log(F_up)/j=0.8301
+  j=  40  max_d F_up=7.2300e-10  F_lo=1.5061e-14  at d=8  rate_up=-log(F_up)/j=0.5262
+  j=  80  max_d F_up=1.5786e-09  F_lo=5.5794e-28  at d=8  rate_up=-log(F_up)/j=0.2533
+  j= 120  max_d F_up=2.6385e-09  F_lo=9.3462e-41  at d=8  rate_up=-log(F_up)/j=0.1646
+  j= 160  max_d F_up=3.7172e-09  F_lo=1.1144e-53  at d=8  rate_up=-log(F_up)/j=0.1213
+theta=0.98 K=2 Bmax=1773
+  j=  20  max_d F_up=3.8577e-10  F_lo=2.5500e-10  at d=2  rate_up=-log(F_up)/j=1.0838
+  j=  40  max_d F_up=3.5310e-10  F_lo=6.1001e-20  at d=8  rate_up=-log(F_up)/j=0.5441
+  j=  80  max_d F_up=7.1398e-10  F_lo=1.0593e-37  at d=8  rate_up=-log(F_up)/j=0.2633
+  j= 120  max_d F_up=1.0169e-09  F_lo=2.2180e-55  at d=8  rate_up=-log(F_up)/j=0.1726
+  j= 160  max_d F_up=1.7572e-09  F_lo=2.8132e-73  at d=8  rate_up=-log(F_up)/j=0.1260
+theta=0.99 K=2 Bmax=3569
+  j=  20  max_d F_up=4.4890e-11  F_lo=1.4363e-12  at d=2  rate_up=-log(F_up)/j=1.1913
+  j=  40  max_d F_up=2.9153e-10  F_lo=1.4414e-23  at d=8  rate_up=-log(F_up)/j=0.5489
+  j=  80  max_d F_up=4.1328e-10  F_lo=1.3451e-44  at d=8  rate_up=-log(F_up)/j=0.2701
+  j= 120  max_d F_up=3.3287e-10  F_lo=7.2804e-66  at d=8  rate_up=-log(F_up)/j=0.1819
+  j= 160  max_d F_up=8.9690e-10  F_lo=2.3770e-87  at d=8  rate_up=-log(F_up)/j=0.1302
+[run_capped] exit=0 peak job memory=450 MB incl. this wrapper (cap 512 MB)
