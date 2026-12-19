@@ -1794,3 +1794,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - `commute_phi1` (φ₁(2y+1) = 2φ₁(y)+1) and `syracuse_4y1` (φ_{a+2}(4y+1) = φ_a(y)) are stated in ℤ with powers of 2 cleared.
   - Axioms: propext and Quot.sound only.
   - Translation gap (INFERENCE): the real-valued statement follows by clearing a common denominator of the cell masses, since the inequality is homogeneous.
+- **Item 34 (lq_3adic.md §11.5).**
+  - PROVED Lemma A: a non-diagonal self-loop requires b = b′ and ψ fixing x_b = 1/(2^b − 3), so its weight is ≤ 3p₁².
+  - PROVED Lemma B: the φ_a generate a free semigroup (VERIFIED: 9330 words, 0 collisions), so no feed state y_{aa′} has the diagonal as a successor.
+  - FALSIFIED the naive uniform bound: the states Z′ = 2^kZ grow like Q (e109), because they are diagonal predecessors.
+  - VERIFIED with e110: R_m/R_{m−1} = 2.7075 / 2.4300 / 1.9201 / 1.4716 against 3p₁² = 2.7075 / 2.43 / 1.92 / 1.47 at θ = 0.05 / 0.1 / 0.2 / 0.3. At θ = 0.42 it is still falling (1.0635); at θ = 0.5 R_m ≈ const.
+  - The earlier "1.1θ²" fit was pre-asymptotic.
+  - Sharp conjecture (INFERENCE): R_m ≍ max(3p₁², 1)^m, which gives dim₂ μ_θ = log₃((1+θ)/(1−θ)) for θ < ½. That matches the rigorous upper bound 0.77124 at θ = 0.4 (formula 0.7712).
+  - GAP: the spectral bound on the feed-closure.
+  - Items 36–40 queued.

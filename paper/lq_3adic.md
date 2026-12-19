@@ -648,3 +648,48 @@ g = 5 at θ = 0.3 (relation 25x + 8) gives κ_14 = 0.0006, decaying at ≈ 0.6�
 - This also explains the earlier fit 1 − r/A₂ ≈ 1.1θ²: it is 1 − θ² at leading order plus the feedback correction.
 
 **Status of the q = 2 conjecture for g = 2.** The obstruction mode is now explicit, with rate 3p₁² < A₂, so it is not a counterexample. A proof would have to show that every off-diagonal relation state has growth < A₂. Self-loops come from affine maps commuting with words; the largest weight 3p₁² is bounded by A₂. A systematic version is queued as item 34.
+
+### 11.5 Systematic self-loop bound and the exact rate of R_m (queue item 34) — PROVED lemmas + VERIFIED + a falsified naive claim
+
+**Setting.** A relation state is an affine map ψ: Z = ψ(Z′), ψ(x) = αx + β. Letter pair (b, b′) sends ψ to ψ′ = φ_b⁻¹∘ψ∘φ_{b′} with weight 3p_b p_{b′} (admissible iff ψ′ has 3-adically integral β′). The diagonal is ψ = id; the feed states of R_m are y_{aa′} = φ_a⁻¹φ_{a′}.
+
+**Lemma A (self-loop classification, PROVED).** Suppose ψ ≠ id and φ_b⁻¹ψφ_{b′} = ψ, i.e. ψφ_{b′} = φ_bψ.
+- Comparing linear parts gives α·3/2^{b′} = (3/2^b)·α, so b = b′.
+- An affine ψ ≠ id commuting with φ_b (whose linear part 3/2^b ≠ 1) must fix the fixed point x_b = 1/(2^b − 3). So ψ(x) = x_b + α(x − x_b).
+- Distinct b have distinct x_b, so ψ commutes with at most one letter.
+- **Hence every non-diagonal state has total self-loop weight ≤ max_b 3p_b² = 3p₁²**, versus A₂ = Σ_b 3p_b² at the diagonal. The b = 1 family {Z + 1 = α(Z′ + 1)} contains the 2Z+1 state of §11.4.
+- Corollary: every simple cycle of letter pairs has geometric-mean weight ≤ 3p₁² (since p_b p_{b′} ≤ p₁²), with equality iff all pairs are (1, 1).
+
+**Lemma B (no exact return to the diagonal, PROVED, standard).** The φ_a generate a free semigroup.
+- φ_w has linear part 3^L/2^S, which fixes L and S.
+- Its constant is c_w/2^S with c_w = Σ_i 3^{L−1−i}2^{s_i} and 0 = s_0 < s_1 < … The s_i are recovered one by one from 2-adic valuations of c_w − 3^{L−1} − ….
+- VERIFIED: 9330 words (L ≤ 5, letters ≤ 6) give 0 collisions.
+- Hence φ_u⁻¹ y_{aa′} φ_{u′} = id is impossible for a ≠ a′: **no feed state has the diagonal as a successor**.
+
+**Naive claim FALSIFIED: "every off-diagonal state grows at most like 3p₁²."** Script `experiments/e109_state_scan.py` scans the states Z′ = AZ + C.
+- The states Z′ = 2^k Z grow like Q_m: at θ = 0.2, growth is 2.0075 for k = 1 and 1.946 (rising) for k = 2, 3, 4, against 3p₁² = 1.92.
+- Reason: ψ = 2^{−k}x = φ_bφ_{b−k}⁻¹, so the diagonal is one of their successors.
+- They are *predecessors* of the diagonal, not states it feeds, so they do not enter R_m (Lemma B). All other scanned states (7Z+1, 5Z+1, 4Z+3, −2Z−3, …) grow at 3p₁² to 3–4 digits.
+- So a proof cannot use a uniform bound over all states. It must use the feed-closure of the y_{aa′}.
+
+**Exact rate of R_m (VERIFIED, `experiments/e110_R_rate.py`, N = 14).** Prediction: R_m/R_{m−1} → max(3p₁², 1).
+
+| θ | A₂ | 3p₁² | R_m/R_{m−1} (m = 14) |
+|---|---|---|---|
+| 0.05 | 2.7143 | 2.7075 | 2.7073 (stable 2.7075) |
+| 0.1 | 2.4545 | 2.4300 | 2.4300 (stable from m = 5) |
+| 0.2 | 2.0000 | 1.9200 | 1.9201 |
+| 0.3 | 1.6154 | 1.4700 | 1.4716 (↓) |
+| 0.42 | 1.2254 | 1.0092 | 1.0635 (↓ slowly; pre-asymptotic) |
+| 0.5 | 1.0000 | 0.75 | 1.0014 (R_m ≈ 0.47, constant) |
+
+e108 with the extra output gives the same at the 2Z+1 state: K_m/K_{m−1} = 2.4300 / 1.9201 / 1.4717 at θ = 0.1 / 0.2 / 0.3, which is exactly 3p₁².
+
+**Reading:**
+- (i) The whole L² excess is the single self-loop mode of Lemma A. No path-entropy enhancement is visible.
+- (ii) The earlier fit "1 − 1.1θ²" (§11.3) is pre-asymptotic: Q_m/Q_{m−1} still exceeds A₂ by R_m/Q_{m−1} (0.2–1.7%). The asymptotic κ ratio should be exactly 3p₁²/A₂ = 1 − θ².
+- (iii) **Sharp conjecture (INFERENCE):** R_m ≍ max(3p₁², 1)^m for θ < ½.
+  - Then, for θ < 1 − 1/√3 ≈ 0.4226, Q_m/A₂^m converges, since R_m/A₂^m ~ (1 − θ²)^m is summable.
+  - For θ ∈ [0.4226, ½), R_m is bounded while A₂ > 1, so the same conclusion holds.
+  - Either way **dim₂ μ_θ = log₃((1+θ)/(1−θ))** for θ < ½, with Q_m ~ C A₂^m (no polynomial correction).
+- **GAP:** prove that the spectral radius of 𝓛 on the feed-closure of {y_{aa′}} equals the max self-loop weight, i.e. that path entropy never beats 3p₁². The max row sum 3(1+θ²)/(1+θ)² > A₂ shows that crude L^∞ bounds fail.

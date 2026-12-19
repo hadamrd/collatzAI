@@ -22,3 +22,6 @@ for m in range(2, N+1):
     ks.append((m, K/Q, Q))
 print(' '.join(f"m={m}:{k:.4f}" for m, k, _ in ks))
 print("ratios kappa_m/kappa_{m-1}, last 5:", ' '.join(f"{ks[i][1]/ks[i-1][1]:.4f}" for i in range(len(ks)-5, len(ks))))
+# raw growth: K_m/K_{m-1} must be >= the self-loop weight (PROVED lower bound, item 34 check); Q_m/Q_{m-1} -> A2
+print("K ratios last 5:", ' '.join(f"{ks[i][1]*ks[i][2]/(ks[i-1][1]*ks[i-1][2]):.4f}" for i in range(len(ks)-5, len(ks))))
+print("Q ratios last 5:", ' '.join(f"{ks[i][2]/ks[i-1][2]:.4f}" for i in range(len(ks)-5, len(ks))))
