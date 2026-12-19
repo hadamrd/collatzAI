@@ -1049,3 +1049,20 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **Structural finding (INFERENCE from data; the decomposition itself is PROVED).** At m = 14, the j = 1 term contributes ½·d₁₄ ≈ 5.7e−4 of D₁₄ = 6.39e−4, about 90%. The j ≥ 2 terms are already converged.
   - With K(4Z+1) = θK(2Z+1) (item 59), **whether σ is finite is, numerically, the question whether the dilation pair density K_m(2Z+1) = 3^m P(U′ ≡ 2U) converges.**
   - Pratiher's Conj 5.7 (s_k → 0.47) thus concentrates on one pair state.
+
+**Item 72: the sign of D_n is a transient, not a phase marker; the slow mode is smooth across θ = ½ (VERIFIED numerics; INFERENCE in the reading).**
+- New law dumps from e90 (θ = 0.48, 0.52, 0.55; N = 14, plus N = 16 for 0.52 and 0.55), each under run_capped. R, D from e110c.
+- θ = 0.52: D_m = −4.3e−4, −2.0e−4, −4.8e−6, then **+9.1e−5, +1.0e−4, +1.31e−4, +1.32e−4, +1.30e−4** (m = 9..16). The sign changes at m ≈ 12.
+- θ = 0.55: D is negative through m = 15 (−4.4e−6) and **+5.4e−6 at m = 16**.
+- θ = 0.6: still negative at m = 14 (ratio ≈ 0.5).
+- θ = 0.48: positive throughout, ratio ≈ 0.91.
+- **So item 72's hypothesis "D_n changes sign at exactly θ = ½" is FALSIFIED.** Above ½, D_n is a fast negative mode (ratio ≈ 0.5) plus a slow positive mode. The crossing level grows with θ (m ≈ 12 at 0.52, 16 at 0.55, > 14 at 0.6). The heuristic "R increasing ⟺ no L² density" is wrong at finite depth.
+- **The slow mode lives in the dilation state at every θ tested.** Increments of K_m(4Z+1):
+  - θ = 0.48: ratio ≈ 0.90 (m = 10..14);
+  - θ = 0.5: ≈ 0.91;
+  - θ = 0.52: rises to a peak of +2.55e−4 at m = 14, then falls with ratio ≈ 0.91–0.96;
+  - θ = 0.55: turns positive at m = 15;
+  - 16Z+5 instead shows a period-2 oscillation with |ratio| ≈ 0.4–0.5 (a negative-eigenvalue mode).
+- **Reading (INFERENCE).** The slow decay ≈ 0.9 at θ = ½ is not specific to the critical point: it has the same rate at θ = 0.48 and 0.52, where nothing critical is expected. This weakens item 70's harmonic (log-growth) alternative at ½ and supports a geometric slow mode of rate ≈ 0.9 near ½, hence σ finite.
+  - Not a proof: a mode can turn marginal at exactly ½.
+  - The L² density at 0.52 is itself unproved.
