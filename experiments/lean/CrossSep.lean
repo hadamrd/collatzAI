@@ -64,3 +64,9 @@ theorem loop_unwind (α β βP : Int) (h : 3 * βP = α + 2 * β - 1) :
 theorem entry_offset (L β βP : Int) (h1 : 3 * β = 4 * L - 1) (h2 : 3 * βP = 2 * L + 2 * β - 1) :
     9 * (βP - (2 * L - 1)) = -4 * (L - 1) := by
   omega
+
+/-- item 176: β-unwinding under any (b,b) self-loop near the identity (c stands for 2^b).
+    3β_P = α + c·β − 1 and fixed point (3 − c)·β* = α − 1 give 3·(β_P − β*) = c·(β − β*). -/
+theorem loop_unwind_b (α β βP βs c : Int) (h1 : 3 * βP = α + c * β - 1) (h2 : (3 - c) * βs = α - 1) :
+    3 * (βP - βs) = c * (β - βs) := by
+  grind

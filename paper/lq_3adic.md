@@ -2925,3 +2925,32 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - *PROVED:* the jump decomposition, the parity sign flip, the 2k+1 additivity boundary, β-unwinding, and the entry offset k − 1.
 - *VERIFIED:* (1,1) dominance along the chain, J^{T₁} = θJ^{2Z+1}, the |R|/|J| ≤ 1.5% inflow, and exit values ∝ s_d across θ.
 - *Open:* a bound on the inflow (item 171), the plateau as a max over children (item 172), and generic exit-state J.
+
+#### Item 176 — the identity neighbourhood: the loops explain the v-stationarity, not the ×0.77 decay in d (e168; LEAN `loop_unwind_b`)
+
+**Algebra (PROVED).**
+- Near the identity every (b, b) is a self-loop. The map is 3β_P = α + 2^b·β − 1 with fixed point β*_b = (α − 1)/(3 − 2^b), and 3(β_P − β*_b) = 2^b(β − β*_b) (LEAN `loop_unwind_b`, grind).
+- So *every* loop unwinds the offset by exactly one 3-adic digit.
+- The total loop weight is Σ_b 3p_b² = 3(1−θ)²/(1−θ²) = A₂, which is exactly 1 at ½.
+- Contrast with T₁, where only the single branch (1,1) loops, with weight 3p₁² = (1−θ²)A₂.
+- INFERENCE: this explains why the identity-neighbourhood per-d maxima are ≈ stationary in v at ½ (item 142: d ≥ 4 flat in v): v unwinding steps cost A₂^v = 1. By contrast, the near-T₁ heights decay ×(3p₁²) per depth.
+
+**Decay in d (VERIFIED, law14).** Per-d all-j maxima S at (v, m) = (6,13) and (7,14):
+
+| θ | v | d4 | d5 | d6 | d7 | ratios d4→7 | mean |
+|---|---|---|---|---|---|---|---|
+| 0.55 | 6 | 0.0121 | 0.0073 | 0.0049 | 0.0031 | 0.603, 0.671, 0.633 | 0.636 |
+| 0.55 | 7 | 0.0096 | 0.0060 | 0.0042 | 0.0027 | 0.625, 0.700, 0.643 | 0.656 |
+| ½ | 6 | 0.0663 | 0.0480 | 0.0384 | 0.0293 | 0.724, 0.800, 0.763 | 0.762 |
+| ½ | 7 | 0.0627 | 0.0467 | 0.0390 | 0.0303 | 0.745, 0.835, 0.777 | 0.786 |
+
+**Pre-registered** (sharpened and pushed before the run, commit 8bf9623). At 0.55 the mean raw ratio is 0.646.
+- "Single-loop explained" would need 0.6075 ± 0.03; the miss is by 0.039.
+- "A₂ explained" would need 0.871 ± 0.03; the miss is by 0.225.
+- The claim "the d-decay is not explained by loop factors" is **NOT falsified**, narrowly on the single-loop side.
+
+**Normalized reading (INFERENCE).**
+- Dividing by the shell-mass rate per d (A₂ = 1 at ½, 0.871 at 0.55), the d-decay is **0.774 (½) and 0.742 (0.55)**: nearly θ-independent. It does not track 1 − θ² (0.75 vs 0.6975).
+- So the d-direction rate ≈ 0.75–0.78 is a different mechanism from the near-T₁ depth rate (which tracks 1 − θ² across θ, items 165–168).
+- SPECULATION: it is the D-transport phase mixing across resolutions (items 127–129, |ĝ| modes), which is geometric in d and weakly θ-dependent.
+- Open: identify that rate. Queued as item 177.
