@@ -40,16 +40,16 @@ def tower(G1, v, A=30):
     for a in range(1, A+1):
         s = pow(2, a-1, 3*P); out += th**(2*(a-1))*G1[(s*y) % P][:, (s*d) % B]
     return out
-def cross13_true(v, A=30):                        # true tower of (a, a+2) cross terms from branch measures, at G level
+def cross13_true(v, A=30, off=2):                        # true tower of (a, a+2) cross terms from branch measures, at G level
     m = v + L; M = 3**m; P = 3**v; z = np.arange(M, dtype=np.int64); prev = lv[m-1].astype(np.float64)
     beta = {}
-    for a in range(1, A+3):
+    for a in range(1, A+off+1):
         ok = (pow(2, a, 3)*z) % 3 == 1; ya = ((pow(2, a, 3*M)*z - 1) % (3*M))//3 % 3**(m-1)
         beta[a] = np.where(ok, pa(a)*prev[ya], 0.0)
     G = np.zeros((P, B))
     for d in range(B):
         sh = (z + P*d) % M
-        G[:, d] = sum((beta[a]*beta[a+2][sh] + beta[a+2]*beta[a][sh]) for a in range(1, A+1)).reshape(B, P).sum(axis=0)
+        G[:, d] = sum((beta[a]*beta[a+off][sh] + beta[a+off]*beta[a][sh]) for a in range(1, A+1)).reshape(B, P).sum(axis=0)
     return G
 # exact D from e158 for X_true
 ordr = 2*3**(L-1); wgt = np.array([(1-th)**2*th**(2*(r-1))/(1 - th**(2*ordr)) for r in range(1, ordr+1)]); inv2 = pow(2, -1, B)

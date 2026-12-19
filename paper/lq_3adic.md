@@ -2198,3 +2198,26 @@ Only (ii) reaches the coarse shell profile, through the chain T₁ → identity.
   - The registered criterion was ≤ 1%.
   - The ±0.25% residual is D's homogeneous part, still decaying as (0.655/0.75)^n ≈ 0.005 at n = 39.
 - **Meaning.** Asymptotically, the coarse profile at resolution 3² is a fixed resolvent image of the 2Z+1 digit non-uniformity, rotating with LOOP's phase (±1/3 per level) and decaying exactly as ω₁ = 1 − θ² relative to mass. This is a statement about the model; its validity at ½, d = 2 is item 139.
+
+#### Item 144 — what is missing at θ = 0.6, d = 3: other T₁ predecessors, not T₂ (e165 diagnostics)
+
+All runs: law14_0.6, L = 3, iterated from v₀ = 6. The table lists the d = 3 twisted rate at v = 8, 9, 10, 11.
+
+| variant | v = 8 | 9 | 10 | 11 | miss at v = 11 |
+|---|---|---|---|---|---|
+| truth | 0.8635 | 0.8748 | 0.8793 | 0.8847 | — |
+| true 2Z+1 + A (item 140) | 0.8455 | 0.8538 | 0.8594 | 0.8620 | 0.023 |
+| + true T₂ tower ((a, a+4) cross terms) | 0.8461 | 0.8540 | 0.8631 | — | change ≤ 0.004 (OOM at v = 11) |
+| **true T₁ sector (bypass A)** | 0.8623 | 0.8714 | 0.8751 | 0.8778 | **0.007** |
+
+Findings (VERIFIED):
+- T₂ is not the main missing piece; adding it changes the rates by at most 0.004.
+- The main error at 0.6 is in map A, i.e. in keeping only the 2Z+1 predecessor of T₁. The other T₁ predecessors (item 133: b even, b′ odd) are:
+  - (4,3) → 2W+3, weight p₄p₃;
+  - (2,3) → 8W+5, weight p₂p₃;
+  - (4,1) → (W+1)/2, weight p₄p₁.
+  
+  At 0.6 their weights relative to p₂p₁ are θ⁴ = 0.13 and θ² = 0.36, so they are not negligible, and they carry non-constant digit structure. The one-step cos of 0.994–0.999 hid norm errors of 4–8% that accumulate in D's slow mode.
+- With the true T₁ sector the residual is 0.001–0.007, growing with v. INFERENCE: the residual is s ≥ 2 towers plus the model's approximations.
+
+**Pre-registered falsification of 144** ("the θ = 0.6 d = 3 peak still missed by > 0.01 after adding T₂"): **fired**. T₂ does not fix it. The correct fix is the other T₁ predecessors (item 145).

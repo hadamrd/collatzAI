@@ -41,6 +41,10 @@ for v in range(v0+1, vmax+1):
     if os.environ.get('E165_TRUEV'):                          # diagnosis: true 2Z+1 sector each level (inflow included)
         V = spec(Gstate(v-2, 2, 1), v-2).ravel()
     X = (TW@(OPB@(OPA@V))).real                              # uses V_{v-2}
+    if os.environ.get('E165_TRUET1'):                         # diagnosis: true T1 sector at v-1 (bypasses A)
+        X = (TW@(OPB@spec(Gstate(v-1, 4, 1), v-1).ravel())).real
+    if os.environ.get('E165_ADD15'):                          # diagnosis: add the TRUE (a, a+4) cross-term tower (T2 sector)
+        X = X + spec(cross13_true(v, A=24, off=4), v).real.ravel()
     Wm = D@Wm + X; V = LOOP@V
     nm, mm = twist_nonu(Wm.reshape(nU, B), v); line = f" v={v}: model twisted rate "
     line += f"{nm/prm[0]/(mm/prm[1]):.4f}" if prm else "  -   "
