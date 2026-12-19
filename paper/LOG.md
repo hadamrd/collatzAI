@@ -2025,3 +2025,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 112.** Shells are level-independent, so S_m(j) = K_m(T_j) − K_{m−1}(T_j). Fixed-j tails converge geometrically for θ ∈ [0.48, 0.6].
   - CORRECTION: H_trunc is eventually false (j = 366 at m ≥ 365, INFERENCE). Replaced by H_δ (all j, additive slack δ): sup R ≤ 0.688 + 2δ/3; data allow δ = 0.12.
   - Items 114 (uniform-in-v excess) and 115 (LEAN H_δ) queued.
+- **Item 113.** All-j failure window at m = 14 is [½, θ₂), θ₂ ∈ (0.52, 0.53); none at 0.49, 0.495, 0.53, 0.54. New law14 files at 7 θ values (scratchpad e97).

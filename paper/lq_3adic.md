@@ -1641,3 +1641,19 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - Then R_n = 2Σ_j 4^{−j}K_{n−1}(T_j) ≤ 2Σ_j 4^{−j}Q_{v₃(j)} + (2/3)δ = 0.688 + (2/3)δ, for every n. This is PROVED from the overlap formula; `wsum_mono` is the Lean core. No tail estimate is needed.
   - The data are consistent with δ = 0.12: the exhaustive worst excess over all j at m ≤ 16 is 0.1174 (v₁, m = 16), and the per-v excesses look saturating (item 111). That would give sup R ≤ 0.77 (CONJECTURE).
   - Falsification target (item 114): is the excess sup over all v also bounded? New v-classes start violating about one level later each (v₈ at m = 16), and each grows toward its own saturation value. If those values grow with v, H_δ fails for every δ.
+
+**Item 113: θ-window of all-j failure at m ≤ 14 (VERIFIED, float32 law14 generated with e90; e147 FFT scan).**
+- **Violations at m = 14 (all residues):**
+
+  | θ | 0.49 | 0.495 | 0.5 | 0.505 | 0.51 | 0.515 | 0.52 | 0.53 | 0.54 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | # | 0 | 0 | 21720 | 11532 | 5320 | 1620 | 212 | 0 | 0 |
+
+  - Earlier results: 0 at 0.45 and 0.48 (adapted), 0 at 0.55 and 0.6.
+  - Smallest violators: 366 (½); 1092 (0.505); 1092/1578 (0.51); 3036 (0.515, 0.52). All are v = 1 or v = 0 classes, and all are ≫ m.
+  - Counts grow ×3.0 per level inside the window. At the right edge they start later: 0.515 violates from m = 10, 0.52 from m = 11.
+- **Reading.**
+  - **Left edge = ½ at this depth (INFERENCE).** For θ < ½ the adapted bound gains slack Q_v(A₂^{m−v} − 1). At 0.495 (A₂ = 1.0134) that is 0.32 at v = 1, m = 14, which absorbs an excess of about 0.1. The slack → 0 as θ → ½⁻, so a thin violating sliver just below ½ is expected at finite m, shrinking as m grows. Not tested at 0.499.
+  - **Right edge θ₂(14) ∈ (0.52, 0.53).** The onset level grows toward the edge (m = 10 at 0.515, 11 at 0.52), so θ₂(m) may still move right at larger m. OPEN.
+  - This is not the raw-form threshold θ_c ≈ 0.4902 of item 95; that threshold belongs to the raw comparison without the A₂ factor, below ½.
+- **Consequence for H_δ.** Throughout the window the worst excess is ≤ 0.12 (largest at ½), so one δ = 0.12 covers it at m ≤ 14–16.
