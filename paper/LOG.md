@@ -2307,3 +2307,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Amended CONJ: dim(x) = min(typical, inf α_w over x = φ_u(fix φ_w)).
     - argmax ν_n = −1 for every n ≤ 14.
     - The L^q "sum over cycles" reduces to the existing τ(q) = min(q−1, T(q)) conjecture.
+- 2026-12-20, orders (11).
+  - Track X closing lemma is LEAN (BetCycles): cycle sign ⟺ 2^S vs 3^k; P(w) = (1−θ)^kθ^{S−k}; at θ = ½, cheap ⟺ negative cycle; ρ = 2 is never cheap. Audit: e230 BAD = 0 on 19530 words, wrong variants fail, norm_num instances.
+  - New nuance (PROVED): the cheapness threshold is ρ\* = 1.64179 > log₂3, so positive cycles with ρ ∈ (1.585, 1.642) are cheap at some θ ≠ ½. Example [1,1,2,2,2] at θ = 0.39.
+  - Track X CLOSED, with the record written in trackX_cycles.md.
+  - Track Δ (agent, `trackDelta_discriminant.md`, e228):
+    - Roots on the minus half are spread, roughly a 2^{−s} law plus an atom at −1.
+    - g = 2 is typical at θ = ½ and 0.6, and anomalous at θ = 0.3 (×1.48 per level, 98th percentile). Exact Syracuse-type overlaps carry 78–99% of the excess.
+    - Two variables: (a+2,1^∞) overlaps persist on g = t − 1. **g² = t + 1 is NOT an overlap curve; the lead's guess was wrong.** (2,3) is a transversal crossing of 15 overlap curves, with 32 exact overlaps against 9 at (−2,3). Finite-pair factors look generic.

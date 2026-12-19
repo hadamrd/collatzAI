@@ -76,3 +76,27 @@ with dim(x_w) = α_w. **Verdict: FALSIFIED in both directions** (details below).
 - Lemma 2 is the measure-level form of the Syracuse/dilation identity h∘φ_a = φ_{a+1}. So the cycle points and their
   2-power dilates enter Q_n through the dilation pair state 2Z+1 (phase_diagram.md 1d, "dilation pair state 2Z+1").
 - The slow rate r ≈ 0.80 differs from 3/4, so it is not the −1 cusp alone. Not pursued.
+
+## Closing lemma and final record (orders (11), 2026-12-20). Track X is CLOSED; no further numerics.
+
+**Lemma (LEAN, `experiments/lean/BetCycles.lean`).** Standard axioms, leanchecker passed, prior-art grep none. Audited by e230 (exact Fractions, all 19530 words of length ≤ 6 with letters ≤ 5, BAD = 0, both wrong variants fail) and by kernel `norm_num` instances in BetCyclesAudit.lean.
+
+Setup: write φ_w as y ↦ αy + β, with α = 3^k/2^S (S = Σwᵢ, k = |w|) and β > 0. Then fix(φ_w) = β/(1−α).
+- `fixW_neg_iff`: fix(φ_w) < 0 ⟺ 2^S < 3^k. The sign is the same at every point of the cycle, because rotations of w keep S and k.
+- `Pw_closed`: P(w) = (1−θ)^k θ^{S−k}. Hence P(w)^{1/k} = (1−θ)θ^{ρ−1}, with ρ = S/k.
+- `cheap_half_iff_neg`: at θ = ½, P(w) > 3^{−k} (cheap) ⟺ 2^S < 3^k ⟺ the cycle is negative.
+- `rho_two_never_cheap`: if ρ = 2 (S = 2k), then P(w) ≤ 4^{−k} < 3^{−k} for every θ ∈ [0,1], since (1−θ)θ ≤ ¼. This covers the trivial cycle 1 = fix(φ₂) and every word with ρ = 2.
+- Kernel-checked cycle points: fix[1] = −1, fix[2] = 1, fix[1,2] = −7, fix[2,1] = −5.
+
+**Sharper general-θ fact (PROVED, elementary; numeric root).** max_θ (1−θ)θ^{ρ−1} = (1/ρ)(1−1/ρ)^{ρ−1}, attained at θ = 1−1/ρ. This is strictly decreasing in ρ and equals 1/3 at **ρ\* = 1.64179**.
+- So a word can be cheap at some θ iff ρ < ρ\*.
+- ρ\* > log₂3 = 1.58496. Hence **some positive cycles (log₂3 < ρ < 1.6418) are cheap at some θ ≠ ½**, near θ ≈ 0.37–0.39.
+- Example (kernel-checked wrong variant): w = [1,1,2,2,2] has fix = 653/13 > 0 and is cheap at θ = 0.39.
+- "Cheap ⟺ negative" is a θ = ½ statement. It does not extend to all θ.
+
+**Final record at θ = ½.**
+- **Singular set = the backward orbit of the negative cycles.** The set of rational points x with local dimension below the typical value is {φ_u(fix φ_w): w a negative-cycle word}. Status: **CONJ**. The upper bound dim(φ_u(fix φ_w)) ≤ α_w < 1 is **PROVED**, by the ball-mass argument above together with the dilation lemma.
+- **Positive cycles are invisible: PROVED as a bound, given the lemma.**
+  - At θ = ½ every positive-cycle word has P(w) < 3^{−k}, so α_w > 1: the cycle-mass bound puts no constraint below the typical scaling.
+  - The observed scaling there is typical (VERIFIED, table above).
+  - "Invisible" means that the cycle contributes no anomaly through its own word. It is not a proof that the local dimension equals 1.
