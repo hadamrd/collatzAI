@@ -2690,3 +2690,16 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - The δ = 0 comparison with J = 10m is nearly violated at (m, j) = (14, 131), margin +0.0045. That is consistent with item 103's violators at j ≥ 120 (j = 120 at m = 6).
 - So "J = 10m" is already too generous for the δ = 0 form, while the relative form has ample room.
 - H_trunc in item 103's sense (J = m+1) keeps margin ≥ 0.020 (minimum at m = 8, j = 9).
+
+#### Item 163 — pre-registered near-T₁ law at θ = 0.53: CONFIRMED on all three counts (e175, law16_0.53, m ≤ 14)
+
+| prediction | band | observed | verdict |
+|---|---|---|---|
+| near-T₁ class (±1 mod 3⁷) increment ratio, m = 11..14 | [0.89, 0.95] (A₂ = 0.922) | 0.919 (increments 0.0049, 0.0047, 0.0044, 0.0038) | pass |
+| increment / s_c | [0.026, 0.034] | 0.029–0.031 (s_c = 0.1684 … 0.1318, ratio 0.922 = A₂) | pass |
+| leader tail ratio | [0.62, 0.72] | 0.676 (class 131, limit 0.2726) | pass |
+
+- **CONFIRMED.**
+- κ(θ) now reads 0.035 (½), 0.032 (0.52), 0.030 (0.53), 0.026 (0.55), ≈ 0.015 (0.6), smooth in θ.
+- The leader tail ratio reads 0.753, 0.70, 0.676, 0.62, 0.455.
+- The near-T₁ gain inside its plateau (c ≤ 2k+1) is κ·s_c, transported at the shell-mass rate A₂ (VERIFIED at 5 θ; mechanism INFERENCE).

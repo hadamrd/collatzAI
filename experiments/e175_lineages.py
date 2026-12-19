@@ -51,7 +51,7 @@ sel = ok & (r <= MR - r); inc15 = B[mmax] - B[mmax-1]; pess = B[mmax] + inc15*0.
 ib = int(np.argmax(np.where(sel, pess, -9))); ii = int(np.argmax(np.where(sel, inc15, -9)))
 print(f"\nall {int(sel.sum())} classes: max last increment {inc15[ii]:.5f} (r={ii}); pessimistic (rho=0.9) max limit {pess[ib]:.5f} (r={ib});"
       f" #classes with pessimistic limit > leader's current value {B[mmax][cls[0]]:.5f}: {int((sel & (pess > B[mmax][cls[0]])).sum())}")
-for c in sorted(set([ii] + [int(x) for x in np.argsort(-np.where(sel, inc15, -9))[:5]])):
+for c in sorted(set([1, ii] + [int(x) for x in np.argsort(-np.where(sel, inc15, -9))[:5]])):
     vals = [B[m][c] for m in range(R, mmax+1)]
     print(f"  big-increment class r={c}: B_m m={R}..{mmax}: " + ' '.join(f"{x:.4f}" for x in vals) +
           "  inc: " + ' '.join(f"{x:.4f}" for x in np.diff(vals)))
