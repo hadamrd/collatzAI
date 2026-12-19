@@ -106,6 +106,11 @@ For a word w = (a₁,…,a_k) let F_w = φ_{a_k}∘…∘φ_{a₁} with φ_a(y) 
   - The first step sends class y to 2^{−a}·2^{d(y)}·(uniform on 1 + 3^{j+1}ℤ), so in log coordinates the letter a acts as a shift by d − a.
   - The folded geometric law P_L(r) ∝ q^{r−1} (r = 1..L) satisfies P_L(r + e mod L) ≥ q^e·P_L(r): equality when there is no wrap-around, and a ratio q^{e−L} ≥ q^e otherwise.
   - So the level-(j+1) measures obey Push₁(y′) ≥ q^e·Push₁(y). All later steps apply the same positive linear operator, which preserves pointwise inequalities. ∎
+- *LEAN (`ShiftHarnack.lean`, item 210; axioms propext, Classical.choice, Quot.sound).*
+  - `fold_shift`: n^e·P(r) ≤ d^e·P((r+e) mod L) for P(r) = n^r d^{L−1−r}, q = n/d ≤ 1.
+  - `pushIter_preserves`: pointwise inequalities survive any finite sequence of nonnegative kernels.
+  - `shift_harnack`: the two combined.
+  - GAP (translation, checked by hand): the Syracuse step itself and the discrete-log encoding are not formalized. The kernels are abstract nonnegative matrices, and the start classes enter as the folded law and its e-shift in log coordinates.
 - *Check.* The minimum ratio is ≥ 1 for s ≤ 9 at q = ½, 0.6, 0.8 (j = 1) and for s ≤ 7 at q = ½ (j = 2). It is exactly 1 at s = 1 (sharp).
 
 **Corollary U (PROVED).** Take j = 1, so d = (0, 2, 4).

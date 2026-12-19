@@ -22,7 +22,7 @@
 - **Scope flag = redirect, never idle.** If a result suggests the line no longer serves the target, log the flag and move to the next (MIN)/KL/G item. If none exists, write a checkpoint that derives new (MIN) items from ROADMAP §5.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 7 / 10** *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 8 / 10** *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 
@@ -390,7 +390,7 @@
 209. [x] RESULT: no proof, with the failure precisely located. Window-shift inequality PROVED but dominated by the chain rule (0/819 triples), because ρ(n, n+b) increases in n (VERIFIED). Meta-lemma: bounds uniform in the outer length are capped at m_{b+1}, so single-step Harnack arguments cannot work. At 0.6, ρ(n, n+b) ≈ Φ(b/n) (scaling, INFERENCE). New target SL(q); any single s gives a polynomial floor. `[(MIN) doubling, PROOF ATTEMPT]` **Scale induction for ML.** Iterate (S1): P^{(2k)}_{x̄} at scale 2k factors through two scale-k operators.
    - Try to prove: ML(k) together with a bound on Haar(S_ε at scale k) ⇒ ML(2k) with constants degrading by at most (1 − O(1/k)).
    - Deliverable: either the proof, or the exact failing inequality written as a precise new missing lemma, recorded in doubling_route.md §5.
-210. [ ] `[(MIN) LEAN]` **Formalize the shift-Harnack core:** the folded-geometric shift inequality (Nat-scaled, n ≤ d), and the propagation of pointwise inequalities through a nonnegative kernel. Then formalize the finite skeleton of whatever 209 yields. At minimum: the averaging bound P g ≥ ε·W_ε for 0 ≤ g, with g ≥ ε on the counted set (finite weighted sums, Nat/Int scaled). Check the axioms.
+210. [x] RESULT: LEAN ShiftHarnack.lean (fold_shift, pushIter_preserves, shift_harnack; standard axioms; compiles clean). 209 produced no proof, so no further skeleton was needed; the GAP is the hand-checked Syracuse/dlog translation. `[(MIN) LEAN]` **Formalize the shift-Harnack core:** the folded-geometric shift inequality (Nat-scaled, n ≤ d), and the propagation of pointwise inequalities through a nonnegative kernel. Then formalize the finite skeleton of whatever 209 yields. At minimum: the averaging bound P g ≥ ε·W_ε for 0 ≤ g, with g ≥ ε on the counted set (finite weighted sums, Nat/Int scaled). Check the axioms.
 211. [ ] `[(MIN) doubling]` **Structure of the R_k minimizers.** Find the 3-adic digits of the argmin (x̄, t) for k ≤ 8 at q = ½ and 0.6.
    - Is the argmin near −1/−2 (the Exp 41 thin points), or a different family?
    - Is t at the argmin itself a thin point of f_k? That is the self-referential structure that 209 must handle.
