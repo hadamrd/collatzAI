@@ -971,3 +971,17 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - so law(U) is stationary for {(3/2)·, (·+1)/2} with weights {1−θ, θ};
   - and **K_m(2Z+1) = 3^m P(U′ ≡ 2U mod 3^m)**, the L²-overlap of law(U) with its dilate by 2.
   - The missing lemma is therefore "law(U) and 2_*law(U) have non-vanishing L² overlap at every scale". GAP; no proof yet.
+
+**Item 64: exact L_m and the Parseval link (PROVED; VERIFIED exactly, `experiments/e124_exact_L.py`).**
+- **Parseval (PROVED, trivial).** On ℤ/3^m, the non-unit frequencies ξ = 3ξ′ have μ̂_m(3ξ′) = μ̂_{m−1}(ξ′). So Σ_{ξ unit}|μ̂_m(ξ)|² = Q_m − Q_{m−1} for *every* θ, and
+
+  **Σ_{ξ ∈ (ℤ/3^m)^×} |μ̂_m(ξ)|² = R_m + (A₂ − 1)Q_{m−1} = (2θ/(1+θ))·L_m + (A₂ − 1)Q_{m−1}.**
+
+  At θ = ½ (A₂ = 1) this is Pratiher's s_m = (2/3)L_m.
+- **Exact rational check.** R_m = (2θ/(1+θ))L_m holds as an exact equality of rationals for m ≤ 7 at θ = ½ and for m ≤ 5 at θ = 3/10.
+  - θ = ½: L₁ = 1, L₂ = 5/7, L₃ = 47055/67963, L₄..₇ = 0.696322, 0.698272, 0.699253, 0.698237.
+  - θ = 3/10: L₁ = 9/13, L₂ = 8829/23491, …
+- **Cross-checks with Pratiher (VERIFIED):**
+  - s₂ = 10/21 = c₂ − c₁;
+  - exact s₇ = 0.465491 < s₆ = 0.466169, matching their remark "s₇ < s₆";
+  - with item 56, s₁₆ matches as well.

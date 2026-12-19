@@ -1902,3 +1902,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Lower bound R_m ≥ (6θ³(1−θ)/(1+θ))·K_{m−1}(2Z+1).
   - At θ = ½, Q_n ≥ cn ⇐ inf_m K_m(2Z+1) > 0. In dilation form, U = Z+1 is stationary for {(3/2)u, (u+1)/2} and K_m(2Z+1) is the overlap of law(U) with its dilate by 2 (GAP).
   - Item 66 queued.
+- **Item 64 (e124).**
+  - The closed form R_m = (2θ/(1+θ))L_m holds as an exact rational equality (m ≤ 7 at θ = ½, m ≤ 5 at 3/10).
+  - Parseval gives Σ_unit|μ̂_m|² = R_m + (A₂−1)Q_{m−1}, i.e. Pratiher's s_m at θ = ½.
+  - Exact L₂ = 5/7; s₇ < s₆ reproduced.
