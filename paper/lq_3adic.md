@@ -2826,3 +2826,30 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - Items 165/166's normalized law "(1 − θ²)^k" is the same statement divided by the shell-mass rate A₂, via 3(1 − θ)² = (1 − θ²)·A₂.
 - So the sign comes from the parity of b′, the modulus is p₁² × 3 (the 2Z+1 single-branch loop, item 139), and T₁ inherits it via halving.
 - **Not proved: a bound |R_k| ≤ ε|J_k|.** R_k is the antisymmetric inflow through the open predecessor tree (item 148). It is ≤ 1.5% numerically, but its control is the same GAP as the tree inflow. The plateau dynamics after the jump (c > k+1) are also not derived here.
+
+#### Item 171 — the antisymmetric inflow R_k is controlled by tree weights in the data; not falsified (e182, law14)
+
+**Method.** BFS over exact predecessor states of 2Z+1: b, b′ ≤ 6, depth ≤ 3, path weight ≥ 0.002 relative to the loop. That gives 89 states at ½ and 202 at 0.55.
+- States are compared modulo 3^{k+1}, the resolution J_k sees, and identified under ψ ↔ ψ⁻¹ (K(ψ⁻¹) = K(ψ)).
+- *Self-correction during the run.* The first version deduplicated modulo 3¹² and reported a spurious sup of 1.000. That state was ≡ (Z−1)/2 = (2Z+1)⁻¹ modulo 3^{10}.
+
+**Data (VERIFIED).**
+
+| k | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|
+| ½: sup_P \|J^P_k\|/\|J^{2Z+1}_k\| | 0.489 | 0.516 | 0.517 | 0.439 | 0.466 |
+| ½: median | 0.088 | 0.087 | 0.080 | 0.048 | 0.047 |
+| ½: one-step tree bound B_k/\|J_k\| | 0.046 | 0.063 | 0.029 | 0.016 | 0.013 |
+| 0.55: sup | 0.846 | 0.774 | 0.783 | 0.460 | 0.514 |
+| 0.55: B_k/\|J_k\| | 0.094 | 0.126 | 0.072 | 0.048 | 0.032 |
+
+- Here B_k = Σ_{P ≠ loop} 3p_b p_b′ |J^P_{k−1}|, an absolute bound with no cancellation.
+- The actual |R_k|/|J_k| is 0.4–1.5% (item 170), so the signs cancel about 3–10× further.
+- The sup-ratio states carry small weights (0.003–0.008). The heavy predecessors ((3,1), (1,3)) have small |J|.
+
+**Pre-registered** (falsified if the sup ratio grows by more than ×1.2 from k = 5 to k = 9): **NOT FIRED.** The ratio is 0.95× at ½ and 0.61× at 0.55.
+
+**Reading.**
+- INFERENCE: the self-consistent bound |J^P_k| ≤ C·|J^{2Z+1}_k| over the tree holds with C ≈ 0.5 (½), uniformly in k ≤ 9.
+- With it, the crude estimate |R_k| ≤ C·(3/(1+θ)² − 3(1−θ)²)·|J_{k−1}| gives ≈ 0.29|J_{k−1}| at ½, so |J_k| ≤ (0.75 + 0.29)|J_{k−1}|. That does **not** close: the factor exceeds 1.
+- A proof would have to use either the decay of B_k (weights times small J) or the sign cancellation, not the worst-case C. This is the same open-tree difficulty as item 148 (GAP).
