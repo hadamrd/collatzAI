@@ -28,4 +28,4 @@ for v, m in pairs:
     print("   worst-j shell contributions by d: " + ' '.join(f"d{d}:{S[d-2, iw]:+.4f}" for d in range(2, m-v+1)))
     top = np.argsort(-exc)[:20]; Sp = S[:, top]
     print("   top-20 mean S by d:              " + ' '.join(f"d{d}:{Sp[d-2].mean():+.4f}" for d in range(2, m-v+1)))
-    print("   all-j  max S by d:               " + ' '.join(f"d{d}:{S[d-2].max():+.6f}" for d in range(2, m-v+1)), flush=True)
+    print("   all-j  max S by d:               " + ' '.join(f"d{d}:{S[d-2].max():+.9f}" for d in range(2, m-v+1)), flush=True)

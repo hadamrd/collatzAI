@@ -2978,3 +2978,24 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - The normalized d-rate is **mildly θ-dependent: 0.774 → 0.742 → 0.712**.
 - SPECULATION: it fits 0.774·A₂^{0.3} to ≤ 0.003 at all three θ. That is a post-hoc one-parameter fit to 3 points, so it is numerology until tested.
 - What the data do establish is that the identity-neighbourhood d-rate is a different mechanism from the near-T₁ depth rate (1 − θ², items 165–168) and from the v-direction (A₂, item 176).
+
+#### Item 178 — out-of-sample test of the post-hoc d-rate fit: passes at 0.52, FAILS at 0.7 (e168, law14)
+
+**Pre-registration.** Predictions from 0.774·A₂^{0.3}: 0.762 (θ = 0.52) and 0.640 (θ = 0.7). An arithmetic slip in the first text (0.656) was corrected and pushed (commit f3006b4) before any data existed.
+
+**Data (VERIFIED; per-d maxima to 9 digits, d = 4→7).**
+
+| θ | v = 6 ratios | v = 7 ratios | raw mean | local s-ratio (c = 9..14) | normalized | prediction | \|ĝ\|² |
+|---|---|---|---|---|---|---|---|
+| 0.52 | 0.673, 0.748, 0.710 | 0.694, 0.785, 0.722 | 0.722 | 0.946–0.948 (A₂ = 0.947) | **0.762** | 0.762 | 0.808 |
+| 0.7 | 0.438, 0.284, 0.344 | 0.469, 0.395, 0.272 | 0.367 | 0.507–0.523 (A₂ = 0.529) | **0.69–0.71** | 0.640 | 0.532 |
+
+- At 0.7 the identity residuals are ≤ 5.3e−9 at v = 6, 7, which is ≪ S (≥ 1.6e−7), so the values are measurable. But the d-ratios are irregular (0.27–0.47), so the geometric regime is not clean there.
+
+**Verdict: FALSIFIED** (0.7 misses by 0.05–0.07 > 0.02). The A₂^{0.3} fit is withdrawn.
+
+**What remains (INFERENCE).**
+- Normalized identity-neighbourhood d-rates are 0.774 (½), 0.762 (0.52), 0.742 (0.55), 0.712 (0.6) and ≈ 0.70 (0.7, noisy).
+- The rate decreases from ½ and levels off near 0.70–0.71 for θ ≥ 0.6.
+- It is not |ĝ|², which falls to 0.53 at 0.7. It is not 1 − θ² (0.51 at 0.7). It is not flat.
+- The mechanism of this rate is unidentified (GAP). It sets the clean-regime coherent sum of items 142–150, so it matters for any proof of H_Ψ,trunc beyond small j.
