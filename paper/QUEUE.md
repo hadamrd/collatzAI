@@ -12,13 +12,14 @@
 
 **Loop guardrails (added 2026-12-19 after a runaway side-branch loop, items 175–194):**
 - **Scope.** Every item must name the ROADMAP node it serves, e.g. `[(MIN) §5 step 3]`. Items serving only the side branch (s_k/σ, L², (H)) are BLOCKED until the user approves them.
-- **Budget.** Unattended runs stop after **10 items** since the last user message. The counter line below must be updated after each item. At the limit, do nothing except report.
+- **Budget.** After every 10 unattended items, the next item must be a consolidation that re-checks relevance against ROADMAP and resets the counter. *(Changed 2026-12-19: the user asked me to drive alone and never idle-wait for them.)*
 - **No self-feeding.** New items may be appended only:
   - at a designated checkpoint item;
   - at most 5 per checkpoint;
   - each serving (MIN) / KL-conj / G directly.
+  - Each stretch must include at least one proof or Lean deliverable, not only measurements.
 - **Depth limit.** At most 2 follow-up items on the same sub-question before a consolidation that re-checks relevance against ROADMAP.
-- **Scope flag = stop.** If a result suggests the line no longer serves the target, write the flag in LOG.md and stop the loop. Do not just note it and continue.
+- **Scope flag = redirect, never idle.** If a result suggests the line no longer serves the target, log the flag and move to the next (MIN)/KL/G item. If none exists, write a checkpoint that derives new (MIN) items from ROADMAP §5.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
 **Unattended items done since the last user message: 0 / 10** *(reset: user replied 'ok')* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
@@ -360,4 +361,24 @@
    - On residues mod 3^n with Nat-valued f and positive integer weights: if f(x) ≥ Σ_a w_a·f(child_a x) and f(x₀) = 0, then f vanishes on every child of x₀, and by iteration on every descendant at depth ≤ n.
    - Also the integer identity child_a(2x) = child_{a+1}(x).
    - Core Lean, ≤ 4 GB; check the axioms.
-202. [ ] `[(MIN) checkpoint]` **Consolidate items 197–201 into ROADMAP §5 'Progress' and re-check relevance.** Append at most 5 new items, and only if each serves (MIN) directly. Otherwise write "queue exhausted, awaiting user" in LOG.md and stop.
+202. [ ] *(superseded by Night 3; the user asked for autonomous driving)* `[(MIN) checkpoint]` **Consolidate items 197–201 into ROADMAP §5 'Progress' and re-check relevance.** Append at most 5 new items, and only if each serves (MIN) directly. Otherwise write "queue exhausted, awaiting user" in LOG.md and stop.
+
+## Night 3 (from 2026-12-19): the doubling route to a polynomial floor for (MIN)
+
+**Idea (INFERENCE, to be made rigorous in items 203–205).**
+- m_n := min_x D_n(x) is non-increasing, since lifts average to the parent, and supermultiplicative (P22–23).
+- If the **doubling ratio** R_k := min_x D_{2k}(x)/D_k(x mod 3^k) is ≥ c > 0 for all k, then m_{2k} ≥ c·m_k, so m_n ≥ C·n^{log₂ c}: a polynomial floor, which gives δ_q = 0 and hence (MIN).
+- D_{2k}(x)/D_k(x) is the average of D_k over the endpoints of x's depth-k backward tree. So R_k ≥ c says: no backward tree feeds mostly into thin points. That is quenched mixing at one scale.
+- Item 198's thin chain gives ≈ 2^{−0.8} ≈ 0.57 for this ratio.
+
+203. [ ] `[(MIN) doubling]` **Measure R_k exactly.** Use law17_0.5 (k ≤ 8) and law16_0.6 (k ≤ 8); also record the argmin x.
+   - Pre-registered: R_k does not decay geometrically, i.e. R_8/R_5 ≥ 0.8 at ½. Falsified if R_{k+1}/R_k < 0.9 for every k = 4..7.
+   - Also check that R_k ≤ min over the thin chain (sanity).
+204. [ ] `[(MIN) doubling, LEAN]` **Abstract doubling lemma.** Non-increasing m with b·m(2k) ≥ a·m(k) for all k ⇒ b^j·m(n) ≥ a^j·m(1) for n ≤ 2^j. This is the formal core of "doubling ⇒ polynomial floor". Nat-scaled form, core Lean; check the axioms.
+205. [ ] `[(MIN) doubling, theory]` **Prove the endpoint identity and attack R_k ≥ c.**
+   - (a) PROVE D_{2k}(x) = D_k(x)·⟨π_x^{(k)}, D_k⟩, with π_x^{(k)} the normalized depth-k endpoint law, and VERIFY it numerically.
+   - (b) Attempt a lower bound on ⟨π_x, D_k⟩ via Lemmas 14–16 (reverse Hölder on balls; negative moments) plus sibling protection.
+   - Deliverable: either a proved bound R_k ≥ c(k) with c(k) decaying more slowly than the trivial (5/21)^k, or the exact step where the argument fails, written as a precise missing lemma.
+206. [ ] `[(MIN)/T21, all q]` **Is R_k uniform in q ∈ (½, 1)?** Measure at q = 0.55 and 0.7 with law16, k ≤ 8. T21 needs δ_q = 0 for every q in (½, 1).
+   - Pre-registered: R_8(q) ≥ 0.3 at both q. Falsified if either is lower.
+207. [ ] `[(MIN) checkpoint]` Consolidate items 203–206. Append ≤ 5 (MIN) items, at least one of them a proof attempt.
