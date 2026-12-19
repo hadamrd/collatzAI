@@ -790,3 +790,18 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - 0 violations. Float Perron root of the SCC: 1.920007435.
 - **Meaning.** The max-cycle bound (Lemma A) is **not** the spectral radius: path entropy raises the off-diagonal rate strictly above the single self-loop, by about 4e−6 relative at θ = 1/5. Any proof of ρ_off < A₂ must therefore control path entropy and cannot stop at cycle weights.
 - The margin to A₂ = 2 is large, but no upper bound on ρ_off is certified (GAP, item 46).
+
+**Item 46: off-diagonal certificate design (theory = PROVED algebra + GAP; numerical test FALSIFIED the naive profile).**
+- **Level structure (PROVED).** Suppose ψ ≡ id mod 3^v (v ≥ 1).
+  - The pairs (b, b) are all admissible. They send ψ to level v − 1, since φ_b⁻¹ expands 3-adic distance by 3, with total weight A₂.
+  - The other admissible pairs (b ≠ b′, same parity) have total weight W = 6θ²/(1+θ)². Using Σ_odd p = 1/(1+θ), Σ_even p = θ/(1+θ) and Σp² = (1−θ)/(1+θ): W = 3[(1+θ²)/(1+θ)² − (1−θ)/(1+θ)].
+- **Ansatz.** Take h = g(v) on near-identity states and h ≤ 1 on their non-(b, b) successors. Then g(v) = G(A₂/λ)^v − D′ satisfies A₂g(v−1) + W ≤ λg(v) **iff D′ ≥ W/(A₂ − λ)**. So the near-identity part of a certificate with λ < A₂ is solvable.
+  - Caveat: when b − b′ ∈ 6ℤ the successors can land at level ≥ 1, with weight O(θ⁶). That needs a correction term.
+- **Obstruction (GAP).** Far states must satisfy 𝓛h ≤ λh even though some of their successors are near-identity states with large g. Successors at level v come from far states 3-adically near the predecessor set P = {φ_uφ_{u′}⁻¹}, i.e. near the Z′ = 2^kZ-type states.
+  - So h must be large on neighbourhoods of P, and the condition becomes a **weighted count of near-relations φ_aφ_u ≡ φ_{a′}φ_{u′} mod 3^v** in the free semigroup. That is the original pair-collision problem: the reduction is circular.
+- **Numerical test (`experiments/e116_level_profile.py`, N = 14).** Take ψ_v: Z′ = Z + 3^v. The two-scale prediction was κ(v) = K_N(ψ_v)/Q_N ∝ (ρ_off/A₂)^{N−v}, i.e. a constant slope A₂/ρ_off ≈ 1.04 at θ = 0.2 and 1.10 at θ = 0.3.
+  - **FALSIFIED.** κ(v+1)/κ(v) is erratic: from 0.025 to 12.2 at θ = 0.2, and from 0.26 to 4.8 at θ = 0.3.
+  - The mean slope over 13 levels is 1.82 / 1.62 / 1.42 at θ = 0.2 / 0.3 / 0.42, against A₂ = 2 / 1.615 / 1.225.
+  - Reading: after v diagonal steps, ψ_v lands on a translation state Z′ = Z + (unit)·2^S. Those states are *not* in the loop's class; they behave generically (rate ≈ 1), with arithmetically fluctuating O(1) values. Hence κ(v) ≈ A₂^{v−N} × an erratic factor.
+  - At θ = 0.6 (L² regime) the profile is smooth: κ(v) ↑ 1, with ratios 1.21, 1.11, … → 1.003.
+- **Consequence.** A level-only profile g(v) is inadequate. A certificate must let h depend on the landing state, i.e. on the 2-adic data of β, not only on the 3-adic distance to the identity.

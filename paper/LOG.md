@@ -1839,3 +1839,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The exact Collatz–Wielandt sub-solution on the loop's 9115-state SCC gives K_m(½, −½) ≥ c·1.920004^m at θ = 1/5, strictly above the self-loop rate 3p₁² = 1.92 (float Perron root 1.920007435).
   - So path entropy is real, and the cycle bound is not the radius.
   - On the way: plain power iteration failed (the 1.92 isolated loops are nearly degenerate with the root), and the ARPACK vector was inaccurate on small entries. Fixed by power-iterating inside the SCC.
+- **Item 46 (theory + e116).**
+  - The near-identity part of an off-diagonal certificate is solvable (PROVED algebra, D′ ≥ W/(A₂−λ)). The far part reduces circularly to near-relation counting (GAP).
+  - FALSIFIED the two-scale profile prediction: κ(v) for Z′ = Z + 3^v is erratic, with mean slope ≈ A₂, because ψ_v lands on generic translation states.
+  - So a level-only h is inadequate.
+  - Items 48 (translation states) and 49 (exact small-m R_m validation) queued.
