@@ -1333,3 +1333,24 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - v₃(j) = 2 (j = 9): K = 2.11.
   - **Clean stratification by v₃(j), about 0.65 + 0.7·v₃(j)**, exactly the shape the condition needs. The near-diagonal ladder states inherit the diagonal's linear growth at the coarse scale 3^{−v₃(j)}: K(T_{3^v}) tracks Q at depth about v (cf. §1c, Γ(3^v) ≈ (2/3)S_v + const).
 - **Caution.** Boundedness of s_k would not by itself give convergence. And proving the decorrelation bound is the hard part: it is a uniform-in-m mixing statement for pair densities, the same difficulty as before.
+
+**Item 92: the linear-slope prediction FAILS, but a sharper pattern appears: the ladder comparison K(T_j) < Q_{v₃(j)} (VERIFIED on 17 values of j; CONJECTURE).**
+- **Pre-registered (committed in eac38aa), computed from law17:**
+  - K₁₇(T₁₈) (v₃ = 2): predicted 2.05 ± 0.3, observed **1.962**. Pass.
+  - K₁₇(T₂₇) (v₃ = 3): predicted 2.75 ± 0.3, observed **2.361**. **Fail** (0.39).
+  - K₁₇(T₈₁) (v₃ = 4): predicted 3.45 ± 0.4, observed **2.783**. **Fail** (0.67).
+  - Also K₁₇(T₂₄₃) (v₃ = 5) = 3.269, K₁₇(T₅₄) = 2.312, K₁₇(T₉) = 2.112 (K₁₈(T₉) = 2.112), K₁₇(T₃) = 1.237.
+  - The slope 0.7 per unit of v₃ is falsified. The growth flattens to about 0.4–0.5 per unit, comparable to σ.
+- **New pattern.** K(T_j) − Q_{v₃(j)} for all 17 tested j (j = 1..12 at m = 18; j = 3, 9, 18, 27, 54, 81, 243 at m = 17):
+  - v₃ = 0: −0.14 to −0.57;
+  - v₃ = 1: −0.15 to −0.43;
+  - v₃ = 2: −0.031 (j = 9), −0.181 (j = 18);
+  - v₃ = 3, 4, 5: −0.24 to −0.29.
+  - **All negative**, so K_m(T_j) < Q_{v₃(j)} throughout. Heuristic: T_j ≡ id (mod 3^{v₃(j)}) exactly, so the Fourier shells of depth ≤ v₃(j) contribute Q_{v₃(j)}, and the finer cross-shells contribute a bounded negative remainder (INFERENCE).
+- **Ladder comparison conjecture.** sup_m K_m(T_j) ≤ Q_{v₃(j)} for all j ≥ 1 (θ = ½).
+  - **Consequence (PROVED).** s_n = 2Σ_j 4^{−j}K_{n−1}(T_j) ≤ 2Σ_j 4^{−j}Q_{v₃(j)}. Using the table values and Q_v ≤ (5/3)^v (submultiplicativity) beyond, this is **≤ 0.6878**, since the weights Σ_{j: v₃(j) = v} 4^{−j} ≤ 2·4^{−3^v} kill any exponential growth of Q_v.
+  - So the conjecture would give **S_n ≤ 0.688n + C, hence S_n = Θ(n) together with the proved lower bound (given Tao)**. It would not by itself give convergence of s_n.
+- **Break-tests:**
+  - (a) The analogous inequality is **false for general near-diagonal states**: K(4z) = 3.17 > Q₁ (the diagonal leak, item 86) and K(4z+3) = 2.77 > Q₁, where the distance to the identity varies with z. So it is specific to the exact-distance ladder states T_j, for which T_j(z) − z = (4^j−1)(3z+1)/3 has exact valuation v₃(j) for every z.
+  - (b) j = 9 has margin 0.031 only. The values at m = 17 and 18 (2.11175, 2.11163) suggest convergence below Q₂ = 15/7.
+  - (c) For m ≤ v₃(j), K_m(T_j) = Q_m ≤ Q_{v₃(j)} with equality at m = v₃(j) (exact, since T_j ≡ id mod 3^m), so the conjecture is tight there.

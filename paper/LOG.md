@@ -1982,3 +1982,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 91.** No O(1) bound on s_k exists in our sources.
   - PROVED reduction: uniform decorrelation sup_m K_m(T_j) ≤ C(1+v₃(j)) gives sup s_k ≤ 0.698C, using v₃(4^j − 1) = 1 + v₃(j).
   - The K₁₈(T_j) data stratify cleanly by v₃(j) (about 0.65 + 0.7v₃), supporting the condition. Items 92 (out-of-sample stratification test) and 93 (LEAN period-3 step) queued.
+- **Item 92.** The pre-registered slope 0.7 per v₃ FAILED (K₁₇(T₂₇) = 2.36, K₁₇(T₈₁) = 2.78).
+  - New pattern: **K(T_j) < Q_{v₃(j)} for all 17 tested j.** As the "ladder comparison conjecture" it would give sup s_n ≤ 0.688 (proved implication), i.e. S_n = Θ(n) given Tao.
+  - It is false for general near-diagonal states, so it is ladder-specific. Item 94 (stress test, falsification first) queued.
