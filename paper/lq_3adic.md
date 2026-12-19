@@ -2703,3 +2703,34 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - κ(θ) now reads 0.035 (½), 0.032 (0.52), 0.030 (0.53), 0.026 (0.55), ≈ 0.015 (0.6), smooth in θ.
 - The leader tail ratio reads 0.753, 0.70, 0.676, 0.62, 0.455.
 - The near-T₁ gain inside its plateau (c ≤ 2k+1) is κ·s_c, transported at the shell-mass rate A₂ (VERIFIED at 5 θ; mechanism INFERENCE).
+
+#### Item 165 — near-T₁ plateau laws off ½: the 2k+1 end CONFIRMED; the height law holds only after shell-mass normalization (e178; law14_0.55, law16_0.53)
+
+**Data (VERIFIED, c ≤ 14).** κ_c = S_c/s_c along greedy paths separated from 1 at depth k:
+
+| θ | k | plateau κ values | plateau ends | mean κ height | raw mean S height |
+|---|---|---|---|---|---|
+| 0.55 | 4 | c7–9: 0.113, 0.062, 0.077 | **9** | 0.084 | 0.0109 |
+| 0.55 | 5 | c8–11: 0.077, 0.049, 0.054, 0.055 | **11** | 0.0588 | 0.00615 |
+| 0.55 | 6 | c9–13: 0.056, 0.034, 0.037, 0.038, 0.034 | **13** | 0.0398 | 0.00342 |
+| 0.53 | 4 | c7–9: 0.115, 0.067, 0.081 | **9** | 0.0877 | 0.0193 |
+| 0.53 | 5 | c8–11: 0.081, 0.053, 0.059, 0.059 | **11** | 0.0630 | 0.01218 |
+| 0.53 | 6 | c9–13: 0.060, 0.038, 0.042, 0.042, 0.039 | **13** | 0.0442 | 0.0076 |
+
+- k = 3 decays gradually from c = 6–7 (2k+1 = 7, within ±1).
+
+**Scoring against the pre-registration.**
+- **(a) Transition at c = 2k+1 (±1): CONFIRMED** (k = 3..6, both θ).
+- **(b) As written** (h_{k+1}/h_k within ±0.04 of 1 − θ²): on *raw* heights the ratios are 0.564, 0.556 (0.55) and 0.631, 0.624 (0.53). That is a **MISS** by 0.09–0.14.
+  - The falsification clause "(b) closer to A₂ than to 1 − θ²" does **not** fire: the distances are 0.14 versus 0.31.
+
+**Normalized reading.** This is post hoc. I flagged the normalization issue in the session before seeing the data, but not in QUEUE.md, so it counts as post hoc.
+- κ-height ratios are **0.700, 0.677 at 0.55** (1 − θ² = 0.6975) and **0.718, 0.702 at 0.53** (0.719). At ½ the ratio is 0.745 (0.75); there s_c is constant, so raw = normalized.
+- The raw ratios match the separable prediction (1 − θ²)·A₂^{1.5} (plateaus shift 1.5 levels per k): 0.567 vs observed 0.56 (0.55), 0.637 vs 0.63 (0.53).
+- The separation jumps S_{k+1} likewise scale as ((1 − θ²)·A₂)^k raw: observed 0.65, 0.59, 0.61 against 0.607 (0.55), and 0.70, 0.64, 0.67 against 0.663 (0.53). Normalized, that is (1 − θ²)^k.
+
+**Empirical law (INFERENCE; VERIFIED at θ = ½, 0.53, 0.55 for k ≤ 10 / 6 / 6).**
+- Near T₁, for j separated from 1 at depth k and k+1 ≤ c ≤ 2k+1: S_c(j) ≈ g(c − k)·(1 − θ²)^k·s_c, with g independent of θ to ≈ 10%.
+- Beyond 2k+1 the path decays.
+- 1 − θ² is the modulus of the 2Z+1 loop (item 139, PROVED), and T₁ = θ·halved 2Z+1 (item 145). SPECULATION: each unit of separation depth costs one traversal of the 2Z+1 loop.
+- Consequence at ½: the depth-k near-T₁ contribution is ≲ (k − 1)·0.75^k·const, so it is bounded (items 161/164). Off ½ it is smaller still.
