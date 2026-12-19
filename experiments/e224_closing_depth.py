@@ -84,6 +84,9 @@ def main():
             cl = sum(1 for v in vals if A2[ti] + v[1] < 1) / len(vals)
             print(f"r={r} theta={t}: mean fT={mean:.6f} max fU={max(v[1] for v in vals):.6f}  certified-closing share={cl:.4f}", flush=True)
     # closing depth of each depth-RMAX coset vs s = v3(g0 + 1)
+    import json
+    dump = 'data/e224_dump_r%d_' % RMAX + '_'.join(str(t) for t in thetas) + '.json'  # always written
+    json.dump({f"{r},{g0}": [v[0] for v in vals] for (r, g0), vals in res.items()}, open(dump, 'w'))
     M = 3 ** (RMAX - 1)
     leaves = [g for g in range(M) if g % 3 == 2]
     for ti, t in enumerate(thetas):

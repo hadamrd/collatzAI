@@ -2315,3 +2315,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Roots on the minus half are spread, roughly a 2^{−s} law plus an atom at −1.
     - g = 2 is typical at θ = ½ and 0.6, and anomalous at θ = 0.3 (×1.48 per level, 98th percentile). Exact Syracuse-type overlaps carry 78–99% of the excess.
     - Two variables: (a+2,1^∞) overlaps persist on g = t − 1. **g² = t + 1 is NOT an overlap curve; the lead's guess was wrong.** (2,3) is a transversal crossing of 15 overlap curves, with 32 exact overlaps against 9 at (−2,3). Finite-pair factors look generic.
+- 2026-12-20, orders (12) item 3: ρ\* = η\* = 1.64179. The cheap-at-some-θ threshold (1/ρ)(1−1/ρ)^{ρ−1} = 1/3 is the same equation as the Lagarias–Weiss covering constant η\* in covering_note.md, row D.
