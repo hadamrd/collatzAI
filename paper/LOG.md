@@ -2218,3 +2218,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - My "an l-window suffices" claim was wrong.
   - Repaired to GC_G (multiscale prefix gate, cost via Ville), which reduces exactly to the dilation correlation bound **OD** (wall; it needs cancellation beyond Cauchy–Schwarz). For θ > ½, OD is the open L²-density problem.
   - B, C and D were notified and retargeted. Details in paper/gc_attack_A.md.
+- **Attack D result (2026-12-19): contour route, WALL.**
+  - The coordinator's sketch F ≤ Q_{k,n}(r)/P_r(A_k = l)² holds, but Q ≥ 3^{n−k}A₂^k is exponential. The t-integral is not concentrated (Q(t)/Q(0) levels off at 0.02–0.5).
+  - Fix D3: subtract the diagonal before tilting. Then GC on ρ ≥ 2 − C√(log k/k) ⇐ W_D, a polynomial bound on the irreducible collision IrrQ for r ≥ ½. At k = n, W_D implies Q_n(μ_r) ≤ poly, so at ½ it would be a polynomial bound on Pratiher's c_k.
+  - D4 (closed form; agent-PROVED, not independently re-checked): GC fails off Tao's window |ρ − 2| ≲ √(log k/k) below 2. This confirms A.
+  - Complex weights give no "complex Prop 1.17". The numerics show no decay in t.
+  - IrrQ is bounded numerically (≤ 0.47 at ½, ≤ 0.60 at 0.6, n ≤ 13). CONJ D5.
+  - **Wall W_D = polynomial off-diagonal transient of the pair operator 𝓛, the same as A's OD.** Positivity certificates cannot give it. Details in paper/gc_attack_D.md.
