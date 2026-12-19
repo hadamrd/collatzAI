@@ -1835,3 +1835,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The excess of the top off-diagonal rate over max(3p₁², 1) peaks at the crossing θ* = 0.4226 (0.052), with complex Prony roots in [0.40, 0.45].
   - Broke my own reading: a near-degenerate transient gives the same peak, and the three estimators disagree at θ = 0.42 (1.01 / 1.03 / 1.057). So repulsion vs transient is UNDECIDED, and the item-36 "likely FALSIFIED" was softened to "in doubt".
   - Everything stays ≪ A₂.
+- **Item 45: CAP.**
+  - The exact Collatz–Wielandt sub-solution on the loop's 9115-state SCC gives K_m(½, −½) ≥ c·1.920004^m at θ = 1/5, strictly above the self-loop rate 3p₁² = 1.92 (float Perron root 1.920007435).
+  - So path entropy is real, and the cycle bound is not the radius.
+  - On the way: plain power iteration failed (the 1.92 isolated loops are nearly degenerate with the root), and the ARPACK vector was inaccurate on small entries. Fixed by power-iterating inside the SCC.

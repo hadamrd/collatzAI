@@ -779,3 +779,14 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - The estimators disagree at θ = 0.42: Prony at m = 14 gives 1.057, D ratios give 1.03, and the restricted Perron root (item 42) gives about 1.01.
   - So the data cannot separate true level repulsion (ρ_off > max(3p₁², 1)) from a transient of a near-degenerate cluster (ρ_off = max). Hence the softened item-36 verdict.
 - Unaffected: all estimates are ≪ A₂, so the q = 2 conjecture is untouched.
+
+**Item 45: certified ρ_off(1/5) > 3p₁² (CAP, `experiments/e115_cw_cert.py`).**
+- **Claim.** At θ = 1/5, K_m(½, −½) ≥ c·λ^m with λ = 1.920004 > 3p₁² = 1.92. Through the feeding path (§11.4), R_m ≥ c′λ^m too.
+- **Proof chain:**
+  1. K_m = 𝓛^m 1 is the weighted count of admissible paths (PROVED; operator validated in e104).
+  2. M is 𝓛 restricted to the BFS set of 2·10⁵ exact states, with letters ≤ 8, |k| ≤ 24 and height ≤ 2²⁴. Dropping paths only lowers counts, so M^m 1 ≤ K_m entrywise.
+  3. Take h ≥ 0 integer (Perron vector of the loop's strongly connected component, 9115 states, scaled by 2²⁰⁰) with **M h ≥ λ h checked exactly** in integers. The weights 3p_b p_{b′} = 48·5^{−(b+b′)} are exact at θ = 1/5.
+  4. Then M^m 1 ≥ λ^m h/max h, and h(loop) > 0.
+- 0 violations. Float Perron root of the SCC: 1.920007435.
+- **Meaning.** The max-cycle bound (Lemma A) is **not** the spectral radius: path entropy raises the off-diagonal rate strictly above the single self-loop, by about 4e−6 relative at θ = 1/5. Any proof of ρ_off < A₂ must therefore control path entropy and cannot stop at cycle weights.
+- The margin to A₂ = 2 is large, but no upper bound on ρ_off is certified (GAP, item 46).
