@@ -66,3 +66,72 @@ Claim labels follow the project rules: PROVED, LEAN, VERIFIED, SOURCED, INFERENC
 - **Item 112 correction.** H_trunc is eventually false (INFERENCE): j = 366 has a stable excess of about +0.013 over Q₁, so it violates once m ≥ 365.
   - The proof-relevant hypothesis is H_δ: K_m(T_j) ≤ Q_{v₃(j)} + δ for all j, m. It gives sup s ≤ 0.688 + 2δ/3.
   - The data allow δ = 0.12 to m = 16 (sup s ≤ 0.77, CONJECTURE).
+
+## Consolidation of items 103–125 (item 126)
+
+### Spot checks run before writing (e157, seed 157, law14, m = 10)
+- Seven identities were checked at θ = ½, 0.6 and 0.3. The maximum error was ≤ 2.3e−7 at ½ and 0.6. At 0.3 it was ≤ 1.2e−5 absolute, which is ≤ 1e−7 relative since Q₁₀ ≈ 10²; this is the float32 floor.
+- **Negative control.** The ½ law was run with θ = 0.6 assumed. The θ-dependent identities 6 and 7 fail by 1.2 and 0.18. Identities 1–5 still pass, as expected: they are pure Fourier and group bookkeeping, true for any probability measure on Z/3^m.
+- **Consequence for the logic.** Collatz/IFS content enters this chain only through the overlap formula (6) and the shell identity (7). Every other identity is structure-free.
+
+### The chain, in order
+1. **Reformulation (PROVED, structure-free).**
+   - Under u = 3z+1, the residues Z/3^m form the cyclic group ⟨4⟩ ⊂ (Z/3^{m+1})^×, and T_j is the shift by j.
+   - K_m(T_j) = 3^m Σ_i ν(i)ν(i+j) is an autocorrelation. Q_v is its mean over the subgroup 3^vZ (item 110).
+   - Hence the ladder comparison "K_m(T_j) ≤ Q_{v₃(j)}" reads: "autocorrelation at j ≤ its mean over ⟨j⟩".
+2. **The all-j comparison is FALSE at ½ (VERIFIED, exact).**
+   - K₆(T₁₂₀) − Q₁ = +0.011148265381 in exact rationals (item 103).
+   - The failure window is θ ∈ [½, θ₂) with θ₂ ≈ 0.525 (items 113, 117).
+   - Conjecture U ⟺ the all-j comparison, so U is false too.
+3. **The truncated form H_trunc (j ≤ m+1) is finite-only.**
+   - It holds exactly for m ≤ 10 (item 104/108, integer arithmetic) and is VERIFIED exhaustively for m ≤ 16 (items 106, 111).
+   - It is eventually false (INFERENCE, item 112): j = 366 has a stable excess, so it violates at m ≥ 365.
+4. **The proof-relevant hypothesis is H_δ (CONJECTURE).** K_m(T_j) ≤ Q_{v₃(j)} + δ for all j and m.
+   - It gives sup s ≤ 0.688 + 2δ/3. This is PROVED; LEAN `wsum_add_const`.
+   - The data allow δ ≈ 0.12–0.15 (m ≤ 16).
+5. **First separation (PROVED, structure-free; LEAN `first_sep_le`).** 2K_{v+1}(T_j) = 3Q_v − Q_{v+1}.
+   - This gives ρ_v in closed form (item 105).
+6. **Clean regime (PROVED, item 109).** For m ≤ 2v+1, K = (3Q_v − Q_{v+1})/2 + C, where C is a low-digit/top-block correlation.
+   - Correction: clean-regime violations do exist for v ≥ 5.
+7. **Shell decomposition (PROVED, structure-free, items 118–123).**
+   - K_m(T_j) = (3Q_v − Q_{v+1})/2 + Σ_{c ≥ v+2} S_c(j), where S_c(j) = K_c(T_j) − K_{c−1}(T_j) depends only on j mod 3^c.
+   - Shells are orthogonal and level-independent.
+   - Each shell has zero-sum children, so the partial sums form a tree martingale.
+8. **Shell identity (PROVED, uses the IFS via the overlap formula; items 118, 120).**
+   - R_{c+1} − R_c = Σ_shell P·h_θ(φ), with ρ₀ = R₁.
+   - Shell spectra are angularly equidistributed at every θ (VERIFIED).
+   - The ½ transition is a shell-mass effect, with mass ∝ A₂^c (INFERENCE from the identity together with the data).
+9. **Fluctuations (VERIFIED, items 119, 121).**
+   - The shell spread is s_c ≈ C·3^{−c/2}, sub-Gaussian at fine scale.
+   - The heavy tails are the coarse angular profile (j with v₃ ≈ c−4).
+   - A uniform Chernoff bound fails: the max sibling log-mgf grows like 3^{c/2}.
+10. **Coarse profile (VERIFIED, items 122, 124, 125).**
+    - On the shell side, the coarse profile is stationary in a frame rotating by ×(−1/2) per level, at resolution ≤ 3^5 only. It FAILS at fine resolution (item 124).
+    - On the digit side (item 125), the conditional spectrum converges at ≈ ×0.82 per level to a v₃(k)-orbit-constant limit, and the deviation is transported by k ↦ 2k.
+    - Duality between the two (PROVED, Fourier): the coarse profile at resolution 3^d is equivalent to the S_c(j) with v₃(j) ≥ c−d.
+
+### Logic map
+| claim | status | item |
+|---|---|---|
+| autocorrelation form; Q_v = subgroup mean | PROVED (any measure) | 110 |
+| first separation 2K_{v+1} = 3Q_v − Q_{v+1} | PROVED (any measure), LEAN | 105, 107 |
+| shell decomposition, level-independence, zero-sum children | PROVED (any measure) | 118–123 |
+| overlap formula R_n = Σ w_j K_{n−1}(T_j) | PROVED (IFS), LEAN arithmetic | earlier; 120 form |
+| shell identity R_{c+1} − R_c = Σ P h_θ | PROVED (from overlap formula + Fourier) | 118, 120 |
+| H_δ ⇒ sup s ≤ 0.688 + 2δ/3 | PROVED, LEAN `wsum_add_const` | 112, 115 |
+| all-j ladder comparison at ½ | FALSE (exact counterexample) | 103 |
+| H_trunc for m ≤ 10 / m ≤ 16 | VERIFIED exact / VERIFIED float exhaustive | 104, 106, 111 |
+| H_trunc for all m | likely FALSE (INFERENCE, j = 366) | 112 |
+| H_δ with δ ≈ 0.12–0.15 | CONJECTURE (data m ≤ 16) | 112 |
+| shell angular equidistribution | VERIFIED (all θ tested) | 120 |
+| coarse rotating profile (×(−1/2), d ≤ 5) | VERIFIED; derivation GAP | 122, 124 |
+| digit-side convergence ≈ 0.82/level, k ↦ 2k transport | VERIFIED (θ = ½, 0.6; L = 3); operator GAP | 125 |
+| uniform Chernoff over siblings | FALSE (log-mgf ~ 3^{c/2}) | 121 |
+| **sup s_k < ∞; s_k → σ** | **OPEN** | — |
+
+### Where the gap is (INFERENCE)
+- Bounding sup s by H_δ needs control of Σ_{c ≥ v+2} S_c(j) that is uniform in j.
+- The fine part is sub-Gaussian, ~3^{−c/2} per shell, and summable.
+- The coarse part is a stationary profile of fixed size (~10–15% non-uniformity per shell, ∝ shell mass), so by itself it does not give a uniform δ.
+- What is missing is a derivation of that coarse profile from the IFS: item 127, the digit-side transfer operator. With it, the profile's contribution becomes a computable constant rather than a data fit.
+- None of this is a proof of anything about Collatz, or of Pratiher's Conj 5.7.
