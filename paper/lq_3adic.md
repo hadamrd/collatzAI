@@ -2221,3 +2221,28 @@ Findings (VERIFIED):
 - With the true T₁ sector the residual is 0.001–0.007, growing with v. INFERENCE: the residual is s ≥ 2 towers plus the model's approximations.
 
 **Pre-registered falsification of 144** ("the θ = 0.6 d = 3 peak still missed by > 0.01 after adding T₂"): **fired**. T₂ does not fix it. The correct fix is the other T₁ predecessors (item 145).
+
+#### Item 142 (rescoped) — which resolutions carry the clean-regime excess? Simultaneous alignment at every d (e168)
+
+**Rescoping (stated honestly).** The queued version wanted model operators at d up to 5, i.e. dense matrices of size 19683², ≈ 3 GB. Item 140 had also shown the model is inaccurate at d ≥ 3. So I first asked the decision-relevant question: at the worst j, which resolutions d = c − v carry the excess K_m(T_j) − Q_v = (Q_v − Q_{v+1})/2 + Σ_{c=v+2}^{m} S_c(j)? The model-based bound is re-queued as item 146.
+
+**VERIFIED (law14; the identity holds to ≤ 9e−8).** Worst-j shell contributions S by resolution d:
+
+| θ | (v, m) | worst excess | j | d2 | d3 | d4 | d5 | d6 | d7 |
+|---|---|---|---|---|---|---|---|---|---|
+| ½ | (5,11) | +0.0035 | 107406 | 0.032 | 0.056 | 0.066 | 0.047 | 0.036 | |
+| ½ | (6,13) | +0.0264 | 901773 | 0.025 | 0.053 | 0.066 | 0.048 | 0.038 | 0.029 |
+| ½ | (7,14) | +0.0096 | 1038825 | 0.018 | 0.046 | 0.063 | 0.047 | 0.039 | 0.030 |
+| ½ | (4,9) | −0.0355 | | 0.039 | 0.055 | 0.062 | 0.042 | | |
+| ½ | (3,7) | −0.0943 | | 0.041 | 0.046 | 0.051 | | | |
+| 0.52 | (5,11)–(7,14) | −0.018 to −0.028 (no violation) | | | | | | | |
+
+- **Simultaneous maxima (all 8 cases, both θ).** The worst j attains the *all-j maximum of S_c at every resolution d at once*. The coarse profiles at all resolutions peak along one nested 3-adic direction j′; the profiles are related by the ×2 transport (items 122, 127). The same j = 1038825 is worst at (7,14) for both θ.
+- **Per-d maxima.** For d ≥ 4 they are ≈ stationary in v at ½: d4 0.061–0.066, d5 0.042–0.048, d6 0.036–0.039, d7 0.029–0.030. For d = 2, 3 they decay with v (d2: 0.041 → 0.018), consistent with the shell-c profile rates at fixed d (0.78 at d = 2, ≈ 0.92 at d = 3; item 129).
+- **Peak at d = 4.** Beyond it the maxima fall ≈ ×0.73–0.80 per unit of d.
+- **Violation mechanism.** A violation occurs when Σ_d max_d S exceeds the base (Q_{v+1} − Q_v)/2 ≈ 0.233 (½). At ½ the margin is ≤ +0.026. At 0.52 the base is smaller (0.141–0.158) and so are the shells (Σ ≈ 0.11–0.13), so there is no violation at these (v, m).
+
+**Inferences.**
+- INFERENCE: the clean-regime excess is a *coherent sum over resolutions*, dominated by d ≈ 3–6, which is beyond the d = 2 range where the closed model is accurate.
+- INFERENCE (extrapolation): with per-d maxima ≈ 0.06·0.78^{d−4} for d ≥ 4, the clean-regime sum at ½ is about 0.24 + 0.11 ≈ 0.35. That gives a sup excess ≈ +0.1 over Q_v at large v, consistent with the δ ≈ 0.12–0.15 allowed by data (item 112).
+- SPECULATION: each fixed-d term eventually decays, at max(|ĝ_d|, ω₁) per level with |ĝ_d| → 1 as d grows. The undecayed terms are those with d ≳ log₉ v, so the sup excess might shrink slowly, like a small power of v. Untested; it would need v ≫ 10.
