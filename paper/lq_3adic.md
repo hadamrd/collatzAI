@@ -2734,3 +2734,15 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - Beyond 2k+1 the path decays.
 - 1 − θ² is the modulus of the 2Z+1 loop (item 139, PROVED), and T₁ = θ·halved 2Z+1 (item 145). SPECULATION: each unit of separation depth costs one traversal of the 2Z+1 loop.
 - Consequence at ½: the depth-k near-T₁ contribution is ≲ (k − 1)·0.75^k·const, so it is bounded (items 161/164). Off ½ it is smaller still.
+
+#### Item 166 — pre-registered separable near-T₁ law at θ = 0.52: CONFIRMED on all three counts (e178, law16_0.52, c ≤ 14)
+
+| prediction (fixed in QUEUE before the run) | band | observed | verdict |
+|---|---|---|---|
+| normalized κ-height ratio h_{k+1}/h_k (k = 4→5→6) | [0.70, 0.76] (1 − θ² = 0.7296) | 0.725, 0.714 (heights 0.0893, 0.0648, 0.0462) | pass |
+| raw height ratio | [0.64, 0.70] ((1−θ²)·A₂^{1.5} = 0.673) | 0.666, 0.662 | pass |
+| plateau ends at 2k+1 | c = 9, 11, 13 | κ drops after c = 9 (0.083 → 0.043), 11 (0.061 → 0.034), 13 (0.041 → 0.027) | pass |
+
+- **CONFIRMED.** The separable law S_c ≈ g(c − k)·(1 − θ²)^k·s_c, for k+1 ≤ c ≤ 2k+1, now has one out-of-sample pre-registered confirmation (θ = 0.52) on top of the post-hoc fit at ½, 0.53 and 0.55 (item 165).
+- g is θ-independent to ≈ 5%. The normalized profile for k = 5 at θ = 0.52, 0.53, 0.55 is (0.102, 0.034, 0.082, 0.055, 0.061, 0.061), (0.102, 0.033, 0.081, 0.053, 0.059, 0.059), (0.101, 0.031, 0.077, 0.049, 0.054, 0.055).
+- Status: empirical law (VERIFIED on data, INFERENCE as a law). Its explanation is item 167.

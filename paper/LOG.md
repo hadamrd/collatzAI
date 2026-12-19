@@ -2078,3 +2078,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 162 (e179).** H_Ψ,trunc: Ψ converged to 0.2995 (J=m+1) and 0.338 (J=3m) to m=17, max 0.493 at J=10m; not falsified. Conditional sup s ≲ 0.86. The δ=0 form at J=10m is nearly violated (m=14, j=131, +0.0045).
 - **Item 163.** The pre-registered near-T₁ law at θ=0.53 is CONFIRMED on all 3 counts (ratio 0.919 vs A₂ 0.922, κ 0.03, leader 0.676). κ(θ) is smooth: 0.035 → 0.015 over ½ → 0.6.
 - **Item 165 (e178).** Off ½ the near-T₁ plateau ends at 2k+1 (CONFIRMED). Height law (b) as written MISSES on raw heights. After s_c-normalization, heights scale as (1−θ²)^k at ½, 0.53 and 0.55 (post hoc): separable law S_c ≈ g(c−k)(1−θ²)^k s_c. Items 166 (pre-registered at 0.52) and 167 (structural cross-correlation proof) queued.
+- **Item 166.** The pre-registered separable near-T₁ law at θ=0.52 is CONFIRMED 3/3: S_c ≈ g(c−k)(1−θ²)^k s_c for k+1≤c≤2k+1, with g θ-independent to ≈5%.
