@@ -686,10 +686,34 @@ g = 5 at θ = 0.3 (relation 25x + 8) gives κ_14 = 0.0006, decaying at ≈ 0.6�
 e108 with the extra output gives the same at the 2Z+1 state: K_m/K_{m−1} = 2.4300 / 1.9201 / 1.4717 at θ = 0.1 / 0.2 / 0.3, which is exactly 3p₁².
 
 **Reading:**
-- (i) The whole L² excess is the single self-loop mode of Lemma A. No path-entropy enhancement is visible.
+- (i) For θ ≤ 0.2 the whole L² excess is the single self-loop mode of Lemma A: the residual D_m = R_m − 3p₁²R_{m−1} is at float32 noise level. **Item 36 qualifies this near the crossing (below).**
 - (ii) The earlier fit "1 − 1.1θ²" (§11.3) is pre-asymptotic: Q_m/Q_{m−1} still exceeds A₂ by R_m/Q_{m−1} (0.2–1.7%). The asymptotic κ ratio should be exactly 3p₁²/A₂ = 1 − θ².
 - (iii) **Sharp conjecture (INFERENCE):** R_m ≍ max(3p₁², 1)^m for θ < ½.
   - Then, for θ < 1 − 1/√3 ≈ 0.4226, Q_m/A₂^m converges, since R_m/A₂^m ~ (1 − θ²)^m is summable.
   - For θ ∈ [0.4226, ½), R_m is bounded while A₂ > 1, so the same conclusion holds.
   - Either way **dim₂ μ_θ = log₃((1+θ)/(1−θ))** for θ < ½, with Q_m ~ C A₂^m (no polynomial correction).
 - **GAP:** prove that the spectral radius of 𝓛 on the feed-closure of {y_{aa′}} equals the max self-loop weight, i.e. that path entropy never beats 3p₁². The max row sum 3(1+θ²)/(1+θ)² > A₂ shows that crude L^∞ bounds fail.
+
+**Item 36: falsification near the crossing θ = 1 − 1/√3 (VERIFIED numerics, N = 14–16; reading INFERENCE).**
+New laws: θ = 0.35 and 0.45 at N = 14, θ = 0.42 at N = 16. Two columns are tracked:
+- R ratio = R_m/R_{m−1};
+- D ratio = D_m/D_{m−1}, where D_m = R_m − r₁R_{m−1} and r₁ = max(3p₁², 1). Under R_m ≈ (a + bm)r^m, the D ratio estimates r directly.
+
+| θ | r₁ | R ratio (last) | D ratio (last levels) |
+|---|---|---|---|
+| 0.3 | 1.47 | 1.4716 ↓ | 1.40–1.45 |
+| 0.35 | 1.2675 | 1.2741 ↓ | 1.17–1.21 |
+| 0.42 (N = 16) | 1.0092 | 1.0616, 1.0601 ↓ (0.0016/step) | **1.024–1.031, stable** |
+| 0.45 | 1.0 | 1.0209 ↓ | 0.94–0.96 (R → const) |
+
+- Pre-registered criterion: a plateau above 1.02 at θ = 0.42 would force revision.
+  - The R ratio has not plateaued, but it is still falling *from above*. A positive combination of pure exponentials cannot do that, so there is a polynomial factor.
+  - The D ratio, which is the rate estimate under that polynomial form, is stable at ≈ 1.03 > 1.0092.
+  - **Verdict: the refinement "R_m ≍ max(3p₁², 1)^m" is likely FALSIFIED near the crossing.**
+  - At θ = 0.45 the subleading decay 0.95 also exceeds 3p₁² = 0.9075.
+- **Reading (INFERENCE).**
+  - The 2Z+1 loop is not isolated. e109 found the generic states 7Z+1, 5Z+1, 4Z+3, … growing at the same rate as the loop, which suggests they share one strongly connected off-diagonal component.
+  - The true rate is that component's spectral radius ρ_off(θ) ≥ 3p₁² (by Lemma A's loop). It equals 3p₁² to 4 digits for θ ≤ 0.2, then 3p₁² + 0.0016 at 0.3, + 0.007 at 0.35, and ≈ +0.02 at 0.42.
+  - That pattern fits level repulsion between the loop (3p₁²) and the generic "1" mode, which become degenerate at θ = 0.4226.
+- **What survives.** The q = 2 conjecture, and the sharp formula dim₂ = log₃((1+θ)/(1−θ)) for θ < ½, need only ρ_off(θ) < A₂. The margin is large (≈ 1.03 vs 1.2254 at θ = 0.42), so the formula is **not** falsified.
+- The correct target statement is: **ρ_off(θ) < A₂ for θ < ½**, where ρ_off is the spectral radius of 𝓛 on the feed-closure of {y_{aa′}}.

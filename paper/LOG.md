@@ -1803,3 +1803,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Sharp conjecture (INFERENCE): R_m ≍ max(3p₁², 1)^m, which gives dim₂ μ_θ = log₃((1+θ)/(1−θ)) for θ < ½. That matches the rigorous upper bound 0.77124 at θ = 0.4 (formula 0.7712).
   - GAP: the spectral bound on the feed-closure.
   - Items 36–40 queued.
+- **Item 36.** New laws at θ = 0.35, 0.45 (N = 14) and θ = 0.42 (N = 16).
+  - The R ratio falls toward 3p₁² at θ = 0.35 (1.2741).
+  - At θ = 0.42 the D-ratio rate is stable at ≈ 1.03 > 3p₁² = 1.0092, so the refinement R_m ≍ max(3p₁², 1)^m is likely FALSIFIED near the crossing θ = 0.4226.
+  - Reading (INFERENCE): one strongly connected off-diagonal component, whose radius ρ_off ≥ 3p₁² is raised by level repulsion with the "1" mode.
+  - The dim₂ formula log₃((1+θ)/(1−θ)) survives, since it needs only ρ_off < A₂ (margin 1.03 vs 1.225).
+  - Items 41 (BFS connectivity) and 42 (direct ρ_off) queued.
