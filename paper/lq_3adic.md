@@ -3232,3 +3232,24 @@ The prediction was E(8)/E(7) = 0.798 ± 0.04.
 **Reading (INFERENCE).** The common per-digit factor of both neighbourhoods is the share of the (1,1) self-loop in the total collision weight: 3p₁²/A₂ = p₁²/Σ_a p_a².
 - That is the near-T₁ chain step (2,1)·(1,1)^{k−1} of item 173. For geometric weights it equals 1 − θ².
 - It is not yet excluded that the factor is instead the *heaviest* loop's share, max_b p_b²/Σp², since here p₁ is the largest weight. Item 189 separates the two.
+
+#### Item 188 — θ = 0.4 envelope on law17: the sup over c is finite (peaks at c = 2d+2); E(8)/E(7) ≥ 0.830 (censored) vs 1 − θ² = 0.84 (e90 law17_0.4, e186)
+
+**Run.** law17_0.4 was generated with e90 (peak 892 MB) and run through e186 (peak 1.39 GB). law17 reproduces law16 at c = 16 to all printed digits (A(16,6) = 0.09459140).
+
+**Data (VERIFIED).**
+
+| d | c = 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|
+| 6 | 0.0966 | **0.0980** | 0.0971 | 0.0946 | 0.0910 |
+| 7 | 0.0739 | 0.0790 | 0.0812 | **0.0815** | 0.0800 |
+| 8 | — | — | 0.0632 | 0.0665 | **0.0676** (range edge) |
+| 9 | — | — | — | — | 0.0539 (boundary only) |
+
+**Pre-registered** (QUEUE.md, commit 24db5a9, after generating the law and before running e186).
+- **(a) A(c,7) peaks at c ≤ 16: NOT falsified.** A(17,7) < A(16,7), so E(7) = 0.0815 at c = 16 = 2d+2.
+- **(b) is censored.** E(8)'s argmax is c = 17, so E(8)/E(7) ≥ **0.830**, within 0.01 of 0.84. The value E(7)/E(6) = 0.831 is consistent with it.
+
+**Reading (INFERENCE).**
+- For θ < ½ (A₂ > 1) the sup over c sits at a fixed offset c ≈ 2d+2 (d = 6, 7). So sup_c A(c,d) is finite at each d. This is not a growth with c.
+- The per-digit rate is consistent with 1 − θ² from below (0.831, ≥ 0.830). At θ ≥ ½ the approach was from above.
