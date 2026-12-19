@@ -2029,3 +2029,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 114: H_δ not falsified.** Per-class excess has onset m₀ ≈ v+7 and a v-independent age profile (INFERENCE: stationarity, so sup δ ≈ 0.12–0.15 and sup R ≤ 0.79, CONJECTURE).
   - CORRECTION: clean-regime violations exist for v ≥ 5 (item 109's no-violation claim was a small-m artefact).
   - Item 116 queued.
+- **Item 115: LEAN OK.** `wsum_add_const` (no axioms) formalizes H_δ ⟹ R_n ≤ 0.688 + 2δ/3.

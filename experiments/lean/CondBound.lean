@@ -72,6 +72,26 @@ example : wsum 3 (fun _ => 1) (fun j => j % 3) = 3 ∧
     wsum 3 (fun _ => 1) (fun j => if j < 2 then j % 3 else 0) + 2 * wsum 3 (fun _ => 1) (fun j => if j < 2 then 0 else 1) = 3 := by
   decide
 
+/-- Item 115 (H_δ, uniform additive slack, no truncation): K_j ≤ B_j + δ for all j
+    ⟹ Σ w K ≤ Σ w B + δ·Σ w.  With w_j = 4^{-j} (scaled) this is R_n ≤ 0.688 + (2/3)δ at θ = ½. -/
+theorem wsum_add_const (w K B : Nat → Nat) (δ : Nat) (h : ∀ j, K j ≤ B j + δ) :
+    ∀ n, wsum n w K ≤ wsum n w B + δ * wsum n w (fun _ => 1) := by
+  intro n
+  induction n with
+  | zero => exact Nat.le_refl _
+  | succ n ih =>
+    show wsum n w K + w n * K n ≤ (wsum n w B + w n * B n) + δ * (wsum n w (fun _ => 1) + w n * 1)
+    have step : w n * K n ≤ w n * B n + δ * (w n * 1) := by
+      rw [Nat.mul_one, Nat.mul_comm δ, ← Nat.mul_add]
+      exact Nat.mul_le_mul_left _ (h n)
+    rw [Nat.mul_add, Nat.add_add_add_comm]
+    exact Nat.add_le_add ih step
+
+/-- Scaled weight sum: 3·Σ_{j=1}^{J} 4^{J−j} = 4^J − 1, so 2·Σ_j 4^{−j} ≤ 2/3 (the δ coefficient). -/
+def onesW (J : Nat) : Nat := wsum J (fun i => 4 ^ (J - (i + 1))) (fun _ => 1)
+example : 3 * onesW 1 + 1 = 4 ^ 1 ∧ 3 * onesW 4 + 1 = 4 ^ 4 ∧ 3 * onesW 8 + 1 = 4 ^ 8 := by decide
+
 #print axioms wsum_mono
+#print axioms wsum_add_const
 #print axioms trunc_bound
 #print axioms tail_check

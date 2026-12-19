@@ -1680,3 +1680,9 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - Then sup_{v,m} δ_v(m) = sup_k f(k). Within each class the increments shrink (v₁: 0.0070, 0.0059, 0.0040, 0.0031; v₂: 0.0062, 0.0051), which suggests sup f ≈ 0.12–0.15. So **H_δ with δ ≈ 0.15 is consistent, giving sup R ≤ 0.79 (CONJECTURE)**.
   - Falsification of H_δ would need f(k) to keep growing (decrements not shrinking) or the onset depth to shrink with v. Neither is seen to m = 16.
 - **Correction to item 109.** Its claim "no violation in the clean regime m ≤ 2v+1" rested on the m ≤ 10 scan. With onset at m₀ ≈ v+7, violations enter the clean regime once v+7 ≲ 2v+1, i.e. v ≳ 6. They occur at (v, m) = (5, 11), (6, 13), (7, 14), (7, 15), (8, 16), all with m ≤ 2v+1. The decomposition K = (3Q_v − Q_{v+1})/2 + C stands; C can exceed (Q_{v+1} − Q_v)/2 there.
+
+**Item 115: LEAN, the H_δ implication (`experiments/lean/CondBound.lean`).**
+- `wsum_add_const`: if K_j ≤ B_j + δ for every j, then Σ w K ≤ Σ w B + δ·Σ w. It depends on **no axioms**.
+- `onesW`: 3·Σ_{j=1}^{J} 4^{J−j} + 1 = 4^J, decided for J = 1, 4, 8. So the δ coefficient at θ = ½ is 2·Σ_j 4^{−j} = 2/3.
+- Translation: B_j = Q_{v₃(j)}, w_j = 4^{−j} (scaled), K_j = K_{n−1}(T_j) for all j ≥ 1. With item 92's weight sum this gives H_δ ⟹ R_n ≤ 0.688 + 2δ/3 for every n.
+- `trunc_bound`/`tail_check` (item 107) are kept for the finite-range H_trunc statements, but H_δ is now the conjectural hypothesis (item 112).
