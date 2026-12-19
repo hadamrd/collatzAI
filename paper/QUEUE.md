@@ -10,6 +10,19 @@
 
 **How to work the queue:** take the first unchecked item. If it is blocked (waiting on an agent), take the next one.
 
+**Loop guardrails (added 2026-12-19 after a runaway side-branch loop, items 175–194):**
+- **Scope.** Every item must name the ROADMAP node it serves, e.g. `[(MIN) §5 step 3]`. Items serving only the side branch (s_k/σ, L², (H)) are BLOCKED until the user approves them.
+- **Budget.** Unattended runs stop after **10 items** since the last user message. The counter line below must be updated after each item. At the limit, do nothing except report.
+- **No self-feeding.** New items may be appended only:
+  - at a designated checkpoint item;
+  - at most 5 per checkpoint;
+  - each serving (MIN) / KL-conj / G directly.
+- **Depth limit.** At most 2 follow-up items on the same sub-question before a consolidation that re-checks relevance against ROADMAP.
+- **Scope flag = stop.** If a result suggests the line no longer serves the target, write the flag in LOG.md and stop the loop. Do not just note it and continue.
+- **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
+
+**Unattended items done since the last user message: 0 / 10** *(reset 2026-12-19 by the user's request for a new grind).*
+
 ## A. Finish what is in flight
 
 1. [x] **R4 ledger → interval.** RESULT: Tao as written closes only at θ = ½ (the §6 collision deficit is 3^{n(1−h₂)}). The rest needs only θ > θ_dyn. Repairs (R-a) exponential Fourier decay, which looks real only for θ ≳ 0.8 (e92), and (R-b) L² flattening. See ac_tao_route.md. Use the Tao §6–7 constant-ledger agent.
@@ -323,3 +336,27 @@
 196. [ ] *(BLOCKED: side-branch item held until the user decides on the redirect to (MIN), asked 2026-12-19.)* **The ±1/4 translation.** Why is z ↦ z ± 1/4 the persistently correlated unit translation? Candidate: the relation to T_{−1}(z) = z/4 − 1/4, or to the a = 2 branch (2^{−2} = 1/4).
    - Test, falsification first: run the same argmax on the e187 weight laws. If the persistent direction is ±1/4 for weights a (p₁ dominant), and for weights b (p₂ dominant) as well, the direction is arithmetic, not weight-driven.
    - Pre-registered: the direction is ±1/4 for every weight family. Falsified if any family's argmax for d ≥ 11 is not ≡ ±1/4 (mod 3^{d−2}).
+
+## Night 2 (from 2026-12-19): back on the (MIN) path. ROADMAP §5; (MIN) ⇔ Tao's law ν_q ≥ c·Haar (syracuse_tilt §19)
+
+197. [ ] `[(MIN) I22 / §19]` **The affine constant is not special (theory, falsification by proof).** I22 planned a test "×2^a without the −1". Claim to try to prove or break: for X = 2^{−a}(3X′ + c) with c ∈ Z₃^×, the map X ↦ X/c conjugates the law to the c = 1 (Collatz) law. If so, every unit c gives an isomorphic model, so that test is vacuous and only non-unit c (3 | c) changes the model.
+   - Write the proof (PROVED or a counterexample).
+   - Check it numerically: generate law12 with c = 5 (small Python, exact recursion) and compare it with law12_0.5 pushed by x ↦ x/5. Expect equality to float precision.
+   - LEAN the integer core: (2^a y − c)/3 scaled by c^{−1} mod 3^n.
+198. [ ] `[(MIN) §5 step 3, Exp 32]` **Exact lift imbalance along thin chains (replaces the inconclusive Exp 32 evaluator).** D_n is the normalized density of law17_0.5 (n ≤ 16; mean of lifts = parent, exactly). Define η_n(x) = 1 − min_k D_{n+1}(x + k3^n)/D_n(x).
+   - Compute it along the reductions of the level-16 argmin, and along each level-n argmin, for n = 8..16.
+   - Pre-registered: n·η_n stays in [0.8, 2.0] for n = 10..15, i.e. η ≈ c/n, non-summable, consistent with Exp 32's 1.3/n. Falsified if n·η_n trends monotonically outside the band; if η decays faster (summable), that points to a positive infimum.
+   - Compute is capped (law17 ≈ 1.4 GB peak in e186; this needs only the marginals).
+199. [ ] `[(MIN) I24(b), phase threshold]` **Is Collatz strictly inside the thick phase?** Exp 70 found exponential decay of the least atom at θ ≤ 0.35, a tie at 0.40, and polynomial decay at ≥ 0.45 (n ≤ 13).
+   - Refine with the existing law14 files at θ = 0.40, 0.42, 0.44, 0.45, 0.48. For each, fit log min D_n against n (exponential) and against log n (polynomial) over n = 9..14, and compare residuals.
+   - Pre-registered: the switch θ_min is in [0.38, 0.45], strictly below ½. Falsified if the exponential fit wins at any θ ≥ 0.45.
+   - INFERENCE at best (n ≤ 14). State the window-sensitivity explicitly: refit over n = 7..14 as well.
+200. [ ] `[(MIN) I22(i), per-generation inequality]` **Make the "worst digit removes < 1 − κ of the cheap mass" statement precise, then test it.**
+   - Theory first: write the definition in one paragraph in ideas.md I22 and commit it *before* any code.
+   - If it cannot be made precise, record why and stop the item without compute.
+   - Otherwise compute κ_n exactly for n ≤ 12 at θ = ½. Pre-registered: κ_n ≥ 0.05 with no downward trend over n = 9..12. Falsified if κ_n decreases monotonically there.
+201. [ ] `[(MIN) §19 minimum principle]` **LEAN: the finite core of "positivity is free".**
+   - On residues mod 3^n with Nat-valued f and positive integer weights: if f(x) ≥ Σ_a w_a·f(child_a x) and f(x₀) = 0, then f vanishes on every child of x₀, and by iteration on every descendant at depth ≤ n.
+   - Also the integer identity child_a(2x) = child_{a+1}(x).
+   - Core Lean, ≤ 4 GB; check the axioms.
+202. [ ] `[(MIN) checkpoint]` **Consolidate items 197–201 into ROADMAP §5 'Progress' and re-check relevance.** Append at most 5 new items, and only if each serves (MIN) directly. Otherwise write "queue exhausted, awaiting user" in LOG.md and stop.
