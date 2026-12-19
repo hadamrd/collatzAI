@@ -1781,3 +1781,16 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - (a) The coarse part is a stationary, finite-dimensional profile, so the class-v excess from shells v+2..v+d₀ is a fixed finite computation in the limit. The current data suggest it stays below the first-separation slack R_{v+1}/2 plus δ.
   - (b) The fine part is a sub-Gaussian tree martingale with summable scale 3^{−c/2}. Its path maximum is bounded via Chernoff with mean-type (not max-type) mgf.
   - Both need proofs about μ_θ in multiplicative coordinates (GAP).
+
+**Item 122: the coarse angular profile of the shells is stationary in a frame rotating by ×2 per level, g_c(r) ≈ g_{c−1}(−r/2) (VERIFIED, `experiments/e154_coarse_profile.py`, law14, m = 14).**
+- Let g_c^{(d)} be shell c's spectral mass pushed to the units r mod 3^d and normalized.
+  - **The distance to uniform converges to a nonzero value.** At ½: TV(g_c, uniform) is 0.123 at d = 4 (c = 11..14: 0.1239, 0.1227, 0.1230, 0.1230) and 0.153 at d = 5. At 0.6 it is 0.090 (d = 4), still slowly decreasing.
+  - **The plain shell-to-shell distance stays large:** TV(g_c, g_{c−1}) = 0.110, 0.100, 0.093, 0.085 (d = 4, ½), shrinking only about ×0.92 per shell.
+  - **With the best unit rotation applied it is small:** min_a TV(g_c, g_{c−1}(a·)) = 0.042, 0.035, 0.030, 0.026, 0.022, 0.021, 0.019 (c = 8..14, d = 4).
+  - The best a is the same at every c: **a = 40 mod 81** (d = 4) and **a = 121 mod 243** (d = 5, from c = 10). Both satisfy 2a ≡ −1 (mod 3^d), so a = −1/2.
+  - With the reflection symmetry r ↔ −r (real law), g_c(r) ≈ g_{c−1}(r/2): consecutive shells' coarse spectra are related by multiplying the frequency by 2.
+- **Reading.**
+  - INFERENCE: the limit profile g_∞^{(d)} exists in the rotating frame, with the residual distance shrinking about ×0.92 per level. The 12–15% non-uniformity at resolution 3^4–3^5 (item 121's heavy tails) is a fixed profile rotated by ×2 each level.
+  - SPECULATION: the ×2 rotation is the spectral trace of the IFS step X = 2^{−a}(3X′+1), a multiplication by powers of 2, under which one level of depth corresponds to one factor of 2 in frequency. Compare the operator-level halving identity K(χ) = θK(χ∘h) of items 59/69. Deriving it exactly is item 124.
+- **Consequence for H_δ.** In the rotating frame the class-v excess at depth d is a Fourier coefficient of a fixed profile, ĝ_∞^{(d)} at a frequency multiplied by (−2)^{±c}.
+  - A j that stays aligned over many shells must hit peaks of ĝ_∞ along the orbit j′·(−2)^c in (Z/3^d)^×. Since −2 has large multiplicative order mod 3^d (2·3^{d−1}), such alignment is only partial. That is a concrete mechanism for the bounded path maximum (CONJECTURE).
