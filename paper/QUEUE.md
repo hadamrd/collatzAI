@@ -22,7 +22,7 @@
 - **Scope flag = redirect, never idle.** If a result suggests the line no longer serves the target, log the flag and move to the next (MIN)/KL/G item. If none exists, write a checkpoint that derives new (MIN) items from ROADMAP §5.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 0 / 10** *(reset at checkpoint 212)* *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 1 / 10** *(reset at checkpoint 212)* *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 
@@ -398,7 +398,7 @@
 
 ## Night 3b (from checkpoint 212): thin-parent doubling
 
-213. [ ] `[(MIN) doubling, PROOF]` **Thin-parent reduction theorem.**
+213. [x] RESULT: PROVED (doubling_route §11) and VERIFIED at every k ≤ 8 and θ at ½ and 0.6 (asserts). The heavy branch has 5–18× slack. Best bound 0.616·m₈ at 0.6 (actual 0.831). DI♭ ⇒ polynomial floor. `[(MIN) doubling, PROOF]` **Thin-parent reduction theorem.**
    - Prove m_{2k} ≥ min(R♭_k(θ), θ·u(q))·m_k for every θ > 0, with u(q) = (q²+q⁴)/(1+q²+q⁴) from Corollary U.
    - Corollary: DI♭(q), meaning ∃θ, c with R♭_k(θ) ≥ c for all k, implies a polynomial floor, hence δ_q = 0.
    - VERIFY the bound against the actual m_{2k}/m_k at ½ and 0.6, and try to break it, e.g. at a parent where U is attained but C is small.

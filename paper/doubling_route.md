@@ -211,3 +211,11 @@ Probabilistic form (PROVED, as in (S1)): with Y uniform and a outer letters,
 - **So the spike, which is where R_k is attained, is harmless for (MIN).** Only thin parents matter: DI♭(q) ⇒ polynomial floor ⇒ δ_q = 0.
 - Status of DI♭ (data, k ≤ 8): flat at q = 0.6 (≈ 0.64); slow drift at ½ (critical); q = 0.55 and 0.7 are in item 215.
 - Nothing here proves (MIN). The open statement is now DI♭(q) for q ∈ (½, 1).
+
+**Item 213 verification (VERIFIED, `e199_thin_reduction.py`; law17 at ½, law16 at 0.6, k ≤ 8).**
+- m_{2k} ≥ min(R♭_k(θ), θu)·m_k holds at every k and every θ ∈ {0.5, 1, 1.5, 3, 1/u}, with assertions in the script.
+- The heavy-branch inequality min_{f_k(x̄)>θ} f_{2k} ≥ θ·u·m_k holds too, with a large slack of 5–18× for k ≥ 3. Heavy parents' lifts are far above the bound, because C ≈ 1 ≫ m_k.
+- Best bound over θ, against the actual ratio:
+  - q = ½, k = 8: 0.278 (θ = 1.5) against the actual m₁₆/m₈ = 0.572.
+  - q = 0.6, k = 8: 0.616 (θ = 3) against the actual 0.831.
+- Break attempt: the theorem is checked at every parent, including those where U(x) is minimal. No counterexample, as expected for a proved statement. The numerical check guards against an error in the translation from math to code.
