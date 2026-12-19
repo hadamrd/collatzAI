@@ -2022,3 +2022,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Items 111–113 queued.
 - **Items 104 + 108.** Exact integer law (no gcds; 7 s to level 10). H_trunc exactly certified for every m ≤ 10 (m = 10: worst +0.034194 at j = 9).
 - **Item 111.** Radix-9 split FFT to m = 16 (peak 1.49 GB). H_trunc exhaustively VERIFIED for m ≤ 16 at ½ and 0.52 (smallest violators 366 and 3036). All-j worst margins at ½ look saturating (v₀ −0.083, v₁ −0.117).
+- **Item 112.** Shells are level-independent, so S_m(j) = K_m(T_j) − K_{m−1}(T_j). Fixed-j tails converge geometrically for θ ∈ [0.48, 0.6].
+  - CORRECTION: H_trunc is eventually false (j = 366 at m ≥ 365, INFERENCE). Replaced by H_δ (all j, additive slack δ): sup R ≤ 0.688 + 2δ/3; data allow δ = 0.12.
+  - Items 114 (uniform-in-v excess) and 115 (LEAN H_δ) queued.

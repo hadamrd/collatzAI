@@ -1618,3 +1618,26 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - #violations: 634 and 1906 (×3.0), smallest j = 3036 at both m.
   - v₀ stays positive (+0.023); the worst is v₁ at −0.0126 (m = 16).
   - H_trunc VERIFIED to m ≤ 16 at 0.52 as well.
+
+**Item 112: fixed-j tails converge, which forces a correction. H_trunc is (INFERENCE) eventually FALSE; the right hypothesis is the uniform relaxation H_δ (`experiments/e150_fixed_j_tail.py`).**
+- **Shells are level-independent (PROVED).** Coarse-graining z mod 3^{m−1} is coarse-graining i mod 3^{m−1} in the log coordinate u = 4^i. So shells c ≤ m−1 of ν_m coincide with those of ν_{m−1}, and **S_m(j) = K_m(T_j) − K_{m−1}(T_j)**: the deep-shell sum is the m-increment.
+  - If the spectrum inside shell c were uniform over the units k′, the Ramanujan sum would make S_c(j) = 0 exactly for c ≥ v₃(j)+2. So a_c(j) := S_c(j)/(Q_c − Q_{c−1}) measures shell non-uniformity.
+- **Data (law17 at ½ and law16 at 0.52 to m = 16; law14 at 0.45, 0.48, 0.6 to m = 14).**
+
+  | θ | j = 1 tail | j = 1 increment ratio | j = 9 |
+  |---|---|---|---|
+  | ½ | S_m = +0.00150 … +0.00091 (m = 11..16) | 0.924 → 0.888, falling | K₁₆ ≈ 2.11174 ± 2e−4 vs Q₂ = 2.14286 (margin ≈ 0.031) |
+  | 0.52 | — | falling to 0.915 | K = 2.0213 ± 1e−4 |
+  | 0.48 | — | ≈ 0.90 | — |
+  | 0.6 | — | 0.54 | — |
+  | 0.45 | S_m ≈ 0.024 | 0.946 → 0.955, creeping up | — |
+
+  - At ½, j = 1: a 1/m tail would push the ratios up toward 1 (0.917 → 0.938), so the tail is not log-divergent. INFERENCE: it fits a Jordan-type (a+bm)·r^m with r ≈ 0.80 (item 74) and K_∞(T₁) ≈ 0.736 against Q₀ = 1.
+  - At ½, j = 2, 4, 12: |S_m| ≲ 2e−4 with alternating signs, so K_m is stable to the 4th digit.
+  - At 0.45 the j = 1 tail may not be summable (K(T₁) grows). That is allowed by the adapted bound, since Q grows at A₂ = 1.138.
+- **Correction (INFERENCE, logically important).** For fixed j the overlaps converge (θ ∈ [0.48, 0.6]). The all-j violator j = 366 has K_m(T_366) − Q₁ ≈ +0.013 stable for m = 8..16. So at m ≥ 365, j = 366 lies inside the range j ≤ m+1 and **violates H_trunc**.
+  - The same holds for any truncation J(m) → ∞, which a proof of sup_n R_n < ∞ needs. So H_trunc is only a finite-range statement (exhaustively VERIFIED m ≤ 16, exact m ≤ 10). It cannot be the hypothesis of the theorem.
+- **The right hypothesis: H_δ, a uniform relaxation with no truncation.** K_m(T_j) ≤ Q_{v₃(j)} + δ for all j ≥ 1 and all m.
+  - Then R_n = 2Σ_j 4^{−j}K_{n−1}(T_j) ≤ 2Σ_j 4^{−j}Q_{v₃(j)} + (2/3)δ = 0.688 + (2/3)δ, for every n. This is PROVED from the overlap formula; `wsum_mono` is the Lean core. No tail estimate is needed.
+  - The data are consistent with δ = 0.12: the exhaustive worst excess over all j at m ≤ 16 is 0.1174 (v₁, m = 16), and the per-v excesses look saturating (item 111). That would give sup R ≤ 0.77 (CONJECTURE).
+  - Falsification target (item 114): is the excess sup over all v also bounded? New v-classes start violating about one level later each (v₈ at m = 16), and each grows toward its own saturation value. If those values grow with v, H_δ fails for every δ.

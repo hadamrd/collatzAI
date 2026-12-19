@@ -63,3 +63,6 @@ Claim labels follow the project rules: PROVED, LEAN, VERIFIED, SOURCED, INFERENC
 - **Item 103 correction.** The all-j ladder comparison is FALSE at θ = ½: exact counterexample K₆(T₁₂₀) > Q₁, and about 0.4% of residues violate at m = 10.
   - The truncated form (j ≤ m+1) suffices for sup s ≤ 0.86 (PROVED) and is VERIFIED to m ≤ 17.
   - The smallest violator is j ≥ 120 at every m ≤ 10.
+- **Item 112 correction.** H_trunc is eventually false (INFERENCE): j = 366 has a stable excess of about +0.013 over Q₁, so it violates once m ≥ 365.
+  - The proof-relevant hypothesis is H_δ: K_m(T_j) ≤ Q_{v₃(j)} + δ for all j, m. It gives sup s ≤ 0.688 + 2δ/3.
+  - The data allow δ = 0.12 to m = 16 (sup s ≤ 0.77, CONJECTURE).
