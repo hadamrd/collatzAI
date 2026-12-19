@@ -1989,3 +1989,5 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 94.** The ladder comparison conjecture survives at θ = ½ (about 55 j, m ≤ 17, worst margin 0.020 at j = 9, m = 8) and at 0.52–0.6.
   - It FAILS at θ = 0.48 (K₈(T₉) > Q₂ by 0.027): a θ-sensitive quantitative inequality, not structural.
   - Items 95 (locate θ_c) and 96 (what a CAP route would need) queued; sigma_status.md has an addendum.
+- **Item 95.** The ladder comparison's failure threshold is θ_c ≈ 0.4902 (pre-registered (0.485, 0.495): pass). The binding level is m = 8, and the margin at ½ is 0.020.
+- **Item 96 (note).** A CAP route to sup s_n < ∞ needs a uniform-in-m decorrelation bound that finite-depth certificates cannot give (item 75). Within reach: finite-box certification plus the conditional theorem. Items 97 (exact finite box) and 98 (θ-uniform form) queued.

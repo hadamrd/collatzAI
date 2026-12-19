@@ -1374,3 +1374,22 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - Like D-positivity (item 90), it is a **quantitative inequality with a small margin, not a structural one**.
   - It is still useful as a target: at θ = ½ it would give sup s_n ≤ 0.688. But a proof must be quantitative and θ-sensitive near ½; no soft argument can work, since the inequality fails at 0.48.
 - **Possible repair (SPECULATION).** For θ < ½, Q_v grows like A₂^v, so a θ-uniform version should compare against a θ-adapted quantity. Not pursued.
+
+**Item 95: the ladder comparison (binding state T₉) fails below θ_c ≈ 0.490 (VERIFIED, law10 at five θ).**
+- min_{3 ≤ m ≤ 10}[Q₂ − K_m(T₉)] = −0.0272 (θ = 0.48), −0.0129 (0.485), **−0.0004 (0.49)**, **+0.0106 (0.495)**, +0.0202 (0.5). The minimum is always attained at m = 8.
+- Linear interpolation gives **θ_c ≈ 0.4902**, inside the pre-registered (0.485, 0.495). Pass.
+- So at θ = ½ the inequality has a finite margin: Δθ ≈ 0.01 and Δ ≈ 0.020 at the binding level.
+- The margin profile in m is not monotone: 0.231, 0.199, 0.173, 0.099, 0.054, **0.020**, 0.037, 0.034 for m = 3..10 at ½. A bump at m = 8, then it rises to its asymptote of 0.031 (item 94).
+- Consequence: any proof at ½ must resolve level m = 8 essentially exactly. A finite (CAP-type) computation for m ≤ m₀ would have to be combined with a tail argument for m > m₀ (item 96).
+
+**Item 96: what a CAP route to sup s_n < ∞ at θ = ½ would need (note only; falsification first).**
+- Needed, given the ladder comparison as the target:
+  - (i) **Finite part.** Rigorous values of K_m(T_j) for m ≤ m₀, j ≤ j₀. Exact rationals are feasible to m₀ ≈ 10–12 (e118 machinery; 3^{12} states); directed rounding further. This would certify the conjecture on that finite box. Margins ≥ 0.020 make it robust.
+  - (ii) **j-tail.** For j > j₀, K_m(T_j) ≤ Q_m (`pair_le_diag`) is useless for large m, since Q_m ~ σm. But the weights 4^{−j} with j > j₀ multiply it: 2Σ_{j>j₀}4^{−j}Q_m ≤ (2/3)4^{−j₀}·Q_m. This is still unbounded in m, so it does not close by itself.
+  - (iii) **m-tail.** For m > m₀ one needs a uniform-in-m bound on K_m(T_j). This is the decorrelation statement; no tool in our notes supplies it.
+- **Falsification of the hope that (iii) has a finite certificate.**
+  - Item 75: any finite-depth (cell-averaged) linear operator is stationary after j steps, so it encodes only K_j, never K_m for m > j.
+  - The sup-type certificates (e98/e101) bound growth *rates* (ρ_j ≥ 1 at ½; item 55 gives γ ≤ 1.0734), not O(1) bounds on increments.
+  - So **(iii) cannot come from the existing finite-depth certificate technology**. A genuinely new ingredient is required, e.g. a quantitative mixing estimate in m (Tao-type decay of μ̂ on shells) strong enough to give uniform bounds on the fine-shell cross-correlations.
+  - Status: OPEN, with no route in hand. INFERENCE: this is where the difficulty of Pratiher's Conj 5.7 lives.
+- What *is* within reach: certify the inequality on a finite box (i), and the conditional theorem "ladder comparison ⟹ sup s_n ≤ 0.688" (PROVED, item 92).
