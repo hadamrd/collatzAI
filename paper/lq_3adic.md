@@ -2034,3 +2034,35 @@ The asymptotic rate at resolution 3^d is max(|ĝ(2π·2/ord_d)|, rate of X). Tha
 - **Prediction "peaks, then decreases toward 0.842; falsified if it keeps rising past 0.90": CONFIRMED.** The rate peaks at v = 11 and turns over.
   - The asymptote 0.842 itself is not yet reached. The approach is slow; INFERENCE: non-normal coupling plus rotation of the r = 2 pair.
   - Meanwhile |nonu DW|/|nonu W| → 1.0007, X's twisted share falls to 3.1%, and cos(DW, X) → −0.04.
+
+#### Item 135 — pre-registered cross-θ test of the X rate via TV of the d = 2 shell profile: FALSIFIED; linear diagnosis
+
+**Pre-registered test (TV, e154, law14, fit over c = 8..14): FALSIFIED.**
+
+| θ | fitted decay | 1 − θ² | miss |
+|---|---|---|---|
+| 0.3 | 0.855 | 0.910 | −0.055 |
+| 0.4 | 0.878 | 0.840 | +0.038 |
+| 0.45 | 0.846 | 0.797 | +0.049 |
+| ½ | 0.797 | 0.750 | +0.047 |
+| 0.55 | 0.728 | 0.698 | +0.030 |
+| 0.6 | 0.650 | 0.640 | +0.010 |
+
+The test misses by more than 0.03 at four θ values; the criterion was two or more. At θ = 0.3 the latest TV ratio (0.834) is even faster than D's mode |ĝ(2π/3)| = 0.868, so these TV ratios are not asymptotic.
+
+**Diagnosis, not a rescue (linear L2 twisted observable, e159, d = 2, v = 8..12).**
+- X's **own** rate matches 1 − θ² to ≈ 0.01:
+  - θ = 0.3: 0.896–0.901 vs 0.910;
+  - θ = 0.4: 0.831–0.837 vs 0.840;
+  - θ = 0.45: 0.789–0.803 vs 0.798;
+  - θ = ½: 0.735–0.769 vs 0.750.
+- The **total** rate is still converging toward it from either side:
+  - θ = 0.3: 0.835 → 0.873, rising;
+  - θ = 0.45: 0.873 → 0.827, falling;
+  - θ = ½: 0.812 → 0.762, falling.
+- At θ = 0.4–0.5, cos(DW, X) is near +1: X and the D-transported part are aligned. At θ = 0.3 they are not.
+
+**Status.**
+- "X's non-constant part decays at 1 − θ²" is strengthened on the linear observable, to ±0.01 at θ = 0.3–0.5 and ±0.02 at 0.52–0.6. It stays an INFERENCE without a mechanism (item 133 excluded a T₁ self-loop).
+- "The shell profile's TV decays at 1 − θ² for c ≤ 14" is FALSIFIED. The window is pre-asymptotic.
+- **New pre-registration, item 136, committed before running:** on law17 at ½, the total d = 2 linear twisted rate at v = 13, 14 lies in [0.745, 0.762].
