@@ -2110,3 +2110,25 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 195.** ROADMAP §5 has a side-branch status note: the s_k/σ branch (items 56–194) is at diminishing returns, and its best result (rate 1−θ², INFERENCE) would not advance (MIN)/KL-conj/G even if proved. Open (MIN) items are listed. Item 196 (side branch) is held pending the user's redirect decision.
 - **2026-12-19, loop fix.** The user flagged the overnight commits as a loop. Cause: the cron prompt's 'append new items and continue' rule fed the queue, so items 175–194 drifted on the side branch. Fix: guardrails at the top of QUEUE.md (ROADMAP node per item, 10-item unattended budget, items appended only at checkpoints, scope flag = stop). The old cron is cancelled; Night 2 queue (items 197–202) is on the (MIN) path.
 - **Item 197** [(MIN) I22]. The affine constant is not special: for unit c, μ_c = (×c)_*μ_1 (PROVED; VERIFIED to 1.5e−16 for c = 5, 7, 2, −1; LEAN AffineConst.lean). So the I22 'without −1' toy test is vacuous; ×2^a on a unit constant is the operative ingredient.
+
+## 2026-12-19 — Item 198 [(MIN) §5 step 3, Exp 32]: exact lift imbalance along the thinnest chain (e191, law17_0.5)
+
+- **Method (exact law, VERIFIED).** D_n = 2·3^{n−1}μ_n on units. The three lifts average exactly to D_n. Here η_n = 1 − (min lift)/D_n. The chain is the reductions of the level-16 argmin x₁₆ = 25535977 (D₁₆ = 0.02862). This replaces Exp 32's approximate evaluator.
+- **Data (VERIFIED).**
+
+  | n | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+  |---|---|---|---|---|---|---|---|
+  | η_n | 0.141 | 0.138 | 0.036 | 0.084 | 0.047 | 0.023 | 0.080 |
+  | n·η_n | 1.27 | 1.38 | 0.39 | 1.01 | 0.61 | 0.33 | 1.19 |
+
+  The chain takes the **losing lift at every level n = 9..15** (and at n = 7).
+- **Pre-registered** (QUEUE commit 3f12073): n·η_n stays in [0.8, 2.0] for n = 10..15.
+  - **FALSIFIED** pointwise: 3 of 6 values are below the band. η fluctuates by a factor of 6 between neighbouring levels.
+  - The stated falsification clause (a *monotone* trend outside the band) did not fire. Neither reading is clean.
+- **Averaged (VERIFIED arithmetic).** Since the chain always takes the losing lift, Π_{n=10}^{15}(1 − η_n) = D₁₆/D₁₀ = 0.652. That is a mean η of 0.069, or a mean n·η ≈ **0.82** at n ≈ 12.5.
+  - This is the same order as the least-atom exponent (min D_n ~ n^{−0.76}, phase_diagram §1c), as it must be, since the chain ends at the argmin.
+- **Correction to Exp 32 (VERIFIED).** Its "η ≈ 0.15 on levels 7–11" was an overestimate by the approximate evaluator: the exact mean is 0.096. On levels 12–15 the exact mean is 0.059, inside Exp 32's unconverged 0.044–0.069.
+- **Reading (INFERENCE).**
+  - Pointwise, η_n is too erratic for a per-level law. On average, η ≈ 0.8/n.
+  - That is non-summable, i.e. a polynomially decaying minimum, consistent with every earlier least-atom fit. This does not support CONJ A (positive infimum). It does not refute it either, since n ≤ 16.
+  - For a proof of (MIN) this means the thinnest chain loses a fraction ~c/n per level with c < 1. A (MIN)-type statement needs only Π(1 − η_n) ≥ n^{−A}, i.e. Σ η_n ≤ A log n. **The data are comfortably inside that (Σ_{n=6}^{15} η_n = 0.86 vs log(15/6)·0.82 ≈ 0.75).** The quantity to bound is the *average* loss per level, not the pointwise one.

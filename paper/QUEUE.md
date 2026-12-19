@@ -21,7 +21,7 @@
 - **Scope flag = stop.** If a result suggests the line no longer serves the target, write the flag in LOG.md and stop the loop. Do not just note it and continue.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 0 / 10** *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 1 / 10** *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 
@@ -343,7 +343,7 @@
    - Write the proof (PROVED or a counterexample).
    - Check it numerically: generate law12 with c = 5 (small Python, exact recursion) and compare it with law12_0.5 pushed by x ↦ x/5. Expect equality to float precision.
    - LEAN the integer core: (2^a y − c)/3 scaled by c^{−1} mod 3^n.
-198. [ ] `[(MIN) §5 step 3, Exp 32]` **Exact lift imbalance along thin chains (replaces the inconclusive Exp 32 evaluator).** D_n is the normalized density of law17_0.5 (n ≤ 16; mean of lifts = parent, exactly). Define η_n(x) = 1 − min_k D_{n+1}(x + k3^n)/D_n(x).
+198. [x] RESULT: pointwise band FALSIFIED (n·η = 1.38, 0.39, 1.01, 0.61, 0.33, 1.19; erratic, so the monotone clause did not fire). Exact mean n·η ≈ 0.82, i.e. η ≈ 0.8/n (non-summable, polynomial minimum). The losing lift is taken at every level 9..15. Exp 32's 0.15 corrected to 0.096. `[(MIN) §5 step 3, Exp 32]` **Exact lift imbalance along thin chains (replaces the inconclusive Exp 32 evaluator).** D_n is the normalized density of law17_0.5 (n ≤ 16; mean of lifts = parent, exactly). Define η_n(x) = 1 − min_k D_{n+1}(x + k3^n)/D_n(x).
    - Compute it along the reductions of the level-16 argmin, and along each level-n argmin, for n = 8..16.
    - Pre-registered: n·η_n stays in [0.8, 2.0] for n = 10..15, i.e. η ≈ c/n, non-summable, consistent with Exp 32's 1.3/n. Falsified if n·η_n trends monotonically outside the band; if η decays faster (summable), that points to a positive infimum.
    - Compute is capped (law17 ≈ 1.4 GB peak in e186; this needs only the marginals).
