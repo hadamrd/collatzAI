@@ -2036,3 +2036,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The shell discrepancy plateaus at about 0.13, so H_δ cannot be proved shell-by-shell; it needs cross-shell phase incoherence.
   - Items 119–120 queued.
 - **Item 119.** The ladder excess is a tree martingale (zero-sum children, orthogonal shells; PROVED). Spread ~3^{−c/2}; the BRW prediction 0.447 matches the actual max 0.4065. Heavy-tailed increments. Item 121 queued.
+- **Item 120.** The shell identity holds for all θ (PROVED/VERIFIED). Angular equidistribution of the shells is universal; the ½ transition is a shell-mass effect (∝ A₂^c).

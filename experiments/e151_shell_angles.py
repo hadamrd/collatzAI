@@ -20,16 +20,17 @@ while f < M:
 nu = lv[m].astype(np.float64)[(p4 - 1)//3 % M]; del p4
 P = np.abs(np.fft.fft(nu))**2                       # sum_k P_k = M * sum nu^2 * M / M ... normalize below
 P *= Q[m]/P.sum()                                   # so that sum_k P_k = Q_m = K_m(T_0)
-h = lambda ph: (4*np.cos(ph) - 1)/(17 - 8*np.cos(ph))
+ct, t2 = 6*(1-th)/(1+th), th*th                     # item 120: overlap weights w_j = ct * theta^(2j)
+h = lambda ph: ct*np.real(t2*np.exp(1j*ph)/(1 - t2*np.exp(1j*ph)))   # = sum_j w_j cos(j phi); theta=1/2: (4cos-1)/(17-8cos)
 R = {n: Q[n] - A2*Q[n-1] for n in range(1, m+1)}
-print(f"theta={th} m={m}: shell 0 mass {P[0]:.5f} (=Q_0=1), rho_0 = 2*P_0*sum 4^-j = {2*P[0]/3:.5f} vs R_1 = {R[1]:.5f}")
+print(f"theta={th} m={m}: shell 0 mass {P[0]:.5f} (=Q_0=1), rho_0 = P_0*sum_j w_j = {P[0]*ct*t2/(1-t2):.5f} vs R_1 = {R[1]:.5f}")
 B = 12
 DCS = []
 for c in range(1, m+1):
     kp = np.arange(1, 3**c); kp = kp[kp % 3 != 0]
     idx = kp*3**(m-c); w = P[idx]; ph = 2*np.pi*kp/3**c
     phf = np.where(ph > np.pi, 2*np.pi - ph, ph)
-    mass = w.sum(); rho = 2*np.sum(w*h(ph))
+    mass = w.sum(); rho = np.sum(w*h(ph))
     dR = (R[c+1] - R[c]) if c+1 in R else float('nan')
     hist = np.histogram(phf, bins=B, range=(0, np.pi), weights=w)[0]/mass*B
     mom = ' '.join(f"<cos{j}>={np.sum(w*np.cos(j*ph))/mass:+.4f}" for j in (1, 2, 4, 9))

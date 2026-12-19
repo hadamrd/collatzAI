@@ -1741,3 +1741,17 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - The path maximum is nonetheless close to the BRW prediction. INFERENCE: heavy-tail events at different depths do not stack along one path; the zero-sum children make a big positive value at a node force negative siblings.
 - **Reformulation of H_δ (CONJECTURE).** The tree martingale E with zero-sum children and increments of size ≲ 3^{−c/2} (in L²) has a uniformly bounded maximum over paths. A deterministic proof would need a sub-Gaussian / Chernoff-type control of the increments along paths, i.e. exponential moments over the children, not just L² (GAP).
   - The heavy tails are the obstacle. The next falsification target is to locate them (item 121): are the per-shell maximizers at j near small integers (slow modes) or at "random" j?
+
+**Item 120: the shell identity holds for all θ, and angular equidistribution of the shells is universal (PROVED identity; VERIFIED at θ = 0.45, ½, 0.6, law14, c ≤ 13; `experiments/e151_shell_angles.py`, generalized).**
+- **General identity (PROVED).** The overlap weights are w_j = (2θ/(1+θ))·3p_{2j} = 6(1−θ)θ^{2j}/(1+θ). So h_θ(φ) = Σ_j w_j cos(jφ) = (6(1−θ)/(1+θ))·Re[θ²e^{iφ}/(1 − θ²e^{iφ})], and
+  **R_{c+1} − R_c = ρ_c = Σ_{k′ ∈ shell c} P^{(c)}_{k′}·h_θ(2πk′/3^c)**, with ρ₀ = 6θ²/(1+θ)² = R₁ = Q₁ − A₂.
+  - R₁ checked by hand from μ₁(1) = θ/(1+θ), μ₁(2) = 1/(1+θ).
+  - Verified to ≤ 1e−6 at every c ≤ 12 for θ = 0.45, ½, 0.6.
+- **Universal equidistribution (VERIFIED).** The 12-bin angular density of each shell satisfies max|f_c − 1| = 0.04/0.04/0.02/0.02 (θ = 0.45) and 0.03/0.03/0.02/0.01 (θ = 0.6) at c = 10..13. That is the same as at ½ (0.02, 0.03, 0.01, 0.01).
+- **What depends on θ is the shell mass Q_c − Q_{c−1}.**
+  - θ = 0.45: grows ×1.14 = A₂ per shell (2.96 at c = 13). ρ_c = 0.0154 → 0.0117 (c = 7..13), so R_n keeps growing slowly: ⟨h⟩_c decays ×0.83 while the mass grows ×1.14.
+  - θ = ½: flat at about 0.47; ρ_c ≈ 6–8e−4.
+  - θ = 0.6: decays ×0.75 = A₂ (0.0066 at c = 13). ρ_c < 0 for c ≥ 1, decaying geometrically. σ(0.6) = 0.84375 − 0.1851 − 0.0359 − 0.0100 − 0.0057 − … ≈ 0.598.
+  - The first moment ⟨cos φ⟩_c decays at every θ: 0.0085 (0.45), 0.0027 (½), −0.0037 (0.6) at c = 13.
+- **Reading.** The multiplicative spectrum of μ_θ equidistributes inside every conductor shell at every θ tested, and the L² dimension enters only through the shell masses (∝ A₂^c below ½). So the ½ transition is a mass effect, not an angular effect. INFERENCE: a proof of σ(½) < ∞ (equivalently, convergence of Σρ_c) needs a summable rate for ⟨h_θ⟩_c, i.e. quantitative equidistribution of the shells. At ½ the observed ⟨h⟩_c ≈ 1.4e−3 is not yet decaying clearly at c ≤ 13 (ρ_c ≈ 6–8e−4 with masses 0.47). So sup R < ∞ needs ρ_c summable, which the data cannot yet distinguish from ρ_c → const > 0 (that would give R_n ~ linear, contradicting Pratiher's s_k → 0.47).
+  - D_n-type increments (item 80: D₁₉ = R₂₀ − R₁₉ ≈ 3.6e−4) are exactly ρ₁₉. They decay (Jordan form, items 74–80), which is the evidence that Σρ_c converges.
