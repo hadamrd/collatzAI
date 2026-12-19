@@ -1230,3 +1230,16 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - Both give σ ≈ 0.4747 ± 0.0002. r₂(θ) looks continuous through ½, so nothing critical shows up in the slow mode.
   - The j = 1 term ¼·dD₁₈ = 3.53e−4 carries 98% of D₁₉ = 3.59e−4.
 - Open: what fixes r₂? The inflow is mostly the slope-3 mixed branch E (item 73). Its own decay presumably comes from a further self-loop or convolution: one more level of the same localization.
+
+**Item 84: σ and the intercept with tail control (INFERENCE; data VERIFIED).**
+- Data: c₁₂..c₁₆ (Pratiher = ours, item 77), c₁₇ = 9.1567688 (ours), c₁₈ = 9.6290023, c₁₉ = 10.1015949 (items 79/80).
+- Tails Σ_{m>19}D_m come from the surviving models (Jordan, two-rate with r₁ = 3/4), fitted on m ≥ 13/14/15:
+  - **σ ∈ [0.47449, 0.47488]**, i.e. **σ = 0.4747 ± 0.0002** (model spread);
+  - **intercept C = lim(c_k − kσ) ∈ [1.065, 1.077]**, so asymptotically **c_k ≈ 0.4747k + 1.07**.
+- Model-free check: c_k − 0.4747k = 1.1065, 1.0970, 1.0897, 1.0823 at k = 12, 14, 16, 19. It decreases with shrinking steps towards about 1.07, consistent.
+- **Self-correction of the pre-registered criterion.** "Drift of c_k − kσ < 1e−3 over k = 12..19" was mis-specified. That drift equals Σ(R_k − σ) ≈ 0.024 for any σ, because R_k < σ there. The consistent test is the extrapolated-intercept agreement across models, which holds to ±0.006.
+- **Pratiher's prose fit c_k ≈ 0.47k + 1.2 (SOURCED)** is a coarser fit with a lower slope (their c₁₆ − 0.47·16 = 1.165). Not a contradiction.
+- **Conservative bounds (weak INFERENCE).**
+  - Lower: σ ≥ R₁₉ = 0.47259 if D_m stays positive; it has been positive for every m ≥ 8 at ½.
+  - Upper: about 0.4761 (the geometric tail with the slowest observed ratio, already rejected out-of-sample).
+  - So σ ∈ [0.4726, 0.4761] conservatively, and 0.4747 ± 0.0002 model-best.

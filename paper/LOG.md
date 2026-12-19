@@ -1962,3 +1962,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 82: the two-rate mechanism survives.** Inflow increments of the dilation state are about geometric (ratio 0.85 ± 0.02 at θ = ½ up to m = 18; 0.82 at 0.52).
   - So s_k's slow mode is the 3p₁² = 3/4 self-loop convolved with a rate-0.85 inflow; the asymptotic rate is 0.85 (geometric), with σ ≈ 0.4747 unchanged.
   - Item 85 queued (what fixes r₂).
+- **Item 84.** σ = 0.4747 ± 0.0002 (conservatively [0.4726, 0.4761]) and c_k ≈ 0.4747k + 1.07, using model-controlled tails from c₁₂..c₁₉.
+  - The pre-registered drift criterion was mis-specified and has been replaced by intercept agreement across models, which holds to ±0.006.
+  - phase_diagram §1d updated.
