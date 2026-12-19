@@ -1713,3 +1713,16 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - v₁: +0.0086 → +0.0056 (decrements ×0.7), extrapolating to ≈ +0.004.
 - **Conclusion.** The all-j failure window at m → ∞ is [½, θ₂) with θ₂ ≈ 0.525 ± 0.003 (INFERENCE from geometric extrapolation of the per-class margins). The finite-m edge θ₂(16) ∈ (0.52, 0.525).
   - The pre-registered "0.53 violates by m = 16" was wrong: I extrapolated the v₁ profile rise at 0.52 (about 0.005 per level) to 0.53, but at 0.53 the rise is about 10× smaller.
+
+**Item 118: angular profile of the conductor shells. Shell spectra equidistribute in angle, but the shell-by-shell route to H_δ FAILS: cross-shell phase cancellation is necessary (PROVED identity; VERIFIED, `experiments/e151_shell_angles.py`, law14, θ = ½).**
+- **Identity (PROVED; reorganization of the overlap formula with item 112).** At θ = ½,
+  **R_{c+1} − R_c = ρ_c := 2Σ_{k′ ∈ shell c} P^{(c)}_{k′}·h(2πk′/3^c)**, with h(φ) = (4cos φ − 1)/(17 − 8cos φ) = Re Σ_{j≥1} 4^{−j}e^{ijφ}, and R₁ = ρ₀ = 2/3 (the k = 0 shell).
+  - Verified to float precision for c = 1..13. Examples: ρ₁ = −0.190476, ρ₂ = −0.014616, ρ₃ = +0.002640, ρ₄ = +0.001301.
+  - So σ = lim R_n = 2/3 + Σ_{c≥1} ρ_c. Since h has zero mean over the circle, every ρ_c with c ≥ 3 is an angular non-uniformity of shell c.
+- **Angular equidistribution (VERIFIED).** The density f_c of shell c's spectral mass on φ ∈ [0, π] (12 bins, uniform = 1) has a maximal deviation of factor 7 at c = 2, 2.7 at c = 3, 1.54 at c = 6, 1.15 at c = 8, ≤ 1.02 at c = 10, and ≤ 1.01 at c ≥ 12.
+  - Shell masses tend to σ ≈ 0.47 while ρ_c ≈ 6–8e−4, so ⟨h⟩_c ≈ 7e−4.
+  - The first moment ⟨cos φ⟩_c = 0.0036, 0.0032, 0.0030, 0.0027, 0.0024 (c = 10..14) decays at ×0.9 per shell. It equals S_c(1)/mass_c, the j = 1 slow mode of item 112.
+- **Shell-by-shell sufficient condition fails.** For v₃(j) = v the comparison excess is Σ_{c≥v+2} mass_c⟨cos(jφ)⟩_c − ½(Q_{v+1} − Q_v). So Σ_c mass_c·D_c^+ < ∞, with D_c := sup_{v₃(j) ≤ c−2}⟨cos(jφ)⟩_c, would imply H_δ.
+  - Data: D_c = 0.314, 0.249, 0.176, 0.170, 0.157, 0.134, 0.132, 0.142, 0.142, 0.134, 0.123, 0.119 for c = 2..13. It plateaus near 0.12–0.14 with only slow decay, so Σ mass_c D_c grows about linearly (already ≈ 0.86 by c = 13).
+  - The true worst excess (sup over j of the sum) saturates near 0.12 (items 111, 114). That is far below the sum of the per-shell sups.
+  - **So H_δ is a cross-shell statement.** The phases cos(2πk′j/3^c) of one j cannot be near-maximal in many shells simultaneously, because the near-maximizers j_c of different shells are incompatible 3-adically. Any proof must use this phase incoherence between conductor shells (GAP). The aligned-path violators of item 110 are j that manage partial alignment over about 9 shells.
