@@ -190,3 +190,15 @@ At fine resolution the D-transported part decays only at |ĝ| → 1, so a unifor
 
 Nothing in this section proves anything about Collatz, about Pratiher's Conj 5.7, or even sup s_k < ∞ unconditionally.
 
+
+### Update (items 153–160): the all-j uniform forms versus the truncated forms
+1. **Exact certificate (157).** The low-conductor parts are exact rationals: at v = 0, max_j Σ_{c≤8} S_c = 0.358256846122; at v = 1, 0.292471538049. These are finitely certified.
+2. **The v = 0 sup follows one 3-adic integer j* for m = 8..15 (155–156).** Its shells decay ×0.76, so along j* the series converges (≈ 0.42 in Σ S).
+3. **But not every direction behaves this way (159–160).** Near T₁, i.e. j → ±1 3-adically, the greedy best-descendant gain per level is ≈ κ(θ)·s_c, with κ ≈ 0.025–0.035 at ½.
+   - Off ½ this decays at A₂ < 1 and is harmless.
+   - At ½, where A₂ = 1, it does not decay for c ≤ 17.
+   - So **the all-j forms H_δ / H_Ψ may be false at ½** (CONJECTURE, pending item 164 on whether κ_c → 0).
+4. **The proof-relevant hypotheses are the truncated ones** (j ≤ n; item 103's tail term handles j > n).
+   - H_trunc is VERIFIED to m ≤ 17 (item 94), and H_Ψ,trunc is to be scanned (item 162).
+   - The near-T₁ residue paths correspond to integers j ≈ 3^m with weight ≈ 4^{−3^m}, so they are invisible to the overlap sum.
+5. **Net.** sup s_k < ∞ ⟸ H_Ψ,trunc (PROVED reduction; LEAN `psi_bound` for the induction). The GAP is a uniform-in-n bound on K_{n−1}(T_j) for the *small* j ≤ n only. This is a much smaller family than all residues, but its proof would still need the fine-shell structure at those j. Nothing here proves anything about Collatz.
