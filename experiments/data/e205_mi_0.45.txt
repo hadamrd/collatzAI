@@ -1,0 +1,10 @@
+[run_capped] pid 25308: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 600s :: python -u e205_gcC_mi.py 0.45 4 10
+theta=0.45 rho=1.8182
+n= 4 mass=1.0000000000 KL_n=0.98731 d_n=         I_n=0.79689 avgKL=1.78420  KL(window avg)=1.83359  KL(mode l=6)=2.09186
+n= 5 mass=1.0000000000 KL_n=1.09290 d_n= 0.10559 I_n=0.80304 avgKL=1.89594  KL(window avg)=1.95995  KL(mode l=8)=1.93771
+n= 6 mass=1.0000000000 KL_n=1.18234 d_n= 0.08945 I_n=0.80445 avgKL=1.98679  KL(window avg)=2.06422  KL(mode l=10)=1.79940
+n= 7 mass=1.0000000000 KL_n=1.25987 d_n= 0.07753 I_n=0.80356 avgKL=2.06343  KL(window avg)=2.11975  KL(mode l=11)=2.37619
+n= 8 mass=1.0000000000 KL_n=1.32836 d_n= 0.06849 I_n=0.80106 avgKL=2.12942  KL(window avg)=2.19410  KL(mode l=13)=2.21586
+n= 9 mass=1.0000000000 KL_n=1.38966 d_n= 0.06130 I_n=0.79745 avgKL=2.18711  KL(window avg)=2.22264  KL(mode l=15)=2.08367
+n=10 mass=1.0000000000 KL_n=1.44512 d_n= 0.05546 I_n=0.79287 avgKL=2.23799  KL(window avg)=2.29427  KL(mode l=17)=1.96834
+[run_capped] exit=0 peak job memory=129 MB incl. this wrapper (cap 410 MB)

@@ -2236,3 +2236,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - E1: chains of black triangles reduce (DRAFT) to large partial quotients of 2^Δ/3^m. That is a Diophantine input beyond Baker.
     - H\*: the rate (log n)^{−1−ε}; uniform entropy dimension (U) is not effective.
   - Details in paper/gc_attack_B.md.
+- **Attack C result (2026-12-19): borrowed from the real line.** No proof.
+  - Exact Z₃ translations: 3-adic Littlewood–Paley gives A3_p. So **GC_p(ρ)** suffices for some p ∈ (1, q*(θ_ρ)); A's counterexample is a p = 2 effect.
+  - **C6:** μ_θ ≪ m ⟺ sup_n KL_n < ∞ ⟺ Σ d_j < ∞, with d_j non-increasing. This uses Kittle–Kogler arXiv 2611.17277 Thm 1.1 (SOURCED) plus pure type.
+  - Walls: Varjú-type engines need λ → 1 (here only about 3.5 active pieces per digit). Shmerkin–Solomyak needs power Fourier decay with parameter averaging, which is unavailable here.
+  - Numerics: exponential decay at θ ≥ 0.55, rates 0.13–0.20 nats per digit. KL_n bounded at ½ (sanity check passed).
+- **Synthesis: bet1_outline §6.** The L² attacks meet at the single wall OD. The entropy attacks reduce Part II to B1 or C6 without GC. Next: fresh-agent audit of B1 and C6.

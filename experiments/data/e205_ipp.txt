@@ -1,0 +1,42 @@
+[run_capped] pid 29260: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 600s :: python -u e205_gcC_ipp.py
+n=k=120 l=212 rho=1.767 theta_rho=0.4340  log(N/3^n)/log n = 2.046
+   p=1.05: max_m log IP =    -0.004 at m=  1   (=  -0.001 log n)   log A_p(theta_rho) = -0.0044
+   p=1.10: max_m log IP =    -0.007 at m=  1   (=  -0.001 log n)   log A_p(theta_rho) = -0.0066
+   p=1.20: max_m log IP =    -0.006 at m=  1   (=  -0.001 log n)   log A_p(theta_rho) = -0.0055
+   p=1.30: max_m log IP =     0.003 at m=  3   (=   0.001 log n)   log A_p(theta_rho) = +0.0020
+   p=1.50: max_m log IP =     0.397 at m= 25   (=   0.083 log n)   log A_p(theta_rho) = +0.0324
+   p=1.75: max_m log IP =     1.676 at m= 36   (=   0.350 log n)   log A_p(theta_rho) = +0.0920
+   p=2.00: max_m log IP =     3.643 at m= 42   (=   0.761 log n)   log A_p(theta_rho) = +0.1691
+n=k=200 l=345 rho=1.725 theta_rho=0.4203  log(N/3^n)/log n = 2.138
+   p=1.05: max_m log IP =    -0.003 at m=  1   (=  -0.000 log n)   log A_p(theta_rho) = -0.0026
+   p=1.10: max_m log IP =    -0.003 at m=  1   (=  -0.001 log n)   log A_p(theta_rho) = -0.0031
+   p=1.20: max_m log IP =     0.006 at m=  9   (=   0.001 log n)   log A_p(theta_rho) = +0.0015
+   p=1.30: max_m log IP =     0.238 at m= 38   (=   0.045 log n)   log A_p(theta_rho) = +0.0124
+   p=1.50: max_m log IP =     1.572 at m= 62   (=   0.297 log n)   log A_p(theta_rho) = +0.0496
+   p=1.75: max_m log IP =     4.570 at m= 75   (=   0.862 log n)   log A_p(theta_rho) = +0.1175
+   p=2.00: max_m log IP =     8.733 at m= 82   (=   1.648 log n)   log A_p(theta_rho) = +0.2025
+n=k=300 l=510 rho=1.700 theta_rho=0.4118  log(N/3^n)/log n = 2.118
+   p=1.05: max_m log IP =    -0.002 at m=  1   (=  -0.000 log n)   log A_p(theta_rho) = -0.0015
+   p=1.10: max_m log IP =    -0.001 at m=  1   (=  -0.000 log n)   log A_p(theta_rho) = -0.0009
+   p=1.20: max_m log IP =     0.162 at m= 56   (=   0.028 log n)   log A_p(theta_rho) = +0.0058
+   p=1.30: max_m log IP =     0.827 at m= 87   (=   0.145 log n)   log A_p(theta_rho) = +0.0189
+   p=1.50: max_m log IP =     3.476 at m=113   (=   0.609 log n)   log A_p(theta_rho) = +0.0602
+   p=1.75: max_m log IP =     8.800 at m=127   (=   1.543 log n)   log A_p(theta_rho) = +0.1332
+   p=2.00: max_m log IP =    15.890 at m=135   (=   2.786 log n)   log A_p(theta_rho) = +0.2231
+n=k=300 l=495 rho=1.650 theta_rho=0.3939  log(N/3^n)/log n = -0.264
+   p=1.05: max_m log IP =     0.038 at m=105   (=   0.007 log n)   log A_p(theta_rho) = +0.0007
+   p=1.10: max_m log IP =     0.230 at m=129   (=   0.040 log n)   log A_p(theta_rho) = +0.0036
+   p=1.20: max_m log IP =     1.053 at m=141   (=   0.185 log n)   log A_p(theta_rho) = +0.0148
+   p=1.30: max_m log IP =     2.399 at m=146   (=   0.421 log n)   log A_p(theta_rho) = +0.0322
+   p=1.50: max_m log IP =     6.426 at m=151   (=   1.127 log n)   log A_p(theta_rho) = +0.0822
+   p=1.75: max_m log IP =    13.500 at m=155   (=   2.367 log n)   log A_p(theta_rho) = +0.1656
+   p=2.00: max_m log IP =    22.365 at m=158   (=   3.921 log n)   log A_p(theta_rho) = +0.2657
+n=k=300 l=540 rho=1.800 theta_rho=0.4444  log(N/3^n)/log n = 6.561
+   p=1.05: max_m log IP =    -0.006 at m=  1   (=  -0.001 log n)   log A_p(theta_rho) = -0.0058
+   p=1.10: max_m log IP =    -0.009 at m=  1   (=  -0.002 log n)   log A_p(theta_rho) = -0.0094
+   p=1.20: max_m log IP =    -0.011 at m=  1   (=  -0.002 log n)   log A_p(theta_rho) = -0.0110
+   p=1.30: max_m log IP =    -0.006 at m=  1   (=  -0.001 log n)   log A_p(theta_rho) = -0.0061
+   p=1.50: max_m log IP =     0.348 at m= 37   (=   0.061 log n)   log A_p(theta_rho) = +0.0190
+   p=1.75: max_m log IP =     2.627 at m= 71   (=   0.461 log n)   log A_p(theta_rho) = +0.0723
+   p=2.00: max_m log IP =     6.622 at m= 90   (=   1.161 log n)   log A_p(theta_rho) = +0.1431
+[run_capped] exit=0 peak job memory=77 MB incl. this wrapper (cap 410 MB)

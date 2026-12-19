@@ -285,3 +285,23 @@ At θ = 0.35 and 0.38, below θ₁ where the a.c. claim is false, the kgt surrog
 - Numerically, GC′ is testable at n ≤ 14 only at θ ≥ 0.55. It passes there (§5.1, where every k is ≤ n for n ≥ 9).
 - Near θ₁ and ½ there is **no** numerical evidence for GC′ at feasible n. The only data are the out-of-regime k = n runs, whose growth is subexponential.
 - The attacks A/B/C (orders (4)) target GC′.
+
+## 6. Status after the four GC attacks (director's orders (4), 2026-12-19)
+
+All four attacks ended at named walls; none produced a full argument. Lemmas below were proved by the attacking agent and are **not yet independently audited**.
+
+| Attack | Best reduction | Wall |
+|---|---|---|
+| A, pair operator | GC(ρ) FALSE for ρ < 2. Repaired to prefix-gated GC_G ⇐ OD | **OD**: polynomial bound on dilation correlations Z(u) ≡ 2^d Z(u′); needs cancellation |
+| D, contour | ρ ≥ 2: GC ⇐ W_D. The contour adds only polynomial factors | **W_D** = OD (off-diagonal transient of the pair operator 𝓛) |
+| B, entropy | **B1: E1 (exponential Fourier decay) + H\* (head Shannon deficit ≤ n/(log n)^{1+ε}) ⇒ μ_θ ≪ m.** No GC needed | E1: Diophantine (partial quotients of 2^Δ/3^m). H\*: effective rate |
+| C, borrowed from the real line | **GC_p** (L^p, p < q*(θ_ρ)) suffices, via 3-adic Littlewood–Paley. A's obstruction is a p = 2 effect. **C6: μ_θ ≪ m ⟺ sup_n KL(μ_θ mod 3^n ‖ unif) < ∞ ⟺ Σ d_j < ∞** (via Kittle–Kogler 2026 + pure type) | Varjú-type engines need λ → 1, whereas \|3\|₃ is fixed. Shmerkin–Solomyak needs power decay, and there is no parameter to average over |
+
+**Convergence.**
+- The L² formulations (A, D) all hit the same off-diagonal wall OD.
+- The non-L² formulations (B, C) reduce the a.c. side to entropy statements:
+  - B: a deficit rate for the heads, plus exponential decay;
+  - C: bounded total KL, with non-increasing digit deficits d_j.
+- Independent numerics in B and C agree that Fourier decay looks exponential (B: wedge family to j = 400; C: beam search to n = 50 at θ ≥ 0.55). That is CONJ E1.
+
+**Next lemma (one at a time).** Fresh-agent audit of the two reductions that bypass GC, B1 and C6. Then pick the entropy target (C6: Σ d_j < ∞) as the Part II crux, replacing GC.

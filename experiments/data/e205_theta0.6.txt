@@ -1,0 +1,55 @@
+[run_capped] pid 17600: mem<=0.4 GB, cpu<=6% of machine, below-normal, timeout 600s :: python -u e205_gcC_fourier.py 0.6 12 50 6 6
+theta=0.6 amax=69  exact law to n=12 (1.3s)
+  n= 1 exact M_n=5.4486e-01  n^2 M_n=0.545  KL_n=0.43705  Q_n=1.5938
+  n= 2 exact M_n=2.8045e-01  n^2 M_n=1.122  KL_n=0.53051  Q_n=1.8540
+  n= 3 exact M_n=1.4234e-01  n^2 M_n=1.281  KL_n=0.57402  Q_n=2.0132
+  n= 4 exact M_n=7.9876e-02  n^2 M_n=1.278  KL_n=0.59858  Q_n=2.1226
+  n= 5 exact M_n=4.9629e-02  n^2 M_n=1.241  KL_n=0.61340  Q_n=2.1990
+  n= 6 exact M_n=3.3861e-02  n^2 M_n=1.219  KL_n=0.62314  Q_n=2.2539
+  n= 7 exact M_n=2.3448e-02  n^2 M_n=1.149  KL_n=0.62969  Q_n=2.2933
+  n= 8 exact M_n=1.5767e-02  n^2 M_n=1.009  KL_n=0.63423  Q_n=2.3221
+  n= 9 exact M_n=1.0869e-02  n^2 M_n=0.880  KL_n=0.63743  Q_n=2.3434
+  n=10 exact M_n=7.9075e-03  n^2 M_n=0.791  KL_n=0.63971  Q_n=2.3592
+  n=11 exact M_n=5.8096e-03  n^2 M_n=0.703  KL_n=0.64134  Q_n=2.3709
+  n=12 exact M_n=4.3954e-03  n^2 M_n=0.633  KL_n=0.64253  Q_n=2.3797
+  n=11 beam M_n>=5.8096e-03  n^2 M_n=0.703  -log(M_n)/n=0.4680 exact=5.8096e-03 ratio=1.000  (48 cands, 2s)
+  n=12 beam M_n>=4.3954e-03  n^2 M_n=0.633  -log(M_n)/n=0.4523 exact=4.3954e-03 ratio=1.000  (48 cands, 2s)
+  n=13 beam M_n>=3.4381e-03  n^2 M_n=0.581  -log(M_n)/n=0.4364  (48 cands, 3s)
+  n=14 beam M_n>=2.7215e-03  n^2 M_n=0.533  -log(M_n)/n=0.4219  (48 cands, 4s)
+  n=15 beam M_n>=2.1660e-03  n^2 M_n=0.487  -log(M_n)/n=0.4090  (48 cands, 5s)
+  n=16 beam M_n>=1.7692e-03  n^2 M_n=0.453  -log(M_n)/n=0.3961  (48 cands, 6s)
+  n=17 beam M_n>=1.4210e-03  n^2 M_n=0.411  -log(M_n)/n=0.3857  (48 cands, 8s)
+  n=18 beam M_n>=1.1736e-03  n^2 M_n=0.380  -log(M_n)/n=0.3749  (48 cands, 8s)
+  n=19 beam M_n>=9.6053e-04  n^2 M_n=0.347  -log(M_n)/n=0.3657  (48 cands, 9s)
+  n=20 beam M_n>=7.8351e-04  n^2 M_n=0.313  -log(M_n)/n=0.3576  (48 cands, 11s)
+  n=21 beam M_n>=6.5009e-04  n^2 M_n=0.287  -log(M_n)/n=0.3494  (48 cands, 12s)
+  n=22 beam M_n>=5.2624e-04  n^2 M_n=0.255  -log(M_n)/n=0.3432  (48 cands, 14s)
+  n=23 beam M_n>=4.3942e-04  n^2 M_n=0.232  -log(M_n)/n=0.3361  (48 cands, 16s)
+  n=24 beam M_n>=3.5947e-04  n^2 M_n=0.207  -log(M_n)/n=0.3305  (48 cands, 18s)
+  n=25 beam M_n>=2.9653e-04  n^2 M_n=0.185  -log(M_n)/n=0.3249  (48 cands, 21s)
+  n=26 beam M_n>=2.4500e-04  n^2 M_n=0.166  -log(M_n)/n=0.3198  (48 cands, 24s)
+  n=27 beam M_n>=1.9981e-04  n^2 M_n=0.146  -log(M_n)/n=0.3155  (48 cands, 26s)
+  n=28 beam M_n>=1.6660e-04  n^2 M_n=0.131  -log(M_n)/n=0.3107  (48 cands, 30s)
+  n=29 beam M_n>=1.3545e-04  n^2 M_n=0.114  -log(M_n)/n=0.3071  (48 cands, 35s)
+  n=30 beam M_n>=1.1301e-04  n^2 M_n=0.102  -log(M_n)/n=0.3029  (48 cands, 39s)
+  n=31 beam M_n>=9.2774e-05  n^2 M_n=0.089  -log(M_n)/n=0.2995  (48 cands, 44s)
+  n=32 beam M_n>=7.6481e-05  n^2 M_n=0.078  -log(M_n)/n=0.2962  (48 cands, 50s)
+  n=33 beam M_n>=6.3361e-05  n^2 M_n=0.069  -log(M_n)/n=0.2929  (48 cands, 55s)
+  n=34 beam M_n>=5.1628e-05  n^2 M_n=0.060  -log(M_n)/n=0.2903  (48 cands, 61s)
+  n=35 beam M_n>=4.3136e-05  n^2 M_n=0.053  -log(M_n)/n=0.2872  (48 cands, 67s)
+  n=36 beam M_n>=3.5184e-05  n^2 M_n=0.046  -log(M_n)/n=0.2849  (48 cands, 74s)
+  n=37 beam M_n>=2.9266e-05  n^2 M_n=0.040  -log(M_n)/n=0.2821  (48 cands, 80s)
+  n=38 beam M_n>=2.4092e-05  n^2 M_n=0.035  -log(M_n)/n=0.2798  (48 cands, 86s)
+  n=39 beam M_n>=1.9787e-05  n^2 M_n=0.030  -log(M_n)/n=0.2777  (48 cands, 92s)
+  n=40 beam M_n>=1.6428e-05  n^2 M_n=0.026  -log(M_n)/n=0.2754  (48 cands, 100s)
+  n=41 beam M_n>=1.3328e-05  n^2 M_n=0.022  -log(M_n)/n=0.2738  (48 cands, 107s)
+  n=42 beam M_n>=1.1153e-05  n^2 M_n=0.020  -log(M_n)/n=0.2715  (48 cands, 117s)
+  n=43 beam M_n>=9.1201e-06  n^2 M_n=0.017  -log(M_n)/n=0.2699  (48 cands, 126s)
+  n=44 beam M_n>=7.5375e-06  n^2 M_n=0.015  -log(M_n)/n=0.2681  (48 cands, 136s)
+  n=45 beam M_n>=6.2166e-06  n^2 M_n=0.013  -log(M_n)/n=0.2664  (48 cands, 146s)
+  n=46 beam M_n>=5.0700e-06  n^2 M_n=0.011  -log(M_n)/n=0.2650  (48 cands, 157s)
+  n=47 beam M_n>=4.2149e-06  n^2 M_n=0.009  -log(M_n)/n=0.2633  (48 cands, 167s)
+  n=48 beam M_n>=3.4222e-06  n^2 M_n=0.008  -log(M_n)/n=0.2622  (48 cands, 178s)
+  n=49 beam M_n>=2.8418e-06  n^2 M_n=0.007  -log(M_n)/n=0.2606  (48 cands, 190s)
+  n=50 beam M_n>=2.3271e-06  n^2 M_n=0.006  -log(M_n)/n=0.2594  (48 cands, 204s)
+[run_capped] exit=0 peak job memory=129 MB incl. this wrapper (cap 410 MB)
