@@ -2872,3 +2872,28 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - The plateau is a max over three children whose values come from S₀ and from J of different states. It is not transported by a single operator.
 - INFERENCE: flatness requires the dominant predecessor chains of successive path states to stay near the 2Z+1 fixed point for ≈ k levels, since the perturbation 3^k·u in the multiplier is invisible below depth k. That would also explain why the plateau ends at 2k+1 (item 167). Not shown.
 - The jump law (items 167–170) stands. The plateau mechanism remains open: GAP (i) of item 169.
+
+#### Item 173 — the dominant predecessor chain on the plateau: (2,1)·(1,1)^≈(k−1), with β unwinding one digit per step (e184, LEAN `loop_unwind`)
+
+**Data (VERIFIED, ½, law14, k = 6 path, plateau levels c = 10..13).** Starting from ψ = T_j (J-level c − 1), I followed the largest predecessor term at each step (share 0.83–1.00 while near 2Z+1):
+- Step 1 is always (2,1): T₁-type to near-2Z+1.
+- Then come (1,1) loop steps. Throughout, **v₃(α − 2) = 7 = k + 1**: the multiplier's distance to 2 is fixed by the separation depth.
+- Meanwhile **v₃(β − 1) = 5, 4, 3, 2, 1, 0**, one digit lost per loop step.
+- When v₃(β − 1) reaches 0 the chain leaves the 2Z+1 neighbourhood. It switches to (2,1)/(1,2) steps among generic states, and the dominant share drops to 0.6–0.7.
+- **The number of loop steps is ≈ 5 = k − 1 at every c = 10..13.** The exit depth moves with c (3, 4, 5, 6), but the number of 2Z+1-loop steps does not.
+
+**β-unwinding (PROVED; LEAN `loop_unwind`, omega).**
+- The (1,1) loop maps (α, β) to (α, β_P) with 3β_P = α + 2β − 1. Its fixed point is β* = α − 1, and 3(β_P − β*) = 2(β − β*).
+- Since 2 is a 3-adic unit, each loop step lowers v₃(β − β*) by exactly 1. With v₃(α − 2) = 7 > 5, the measured v₃(β − 1) equals v₃(β − β*).
+
+**Mechanism.** Data VERIFIED; the assembly is INFERENCE.
+- J^{T_j}_{c−1} ≈ θ·(−3p₁²)^{n_loop}·(J of the exit state at depth c − 2 − n_loop), with n_loop ≈ k − 1 set by the path's β-offset.
+- **The (1 − θ²)^k height law (items 161, 165, 166) is the factor (3p₁²)^{k−1} = ((1 − θ²)A₂)^{k−1}**, because deeper separation means a longer β-unwinding.
+- **Plateau flatness in c** holds because n_loop does not grow with c. The plateau height then tracks J of generic exit states at depth ≈ c − k − 1, and those scale with the shell mass: constant at ½, ×A₂ off ½. That last statement is INFERENCE, consistent with κ·s_c in item 160.
+
+**Pre-registered** ("chain within 3-adic distance 3^{−k} of the 2Z+1 fixed point for all steps until depth k; falsified if it leaves before depth k"):
+- **The distance clause FIRES.** β starts at distance 3^{−5}, not ≤ 3^{−6}, and unwinds.
+- **The "leaves before depth k" clause does not fire.** Exit depths are 3, 4, 5, 6 ≤ k = 6.
+- As written, the prediction is therefore falsified on the distance clause. The refined picture is the one stated above.
+
+**Open (GAP).** Why the entry offset is v₃(β − β*) ≈ k − 1. It presumably comes from the T₁-type → near-2Z+1 step (2,1) applied to j = 1 + t·3^k: β of T_j differs from 1 at digit ≈ k − 1. I have not checked that. The exit-state J scaling also remains unexplained, as does the plateau end at 2k+1.

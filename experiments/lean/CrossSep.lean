@@ -50,3 +50,10 @@ theorem pow2_even_mod3 (n : Nat) : 2 ^ (2 * n) % 3 = 1 := by
       have : 2 ^ (2 * (n + 1)) = 4 * 2 ^ (2 * n) := by
         rw [show 2 * (n + 1) = 2 * n + 2 by omega, Nat.pow_add]; omega
       rw [this, Nat.mul_mod, ih]
+
+/-- item 173: β-unwinding under the (1,1) loop.  The loop predecessor of (α, β) is (α, β_P) with 3·β_P = α + 2β − 1;
+    its fixed point is β* = α − 1, and 3·(β_P − β*) = 2·(β − β*): each loop step removes exactly one 3-adic digit
+    of the offset from the fixed point (2 is a 3-adic unit). -/
+theorem loop_unwind (α β βP : Int) (h : 3 * βP = α + 2 * β - 1) :
+    3 * (βP - (α - 1)) = 2 * (β - (α - 1)) := by
+  omega
