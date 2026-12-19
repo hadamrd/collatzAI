@@ -1,28 +1,35 @@
 # Overnight queue (2026-12-18 → 19)
 
-**Rules for every item:**
-- Label every claim VERIFIED / SOURCED / INFERENCE / SPECULATION / LEAN / PROVED (paper).
-- Try to break each result.
-- Every heavy job goes through run_capped: Python 25% CPU / 1.5 GB, Lean ≤ 4 GB, one job at a time. Do not use the server.
-- Downloads go into fresh directories.
-- No emails, no posts, no outward actions.
-- After each item: update LOG.md, commit, push. Mark the item [x] here with a one-line result.
+## Standard of truth
+- A result exists only when it is a Lean theorem: standard axioms, no sorry,
+  leanchecker replay passed.
+- Every Lean theorem gets a statement audit: definitions validated against the
+  source numerically (exact small cases), a non-vacuity test (a wrong variant
+  must fail), and a fresh-agent attempt to show the statement is weaker than
+  claimed.
+- Paper proofs are drafts. Labels: LEAN (counts), DRAFT (paper), CONJ.
+- No refereeing, no expert emails. Lean plus statement audit is final.
 
-**How to work the queue:** take the first unchecked item. If it is blocked (waiting on an agent), take the next one.
+## Workstream 0 (runs alongside each bet): formalize what we have
+Priority order:
+  1. Endpoint theorem (mu_1/2 density in L^1 but not L^2), the cleanest result.
+  2. (D) dimension formula, starting with Claim 2' (finite-group core first,
+     ShiftChain/Carry already done), then the multiscale assembly.
+  3. Exact dimensionality.
+Build a shared 3-adic measure library first (balls, cylinder masses, entropy
+at scale n, the IFS and its stationary law) so all three reuse it.
+If Mathlib's measure theory hits the memory cap, reformulate at finite level
+(mod 3^n statements, uniform in n) and prove the limit step separately.
 
-**Loop guardrails (added 2026-12-19 after a runaway side-branch loop, items 175–194):**
-- **Scope.** Every item must name the ROADMAP node it serves, e.g. `[(MIN) §5 step 3]`. Items serving only the side branch (s_k/σ, L², (H)) are BLOCKED until the user approves them.
-- **Budget.** After every 10 unattended items, the next item must be a consolidation that re-checks relevance against ROADMAP and resets the counter. *(Changed 2026-12-19: the user asked me to drive alone and never idle-wait for them.)*
-- **No self-feeding.** New items may be appended only:
-  - at a designated checkpoint item;
-  - at most 5 per checkpoint;
-  - each serving (MIN) / KL-conj / G directly.
-  - Each stretch must include at least one proof or Lean deliverable, not only measurements.
-- **Depth limit.** At most 2 follow-up items on the same sub-question before a consolidation that re-checks relevance against ROADMAP.
-- **Scope flag = redirect, never idle.** If a result suggests the line no longer serves the target, log the flag and move to the next (MIN)/KL/G item. If none exists, write a checkpoint that derives new (MIN) items from ROADMAP §5.
-- **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
+## Rules (unchanged otherwise)
+- One bet at a time; proofs drive everything; numerics only to test a named
+  step.
+- No item queues. Each session: one lemma, logged, next lemma from the outline.
+- Stop and report at each kill criterion, at each completed outline, and when a
+  main theorem becomes LEAN.
+- Caps and sandbox rules unchanged.
 
-**Unattended items done since the last user message: 3 / 10** *(reset at checkpoint 212)* *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
+*(Installed 2026-12-19 by the user. Everything below is the CLOSED historical queue, items 1–217. It is kept for reference only and is no longer worked. The outline that drives the work now is `paper/workstream0.md`.)*
 
 ## A. Finish what is in flight
 

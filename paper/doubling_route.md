@@ -244,3 +244,15 @@ Probabilistic form (PROVED, as in (S1)): with Y uniform and a outer letters,
   - The decay of R_k at ½ came from the spike, plus a milder drift among medium-weight parents.
   - Via the reduction with θ = 0.25 at ½, R♭ ≥ 0.37 would give m_{2k} ≥ min(0.37, 0.06)·m_k. That is a polynomial floor with a poor exponent but still δ = 0. This is consistent with Exp 41's n^{−0.7}.
 - Caveat: k ≤ 8 only, with sawtooth noise of ±0.02. The ½ rows are the least settled.
+
+## 13. Item 216 (last queue item before the rule change): effective word counts (numerics; `e201_neff.py`)
+
+N_eff(x̄) = ν_k(x̄)²/ν⁽²⁾_k(x̄), where ν⁽²⁾ is the same recursion with squared letter weights. It is exact, with no enumeration.
+- The geometric mean over units grows by a factor per level: 1.22 (q = ½, k = 12, still falling), 1.44 (0.6), 1.91 (0.7). The heuristic ((1+q)/(3(1−q)))^k predicts 1, 1.33 and 1.89. **q = ½ is exactly the collision-critical point** (consistent with A₂ = 1, T35).
+- Thin parents are fed by *more* effective words than typical ones: corr(log f, log N_eff) is between −0.36 and −0.65.
+- The minimum of N_eff over thin parents is bounded (≈ 4.5–5) at ½ and grows (≈ 34 by k = 12) at 0.6. At the spike −1, N_eff → 2 at ½.
+- Missing lemma, recorded as **CONJ HMD (high-moment decorrelation)**:
+  - E_t[(P_{x̄}f_k(t) − 1)^{2r}] ≤ (C·r/N_eff(x̄))^r for r up to ≈ c·k.
+  - With N_eff growing exponentially (q > ½), a union bound over the 3^k values of t would give DI♭.
+  - It must use the multipliers 2^{A_w}: the linear toy, which has translations only, must fail it.
+- No proof. Status: DRAFT/CONJ. The item queue ends here (rule change, 2026-12-19).
