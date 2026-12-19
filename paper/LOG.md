@@ -2003,3 +2003,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Below ½ the off-diagonal K_m(T_j) is flat in m while Q_m grows at A₂, so the bound binds only at the first separation m = v₃(j)+1.
   - Peak ratio there: 0.891 (θ = 0.48, v = 9), creeping up with increments ×0.8 toward about 0.91 (INFERENCE).
   - Item 105 queued: first-separation ratio ρ_v(θ) across all θ.
+- **Item 103: FALSIFIED, and the important correction of the night.** Conjecture U is equivalent to the ladder comparison over ALL j: 4 generates 1+3Z₃, and T_j depends only on j mod 3^m, so the all-j check is an exhaustive residue scan.
+  - At θ = ½ the all-j form is FALSE. Exact counterexample K₆(T₁₂₀) − Q₁ = +0.011148 (Fractions); exact v₀ violation at m = 7, j = 937; 262/59048 residues at m = 10.
+  - Exhaustive m ≤ 10: zero violations at 0.45, 0.48 (adapted), 0.55 and 0.6.
+  - What survives: the truncated hypothesis (j ≤ m+1) gives sup R ≤ 0.688 + 1/6 < 0.86 (PROVED), and is VERIFIED to m ≤ 17. The smallest violator is ≥ 120.
+  - phase_diagram §1d and sigma_status corrected. Items 106–108 queued.

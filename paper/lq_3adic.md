@@ -1458,3 +1458,38 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **What this does and does not give.** At θ < ½ the comparison is consistent with the known dim₂ formula, γ = A₂ (since Q_m ~ A₂^m dominates). It is the same structure as the ladder at ½ (item 92): the worst case is the first level after the state separates from the identity.
   - GAP: a proof needs a uniform bound on that first-separation ratio K_{v+1}(T_{3^v})/Q_v ≤ A₂·(1−ε), uniform in v. At ½ this is the margin-0.020 statement at (9,8) etc.
   - Next falsification target (queued as item 105): does the first-separation ratio ρ_v := K_{v+1}(T_{3^v})/Q_v have a θ-uniform limit as v → ∞, and does it stay below max(A₂, 1) across θ ∈ [θ_c, 0.6]?
+
+**Item 103: Conjecture U is EQUIVALENT to the ladder comparison over all j. Both are FALSE at θ = ½. Exact counterexample: K₆(T₁₂₀) > Q₁ (VERIFIED, exact rationals; `experiments/e141_conjU.py`, `experiments/e142_ladder_exhaustive.py`).**
+- **Equivalence (PROVED, elementary).**
+  - 4 is a topological generator of 1+3Z₃, since v₃(4−1) = 1 and 1+3Z₃ ≅ Z₃ via log. So every c ≡ 1 (mod 3) is 4^λ with λ ∈ Z₃, ψ_c = T_λ, and v₃(c−1) − 1 = v₃(λ).
+  - At level m the state T_j depends only on j mod 3^m: α = 4^j mod 3^m needs j mod 3^{m−1}, and β = (4^j−1)/3 mod 3^m needs j mod 3^m. Also v₃(j) is constant on nonzero residues.
+  - Hence "K_m(T_j) ≤ Q_{v₃(j)}·g^{m−v₃(j)} for all integers j ≥ 1" (g = max(A₂,1)) ⟺ U for all c ⟺ a **finite scan of the 3^m − 1 residues** at each level m.
+  - My earlier tests (items 92, 94, 97: j ≤ 40, j = c·3^v, and the exact box j ≤ 30) never left small j, so they could not see this.
+- **U test (|c| ≤ 200, m ≤ 12).**
+  - θ = ½: 2/133 violations, c = −8 (v = 1, margin −0.060 at m = 12) and c = 91 (v = 1, −0.011 at m = 6). Also c = −2 has +0.004 at m = 12, still falling.
+  - θ = 0.55 and 0.6: 0/133 violations (worst +0.072 and +0.043).
+- **Exhaustive scan over all j mod 3^m (float64 on the float32 law14, m ≤ 10).**
+
+  | θ | violations / residues at m = 6, 7, 8, 9, 10 | smallest violating j |
+  |---|---|---|
+  | ½ | 2/728, 8/2186, 28/6560, 92/19682, 262/59048 (about ×3 per level, about 0.4%) | 120 (m = 6 only), 609 (m = 7), 366 (m = 8, 9, 10) |
+  | 0.45, 0.48 (adapted, g = A₂) | 0 at every m | none |
+  | 0.55, 0.6 (g = 1) | 0 at every m | none |
+
+  - Worst margin per v at θ = ½, m = 10: v₀ −0.0513 (j = 5311), v₁ −0.0823 (j = 3036), v₂ −0.0383, v₃ +0.0036, v ≥ 4 ≥ +0.008.
+  - The v₀ worst margin goes +0.022, −0.008, −0.025, −0.039, −0.051 over m = 6..10. Its decrements shrink (0.017, 0.014, 0.012), so whether sup_j K_m(T_j) stays bounded is OPEN.
+  - Off ½, all margins are positive. At 0.6 the high-v margins at m = v+1 shrink about ×0.74 per level (0.020, 0.014, 0.011, 0.008), about A₂ = 0.75. That is item 105's question.
+- **Exact certificates (θ = ½, Fractions via the e138 recursion, exhaustive over residues).**
+  - m = 6: the only negative per-v minimum is v₁ = −0.011148265381 at j = 120 (exact rational, 3 s).
+  - m = 7: v₀ −0.007634 at j = 937 and v₁ −0.030400 at j = 609 (exact, 98 s).
+  - Float agrees with exact to all printed digits at m ≤ 7.
+- **What survives: a truncated comparison suffices (PROVED, elementary).**
+  - At θ = ½, R_n = 2Σ_j 4^{−j}K_{n−1}(T_j) (overlap formula; (2θ/(1+θ))·3·p_{2j} = 2·4^{−j}).
+  - Every K ≤ Q_{n−1} (`pair_le_diag`), and Q_{n−1} = 3^{n−1}Σμ² ≤ 3^{n−1}.
+  - So if **K_{n−1}(T_j) ≤ Q_{v₃(j)} for all j ≤ n** then R_n ≤ 2Σ_{j≤n}4^{−j}Q_{v₃(j)} + (2/3)·4^{−n}·3^{n−1} ≤ 0.688 + 1/6 < 0.86, for every n.
+  - This truncated hypothesis H_trunc (j ≤ m+1 at level m) is VERIFIED (float) for m ≤ 17 by item 94, which tested all j ≤ 40, and exactly for m ≤ 9 by item 97 (j ≤ 30).
+  - The smallest violator at every m ≤ 10 is j ≥ 120 ≫ m+1.
+  - So the item-92 implication must be restated with H_trunc. The "all j" form claimed in items 92 and 98 and in phase_diagram §1d is FALSE at θ = ½.
+- **Correction to earlier claims.** Items 92, 94, 97 and 98 stated the conjecture for all j. The implication arithmetic stands, but the all-j hypothesis is now known false at ½, and only H_trunc remains a live conjecture.
+  - At θ ≠ ½ (0.45, 0.48, 0.55, 0.6) the all-j form survives the exhaustive m ≤ 10 scan.
+  - SPECULATION: θ = ½ alone failing fits the picture that there g = A₂ = 1, so the bound has no geometric slack in m on either side.

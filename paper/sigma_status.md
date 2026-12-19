@@ -60,3 +60,6 @@ Claim labels follow the project rules: PROVED, LEAN, VERIFIED, SOURCED, INFERENC
   - it holds at θ = ½ for about 55 values of j and all m ≤ 17 (worst margin 0.020 at j = 9, m = 8);
   - it **fails at θ = 0.48**, so it is quantitative, not structural (items 92, 94).
 - No O(1) bound on s_k is known (item 91).
+- **Item 103 correction.** The all-j ladder comparison is FALSE at θ = ½: exact counterexample K₆(T₁₂₀) > Q₁, and about 0.4% of residues violate at m = 10.
+  - The truncated form (j ≤ m+1) suffices for sup s ≤ 0.86 (PROVED) and is VERIFIED to m ≤ 17.
+  - The smallest violator is j ≥ 120 at every m ≤ 10.
