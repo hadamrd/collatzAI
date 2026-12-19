@@ -202,3 +202,35 @@ Nothing in this section proves anything about Collatz, about Pratiher's Conj 5.7
    - H_trunc is VERIFIED to m ≤ 17 (item 94), and H_Ψ,trunc is to be scanned (item 162).
    - The near-T₁ residue paths correspond to integers j ≈ 3^m with weight ≈ 4^{−3^m}, so they are invisible to the overlap sum.
 5. **Net.** sup s_k < ∞ ⟸ H_Ψ,trunc (PROVED reduction; LEAN `psi_bound` for the induction). The GAP is a uniform-in-n bound on K_{n−1}(T_j) for the *small* j ≤ n only. This is a much smaller family than all residues, but its proof would still need the fine-shell structure at those j. Nothing here proves anything about Collatz.
+
+## Consolidation of items 151–168 (item 169)
+
+### Table
+| claim | status | item |
+|---|---|---|
+| H_Ψ (relative shell bound, Ψ < 3/2) ⇒ sup s < ∞; truncated version (j ≤ n) suffices with item 103's tail | PROVED (conditional); LEAN `psi_bound` | 151, 154, 159 |
+| exact low-conductor maxima: v = 0, Σ_{c≤8} S_c ≤ 0.358256846122; v = 1, ≤ 0.292471538049 | PROVED (exact rationals, e174); float agrees ≤ 5.6e−10 | 157 |
+| all-residue sup Ψ = 0.620 (m = 15), along one 3-adic integer j* for m ≥ 8, with shells decaying ×0.76 | VERIFIED | 153, 155, 156 |
+| near-T₁ residue paths: plateau of κ·s_c for k+1 ≤ c ≤ 2k+1, then decay; heights ∝ (1 − θ²)^k after s-normalization | VERIFIED (½ to k = 10; 0.52 pre-registered; 0.53, 0.55) | 159–166 |
+| clean-regime boundary c = 2k+1: ε(u) is additive mod 3^{k+1} and not beyond | PROVED; LEAN `eps_mul`, `eps_add_mod` | 167 |
+| ladder group law T_a∘T_b = T_{a+b}; near-T₁ values are cross-correlations of (T₁*μ, μ) | PROVED; LEAN `ladder_group` | 167 |
+| near-T₁ jump = antisymmetric part J_k; J_k/s_{k+1} ∝ (−(1 − θ²))^k | decomposition PROVED; scaling VERIFIED (0.53 pre-registered) | 167, 168 |
+| truncated Ψ_trunc: 0.2995 (J = m+1), 0.338 (J = 3m), converged to m = 17 | VERIFIED | 162 |
+| comparison off ½ (0.45 adapted; 0.55, 0.6 absolute), m ≤ 14 | VERIFIED (no violation) | 158 |
+
+### Logic flow
+1. **Reduction.** sup s_k < ∞ ⟸ H_Ψ,trunc: for j ≤ n, Σ_{c ≥ v₃(j)+2} S_c(j) ≤ Ψ·max_{c<n} s_c with Ψ < 3/2. This is PROVED; the induction step is formalized in LEAN.
+2. **Data.** Ψ_trunc ≈ 0.30–0.34, converged (m ≤ 17). That is a factor ≈ 4.5 below the threshold. Under it, sup s ≲ 0.86 (conditional).
+3. **What a proof of H_Ψ,trunc must control.** For each fixed small j, the shell series Σ_c S_c(j) is a fixed series whose terms decay geometrically in the data (e.g. j = 9: limit margin +0.031). The difficulty is uniformity in n as J = n grows. New j enter at depth ~log₃ j, so this is the all-residue structure seen at finite depth.
+4. **All-residue structure (now mapped).**
+   - (a) Around the identity (j = 3^v j′), the clean regime m ≤ 2v+1 gives a coherent sum ≈ base + 0.03.
+   - (b) Around T₁ (j = 1 + 3^k u), the clean regime c ≤ 2k+1 gives plateaus of height ∝ (1 − θ²)^k.
+   - (c) Both boundaries are the same arithmetic fact, additivity of ε (PROVED).
+   - (d) INFERENCE: around any affine ladder state the same picture holds with a state-dependent factor, and the sup is attained at small depth (j* at v = 0).
+5. **GAP.**
+   - (i) Prove that shells decay beyond the clean regime (the dynamical step after 2k+1).
+   - (ii) Prove the (1 − θ²)^k height law; the J_k recursion is item 170.
+   - (iii) Combine with the finite exact certificate (157) into a uniform bound.
+   - None of (i)–(iii) is done.
+
+Nothing here proves anything about Collatz, about Pratiher's Conj 5.7, or unconditionally that sup s_k < ∞.
