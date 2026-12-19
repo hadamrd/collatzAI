@@ -2,7 +2,7 @@
 g_c^(d)(r) = sum_{k' unit mod 3^c, k' = r mod 3^d} P^(c)_{k'} / mass_c,  r unit mod 3^d  (uniform = 1/phi(3^d)).
 Reports, per d: TV distance of g_c to uniform, TV distance between consecutive shells g_c, g_{c-1}, and the
 largest Fourier coefficient of g_c at units-level frequencies (= max over j with v3(j) = c-d.. of S_c(j)/mass_c).
-usage: law.bin N theta m"""
+usage: law.bin N theta m [d list, e.g. 2,3,4]"""
 import sys, numpy as np
 path, N, th, m = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4])
 mu = np.fromfile(path, dtype=np.float32); mu = mu/np.float32(np.sum(mu, dtype=np.float64))
@@ -15,7 +15,8 @@ while f < M:
 nu = lv[m].astype(np.float64)[(p4 - 1)//3 % M]; del p4
 P = np.abs(np.fft.fft(nu))**2; del nu
 print(f"theta={th} m={m}")
-for d in (3, 4, 5):
+DS = tuple(int(x) for x in sys.argv[5].split(',')) if len(sys.argv) > 5 else (3, 4, 5)
+for d in DS:
     D = 3**d; units = np.arange(D) % 3 != 0; nu_ = units.sum(); prev = None; rows = []
     for c in range(d, m+1):
         kp = np.arange(1, 3**c); kp = kp[kp % 3 != 0]
@@ -35,6 +36,7 @@ for d in (3, 4, 5):
         rows.append(f"c={c}: TV(unif) {tvu:.4f} TV(prev) {tvp:.4f}{rot}")
         prev = g
     print(f" d={d} ({nu_} cells): " + ' | '.join(rows[-8:]), flush=True)
+    print(f"   d={d} TV(unif) series c={d}..{m}: " + ' '.join(r.split('TV(unif) ')[1].split(' ')[0] for r in rows), flush=True)
     if d == 4:
         top = np.argsort(-prev)[:6]; r = np.arange(D)[units]
         print("   limiting-shell d=4 profile, top cells r:g*phi = " + ' '.join(f"{int(r[i])}:{prev[i]*nu_:.3f}" for i in top) +

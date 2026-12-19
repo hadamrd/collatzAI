@@ -1897,3 +1897,47 @@ Setup: z = y + 3^v t, with top block t ∈ Z/3^L. W_v(u₀, k) is the sum over y
   - Translation: `geom_weight` is a polynomial identity stated over Int; it therefore holds in Z[θ], in particular at θ = ½.
   - The eigenvalue statement itself (characters of ⟨2⟩ are eigenvectors of the marginal operator) is one-line multiplicativity and is not formalised.
 
+
+#### Item 129 — coarse shell profile = u₀-twisted digit spectrum; the "stationary" profile decays (e159, e154)
+
+**Correction to item 127 (PROVED).** The spectrum is real, so W(u₀,k) = W(u₀,−k). Since −1 = 2^{ord/2}, only *even* characters r are excited.
+- The relevant slowest mode is r = 2, with relative eigenvalue |ĝ(2π·2/ord)|:
+
+  | θ | L | r = 2 eigenvalue |
+  |---|---|---|
+  | ½ | 3 | 0.910 |
+  | ½ | 4 | 0.988 |
+  | 0.6 | 3 | 0.842 |
+
+  The r = 1 values listed in item 127 (0.974, 0.997, 0.951) have zero amplitude.
+- This explains why the 0.974 mode amplitudes were noise, and why the 0.910 mode was the coherent one.
+- The law17 rate 0.892 at v = 14, still rising, is now close to its asymptote 0.910 (VERIFIED trend).
+
+**Twisted duality (PROVED in the clean regime v = c − d ≥ d − 1; VERIFIED to ≤ 6e−15, d = 2, 3, θ = ½, 0.6, all v).**
+- For j = 3^v j′, T_j acts as the translation z ↦ z + 3^v·u₀(z)·j′·ε mod 3^c, where ε = (4^{3^v} − 1)/3^{v+1} mod 3^d. This uses (1 + 3^{v+1}ε)^{j′} ≡ 1 + 3^{v+1}j′ε mod 3^{v+1+d} when v+1 ≥ d.
+- Hence the coarse profile of shell c at resolution 3^d is
+
+  g_c(r) ∝ Σ_{u₀} W_{c−d}(u₀, C·r·u₀^{−1}),  C = ±ε^{−1}.
+
+  The sign is the k ↦ −k symmetry. Observed: ε = 7 (d = 2) and 16 (d = 3); the best C is 4/5 and 22/5.
+- **Consequence (PROVED).** If W(u₀,·) is k-orbit-constant, g_c is uniform. So the limit found in items 125/127 forces the coarse profile to become uniform.
+
+**Item 122's "stationary nonzero limit" is FALSIFIED as asymptotic (VERIFIED, law14).** TV(g_c, uniform) decays geometrically:
+
+| θ | d = 2 (c = 2..14) | rate | d = 3 | rate |
+|---|---|---|---|---|
+| ½ | 0.2665 → 0.0101 | ≈ 0.78 | 0.2774 → 0.0642 | ≈ 0.94 |
+| 0.6 | 0.2712 → 0.0026 | ≈ 0.645 | 0.2695 → 0.0386 | ≈ 0.89 |
+
+- At d = 4 the per-level decay is ≥ 0.985: ½ is flat at 0.123 for c = 11..14, and 0.6 goes 0.0924 → 0.0898. This is unresolved at c ≤ 14 (INFERENCE: it also decays, slowly).
+- Item 122's plateau was the d = 4–5 slow decay seen over too few levels.
+
+**Who sets the rate (VERIFIED).** I iterated D alone (no inflow) from the true W_{v₀} and computed the twisted profile.
+- D-only decays at ≈ 0.64 (½) and ≈ 0.52 (0.6) at d = 2, matching the r = 2 predictions 0.655 and 0.524.
+- The truth decays more slowly: ≈ 0.78 and ≈ 0.645. The same holds at d = 3.
+- So the coarse profile is **sustained by the cross-branch inflow X**, even though X carries only ~0.15% of the mass.
+
+**Reading for the gap (INFERENCE).**
+- The heavy tails of item 121 are a *transient* coarse profile. At each resolution d it decays geometrically, at a rate set by X, and that rate → 1 as d grows.
+- So a bound on sup_j of the coarse part must control the X-driven profile uniformly in d. Neither D's gap (which closes like 9^{−L}) nor stationarity can supply it.
+- Item 130 (X's rate vs the sigma slow mode) is now the sharper question.
