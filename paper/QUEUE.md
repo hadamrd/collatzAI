@@ -21,7 +21,7 @@
 - **Scope flag = stop.** If a result suggests the line no longer serves the target, write the flag in LOG.md and stop the loop. Do not just note it and continue.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 1 / 10** *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 0 / 10** *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 
@@ -347,6 +347,7 @@
    - Compute it along the reductions of the level-16 argmin, and along each level-n argmin, for n = 8..16.
    - Pre-registered: n·η_n stays in [0.8, 2.0] for n = 10..15, i.e. η ≈ c/n, non-summable, consistent with Exp 32's 1.3/n. Falsified if n·η_n trends monotonically outside the band; if η decays faster (summable), that points to a positive infimum.
    - Compute is capped (law17 ≈ 1.4 GB peak in e186; this needs only the marginals).
+   - *Sharpened before running:* the scored chain is the reductions x₁₆ mod 3^n of the level-16 argmin x₁₆, as in Exp 32, which used the thinnest root. The per-level argmins are reported but not scored. Also report whether the chain takes the losing lift, i.e. whether D_{n+1}(x₁₆ mod 3^{n+1}) is the min of the three lifts.
 199. [ ] `[(MIN) I24(b), phase threshold]` **Is Collatz strictly inside the thick phase?** Exp 70 found exponential decay of the least atom at θ ≤ 0.35, a tie at 0.40, and polynomial decay at ≥ 0.45 (n ≤ 13).
    - Refine with the existing law14 files at θ = 0.40, 0.42, 0.44, 0.45, 0.48. For each, fit log min D_n against n (exponential) and against log n (polynomial) over n = 9..14, and compare residuals.
    - Pre-registered: the switch θ_min is in [0.38, 0.45], strictly below ½. Falsified if the exponential fit wins at any θ ≥ 0.45.
