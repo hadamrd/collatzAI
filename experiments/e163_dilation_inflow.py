@@ -25,6 +25,11 @@ for w in range(wmin, wmax+1):
         mV = abs(Vm[:, 0].sum()); mI = abs(I[:, 0].sum()); mr = Wmass/Wp
         nI, nNI, nNV = np.linalg.norm(I), np.linalg.norm(Nproj(I)), np.linalg.norm(Nproj(Vm))
         rate = (mI/Ip_mass/mr) if Ip_mass else float('nan')
+        LV = Nproj((p1sq*(D1 @ Vp.ravel())).reshape(nU, B)); NI = Nproj(I)
+        cIL = float(np.vdot(LV.ravel(), NI.ravel()).real/(np.linalg.norm(LV)*np.linalg.norm(NI)))
+        cIL_c = complex(np.vdot(LV.ravel(), NI.ravel())/np.vdot(LV.ravel(), LV.ravel()))
+        print(f"      slaving: cos(N I_w, N loop V_w-1) = {cIL:+.4f}; best complex scalar N I ≈ c N loopV: c = {cIL_c.real:+.4f}{cIL_c.imag:+.4f}i;"
+              f" residual {np.linalg.norm(NI - cIL_c*LV)/np.linalg.norm(NI):.3f}")
         print(f" w={w}: |I|/|V| {nI/np.linalg.norm(Vm):.4f}; inflow mass share {mI/mV:.4f}, mass rate {rate:.4f};"
               f" |N I|/|I| {nNI/nI:.4f}; |N I|/|N V| {nNI/nNV:.4f}", flush=True)
         pv = (Vm, Wmass, mI)

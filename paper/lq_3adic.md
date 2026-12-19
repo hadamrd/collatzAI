@@ -2276,3 +2276,20 @@ Findings (VERIFIED):
 - So at both θ the **only** missing piece is the non-constant inflow into 2Z+1 from (W+1)/2, 8W+5, 2W+3, …
 - **Self-loops among these predecessors (PROVED).** For a b = b′ loop, a_T(3 − 2^b) = m_T − 1. Of the states above, only 2Z+1 (b = 1) and (Z+1)/2 (b = 2, relative weight θ²(1−θ²)) have self-loops; 8W+5 and 2W+3 do not.
 - Item 143 is now: close the inflow using the (Z+1)/2 loop and the loop-free links.
+
+#### Item 143 — closing the 2Z+1 inflow: scalar slaving FALSIFIED; no finite closure yet (e163)
+
+- **Hypothesis tested.** Item 138 found |N I|/|N V| ≈ 1.5% at every w (½), which suggested that the inflow's non-constant part is slaved to V. If so, N I_w ≈ c·N(p₁²D₁V_{w−1}), and the closure would be a rescaled loop.
+- **Result (VERIFIED, law14, L = 3, w = 7..11): FALSIFIED.**
+
+  | θ | cos(N I_w, N loop V_{w−1}) | best scalar c | residual |
+  |---|---|---|---|
+  | ½ | −0.24 to +0.03 | −0.0038 to +0.0005 | 0.970–0.999 |
+  | 0.6 | −0.23 to +0.26 | −0.024 to +0.015 | 0.965–0.998 |
+
+  The inflow's digit structure is nearly orthogonal to the loop image. It is independent structure, coming from the other predecessor states of item 145: (Z+1)/2 via (3,1), 8Z+5 via (1,3), 2Z+3 via (3,3), (5,1), (1,5), …
+- **Status of the pre-registered item 143** ("½, d = 3 model within 0.003 at v = 12–14 with the refined E → 2Z+1 link"). **NOT ACHIEVED.** No finite closure has been built.
+  - The predecessor states form the infinite affine graph (items 73, 85). Of these, only (Z+1)/2 has its own self-loop (b = 2, relative weight θ²(1−θ²)).
+  - (Z+1)/2 is the transpose of 2Z−1, the state in item 85's chain, which is itself related to the translation state Z−1 by halving.
+  - So the residual of the coarse-profile model at d = 3 is fed by the **same translation → 2Z−1 → … → 2Z+1 chain that carries the s_k slow mode**. That connection is now concrete at the digit level (INFERENCE from the exact predecessor structure; the rates are not yet matched).
+- Follow-up queued as item 148: a multi-state closure with an explicit truncation.
