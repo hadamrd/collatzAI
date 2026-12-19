@@ -2190,3 +2190,11 @@ Only (ii) reaches the coarse shell profile, through the chain T₁ → identity.
 - At d = 3, θ = ½ it needs the 2Z+1 inflow. That is the sigma slow-mode chain translation → 2Z−1 → G → E → 2Z+1 (item 85), now at the refined level.
 - At θ = 0.6 it also needs the T₂ sector.
 - This links the two phenomena more tightly. The same inflow that carries the s_k slow mode supplies the residual of the coarse profile at finer resolution (INFERENCE).
+
+#### Item 141 — resolvent form of the forced regime (e167): CONFIRMED (consistency)
+
+- **Formula.** LOOP's non-nilpotent eigenpairs (λᵢ, eᵢ), with |λᵢ| = ω₁λ₀, give the forced solution W_v = Σᵢ cᵢλᵢ^{v−6}(I − D/λᵢ)^{−1} M eᵢ, where M = Tower∘B∘A.
+- **Check.** Its twisted non-uniformity matches the iterated closed model (L = 2, ½, v₀ = 6) to within 0.3% at v = 40..45: ratios 0.99695, 0.99867, 1.00005, 1.00110, 1.00184, 1.00232.
+  - The registered criterion was ≤ 1%.
+  - The ±0.25% residual is D's homogeneous part, still decaying as (0.655/0.75)^n ≈ 0.005 at n = 39.
+- **Meaning.** Asymptotically, the coarse profile at resolution 3² is a fixed resolvent image of the 2Z+1 digit non-uniformity, rotating with LOOP's phase (±1/3 per level) and decaying exactly as ω₁ = 1 − θ² relative to mass. This is a statement about the model; its validity at ½, d = 2 is item 139.
