@@ -140,4 +140,26 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
     - E7 headline: `e218_headline_audit.py`: two independent constructions (Tao push-forward Y = 2^{−a}(1+3Y′) vs syr pull-back) agree exactly for n ≤ 3 (5/3, 15/7, 177005/67963) and to 0 in float for n ≤ 9 (Q₉ = 5.3984, increments ≈ 0.466, cf. Pratiher's 0.47k). Kernel (`EHeadAudit.lean`): proved cast lemma Q n = ↑(QQ n); **theorems Q 1 = 5/3, Q 2 = 15/7 about the real Q**; Tao's mod-9 table; wrong variant 2(b): the X-law ≠ syr mod 9 (exact, 188/(21·63) at x = 1). Fresh agent: no defect in the statement; required caveats recorded under E7 (Syrac identification is paper + computation; "→ ∞" now proved as Q_tendsto_atTop).
     - E6′: `e219_e6prime_audit.py` (exact, n ≤ 3, K ≤ 54): convergence from below within the tail; wrong variants (2^L ≢ 1: converges to a different law; letter 0 included: mass 4). Fresh agent: statements OK (G = Geom(½) on a ≥ 1; ModEq direction right; orientation Syrac = 2^{−a}(1+3Syrac′) confirmed against the series in both index forms, n ≤ 3, K ≤ 7; hypothesis sharp at n = 2 for L = 1..18). Caveats recorded: (i) syr ↔ probability law is a paper translation (no Syrac in Lean); (ii) syr K G is the defective (dropped-words) truncation, mass (1 − 2^{1−K})^n, not conditioned Geom; (iii) no joint limit: Q n → ∞ is about the K = ∞ object only; (iv) n ≥ 1 in syr_link_headline is cosmetic; (v) Q = (3/2)·(L² mass on the units), matches Pratiher's normalization.
   - Failures: 0.
+- 2026-12-19, director's orders (7).
+  - **Item 1, Tao's Lemma 1.12: LEAN.**
+    - `ETao.lean`: `wext`, `ser` (Tao's series Σ_{i<n} 3^i·(2⁻¹)^(a₀+…+a_i) in ZMod (3^n)), `lawK` (word-sum law), and **`syr_eq_lawK`**: syr K P n x = lawK P K n x for x < 3^n, for ANY letter weights P. The recursion is proved, not assumed. Peak 3.55 GB.
+    - `ETaoLimit.lean`:
+      - `ser_reduce`: the length-(n+k) series reduces mod 3^n to the length-n series;
+      - **`tao_law_hasSum`**: for Geom(½) letters, the word sum over Fin n → ℕ has sum syr (Lh n) (Pfold (Lh n)) n x;
+      - `tao_law_mass`: total mass 1;
+      - **`Q_eq_tao`**, **`tao_L2_mass_tendsto`**: 3^n Σ_x P(Syrac ≡ x)² → ∞.
+      - Peak 3.90 GB, close to the cap. Do not add imports.
+    - Replay: standard axioms only; leanchecker exit 0 on both files.
+    - Audit:
+      - `e221_tao_link_audit.py`: exact, random rational weights, n ≤ 3. Wrong variants differ: flipped index (X-law) and 2 in place of 2⁻¹. ser_reduce is checked 200 times. Geom word sums converge from below.
+      - Kernel (`ETaoAudit.lean`): Tao's mod-9 table is computed from the series; the wrong variant differs.
+      - Fresh agent: no defect. Caveat: Lean has no probability space. "This product-pmf word sum = P(Syrac ≡ x mod 3^n)" is a modelling step, checked by Monte Carlo of the actual series (n ≤ 4).
+  - **PRIOR ART, found this session (CORRECTION).** El Jaouhari's Lean project, at the commit we replayed on 2026-12-18 (e4a195f, dated 2026-11-11), already contains:
+    - `collisionEnergy_linear` + `atom_floor`. Here collisionEnergy n = (2/3)·Q_n exactly: atomMass = (syracuseLaw n r).toReal, and syracuseLaw is identified with Tao's syracPMF. The result is (2/3)Q_n ≥ 10/9 + (4c/9)(n−1) for some c > 0, i.e. **linear growth**. This is item (2), proved via Tao's mixing.
+    - `model_not_memLp_two`: no density of `unitDensityMeasure` (the Syracuse measure on the 3-adic units, cylinders = syracuseLaw) is in L²(unitHaar). That is the **measure form E9**.
+
+    Our notes (phase_diagram "They leave c_k → ∞ open. Our endpoint theorem … proves it") referred to Pratiher only and missed this. Our headline is therefore NOT new as a result. Its value is a short, mixing-free proof, plus the explicit series formalization.
+
+    Status of the check: kernel replay of those modules passed on 2026-12-18 (`experiments/lean/eljaouhari_audit/leanchecker_390.txt`: DensityEnergy, DensityRegularity, AtomFloorBridge, OffsetLaws OK), and the static scan found no sorry/axiom. The direct `#print axioms` on these four theorems (`PriorArtCheck.lean`) could NOT run: the build artifacts were deleted, and the disk is at 97% (8 GB free), too little to rebuild (Mathlib cache plus 3836 jobs).
+  - Items 2 and E9: done by prior art, as above. A mixing-free E9 would mean porting the E-chain (≈1500 lines) to their older toolchain (v4.30.0-rc2, Mathlib 5450b53) and rebuilding there. **Blocked on disk space.** Alternatively, build 3-adic Haar + infinitePi in our project; the memory risk is high, since builds already peak at 3.9 GB.
 
