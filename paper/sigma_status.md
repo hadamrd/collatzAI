@@ -150,7 +150,7 @@ The coarse shell profile, i.e. the heavy tails and the obstruction to a uniform 
 | X's non-constant part decays at 1 − θ² | follows from the two rows above at ½ (VERIFIED ±0.005); at 0.6 the inflows into 2Z+1 add slower parts | 130, 135–139 |
 | 2Z+1 inflow is orbit-constant at the digit level (≤ 0.1% non-constant at ½) | VERIFIED | 138 |
 | closed 3-sector model reproduces the d = 2 profile rate to ≤ 0.003 (law17, pre-registered) | VERIFIED | 139 |
-| same model at d = 3 / θ = 0.6 | FALSIFIED: needs the 2Z+1 inflow (sigma chain) at ½ and the T₂ sector at 0.6 | 140 |
+| same model at d = 3 / θ = 0.6 | FALSIFIED: needs the 2Z+1 inflow (sigma chain) at both θ. *Corrected by items 144–145:* the 0.6 miss is not T₂ (≤ 0.004); it is the other T₁ predecessors, i.e. the 2Z+1 inflow one level later | 140, 144, 145 |
 | "X rate = sigma slow mode" | FALSIFIED | 130 |
 
 **Reading (INFERENCE).** The dilation state 2Z+1 is central to both open problems:
@@ -158,3 +158,34 @@ The coarse shell profile, i.e. the heavy tails and the obstruction to a uniform 
 - its **digit-level non-uniformity**, transported by its single-branch self-loop at exactly 1 − θ², feeds the coarse shell profile through T₁.
 
 At fine resolution the D-transported part decays only at |ĝ| → 1, so a uniform-in-j bound (H_δ) would have to control the 2Z+1 digit non-uniformity together with D's slow phase mixing. Neither is bounded yet (GAP). Nothing here proves anything about Collatz or about Conj 5.7.
+
+## Consolidation of items 142–151 (item 152)
+
+### Structure of the excess K_m(T_j) − Q_{v₃(j)}, by regime (½ unless stated)
+| claim | status | item |
+|---|---|---|
+| refined halving G^{T₁}_w(Y/2, δ) = θ·G^{2Z+1}_w(Y, δ): the 3-sector model is really 2 sectors | PROVED, LEAN `halve_t1`, `pair_support`; VERIFIED ≤ 1.4e−8 | 145 |
+| exact predecessor decomposition of any affine-state sector | PROVED; VERIFIED (norm 0.9966, cos 0.9999) | 145 |
+| 2Z+1 inflow slaved to the loop image (scalar closure) | FALSIFIED (cos ≈ 0) | 143 |
+| finite multi-state closure of the inflow | FALSIFIED: the predecessor graph is an open tree with only two loops, 2Z+1 (b = 1) and (Z+1)/2 (b = 2) | 148 |
+| clean regime (m ≤ 2v+1): the excess is a coherent sum over resolutions d = c − v, with per-d maxima peaking at d ≈ 4 (≈ 0.06) and a tail of ≈ ×0.75–0.80 per d | VERIFIED v ≤ 9 (law14, law17 coset method e170) | 142, 147, 149 |
+| simultaneous attainment of all per-d maxima by the worst j | VERIFIED v ≤ 7; FALSIFIED at v = 8 (d3), degrading at v = 9 (4 of 8 d miss) | 142, 147, 149 |
+| decay front: fixed-d maxima rise, then decay; the front moves to larger d with v | VERIFIED v ≤ 9; the pre-registered sharp-front predictions FALSIFIED by small margins | 147, 149 |
+| clean-regime Σ-max bound − base plateaus at ≈ +0.03 (v = 6..9) | VERIFIED where complete, INFERENCE with 1–2 extrapolated shells | 150 |
+| tail-inclusive Σ-max ≤ 0.05 | FALSIFIED (≈ +0.09); the tail shells are in the non-clean regime | 150 |
+| small v (0, 1): the excess (up to +0.110 at (1,14)) is carried by low conductor shells c = 3..6, not coherent sums | VERIFIED; coherent-sum structure FALSIFIED at v = 0, 1 | 151 |
+| H_Ψ: Σ_{c ≥ v+2} S_c(j) ≤ Ψ·max_{c ≤ m} s_c, Ψ < 3/2 ⇒ sup s < ∞ | PROVED (conditional; uses overlap formula and `wsum_add_const`); LEAN of the induction queued (154) | 151 |
+| H_Ψ with Ψ ≈ 0.5–0.6 | CONJECTURE; spot values only, exhaustive scan queued (153) | 151 |
+
+### Logic flow, as it now stands
+1. **Proved part.** s_n = Σ_j 2·4^{−j}K_{n−1}(T_j) (overlap). Then the first separation and the shell decomposition write K − Q_v = −s_{v+1}/2 + Σ_c S_c(j). Any uniform bound on the shell sum bounds sup s, either absolutely (H_δ) or relatively (H_Ψ).
+2. **Absolute versus relative.**
+   - Any finite δ in H_δ already gives sup s < ∞. So H_Ψ is not a stronger conclusion.
+   - What H_Ψ adds is that it is the form an *inductive* proof could take: bound the level-m shell sum by the shell masses s_c, c ≤ m, and close the loop through the overlap formula. That needs the shell sum to be controlled by shell masses with constant < 3/2. Data suggest ≈ 0.6, a factor-2.5 margin (INFERENCE).
+3. **What would have to be shown (GAP), in two regimes.**
+   - (a) **Clean regime.** The coherent sum over d is bounded by a fixed multiple of shell mass. Here the mechanism is understood: D-transport plus the tree inflow into 2Z+1, the same chain that carries the s_k slow mode. But no closed recursion exists (item 148), so a bound would have to be a *tree-sum* estimate, a weighted sum over paths ∏ p_b p_b′ against growth.
+   - (b) **Non-clean / small v.** A finite list of low conductor shells (c ≤ 6) that are level-independent (item 123). These are, in principle, finitely checkable objects. A proof would need their contribution bounded uniformly in m, which is plausible because they are fixed, but the m-dependence enters through the fine shells c > 6 aligned with j, and that is unproved.
+4. **Next falsification targets.** Item 153 (exhaustive Ψ scan; falsified if sup Ψ > 1.2 or trending past 1.5) and item 154 (LEAN induction).
+
+Nothing in this section proves anything about Collatz, about Pratiher's Conj 5.7, or even sup s_k < ∞ unconditionally.
+
