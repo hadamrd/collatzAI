@@ -1831,3 +1831,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - R_m = 0.4708, 0.4714 at m = 15, 16, still rising.
   - The increments fit both geometric decay (0.91, R_∞ ≈ 0.477) and harmonic decay (≈ 0.009 log m).
   - Amended the §9.3 reading to Q_n = (0.47 ± 0.01)n + o(n). The endpoint theorem is unaffected.
+- **Item 44 (e114 Prony).**
+  - The excess of the top off-diagonal rate over max(3p₁², 1) peaks at the crossing θ* = 0.4226 (0.052), with complex Prony roots in [0.40, 0.45].
+  - Broke my own reading: a near-degenerate transient gives the same peak, and the three estimators disagree at θ = 0.42 (1.01 / 1.03 / 1.057). So repulsion vs transient is UNDECIDED, and the item-36 "likely FALSIFIED" was softened to "in doubt".
+  - Everything stays ≪ A₂.

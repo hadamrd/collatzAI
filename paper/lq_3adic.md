@@ -710,7 +710,7 @@ New laws: θ = 0.35 and 0.45 at N = 14, θ = 0.42 at N = 16. Two columns are tra
 - Pre-registered criterion: a plateau above 1.02 at θ = 0.42 would force revision.
   - The R ratio has not plateaued, but it is still falling *from above*. A positive combination of pure exponentials cannot do that, so there is a polynomial factor.
   - The D ratio, which is the rate estimate under that polynomial form, is stable at ≈ 1.03 > 1.0092.
-  - **Verdict: the refinement "R_m ≍ max(3p₁², 1)^m" is likely FALSIFIED near the crossing.**
+  - **Verdict (softened by item 44): the refinement "R_m ≍ max(3p₁², 1)^m" is IN DOUBT near the crossing, not established as false.**
   - At θ = 0.45 the subleading decay 0.95 also exceeds 3p₁² = 0.9075.
 - **Reading (INFERENCE).**
   - The 2Z+1 loop is not isolated. e109 found the generic states 7Z+1, 5Z+1, 4Z+3, … growing at the same rate as the loop, which suggests they share one strongly connected off-diagonal component.
@@ -764,3 +764,18 @@ Growth K_m/K_{m−1}, last four levels:
 - The 5-step decay factor is 0.671, between the two models' predictions (0.62 geometric, 0.69 harmonic). **N = 16 cannot decide.**
 - **Amendment to §9.3.** "Q_n ≈ 0.466n" becomes: Q_n = (0.47 ± 0.01)·n + o(n), possibly with an n log n term of coefficient ≲ 0.009. The endpoint theorem (Q_n → ∞) is unaffected.
 - Mechanism note (INFERENCE): at θ = ½, 3p₁² = 0.75 < 1, so the slow approach is the generic "1" mode. A c/m approach would indicate spectrum accumulating at 1 (no gap), as expected for a Haar-invariant Markov dual.
+
+**Item 44: level-repulsion peak test (VERIFIED numerics, `experiments/e114_prony.py`; verdict: peak confirmed, cause undecided).**
+Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New laws at θ = 0.40, 0.4226, 0.44 (N = 14).
+- **Windows m = 12, 13.** For every θ ∈ [0.40, 0.45] the roots are **complex pairs** (|Im| ≈ 0.02–0.05). That signals a near-double root, i.e. two nearly degenerate modes across a band around the crossing. At θ = 0.3, 0.35, 0.5 the roots are real.
+- **Window m = 14 (real roots).** Excess of the top root over max(3p₁², 1):
+
+| θ | 0.3 | 0.35 | 0.40 | 0.42 | 0.4226 | 0.44 | 0.45 | 0.5 |
+|---|---|---|---|---|---|---|---|---|
+| excess | 0.0016 | 0.006 | 0.026 | 0.048 | **0.052** | 0.026 | 0.017 | 0.0013 |
+
+- **The excess peaks at θ* = 1 − 1/√3, as predicted.** The falsification condition (an excess monotone in θ) is not met.
+- **Breaking it.** A near-degenerate pair with *no* true repulsion also gives finite-m apparent excess that peaks at the crossing (R ≈ (a + bm)r^m gives an apparent ratio r(1 + b/(a + bm))).
+  - The estimators disagree at θ = 0.42: Prony at m = 14 gives 1.057, D ratios give 1.03, and the restricted Perron root (item 42) gives about 1.01.
+  - So the data cannot separate true level repulsion (ρ_off > max(3p₁², 1)) from a transient of a near-degenerate cluster (ρ_off = max). Hence the softened item-36 verdict.
+- Unaffected: all estimates are ≪ A₂, so the q = 2 conjecture is untouched.
