@@ -2252,3 +2252,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Replay passed, including leanchecker on PhaseEdgesQ. Lean values match the independent Python (Q₁ = 5/3, Q₂ = 15/7 kernel-checked).
   - A fresh-agent gap ("exact fold" was a definition only) is fixed.
   - Noted for E7: the 3^{−a} wrong variant in the audit spec is wrong (3ΣP² = 3/2 > 1).
+- **E7 audit spec fixed (2026-12-19).** The wrong variant 2(a) is now folded Geom(2/3) letters: E5 is false at L = 6 (3ΣP² = 2379/3325) and at L = 18; at L = 2 it still holds. The old 3^{−a} variant satisfied E5 (3/2 > 1). The spec no longer claims Q_n is bounded for the variant; that is open.

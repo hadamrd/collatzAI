@@ -36,7 +36,11 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
 1. A computable ℚ twin of Q with a proved cast lemma. `#eval` gives Q₁ = 5/3 and Q₂ = 15/7 (Pratiher's c₁, c₂) exactly, and Q₃ (and Q₄ if feasible).
    - An independent Python implementation of the same definition reproduces Pratiher's c₁..c₁₆ (c₁₆ = 8.684948) and agrees with the Lean values where both exist.
 2. Wrong variants must NOT be covered by the proof:
-   - (a) Letters ∝ 3^{−a}: there 3ΣP² < 1, so E5 fails and Q_n stays bounded. Show the E5 inequality is false for that variant.
+   - (a) **Folded Geom(θ) letters with θ > ½** (corrected 2026-12-19). Take θ = 2/3: P_θ L a = (1−θ)θ^{a−1}/(1−θ^L) for 1 ≤ a < L, and P_θ L 0 = (1−θ)θ^{L−1}/(1−θ^L) (letter 0 = letter L). Mass is 1, and 3ΣP² → 3(1−θ)/(1+θ) = 3/5.
+     - **Check in Lean (ℚ #eval + `decide`/`norm_num`):** the E5 inequality 3·Σ_{a<L} P_θ(a)² ≥ 1 − 4^{1−L} is FALSE at L = 6 (3ΣP² = 2379/3325 ≈ 0.715) and at L = 18 (≈ 0.601). So the headline proof, which uses E5, does not apply to this variant.
+     - Do *not* test at L = 2 (n = 1): the fold there gives 3ΣP² = 39/25 > 1.
+     - Do **not** claim that Q_n stays bounded for this variant. Boundedness for θ > ½ is the open L²-density problem (l2_endpoint_note §6 Open 1; Bet 1 wall W_D). The audit point is only that the proof does not cover it.
+     - *Why the old variant was wrong:* letters ∝ 3^{−a}, normalized, are Geom(1/3). There 3ΣP² = 3/2 > 1, so E5 holds and the variant fails nothing (EPfoldAudit.lean (c)). Any Geom(θ) with θ < ½ has A₂ = 3(1−θ)/(1+θ) > 1. Only θ > ½ makes E5 fail.
    - (b) The X-law (the flipped-index recursion of Stage 0): show exactly that it differs from `syr` mod 9 (Tao's table), so the headline says nothing about it.
 3. Fresh-agent attempt to show the headline is weaker than claimed. Points to probe: the fold, the letter-0 convention, the normalization, and the "unbounded" quantifiers.
 
@@ -71,6 +75,6 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
     - (c) Fresh agent: all statements OK and non-vacuous. It found the "exact fold" WEAKER than claimed (a definition only), fixed by the two HasSum theorems and replayed again. Its probe `e209_e2probe_fold.py` confirms the folded law equals Tao's unfolded law within the tail bound for n ≤ 3, exactly when ord(2 mod 3^n) ∣ L.
   - **Open, for the E7 headline audit:**
     - No Lean statement yet says that `syr L (Pfold L)` is Tao's unfolded law. That needs 2^L ≡ 1 mod 3^n; it is partly E3.
-    - **Audit-spec error:** the planned wrong variant "letters ∝ 3^{−a}" has 3ΣP² = 3/2 > 1 when normalized, so it does NOT make E5 fail. An E5-failing variant needs θ > ½, e.g. P ∝ (2/3)^a with 3ΣP² = 3/5.
+    - **Audit-spec error:** the planned wrong variant "letters ∝ 3^{−a}" has 3ΣP² = 3/2 > 1 when normalized, so it does NOT make E5 fail. **FIXED 2026-12-19:** item 2(a) now uses folded Geom(2/3), with exact values at L = 6 and 18.
   - Failures: 0. Next: E3.
 
