@@ -2253,3 +2253,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - A fresh-agent gap ("exact fold" was a definition only) is fixed.
   - Noted for E7: the 3^{−a} wrong variant in the audit spec is wrong (3ΣP² = 3/2 > 1).
 - **E7 audit spec fixed (2026-12-19).** The wrong variant 2(a) is now folded Geom(2/3) letters: E5 is false at L = 6 (3ΣP² = 2379/3325) and at L = 18; at L = 2 it still holds. The old 3^{−a} variant satisfied E5 (3/2 > 1). The spec no longer claims Q_n is bounded for the variant; that is open.
+- **Orders (5), 2026-12-19: pivot to θ > ½ (Bet 1′).** paper/bet1prime.md: R0 Parseval reduction PROVED (max decay rate > ½ log 3 ⇒ L² density). Routes K (Korobov) and W (OD/W_D) launched. Workstream 0: E6′ syr↔Tao link lemma added; EPfold split (core 3.4 GB / series 3.9 GB), replayed; build-memory rule.

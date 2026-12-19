@@ -29,6 +29,11 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
 - E4. Q-expansion: Σ_x g_a(x)² = Σ_y syr_n(y)² (via branch_sum), and Q_{n+1} = 3Σ_a P(a)²Q_n + X_n with X_n ≥ 0.
 - E5. Diagonal bound: 3·Σ_{a<L} Pfold L a² ≥ 1 − 4^{1−L}.
 - E6. Cauchy–Schwarz on the ball: odd-letter branches are supported on x % 3 = 2 (3^n of the 3^{n+1} residues), so 3K² ≤ 3^{n+1}·Σ_x G(x)².
+- E6′. **syr ↔ Tao link** (director's orders (5): required before the headline). Statement: for n ≥ 1, L with 2^L % 3^n = 1 (e.g. L = 2·3^{n−1}), and every x,
+  `Tendsto (fun K => syr K (fun a => if a = 0 then 0 else (1/2)^a) n x) atTop (𝓝 (syr L (Pfold L) n x))`.
+  - That is: the folded law is the limit of Tao's Lemma 1.12 recursion with Geom(½) letters a ≥ 1 truncated at K.
+  - Proof idea: letters a and a + L give the same child at every level m ≤ n, since ord(2 mod 3^m) ∣ ord(2 mod 3^n) ∣ L. Group the letters by residue mod L; each group's weights sum, as K → ∞, to Pfold (EPfoldSeries.Pfold_hasSum / Pfold_zero_hasSum).
+  - Lives in its own file importing EPfoldSeries. E7 does not import it.
 - E7. **Headline:** ∀ C, ∃ n, C < Q n.
 - E9 (optional, after the headline): no L² density, in measure-theoretic form.
 
@@ -43,6 +48,13 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
      - *Why the old variant was wrong:* letters ∝ 3^{−a}, normalized, are Geom(1/3). There 3ΣP² = 3/2 > 1, so E5 holds and the variant fails nothing (EPfoldAudit.lean (c)). Any Geom(θ) with θ < ½ has A₂ = 3(1−θ)/(1+θ) > 1. Only θ > ½ makes E5 fail.
    - (b) The X-law (the flipped-index recursion of Stage 0): show exactly that it differs from `syr` mod 9 (Tao's table), so the headline says nothing about it.
 3. Fresh-agent attempt to show the headline is weaker than claimed. Points to probe: the fold, the letter-0 convention, the normalization, and the "unbounded" quantifiers.
+
+**Build memory rule (director's orders (5)).**
+- Keep each E-chain module's build peak well under 4 GB.
+- The baseline is ≈ 3.4 GB, the cost of PhaseEdgesQ's real-number imports.
+- Import `EPfold` (≈ 3.4 GB), never `EPfoldSeries` (≈ 3.9 GB; it pulls in SpecificLimits), unless the lemma needs series.
+- Put each lemma in its own file and add only the Mathlib modules it needs.
+- If a build exceeds 3.8 GB, split the file before going on.
 
 **Stop rules (cron).** Stop and report when the headline is LEAN, or when one lemma fails twice.
 
@@ -77,4 +89,8 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
     - No Lean statement yet says that `syr L (Pfold L)` is Tao's unfolded law. That needs 2^L ≡ 1 mod 3^n; it is partly E3.
     - **Audit-spec error:** the planned wrong variant "letters ∝ 3^{−a}" has 3ΣP² = 3/2 > 1 when normalized, so it does NOT make E5 fail. **FIXED 2026-12-19:** item 2(a) now uses folded Geom(2/3), with exact values at L = 6 and 18.
   - Failures: 0. Next: E3.
+- 2026-12-19, director's orders (5), Workstream 0 fixes.
+  - (a) E5 wrong variant: now θ > ½ (folded Geom(2/3), done in 9b09da0).
+  - (b) Link lemma E6′ (syr ↔ Tao) added before the headline.
+  - (c) EPfold split into EPfold (core, 3.4 GB peak) and EPfoldSeries (exact-fold HasSum, 3.9 GB). Both rebuilt, standard axioms, leanchecker passed; E2 stays LEAN. Build memory rule added.
 
