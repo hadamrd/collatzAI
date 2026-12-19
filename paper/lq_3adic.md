@@ -2417,3 +2417,27 @@ Verdict: **FALSIFIED.** The decay front is not sharp: d5 is still flat at v = 9 
 - Unlike the absolute H_δ, this version is scale-consistent: each S_c(j) is a fraction of its shell mass s_c, so the hypothesis states that **the j-aligned part of the shell sum is bounded by a fixed multiple of the largest shell mass, uniformly in m**.
 - From the tables above (INFERENCE, to be checked exhaustively in item 153): (Σ S_c)/S_m ≈ (0.073 + 0.333)/(2/3) ≈ 0.61 at (0, 13) and ≈ 0.52 at (1, 14), well below 3/2.
 - **Caveat.** This is a reformulation. H_Ψ is equivalent in content to a uniform excess bound, and it is a CONJECTURE (GAP). It proves nothing about Collatz or about s_k → σ.
+
+#### Item 153 — exhaustive scan of the relative shell ratio Ψ (e172): sup Ψ = 0.620 at m = 15; not falsified
+
+**Definition.** Ψ(j, m) = (K_m(T_j) − Q_v + s_{v+1}/2)/S_m, where v = v₃(j) and S_m = max_{c ≤ m} s_c. Here S_m = s₁ = 2/3 for every m ≤ 15. The scan covers all j mod 3^m with v ≤ m − 2 (v ≥ m − 1 contributes ≤ 0 by first separation).
+
+**Data (VERIFIED, ½; law14 for m ≤ 14, law17 for m ≤ 15; the two laws agree to all printed digits at m ≤ 14).**
+- sup Ψ by m:
+
+  | m | 2 | 4 | 6 | 8 | 10 | 11 | 12 | 13 | 14 | 15 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | sup Ψ | 0.224 | 0.375 | 0.466 | 0.537 | 0.577 | 0.591 | 0.601 | 0.610 | 0.616 | **0.620** |
+
+- The argmax is always at v = 0, on low conductor shells as in item 151. The spot values of item 151 are reproduced: (0,13) 0.6097 and (1,14) 0.5226.
+- Increments for m = 9..15: 0.0211, 0.0184, 0.0144, 0.0101, 0.0083, 0.0059, 0.0047. The ratios are ≈ 0.71–0.82 (mean ≈ 0.78). m × increment falls (0.108, 0.083, 0.070), so the growth is faster-than-1/m decaying and the sup is not growing logarithmically.
+- Per-v sup at m = 15: v0 0.620, v1 0.529, v2 0.494, v3 0.451, v4 0.470, v5 0.458, v6 0.428, v7 0.398, v8 0.329, …. The higher-v series still rise by ≈ 0.015 per level, with shrinking increments. INFERENCE: clean regime ≈ (0.03 + 0.233)/0.667 ≈ 0.40, plus the non-clean tail (≈ 0.06/0.667), gives ≈ 0.49, below the v0 series.
+
+**Pre-registered falsification** ("sup Ψ > 1.2, or growth extrapolating past 1.5 by m ≈ 30"): **NOT FIRED.**
+- Geometric extrapolation (×0.78) gives sup Ψ → ≈ 0.64.
+- Even constant increments of 0.0047 give ≈ 0.69 at m = 30.
+- The margin to the threshold 3/2 is a factor ≈ 2.3 (INFERENCE beyond m = 15).
+
+**Reading.** H_Ψ with Ψ ≈ 0.64 is consistent with all data. It is a CONJECTURE, and by item 151 it would imply sup s_k < ∞. Since S_m = 2/3 is attained at c = 1, the relative form here coincides numerically with an absolute bound: excess ≤ (2/3)·0.64 − s_{v+1}/2.
+
+The open content is unchanged: a uniform-in-m bound on the v = 0 shell sums, a finite family of low conductor shells plus the aligned fine tail (GAP). Nothing here proves anything about Collatz.
