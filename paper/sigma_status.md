@@ -174,8 +174,8 @@ At fine resolution the D-transported part decays only at |ĝ| → 1, so a unifor
 | clean-regime Σ-max bound − base plateaus at ≈ +0.03 (v = 6..9) | VERIFIED where complete, INFERENCE with 1–2 extrapolated shells | 150 |
 | tail-inclusive Σ-max ≤ 0.05 | FALSIFIED (≈ +0.09); the tail shells are in the non-clean regime | 150 |
 | small v (0, 1): the excess (up to +0.110 at (1,14)) is carried by low conductor shells c = 3..6, not coherent sums | VERIFIED; coherent-sum structure FALSIFIED at v = 0, 1 | 151 |
-| H_Ψ: Σ_{c ≥ v+2} S_c(j) ≤ Ψ·max_{c ≤ m} s_c, Ψ < 3/2 ⇒ sup s < ∞ | PROVED (conditional; uses overlap formula and `wsum_add_const`); LEAN of the induction queued (154) | 151 |
-| H_Ψ with Ψ ≈ 0.5–0.6 | CONJECTURE; spot values only, exhaustive scan queued (153) | 151 |
+| H_Ψ: Σ_{c ≥ v+2} S_c(j) ≤ Ψ·max_{c ≤ m} s_c, Ψ < 3/2 ⇒ sup s < ∞ | PROVED (conditional; uses overlap formula and `wsum_add_const`); LEAN `psi_bound` for the induction step (`PsiBound.lean`, 154) | 151 |
+| H_Ψ with Ψ ≈ 0.64 | CONJECTURE; exhaustive scan sup Ψ = 0.620 at m ≤ 15, increments ×0.78, argmax always v = 0 | 151, 153 |
 
 ### Logic flow, as it now stands
 1. **Proved part.** s_n = Σ_j 2·4^{−j}K_{n−1}(T_j) (overlap). Then the first separation and the shell decomposition write K − Q_v = −s_{v+1}/2 + Σ_c S_c(j). Any uniform bound on the shell sum bounds sup s, either absolutely (H_δ) or relatively (H_Ψ).

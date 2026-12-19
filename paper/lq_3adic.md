@@ -2441,3 +2441,29 @@ Verdict: **FALSIFIED.** The decay front is not sharp: d5 is still flat at v = 9 
 **Reading.** H_Ψ with Ψ ≈ 0.64 is consistent with all data. It is a CONJECTURE, and by item 151 it would imply sup s_k < ∞. Since S_m = 2/3 is attained at c = 1, the relative form here coincides numerically with an absolute bound: excess ≤ (2/3)·0.64 − s_{v+1}/2.
 
 The open content is unchanged: a uniform-in-m bound on the v = 0 shell sums, a finite family of low conductor shells plus the aligned fine tail (GAP). Nothing here proves anything about Collatz.
+
+#### Item 154 — LEAN: the H_Ψ ⇒ bounded induction (`experiments/lean/PsiBound.lean`, core Lean 4)
+
+**What is proved.** The file is integer-scaled: b = p/(p+r) with r > 0, and all quantities are Nat. Every theorem below depends only on [propext, Quot.sound]; there is no sorry.
+
+| theorem | statement |
+|---|---|
+| `runMax` (definition) | the running maximum S_n = max_{c ≤ n} s_c |
+| `le_runMax` | s_c ≤ S_n for c ≤ n |
+| `step` | r·X ≤ M, (p+r)·a ≤ M and (p+r)·y ≤ (p+r)·a + p·X together give r·y ≤ M |
+| `psi_bound` | if ∀n, (p+r)·s_{n+1} ≤ (p+r)·a + p·S_n, then ∀n, r·S_n ≤ max(r·s₀, (p+r)·a) |
+| `psi_bound_each` | the same bound for each term s_n |
+
+- **Non-vacuity.** The tight instance p = 2, r = 3, a = 3 with s ≡ 5 = a/(1−b) satisfies both hypothesis and conclusion with equality. A violating step is refuted by `decide`.
+
+**Translation, checked by hand.**
+- Dividing the hypothesis by p + r gives s_{n+1} ≤ a + b·S_n.
+- Dividing the conclusion by r gives S_n ≤ max(s₀, a/(1−b)), using (p+r)/r = 1/(1−b). This is exactly Step 4 of item 151, with n₀ = 0.
+- Nat stands in for reals on a common rational grid. The inequality algebra is homogeneous and order-only, so the real-valued version is the same proof over an ordered field (not formalized; no Mathlib).
+
+**Numerical validation (VERIFIED, scratchpad v154.py, seed 154).**
+- 20000 random real sequences, 60 steps each, including extremal steps s = a + b·S: **0 violations**.
+- Negative control: b = 1 escapes (S₁₀₀ = 69.5).
+- Item-151 instance: Ψ = 0.64 gives b = 0.427 and sup s ≤ max(2/3, 0.688/0.573) = **1.20**, conditional on H_Ψ (true s ≈ 0.47).
+
+**Not formalized.** Steps 1–3 of item 151 are not formalized here: the overlap formula and shell decomposition are proved in the paper and in earlier Lean files, and `wsum_add_const` is in CondBound-family files. H_Ψ itself is a CONJECTURE (item 153: consistent, sup Ψ = 0.620 at m ≤ 15). Nothing about Collatz is proved.
