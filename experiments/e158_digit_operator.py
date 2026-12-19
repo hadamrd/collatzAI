@@ -58,13 +58,17 @@ lam, Vr = np.linalg.eig(Nf@D@Nf); Vl = np.linalg.inv(Vr)
 order = np.argsort(-np.abs(lam)); sel = [i for i in order if abs(lam[i]) > 1e-9][:8]
 print("  slow modes (normalized |lam|*3^1, arg/2pi): " + ' '.join(f"{3*abs(lam[i]):.4f}@{np.angle(lam[i])/2/np.pi:+.4f}" for i in sel))
 amp_prev = None
-prev = None
+prev = None; nx_prev = None; xm_prev = None
 for v in range(vmin, vmax+1):
     Wv = Wfull(v).ravel()
     if prev is not None:
         DW = D@prev; X = Wv - DW
         mr = Wv[np.tile(np.arange(B) != 0, nU)].sum()/prev[np.tile(np.arange(B) != 0, nU)].sum()
         n_prev, n_W, n_DW, n_X = (np.linalg.norm(Nf@x) for x in (prev, Wv, DW, X))
+        kn = np.tile(np.arange(B) != 0, nU); xm = X[kn].sum()/Wv[kn].sum()
+        if nx_prev is not None:
+            print(f"      X rates (mass-normalized): |N X| {n_X/nx_prev/mr:.4f}; X mass share {xm/xm_prev:.4f}")
+        nx_prev, xm_prev = n_X, xm
         print(f"v={v:2d}: mass ratio(k!=0) {mr:.4f}; |N W_v|/|N W_v-1| = {n_W/n_prev:.4f} (normalized {n_W/n_prev/mr:.4f});"
               f" |N D W_v-1|/|N W_v-1| = {n_DW/n_prev:.4f}; |N X_v|/|N W_v| = {n_X/n_W:.4f}; cos(N DW, N X) = "
               f"{np.dot(Nf@DW, Nf@X)/max(n_DW*n_X, 1e-300):+.3f}; X share of k!=0 mass {X[np.tile(np.arange(B) != 0, nU)].sum()/Wv[np.tile(np.arange(B) != 0, nU)].sum():.4f}", flush=True)

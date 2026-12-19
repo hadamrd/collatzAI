@@ -1941,3 +1941,20 @@ Setup: z = y + 3^v t, with top block t ∈ Z/3^L. W_v(u₀, k) is the sum over y
 - The heavy tails of item 121 are a *transient* coarse profile. At each resolution d it decays geometrically, at a rate set by X, and that rate → 1 as d grows.
 - So a bound on sup_j of the coarse part must control the X-driven profile uniformly in d. Neither D's gap (which closes like 9^{−L}) nor stationarity can supply it.
 - Item 130 (X's rate vs the sigma slow mode) is now the sharper question.
+
+#### Item 130 — X's decay rate is not the sigma slow mode; it tracks 1 − θ² (e158)
+
+The mass-normalised decay rate of |N X_v| (the orbit-non-constant part of the cross-branch inflow, L = 3, v = 6..11, law14) is VERIFIED to be:
+
+| θ | rate | 1 − θ² | sigma slow mode |
+|---|---|---|---|
+| ½ | 0.744–0.758 (mean 0.751) | 0.750 | ≈ 0.85 |
+| 0.52 | 0.724–0.743 (mean 0.733) | 0.730 | ≈ 0.82 |
+| 0.6 | 0.62–0.70, oscillating (mean 0.66) | 0.64 | — |
+
+- **FALSIFIED: "X's rate = the sigma slow mode".** It misses by ≈ 0.09–0.10 at both ½ and 0.52, beyond the pre-set 0.03 threshold. The ×0.84 of item 127 was the share |N X|/|N W|, a ratio of two rates, not X's own rate.
+- **INFERENCE (3 θ values; the 0.6 value is noisy): X's non-constant part decays at ω₁ = 1 − θ² per level.** That is the relative weight of the a = 1 branch. The candidate 3p₁² is excluded, since it gives 0.691 at 0.52.
+- **No mechanism yet.** A natural guess is that the dominant cross pair state is carried along by one more a = 1 step, but this has not been derived.
+- The X mass share itself is erratic: at 0.52 it changes sign, so X's k ≠ 0 mass crosses zero. Only the non-constant norm has a clean rate.
+- **Consistency with item 129 at d = 2.** If the true rate is max(D rate, X rate), it should be 0.75 at ½ and 0.64 at 0.6. Observed: 0.78 and 0.645 (consistent).
+- **Not explained at d = 3.** The truth (0.94 at ½, 0.89 at 0.6) is slower than both D (0.910, 0.842) and X (0.75, 0.66). Either the projection of X on the twisted r = 2 mode decays more slowly than |N X|, or the regime is pre-asymptotic. Queued in item 132.
