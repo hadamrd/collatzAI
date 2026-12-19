@@ -1813,3 +1813,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The b = 2 loop family grows toward 3p₁² from below, so it is fed and in the same component.
   - Self-caught error: states Z′ = AZ + C with A not a power of 2 change identity with the level (primitive root), so the e109 7Z+1 / 5Z+1 rows are void.
   - The second mode is not resolvable at float32.
+- **Item 39, LEAN (Free.lean, about 530 MB).** Freeness of the semigroup ⟨φ_a⟩ in cleared Nat form:
+  - `free`: (len, S, c) determine the word;
+  - `val_eq`: well-definedness of the 2-adic valuation;
+  - `comp_rel`: the recursion is the composite.
+  - Non-vacuity examples by decide.
+- **Item 40: self-caught circularity.** log₃((1+θ)/(1−θ)) = 1 − log₃A₂ is the trivial upper bound from R_n ≥ 0.
+  - The "sharp conjecture" dimension formula is therefore just the q = 2 conjecture. The θ = 0.4 "match" with 0.77124 was circular, and the certificate comparison is vacuous.
+  - Corrected framing: the new conjecture is ρ_off < A₂, which gives Q_m ~ C·A₂^m with no sub-exponential correction.
+  - Fixed in §11.5, phase_diagram and the LOG line above.

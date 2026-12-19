@@ -692,6 +692,7 @@ e108 with the extra output gives the same at the 2Z+1 state: K_m/K_{m−1} = 2.4
   - Then, for θ < 1 − 1/√3 ≈ 0.4226, Q_m/A₂^m converges, since R_m/A₂^m ~ (1 − θ²)^m is summable.
   - For θ ∈ [0.4226, ½), R_m is bounded while A₂ > 1, so the same conclusion holds.
   - Either way **dim₂ μ_θ = log₃((1+θ)/(1−θ))** for θ < ½, with Q_m ~ C A₂^m (no polynomial correction).
+  - **Correction (item 40, self-caught circularity).** log₃((1+θ)/(1−θ)) = 1 − log₃A₂ is exactly the *trivial upper bound* (L): R_n ≥ 0 gives Q_n ≥ A₂^n Q₀. So the dimension formula is just the q = 2 conjecture restated, and its "match" with the upper bound 0.77124 at θ = 0.4 was circular. The genuinely new content of (iii) is the **stronger asymptotic Q_m ~ C·A₂^m with no sub-exponential correction**, which follows from ρ_off < A₂.
 - **GAP:** prove that the spectral radius of 𝓛 on the feed-closure of {y_{aa′}} equals the max self-loop weight, i.e. that path entropy never beats 3p₁². The max row sum 3(1+θ²)/(1+θ)² > A₂ shows that crude L^∞ bounds fail.
 
 **Item 36: falsification near the crossing θ = 1 − 1/√3 (VERIFIED numerics, N = 14–16; reading INFERENCE).**
