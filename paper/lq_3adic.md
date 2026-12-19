@@ -3081,3 +3081,25 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
   - E(7) at ½ is censored at c = 14, so (a) predicts its true sup lies at c ≈ 15–16, outside the computed range.
   - This covers only the clean regime m ≤ 2v+1 around the identity.
   - The extrapolated tail is the weakest step. Item 183 extends to d = 8, 9 via the twisted duality on law17.
+
+#### Item 181 — monotone resolution decay for d ≥ 4: NOT falsified at 0.52 / 0.55, but the self-check shows it is not uniform in c, so it is the wrong lemma form (e185, law14)
+
+**Pre-registered test** (QUEUE.md, commit 0a2cbb8; θ = 0.52 and 0.55 had not been looked at): every clean c = 9..14, d = 4→7 has A(c,d+1)/A(c,d) ≤ 0.92.
+- Max ratio 0.869 at 0.52 (c = 13, d5→6); range 0.676–0.869; mean 0.780.
+- Max ratio 0.845 at 0.55 (c = 14, d4→5); range 0.651–0.845; mean 0.769.
+- **NOT falsified.** Twisted duality again holds to ≤ 2.6e−15 at all 36 (c,d) pairs.
+
+**Self-check — the ratio drifts up with c (VERIFIED).** The d4→5 ratio at c = 9..14:
+
+| θ | c = 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|
+| ½ | 0.694 | 0.703 | 0.765 | 0.811 | 0.786 | 0.814 |
+| 0.52 | 0.676 | 0.699 | 0.763 | 0.814 | 0.784 | 0.825 |
+| 0.55 | 0.651 | 0.692 | 0.763 | 0.783 | 0.796 | 0.845 |
+
+- The next-lower step is already > 1 and still growing. The d3→4 ratio at ½ is 1.06 (c = 7), 1.09 (8), 1.25 (9), then 1.44 / 1.46 / 1.42 / 1.55 / 1.76 for c = 10..14. The d2→3 ratio reaches 6.6 at c = 14.
+- Mechanism (consistent with item 129): at fixed d the profile flattens as c grows, and it flattens faster at small d. So the d at which A starts decaying drifts up with c.
+
+**Verdict (INFERENCE).** "A(c,d+1) ≤ ρ·A(c,d) for d ≥ d₀ with fixed d₀" is not uniform in c, and should fail for d₀ = 4 at larger c. It passes here only because c ≤ 14.
+- This does not harm the uniform bound. The cells where the ratio exceeds 1 are deep in the clean regime (v ≫ d), where A itself is small: A(14,2) = 0.010, A(14,3) = 0.066, against E(2) = 0.219 and E(3) = 0.151.
+- The lemma form that matters is the envelope decay E(d+1) ≤ ρE(d) (items 180, 183), not monotonicity at fixed c.
