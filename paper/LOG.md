@@ -2008,3 +2008,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Exhaustive m ≤ 10: zero violations at 0.45, 0.48 (adapted), 0.55 and 0.6.
   - What survives: the truncated hypothesis (j ≤ m+1) gives sup R ≤ 0.688 + 1/6 < 0.86 (PROVED), and is VERIFIED to m ≤ 17. The smallest violator is ≥ 120.
   - phase_diagram §1d and sigma_status corrected. Items 106–108 queued.
+- **Item 107: LEAN OK.** `trunc_bound` and `tail_check` in CondBound.lean formalize the arithmetic of the corrected (truncated) implication H_trunc ⟹ sup R ≤ 0.86.

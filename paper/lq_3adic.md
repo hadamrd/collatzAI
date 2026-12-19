@@ -1493,3 +1493,13 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **Correction to earlier claims.** Items 92, 94, 97 and 98 stated the conjecture for all j. The implication arithmetic stands, but the all-j hypothesis is now known false at ½, and only H_trunc remains a live conjecture.
   - At θ ≠ ½ (0.45, 0.48, 0.55, 0.6) the all-j form survives the exhaustive m ≤ 10 scan.
   - SPECULATION: θ = ½ alone failing fits the picture that there g = A₂ = 1, so the bound has no geometric slack in m on either side.
+
+**Item 107: LEAN, the truncated implication (`experiments/lean/CondBound.lean`, core Lean 4, no Mathlib).**
+- `trunc_bound`: for Nat-valued w, K, B, if K_j ≤ B_j for j < J and K_j ≤ Qm for every j, then Σ_{j<n} w_j K_j ≤ Σ_{j<n} w_j·[j<J]B_j + Qm·Σ_{j<n} w_j·[j≥J]. Axioms: propext only.
+- `tail_check`: 12·3^k ≤ 3·4^{k+1}, i.e. (2/3)·3^k/4^{k+1} ≤ 1/6, the tail constant of item 103. Axioms: propext, Quot.sound.
+- Non-vacuity: a concrete instance where both sides are decided equal (3 = 3, tight).
+- **Translation, checked by hand.**
+  - Take w_j = 4^{N−j} (scaled weights, as in `ladderW`), K_j = K_{n−1}(T_j) and B_j = Q_{v₃(j)}, cut off at J = n.
+  - Qm = Q_{n−1} ≤ 3^{n−1} comes from `pair_le_diag` and Σμ² ≤ max μ ≤ 1.
+  - Combined with item 92's weight sum, this gives the corrected statement: H_trunc ⟹ sup_n R_n ≤ 0.688 + 1/6.
+  - The Lean file proves the inequality algebra only. The overlap formula and `pair_le_diag` are proved elsewhere (paper and the earlier Lean files), and H_trunc itself is a CONJECTURE, VERIFIED to m ≤ 17.
