@@ -32,7 +32,26 @@ Notation:
 
 ## Numerics: where does the max decay rate cross ½ log 3?
 
-(Results go below, after running e92 and the wedge family e204_gcB_family2 for θ ∈ [0.6, 0.95].)
+**Source.** Wedge family (attack B's `e204_gcB_family2.py`) out to j = 400, data `experiments/data/e210_wedge_rates.txt`. The family's maximum is a **lower bound on M_j** := max over primitive ξ of |χ_j(ξ)|. So its decay rate is an **upper bound on the true max decay rate**. The exhaustive maximum (e92, j ≤ 14) agrees with the family.
+
+| θ | wedge local rate, j = 300 → 400 | average rate, j = 25 → 400 | I(θ) (B's prediction) | rate > 0.5493 possible? |
+|---|---|---|---|---|
+| 0.6 | 0.158 | 0.167 | 0.171 | no |
+| 0.7 | 0.332 | 0.333 | 0.369 | no |
+| 0.75 | 0.421 | 0.442 | 0.511 | no |
+| 0.78 | 0.489 (falling) | 0.521 | 0.616 | **no** |
+| 0.8 | 0.577 (slowly falling from 0.69) | 0.585 | 0.696 | marginal |
+| 0.85 | 0.768 (stable) | 0.774 | 0.949 | yes |
+| 0.9 | 1.030 | ≈ 1.04 | 1.321 | yes |
+| 0.95 | 1.515 | ≈ 1.50 | 1.982 | yes |
+
+**Reading (INFERENCE).**
+- The R0 max criterion is **numerically impossible for θ ≤ 0.78**: wedge characters alone decay slower than 3^{−j/2}.
+- At θ = 0.8 it is marginal: the local rate is still drifting down toward 0.549.
+- It is plausible for θ ≥ 0.85, with margin ≈ 0.22 nats per digit at 0.85.
+- So route K, through R0, can at best give **θ₀ ≈ 0.8–0.85**. It cannot reach "all θ > ½". The θ ∈ (½, 0.8) range needs an *average* bound (route W), not a max bound.
+- B's I(θ) overestimates the rate by 15–25% for θ ≥ 0.75. The wedge rate is closer to 0.78·I(θ).
+
 
 ## Route K (Korobov): see bet1prime_K.md (agent)
 ## Route W (OD / W_D for θ > ½): see bet1prime_W.md (agent)

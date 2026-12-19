@@ -1,0 +1,84 @@
+[run_capped] pid 21212: mem<=1 GB, cpu<=20% of machine, below-normal, timeout 1200s :: python e204_gcB_family2.py 0.6 25,50,100,150,200,300,400
+theta=0.6  predicted rate I = 0.17147
+j=  25 s=1: max 2.965280e-04 at D=4
+j=  50 s=1: max 2.327120e-06 at D=4  local rate 0.19390
+j= 100 s=1: max 1.757439e-10 at D=5  local rate 0.18982
+j= 150 s=1: max 8.225582e-14 at D=4  local rate 0.15334
+j= 200 s=1: max 1.546700e-17 at D=4  local rate 0.17158
+j= 300 s=1: max 1.149009e-24 at D=4  local rate 0.16415
+j= 400 s=1: max 1.659847e-31 at D=4  local rate 0.15750
+[run_capped] exit=0 peak job memory=850 MB incl. this wrapper (cap 1024 MB)
+[run_capped] pid 29008: mem<=1 GB, cpu<=20% of machine, below-normal, timeout 1200s :: python e204_gcB_family2.py 0.7 25,50,100,150,200,300,400
+theta=0.7  predicted rate I = 0.36898
+j=  25 s=1: max 3.945937e-06 at D=3
+j=  50 s=1: max 3.962121e-10 at D=3  local rate 0.36825
+j= 100 s=1: max 2.148084e-17 at D=3  local rate 0.33461
+j= 150 s=1: max 2.152316e-25 at D=3  local rate 0.36837
+j= 200 s=1: max 9.349386e-32 at D=3  local rate 0.29299
+j= 300 s=1: max 6.492293e-46 at D=3  local rate 0.32601
+j= 400 s=1: max 2.405030e-60 at D=3  local rate 0.33229
+[run_capped] exit=0 peak job memory=850 MB incl. this wrapper (cap 1024 MB)
+[run_capped] pid 21336: mem<=1 GB, cpu<=20% of machine, below-normal, timeout 1200s :: python e204_gcB_family2.py 0.75 25,50,100,150,200,300,400
+theta=0.75  predicted rate I = 0.51094
+j=  25 s=1: max 2.421212e-07 at D=2
+j=  50 s=1: max 1.042949e-12 at D=3  local rate 0.49421
+j= 100 s=1: max 4.778569e-22 at D=3  local rate 0.43008
+j= 150 s=1: max 3.754994e-32 at D=2  local rate 0.46534
+j= 200 s=1: max 2.884002e-42 at D=2  local rate 0.46580
+j= 300 s=1: max 4.303229e-61 at D=3  local rate 0.43349
+j= 400 s=1: max 2.303794e-79 at D=2  local rate 0.42071
+[run_capped] exit=0 peak job memory=851 MB incl. this wrapper (cap 1024 MB)
+[run_capped] pid 24792: mem<=1 GB, cpu<=20% of machine, below-normal, timeout 1200s :: python e204_gcB_family2.py 0.78 25,50,100,150,200,300,400
+theta=0.78  predicted rate I = 0.61584
+j=  25 s=1: max 3.402509e-08 at D=2
+j=  50 s=1: max 1.047697e-14 at D=2  local rate 0.59974
+j= 100 s=1: max 2.067420e-25 at D=3  local rate 0.49297
+j= 150 s=1: max 1.414948e-37 at D=2  local rate 0.56020
+j= 200 s=1: max 4.206129e-49 at D=2  local rate 0.53083
+j= 300 s=1: max 9.252337e-72 at D=2  local rate 0.52171
+j= 400 s=1: max 5.227184e-93 at D=2  local rate 0.48925
+[run_capped] exit=0 peak job memory=850 MB incl. this wrapper (cap 1024 MB)
+[run_capped] pid 35040: mem<=1 GB, cpu<=20% of machine, below-normal, timeout 1200s :: python e204_gcB_family2.py 0.8 25,50,100,150,200,300,400
+theta=0.8  predicted rate I = 0.69634
+j=  25 s=1: max 7.364570e-09 at D=2
+j=  50 s=1: max 2.455316e-16 at D=2  local rate 0.68866
+j= 100 s=1: max 3.949483e-28 at D=2  local rate 0.54311
+j= 150 s=1: max 2.046979e-41 at D=2  local rate 0.61182
+j= 200 s=1: max 3.601523e-54 at D=2  local rate 0.58737
+j= 300 s=1: max 5.679659e-79 at D=2  local rate 0.57109
+j= 400 s=1: max 5.134578e-104 at D=2  local rate 0.57666
+[run_capped] exit=0 peak job memory=850 MB incl. this wrapper (cap 1024 MB)
+[run_capped] pid 25876: mem<=1 GB, cpu<=20% of machine, below-normal, timeout 1200s :: python e204_gcB_family2.py 0.85 25,50,100,150,200,300,400
+theta=0.85  predicted rate I = 0.94855
+j=  25 s=1: max 4.898871e-11 at D=2
+j=  50 s=1: max 2.118769e-20 at D=2  local rate 0.86246
+j= 100 s=1: max 1.608694e-36 at D=2  local rate 0.74234
+j= 150 s=1: max 2.192515e-53 at D=2  local rate 0.77669
+j= 200 s=1: max 1.610796e-69 at D=2  local rate 0.74299
+j= 300 s=1: max 8.829991e-104 at D=2  local rate 0.78889
+j= 400 s=1: max 3.828396e-137 at D=2  local rate 0.76821
+[run_capped] exit=0 peak job memory=851 MB incl. this wrapper (cap 1024 MB)
+[run_capped] pid 36924: mem<=1 GB, cpu<=20% of machine, below-normal, timeout 1200s :: python e204_gcB_family2.py 0.9 25,50,100,150,200,300,400
+theta=0.9  predicted rate I = 1.32058
+j=  25 s=1: max 4.132835e-14 at D=2
+j=  50 s=1: max 1.246963e-25 at D=2  local rate 1.06107
+j= 100 s=1: max 6.607945e-48 at D=2  local rate 1.02584
+j= 150 s=1: max 9.107404e-71 at D=2  local rate 1.05277
+j= 200 s=1: max 5.121112e-93 at D=1  local rate 1.02465
+j= 300 s=1: max 2.657784e-139 at D=2  local rate 1.06575
+j= 400 s=1: max 5.154834e-184 at D=1  local rate 1.02954
+[run_capped] exit=0 peak job memory=850 MB incl. this wrapper (cap 1024 MB)
+[run_capped] pid 34188: mem<=1 GB, cpu<=20% of machine, below-normal, timeout 1200s :: python e204_gcB_family2.py 0.95 25,50,100,150,200,300,400
+theta=0.95  predicted rate I = 1.98210
+j=  25 s=1: max 2.359699e-19 at D=1
+j=  50 s=1: max 1.280391e-35 at D=2  local rate 1.49811
+j= 100 s=1: max 3.077354e-68 at D=1  local rate 1.50217
+j= 150 s=1: max 2.306489e-101 at D=1  local rate 1.52547
+j= 200 s=1: max 2.381400e-133 at D=1  local rate 1.47302
+j= 300 s=1: max 1.900276e-197 at D=1  local rate 1.47591
+j= 400 s=1: max 2.981781e-263 at D=1  local rate 1.51520
+[run_capped] exit=0 peak job memory=851 MB incl. this wrapper (cap 1024 MB)
+*>: The term '*>' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[exited with code 0]
