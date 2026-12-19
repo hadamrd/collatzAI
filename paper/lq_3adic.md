@@ -1354,3 +1354,9 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - (a) The analogous inequality is **false for general near-diagonal states**: K(4z) = 3.17 > Q₁ (the diagonal leak, item 86) and K(4z+3) = 2.77 > Q₁, where the distance to the identity varies with z. So it is specific to the exact-distance ladder states T_j, for which T_j(z) − z = (4^j−1)(3z+1)/3 has exact valuation v₃(j) for every z.
   - (b) j = 9 has margin 0.031 only. The values at m = 17 and 18 (2.11175, 2.11163) suggest convergence below Q₂ = 15/7.
   - (c) For m ≤ v₃(j), K_m(T_j) = Q_m ≤ Q_{v₃(j)} with equality at m = v₃(j) (exact, since T_j ≡ id mod 3^m), so the conjecture is tight there.
+
+**Item 93: LEAN LTEStep.lean (core Lean; axioms propext, Quot.sound).**
+- `four_pow_mod_nine`: 4^j mod 9 cycles 1, 4, 7.
+- `nine_dvd_four_pow_sub_one_iff`: 9 ∣ 4^j − 1 ⟺ 3 ∣ j.
+- `v3_exact_one`: v₃(4^j − 1) = 1 exactly when 3 ∤ j. Decide-checked: 4⁹ ≡ 1 (mod 27), 4³ ≢ 1 (mod 27).
+- The full lifting-the-exponent statement v₃(4^j − 1) = 1 + v₃(j) for all j is a **GAP in Lean** (standard, PROVED on paper). The v₃(j) = 0 case, which covers 2/3 of the ladder weight, is machine-checked.
