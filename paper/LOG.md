@@ -1940,3 +1940,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 74 (partial self-correction).** The slow root is ≈ 0.91 at θ = ½ and ≈ 0.90 at 0.48, stable across windows and models.
   - At 0.52 the fits drift into a near-double root ≈ 0.79 (an (a+bm)r^m bump), so the pre-registered falsification fired. Item 72's "same rate across ½" is withdrawn for 0.52; the sign-flip result stands.
   - Continuity of r(θ) through ½ is open. Item 75 queued (operator spectrum instead of fits).
+- **Item 75.** Finite-depth coarse-grainings are blind to the slow mode. The cell-averaged operator satisfies T_j^m 1 = K_j for m ≥ j (PROVED: averaging over a cell gives the depth-j marginal; VERIFIED at j = 3).
+  - The 0.91 rate is the decay of the shell increments d_m = L d_{m−1} at growing resolution, i.e. the Fourier shell-energy differences. It is not a finite-matrix eigenvalue.
+  - Items 76 (θ = 0.51 at N = 17, continuity of the rate) and 77 (Pratiher's s_k table as an independent check) queued.

@@ -1101,3 +1101,15 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - What stands: the D_n sign flip above ½ is a transient (data unchanged), and the rate is stable at 0.48 and ½.
   - So the argument "the ½-mode is not critical, hence geometric, hence σ finite" loses its 0.52 leg. It now rests on stability at ½ and 0.48 only, i.e. one side of the transition. Downgraded to weak INFERENCE.
 - **Open.** Whether the slow eigenvalue r(θ) is continuous through ½. A jump from ≈ 0.91 at ½ to a double ≈ 0.79 at 0.52 would itself be a signature of criticality. Settling it needs m ≥ 18 at θ ∈ (0.5, 0.52] or an operator-spectral computation, not fits.
+
+**Item 75: finite-depth coarse-grainings cannot see the slow mode (PROVED, short; VERIFIED `experiments/e130_cell_spectrum.py`).**
+- T_j is the cell-averaged pair operator at depth j: L on the refinements mod 3^{j+1}, then the average over the 9 refinements of each cell.
+- Check at θ = ½, j = 3. T_j^m 1 at 4Z+1 and at the diagonal reproduces the law values for m ≤ 3: 0.666667, 0.693878, 0.703030 and 1.666667, 2.142857, 2.604432. VERIFIED.
+- For m = 4, 5 it **stays at** 0.703030 / 2.604432 = K₃, Q₃.
+- **Reason (PROVED).** The average of K_m(ψ) over ψ in a cell mod 3^j equals K_j(cell). Indeed Z′ − αZ mod 3^j depends only on α mod 3^j, and summing 3^m P(Z′ − αZ ≡ β′ mod 3^m) over the β′ ≡ β (mod 3^j) gives 3^j P(Z′ − αZ ≡ β mod 3^j).
+  - So the averaged dynamics are stationary after j steps. Its non-trivial spectrum (top: 1; then 0.8057 (double); 0.5166 (double); 1/3; …) only describes the levels m ≤ j.
+- **Pre-registered falsification fired, for a structural reason.** At j = 3 there is no eigenvalue within 0.02 of 0.91; the nearest real one is 0.8057. Going to j = 4 would not change this, so it was not run.
+- The slow mode is a statement about the **increments**. By linearity they obey d_m = K_m − K_{m−1} = L d_{m−1}, and d_m has resolution exactly 3^m.
+  - On the diagonal, R_m (θ = ½) is the Fourier shell energy Σ_{|ξ| = 3^m}|μ̂(ξ)|².
+  - The 0.91 rate is therefore the asymptotic decay of D_m = shell(m) − shell(m−1). That is a property of L on functions of increasing resolution, not an eigenvalue of any fixed finite truncation.
+- **Consequence for item 74's open question.** Continuity of r(θ) through ½ can only be tested by deeper exact laws (item 76), not by finite-depth spectra.
