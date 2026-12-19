@@ -20,7 +20,7 @@ Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
 
 **Architecture.**
 - Part I (singular side, θ ≤ θ₁) is complete modulo classical facts. It includes the boundary θ = θ₁, which was not covered before.
-- Part II (a.c. side, θ > θ₁) follows Tao's head/tail scheme (arXiv 1909.03562, §§5–7) with free constants. Tao's archimedean injectivity step is replaced by one gated L²-collision lemma, **GC**. GC is the single hardest OPEN lemma (§3).
+- Part II (a.c. side, θ > θ₁) follows Tao's head/tail scheme (arXiv 1909.03562, §§5–7) with free constants. Tao's archimedean injectivity step is replaced by one θ-free L²-equidistribution lemma for uniform compositions, **GC(ρ)**. GC(ρ) is the single hardest OPEN lemma (§3).
 
 ## 1. Part I: singular for θ ≤ θ₁
 
@@ -103,35 +103,44 @@ Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
   - one constant, (7.56), has an unresolved extraction question;
   - near θ₁ the free split in Prop 7.8 case 3 must be retuned to exceed log₂3·(1−θ) ≈ 0.965.
 
-**A5 (diagonal part of the gate). ROUTINE.**
-- Take G_n to be the heads of length k = ⌊κn⌋ whose letter statistics are ε-typical. Then P(w) ≤ e^{−k(H−ε)} on G_n, and P(G_n^c) ≤ e^{−c(ε)k} (Cramér).
-- If κ(H − ε) ≥ log 3, the diagonal Σ_{w∈G} P(w)² ≤ 3^{−n}·P(G). Possible only because H(θ) > log 3.
+**A5 (the gate is an l-window). PROVED** (rewritten 2026-12-19 around GC(ρ); replaces the letter-typicality gate).
+- Let ρ_θ := E[a] = 1/(1−θ), and take G_n := {heads w of length k = ⌊κn⌋ : |A_k(w) − kρ_θ| ≤ k^{1/2} log k}.
+- Then P(G_n^c) ≤ C e^{−c log² k} (Bernstein; Geom has exponential moments near 0).
+- **Within a class {A_k = l} the weights are constant**: P(w) = (1−θ)^k θ^{l−k}, so P(w | A_k = l) = 1/N(k,l) with N(k,l) := C(l−1, k−1).
+  - Hence h_{n,l} = P(A_k = l)·c_{k,l}/N(k,l), where c_{k,l}(x) := #{compositions w of l into k parts : O_k(w) ≡ x mod 3^n}.
+  - And 3^n Σ_x h_{n,l}(x)² = P(A_k = l)²·F(n,k,l), with **F(n,k,l) := 3^n Σ_x (c_{k,l}(x)/N(k,l))²**. F ≥ 1, the diagonal alone gives 3^n/N, and random placement gives ≈ 1 + 3^n/N.
+- On the window, (1/k) log N(k,l) = g(l/k) + O(log k / k), where **g(ρ) := ρ·h(1/ρ)** (h is the binary entropy in nats) and g(ρ_θ) = H(θ).
+  - So κH(θ) > log 3 gives N(k,l) ≥ 3^n n^{C} on the whole window, for any fixed C and large n.
 
-**A6 (gated collision bound GC). OPEN.** Stated in §3. It controls the *off-diagonal* coincidences O_k(w) ≡ O_k(w′) mod 3^n among gated heads.
+**A6 (GC(ρ)). OPEN.** Stated in §3. θ-free: an equidistribution statement for Syracuse offsets of *uniform compositions*.
 
 **A7 (assembly). PROVED** given A3–A6.
 - Choose κ < κ′ < 1 with κH(θ) > log 3 and set m = ⌊κ′n⌋, so m − k ≍ n.
-- A3 + A4 + GC give ‖f_n − E[f_n|𝓕_m]‖₁ ≤ 2Cn^{−c} + C_A n^{−A}·C n^{C}. Take A > C.
+- A3 + A4 + A5 + GC(ρ) give ‖f_n − E[f_n|𝓕_m]‖₁ ≤ 2P(G_n^c) + C_A n^{−A}·Σ_l P(A_k = l)·F^{1/2} ≤ C e^{−c log² n} + C_A n^{−A}·C n^{C/2}. Take A > C/2.
 - A2 gives L¹-Cauchy, and A1 gives μ ≪ m. ∎
 
 **Status by θ.**
 - θ = ½: GC holds in Tao's form. His gate fixes l ≤ n·log₂3, and then O_k is injective mod 3^n by archimedean size (SOURCED, Tao §6). So the theorem at ½ is SOURCED (Tao Prop 1.14).
-- θ ∈ (θ₁, 1), θ ≠ ½: reduces exactly to GC(θ) + A4(θ).
+- θ ∈ (θ₁, 1), θ ≠ ½: reduces exactly to GC(ρ) on a window around ρ_θ, plus A4(θ). **A single θ-free lemma GC(ρ) covers every θ > θ₁ at once.**
 
 ## 3. The hardest OPEN lemma
 
-**Lemma GC(θ) (gated L²-collision of Syracuse heads).**
-- *Statement.* Let θ ∈ (θ₁, 1). There exist κ ∈ (0, 1) with κ·H(θ) > log 3, constants C < ∞ and c > 0, and for each n a set G_n of letter words of length k = ⌊κn⌋, such that:
-  - (i) P(G_n) ≥ 1 − C·n^{−c};
-  - (ii) Σ_{l ≥ 0} ( 3^n · Σ_{x mod 3^n} h_{n,l}(x)² )^{1/2} ≤ C·n^{C}, where h_{n,l}(x) := P(w ∈ G_n, A_k(w) = l, O_k(w) ≡ x mod 3^n).
-- *Sufficient per-class form of (ii).* For every l:
-  3^n · Σ_{w,w′ ∈ G_n, A_k(w) = A_k(w′) = l} P(w)P(w′)·1[O_k(w) ≡ O_k(w′) mod 3^n] ≤ C·n^{C}·P(G_{n,l}),
-  where G_{n,l} = G_n ∩ {A_k = l}.
-  - The relevant l range over O(n) values, so this gives (ii) with Σ_l (C n^C P(G_{n,l}))^{1/2} ≤ C′ n^{C/2+1/2}.
-  - Scale check:
-    - the diagonal w = w′ contributes ≤ 3^n·max P(w)·P(G_{n,l}) ≤ P(G_{n,l}), by A5;
-    - pairs placed at random contribute ≈ P(G_{n,l})².
-  - So the condition says: among typical heads with the same total, offsets mod 3^n collide at most n^{O(1)} times more often than the diagonal allows.
+**Lemma GC(ρ) (L²-equidistribution of Syracuse offsets of uniform compositions).** (Rewritten 2026-12-19 per the director's idea (4); supersedes GC(θ).)
+- *Objects.*
+  - A composition w = (a₁..a_k) of l into k parts (a_i ≥ 1, Σa_i = l), chosen uniformly from the N(k,l) = C(l−1, k−1) of them.
+  - Its offset is O_k(w) = Σ_{m=1}^{k} 3^{m−1} 2^{−(a₁+…+a_m)} mod 3^n.
+  - c_{k,l}(x) is the number of compositions with O_k ≡ x, and F(n,k,l) := 3^n Σ_x (c_{k,l}(x)/N(k,l))².
+- *Statement.* There is C < ∞ such that for all n, all **k ≤ n**, and all l with N(k,l) ≥ 3^n·n^{C}:
+  **F(n,k,l) ≤ C·n^{C}.**
+- *No ρ range is needed.*
+  - With k ≤ n, the condition N ≥ 3^n forces g(l/k) ≳ log 3 (up to O(log k/k)), i.e. ρ = l/k > ρ₁ := 1/(1−θ₁) ≈ 1.6416, where g(ρ₁) = H(θ₁) = log 3.
+  - θ only selects where to apply it: ρ ≈ ρ_θ = 1/(1−θ).
+- *GC(ρ) ⇒ GC(θ) for every θ > θ₁ (PROVED, A5).* The per-class form of §3's old (ii) becomes P(A_k=l)²·F ≤ Cn^C·P(A_k=l). So (ii) holds with Σ_l P(A_k = l)·F^{1/2} ≤ C n^{C/2}.
+- *Why k ≤ n (PROVED, §5.2).* O_k mod 3^n depends only on the first min(k, n) letters. For k > n the extra letters add multiplicity but no spread, and F really does grow. The power check at θ = 0.35 and 0.38 shows exactly this.
+- *Known part (ROUTINE; Tao §6; LEAN core `offset_inj`).* The numerators 2^l·O_k(w) = Σ_{m≤k} 3^{m−1} 2^{l−A_m} are distinct integers for distinct compositions (`offset_inj`), and each is ≤ k·max(2^{l−1}, 3^{k−1}). If k ≤ n and l ≤ n·log₂3 − log₂k − 1, they are < 3^n, so c ≤ 1 and F = 3^n/N ≤ 1.
+  - The **open content of GC(ρ) is l > n·log₂3**. That is exactly the region the h(θ) observation below shows every θ ≠ ½ must use.
+- *Numerical status (k ≤ n only).* F at θ = 0.55 and 0.6, n ≤ 14, is ≈ 2–3 and flat-ish (§5.1). There is no data with k ≤ n near ρ₁ at feasible n.
+- *Superseded form, kept for reference:* Lemma GC(θ) was the gated L² collision of heads, with a letter-typicality gate G_n, (i) P(G_n) ≥ 1 − Cn^{−c} and (ii) Σ_l (3^n Σ_x h_{n,l}(x)²)^{1/2} ≤ Cn^C.
 - **Observation (PROVED; director's order 2 of 2026-12-19; also checked numerically).** Tao's archimedean route is closed at every θ ≠ ½.
   - Archimedean injectivity of O_k mod 3^n needs the typical total l ≈ κn·E[a] to satisfy l ≤ n·log₂3, i.e. **κ·E[a] ≤ log₂3**.
   - The entropy condition of A5 needs **κ·H > log 3**.
@@ -147,7 +156,7 @@ Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
   - **Consequence:** off ½, GC cannot come from archimedean size. It must be a **purely 3-adic** equidistribution/collision statement. This is the reason Part II reduces to GC.
 - *Why it is the crux.*
   - **Archimedean injectivity is gone.** For θ ≠ ½ the typical head needs e^{kH} ≥ 3^n words. Then its total l ≈ k/(1−θ) exceeds n·log₂3, so the integer numerators of O_k are no longer < 3^n, and injectivity mod 3^n by size fails. (At θ = ½ the two thresholds coincide exactly.)
-  - **The gate is necessary.** For θ < ½ the ungated L²-dimension of μ_θ is < 1, because atypical words (the 3p₁² self-loop, lq_3adic §11) create excess collisions. GC must use typicality.
+  - **A gate is necessary, and an l-window suffices.** For θ < ½ the ungated L²-dimension of μ_θ is < 1, because atypical words (the 3p₁² self-loop, lq_3adic §11) create excess collisions. These live in atypical-l classes, such as all-ones with l = k. The l-window of A5 removes them, and within a class the law is uniform.
   - **3-adic separation is too weak.** `Separation.lean` gives |O(w) − O(w′)|₃ > 3^{−k}2^{−(S+S′)}, which allows coincidences mod 3^n.
   - **GC is a pair-operator statement.** Coincidences O_k(w) ≡ O_k(w′) mod 3^n are exactly the relation states of the pair-transfer operator 𝓛 (l2_endpoint_note §4). So GC says: the pair operator restricted to typical, equal-total pairs has growth at most n^{O(1)}·(diagonal).
   - It is the Z₃ analogue of the step that Bernoulli-convolution proofs near the entropy threshold need (Hochman/Varjú-type inverse theorems). Here the rotation 2^{−a}, with 2 a primitive root mod 3^n, is the extra structure that might make it accessible.
@@ -172,11 +181,11 @@ Nothing here is LEAN. Under the standard of truth, all of it is DRAFT.
 | A2 | polynomial chain ⇒ L¹-Cauchy | PROVED |
 | A3 | head/tail L¹ inequality, per l-class | ROUTINE |
 | A4 | Fourier decay n^{−A}, θ > θ_dyn | ROUTINE (ledger-checked, not re-derived) |
-| A5 | typical gate: diagonal ≤ 3^{−n} | ROUTINE |
-| **A6 = GC** | **gated equal-total collision ≤ n^{O(1)}·3^{−n}** | **OPEN (hardest)** |
+| A5 | l-window gate; class law uniform; N ≥ 3^n n^C on the window | PROVED |
+| **A6 = GC(ρ)** | **uniform compositions, k ≤ n, N ≥ 3^n n^C ⇒ F(n,k,l) ≤ Cn^C (θ-free)** | **OPEN (hardest); known for l ≤ n log₂3** |
 | A7 | assembly | PROVED given A3–A6 |
 
-Net: **singular for θ ≤ θ₁** is outline-complete (DRAFT). **a.c. for θ > θ₁** ⟸ GC(θ) + A4(θ); GC is the only OPEN lemma.
+Net: **singular for θ ≤ θ₁** is outline-complete (DRAFT). **a.c. for θ > θ₁** ⟸ GC(ρ) + A4(θ); GC(ρ) is the only OPEN lemma, and it is θ-free.
 
 ## 5. GC kill test (director's order 2; numerics test the named step GC). PRE-REGISTRATION, written before any computation
 
@@ -243,3 +252,21 @@ At 0.55, n = 6–8 need k = n + 1. At n ≥ 9 the chosen k is ≤ n, matching th
 3. I ran no power check, i.e. no case where exponential collision growth is known and the statistic is shown to detect it.
 
 **Next (per order 2):** report before any proof attempt on GC.
+
+### 5.2 Power check (director's orders (4)): FLAG, and GC is RESTATED
+
+At θ = 0.35 and 0.38, below θ₁ where the a.c. claim is false, the kgt surrogate also "passes": the kill rule does not fire.
+- θ = 0.35, n = 6..13: E = 14.4, 19.0, 26.9, 27.2, 32.0, 44.9, 77.5, 72.2.
+- θ = 0.38: E = 11.0, 11.6, 13.1, 19.1, 32.0, 30.5, 29.0, 47.9.
+- E is larger there and grows about 1.2–1.26× per n on average. It rises in steps, so "5 consecutive ratios ≥ 1.10" never holds.
+- θ = 0.42 grows at a similar average rate (1.17× per n). So the surrogate does **not** separate the two sides of θ₁.
+
+**Cause (PROVED, trivial).** O_k mod 3^n depends only on the first min(k, n) letters. Every letter beyond n adds multiplicity, never spread. Hence a class with k > n is not a head class of the law mod 3^n, and the growth of E with j₀ = k − n is just the multiplicity of invisible letters.
+- Below θ₁, j₀ grows linearly in n, so E grows exponentially.
+- At 0.42, j₀ grows only through the polynomial correction.
+
+**Restated GC (GC′, now folded into GC(ρ) of §3).** Same as §3, but with κ ∈ (log3/H(θ), 1]: heads of length k ≤ n only.
+- For θ ≤ θ₁ the hypothesis is empty, since H ≤ log 3 forces κ > 1. That is the correct shape: GC′ cannot "pass" below θ₁.
+- Numerically, GC′ is testable at n ≤ 14 only at θ ≥ 0.55. It passes there (§5.1, where every k is ≤ n for n ≥ 9).
+- Near θ₁ and ½ there is **no** numerical evidence for GC′ at feasible n. The only data are the out-of-regime k = n runs, whose growth is subexponential.
+- The attacks A/B/C (orders (4)) target GC′.
