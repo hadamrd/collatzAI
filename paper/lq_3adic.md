@@ -901,3 +901,18 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - **observed: 4.686e−4**, below both and closest to geometric.
 - m·D_m = 0.0086, 0.0084, 0.0080 is *falling*, so **the harmonic (log-growth) model is disfavoured** (INFERENCE, a one-level gain).
 - The geometric extrapolation gives R_∞ ≈ 0.4718 + 4.686e−4·0.9/0.1 ≈ **0.476**. So the data now favour s_k → σ ≈ 0.476 and Q_n ≈ 0.476n, matching Pratiher's Conj 5.7 (σ ≈ 0.47). This is not decisive: one more level, and float32 accuracy of about 1e−6 in R.
+
+**Item 59: feed states at θ = ½ are bounded below (VERIFIED, `experiments/e120_feed_K.py`), and a new exact identity (PROVED).**
+- **Raw K_m at θ = ½, m = 1..14:**
+  - 4Z+1: 0.667, 0.694, 0.703, …, 0.7269, 0.7281. Increments shrink about 0.9× per step, so K_∞ ≈ 0.74.
+  - 16Z+5 (pairs a, a+4): settles at **0.4733**.
+  - 64Z+21 (pairs a, a+6): settles at **1.2370**.
+  - **Pre-registration passed:** bounded away from 0 and convergent. This numerically supports item 57's missing lemma; a proof is open.
+- **New identity (PROVED): K_m(4Z+1) = θ·K_m(2Z+1) for all m and θ.**
+  - *Two-map form.* φ_{a+1} = h∘φ_a with h(z) = z/2, so μ = (1−θ)(φ₁)_*μ + θ h_*μ. (At θ = ½ this is Pratiher's two-map chain.)
+  - Decompose Z in the event {Z′ ≡ 4Z+1 mod 3^m}:
+    - if Z = h(Y), then 4Z+1 = 2Y+1, and since h is a bijection mod 3^m this is exactly the 2Z+1 event at the *same* level (weight θ);
+    - if Z = φ₁(Y), then 4Z+1 = 6Y+3 ∈ 3ℤ₃, impossible since Z′ ∈ ℤ₃^× (weight 0).
+  - VERIFIED to 4 digits at every m: K(2Z+1)/K(4Z+1) = 3.3333 (θ = 0.3), 2.0000 (θ = ½), 1.4286 (θ = 0.7), i.e. 1/θ.
+  - It also explains why the 4Z+1 and 2Z+1 relation ratios were identical in §11.4.
+- **General rule (PROVED, same argument).** For an affine χ(z) = αz + β, K_m(χ) = θ·K_m(χ∘h) + (1−θ)·[the φ₁-branch], and the φ₁-branch vanishes whenever α/2 + β ≡ 0 (mod 3). Applying the same split on the Z′ side gives a **system of same-level linear identities** among pair states, with no level shift. Its consequences are untested (item 60).

@@ -1877,3 +1877,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - R₁₇ = 0.471820, with D₁₇ = 4.686e−4 below both pre-registered predictions; m·D_m is falling.
   - So convergence R_m → ≈ 0.476 is favoured over log growth (INFERENCE).
   - R₁₆ = 0.471352 matches Pratiher's s₁₆.
+- **Item 59 (e120).**
+  - At θ = ½ the feed-state values stay bounded below and converge (4Z+1 → ≈ 0.74, 16Z+5 → 0.4733, 64Z+21 → 1.2370). The pre-registration passed.
+  - **New PROVED identity:** K_m(4Z+1) = θ·K_m(2Z+1) for all m, θ. It comes from the two-map form μ = (1−θ)φ₁*μ + θh*μ plus unit support, and is VERIFIED as the ratio 1/θ to 4 digits at three θ.
+  - This opens same-level identity systems; items 60–62 queued.
