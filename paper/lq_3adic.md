@@ -2467,3 +2467,27 @@ The open content is unchanged: a uniform-in-m bound on the v = 0 shell sums, a f
 - Item-151 instance: Ψ = 0.64 gives b = 0.427 and sup s ≤ max(2/3, 0.688/0.573) = **1.20**, conditional on H_Ψ (true s ≈ 0.47).
 
 **Not formalized.** Steps 1–3 of item 151 are not formalized here: the overlap formula and shell decomposition are proved in the paper and in earlier Lean files, and `wsum_add_const` is in CondBound-family files. H_Ψ itself is a CONJECTURE (item 153: consistent, sup Ψ = 0.620 at m ≤ 15). Nothing about Collatz is proved.
+
+#### Items 155–156 — the v = 0 sup runs along one 3-adic integer j*; its shell series decays ×0.76 (e173, law17)
+
+**Item 155: 3-adic convergence of the argmax (VERIFIED, ½, m ≤ 15).**
+- Classes are taken mod ±, since K_c(T_{−j}) = K_c(T_j).
+- From m = 8 on, the argmax at level m is a lift of the argmax at level m − 1. Agreement depths with the previous argmax are 7, 8, ∞, ∞, ∞, 12, 13, ∞ (m = 8..15), i.e. at least m − 1.
+- The representatives are 1250, 5311 (m = 9–12), 526130, 1068193 (m = 14–15).
+- Before m = 8 the argmax switches lineage (m = 4–7, depths 1–5).
+- The top-2 gap is 2.6e−2 → 6.8e−3 (m = 10 → 15). For m ≥ 10 the runner-up is a *sibling*: it agrees with the argmax mod 3^{m−1}.
+- **Pre-registered falsification** (depth not growing / top-2 gap < 1e−4 at distinct residues mod 3⁶): **NOT FIRED.**
+- So for 8 ≤ m ≤ 15, sup Ψ is the partial sum of one fixed series: sup_j Ψ(j, m) = (3/2)·Σ_{c=2}^{m} S_c(j*), with j* ∈ Z₃ a single 3-adic integer.
+
+**Item 156: shell profile along j* (VERIFIED).**
+- S_c(j*) for c = 2..15: 0.0272, **0.1149**, 0.0430, **0.0792**, 0.0449, 0.0317, 0.0173, 0.0141, 0.0123, 0.0095, 0.0068, 0.0055, 0.0040, 0.0031.
+- The sum is 0.4135, so Ψ = 0.6203, consistent with item 153.
+- Shells c = 3 and 5 carry 47% of the sum, which is the low-conductor dominance of item 151.
+- S_c decreases monotonically from c = 5.
+- Ratios for c = 9..15 are 0.813, 0.876, 0.775, 0.710, 0.812, 0.718, 0.793. They oscillate with period ≈ 2 (cf. the even-r / k ↦ 2k structure of items 125–127; INFERENCE).
+- **Pre-registered** (ratio over c = 10..15 in [0.70, 0.85]; falsified if ≥ 0.9 or S_c not monotone): **CONFIRMED**. Observed 0.710–0.812, mean 0.762.
+
+**Reading.**
+- INFERENCE: along j* the tail beyond c = 15 is ≈ 0.0031·0.762/0.238 ≈ 0.010, giving Ψ_∞(j*) ≈ 0.635.
+- The remaining risk to H_Ψ is a *lineage switch*: another 3-adic direction with a slower tail overtaking j* at larger m. Before m = 8 switches did happen, so this is not hypothetical. Queued as item 159.
+- SPECULATION: if the sup is attained along finitely many directions with geometric tails, H_Ψ reduces to (i) finitely many low shells (item 157) plus (ii) a uniform geometric tail bound ≈ 0.78 per shell. (ii) would be the D-transport rate at d ≥ 4 (items 142, 147). Not proved.
