@@ -1050,7 +1050,7 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - With K(4Z+1) = θK(2Z+1) (item 59), **whether σ is finite is, numerically, the question whether the dilation pair density K_m(2Z+1) = 3^m P(U′ ≡ 2U) converges.**
   - Pratiher's Conj 5.7 (s_k → 0.47) thus concentrates on one pair state.
 
-**Item 72: the sign of D_n is a transient, not a phase marker; the slow mode is smooth across θ = ½ (VERIFIED numerics; INFERENCE in the reading).**
+**Item 72: the sign of D_n is a transient, not a phase marker; the slow mode is smooth across θ = ½ (VERIFIED numerics; INFERENCE in the reading). [Partly CORRECTED by item 74: the 0.52 leg of the rate claim is withdrawn.]**
 - New law dumps from e90 (θ = 0.48, 0.52, 0.55; N = 14, plus N = 16 for 0.52 and 0.55), each under run_capped. R, D from e110c.
 - θ = 0.52: D_m = −4.3e−4, −2.0e−4, −4.8e−6, then **+9.1e−5, +1.0e−4, +1.31e−4, +1.32e−4, +1.30e−4** (m = 9..16). The sign changes at m ≈ 12.
 - θ = 0.55: D is negative through m = 15 (−4.4e−6) and **+5.4e−6 at m = 16**.
@@ -1086,3 +1086,18 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - There is no finite closed sub-system around 2Z+1. INFERENCE from the branch structure; a truncated-valuation version would need a tail bound.
   - So the 0.9 rate cannot be read off a finite set of named states. It is a spectral quantity of the full pair operator (item 74).
 - θ = 0.52 at N = 16 exceeded the 1.5 GB cap and was killed cleanly; it was not rerun, since θ = ½ suffices here.
+
+**Item 74: the slow rate is stable below and at ½ but unresolved above (VERIFIED numerics, `experiments/e129_prony_slow.py`; CORRECTS part of item 72's reading).**
+- 2-mode Prony on the increments of K_m(4Z+1), sliding windows of 4:
+  - θ = 0.48 (m ≤ 14): slow root 0.890, 0.903, 0.904;
+  - θ = ½ (m ≤ 14): 0.909, 0.915, 0.904.
+  - Least-squares 2- and 3-mode fits at ½ (m ≥ 6, 7, 8) give 0.926, 0.919, 0.911, 0.918, 0.914, 0.914.
+  - **A stable real slow eigenvalue ≈ 0.91 at θ = ½ and ≈ 0.90 at θ = 0.48.** VERIFIED (data); INFERENCE that it is a spectral quantity.
+- θ = 0.52 (m ≤ 16): the window roots drift (0.937 & 0.514, then 0.850 ± 0.192i, then 0.773 ± 0.070i). Least-squares fits collapse to a **near-double root ≈ 0.77–0.81** (2-mode m ≥ 10: double 0.791, rms 5e−6 against a signal of about 2.4e−4).
+  - The data fit an (a + bm)·r^m bump with r ≈ 0.79 (sign change at m ≈ 10, peak at m ≈ 14) or a slowly rotating complex pair.
+  - The m = 15, 16 ratios 0.955, 0.915 are the falling side of that bump, **not** the ½-mode.
+- θ = 0.55: the increments are too small (≤ 1.4e−5) and the fits are unstable (complex, drifting). No rate is extractable; float32 effects are possible at this size.
+- **Correction to item 72.** "The slow mode has the same rate ≈ 0.9 at θ = 0.48, 0.5, 0.52" is withdrawn for 0.52: the pre-registered falsification ("Prony rate drifts with m") fired there.
+  - What stands: the D_n sign flip above ½ is a transient (data unchanged), and the rate is stable at 0.48 and ½.
+  - So the argument "the ½-mode is not critical, hence geometric, hence σ finite" loses its 0.52 leg. It now rests on stability at ½ and 0.48 only, i.e. one side of the transition. Downgraded to weak INFERENCE.
+- **Open.** Whether the slow eigenvalue r(θ) is continuous through ½. A jump from ≈ 0.91 at ½ to a double ≈ 0.79 at 0.52 would itself be a signature of criticality. Settling it needs m ≥ 18 at θ ∈ (0.5, 0.52] or an operator-spectral computation, not fits.

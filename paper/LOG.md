@@ -1937,3 +1937,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Item 74 queued to identify the 0.9 rate (Prony / SCC spectrum).
 - **Item 73 (partial).** At θ = ½ the slow drift of K(2Z+1) enters through the inflow: mostly the mixed slope-3 branch E (75%), amplified about 5.7× by the 3/4 self-loop. dI ≈ (r − 3/4)dD with r ≈ 0.91 checks.
   - The slope classes form an unbounded valuation walk, so there is no finite closed system. The 0.9 rate is a spectral property of the full pair operator (item 74).
+- **Item 74 (partial self-correction).** The slow root is ≈ 0.91 at θ = ½ and ≈ 0.90 at 0.48, stable across windows and models.
+  - At 0.52 the fits drift into a near-double root ≈ 0.79 (an (a+bm)r^m bump), so the pre-registered falsification fired. Item 72's "same rate across ½" is withdrawn for 0.52; the sign-flip result stands.
+  - Continuity of r(θ) through ½ is open. Item 75 queued (operator spectrum instead of fits).
