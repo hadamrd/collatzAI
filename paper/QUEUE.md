@@ -22,7 +22,7 @@
 - **Scope flag = redirect, never idle.** If a result suggests the line no longer serves the target, log the flag and move to the next (MIN)/KL/G item. If none exists, write a checkpoint that derives new (MIN) items from ROADMAP §5.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 2 / 10** *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 3 / 10** *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 
@@ -375,7 +375,7 @@
    - Pre-registered: R_k does not decay geometrically, i.e. R_8/R_5 ≥ 0.8 at ½. Falsified if R_{k+1}/R_k < 0.9 for every k = 4..7.
    - Also check that R_k ≤ min over the thin chain (sanity).
 204. [x] RESULT: LEAN Doubling.lean (doubling_pow, doubling_floor; standard axioms): non-increasing m plus a·m(k) ≤ b·m(2k) ⇒ polynomial floor. `[(MIN) doubling, LEAN]` **Abstract doubling lemma.** Non-increasing m with b·m(2k) ≥ a·m(k) for all k ⇒ b^j·m(n) ≥ a^j·m(1) for n ≤ 2^j. This is the formal core of "doubling ⇒ polynomial floor". Nat-scaled form, core Lean; check the axioms.
-205. [ ] `[(MIN) doubling, theory]` **Prove the endpoint identity and attack R_k ≥ c.**
+205. [x] RESULT: (S1) f_{2k}(x̄+3^k t) = f_k(x̄)·Σ_w p̃_w f_k(2^{A_w}t+τ_w), PROVED and VERIFIED to 8e−7 (e194). DI reduces to the missing lemma ML (no conspiracy of affine images into the thin set). The L²→L^∞ failure point is documented in doubling_route.md. `[(MIN) doubling, theory]` **Prove the endpoint identity and attack R_k ≥ c.**
    - (a) PROVE D_{2k}(x) = D_k(x)·⟨π_x^{(k)}, D_k⟩, with π_x^{(k)} the normalized depth-k endpoint law, and VERIFY it numerically.
    - (b) Attempt a lower bound on ⟨π_x, D_k⟩ via Lemmas 14–16 (reverse Hölder on balls; negative moments) plus sibling protection.
    - Deliverable: either a proved bound R_k ≥ c(k) with c(k) decaying more slowly than the trivial (5/21)^k, or the exact step where the argument fails, written as a precise missing lemma.
