@@ -2194,3 +2194,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Singular side for θ ≤ θ₁, including the boundary, by a new short argument: f_k(Y) ≥ 3^k P(ω|k), plus zero-drift lim sup = +∞, plus Lévy upward. DRAFT.
     - a.c. side reduced, via Tao's head/tail scheme per l-class, to one OPEN lemma GC (gated equal-total L² collision of heads mod 3^n), plus a ROUTINE transfer of Prop 1.17.
   - El Jaouhari import parked.
+- **2026-12-19, director's orders (2).**
+  - (1) The h(θ) observation is VERIFIED: H/E[a] = h(θ) ≤ ln 2, with equality only at ½. Tao's entropy and injectivity windows are disjoint off ½, so GC must be purely 3-adic. Added to bet1_outline §3.
+  - (3) Fresh-agent audit of the singular side, fixed: S6 now gives μ ⊥ m via the m-martingale f_k; S3 uses only finite variance; S4 normalization corrected.
+  - (4) Own Lake project at experiments/lean, with Mathlib pinned at 56a00585 and no grh-compact imports. PhaseEdgesQ builds there (1036 jobs, 3.4 GB).
+  - **(2) GC kill test (e202, pre-registered in 50a4c9e): NOT KILLED at θ ∈ {0.42, 0.45, 0.48, 0.55, 0.6}, n ≤ 14.**
+    - Near ½ the threshold k exceeds n at every feasible n. The DP was extended to k > n, where the invisible inner letters add only multiplicity; this was validated against brute force.
+    - E is a step function, flat within strata. At 0.55 and 0.6, E ≈ 2–2.6 with ratios → 1.
+    - Deviation k = n (out of regime): E grows, with steadily decreasing ratios (subexponential).
+    - Caveats: small n; the surrogate regime near ½; no power check. Details in bet1_outline §5.1.

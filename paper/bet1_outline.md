@@ -201,3 +201,45 @@ Reported per (θ, n):
 **Code.** `experiments/e202_gc_test.py`.
 - Exact integer counts by a DP over the head recursion O_k(a₁…a_k) = φ_{a₁}(O_{k−1}(a₂…a_k)), with O₀ = 0 mod 3^{n−k}.
 - Validated against brute-force enumeration for small n.
+
+### 5.1 Results (run 2026-12-19, after the pre-registration above was committed in 50a4c9e)
+
+**Validation.** The DP matches brute-force enumeration on 9 cases, including 3 with k > n. Each run was capped at 1.5 GB and 25% CPU, with a peak of 1.46 GB. All n ≤ 14.
+
+**A note on implementation (not a change to the rule).** §5 does not bound k by n. The first version of the code did impose k ≤ n, and under that bound θ = 0.42, 0.45 and 0.48 have *no* admissible k for any n ≤ 14.
+- Near ½, κ_min = ln3/H is close to 1, and the polynomial correction in C(l−1, k−1) ≈ e^{kH}/poly(k) pushes the threshold k above n.
+- At θ = 0.42, k ≤ n first becomes feasible only at n ≳ 35.
+- The code now allows k > n. The innermost k − n letters carry 3^m with m ≥ n, so they are invisible mod 3^n and only add composition multiplicity C(s−1, k−n−1). This is the literal §5 rule ("kgt").
+- As a labelled DEVIATION, I also report k = n with l = mode of A_n ("keqn"). There N < 3^n, so the entropy condition fails and GC makes no claim. It is a diagnostic only.
+
+**Pre-registered rule (kgt).** E per n:
+
+| θ | n = 6 … 14 | last-5 ratios | E at n = 14 | kill? |
+|---|---|---|---|---|
+| 0.42 | 5.22, 8.15, 8.25, 12.91, 12.66, 12.42, 12.19, 12.21, 17.79 | 0.98, 0.98, 0.98, 1.00, 1.46 | 17.8 | no |
+| 0.45 | 5.22, 5.38, 5.55, 5.71, 5.84, 8.35, 8.35, 8.36, 8.37 | 1.02, 1.43, 1.00, 1.00, 1.00 | 8.37 | no |
+| 0.48 | 3.70, 3.92, 4.11, 3.76, 4.00, 4.22, 4.41, 5.79, 5.95 | 1.07, 1.05, 1.05, 1.31, 1.03 | 5.95 | no |
+| 0.55 | 2.11, 2.33, 2.52 (k = n+1), 2.13, 2.39, 2.43, 2.27, 2.45, 2.62 | 1.12, 1.02, 0.93, 1.08, 1.07 | 2.62 | no |
+| 0.6 | 1.32, 1.61, 1.84, 1.94, 1.84, 1.98, 2.02, 1.93, 2.04 | 1.05, 0.95, 1.07, 1.02, 0.95 | 2.04 | no |
+
+At 0.55, n = 6–8 need k = n + 1. At n ≥ 9 the chosen k is ≤ n, matching the k ≤ n run. At 0.6, every chosen k is ≤ n.
+
+**Verdict: GC is NOT KILLED at any of the five θ.** By the pre-registered criterion, the result is consistent with GC. That is not evidence of a proof.
+
+**What the data show (INFERENCE).**
+- In the kgt runs, E is a step function. It is flat in n (ratios 1.00–1.03) while j₀ = k − n and the class shape stay fixed, and it jumps when j₀ or l − k jumps.
+- The jumps come from the invisible-letter multiplicity, a small-n artifact of the k > n regime. Within a stratum there is no growth at all.
+- At 0.55 and 0.6, where k ≤ n holds genuinely, E ≈ 2–2.6 with ratios → 1. Collisions run about 2× random placement, slowly growing at 0.55 (fits n^{0.5} over n = 9..14).
+
+**Deviation keqn (k = n; out of GC's regime).**
+- θ = 0.45: E = 0.37, 0.50, 1.21, 2.07, 2.85, 3.52, 4.09, 5.53, 6.12. The ratios are 2.44, 1.70, 1.38, 1.24, 1.16, 1.35, 1.11.
+- θ = 0.48: E = 0.37 … 4.97. The ratios fall from 2.50 to 1.09, then jump to 1.28 at an l-jump.
+- In both cases the ratios decrease steadily apart from the l-jumps. That shape is subexponential (polynomial or saturating), not geometric.
+- At 0.45 the last five ratios are all ≥ 1.10 (E ≥ 5), but they trend downward, so even the kill rule would not fire. Out-of-regime anyway.
+
+**Caveats (things that could break this).**
+1. n ≤ 14 is small. Near ½ the asymptotic regime (k = κn < n) is unreachable below n ≈ 35, so the test near ½ is in the k > n surrogate regime.
+2. The statistic depends on θ only through (k, l). It is a statement about compositions of l into k parts mod 3^n, so "GC at θ" is really "GC at the typical (k, l) of θ".
+3. I ran no power check, i.e. no case where exponential collision growth is known and the statistic is shown to detect it.
+
+**Next (per order 2):** report before any proof attempt on GC.
