@@ -2746,3 +2746,35 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - **CONFIRMED.** The separable law S_c ≈ g(c − k)·(1 − θ²)^k·s_c, for k+1 ≤ c ≤ 2k+1, now has one out-of-sample pre-registered confirmation (θ = 0.52) on top of the post-hoc fit at ½, 0.53 and 0.55 (item 165).
 - g is θ-independent to ≈ 5%. The normalized profile for k = 5 at θ = 0.52, 0.53, 0.55 is (0.102, 0.034, 0.082, 0.055, 0.061, 0.061), (0.102, 0.033, 0.081, 0.053, 0.059, 0.059), (0.101, 0.031, 0.077, 0.049, 0.054, 0.055).
 - Status: empirical law (VERIFIED on data, INFERENCE as a law). Its explanation is item 167.
+
+#### Item 167 — why the near-T₁ clean regime ends at c = 2k+1, and what the separation jump is (e180, LEAN `CrossSep.lean`)
+
+**(1) Ladder group law (PROVED; LEAN `ladder_group`, Int, scaled by 3; axioms propext, Classical.choice, Quot.sound).**
+- T_a∘T_b = T_{a+b}; also checked mod 3¹² on samples.
+- Hence K_c(T_{1+3^k u}) = 3^c Σ_x μ(x)·μ(T_{3^k u}(T₁x)) is the **cross-correlation** of ν := T₁*μ with μ at the near-identity shift T_{3^k u}. The near-T₁ analysis is the identity-neighbourhood analysis with the pair (μ, μ) replaced by (ν, μ).
+
+**(2) Where the clean regime ends (PROVED; LEAN `eps_mul`, `eps_add_mod`; axioms propext, Quot.sound).**
+- Write 4^{3^k u} = 1 + 3^{k+1}ε(u). Then (1 + pa)(1 + pb) = 1 + p(a + b + p·ab) with p = 3^{k+1}, so ε(u₁+u₂) = ε(u₁) + ε(u₂) + 3^{k+1}ε(u₁)ε(u₂).
+- So u ↦ ε(u) is a homomorphism mod 3^{k+1} and *not* mod 3^{k+2}. VERIFIED for k = 1..6, u ≤ 29.
+- At level c the shift T_{3^k u} acts through ε mod 3^{c−k}. So "the shift parameter is linear in u" holds exactly for c ≤ 2k+1.
+- The same holds around the identity with k = v, which is the clean regime m ≤ 2v+1 of items 142–150.
+- This **explains the observed plateau end at c = 2k+1** (items 161, 165, 166) as an arithmetic fact about the shift parameter, independent of μ and θ.
+- INFERENCE: the plateau/decay transition itself is the dynamical consequence. Beyond 2k+1 the ε-map is nonlinear in u, and the coherent alignment of shells (item 142) is lost. I have not proved that step.
+
+**(3) The separation jump (PROVED, any pair of measures; VERIFIED ≤ 9e−16 at ½ and 0.55, k = 2..9).**
+- Sibling zero-sum for the cross pair: K_{k+1}(T_{1+3^k}) + K_{k+1}(T_{1+2·3^k}) = 3K_k(T₁) − K_{k+1}(T₁).
+- So the *symmetric part* of the two jumps is exactly −S_{k+1}(T₁)/2. It is small: −0.0019 at k = 4, ½.
+- Unlike the autocorrelation (item 105, which needs a = b), there is **no closed form for each sibling**. The jump is carried by the *antisymmetric part* J_k = (K(T_{1+3^k}) − K(T_{1+2·3^k}))/2, which is the odd (imaginary) part of the top-digit cross spectrum of (ν, μ).
+- |J_k| (VERIFIED):
+  - ½: 0.1195, 0.0836, 0.0661, 0.0487, 0.0367, 0.0274, 0.0206, 0.0154 (k = 2..9), ratios → **0.75 = 1 − θ²**.
+  - 0.55: ratios → 0.60 ≈ (1 − θ²)·A₂ = 0.607.
+- The **sign of J_k alternates in k** at both θ. INFERENCE: this is the ×(−1/2) rotation of the coarse profile (item 122) seen in the cross pair.
+- The greedy jump equals sym + |J_k| (k = 4, ½: −0.0019 + 0.0661 = 0.0642, matching e178's 0.0643).
+
+**Pre-registered** (falsified if the cross-pair first-separation identity fails): the *zero-sum* identity holds (**not fired**). The *closed-form* per-sibling identity of item 105 does not transfer, because it needs symmetry. That is the predicted alternative, and the jump lives exactly in the antisymmetric part.
+
+**Status.** Items 161–167 give the near-T₁ structure.
+- The 2k+1 boundary is PROVED (arithmetic).
+- The jump decomposition is PROVED. The (1 − θ²)^k scaling of |J_k| is VERIFIED; its mechanism (the 2Z+1 loop modulus) is INFERENCE.
+- The plateau dynamics are INFERENCE.
+- Nothing about Collatz is proved.

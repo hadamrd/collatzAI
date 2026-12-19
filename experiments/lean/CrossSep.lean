@@ -1,0 +1,34 @@
+/-
+Item 167: integer cores of the near-T1 clean regime.  Core Lean 4, no Mathlib.
+
+(1) Ladder group law, scaled by 3 (T_j(z) = 4^j z + (4^j - 1)/3, so 3*T_j(z) = 3*4^j z + 4^j - 1):
+    with X = 4^a, Y = 4^b:  X*(3*Y*z + (Y-1)) + (X-1) = 3*(X*Y)*z + (X*Y - 1),
+    i.e. T_a (T_b z) = T_{a+b} z.  Stated over Int (subtraction).
+(2) Additivity of the separation parameter: if 4^{3^k u} = 1 + p*eps(u) with p = 3^{k+1}, then
+    (1 + p*a)*(1 + p*b) = 1 + p*(a + b + p*(a*b)),
+    so eps(u1+u2) = eps(u1) + eps(u2) + p*eps(u1)*eps(u2): additive mod p = 3^{k+1} exactly,
+    which is the range c - k <= k + 1, i.e. c <= 2k+1.
+-/
+
+theorem ladder_group (X Y z : Int) :
+    X * (3 * Y * z + (Y - 1)) + (X - 1) = 3 * (X * Y) * z + (X * Y - 1) := by
+  grind
+
+theorem eps_mul (p a b : Nat) :
+    (1 + p * a) * (1 + p * b) = 1 + p * (a + b + p * (a * b)) := by
+  simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]
+  have h : p * a * (p * b) = p * (p * (a * b)) := by
+    rw [Nat.mul_assoc, Nat.mul_left_comm a p b, ← Nat.mul_assoc p p, Nat.mul_assoc]
+  rw [h]; omega
+
+/-- consequence: the composed parameter is the sum modulo p -/
+theorem eps_add_mod (p a b e : Nat) (hp : 0 < p)
+    (h : 1 + p * e = (1 + p * a) * (1 + p * b)) : e % p = (a + b) % p := by
+  rw [eps_mul] at h
+  have he : e = a + b + p * (a * b) := Nat.eq_of_mul_eq_mul_left hp (by omega)
+  subst he
+  rw [Nat.add_mul_mod_self_left]
+
+/-- non-vacuity / translation check at k = 1 (p = 9): 4^3 = 64 = 1 + 9*7, 4^6 = 4096 = 1 + 9*455,
+    and 455 ≡ 7 + 7 (mod 9) but not (mod 27): additivity holds exactly to 3^{k+1}. -/
+example : (4:Nat)^3 = 1 + 9 * 7 ∧ (4:Nat)^6 = 1 + 9 * 455 ∧ 455 % 9 = (7 + 7) % 9 ∧ 455 % 27 ≠ (7 + 7) % 27 := by decide
