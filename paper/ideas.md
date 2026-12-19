@@ -223,6 +223,12 @@ partition of Z₃^×:
   quenched version of Tao's mixing. Ladder of models: unsigned toy (thin) → signed toy (thin) → Collatz (thicker than
   random). The step that matters is the last one: ×2^a. Next test: a toy with ×2^a but WITHOUT the −1 (e.g. a
   different affine constant), to see whether any affine constant works or the −1 is special.
+- **Update (item 197, 2026-12-19): that planned test is vacuous for unit constants (PROVED + VERIFIED + LEAN).**
+  - For X = 2^{−a}(3X′ + c) with c ∈ Z₃^×, put Y = X/c. Then Y = 2^{−a}(3Y′ + 1). The IFS maps are 3-adic contractions (ratio 1/3), so the stationary law is unique, and μ_c = (x ↦ cx)_* μ_1.
+  - The backward trees, densities and least atoms of every unit-c model are those of Collatz, relabelled by ×c. In particular min D_n is identical.
+  - VERIFIED, `e190_affine_const.py`, n = 10, θ = ½: |μ_c(x) − μ_1(x/c)| ≤ 1.5e−16 relative for c = 5, 7, 2, −1. The c = 1 run reproduces the e90 law to 6e−8 (float32).
+  - LEAN `AffineConst.lean`: `affine_scale` and `affine_unscale` carry mod-3^n transitions both ways. Axioms: propext, Classical.choice, Quot.sound.
+  - Consequence: in the model ladder (unsigned toy → signed toy → Collatz) the −1 cannot be what matters. The only non-trivial change of constant is 3 | c, and that collapses the model: X ∈ 3Z₃, X ↦ 2^{−a}·3(X′ + c/3). So the operative ingredient is ×2^a acting on a unit constant (INFERENCE, consistent with Exp 66).
 
 ## I24 (2026-12-17). Collatz as a critical point of a temperature family (Exp 70/71, LEAN DiagL2)
 - **Frame.** Tilt the branch weights to θ^a: θ → 0 is the covering game (ground state, exponentially thin, rate

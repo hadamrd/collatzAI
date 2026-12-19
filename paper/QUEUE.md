@@ -21,7 +21,7 @@
 - **Scope flag = stop.** If a result suggests the line no longer serves the target, write the flag in LOG.md and stop the loop. Do not just note it and continue.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 0 / 10** *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 1 / 10** *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 
@@ -339,7 +339,7 @@
 
 ## Night 2 (from 2026-12-19): back on the (MIN) path. ROADMAP §5; (MIN) ⇔ Tao's law ν_q ≥ c·Haar (syracuse_tilt §19)
 
-197. [ ] `[(MIN) I22 / §19]` **The affine constant is not special (theory, falsification by proof).** I22 planned a test "×2^a without the −1". Claim to try to prove or break: for X = 2^{−a}(3X′ + c) with c ∈ Z₃^×, the map X ↦ X/c conjugates the law to the c = 1 (Collatz) law. If so, every unit c gives an isomorphic model, so that test is vacuous and only non-unit c (3 | c) changes the model.
+197. [x] RESULT: PROVED, VERIFIED (≤1.5e−16 for c = 5, 7, 2, −1) and LEAN (AffineConst.lean). For a unit c, μ_c = (×c)_*μ_1, so the I22 'no −1' test is vacuous; only 3 | c changes the model, and that collapses it. `[(MIN) I22 / §19]` **The affine constant is not special (theory, falsification by proof).** I22 planned a test "×2^a without the −1". Claim to try to prove or break: for X = 2^{−a}(3X′ + c) with c ∈ Z₃^×, the map X ↦ X/c conjugates the law to the c = 1 (Collatz) law. If so, every unit c gives an isomorphic model, so that test is vacuous and only non-unit c (3 | c) changes the model.
    - Write the proof (PROVED or a counterexample).
    - Check it numerically: generate law12 with c = 5 (small Python, exact recursion) and compare it with law12_0.5 pushed by x ↦ x/5. Expect equality to float precision.
    - LEAN the integer core: (2^a y − c)/3 scaled by c^{−1} mod 3^n.
