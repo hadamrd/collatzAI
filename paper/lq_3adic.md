@@ -2954,3 +2954,27 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - So the d-direction rate ≈ 0.75–0.78 is a different mechanism from the near-T₁ depth rate (which tracks 1 − θ² across θ, items 165–168).
 - SPECULATION: it is the D-transport phase mixing across resolutions (items 127–129, |ĝ| modes), which is geometric in d and weakly θ-dependent.
 - Open: identify that rate. Queued as item 177.
+
+#### Item 177 — the identity-neighbourhood d-rate: θ-flat hypothesis FALSIFIED by its second clause; no single candidate fits (e168, law14)
+
+**Data (VERIFIED; per-d all-j maxima printed to 6 digits; raw ratios d = 4→7 at (6,13) and (7,14)).**
+
+| θ | raw mean | A₂ | normalized (raw/A₂) | 1 − θ² | \|ĝ\| (r = 2, L = 3) | \|ĝ\|² |
+|---|---|---|---|---|---|---|
+| ½ | 0.774 | 1.000 | **0.774** | 0.750 | 0.910 | 0.828 |
+| 0.55 | 0.646 | 0.871 | **0.742** | 0.698 | 0.880 | 0.775 |
+| 0.6 | 0.534 (0.522, 0.545) | 0.750 | **0.712** | 0.640 | 0.842 | 0.709 |
+
+- θ = 0.6 per-d maxima: d4 0.001667, d5 0.000821, d6 0.000453, d7 0.000236 at v = 6, and 0.001070, 0.000551, 0.000335, 0.000172 at v = 7.
+- |ĝ| values are computed from ĝ(φ) = (1 − θ²)e^{iφ}/(1 − θ²e^{iφ}) at φ = 2π·2/18, reproducing item 127's 0.910 and 0.842.
+
+**Pre-registered** (in QUEUE.md with commit 672f3c0, before the run). The θ-flat hypothesis predicted 0.74 ± 0.04 at 0.6.
+- Observed 0.712, which is **inside the band**.
+- But it **matches |ĝ|²(0.6) = 0.709 better** than the flat value: 0.003 vs 0.028.
+- **FALSIFIED** by the second clause, as written.
+
+**Honest reading.**
+- Neither candidate fits all three θ. |ĝ|² misses by −0.054 (½) and −0.033 (0.55). The flat value misses by +0.034 (½) and −0.028 (0.6). 1 − θ² is off by +0.02 to +0.07.
+- The normalized d-rate is **mildly θ-dependent: 0.774 → 0.742 → 0.712**.
+- SPECULATION: it fits 0.774·A₂^{0.3} to ≤ 0.003 at all three θ. That is a post-hoc one-parameter fit to 3 points, so it is numerology until tested.
+- What the data do establish is that the identity-neighbourhood d-rate is a different mechanism from the near-T₁ depth rate (1 − θ², items 165–168) and from the v-direction (A₂, item 176).
