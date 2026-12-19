@@ -19,3 +19,10 @@ example : lawQ' 1 0 ≠ lawQ' 1 2 := by decide +kernel
 -- the theorem's hypothesis really holds in the used instances
 example : 2 ^ 6 ≡ 1 [MOD 3 ^ 2] := by decide
 example : ¬ (2 ^ 2 ≡ 1 [MOD 3 ^ 2]) := by decide
+
+-- E3g (generic weights): an arbitrary, non-geometric rational weight vector on 12 letters, folded to 6
+def Pw : ℕ → ℚ := fun a => [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8].getD a 0 / 52
+def foldWQ (L m : ℕ) (P : ℕ → ℚ) (b : ℕ) : ℚ := ∑ j ∈ range m, P (j * L + b)
+example : (List.range 9).map (syrQ 12 Pw 2) = (List.range 9).map (syrQ 6 (foldWQ 6 2 Pw) 2) := by decide +kernel
+-- the hypothesis is needed for generic weights too: 2^2 ≢ 1 mod 9
+example : (List.range 9).map (syrQ 6 Pw 2) ≠ (List.range 9).map (syrQ 2 (foldWQ 2 3 Pw) 2) := by decide +kernel

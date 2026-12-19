@@ -109,11 +109,25 @@ theorem Pfold_fold_sum (L m b : ℕ) (hL : 1 ≤ L) (hm : 1 ≤ m) (hb : b < L) 
     rw [hsum, ← key]
     ring
 
-/-- E3 (fold invariance), multiple form. -/
-theorem syr_fold_invariance (L m : ℕ) (hm : 1 ≤ m) :
-    ∀ n, 2 ^ L ≡ 1 [MOD 3 ^ n] → ∀ x, syr (m * L) (Pfold (m * L)) n x = syr L (Pfold L) n x := by
+/-- Folded weights: letter b < L collects the weights of the letters j·L + b, j < m. -/
+def foldW (L m : ℕ) (P : ℕ → ℝ) (b : ℕ) : ℝ := ∑ j ∈ range m, P (j * L + b)
+
+/-- `syr L` only reads the weights of letters a < L. -/
+theorem syr_congr_weights (L : ℕ) (P P' : ℕ → ℝ) (h : ∀ a < L, P a = P' a) :
+    ∀ n x, syr L P n x = syr L P' n x
+  | 0, x => by simp only [syr]
+  | n + 1, x => by
+    simp only [syr]
+    refine sum_congr rfl (fun a ha => ?_)
+    rw [mem_filter, mem_range] at ha
+    rw [h a ha.1, syr_congr_weights L P P' h n]
+
+/-- E3g (generic fold invariance): for ANY weights P and any m, if 2^L ≡ 1 mod 3^n then
+    syr (m·L) P n = syr L (foldW L m P) n. -/
+theorem syr_fold_general (L m : ℕ) (P : ℕ → ℝ) :
+    ∀ n, 2 ^ L ≡ 1 [MOD 3 ^ n] → ∀ x, syr (m * L) P n x = syr L (foldW L m P) n x := by
   rcases Nat.eq_zero_or_pos L with hL0 | hLpos
-  · subst hL0; intro n _ x; simp
+  · subst hL0; intro n _ x; cases n <;> simp [syr]
   intro n
   induction n with
   | zero => intro _ x; simp [syr]
@@ -134,12 +148,21 @@ theorem syr_fold_invariance (L m : ℕ) (hm : 1 ≤ m) :
     rw [sum_filter, sum_filter, sum_range_mul_split]
     simp_rw [hK1]
     rw [sum_comm]
-    refine sum_congr rfl (fun b hb => ?_)
-    rw [mem_range] at hb
+    refine sum_congr rfl (fun b _ => ?_)
     by_cases hv : 2 ^ b * x % 3 ^ (n + 1) % 3 = 1
     · simp only [hv, ↓reduceIte]
-      rw [← sum_mul, Pfold_fold_sum L m b hLpos hm hb]
+      rw [← sum_mul]
+      rfl
     · simp only [hv, ↓reduceIte, sum_const_zero]
+
+/-- E3 (fold invariance), multiple form: the Pfold instance of E3g. -/
+theorem syr_fold_invariance (L m : ℕ) (hm : 1 ≤ m) :
+    ∀ n, 2 ^ L ≡ 1 [MOD 3 ^ n] → ∀ x, syr (m * L) (Pfold (m * L)) n x = syr L (Pfold L) n x := by
+  intro n h x
+  rw [syr_fold_general L m _ n h x]
+  rcases Nat.eq_zero_or_pos L with hL0 | hLpos
+  · subst hL0; cases n <;> simp [syr]
+  exact syr_congr_weights L _ _ (fun b hb => Pfold_fold_sum L m b hLpos hm hb) n x
 
 /-- E3 (fold invariance), divisibility form as stated in workstream0.md (with the necessary L' > 0). -/
 theorem syr_fold_invariance_dvd (L L' n : ℕ) (hdvd : L ∣ L') (hL' : 0 < L') (h : 2 ^ L ≡ 1 [MOD 3 ^ n])
@@ -185,6 +208,8 @@ example : ¬ (2 ^ (3 ^ 1) ≡ 1 [MOD 3 ^ 2]) := by decide
 example : 2 ^ (2 * 3 ^ 2) ≡ 1 [MOD 3 ^ 3] := by decide
 
 #print axioms Pfold_fold_sum
+#print axioms syr_fold_general
+#print axioms syr_congr_weights
 #print axioms syr_fold_invariance
 #print axioms syr_fold_invariance_dvd
 #print axioms two_pow_order

@@ -127,4 +127,7 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
     - (2) E6′ used `%` (false at n = 0): the spec is switched to ModEq.
     - (3) Suggestion for E6′: the proof works for *any* weights, syr (m·L) P′ n = syr L (b ↦ Σ_{j<m} P′(j·L+b)) n. The probe confirms it with random weights. That general form gives E6′ its grouping directly.
   - Failures: 0. Next: E4.
+- 2026-12-19 (orders (6), deliberate session), **E3g LEAN**: in `EFold.lean`, `syr_fold_general` (any weights, any m: syr (m·L) P n = syr L (foldW L m P) n under 2^L ≡ 1 [MOD 3^n]) plus `syr_congr_weights`. The Pfold E3 is now a corollary.
+  - Replay passed: standard axioms, leanchecker.
+  - Audit: kernel-checked with an arbitrary non-geometric ℚ weight vector on 12 letters folded to 6 (EFoldAudit.lean). The wrong variant (2^2 ≢ 1 mod 9) differs. The fresh agent's random-weight probe (e214) already confirmed the general form.
 
