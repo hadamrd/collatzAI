@@ -272,6 +272,12 @@
    (a) E(7) (c ≤ 17) is attained at c ∈ {15, 16} and exceeds the censored 0.0643 by < 10%;
    (b) E(8)/E(7) and E(9)/E(8) are both ≤ 0.85.
    Falsified if either fails. If (b) fails, the decoupled envelope sum is not shown to converge below 3/2 at ½.
-184. [ ] **Out-of-sample: does the identity envelope ratio tend to 1 − θ²?** At ½ the ratios E(8)/E(7) and E(9)/E(8) are 0.753 and 0.752, against 1 − θ² = 0.75 (item 183; read post hoc). Test on law16 at θ = 0.52 and 0.6 (e186, all clean c ≤ 16, d = 4..8). Pre-registered prediction: E(8)/E(7) = 1 − θ², i.e. 0.7296 (0.52) and 0.640 (0.6), each within ±0.03. Falsified if either misses.
+184. [x] RESULT: CONFIRMED at 0.6 (0.641 vs 0.640, uncensored, argmax c=15). Consistent at 0.52 (0.732 vs 0.7296) but censored (argmax c=16). E(7)/E(6) is 0.03–0.06 above 1−θ² (pre-asymptotic). The identity envelope rate is ≈ 1−θ², the same as the near-T₁ depth law (INFERENCE). **Out-of-sample: does the identity envelope ratio tend to 1 − θ²?** At ½ the ratios E(8)/E(7) and E(9)/E(8) are 0.753 and 0.752, against 1 − θ² = 0.75 (item 183; read post hoc). Test on law16 at θ = 0.52 and 0.6 (e186, all clean c ≤ 16, d = 4..8). Pre-registered prediction: E(8)/E(7) = 1 − θ², i.e. 0.7296 (0.52) and 0.640 (0.6), each within ±0.03. Falsified if either misses.
    - Caveat, fixed in advance: E(8) on law16 is computable only at c = 15, 16. If the argmax sits at c = 16, the boundary of the computed range, report the result as censored rather than scoring it as a pass.
    - Also report E(7)/E(6). At 0.6, law14 gave ≈ 0.70 at d = 6→7, which is already above 0.67 — a warning sign recorded before the run.
+185. [ ] **Far-θ test of the envelope rate 1 − θ².** Generate law16 at θ = 0.4 and 0.7 (`E90_DUMP=… bin\e90_lq.exe geom 3 θ 16 2`, capped, one at a time). Run e186 over all clean c ≤ 16, d = 4..8. Pre-registered:
+   - E(8)/E(7) = 1 − θ² ± 0.04, i.e. 0.84 at 0.4 and 0.51 at 0.7. The band is wider than item 184's because at far θ the pre-asymptotic offset seen at d = 6→7 (+0.03 to +0.06) may persist one digit longer.
+   - Falsified if either misses by more than 0.04, or if E(8)/E(7) is further from 1 − θ² than E(7)/E(6) at either θ (no convergence towards it).
+   - An argmax at c = 16 is reported as censored.
+   - Rivals reported but not scored: 3p₁² (0.48 / 0.27) and |ĝ|².
+186. [ ] **If 185 survives: update the ROADMAP side-branch line and sigma_status.** Both neighbourhood rates (identity envelope, near-T₁ depth) = 1 − θ², with statuses. Then queue a mechanism item for why refining one 3-adic digit costs the a = 1 branch weight. If 185 is falsified, record which rival fits instead.

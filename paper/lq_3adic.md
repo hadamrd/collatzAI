@@ -3137,3 +3137,28 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - That is the near-T₁ depth rate (items 165–168) and the X-inflow rate (item 130).
 - If it holds, the identity envelope and the near-T₁ heights decay by the same per-digit factor, the a = 1 branch weight.
 - This is two data points at one θ, read after seeing the data. Item 184 tests it out of sample at 0.52 and 0.6.
+
+#### Item 184 — out-of-sample: the identity envelope ratio E(8)/E(7) = 1 − θ²: CONFIRMED at 0.6 (uncensored), consistent at 0.52 (censored) (e186, law16)
+
+**Pre-registered** (QUEUE.md, commit 3863ebe, before the run): E(8)/E(7) = 1 − θ² ± 0.03 at θ = 0.52 (0.7296) and θ = 0.6 (0.640). An argmax at c = 16, the edge of the computed range, is to be reported as censored.
+
+**Data (VERIFIED; E(d) = max over clean c ≤ 16 of A(c,d); argmax c in parentheses).**
+
+| θ | E(4) | E(5) | E(6) | E(7) | E(8) | E(7)/E(6) | **E(8)/E(7)** | 1 − θ² |
+|---|---|---|---|---|---|---|---|---|
+| ½ (law17, item 183) | 0.1418 (10) | 0.1024 (11) | 0.0830 (13) | 0.0643 (14) | 0.0484 (16) | 0.775 | 0.753 | 0.750 |
+| 0.52 | 0.1384 (9) | 0.0977 (11) | 0.0776 (13) | 0.0591 (14) | 0.0433 (**16**, censored) | 0.762 | **0.732** | 0.7296 |
+| 0.6 | 0.1108 (9) | 0.0725 (10) | 0.0516 (12) | 0.0360 (13) | 0.0231 (15) | 0.697 | **0.641** | 0.640 |
+
+**Verdict.**
+- **CONFIRMED at 0.6**, and uncensored: the argmax is c = 15 < 16. The ratio is 0.6411 against 0.640, a miss of 0.001.
+- **Consistent at 0.52** (0.732 vs 0.7296), but censored by the pre-set rule. At ½ the d = 8 sup was also at c = 16, and c = 17 was lower, which suggests the 0.52 sup is genuine; that is INFERENCE.
+- The warning recorded before the run was confirmed as pre-asymptotic, not as a failure. E(7)/E(6) sits 0.025–0.057 above 1 − θ² at all three θ, and the d = 7→8 step lands on it.
+
+**Status: INFERENCE (one pre-registered uncensored θ, one censored, one post hoc).** The s-normalized identity envelope decays per digit at **1 − θ²**, asymptotically.
+- That is the same factor as:
+  - the near-T₁ depth law (h_k ∝ (1 − θ²)^k, items 165–168);
+  - the X-inflow rate (item 130);
+  - the relative a = 1 branch weight.
+- So the two "neighbourhood" rates of the side branch now look like one number. The fixed-v d-rate of items 177–178 (0.774/0.712, not 1 − θ²) was a pre-asymptotic composite (item 179).
+- No mechanism is derived. Item 185 tests far from ½ (θ = 0.4, 0.7) before any mechanism work.
