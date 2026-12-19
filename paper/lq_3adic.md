@@ -1195,3 +1195,22 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - `three_dvd_four_pow_sub`: 4^j ≡ 1 (mod 3).
 - `even_preimage`: 2^{2j}(1+3y) − 1 = 3(4^j y + (4^j − 1)/3). This is the affine map T_j in the overlap formula.
 - Together with LadderL2/TwoBranch, the integer and modular steps of R_n = (2θ/(1+θ))·3Σ_j p_{2j}K_{n−1}(T_j) are now machine-checked. The measure-theoretic bookkeeping stays in prose.
+
+**Item 80: R₁₉ at θ = ½, second pre-registered test (VERIFIED, `experiments/e133_R19.py`: one exact pair-operator step on law17 plus the overlap formula).**
+- Route: K₁₈(αz+β) = 3Σ_{b,b′}p_b p_b′·1[3 ∣ c]·K₁₇(α2^{b′−b}, c/3), with c = α2^{b′−b} + 2^{b′}β − 1 (PROVED, from Z = 2^{−b}(3Y+1)).
+  - Letters are truncated per j so the dropped weight × 3w_j × Q₁₇ < 2e−8; the total truncation error is ≤ 3e−7 (it uses K ≤ Q, `pair_le_diag`).
+  - 1129 correlations of 3¹⁷ arrays, 83 min capped, peak 1.43 GB.
+  - Validation of the route one level down: R₁₅ = 0.4708278 (item 56: 0.470828); K₁₄(4Z+1) = 0.7280688 (direct: 0.728069).
+- **Result: R₁₉ = 0.4725926, so D₁₉ = 3.591e−4.** Per-j values: K₁₈(4Z+1) = 0.7315248, K₁₈(T₂) = 0.4735143, K₁₈(T₃) = 1.2371585.
+- **Scoring against the predictions committed in 4f6d834** (tolerance 3e−6, as in item 79):
+  - Jordan 3.620e−4: miss 2.9e−6, **pass (barely)**;
+  - two-rate (3p₁² ⊗ 0.840) 3.625e−4: miss 3.4e−6, a marginal fail;
+  - geometric 3.75e−4: miss 1.6e−5, **rejected again**;
+  - harmonic (D₁₈·18/19 = 3.92e−4): miss 3.3e−5, **rejected again**.
+- The observed D decays slightly faster than both surviving fits. The ratios D_m/D_{m−1} for m = 15..19 are 0.897, 0.914, 0.895, 0.882, **0.869**, steadily decreasing: the falling side of an (a+bm)r^m bump, not a fixed geometric ratio.
+- Refit on m = 13..19 (or ≥ 14, ≥ 15):
+  - Jordan r = 0.80 / 0.81 / 0.78, σ = 0.47466 / 0.47480 / 0.47449;
+  - two-rate r₂ = 0.84 / 0.85 / 0.81, σ = 0.47473 / 0.47488 / 0.47451;
+  - geometric r = 0.90, σ ≈ 0.4757–0.4761, rms 2–25× worse.
+- **σ ≈ 0.4747 ± 0.0002** (spread of the surviving models; INFERENCE). Next-level predictions: D₂₀ ≈ 3.10–3.17e−4.
+- New exact data at θ = ½: c₁₈ = 9.6290023, c₁₉ = 10.1015949 (c₁₇ + R₁₈, + R₁₉).

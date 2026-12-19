@@ -1956,3 +1956,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Next pre-registered test: D₁₉ (item 80).
 - **Item 81: LEAN OK.** Marginal.lean (`lift_count`), the marginalization identity behind item 75.
 - **Item 83: LEAN OK.** EvenLetter.lean: 2^a ≡ 1 (mod 3) ⟺ a is even, plus the even-letter preimage map T_j, i.e. the arithmetic of the item 79 overlap route.
+- **Item 80: second pre-registered test.** R₁₉ = 0.4725926, from one exact pair-operator step on law17 (route validated at R₁₅).
+  - D₁₉ = 3.591e−4: the Jordan prediction passed (miss 2.9e−6), two-rate failed marginally (3.4e−6), geometric and harmonic were rejected again.
+  - The D ratios fall steadily (0.914, 0.895, 0.882, 0.869). σ ≈ 0.4747 ± 0.0002. New c₁₈ = 9.6290023, c₁₉ = 10.1015949.
