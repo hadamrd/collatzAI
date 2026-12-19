@@ -1906,3 +1906,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The closed form R_m = (2θ/(1+θ))L_m holds as an exact rational equality (m ≤ 7 at θ = ½, m ≤ 5 at 3/10).
   - Parseval gives Σ_unit|μ̂_m|² = R_m + (A₂−1)Q_{m−1}, i.e. Pratiher's s_m at θ = ½.
   - Exact L₂ = 5/7; s₇ < s₆ reproduced.
+- **Item 65, LEAN (TwoBranch.lean).**
+  - `two_branch`: the summed two-branch square identity.
+  - `solve_same_level`: the cleared "solve for Q" step behind R_m = (2θ/(1+θ))L_m.
+  - The link to the bijection and ball identity is in prose (PairRec/Carry cover those pieces).
