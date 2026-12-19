@@ -1955,3 +1955,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The slow mode is r ≈ 0.80 with a double-root shape, continuous with 0.51/0.52. σ ≈ 0.475.
   - Next pre-registered test: D₁₉ (item 80).
 - **Item 81: LEAN OK.** Marginal.lean (`lift_count`), the marginalization identity behind item 75.
+- **Item 83: LEAN OK.** EvenLetter.lean: 2^a ≡ 1 (mod 3) ⟺ a is even, plus the even-letter preimage map T_j, i.e. the arithmetic of the item 79 overlap route.

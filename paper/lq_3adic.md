@@ -1188,3 +1188,10 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 **Item 81: LEAN Marginal.lean (core Lean; axioms propext, Classical.choice, Quot.sound).**
 - `lift_count`: for b < n and k > 0, #{t < k : x mod nk = b + nt} = [x mod n = b]. This is the finite core of item 75's "averaging K_m over a depth-j cell gives K_j" (n = 3^j, k = 3^{m−j}).
 - Helpers `cnt_zero` and `cnt_one`; two decide-checked examples.
+
+**Item 83: LEAN EvenLetter.lean (core Lean; axioms propext, Quot.sound). This is the arithmetic of item 79's route.**
+- `two_pow_mod_three`: 2^a mod 3 = 1 if a is even, else 2. `two_pow_one_iff`: 2^a ≡ 1 (mod 3) ⟺ a is even.
+  - So 2^{−a}(3y+1) ≡ 1 (mod 3) exactly for even letters a, which is how μ_n restricted to 1 + 3ℤ comes from μ_{n−1}.
+- `three_dvd_four_pow_sub`: 4^j ≡ 1 (mod 3).
+- `even_preimage`: 2^{2j}(1+3y) − 1 = 3(4^j y + (4^j − 1)/3). This is the affine map T_j in the overlap formula.
+- Together with LadderL2/TwoBranch, the integer and modular steps of R_n = (2θ/(1+θ))·3Σ_j p_{2j}K_{n−1}(T_j) are now machine-checked. The measure-theoretic bookkeeping stays in prose.
