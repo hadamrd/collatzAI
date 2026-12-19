@@ -2853,3 +2853,22 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - INFERENCE: the self-consistent bound |J^P_k| ≤ C·|J^{2Z+1}_k| over the tree holds with C ≈ 0.5 (½), uniformly in k ≤ 9.
 - With it, the crude estimate |R_k| ≤ C·(3/(1+θ)² − 3(1−θ)²)·|J_{k−1}| gives ≈ 0.29|J_{k−1}| at ½, so |J_k| ≤ (0.75 + 0.29)|J_{k−1}|. That does **not** close: the factor exceeds 1.
 - A proof would have to use either the decay of B_k (weights times small J) or the sign cancellation, not the worst-case C. This is the same open-tree difficulty as item 148 (GAP).
+
+#### Item 172 — plateau heights are NOT a loop recursion along the path: FALSIFIED, with diagnosis (e183, law14, ½, k = 6 path)
+
+**Data (VERIFIED).** Greedy path from 1 + 2·3⁶, at c = 8..14.
+- At each level the three children of the current state T_j are u = 0 (stay) and u = 1, 2 (top-digit shifts ±3^{c−1}). Relative to the parent they give:
+  - u = 0: S₀ = S_c(T_j), the path state's own next shell;
+  - u = 1, 2: −S₀/2 ± J^{T_j}_{c−1} (zero-sum, item 167).
+- So the plateau value is max(S₀, −S₀/2 + |J|).
+- Best children, c = 8..14: u = 0, 2, 2, 1, **0**, 2, **0**. The plateau mixes S₀ and J.
+- The exact identity J^{T_j}_{c−1} = 3Σ p p′ sgn·J^P_{c−2} holds at every level (residual ≤ 1.3e−9), and a **single predecessor term carries 97–99%** of J (72–76% at c = 8, 12).
+- But the path ratio J_c/J_{c−1} is +4.18, +0.755, −1.116, +0.046, −18.6, +0.100, nothing like the loop's −0.75.
+
+**Pre-registered** (the sign-flip recursion with factor 3(1 − θ)² reproduces plateau heights to ≤ 5%; falsified if > 15% off): **FIRED.**
+
+**Diagnosis.**
+- The loop recursion links J of a state to J of its *predecessor* one level down. It does not link the *greedy path's successive states*, because the path changes state at every level.
+- The plateau is a max over three children whose values come from S₀ and from J of different states. It is not transported by a single operator.
+- INFERENCE: flatness requires the dominant predecessor chains of successive path states to stay near the 2Z+1 fixed point for ≈ k levels, since the perturbation 3^k·u in the multiplier is invisible below depth k. That would also explain why the plateau ends at 2k+1 (item 167). Not shown.
+- The jump law (items 167–170) stands. The plateau mechanism remains open: GAP (i) of item 169.
