@@ -70,3 +70,19 @@ theorem entry_offset (L β βP : Int) (h1 : 3 * β = 4 * L - 1) (h2 : 3 * βP = 
 theorem loop_unwind_b (α β βP βs c : Int) (h1 : 3 * βP = α + c * β - 1) (h2 : (3 - c) * βs = α - 1) :
     3 * (βP - βs) = c * (β - βs) := by
   grind
+
+/-! Item 179: phase reduction behind the coarse-profile identity
+S_c(3^{c-d} j') = Σ_{r mod 3^d} G_c^{(d)}(r) cos(2π r j'/3^d):
+for M = B·P (B = 3^d, P = 3^{c-d}), the phase k·(P·j) mod M depends on k only through k mod B. -/
+theorem phase_reduction (B P r t j : Nat) :
+    ((r + B * t) * (P * j)) % (B * P) = (r * (P * j)) % (B * P) := by
+  have h : (r + B * t) * (P * j) = r * (P * j) + (B * P) * (t * j) := by
+    rw [Nat.add_mul, Nat.mul_assoc B t (P * j), Nat.mul_left_comm t P j, ← Nat.mul_assoc B P (t * j)]
+  rw [h, Nat.add_mul_mod_self_left]
+
+/-- the same with the residue written as k % B. -/
+theorem phase_reduction_mod (B P k j : Nat) :
+    (k * (P * j)) % (B * P) = ((k % B) * (P * j)) % (B * P) := by
+  have := phase_reduction B P (k % B) (k / B) j
+  rw [Nat.mod_add_div] at this
+  exact this

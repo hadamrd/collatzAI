@@ -2999,3 +2999,53 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
 - The rate decreases from ½ and levels off near 0.70–0.71 for θ ≥ 0.6.
 - It is not |ĝ|², which falls to 0.53 at 0.7. It is not 1 − θ² (0.51 at 0.7). It is not flat.
 - The mechanism of this rate is unidentified (GAP). It sets the clean-regime coherent sum of items 142–150, so it matters for any proof of H_Ψ,trunc beyond small j.
+
+#### Item 179 — the identity d-rate is NOT a single-shell property: pre-registration FALSIFIED at both θ; the fixed-v rate splits exactly into a resolution rate × a level drift (e185, law14)
+
+**Exact reduction (PROVED; LEAN `phase_reduction`, `phase_reduction_mod` in CrossSep.lean, axioms: propext).**
+- For j = 3^v j′ with v = c − d, the phase k·j mod 3^c depends on k only through k mod 3^d.
+- Hence S_c(3^{c−d}j′) = Σ_{r unit mod 3^d} G_c^{(d)}(r)·cos(2πrj′/3^d), where G_c^{(d)} is the shell-c power binned by k mod 3^d.
+- So A(c,d) := max_{j′} S_c(3^{c−d}j′)/s_c is the largest character value of the normalized coarse profile g_c^{(d)}.
+- VERIFIED numerically: A matches the direct K-difference computation to all printed digits at every (c,d).
+- Side validation (VERIFIED): the item-129 twisted duality, with W_{c−d} and C = ±ε⁻¹, holds to ≤ 2.7e−15 at d = 4..7 for every clean (c,d) with c ≤ 14 at both θ. Item 129 had checked only d = 2, 3.
+- Elementary bound (PROVED): for d ≥ 2 the Ramanujan sum Σ_{r unit} e^{2πirj′/3^d} vanishes when 3 ∤ j′, so A(c,d) ≤ 2·TV(g, unif). This bound does not give decay in d, because TV *rises* with d (½, c = 13: 0.123 → 0.155 → 0.167 → 0.178). **The d-decay of A is a cancellation effect, not an amplitude effect.**
+
+**Data (VERIFIED; A(c,d), clean regime v = c − d ≥ d − 1).**
+
+| θ | c | d=4 | d=5 | d=6 | d=7 |
+|---|---|---|---|---|---|
+| ½ | 10 | 0.1418 | 0.0997 | — | — |
+| ½ | 11 | 0.1340 | 0.1024 | 0.0762 | — |
+| ½ | 12 | 0.1227 | 0.0995 | 0.0820 | — |
+| ½ | 13 | 0.1193 | 0.0938 | 0.0830 | 0.0623 |
+| ½ | 14 | 0.1159 | 0.0944 | 0.0805 | 0.0643 |
+| 0.6 | 10 | 0.1056 | 0.0725 | — | — |
+| 0.6 | 11 | 0.0910 | 0.0698 | 0.0502 | — |
+| 0.6 | 12 | 0.0843 | 0.0629 | 0.0516 | — |
+| 0.6 | 13 | 0.0764 | 0.0636 | 0.0512 | 0.0360 |
+| 0.6 | 14 | 0.0742 | 0.0613 | 0.0479 | 0.0351 |
+
+**Pre-registered score** (QUEUE.md, commit 4345bbf, before the run): the mean of A(c,d+1)/A(c,d) at fixed c ∈ {13, 14}, d = 4→7.
+
+| θ | score | individual ratios | target (normalized fixed-v rate) | miss |
+|---|---|---|---|---|
+| ½ | **0.815** | 0.751..0.885 | 0.774 | 0.041 |
+| 0.6 | **0.780** | 0.704..0.833 | 0.712 | 0.068 |
+
+- **FALSIFIED.** The 0.6 miss is decisive. The ½ miss is borderline (0.041 against a threshold of 0.04).
+- Taken alone, the ½ miss would not be convincing: single ratios scatter by ±0.07, so a mean of 6 carries roughly ±0.03 of noise (INFERENCE).
+
+**Why it misses — exact bookkeeping (VERIFIED).**
+- Since A(c+1,d+1)/A(c,d) = [A(c+1,d+1)/A(c+1,d)]·[A(c+1,d)/A(c,d)], the fixed-v rate = (fixed-c resolution rate) × (fixed-d level drift).
+- The table reproduces item 177's fixed-v rates: geometric means 0.760 (v = 6) and 0.783 (v = 7) at ½, mean 0.772 against e168's 0.774. At 0.6 the values are 0.699 and 0.728, mean 0.713 against 0.712.
+- The fixed-d drift A(c+1,d)/A(c,d) averages **0.987 at ½** (range 0.92–1.08) and **0.953 at 0.6** (range 0.86–1.03). It is ≤ 1 on average, which is item 129's slow decay of the coarse profile at d ≥ 4.
+- So the θ-dependence of the identity d-rate is carried mostly by the drift factor. The θ-gap is 0.035 in the resolution rate (0.815 vs 0.780) and 0.034 in the drift (0.987 vs 0.953) (INFERENCE: two θ values, noisy ratios).
+
+**Other observations (VERIFIED from the printed argmaxes).**
+- The maximizing character j′ is the same at ½ and 0.6 in 11 of 16 (c,d) pairs, for example 1237 at (13,7) and 1712 at (14,7).
+- The argmax at d+1 is not a refinement of the argmax at d: it does not reduce mod 3^d to ±(the argmax at d) in any of the 6 checked c = 13, 14 steps at ½.
+
+**Reading for the gap (INFERENCE).**
+- What H_Ψ needs is a uniform-in-c bound Σ_d sup_c A(c,d) < ∞, not a rate at one c.
+- The fixed-d drift is < 1 on average but exceeds 1 in places (1.075 at d = 6, c = 11→12, ½). So it is an open question whether sup_c A(c,d) sits at the clean boundary c = 2d−1. Queued as item 180.
+- The resolution ratios at fixed c were all ≤ 0.885 for d ≥ 4. At d = 3→4 they were > 1 (1.09 and 1.25 at law10, c = 8, 9). A "monotone resolution decay for d ≥ 4" lemma candidate is queued as item 181, on unseen θ.
