@@ -1981,3 +1981,30 @@ The mass-normalised decay rate of |N X_v| (the orbit-non-constant part of the cr
   The INFERENCE "rate ≈ 1 − θ²" holds to ≈ 0.02 but is not exact.
 - **Meaning.** The (1,3) term is the cross-spectrum between the Y-branches a = 1 and a = 3. Since u_{Y₃} = 4u_{Y₁}, these are pairs at the ladder state T₁ refined by digits. So the inflow into the identity sector is fed by the near-T₁ sector.
 - The closed (identity + near-T₁ + …) system is not built; it is queued as item 133.
+
+#### Item 132 — the d = 3 twisted rate is D's r = 2 mode; D is nilpotent off the marginal (e159, e161)
+
+**Spectrum of D on k-even, non-constant functions (VERIFIED, e161; exact matrices).** D commutes with k ↦ −k, so the even subspace is invariant.
+- The nonzero spectrum there is exactly the marginal |ĝ| set:
+  - ½: 0.9099, 0.7593, 0.6547;
+  - 0.6: 0.8418, 0.6385, 0.5244.
+- On the u₀-dependent complement every eigenvalue is 0, so D is nilpotent there. D does not leave the marginal subspace invariant (|DM − MD| ≈ 0.05), so the u₀-dependent part feeds the marginal part with a lag. That coupling is non-normal.
+- **INFERENCE:** this lag is why short-v rates can exceed |λ| transiently.
+
+**Linear (L2) twisted analysis at d = 3 (VERIFIED).** The earlier TV ratios (≈ 0.94) were a nonlinearity artefact.
+- **θ = ½.** The non-uniform twisted norm decays at 0.9168 (v = 8), 0.9163, 0.9157 (law14).
+  - **Pre-registered:** "declines toward 0.910 on law17". Observed: 0.9150, 0.9136, 0.9124 at v = 12, 13, 14. CONFIRMED.
+  - X's twisted share is 4.3% → 2.3%, anti-aligned (cos ≈ −0.3), with its own rate 0.740–0.758 ≈ 1 − θ².
+- **θ = 0.6.** The rate rises 0.79 → 0.885 (v ≤ 11), above ρ = 0.842, while X decays faster (≈ 0.70).
+  - INFERENCE: this is a non-normal transient, which must turn over to 0.842. It is untested because there is no law > 14 at 0.6.
+
+**1 − θ² test (item 130/131 inference).**
+- θ = 0.4: (1,3) rate 0.822–0.832 vs 0.84. Passes the 0.02 criterion marginally, and is drifting toward 0.84.
+- θ = 0.7: rates 0.456, 0.731, 0.487 vs 0.51. **Inconclusive**: the oscillation is too large, and the (1,5) family carries up to 0.19 of |N W|, so a single-rate description fails.
+- Status stays INFERENCE for θ ≤ 0.6.
+
+**Net picture (items 125–132).** The coarse shell profile at resolution 3^d equals the u₀-twisted digit spectrum. It is driven by:
+- (i) the exact diagonal operator D, whose relevant rates are the even-character values |ĝ(2πr/ord)| and which is nilpotent off the marginal;
+- (ii) the inflow X, a θ²-tower dominated by the near-T₁ sector and decaying at ≈ 1 − θ².
+
+The asymptotic rate at resolution 3^d is max(|ĝ(2π·2/ord_d)|, rate of X). That gives X at d = 2 and D at d ≥ 3. It tends to 1 as d grows, so there is no resolution-uniform decay. This is the precise form of the obstruction to a uniform δ in H_δ from this side (INFERENCE).
