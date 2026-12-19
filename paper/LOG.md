@@ -2293,3 +2293,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Certified given A_r: at θ = 0.501 (< 0.50397), a.e. g on 242/243 of the minus half has an L² density.
     - Torsion lemma PROVED and VERIFIED (e226): Q_n(g) = (3ρ₀)^n for n ≤ v₃(g+1).
   - Item 5: BetT1.lean is LEAN (T1 isometry, at most one root mod 3^k, Z parity): standard axioms, leanchecker passed, e225 + decide instances. Prior-art grep: none. Fresh-agent statement audit: faithful for the Theorem A use; narrower in (a) ≤ 1 not = 1, (b) no plus half, (c) Z only for odd d. Logged in the Lean plan.
+  - Item 2 follow-up (e224, θ = 0.5005 and 0.5002). C(θ) grows as θ → ½. Failures are confined to s ≥ 4 and s ≥ 3 respectively. The certified-closing share at depth 7 is 97.9% and 88.9%. The torsion-localization prediction holds on all data.

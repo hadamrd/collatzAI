@@ -296,6 +296,18 @@ Closing depth of each depth-7 coset (g mod 3⁶), tabulated by s = v₃(g+1):
 | # cosets | 162 | 54 | 18 | 6 | 2 | 1 |
 | closing depth | 4 (135), 5 (27) | 5 | 5 (9), 6 (9) | 6 | 7 | **certified fail** at depth 7 |
 
+- Closer to ½ (same run type, letters ≤ 30, depth 7):
+
+  | s = v₃(g+1) | 1 | 2 | 3 | 4 | 5 | ≥ 6 |
+  |---|---|---|---|---|---|---|
+  | θ = 0.5005 | 4 (81), 5 (63), 6 (18) | 5 (9), 6 (45) | 6 (6), 7 (12) | 7 (4), fail (2) | fail | fail |
+  | θ = 0.5002 | 5 (126), 6 (33), 7 (3) | 6 (36), 7 (18) | fail | fail | fail | fail |
+
+  Certified-closing share at depth 7: 99.59% at θ = 0.501, 97.94% at 0.5005, 88.89% at 0.5002.
+  - C(θ) grows as θ → ½: the closing depth for s = 1 moves 4 → 4–6 → 5–7.
+  - The failures are confined to shells near −1: s ≥ 6, then s ≥ 4, then s ≥ 3.
+  - Within a shell the closing depth is not a function of s alone (s = 4 at 0.5005: 4 close, 2 fail).
+  - Every observation so far fits the director's "closing depth ≈ s + C(θ), C(θ) → ∞" (VERIFIED for depth ≤ 7, three θ values).
 - At θ = 0.51 and 0.52 every coset closes at depth 2. Theorem A already covers these, so they say nothing about C(θ).
 - **The prediction holds at θ = 0.501.**
   - The closing depth grows with s, roughly s + 2 to s + 3.
