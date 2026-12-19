@@ -2248,3 +2248,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - C1/C2 (L^p transfer) CONFIRMED.
   - Warning: "Σ d_j < ∞" is Part II restated, not progress. j·d_j at n ≤ 12 cannot separate 0.35 from 0.42.
   - Details in paper/audit_B1_C6.md.
+- **E2 LEAN (2026-12-19, cron E-chain).** `EPfold.lean`: Pfold nonnegative, mass 1, ≥ 2^{−a}, and the exact fold (HasSum); ℚ twins of syr/Pfold with cast lemmas.
+  - Replay passed, including leanchecker on PhaseEdgesQ. Lean values match the independent Python (Q₁ = 5/3, Q₂ = 15/7 kernel-checked).
+  - A fresh-agent gap ("exact fold" was a definition only) is fixed.
+  - Noted for E7: the 3^{−a} wrong variant in the audit spec is wrong (3ΣP² = 3/2 > 1).

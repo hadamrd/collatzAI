@@ -24,7 +24,7 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
 - If Q ≤ C, then X_n → 0. Odd letters all land in x ≡ 2 (mod 3), and Cauchy–Schwarz there gives 3K² ≤ 3KC + K²·X_n/p_min², a contradiction for K > 1.5C.
 
 **Lemmas.** Worked by the cron one per firing, in this order; no additions, no branching.
-- E2. Pfold basics: nonnegative, Σ_{a<L} Pfold = 1, Pfold L a ≥ 2^{−a} for 1 ≤ a < L. Plus a replay and audit of PhaseEdgesQ (`syr`, `branch_sum`).
+- E2. **LEAN** (`EPfold.lean`). Pfold basics: nonnegative, Σ_{a<L} Pfold = 1, Pfold L a ≥ 2^{−a} for 1 ≤ a < L. Plus a replay and audit of PhaseEdgesQ (`syr`, `branch_sum`).
 - E3. Fold invariance: syr L′ (Pfold L′) n = syr L (Pfold L) n when L ∣ L′ and 2^L ≡ 1 mod 3^n.
 - E4. Q-expansion: Σ_x g_a(x)² = Σ_y syr_n(y)² (via branch_sum), and Q_{n+1} = 3Σ_a P(a)²Q_n + X_n with X_n ≥ 0.
 - E5. Diagonal bound: 3·Σ_{a<L} Pfold L a² ≥ 1 − 4^{1−L}.
@@ -60,4 +60,17 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
     - (b) Two wrong variants (wrong third lift; wrong left range) evaluate false.
     - (c) Fresh agent: sumR and sum_lift are OK. lift_digit was WEAKER than its docstring (existence only). Fixed by adding lift_lt and lift_unique, then replayed again.
   - Next: E2 (φ_r at finite level).
+- 2026-12-19, **E2 LEAN**: `experiments/lean/EPfold.lean`, a root of our own Lake project.
+  - Theorems: Pfold_nonneg, Pfold_sum, Pfold_ge; Pfold_hasSum and Pfold_zero_hasSum (the exact fold, Σ_j 2^{−(a+jL)}); computable ℚ twins PfoldQ and syrQ with syrQ_cast and syrQ_Pfold_cast.
+  - Replay passed:
+    - no sorry; standard axioms for all EPfold theorems and for PhaseEdgesQ's branch_sum, syr_mass, syr_nonneg, syr_moment, syr_mono_L;
+    - `lake env leanchecker` passes on both EPfold and PhaseEdgesQ. It was confirmed to fail on a missing module, so exit 0 is meaningful.
+  - Statement audit:
+    - (a) `EPfoldAudit.lean`: #eval of syrQ for n = 1, 2, 3 is identical to the independent Python in `e208_e2_audit.py` (offset formula, not the recursion). Q₁ = 5/3 and Q₂ = 15/7 (Pratiher's c₁, c₂) are kernel-checked; Q₃ = 177005/67963.
+    - (b) Wrong variants fail: no "−1" gives mass ≠ 1, and branch_sum with the wrong range gives the wrong count.
+    - (c) Fresh agent: all statements OK and non-vacuous. It found the "exact fold" WEAKER than claimed (a definition only), fixed by the two HasSum theorems and replayed again. Its probe `e209_e2probe_fold.py` confirms the folded law equals Tao's unfolded law within the tail bound for n ≤ 3, exactly when ord(2 mod 3^n) ∣ L.
+  - **Open, for the E7 headline audit:**
+    - No Lean statement yet says that `syr L (Pfold L)` is Tao's unfolded law. That needs 2^L ≡ 1 mod 3^n; it is partly E3.
+    - **Audit-spec error:** the planned wrong variant "letters ∝ 3^{−a}" has 3ΣP² = 3/2 > 1 when normalized, so it does NOT make E5 fail. An E5-failing variant needs θ > ½, e.g. P ∝ (2/3)^a with 3ΣP² = 3/5.
+  - Failures: 0. Next: E3.
 
