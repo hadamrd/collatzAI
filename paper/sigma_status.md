@@ -234,3 +234,23 @@ Nothing in this section proves anything about Collatz, about Pratiher's Conj 5.7
    - None of (i)–(iii) is done.
 
 Nothing here proves anything about Collatz, about Pratiher's Conj 5.7, or unconditionally that sup s_k < ∞.
+
+## Consolidation of items 170–174 (item 175): the near-T₁ mechanism
+
+| piece | status | item |
+|---|---|---|
+| exact J-recursion J^ψ_k = 3Σ p_b p_b′·sgn(2^{b′})·J^{P}_{k−1} (item-80 corollary) | PROVED; VERIFIED ≤ 4e−10 | 170 |
+| sign flip: 2^{odd} ≡ 2, 2^{even} ≡ 1 (mod 3) | LEAN `pow2_odd_mod3`, `pow2_even_mod3` | 170 |
+| J^{T₁} = θ·J^{2Z+1} | PROVED (item 145 summed); VERIFIED to 6 digits | 170 |
+| J_k = −3(1−θ)²J_{k−1} + R_k, with 3(1−θ)² = (1−θ²)A₂ | PROVED (form); \|R\|/\|J\| ≤ 1.5% VERIFIED, k ≥ 6 | 170 |
+| R_k bounded by a tree-weight bound | NOT closed (worst case 0.75 + 0.29 > 1); data: sup ratio ≈ 0.5 flat | 171 |
+| plateau = loop recursion along the path | FALSIFIED (max over children; the path changes state) | 172 |
+| plateau chain (2,1)·(1,1)^{k−1}; β unwinds one digit per step | PROVED (LEAN `loop_unwind`); dominance VERIFIED | 173 |
+| entry offset v₃(β_P − β*) = k − 1 | PROVED (LEAN `entry_offset` + LTE) | 174 |
+| exit-state J ∝ s_d across d | pre-registration FIRED; θ-independence ≤ 7% (post hoc) | 174 |
+| 2k+1 boundary (ε additive mod 3^{k+1}) | PROVED (LEAN `eps_mul`, `eps_add_mod`) | 167 |
+
+**Reading.** The near-T₁ heights h_k ∝ (3p₁²)^{k−1} are explained by k − 1 exact loop steps (PROVED count, VERIFIED dominance). That is the content of the "(1 − θ²)^k law".
+- What remains unproved is (i) the inflow bound, (ii) the generic exit-state J, and (iii) the plateau as a max over children.
+- These are the same open-tree issues as items 143–148.
+- This branch is the upper-tail side branch of ROADMAP §1. It does not bear on (MIN) or G. Nothing here proves anything about Collatz.
