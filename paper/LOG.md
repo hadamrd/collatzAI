@@ -1881,3 +1881,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - At θ = ½ the feed-state values stay bounded below and converge (4Z+1 → ≈ 0.74, 16Z+5 → 0.4733, 64Z+21 → 1.2370). The pre-registration passed.
   - **New PROVED identity:** K_m(4Z+1) = θ·K_m(2Z+1) for all m, θ. It comes from the two-map form μ = (1−θ)φ₁*μ + θh*μ plus unit support, and is VERIFIED as the ratio 1/θ to 4 digits at three θ.
   - This opens same-level identity systems; items 60–62 queued.
+- **Item 60 (e121).**
+  - 6/6 same-level halving identities K(χ) = θK(χ∘h) (condition α/2 + β ≡ 0 mod 3, plus inversion) hold to 6 digits at θ = 0.3 and 0.7; the control fails.
+  - This explains the factor 1/θ in item 48.
+  - Halving applies at most once per side (PROVED).

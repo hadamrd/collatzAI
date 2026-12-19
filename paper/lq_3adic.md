@@ -916,3 +916,17 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - VERIFIED to 4 digits at every m: K(2Z+1)/K(4Z+1) = 3.3333 (θ = 0.3), 2.0000 (θ = ½), 1.4286 (θ = 0.7), i.e. 1/θ.
   - It also explains why the 4Z+1 and 2Z+1 relation ratios were identical in §11.4.
 - **General rule (PROVED, same argument).** For an affine χ(z) = αz + β, K_m(χ) = θ·K_m(χ∘h) + (1−θ)·[the φ₁-branch], and the φ₁-branch vanishes whenever α/2 + β ≡ 0 (mod 3). Applying the same split on the Z′ side gives a **system of same-level linear identities** among pair states, with no level shift. Its consequences are untested (item 60).
+
+**Item 60: same-level halving identities (VERIFIED, `experiments/e121_halving.py`).**
+- **Rule (PROVED, item 59).** If χ(z) = αz + β with α/2 + β ≡ 0 (mod 3), then K_m(χ) = θ·K_m(χ∘h). Inversion symmetry K(χ) = K(χ⁻¹) also holds.
+- **Six predictions tested at θ = 0.3 and 0.7, m = 10..14:**
+  - 8Z+5 / 4Z+5;
+  - 2Z+2 / Z+2;
+  - 4Z−2 / 2Z−2;
+  - 2Z−1 / Z+1 (via inversion; this explains the factor 5 = 1/θ seen at θ = 0.2 in item 48);
+  - Z+1 / 2Z−2 (via inversion);
+  - 16Z+1 / 8Z+1.
+  - **All equal θ to 6 digits** at every level.
+  - Negative control 16Z+5 / 8Z+5 (condition fails, 8 + 5 ≢ 0): 1.56 → 1.29 at θ = 0.3 and 1.298 at θ = 0.7, not θ, as expected.
+- **Structure (PROVED).** The condition cannot hold for both χ and χ∘h: α/2 + β ≡ α/4 + β would force α ≡ 0 (mod 3). So halving applies at most once per side, and chains must alternate with inversion (item 61).
+- **Not done.** I did not derive the full two-sided split, in which the mixed branches create states with slope 3·unit. It is deferred to item 61.
