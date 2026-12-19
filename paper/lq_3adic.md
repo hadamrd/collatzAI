@@ -1816,3 +1816,25 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - The falsification criterion of item 124 is met: no exact operator relation, only an asymptotic coarse profile.
 - **Duality (PROVED, Fourier).** The coarse profile of shell c at resolution 3^d is determined by the values S_c(j) for v₃(j) ≥ c − d, and conversely. These are near-identity ladder states, which lie in the clean regime of item 109 when d ≤ v₃(j)+1.
   - So the rotating stationary profile is a statement about the low-digit/top-block correlations C of item 109 at a fixed number d of top digits. INFERENCE: those correlations, as functions of the low-digit class, are stationary in depth up to the relabelling by 2. The derivation from the IFS remains OPEN (GAP).
+
+#### Item 125 — clean-regime correlations, digit side (e156)
+
+Setup: z = y + 3^v t, with top block t ∈ Z/3^L. W_v(u₀, k) is the sum over y with 1+3y ≡ u₀ (mod 3^L) of |b̂_k(y)|², where b̂ is the DFT in t of μ_{v+L}(y + 3^v t). It is normalised over k ≠ 0. Runs: L = 3, v = 3..11, law14 at θ = ½ and θ = 0.6 (peak 651 MB, capped).
+
+- **VERIFIED (both θ).** W_v converges as v → ∞. TV(W_v, W_{v−1}) falls geometrically, by ≈ ×0.82 per level:
+  - θ = ½: 0.181 → 0.040;
+  - θ = 0.6: 0.154 → 0.019.
+- **VERIFIED.** The limit depends on k only through v₃(k): it is constant on unit orbits in Z/3^L. Evidence:
+  - The TV to the per-v₃-class average tends to 0 (θ = 0.6: 0.085 → 0.015).
+  - The self-distance TV(W_v∘(k ↦ 2k), W_v) tends to 0 (θ = ½: 0.103 → 0.032; θ = 0.6: 0.115 → 0.013).
+  - 2 generates (Z/27)^×, so 2-invariance is the same thing as orbit-constancy.
+  - The limit is still far from uniform in k: the TV to k-uniform stays at 0.3585 (½) and 0.450 (0.6). That residual is the valuation-class mass (k = 0 removed) together with the u₀ dependence.
+- **VERIFIED.** The approach to the limit rotates. The best relabel matching W_v to W_{v−1} is always a = 1 (low-digit class unchanged) and b = 2 (top-block frequency k ↦ 2k), at every v and both θ. With it the TV drops to 0.008 (½) and 0.006 (0.6), 4–5× below the plain TV.
+  - So the deviation W_v − W_∞ is, to leading order, transported by k ↦ 2k per level. This is the digit-side form of item 122's ×(−1/2) shell rotation; the sign and inverse depend on the convention for the dual variable.
+- **Correction to the item-125 hypothesis.** The relabelling acts on the *top-block frequency*, not on the low-digit class (a = 1 throughout).
+- **Reading (INFERENCE).** The "stationary coarse profile" splits into two parts:
+  - (i) an orbit-constant limit, which is the angular-equidistribution statement of item 120 at coarse resolution plus fixed v₃-class weights;
+  - (ii) a transient deviation that contracts by ≈ 0.8 per level and is carried by ×2.
+  
+  This suggests a linear transfer operator on the digit-side spectrum with a leading non-trivial eigenvalue ≈ 0.8 whose eigenvector is twisted by k ↦ 2k. That operator has not been derived (GAP).
+- **Break attempt.** Both θ values agree, so the effect is not a ½ artefact. L = 4 was not run (cost 3× per v); it is queued as part of item 127.

@@ -2041,3 +2041,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 122.** Coarse shell profiles are stationary in a frame rotating by ×(−1/2) per level (best rotation a = −1/2 mod 3^d at every c; rotated TV → 0.019). Non-uniformity 12–15% fixed. Item 124 queued (derive it).
 - **Item 123.** Shell level-independence PROVED exactly (F_{m−1}(k) = F_m(3k)).
 - **Item 124: FALSIFIED at fine resolution.** The ×2 rotation is coarse-only (d ≤ 5); fine shell structure is unrelated between levels. Items 125–126 queued.
+- **Item 125 (e156).** The digit-side conditional spectrum W_v converges geometrically (≈×0.82/level, θ=½ and 0.6) to a v₃(k)-orbit-constant limit (coarse angular equidistribution). The deviation is transported by k↦2k on the top-block frequency; the low-digit class is not relabelled (correcting the queued hypothesis). The transfer operator is not derived (GAP). Items 127–128 queued.
