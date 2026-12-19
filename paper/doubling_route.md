@@ -158,3 +158,35 @@ Probabilistic form (PROVED, as in (S1)): with Y uniform and a outer letters,
 - *Statement.* For each s > 0 there is Φ_q(s) > 0 with ρ(n, n + ⌈sn⌉) ≥ Φ_q(s) for all n.
 - s = 1 is DI(q); by monotonicity in b, DI(q) gives SL for s ≤ 1. SL for any single s > 0 already gives a polynomial floor m_{(1+s)n} ≥ Φ m_n.
 - By (ii), a proof must exploit at least ≈ n/s outer letters to control the inner n digits. That is quenched mixing over a *proportional* number of steps. Tao's annealed decay is of this proportional type, which is the natural starting point.
+
+## 10. Item 211: where R_k is attained, and the thin-parent ratio (VERIFIED, `e198_argmin.py`)
+
+**The R_k minimizer is at the HEAVY points, not the thin ones.**
+
+| k | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| x̄ at argmin, q = ½ | 2 | 22 | 222 | 2222 | 2⁵ | 2⁶ | 2⁷ | 1⁸ |
+| x̄ at argmin, q = 0.6 | 1 | 22 | 222 | 1111 | 2⁵ | 1⁶ | 2⁷ | 1⁸ |
+| rank of f_k(x̄), q = ½ | 0.50 | 0.83 | 0.94 | 0.98 | 0.994 | 0.998 | 0.999 | 0.998 |
+
+(Digits are written lowest first.)
+- x̄ ≡ −1 (all digits 2) or x̄ ≡ −1/2 (all digits 1) at **every** k and both q. These are the heaviest atoms: −1 is the (3/2)^n spike.
+- Pre-registered (a), "near −1 or −2": half right. It is −1 or −1/2, never −2 beyond the first digit.
+- Pre-registered (b), "t is thin": **FALSIFIED.** f_k(t) ranks 0.44–0.70 when t is a unit, and t is a non-unit at every even k.
+- *Reading.* R_k is small because the denominator f_k(x̄) is huge: the spike passes its mass very unevenly to its lifts. It is not small because the backward trees of thin points conspire. **R_k is a pessimistic proxy for (MIN)**, which only needs the ratio over thin parents.
+
+**Thin-parent doubling ratio.** R♭_k(θ) := min_{x : f_k(x̄) ≤ θ} f_{2k}(x)/f_k(x̄). Then m_{2k} ≥ min(R♭_k(θ)·m_k, θ·R_k).
+
+| k | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| R♭(1.0), q = ½ | 0.507 | 0.396 | 0.339 | 0.328 | 0.304 | 0.302 | 0.278 |
+| R♭(0.75), q = ½ | 0.507 | 0.396 | 0.339 | 0.328 | 0.325 | 0.302 | 0.313 |
+| R♭(1.0), q = 0.6 | 0.694 | 0.641 | 0.620 | 0.643 | 0.637 | 0.648 | 0.651 |
+| m_{2k}/m_k, q = ½ | 0.507 | 0.549 | 0.518 | 0.564 | 0.585 | 0.609 | 0.572 |
+
+- Pre-registered: R♭₈/R♭₄ ≥ 0.9 at ½ with θ = 1. Observed **0.82, FALSIFIED.**
+  - R♭ is about 2× R_k and decays more slowly (local exponent ≈ −0.29 against −0.45 for R_k).
+  - With θ = 0.75 the ratio is 0.92, but that threshold was not pre-registered.
+- At q = 0.6, R♭ is flat at ≈ 0.64 for k ≥ 3, against R_k ≈ 0.44.
+- So the spike accounts for part of R_k's decay at ½, but not all of it. The doubling minimum among thin parents also drifts slowly at the critical point.
+- For q ∈ (½, 1), which is all T21 needs, both R and R♭ look bounded.
