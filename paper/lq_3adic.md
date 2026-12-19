@@ -734,3 +734,23 @@ Growth K_m/K_{m−1}, last four levels:
 - **Caveat (a self-caught error in the e109 reading).** A state Z′ = AZ + C with A not a power of 2 (7Z+1, 5Z+1) is *not* a fixed state across levels. Since 2 is a primitive root mod 3^m, A ≡ 2^{k_m} mod 3^m with k_m changing with m. Their "growth" (7Z+1: 1.9224, rising above 3p₁²) is therefore not the growth of a single state and must be disregarded.
   - The item-36 statement "generic states grow at the same rate" holds for the genuine 2^k states listed here.
 - **Item 37 (second mode).** At θ ≤ 0.2 the residual is at float32 noise, so it cannot be resolved. At θ = 0.3 and 0.35 the subleading rate is about 0.97 r₁ and 0.94 r₁. That is far from the naive candidates 3p₂² = 3p₁p₃ ≈ 0.13–0.16: the approach is a near-r₁ polynomial or cluster, not a separate loop. Resolving it needs float64 or exact laws.
+
+**Items 41–42: strong connectivity and a restricted lower bound on ρ_off (VERIFIED exact BFS + float64).**
+- **Connectivity (`experiments/e112_bfs.py`).** Exact rational BFS: letters ≤ 8, |k| ≤ 24, height ≤ 2²⁴, 2·10⁵ states.
+  - The b = 1 loop 2Z+1 reaches 2Z−1 (depth 3) and 4Z−3 (depth 4). Both reach back to the loop (depth 3), and the feed state 4Z+1 reaches the loop at depth 1.
+  - **The diagonal is never reached** (consistent with Lemma B).
+  - **Rate lemma (PROVED, elementary).** K_m(s) = the weighted number of admissible length-m paths from s, since K₀ ≡ 1. So a path s → s′ of length d and weight w gives K_m(s) ≥ w K_{m−d}(s′). Mutually reachable states therefore share lim sup and lim inf growth rates, and rate(feed) ≥ rate(loop) ≥ 3p₁².
+- **Restricted Perron root (`experiments/e113_rho_off.py`).** BFS set from the loop: 2·10⁵ states, 6.1·10⁵ edges. Since restricting paths lowers K, this is a lower bound on the class's rate (float64 power iteration, not a certified bound).
+
+| θ | 3p₁² | restricted rate (it 100 / 200 / 400) | A₂ |
+|---|---|---|---|
+| 0.2 | 1.9200 | 1.92008 (stable) | 2.0 |
+| 0.3 | 1.4700 | 1.47142 / 1.47130 / 1.47110 ↓ | 1.6154 |
+| 0.35 | 1.2675 | 1.27118 / 1.27037 / 1.26951 ↓ | 1.4444 |
+| 0.42 | 1.0092 | 1.01636 / 1.01374 / 1.01224 ↓ | 1.2254 |
+| 0.45 | 0.9075 | 0.91540 / 0.91308 / 0.91227 ↓ | 1.1379 |
+
+- **Reading:**
+  - At θ = 0.2 the restricted root, 1.92008, is above 3p₁² and matches e110's R ratio of 1.9201, so path entropy adds about 1e−4. This is not yet certified; a Collatz–Wielandt sub-solution is queued as item 43.
+  - Near the crossing, the restricted set does **not** reproduce the ≈ 1.03 rate. That is consistent with the level-repulsion reading: the competing "1" mode lives on generic, high-height states that the truncation removes. Consistent, but not a confirmation.
+  - **No falsification:** every lower bound is far below A₂.

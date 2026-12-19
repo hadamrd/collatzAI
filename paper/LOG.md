@@ -1822,3 +1822,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The "sharp conjecture" dimension formula is therefore just the q = 2 conjecture. The θ = 0.4 "match" with 0.77124 was circular, and the certificate comparison is vacuous.
   - Corrected framing: the new conjecture is ρ_off < A₂, which gives Q_m ~ C·A₂^m with no sub-exponential correction.
   - Fixed in §11.5, phase_diagram and the LOG line above.
+- **Items 41–42 (e112, e113).**
+  - Exact BFS: loop ⇄ b = 2 family are mutually reachable, and the diagonal is never reached. Rate lemma (PROVED): mutually reachable states share growth rates.
+  - Restricted Perron lower bound: 1.92008 at θ = 0.2 (above 3p₁² = 1.92, matching R ratio 1.9201). Near the crossing it falls toward 3p₁²; the 1.03 is not reproduced, consistent with that rate coming from generic high-height states.
+  - No falsification (all ≪ A₂).
+  - Items 43–47 queued.
