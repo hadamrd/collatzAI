@@ -1947,3 +1947,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The T₃ cell double eigenvalue 0.806/0.796/0.786 tracks the fitted r in θ. Item 78 (j = 4 via a C matvec + ARPACK) tests whether that is a coincidence.
   - σ ∈ [0.474, 0.477] under both readings; log growth fits worst throughout.
 - **Item 77.** Pratiher's Table 4 (arXiv v9; independent pipeline accurate to 1e−23) matches our float32 c_k to 6 decimals and s_k to 5 decimals for k ≤ 16. Our pipeline is validated externally. Their data are too coarse for the slow-rate question.
+- **Item 78: coincidence.** The j = 4 cell spectrum (C matvec + ARPACK, validated) has new top eigenvalues 0.974 and 0.903, so the T₃ ≈ slow-rate match was a depth artifact.
+  - The gap closes with j at every θ (0.970 at 0.52 and 0.965 at 0.55, both above A₂), which falsifies my follow-up "accumulates at A₂" guess.
+  - The finite-depth spectral route to σ is closed.

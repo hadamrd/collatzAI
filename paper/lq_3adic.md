@@ -1150,3 +1150,18 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - **The pre-registered falsification (disagreement > 1e−5) did not fire.** Our float32 pipeline is validated against an independent one to the printed precision.
 - Their table stops at k = 16 with s to 5 decimals. The increments (about 5e−4) have only 2 significant digits there, so their data cannot independently resolve the slow rate (items 74/76). No new information on σ.
 - Other details (SOURCED): Corollary 5.9(c) gets γ ≤ 1.1447 from c₁₆ ≤ 8.6850 by submultiplicativity. Their prose fit is c_k ≈ 0.47k + 1.2. Conj 5.7 states s_k → σ ≈ 0.47. Our CAP γ ≤ 1.07341 (item 55) stands as the sharper bound in our notes.
+
+**Item 78: the T₃ match was a coincidence of depth; cell spectra close their gap at every θ (VERIFIED, `experiments/c/e131_cellop.c` + `e131_cell_arpack.py`, matrix-free C matvec + ARPACK).**
+- Validation:
+  - at j = 3 the DLL reproduces e130's dense spectrum exactly;
+  - at j = 4 (4374 cells), T^m 1 reproduces K₄(4Z+1) = 0.707042 and Q₄ = 3.068646, then stays fixed (item 75).
+- **Top eigenvalues at j = 4** (each sub-unit one is double):
+  - θ = ½: 1, **0.97367**, 0.90267, 0.80565, 0.70152, 0.60312, 0.51658, 0.44345, 0.38294, 1/3, 0.29277;
+  - θ = 0.52: 1, **0.97038**, 0.89153, 0.78603, 0.67562, 0.57386, 0.48637;
+  - θ = 0.55: 1, **0.96457**, 0.87228, 0.75324, 0.63379, 0.52808, 0.44036.
+- The spectra are nested: Spec T_{j−1} ⊂ Spec T_j (0.80565 and 0.51658 recur from j = 3).
+- **Pre-registered falsification fired.** A new, larger eigenvalue appears at j = 4: the top sub-unit value is 1/3 → 0.806 → 0.974 for j = 2, 3, 4. So item 76's "T₃ double eigenvalue ≈ fitted slow rate" was a coincidence of depth.
+- **My follow-up hypothesis is also FALSIFIED.** I guessed that the cell spectra accumulate at A₂ = 3Σp², which would make the spectral gap close only at θ = ½. In fact the top sub-unit eigenvalue at j = 4 exceeds A₂ at θ = 0.52 (0.970 > 0.947) and at 0.55 (0.965 > 0.871). It is nearly θ-independent.
+- **Reading (INFERENCE).** The cell-averaged operator has Perron eigenvalue 1 (its fixed point is K_j). Its gap 1 − λ₂ = 0.667, 0.194, 0.026 shrinks with j at all θ.
+  - This is the "slow mixing on finer cells" phenomenon, akin to Pratiher's linear-in-k mixing times (Cor. 5.9, SOURCED). It has nothing to do with the critical point or with the shell rate of item 76.
+  - Finite-depth spectra are a dead end for σ; the route closes here.
