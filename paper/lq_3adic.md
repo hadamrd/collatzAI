@@ -3162,3 +3162,41 @@ So sup Ψ_∞(θ) ≈ 0.25, 0.36, 0.64 at θ = 0.6, 0.55, 0.5. INFERENCE: the sl
   - the relative a = 1 branch weight.
 - So the two "neighbourhood" rates of the side branch now look like one number. The fixed-v d-rate of items 177–178 (0.774/0.712, not 1 − θ²) was a pre-asymptotic composite (item 179).
 - No mechanism is derived. Item 185 tests far from ½ (θ = 0.4, 0.7) before any mechanism work.
+
+#### Item 185 — far-θ test of the envelope rate 1 − θ²: CONFIRMED at 0.7 (uncensored); INCONCLUSIVE at 0.4 (censored: the sup over c is still rising at c = 16) (e186, law16)
+
+**Laws.** law16 at θ = 0.4 and 0.7 were generated with e90 (`geom 3 θ 16 2`), peak 344 MB each, under the cap.
+
+**Pre-registered** (QUEUE.md, commit 72805d1):
+- E(8)/E(7) = 1 − θ² ± 0.04;
+- falsified also if E(8)/E(7) is further from 1 − θ² than E(7)/E(6) is;
+- an argmax at c = 16 is reported as censored.
+
+**Data (VERIFIED; argmax c in parentheses).**
+
+| θ | E(4) | E(5) | E(6) | E(7) | E(8) | E(7)/E(6) | E(8)/E(7) | 1 − θ² | \|ĝ\|² | 3p₁² |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.7 | 0.0572 (7) | 0.0427 (9) | 0.0207 (11) | 0.0126 (13) | 0.00656 (15) | 0.610 | **0.520** | 0.510 | 0.532 | 0.27 |
+| 0.4 | 0.1532 (7) | 0.1125 (12) | 0.0980 (14) | 0.0815 (**16**) | 0.0665 (**16**) | 0.831 | 0.816 | 0.840 | — | 1.08 |
+
+**θ = 0.7: CONFIRMED (uncensored).**
+- The miss is 0.010, and E(8)/E(7) has moved towards the prediction (0.610 → 0.520).
+- The rival |ĝ|² = 0.532 is also within 0.04 here. It was excluded at ½ (0.828 vs 0.753) and at 0.6 (0.709 vs 0.641), so 1 − θ² is the only candidate consistent at all four θ.
+
+**θ = 0.4: INCONCLUSIVE (censored).**
+- E(7) and E(8) both peak at the range edge c = 16. A(c,7) is still rising (0.0790, 0.0812, 0.0815 for c = 14–16) and so is A(c,8) (0.0632 → 0.0665).
+- As written, the convergence clause would fire (|0.816 − 0.84| = 0.024 > |0.831 − 0.84| = 0.009), but on censored values. By the pre-set rule this is not scored.
+- The miss itself (0.024) is inside the ±0.04 band.
+- Reading (INFERENCE): for θ < ½ (A₂ > 1) the fixed-d drift exceeds 1, so the sup over c moves outward with d. The envelope at d ≥ 7 needs c > 16 there.
+
+**Running record of E(8)/E(7) vs 1 − θ².**
+
+| θ | E(8)/E(7) | 1 − θ² | status |
+|---|---|---|---|
+| ½ | 0.753 | 0.750 | post hoc |
+| 0.52 | 0.732 | 0.730 | censored |
+| 0.6 | 0.641 | 0.640 | pre-registered, uncensored |
+| 0.7 | 0.520 | 0.510 | pre-registered, uncensored |
+| 0.4 | 0.816 | 0.840 | censored |
+
+**Status: INFERENCE (two uncensored pre-registered confirmations).** For θ ≥ ½ the s-normalized identity envelope decays asymptotically by 1 − θ² per 3-adic digit. No mechanism is derived (item 187).
