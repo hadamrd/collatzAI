@@ -1602,3 +1602,19 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - m = 10, j ≤ 12: all positive, worst +0.034194224420 at j = 9. Q₁₀ = 5.865789026498 (exact rational; float shown).
   - With item 97 (m ≤ 9, j ≤ 30), **H_trunc (K_m(T_j) ≤ Q_{v₃(j)} for j ≤ m+1) is exactly certified for every m ≤ 10.** So the corrected implication of item 103/107 gives R_n ≤ 0.688 + 1/6 exactly for n ≤ 11. That is a finite statement; the bound for all n remains CONJECTURE.
   - The binding state is j = 9 at every m ≥ 8, with margins 0.0202 (m = 8, item 97), 0.0374 (9) and 0.0342 (10). Item 94's float values to m = 17 stay ≥ 0.020.
+
+**Item 111: exhaustive ladder scan at m = 15, 16 (VERIFIED, float32; `experiments/e149_fft_ladder_lean.py`).**
+- **Method.** A radix-9 split autocorrelation: nine length-3^{m−2} FFTs plus twiddles and the matching inverse. A full-length FFT plan at 3^16 needed more than 1.2 GB in both numpy and scipy, so it is not used.
+  - Validated against e147 at m = 13, 14: identical margins; violation counts 7264/7264 and 21718/21720 (two float32 near-ties).
+  - Peak 1485 MB at m = 16, near the 1.5 GB cap. m = 16 is the ceiling for this machine.
+- **θ = ½ (law17).**
+  - #violations: 65196 (m = 15), 195524 (m = 16). Still ×3.0 per level, about 0.45% of residues.
+  - **The smallest violating j is 366 at every m = 8..16, so H_trunc (j ≤ m+1) is exhaustively VERIFIED for m ≤ 16.**
+  - Worst margins at m = 16: v₀ −0.0826, v₁ −0.1174, v₂ −0.1033, v₃ −0.0746, v₄ −0.0889, v₅ −0.0832, v₆ −0.0658, v₇ −0.0409, v₈ −0.0090; v ≥ 9 positive.
+  - Item 106 update: the v₀ sequence over m = 14, 15, 16 is −0.0771, −0.0802, −0.0826 (decrements 0.0031, 0.0024). The v₁ sequence is −0.1103, −0.1143, −0.1174 (decrements 0.0040, 0.0031).
+    - INFERENCE: both decrements now shrink about ×0.78 per level, extrapolating to v₀ ≈ −0.09 and v₁ ≈ −0.13. So sup_j K_m(T_j) − Q_{v₃(j)} stays bounded for each fixed v.
+    - But the violating range in v grows by about one per level: v ≤ 8 at m = 16 versus v ≤ 7 at m = 14. So violations also creep up to larger v.
+- **θ = 0.52 (law16).**
+  - #violations: 634 and 1906 (×3.0), smallest j = 3036 at both m.
+  - v₀ stays positive (+0.023); the worst is v₁ at −0.0126 (m = 16).
+  - H_trunc VERIFIED to m ≤ 16 at 0.52 as well.

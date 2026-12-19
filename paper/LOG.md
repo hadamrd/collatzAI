@@ -2021,3 +2021,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - H_trunc exhaustively VERIFIED for m ≤ 14 (smallest violator 366 at ½). The v₀ sup looks saturating (INFERENCE).
   - Items 111–113 queued.
 - **Items 104 + 108.** Exact integer law (no gcds; 7 s to level 10). H_trunc exactly certified for every m ≤ 10 (m = 10: worst +0.034194 at j = 9).
+- **Item 111.** Radix-9 split FFT to m = 16 (peak 1.49 GB). H_trunc exhaustively VERIFIED for m ≤ 16 at ½ and 0.52 (smallest violators 366 and 3036). All-j worst margins at ½ look saturating (v₀ −0.083, v₁ −0.117).
