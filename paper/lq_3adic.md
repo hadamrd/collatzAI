@@ -3354,3 +3354,30 @@ The argmax is found by FFT, and S_c(ψ)/s_c reproduces A(c,d) to all digits.
 - L = Σ_u w_d(u)·S_d(z + u) decays like the envelope. Its walk weights w_d stay strongly non-uniform (F ≈ 0.5).
 - So the decay is carried by the unit-translation shells S_d(z + u) themselves, i.e. by how their Fourier mass at level d is spread. It is not carried by mixing of the walk.
 - That moves the question to the level-d shell profile of pure translations. This is the "v = 0" object, whose maxima over u are the first-separation / near-T₁ family. That is consistent with both neighbourhoods sharing the rate, but it is not yet a mechanism.
+
+#### Item 194 — the unit-translation shells do NOT decay: T(d) → 0.189 (½), 0.229 (0.6), attained at u → ±1/4 3-adically. Both pre-registered rates FALSIFIED (e189, law14)
+
+**Object.** T(d) = max over units u mod 3^d of S_d(z + u)/s_d, computed exactly from the natural-coordinate autocorrelation.
+
+**Data (VERIFIED).**
+
+| d | ½: T(d) | ratio | 0.6: T(d) | ratio |
+|---|---|---|---|---|
+| 9 | 0.1885 | 0.971 | 0.2171 | 0.973 |
+| 10 | 0.1911 | 1.014 | 0.2238 | 1.031 |
+| 11 | 0.1904 | 0.996 | 0.2257 | 1.008 |
+| 12 | 0.1900 | 0.998 | 0.2277 | 1.009 |
+| 13 | 0.1895 | **0.998** | 0.2281 | **1.002** |
+| 14 | 0.1893 | **0.999** | 0.2290 | **1.004** |
+
+- At small d the ratios fluctuate: 0.79, 0.96, 0.82, 1.03, … at ½.
+- The maximizing u from d ≥ 10 is 14762, 132860, 398581, 1195742, …. These satisfy 4u ≡ ±1 mod 3^d. I checked d = 12, 13 and 14 directly; the sign is irrelevant because S(u) = S(−u). **So u → ±1/4 in Z₃.**
+
+**Pre-registered** (QUEUE.md, commit 28e8b70): T(d+1)/T(d) at d = 12→14 within 0.04 of 1 − θ² (0.75 / 0.64), with rival √(1 − θ²) (0.866 / 0.80).
+- **Both FALSIFIED** at both θ. The ratio is 1.00: T is stationary.
+
+**Reading.**
+- *VERIFIED:* the sup over unit translations of the s-normalized shells does not decay. The translation z ↦ z ± 1/4 keeps a persistent correlation ≈ 0.19·s_d per level at ½ and ≈ 0.23·s_d at 0.6.
+- *INFERENCE:* so the identity envelope's decay (≈ 72% of which is the loop image Σ_u w_d(u)S_d(z + u), item 192) does not come from the size of the translation shells. It comes from how the walk weights w_d overlap the S_d profile: the walk puts little mass near the ±1/4 direction, relative to β₀.
+- *INFERENCE:* this does not threaten H_Ψ. A translation by a unit is not a ladder state T_j, because T_j has multiplier 4^j. It enters only as an endpoint of the loop recursion. But any proof of GAP (i) has to use the walk-profile overlap. A bound via max_u S_d cannot work.
+- *SPECULATION:* 1/4 is the translation part of T_{−1}(z) = z/4 − 1/4. That a ladder-related constant appears here may not be a coincidence. Not tested.
