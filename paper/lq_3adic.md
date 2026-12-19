@@ -2134,3 +2134,40 @@ D₁ is the a = 1 part of D.
 - (ii) a digit-level non-uniform part, transported almost purely by its single-branch self-loop, which therefore decays at ω₁ = 1 − θ².
 
 Only (ii) reaches the coarse shell profile, through the chain T₁ → identity. That is why X's non-constant part shows 1 − θ² while D_k shows ≈ 0.85.
+
+#### Item 139 — closed three-sector model (identity, T₁, 2Z+1) reproduces the coarse-profile dynamics (e164–e166)
+
+**Exact maps at the pair-sum level (PROVED; (B) VERIFIED to 5e−16).** Here G^S_w(y,δ) = Σ_t μ(y+3^w t)·μ(ψ_S(y+3^w t) + 3^wδ).
+- **Loop:** G^{2Z+1}_w(2^{−1}(3Y+1), δ) ⊇ p₁²·G^{2Z+1}_{w−1}(Y, 2δ).
+- **(A):** G^{T₁}_w(4^{−1}(3W+1), δ) ⊇ p₂p₁·G^{2Z+1}_{w−1}(W, 2δ).
+- **(B):** G^{id}_v(2^{−1}(3Y+1), δ) ⊇ p₁p₃·[G^{T₁}_{v−1}(Y, 8δ) + G^{T₁}_{v−1}(Y, −8δ)].
+- **Tower:** G^{(a)}(y,δ) = θ^{2(a−1)}·G^{(1)}(2^{a−1}y, 2^{a−1}δ).
+- Every map has the form G_out(f(y), δ) += c·G_in(y, sδ). Since f is compatible with u₀-classes, each one factors through class-level spectra: S_out(u_out,k) += c·Σ_{u_in → u_out} S_in(u_in, s^{−1}k).
+
+**Explanatory power (VERIFIED, ½, L = 3, v = 5..9).**
+- (A) applied to the true 2Z+1 sector reproduces the true T₁ sector's non-constant part: norm ratio 0.99–1.01, cos ≥ 0.999. The other T₁ predecessors, (4,3), (2,3) and (4,1), add only orbit-constant structure.
+- The model X = Tower∘B∘A(V^{2Z+1}) reproduces the true X's non-constant part: norm ratio 0.98–1.00, cos ≥ 0.996.
+
+**LOOP spectrum (PROVED; VERIFIED e166).**
+- LOOP = p₁² × (a 3-to-1 class map) × (k ↦ 2^{−1}k). After one step its image is a permutation action, so every non-nilpotent eigenvalue has modulus p₁².
+- Relative to λ₀ = Σp_a² this is exactly **ω₁ = 1 − θ²**. Numerically: 0.7500 at ½ (L = 2, 3) and 0.6400 at 0.6, with phases ±1/3 (L = 2) and ±1/9, 2/9, 3/9 (L = 3).
+- This is the exact origin of X's 1 − θ² rate. It closes items 130–137.
+
+**Closed model iterated from truth at v₀ = 6 only (no data afterwards), L = d = 2, ½.**
+
+| v | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|
+| model | 0.8099 | 0.7926 | 0.7790 | 0.7681 | 0.7593 |
+| truth (law14) | 0.8122 | 0.7917 | 0.7800 | 0.7683 | 0.7622 |
+
+- The model's X stays at cos +1.000 with the true X, and the twisted non-uniformity ratio model/truth is 0.992–0.998 after six free levels.
+- **Pre-registered item 139** ("miss ≤ 0.01 at v ≥ 12 against law17"): model 0.7522, 0.7464, 0.7418 vs law17 truth 0.7545, 0.7492, 0.7437 at v = 13, 14, 15. Maximum miss 0.0029: **CONFIRMED**.
+- The model also reproduces the v = 15 dip below 1 − θ² (item 136's caveat).
+- **Model prediction beyond the data:**
+  - the rate falls to a minimum of 0.7322 at v = 20;
+  - it overshoots to 0.7523 at v ≈ 36;
+  - it then settles to 0.750 (0.7504 at v = 45).
+  
+  This is a damped transient. D's homogeneous modes (0.655) decay relative to the ω₁-forced response by (0.655/0.75)^n, and its phases interfere. The asymptote is 1 − θ²; this is untestable without a law of depth ≥ 22.
+
+**Status.** At resolution 3², the coarse shell profile at θ = ½ is now *explained*: a closed linear model built from exact maps (PROVED), driven by the digit non-uniformity of the 2Z+1 state, with only an initial condition taken from data. The remaining approximation, VERIFIED small, is dropping the orbit-constant inflows (≤ 1.5%).
