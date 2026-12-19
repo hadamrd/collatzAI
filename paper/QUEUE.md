@@ -281,7 +281,14 @@
    - An argmax at c = 16 is reported as censored.
    - Rivals reported but not scored: 3p₁² (0.48 / 0.27) and |ĝ|².
 186. [x] RESULT: done. The ROADMAP side-branch line now records both neighbourhood rates = 1−θ² (INFERENCE) and the envelope sum ≈0.96; sigma_status has the item 183–185 update table. The mechanism item (187) was already queued. **If 185 survives: update the ROADMAP side-branch line and sigma_status.** Both neighbourhood rates (identity envelope, near-T₁ depth) = 1 − θ², with statuses. Then queue a mechanism item for why refining one 3-adic digit costs the a = 1 branch weight. If 185 is falsified, record which rival fits instead.
-187. [ ] **Mechanism for the per-digit factor 1 − θ² (falsification first).** Hypothesis H₁: going from resolution d to d+1, the envelope character is carried by an extra step of the a = 1 branch, whose relative weight is p₁/(Σ over the same-parity class) — i.e. 1 − θ² is the a = 1 share of the odd-a class, Σ_{a odd} p_a = 1/(1+θ). Test, cheaper than a derivation: rerun e186 on the geomg variant (e90 mode `geomg p θ N g`, which changes the map 2^{−a} → g^{−a} but keeps the weights), at g where the a = 1 branch is altered.
-   - Pre-register before generating: under H₁ the ratio stays 1 − θ² (it depends only on the weights); falsified if it moves by > 0.04.
-   - Check first that geomg keeps the clean-regime duality valid (ε must still be additive). If it does not, drop the test and record why.
+187. [ ] **Which "1 − θ²"? A non-geometric weight test (replaces the geomg plan; sharpened 2026-12-19 before any code or data).** For geometric weights, 1 − θ² coincides with three different expressions:
+   - p₁²/Σp_a², the near-T₁ (1,1)-loop weight 3p₁² normalized by A₂ = 3Σp_a² (items 170, 173);
+   - P(a ≤ 2) = p₁ + p₂;
+   - p₁/P(a odd).
+   Separate them with the weights p₁ = 0.5, p₂ = 0.1, and p_a = 0.2·0.5^{a−3} for a ≥ 3. These give **0.798**, 0.600 and 0.652 respectively; A₂ = 0.940.
+   - New generator (e187, C): validate it first by reproducing law14_0.5 exactly with geometric weights.
+   - Make law16 with the new weights, then run e186 (cross-checked against e185 at c ≤ 14).
+   - Pre-registered: the identity envelope satisfies E(8)/E(7) = p₁²/Σp² = 0.798 ± 0.04. Falsified if the miss is > 0.04; if it is, report which rival is closest.
+   - Also report the near-T₁ normalized depth ratio, if cheap (e178 with these weights), against the same 0.798.
+   - Censoring rule as in 184/185.
 188. [ ] **θ < ½ envelope (only if cheap).** Is sup_c A(c,d) even finite uniformly in c for θ = 0.4, given that the drift is > 1? Use law17 at 0.4 only if generation fits ≤ 1.5 GB (law17 at ½ used 1.39 GB in e186). Otherwise record it as an open question.
