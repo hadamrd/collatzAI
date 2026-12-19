@@ -2106,3 +2106,31 @@ The test misses by more than 0.03 at four θ values; the criterion was two or mo
 - Its digit-level non-uniformity is transported by a single branch, so it decays only at ω₁ = 1 − θ² per level relative to mass.
 - The D-transported part has rate |ĝ| → 1 at fine resolution; the X part has rate ω₁.
 - This links the H_δ obstruction (shell coarse profile) and the s_k slow mode to the same pair state.
+
+#### Item 138 — the 2Z+1 inflow is orbit-constant at the refined level (e163)
+
+**Exact split.** On both members, branch a = 1 maps Z′ = 2Z+1+3^wδ to Y′ = 2Y+1+3^{w−1}·2δ, with top block t ↦ 2t + c. Hence
+
+  V_w = p₁²·D₁V_{w−1} + I_w,  (D₁V)(u₀,k) = Σ_{y: 1+3y ≡ u₀, y ≡ 2 (3)} V(2y, 2^{−1}k).
+
+D₁ is the a = 1 part of D.
+
+**VERIFIED (law14, L = 3, w = 5..11).**
+
+| quantity | θ = ½ | θ = 0.6 |
+|---|---|---|
+| inflow non-constant share \|N I\|/\|I\| | 0.012 → 0.0011 | ≤ 0.002 → 0.0000 |
+| share of N V carried by self-loop transport | 98.5% | 89–94% |
+| inflow mass share | 0.2516 | 0.5199 |
+| implied self-loop mass share | 0.748 | 0.480 |
+| 3p₁² | 0.75 | 0.48 |
+
+- The registered prediction was "the inflow is mostly orbit-constant; falsified if its non-constant share is ≥ 50%". **CONFIRMED** by a wide margin.
+- The self-loop mass shares match 3p₁² at both θ. This is consistent with sigma_status's self-loop weight 3/4.
+- The inflow mass, normalized by W's mass ratio, is constant to 1e−3 (rate 0.9986–1.0041). The sigma slow mode (≈ 0.85) concerns the *increments* of this mass, which are below this run's resolution, so it is not tested here.
+
+**Reading (INFERENCE).** The 2Z+1 state carries two separate things:
+- (i) a mass part, fed by an orbit-constant inflow, whose increments carry the s_k slow mode;
+- (ii) a digit-level non-uniform part, transported almost purely by its single-branch self-loop, which therefore decays at ω₁ = 1 − θ².
+
+Only (ii) reaches the coarse shell profile, through the chain T₁ → identity. That is why X's non-constant part shows 1 − θ² while D_k shows ≈ 0.85.
