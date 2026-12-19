@@ -1869,3 +1869,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 57 (theory): NEGATIVE.** Reverse Cauchy–Schwarz on the shared ball 2 + 3ℤ₃ cannot make the endpoint theorem quantitative; the bound is useless once Q_{n−1} > 4/3.
   - The missing lemma for Q_n ≥ cn at θ = ½ (lower half of Pratiher's Conj 5.7) is K_m(y_{aa′}) ≥ c uniformly, e.g. at the 4Z+1 state.
   - Items 58 (Lean, file written) and 59 queued.
+- **Item 55: CAP.** Rigorous dim₂ μ_{1/2} ≥ 0.935518511 (j = 4, directed rounding). So γ = lim c_k^{1/k} ≤ 1.07341, improving Pratiher's 1.1447. The iteration had not yet converged.

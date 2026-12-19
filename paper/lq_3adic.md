@@ -884,3 +884,10 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **What a proof needs (INFERENCE).** A lower bound on the *local* overlap ⟨g_a, g_{a′}⟩ for a ≠ a′ that does not degrade as ‖g_a‖ grows. Equivalently, the difference laws ν_α = law(Z − αZ′) must have densities bounded below at the feed points: K_m(y_{aa′}) ≥ c uniformly in m.
   - A natural target is the Syracuse pair (a, a+2), where y = 4Z+1 (§11.4). We need K_m(¼, −¼) ≥ c > 0 for all m. Numerically K_m(4Z+1) at θ = ½ is bounded and does not decay (κ_m·Q_m ≈ 0.94-ratio data, §11.3); a proof is open.
 - Status: OPEN; this is the precise missing lemma for Pratiher's Conj 5.7 (lower half).
+
+**Item 55: rigorous certificate at θ = ½ (CAP, `bin/e101r_supersol.exe 0.5 4 80`, E101_RIG = 1/2, data `experiments/data/e101_j4rig_t05.txt`).**
+- Directed-rounding pass: ρ_up = 1.073409634664, so **dim₂ μ_{1/2} ≥ 0.935518511**.
+- Since Q_m ≤ C ρ^m (§9.4 reduction), **γ = lim c_k^{1/k} ≤ 1.0734097**. This improves Pratiher's computer-assisted γ ≤ 1.1447 (Cor 5.9).
+- Pre-registered check ρ < 1.08: passed.
+- Not converged: ρ̂ was still falling at iteration 79 (1.07447 → 1.07345 over the last 20 iterations), so more iterations or j = 5 would sharpen it.
+- The true γ is conjecturally 1 (Pratiher Conj 5.7; and Q_n ≈ 0.47n implies γ = 1). No finite-j certificate can reach 1 (ρ_j ≥ 1, §9.4).
