@@ -2066,3 +2066,17 @@ The test misses by more than 0.03 at four θ values; the criterion was two or mo
 - "X's non-constant part decays at 1 − θ²" is strengthened on the linear observable, to ±0.01 at θ = 0.3–0.5 and ±0.02 at 0.52–0.6. It stays an INFERENCE without a mechanism (item 133 excluded a T₁ self-loop).
 - "The shell profile's TV decays at 1 − θ² for c ≤ 14" is FALSIFIED. The window is pre-asymptotic.
 - **New pre-registration, item 136, committed before running:** on law17 at ½, the total d = 2 linear twisted rate at v = 13, 14 lies in [0.745, 0.762].
+
+#### Item 136 — pre-registered law17 d = 2 test: CONFIRMED, with a caveat
+
+- **Run.** law17, θ = ½, d = 2, linear twisted observable (e159).
+- **Total rate (VERIFIED):**
+
+  | v | 10 | 11 | 12 | 13 | 14 | 15 |
+  |---|---|---|---|---|---|---|
+  | rate | 0.7800 | 0.7683 | 0.7622 | **0.7545** | **0.7492** | 0.7437 |
+
+  The registered interval was [0.745, 0.762] at v = 13, 14, so the prediction is **CONFIRMED**.
+- **X's own rate:** 0.7693, 0.7503, 0.7670, 0.7459, 0.7511, 0.7520 (≈ 0.75 = 1 − θ²).
+- **Caveat (outside the registered scope).** v = 15 gives 0.7437, below 1 − θ² and still falling. Meanwhile cos(DW, X) falls steadily (0.86 → 0.61) and X's share stays at ≈ 0.18.
+- So the total may overshoot and return, or its asymptote may lie below 1 − θ²; the latter would happen if the D part partly cancels X. Undecided; no law beyond 17 is available at ½.

@@ -2052,3 +2052,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 133.** The T₁ sector (source of X) has no self-loop. Its predecessors are odd-dilation affine states only (PROVED, brute force, LEAN `t1_pred_parity`). The 1−θ² self-loop explanation is FALSIFIED; the rate stays an empirical inference.
 - **Item 134.** Pre-registered turnover CONFIRMED on law16_0.6 (peak 0.8847 at v=11, then declining). Item 135 queued (cross-θ test of the X rate via the d=2 profile).
 - **Item 135.** The pre-registered TV test of the 1−θ² X rate is FALSIFIED (window pre-asymptotic). Linear diagnosis: X's own rate = 1−θ² ± 0.01 (θ=0.3–0.5). Item 136 pre-registered before running.
+- **Item 136.** Pre-registered law17 d=2 rate CONFIRMED (0.7545, 0.7492 ∈ [0.745, 0.762]). Caveat: v=15 = 0.7437 is still falling below 1−θ²; the asymptote is undecided.
