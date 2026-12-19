@@ -851,3 +851,21 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - **Rutar (ETDS 2022, arXiv:2008.00197).** Countable transition graphs for self-similar measures on ℝ; an essential class need not exist in the infinite case. This is the closest framework to our infinite state graph. No D₂ spectral formula there.
 - **Shmerkin (Annals 2019).** D(μ, q) for all q under exponential separation on ℝ, partly SOURCED. **No non-archimedean analogue was found.**
 - **Not found:** any transfer-operator treatment of the Syracuse measure's dimension besides Pratiher. Feng 2005, Lau–Ngai and Feng–Wang are UNVERIFIED (PDFs not readable).
+
+**Items 50–51: growing caps and a certified near-crossing excess (VERIFIED `experiments/e119_cap_growth.py`; CAP `e115_cw_cert.py`).**
+- **Item 50 (falsification of ρ_off < A₂ by climbing lower bounds): none.** The Perron root of the loop's SCC saturates with the state cap.
+  - Going from 5·10⁴ states (height 2²⁰; SCC 2354 states) to 2·10⁵ (height 2²⁴; SCC 9115):
+    - θ = 0.2 bracket [1.920000001, 1.920036] and θ = 0.3 bracket [1.470016, 1.470172] are unchanged to 1e−9;
+    - θ = 0.42: 1.0115767 → 1.0115863.
+  - No drift toward A₂. A cap of 10⁶ was not run: the 2·10⁵ run already peaks at about 1 GB.
+- **Item 51 (CAP).** At θ = 21/50, the exact Collatz–Wielandt check gives **K_m(½, −½) ≥ c·1.0115^m > (3p₁²)^m = (2523/2500)^m**. So the excess over the self-loop near the crossing is **real**, with ρ_off − 3p₁² ≥ 0.0023.
+  - The pre-registered level was ≥ 1.02, so the bulk of the apparent rate (1.03–1.057 from item 44) is **not** certified. Whether it is a transient, or comes from states outside the restricted set, stays undecided. Item 44's verdict therefore narrows to "the excess is real and ≥ 0.0023; its size is undecided".
+- Regression check: the θ = 1/5 certificate (1.920004) still passes with the generalized script.
+
+**Item 53: Pratiher §5 read verbatim (SOURCED, web-fetch agent; HTML v9, 17 Dec 2026).**
+- **Model.** Two maps φ₀(r) = r/2 and φ₁(r) = (3r+1)/2 with probability ½ each. π_k is the law of X_k = Σ 3^{i−1}2^{−(g₁+…+g_i)} with P(g) = 2^{−g}, which is our θ = ½ law. c_k = 3^k Σπ_k².
+- **Thm 5.6(i):** "c_k = c_{k−1} + s_k, where s_k = Σ_{u∈(ℤ/3^kℤ)^×}|π̂_k(u)|² ≥ 0", by Parseval. This is **the θ = ½ case of our recursion Q_n = A₂Q_{n−1} + R_n**, so it is prior art at θ = ½. Our version holds for general θ, with A₂ = 3(1−θ)/(1+θ) and R_n as an explicit pair-collision sum.
+  - Their s₁₆ = 0.47135 matches our R₁₆ = 0.4714 (VERIFIED).
+- **Other results:** Thm 5.6(ii) c_{a+b} ≤ c_a c_b; Thm 5.6(iii) γ = inf c_k^{1/k} (Fekete); Thm 5.3 c_k ≤ 2^k; Cor 5.9 γ ≤ 1.1447 from c₁₆.
+- **Conjecture 5.7:** "s_k → σ ≈ 0.47 … no square-integrable density." They also write that Thm 5.6 "alone does not decide whether c_k is bounded".
+- **Novelty check.** They do **not** prove c_k → ∞ or the absence of an L² density. Our endpoint theorem (§9.5) does, unconditionally at θ = ½ (A₂ = 1). So it remains our contribution, to be stated as resolving the boundedness question they leave open. INFERENCE about novelty, limited to this paper.

@@ -1860,3 +1860,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Our endpoint theorem proves no L² density at θ = ½ outright. Their full text still needs checking (item 53).
   - Kleptsyn–Pollicott–Vytnova 2022 is prior art for the pair-difference certificate method.
   - No p-adic L^q theory found.
+- **Item 50:** restricted SCC Perron roots saturate with the cap. No climb toward A₂.
+- **Item 51: CAP.** ρ_off(21/50) ≥ 1.0115 > 3p₁² = 1.0092. The near-crossing excess is real but only ≥ 0.0023 is certified.
+- **Item 53 (Pratiher §5 verbatim).**
+  - Their c_k = c_{k−1} + s_k is our recursion at θ = ½ (prior art); s₁₆ = 0.47135 matches our R₁₆.
+  - They leave boundedness and L² density open (Conj 5.7). Our endpoint theorem proves no L² density, answering the question they leave open.
+  - Cite them, and cite KPV for the certificate method.
