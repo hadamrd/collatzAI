@@ -1440,3 +1440,21 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
   - Dilation type: 46/210 violations, worst 2z at −2.75 (the diagonal h-leak).
 - **What singles out T_j.** 3T_j(z) + 1 = 4^j(3z + 1). In the coordinate u = 3z + 1 (the "1 + 3Z" class of the overlap formula), T_j is multiplication by 4^j, the image of the diagonal under the even-letter correspondence. The violators are not multiplicative in u.
 - **Next conjecture (U):** for c ≡ 1 (mod 3) a unit, let ψ_c(z) = (c(3z+1) − 1)/3. Then K_m(ψ_c) ≤ Q_{v₃(c−1)−1}. This covers T_j (c = 4^j) and new states such as 7z + 2 (c = 7) and 10z + 3 (c = 10). Item 103 tests it.
+
+**Item 101: the A₂-adapted comparison holds in its meaningful regime θ < ½ (A₂ > 1). The pre-registered test passes at θ = 0.4226, 0.45, 0.48 (VERIFIED numerically, float32 law14, m ≤ 14, `experiments/e140_adapted_ratio.py`).**
+- Quantity: ratio_m(j) = K_m(T_j)/(Q_{v₃(j)}·A₂^{m−v₃(j)}).
+- States tested: j ∈ {1..10, 12, 18, 27, 54, 81} and j = 3^v·{1, 2} up to v = 9.
+- **No ratio increases at any m ≥ 10** (pre-registration: non-increasing for m ≥ 9). Not falsified.
+- **Mechanism (VERIFIED, same data).** Below ½ the off-diagonal overlaps are flat in m: K_m(T_j)/K_{m−1}(T_j) = 1.000 ± 0.005 at m = 11–14 for every j ≠ 1, at all three θ.
+  - T₁ = 4z+1, the dilation slow mode, grows slowly: 1.027 → 1.022 at θ = 0.45, and 1.007 → 1.005 at 0.48.
+  - Meanwhile Q_m grows at the rate A₂ = 1.138 (0.45) and 1.054 (0.48).
+  - So below ½ the adapted bound is not tight in m. The ratios fall geometrically at about 1/A₂ (0.88 per level at 0.45, 0.95 at 0.48).
+- **Binding point.** The bound binds only at the first off-diagonal level, m = v₃(j)+1. The peak ratio there grows slowly with v.
+  - θ = 0.48: 0.859, 0.869, 0.876, 0.882, 0.887, 0.891 for v = 4..9.
+  - θ = 0.45: 0.768 … 0.797.
+  - θ = 0.4226: 0.691 … 0.716.
+  - The increments shrink by about ×0.8 per level (0.0095, 0.0075, 0.0058, 0.0048, 0.0039 at 0.48).
+- INFERENCE (geometric-tail extrapolation): the peak ratio converges to about 0.91 at θ = 0.48 and about 0.81 at θ = 0.45, both below 1. That the ×0.8 increment ratio matches the r ≈ 0.80 Jordan mode of item 74 is SPECULATION.
+- **What this does and does not give.** At θ < ½ the comparison is consistent with the known dim₂ formula, γ = A₂ (since Q_m ~ A₂^m dominates). It is the same structure as the ladder at ½ (item 92): the worst case is the first level after the state separates from the identity.
+  - GAP: a proof needs a uniform bound on that first-separation ratio K_{v+1}(T_{3^v})/Q_v ≤ A₂·(1−ε), uniform in v. At ½ this is the margin-0.020 statement at (9,8) etc.
+  - Next falsification target (queued as item 105): does the first-separation ratio ρ_v := K_{v+1}(T_{3^v})/Q_v have a θ-uniform limit as v → ∞, and does it stay below max(A₂, 1) across θ ∈ [θ_c, 0.6]?

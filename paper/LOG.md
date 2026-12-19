@@ -1999,3 +1999,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 99.** The m = 10 exact run was too slow (more than 2 CPU-hours, pure Fractions) and was stopped. The exact box stays m ≤ 9.
 - **Item 100: FALSIFIED.** The comparison does not extend to exact-distance states: 4z fails (diagonal leak), and translation-type fails at 8/252 (worst −26z+3).
   - T_j is singled out as the multiplication by 4^j in u = 3z+1. Items 103 (conjecture U, u-multiplicative states) and 104 (integer exact rewrite) queued.
+- **Item 101: PASSES (not falsified).** The A₂-adapted comparison holds at θ = 0.4226, 0.45, 0.48 with no late increase.
+  - Below ½ the off-diagonal K_m(T_j) is flat in m while Q_m grows at A₂, so the bound binds only at the first separation m = v₃(j)+1.
+  - Peak ratio there: 0.891 (θ = 0.48, v = 9), creeping up with increments ×0.8 toward about 0.91 (INFERENCE).
+  - Item 105 queued: first-separation ratio ρ_v(θ) across all θ.
