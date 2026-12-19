@@ -2040,3 +2040,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Item 121.** The heavy tails are each shell's coarse angular profile (resolution 3^4–3^5, stationary ~10% non-uniformity). A uniform Chernoff bound fails (max log-mgf grows like 3^{c/2}; the mean is constant). Items 122–123 queued.
 - **Item 122.** Coarse shell profiles are stationary in a frame rotating by ×(−1/2) per level (best rotation a = −1/2 mod 3^d at every c; rotated TV → 0.019). Non-uniformity 12–15% fixed. Item 124 queued (derive it).
 - **Item 123.** Shell level-independence PROVED exactly (F_{m−1}(k) = F_m(3k)).
+- **Item 124: FALSIFIED at fine resolution.** The ×2 rotation is coarse-only (d ≤ 5); fine shell structure is unrelated between levels. Items 125–126 queued.

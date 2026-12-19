@@ -1801,3 +1801,18 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - Hence P_m(3^{m−c}k′) = P_c(k′) for every shell c ≤ m: an exact identity, not approximate.
 - Consequences: K_m(T_j) = Σ_{c ≤ m} S_c(j) with S_c independent of m (used in items 112–122), shell mass = Q_c − Q_{c−1}, and S_m(j) = K_m(T_j) − K_{m−1}(T_j).
 - Float check: the e151 shell masses equal Q_c − Q_{c−1} to all printed digits at every c ≤ 13.
+
+**Item 124: the ×2 rotation is COARSE-SCALE ONLY. It fails at fine resolution, so there is no exact renormalization identity between shells (VERIFIED, `experiments/e155_renorm.py`, law14, θ = ½, c = 6..14).**
+- Test: TV(A∘(a·), B), where A and B are the pushes of P^{(c)} and P^{(c−1)} to k′ mod 3^d. In this convention a = ±2 is item 122's a = −1/2.
+
+  | resolution d | a = 2 | a = 1 (no rotation) |
+  |---|---|---|
+  | 4 (coarse) | 0.042 → 0.019 (c = 8..14) | 0.19 → 0.085 |
+  | c−3 | 0.27–0.30 | 0.30–0.31 |
+  | c−2 | 0.34–0.36 | 0.37–0.38 |
+  | c−1 | 0.43–0.45 | 0.45–0.46 |
+
+  - At fine resolution the rotated and unrotated distances are nearly equal: the fine structure of consecutive shells is essentially unrelated. That is the generic sub-Gaussian part of item 119.
+  - The falsification criterion of item 124 is met: no exact operator relation, only an asymptotic coarse profile.
+- **Duality (PROVED, Fourier).** The coarse profile of shell c at resolution 3^d is determined by the values S_c(j) for v₃(j) ≥ c − d, and conversely. These are near-identity ladder states, which lie in the clean regime of item 109 when d ≤ v₃(j)+1.
+  - So the rotating stationary profile is a statement about the low-digit/top-block correlations C of item 109 at a fixed number d of top digits. INFERENCE: those correlations, as functions of the low-digit class, are stationary in depth up to the relabelling by 2. The derivation from the IFS remains OPEN (GAP).
