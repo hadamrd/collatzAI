@@ -22,7 +22,7 @@
 - **Scope flag = redirect, never idle.** If a result suggests the line no longer serves the target, log the flag and move to the next (MIN)/KL/G item. If none exists, write a checkpoint that derives new (MIN) items from ROADMAP §5.
 - **Prefer theory/Lean over compute.** Any single computation > 20 min needs a stated reason.
 
-**Unattended items done since the last user message: 6 / 10** *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
+**Unattended items done since the last user message: 7 / 10** *(reset: user asked for autonomous driving)* *(reset: user replied 'ok')* *(reset 2026-12-19 by the user's request for a new grind).*
 
 ## A. Finish what is in flight
 
@@ -387,7 +387,7 @@
    - Record min_x W_ε for ε ∈ {0.25, 0.5}, k ≤ 7, at q = 0.6 and ½. Also record W_ε at the R_k argmin.
    - Pre-registered: at q = 0.6, ε = 0.25, min_x W_ε ≥ 0.15 for every k ≤ 7, with no geometric decay (W_7/W_4 ≥ 0.8). Falsified otherwise.
    - If falsified, ML in this form is false even where DI looks true, and the lemma must be weakened (for example ε → ε_k).
-209. [ ] `[(MIN) doubling, PROOF ATTEMPT]` **Scale induction for ML.** Iterate (S1): P^{(2k)}_{x̄} at scale 2k factors through two scale-k operators.
+209. [x] RESULT: no proof, with the failure precisely located. Window-shift inequality PROVED but dominated by the chain rule (0/819 triples), because ρ(n, n+b) increases in n (VERIFIED). Meta-lemma: bounds uniform in the outer length are capped at m_{b+1}, so single-step Harnack arguments cannot work. At 0.6, ρ(n, n+b) ≈ Φ(b/n) (scaling, INFERENCE). New target SL(q); any single s gives a polynomial floor. `[(MIN) doubling, PROOF ATTEMPT]` **Scale induction for ML.** Iterate (S1): P^{(2k)}_{x̄} at scale 2k factors through two scale-k operators.
    - Try to prove: ML(k) together with a bound on Haar(S_ε at scale k) ⇒ ML(2k) with constants degrading by at most (1 − O(1/k)).
    - Deliverable: either the proof, or the exact failing inequality written as a precise new missing lemma, recorded in doubling_route.md §5.
 210. [ ] `[(MIN) LEAN]` **Formalize the shift-Harnack core:** the folded-geometric shift inequality (Nat-scaled, n ≤ d), and the propagation of pointwise inequalities through a nonnegative kernel. Then formalize the finite skeleton of whatever 209 yields. At minimum: the averaging bound P g ≥ ε·W_ε for 0 ≤ g, with g ≥ ε on the counted set (finite weighted sums, Nat/Int scaled). Check the axioms.

@@ -120,3 +120,36 @@ For a word w = (a₁,…,a_k) let F_w = φ_{a_k}∘…∘φ_{a₁} with φ_a(y) 
 - q = ½: C ≈ 0.139/0.281 ≈ 0.49 at the argmin. Here thin units contribute.
 - **What remains of DI:** C ≥ c, i.e. the conditional law of the full inner residue Y mod 3^k, restricted to units, is not concentrated on the thin set.
   - Shift-Harnack with j > 1 compares only classes, with constants q^{e}, where e can be as large as 2·3^j. It cannot reach depth k by itself.
+
+## 9. Item 209: scale-induction attempt (PROOF ATTEMPT; outcome: two dead ends, one structural fact)
+
+Notation: ρ(n, n+b) := min_x f_{n+b}(x)/f_n(x mod 3^n), so R_k = ρ(k, 2k).
+Probabilistic form (PROVED, as in (S1)): with Y uniform and a outer letters,
+  f_{a+b}(x)/f_a(x̄) = E_unif[f_b(Y mod 3^b) | F_w(Y) ≡ x mod 3^{a+b}].
+
+**(i) Window-shift inequality (PROVED; VERIFIED).**
+- *Statement.* ρ(a, a+b₁+b₂) ≥ ρ(a, a+b₁)·ρ(b₁, b₁+b₂).
+- *Proof.* Use f_{b₁+b₂}(y) ≥ ρ(b₁, b₁+b₂)·f_{b₁}(y mod 3^{b₁}). The digits of Z beyond a+b₁ are uniform and independent of (w, Y mod 3^{b₁}). ∎
+- *Check (`e197_window.py`).* Over all triples the minimum of lhs/rhs is 1.46 (q = 0.6) and 2.02 (q = ½).
+- **No gain.** It never beats the trivial chain ρ(a, a+b₁)·ρ(a+b₁, a+b₁+b₂): 0/455 and 0/364 triples. The reason is (iii). DEAD END.
+
+**(ii) Bounds uniform in the outer length are capped (PROVED, trivial; important).**
+- *Statement.* Any lower bound G_b ≤ ρ(a, a+b) that holds for all a ≥ 1 satisfies G_b ≤ ρ(1, 1+b) ≤ m_{b+1}/min f₁.
+- So such a bound can never beat supermultiplicativity.
+- The posterior log-Harnack (the general form of the shift-Harnack lemma) is of exactly this kind.
+  - The posterior density g of the inner log-coordinate satisfies g(d+1) ≥ q·g(d).
+  - Hence it is a mixture of odometer tails (y ↦ 4y + 1) with Geom(q²) weights.
+  - Minimizing over the mixture throws away the outer letters, and the bound collapses to the one-step identity.
+- **A proof of DI must use outer length a ≳ inner window b.** This rules out every "single-step Harnack" argument, including the obvious extensions of item 208.
+
+**(iii) Structure of ρ (VERIFIED, law16 at 0.6 for levels ≤ 15; law14 at ½).**
+- ρ(n, n+b) is **non-increasing in b** (PROVED: the minimum over lifts is at most the parent value).
+- It is **non-decreasing in n** for fixed b, in every cell (VERIFIED; conjecture MC, not proved). Example at ½, b = 1: 0.286, 0.343, …, 0.380, apparently converging.
+- **Scaling at q = 0.6 (INFERENCE):** ρ(n, n+b) ≈ Φ(b/n), with Φ(½) ≈ 0.50, Φ(1) ≈ 0.43, Φ(2) ≈ 0.37. These are flat along the rays b/n = const (for example ρ(2k, 3k) = 0.538, 0.496, 0.481, 0.496, 0.499).
+  - A slowly decaying Φ(s) ~ s^{−γ} as s → ∞ matches the observed m_n ~ n^{−γ} (Exp 41: γ ≈ 0.18 at q = 0.625).
+- At q = ½ the rays drift down (ρ(2k, 3k) = 0.343, 0.242, 0.202, 0.191), consistent with ½ being critical.
+
+**Precise missing lemma after 209 (SL(q), "scaling lemma").**
+- *Statement.* For each s > 0 there is Φ_q(s) > 0 with ρ(n, n + ⌈sn⌉) ≥ Φ_q(s) for all n.
+- s = 1 is DI(q); by monotonicity in b, DI(q) gives SL for s ≤ 1. SL for any single s > 0 already gives a polynomial floor m_{(1+s)n} ≥ Φ m_n.
+- By (ii), a proof must exploit at least ≈ n/s outer letters to control the inner n digits. That is quenched mixing over a *proportional* number of steps. Tao's annealed decay is of this proportional type, which is the natural starting point.
