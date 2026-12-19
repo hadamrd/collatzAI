@@ -2132,3 +2132,22 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Pointwise, η_n is too erratic for a per-level law. On average, η ≈ 0.8/n.
   - That is non-summable, i.e. a polynomially decaying minimum, consistent with every earlier least-atom fit. This does not support CONJ A (positive infimum). It does not refute it either, since n ≤ 16.
   - For a proof of (MIN) this means the thinnest chain loses a fraction ~c/n per level with c < 1. A (MIN)-type statement needs only Π(1 − η_n) ≥ n^{−A}, i.e. Σ η_n ≤ A log n. **The data are comfortably inside that (Σ_{n=6}^{15} η_n = 0.86 vs log(15/6)·0.82 ≈ 0.75).** The quantity to bound is the *average* loss per level, not the pointwise one.
+
+## 2026-12-19 — Item 199 [(MIN) I24(b)]: is Collatz strictly inside the thick phase? UNINFORMATIVE at n ≤ 14 (e192, law14)
+
+- **Data (VERIFIED).** min D_n for n = 7..14 at θ = 0.35, 0.40, 0.42, 0.44, 0.45, 0.48, 0.5, 0.55 (e192 output).
+  - At ½: 0.0514 → 0.0313. Fitted polynomial exponent −0.77 (window 9..14), matching phase_diagram §1c.
+  - At 0.35: 2.7e−3 → 4.7e−4.
+- **Fits (VERIFIED).** On the window 9..14 the polynomial fit beats the exponential fit at **every** θ. The RSS ratio exp/poly is 2.05, 1.95, 1.92, 1.90, 1.88, 1.83, 1.74, 1.43 for θ = 0.35 … 0.55. On the window 7..14 it is ≈ 1.0–1.3, and θ = 0.35 is a tie (0.96).
+- **Pre-registered** (QUEUE): θ_min ∈ [0.38, 0.45]; falsified if the exponential fit wins at any θ ≥ 0.45.
+  - **NOT falsified** (it never wins). But the prediction placed the exponential regime below 0.38, and it is not found there either.
+  - **The test is uninformative:** the discriminator is almost θ-independent, so it measures the window's curvature, not the decay law.
+- **Break attempt: local exponents (VERIFIED from the same data).** Two-step local exponents d log D/d log n for n = 7..12:
+  - 0.35: −1.80, −2.77, −3.68, −3.06, −2.10, −2.70;
+  - ½: −0.58, −0.94, −1.01, −0.77, −0.50, −0.78.
+  - The **same oscillation shape at every θ**: steepest at n = 9, flattest at n = 11.
+  - No monotone steepening, which is the exponential signature, appears even at 0.35.
+- **Consequences (INFERENCE).**
+  - (a) Exp 70's "exponential wins for θ ≤ 0.35" is window-dependent and not robust. Weakened.
+  - (b) At n ≤ 14 the least-atom series is dominated by a θ-independent structural oscillation, plausibly the wandering argmin (phase_diagram §1c). θ_min cannot be located by curve fitting.
+  - (c) A "robust MIN with margin" (θ_min < ½ strictly) needs a structural argument, not more levels. Two more levels (law16) would not change (b).
