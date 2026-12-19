@@ -56,3 +56,10 @@ theorem geom_weight (θ : Int) (n : Nat) : (1+θ) * gsum θ n = (1-θ) * (1 - θ
     2^b ≡ 2^(b′+2) + 2^(b′+b) (mod 3). Checked for all b, b′ < 20; the pattern has period 2 in each variable. -/
 theorem t1_pred_parity : (List.range 20).all (fun b => (List.range 20).all (fun b' =>
     (2^b % 3 == (2^(b'+2) + 2^(b'+b)) % 3) == (b % 2 == 0 && b' % 2 == 1))) = true := by decide
+
+/-! item 137: the chain 2Z+1 →(1,1) self-loop, 2Z+1 →(2,1)→ T₁, T₁ →(1,3)→ identity.
+    Stated over Int with denominators cleared (Y = 2^{-b}(3W+1) ⇔ 2^b Y = 3W+1); the 3-adic statements are the same
+    linear identities, since 2 is cancellable in Z₃. -/
+theorem loop_2z1 (W W' Y Y' : Int) (h1 : 2*Y = 3*W + 1) (h2 : 2*Y' = 3*W' + 1) (h : W' = 2*W + 1) : Y' = 2*Y + 1 := by omega
+theorem link_2z1_t1 (W W' Y Y' : Int) (h1 : 4*Y = 3*W + 1) (h2 : 2*Y' = 3*W' + 1) (h : W' = 2*W + 1) : Y' = 4*Y + 1 := by omega
+theorem link_t1_id (Y Y' Z Z' : Int) (h1 : 2*Z = 3*Y + 1) (h2 : 8*Z' = 3*Y' + 1) (h : Y' = 4*Y + 1) : Z' = Z := by omega

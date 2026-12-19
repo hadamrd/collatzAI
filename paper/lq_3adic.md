@@ -2080,3 +2080,29 @@ The test misses by more than 0.03 at four θ values; the criterion was two or mo
 - **X's own rate:** 0.7693, 0.7503, 0.7670, 0.7459, 0.7511, 0.7520 (≈ 0.75 = 1 − θ²).
 - **Caveat (outside the registered scope).** v = 15 gives 0.7437, below 1 − θ² and still falling. Meanwhile cos(DW, X) falls steadily (0.86 → 0.61) and X's share stays at ≈ 0.18.
 - So the total may overshoot and return, or its asymptote may lie below 1 − θ²; the latter would happen if the D part partly cancels X. Undecided; no law beyond 17 is available at ½.
+
+#### Item 137 — mechanism for X's 1 − θ² rate: the single-branch self-loop of 2Z+1 (e162, LEAN)
+
+**Chain (PROVED; LEAN `loop_2z1`, `link_2z1_t1`, `link_t1_id` in `DigitOp.lean`, omega).** Denominators are cleared over Int; the 3-adic statements are the same linear identities, with 2 cancellable.
+- **Self-loop.** 2Z+1 → 2Z+1 through branches (1,1): 2Y = 3W+1, 2Y′ = 3W′+1 and W′ = 2W+1 give Y′ = 2Y+1.
+  - It is the only self-loop. For b = b′ ≥ 2 the offset becomes 2^{1−b} ≠ 1; for b ≠ b′ the dilation changes.
+- **Link to T₁.** 2Z+1 → T₁ through (2,1): 4Y = 3W+1, 2Y′ = 3W′+1 and W′ = 2W+1 give Y′ = 4Y+1.
+- **Link to identity.** T₁ → identity through (1,3): 2Z = 3Y+1, 8Z′ = 3Y′+1 and Y′ = 4Y+1 give Z′ = Z.
+- So the cross-branch inflow X into the identity sector runs through **2Z+1 → T₁ → identity**. The 2Z+1 self-loop has weight 3p₁²; relative to the identity-sector growth A₂ = 3Σp_a² that is ω₁ = p₁²/Σp² = 1 − θ².
+- A single-branch loop moves the refined digit structure by a permutation, with no averaging over a. INFERENCE: so its non-constant part decays at exactly that weight ratio, unlike D, whose averaging over a produces |ĝ|.
+
+**Pre-registered test (item 137): CONFIRMED.**
+- Quantity: the refined spectrum V_w(u₀,k) of the 2Z+1 state, its orbit-non-constant L2 part, normalized by W's mass ratio (e162, law14, L = 3).
+
+  | θ | 1 − θ² | rate, w = 8..11 | max miss |
+  |---|---|---|---|
+  | ½ | 0.75 | 0.7499, 0.7469, 0.7453, 0.7483 | 0.005 |
+  | 0.6 | 0.64 | 0.6515, 0.6448, 0.6245, 0.6592 | 0.019 |
+
+  Both are within the registered ±0.02. At 0.6 the non-constant part is only 1e−4 of |V|, so float32 noise is plausible in the oscillation.
+- The 2Z+1 pair mass relative to W's mass is ≈ constant at ½ (rate 1.0006) and grows at 0.6 (1.34). So the mass and the non-constant structure of 2Z+1 behave differently. This is the item-138 question.
+
+**Reading (INFERENCE).** The coarse shell profile, i.e. the heavy tails of item 121, is fed through the identity sector by the 2Z+1 dilation state. That is the same state that carries about 98% of D_k (sigma_status).
+- Its digit-level non-uniformity is transported by a single branch, so it decays only at ω₁ = 1 − θ² per level relative to mass.
+- The D-transported part has rate |ĝ| → 1 at fine resolution; the X part has rate ω₁.
+- This links the H_δ obstruction (shell coarse profile) and the s_k slow mode to the same pair state.
