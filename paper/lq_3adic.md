@@ -1425,3 +1425,18 @@ Method: a 2-mode Prony fit of R_m on 4-level windows, with no assumed rate. New 
 - Decide-checked ladder weights, scaled by 4^J: Σ_{j=1}^{J} 4^{−j}(1 + v₃(j)) ≤ 0.35 for J = 1, 4, 8 (the limit is 0.34921…, item 91). Also v₃ spot values.
 - Together with EvenLetter.lean (the overlap formula's arithmetic), this machine-checks the finite arithmetic of "ladder comparison (or uniform decorrelation) ⟹ sup s_n ≤ C".
   - The infinite tail Σ_{j>J} and the measure-theoretic identity stay in prose (PROVED).
+
+**Item 99: the exact box stays at m ≤ 9 (engineering limit; job stopped).**
+- The m = 10 exact run (e138, pure-Python Fractions) used more than 2 CPU-hours at 547 MB without finishing. The cost is gcd-heavy sums over 59049 rationals with numerators of about 50k bits, per (j, m).
+- I stopped it (my own job) rather than run it to its timeout. The certified exact box remains **m ≤ 9, j ≤ 30** (item 97), which includes the binding level m = 8.
+- A rewrite with integer numerators over a common denominator D_m (no gcds) would make m = 10–11 feasible (item 104). The float32 pipeline already covers m ≤ 17 with margins ≥ 0.020, so this is a rigor upgrade, not new information.
+
+**Item 100: the comparison does NOT extend to exact-distance states. It is specific to states that are multiplicative in u = 3z + 1 (VERIFIED, `experiments/e139_exact_distance.py`, law14, m ≤ 12).**
+- Classification (PROVED, elementary): v₃((α−1)z + β) = v for every unit z ⟺ α = 1 + 3^v a′, β = 3^v b′ with exactly one of a′, b′ divisible by 3.
+  - **Dilation type**: 3 ∤ a′, 3 ∣ b′, e.g. 4z.
+  - **Translation type**: 3 ∣ a′, 3 ∤ b′, e.g. T_j and z + 3^v u.
+- **Conjecture E as queued was already false at 4z**, which has exact distance 1 and K = 3.17 > Q₁ (item 92). My premise that 4z had z-dependent distance was wrong; only 4z ± 3 do.
+- **Refined E′ (translation type only, K ≤ Q_v) is FALSIFIED**: 8 violations among 252 states (v ≤ 2, |a′|, |b′| ≤ 9). The worst are −26z + 3 (v = 1, margin −0.151), 10z + 2 (v = 0, −0.082) and −8z + 12 (v = 1, −0.073).
+  - Dilation type: 46/210 violations, worst 2z at −2.75 (the diagonal h-leak).
+- **What singles out T_j.** 3T_j(z) + 1 = 4^j(3z + 1). In the coordinate u = 3z + 1 (the "1 + 3Z" class of the overlap formula), T_j is multiplication by 4^j, the image of the diagonal under the even-letter correspondence. The violators are not multiplicative in u.
+- **Next conjecture (U):** for c ≡ 1 (mod 3) a unit, let ψ_c(z) = (c(3z+1) − 1)/3. Then K_m(ψ_c) ≤ Q_{v₃(c−1)−1}. This covers T_j (c = 4^j) and new states such as 7z + 2 (c = 7) and 10z + 3 (c = 10). Item 103 tests it.

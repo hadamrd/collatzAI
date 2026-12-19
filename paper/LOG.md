@@ -1996,3 +1996,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - If true for all m, it would give sup R_n < ∞ for θ ≥ ½ and the dim₂ formula γ = A₂ for θ < ½: the whole q = 2 column from one ladder-state inequality.
   - Weak evidence for θ ≪ ½, where it is equivalent to ρ_off ≤ A₂. Added to phase_diagram §1d.
 - **Item 102: LEAN OK.** CondBound.lean: weighted-sum monotonicity (axiom-free) plus decide-checked ladder weight sums, the finite arithmetic of the conditional bound on s_n. Done while item 99 (exact m = 10) runs.
+- **Item 99.** The m = 10 exact run was too slow (more than 2 CPU-hours, pure Fractions) and was stopped. The exact box stays m ≤ 9.
+- **Item 100: FALSIFIED.** The comparison does not extend to exact-distance states: 4z fails (diagonal leak), and translation-type fails at 8/252 (worst −26z+3).
+  - T_j is singled out as the multiplication by 4^j in u = 3z+1. Items 103 (conjecture U, u-multiplicative states) and 104 (integer exact rewrite) queued.
