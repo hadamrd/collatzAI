@@ -22,6 +22,7 @@ import numpy as np
 def run(k, A, th, shell, untied=False):
     pw = np.array([(1 - th) * th ** (x - 1) for x in range(1, A + 1)])
     best = 0.0; bestg = None
+    Mt = [0.0] * (k + 1)
     gs = [g for g in range(3 ** (k + 1)) if g % 3 == 2 and ((g + 1) % 9 != 0 if shell == 1 else True)]
     for g in gs:
         V = None  # V at precision t-1, indexed by (R, R', A mod 2*3^(t-1), B mod 2*3^(t-1))
@@ -49,6 +50,7 @@ def run(k, A, th, shell, untied=False):
                         ok = ok & ((Ax - By) % L != 0)   # forbid D = B - A = 0 (mod 2*3^t) after the step
                     Vt += pw[xi] * pw[yi] * np.where(ok, val, 0.0)
             V = Vt
+            Mt[t] = max(Mt[t], float(V.max()))
         if untied:
             Vs = V.copy()
             P = 3 ** k; L = 2 * 3 ** k
@@ -58,7 +60,7 @@ def run(k, A, th, shell, untied=False):
         m = float(V.max())
         if m > best:
             best = m; bestg = g
-    return best, bestg
+    return best, bestg, Mt
 
 
 def main():
@@ -69,7 +71,15 @@ def main():
     q = [sum((1 - th) * th ** (x - 1) for x in range(1, 400) if x % 6 == j) for j in range(6)]
     print(f"theta={th}: lambda1 = 3*sum q^2 = {3 * sum(v * v for v in q):.5f}; needed <= rho0*sqrt3 = {rho0 * 3 ** 0.5:.5f}")
     for k in range(1, KMAX + 1):
-        b, g = run(k, A, th, shell, untied)
+        b, g, Mt = run(k, A, th, shell, untied)
+        # rigorous tail (letters > A counted as always passing, worst case):
+        # V_t^full <= V_t^trunc + err_t,  err_t = err_{t-1} * m2 + (1 - m2) * U_{t-1},  U_t = Mt[t] + err_t
+        m1 = 1 - th ** A; m2 = m1 * m1
+        err = 0.0; U = 1.0
+        for t in range(1, k + 1):
+            err = err * m2 + (1 - m2) * U
+            U = Mt[t] + err
+        print(f"      rigorous (all letters): 3^k max V_k <= {3 ** k * U:.5f}  per-level <= {(3 ** k * U) ** (1 / k):.5f}", flush=True)
         print(f"k={k}: 3^k max V_k = {3 ** k * b:.5f}  per-level factor = {(3 ** k * b) ** (1 / k):.5f}  (worst g = {g})", flush=True)
 
 

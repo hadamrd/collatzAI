@@ -760,3 +760,14 @@ decreasing in k**. Unrestricted: 1.029, 1.038, 1.042 (the excess is entirely the
   their own treatment (they behave like tied for about v₃(D) levels: delay-class structure again); (iii) gluing with the exactly-tied
   part (per-excursion transversality) and the summability over excursions.
 - Plan: Lemma D (bulk) = [untied windows contract, uniform] + [tied excursions vanish on average, transversality] + [near-tied: delay bound].
+
+**5d update 4: rigorous tail, and a scope correction for update 3.**
+- With all letters (letters ≤ 16 computed, letters > 16 bounded as always-pass, err_t = m²err_{t−1} + (1−m²)U_{t−1}), the untied
+  worst case is ≤ 0.8890 (k = 1) and ≤ 0.8654 per level (k = 2), θ = ½, shell 1. Float arithmetic with a proved tail; not yet exact rationals.
+- **Scope correction.** The restriction actually imposed is D ≢ 0 (mod 2·3^t) at the step with t levels left in the window. So at
+  window ends it excludes D ≡ 0 (mod 6), which real paths hit often (≈ ⅓ of steps). Update 3's "untied paths contract uniformly"
+  therefore holds for paths that avoid the **near-tied set** N = {D ≡ 0 mod 6} at window ends, not for all untied paths.
+- **Correct decomposition (to do).** A renewal over visits to the nested sets N_k = {D ≡ 0 (mod 2·3^k)}, with N_∞ = tied. Outside N_1
+  the factor is ≤ 0.889. Inside N_k \ N_{k+1} a path behaves like a tied path for about k levels (delay structure), and the exactly tied
+  part is handled by per-excursion transversality. What must be shown is that time spent in N_k costs enough: a stay in N_k should
+  require D's base-3 digits to keep cancelling, and averaging over g should charge each such cancellation (INFERENCE).
