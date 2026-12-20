@@ -2339,3 +2339,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - `T1_card_eq_one`: for k ≥ 1, equal first-letter parity, 3 ∤ E0−F0 ⇒ exactly one 0≤x<3^k, x≡2 (3), with 3^k ∣ D(x). Proof: x ↦ D(x) mod 3^k is injective from the 3^{k−1} classes ≡2 into the classes ≡0, hence bijective.
   - Standard axioms; leanchecker passed.
   - Audit: e233, 2000 cases BAD=0. W1 (3 ∣ E0−F0) fails 200/200, W2 (parity differs) fails 200/200, W3 (k=0) fails.
+- 2026-12-20 (user: "keep busy, don't wait for ticks"), main line. **The −1 coset: exact pair chain, CONJ M, θ_c = 0.50024** (outline §5b; e234–e237).
+  - N4 fresh-agent audit: faithful (h→g transfer informal; plus half only ≤ 1).
+  - Correction (PROVED): D′ ⟸ per-shell D, i.e. ∀s E_{shell s} f_r → 0, by dominated convergence. The window r ≤ 2s is not the needed regime.
+  - Exact pair chain for φ_r = f_r(B_r(−1)) (PROVED derivation, using BetTorsion.signed_inj). It matches e224 to every digit at r ≤ 7 and gives φ_r to r = 25 cheaply.
+  - CONJ M: the −1 coset maximizes f_r. VERIFIED 34/34 (θ 0.3–0.9, r 3–7), with a thin margin at θ = 0.9.
+  - The rate of φ_r is ≈ max(λ, ρ₀). The tied mode comes from exact first-order overlaps at −1 (PROVED example: (1,10,x,…)/(7,2,x+2,…)). Renewal: φ_r → 0 iff A₂ + G(1) < 1. G(1) = 6.4·10⁻⁴ at ½.
+  - **θ_c = 0.500242**: on (½, θ_c) the worst coset is supercritical (INFERENCE). CONJ M + φ_r → 0 would give the a.e. theorem for θ > 0.50024 (from 0.503973). At θ = 0.501, φ₉ < 1 − A₂.
+  - The route "−1 is the worst coset" cannot reach ½. Below θ_c only per-shell D′ can work.

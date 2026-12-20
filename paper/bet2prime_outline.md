@@ -378,6 +378,54 @@ Reading:
 - What is needed: the M₂ digit conditions are not independent of the M₁ and M₀ conditions already paid for, since they share the same D-walk. **Missing lemma: weight{pairs : v(M₂) ≥ μ, Step 1 and window conditions} ≤ C c^μ (weight without the M₂ condition), with 3c < 1/ρ₀** (or any bound that sums).
 - Numerically the full decay is clean (×0.53 per level), so the gap looks like bookkeeping. It is still open. Next: tabulate the distribution of v(M₂) on charged pairs.
 
+**Correction to Step 5's scope (PROVED, 2026-12-20).**
+- For D′ the window r ≤ 2s is never needed: the shells with s ≥ r/2 have total Haar mass O(3^{−r/2}) anyway.
+- By dominated convergence on Σ_s 3^{−s} min(1, E_s f_r/(1−A₂)), **D′ ⟸ for every fixed shell s, E_{shell s} f_r → 0 as r → ∞.**
+- So the regime that matters is r > 2s (Step 4, still INFERENCE), and the bulk shell s = 1 carries the real difficulty.
+
+**The −1 coset: exact pair chain, CONJ M, and a critical θ_c = 0.50024 (2026-12-20; e234–e237).**
+
+*Exact formula at −1 (PROVED, short derivation; VERIFIED).*
+- Take g₀ = −1 as the representative of B_r(−1), with g₁ = g₀(1+3^{r−1}). Then c_x = (−1)^x[−x + 3^{r−1}T(x)] mod 3^r, where T(x) = x(x+1)/2. So
+  Y_w ≡ Σ_{i<r} 3^i ε_i and D_w ≡ −Σ_{i<r} 3^i ε_i A_i + 3^{r−1} ε₀ T(A₀) (mod 3^r).
+- By `BetTorsion.signed_inj` (LEAN), a collision forces ε_u = ε_v on r digits. What remains is a digit-by-digit carry condition on the difference walk D_i = B_i − A_i (even steps).
+- Normalized carry c̃ = ε_i c_i. At digit i < r−1 the chain requires 3 ∣ c̃ + D and then moves c̃′ = (−1)^x(c̃ + D)/3, D′ = D + (y − x). At digit r−1 it requires c̃ + D + ε_{r−1}ε₀(T(a) − T(b)) ≡ 0.
+- So φ_r := f_r(B_r(−1)) = 3^r × (survival weight of this chain). The states are (c̃, D, sign), about 10⁵–10⁶ of them, against the 3^{2r} states of e224.
+- e235 reproduces e224 **to every printed digit** at r = 2..7 and θ = 0.3, ½, 0.6 (for example φ₇(½) = 0.003540, φ₇(0.6) = 0.003060).
+
+*CONJ M (VERIFIED in 34/34 cases, e236): the −1 coset maximizes f_r over all depth-r cosets of the minus half.*
+- Tested at θ ∈ {0.3, 0.45, 0.5, 0.501, 0.55, 0.6, 0.7, 0.9} and r = 3..6 (r = 7 at ½ and 0.6). No violation.
+- The runner-up is always the neighbouring shell s = r−2. The ratio runner-up/φ_r is ≈ 0.6 at θ ≈ ½, 0.82 at 0.6, 0.94 at 0.7, and 1.000 at 0.9, so the margin is thin at large θ.
+- Heuristic: z = 0 (g = −1) is the identity of the parameter group and the torsion point, where collisions are most degenerate.
+
+*φ_r to depth 25 (e235, letters ≤ 30, |D| ≤ 300, dropped mass ≤ 10⁻⁷²).*
+
+| θ | per-level ratio at r = 5, 10, 15, 20, 25 | A₂ | ρ₀ |
+|---|---|---|---|
+| 0.5 | 0.838, 0.870, 0.910, 0.950, 0.978 | 1 | 0.556 |
+| 0.501 | 0.836, 0.868, 0.908, 0.948, 0.976 | 0.9973 | 0.555 |
+| 0.51 | 0.815, 0.849, 0.890, 0.930, 0.955 | 0.9735 | 0.553 |
+| 0.6 | 0.652, 0.689, 0.721, 0.740, 0.749 | 0.75 | 0.531 |
+| 0.8 | 0.510, 0.510, 0.510, 0.509, 0.509 | 0.333 | 0.506 |
+
+- The empirical rate is ≈ max(λ(θ), ρ₀), with λ from the renewal below.
+- At θ = 0.501, φ₉ = 0.002606 < 1 − A₂ = 0.002665, so **the −1 coset closes at depth 9**. Depth 7 is certified-fail, as found before.
+
+*Exact first-order overlaps at −1 (PROVED, by direct check), and the renewal.*
+- Example: u = (1, 10, x, w), v = (7, 2, x+2, w). The parities agree, D = (6, −2, 0, 0, …), Σ3^iε_iD_i = −6 + 6 = 0, and T(1) ≡ T(7) (mod 3). So the pair is charged on B_r(−1) for **every** r, and its identical tails contribute 3^r(Σp²)^{r−3} ∝ A₂^r.
+- In general, the "tied" state (c̃, D) = (0, 0) has self-loop weight 3Σp² = A₂. Untied excursions return to it with weights g_j, where g_j = 3^j × the weight of first returns after j digits.
+- Hence the tied mass grows at rate λ solving 1 = A₂/λ + Σ_j g_j λ^{−j}. **φ_r → 0 geometrically iff A₂ + G(1) < 1**, where G(1) = Σ g_j, given that the untied survival rate is < 1 (observed: the excursion mass·3^J at J = 120 is ~10⁻¹²). The renewal step is standard; the untied-rate premise is INFERENCE.
+- e237 (J = 120): G(1) = 0.000643 (½), 0.000652 (0.501), 0.000736 (0.51), 0.00217 (0.6), 0.0064 (0.8). Most of it comes from returns at j = 3, e.g. the example above.
+- **Critical value θ_c = 0.500242 (VERIFIED, bisection):** A₂ + G(1) = 1.000005 at 0.50024 and 0.999979 at 0.50025.
+  - For θ ∈ (½, θ_c), λ > 1 and φ_r → ∞ (INFERENCE from the renewal): the −1 coset never closes.
+  - For θ > θ_c, λ < 1.
+
+*Consequences.*
+- (Conditional, PROVED given the premises.) **CONJ M + (φ_r → 0) ⇒ for each θ > θ_c, every coset closes at one finite depth, so (given Theorem A_r) a.e. g on the minus half has an L² density.** This would move Theorem A's threshold from 0.503973 to 0.50024.
+  - At θ = 0.501 it needs CONJ M only at depth 9.
+- (Barrier, INFERENCE.) The route "−1 is the worst coset" **cannot reach ½**. On (½, θ_c) the exact first-order overlaps at −1 make the worst coset supercritical. For θ ∈ (½, θ_c] the a.e. theorem must come from per-shell D′ (the closing depth in shell s grows with s), not from a uniform closing depth.
+- The obstruction is the minus-half analogue of Wall W+ (exact additive overlaps at g = 1), but its weight is tiny (G ≈ 6·10⁻⁴), which is why θ_c − ½ is only 2.4·10⁻⁴.
+
 **Mechanism for D (INFERENCE, partly DRAFT).**
 - *Nesting.* If an (r+1)-pair is charged on a child coset B′ ⊂ B, then its r-truncation is charged on B.
 - *Two conditions per level.* The new letters x, y, appended after partial sums T and S, enter only at digit r. They must satisfy:
