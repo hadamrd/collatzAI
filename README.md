@@ -79,6 +79,13 @@ n ≥ 1. The bound 310 does not depend on K. The proof bounds ρ crudely:
 This crude bound only works for θ in about [0.567, 0.764]
 (`experiments/e246_A10_audit.py`). It does not reach θ* = 0.503973.
 
+A fresh-agent statement audit rated this FAITHFUL. Its caveats:
+- the result covers only the minus half g ≡ 2 (mod 3); on the plus half the
+  average grows;
+- it is a finite average over g mod 3^n, not a pointwise statement;
+- the truncated letter law is not renormalised;
+- the constant 310 is loose: observed values are about 3 for n ≤ 6.
+
 The proof works in coordinates h = g⁻¹. `BetBridge` proves that the
 collision energy of the g-law equals the h-pair sum (`Qgm_eq_QH`), and that
 the two averages agree (`sum_Qgm_eq`).

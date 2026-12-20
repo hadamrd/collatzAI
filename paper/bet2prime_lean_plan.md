@@ -34,6 +34,7 @@ Status (2026-12-20): **A10 LEAN: an unconditional instance at θ = 3/5** (`BetA1
   - W1 (pairs mod 12 in place of mod 6) is violated 8/15.
   - W2: the crude bound fails at θ = 0.55, 0.8 and 0.5, as it should. It is < 1 exactly for θ ∈ [0.567, 0.764].
 - **Honest scope.** The crude pair bound loses the true w₃ by a factor of about 8. It cannot reach θ ∈ (0.504, 0.567).
+- Fresh-agent statement audit (BetBridge, BetThmAg, BetA10): **FAITHFUL** on all four claims (Qgm, avgQ, thmA_g, thmA_three_fifths). Nothing vacuous: avgQ at K = 12 rises 1.58 → 3.05 over n = 1..6, so 310 is a real constraint, since the trivial bound 3^n passes it at n = 6. Caveats now in the README: minus half only, finite average only, no renormalisation, loose constant.
 - **Gap (b) at θ = 3/5.** It now reduces to a monotone limit: μ_n grows with K pointwise, all terms are ≥ 0, and the bound does not depend on K. This step is not yet in Lean.
 
 Status (2026-12-20): **gap (a) closed: Theorem A (finite averaged form) LEAN for the g-law** (`BetBridge`, `BetThmAg`).
