@@ -825,3 +825,18 @@ where E_B is the average over depth cosets of any fixed shell (or of the whole h
 
   Monotone in θ on these points. Lemma R needs only κ < 1, so the k = 2 bound suffices at every tested θ. A proof for all θ > ½ still
   needs either monotonicity of the bound in θ (the weights p_x are monotone per letter only in the tail; to be argued) or a certificate on a grid plus a Lipschitz bound.
+
+**Correction to the Reduction under Lemma G_j (2026-12-21): W_D′ was stated too strongly.**
+- The reduction reads E f_r ≤ Σ_{j ≤ (r−2)/2} ρ₀^{r−2j−2} E f^{(j)}_{2j+2} + Σ_{j > (r−2)/2} E f_r^{(j)}. The j-range is *finite for each r*, so
+  summability over j is not needed. If E f^{(j)}_{m} ≤ C c^j λ^m for m ≤ 2j+2 (class cost c, worst-case letter growth λ per level), then
+  the first sum is ≤ C′ρ₀^r Σ_{j ≤ r/2}(cλ²/ρ₀²)^j ≤ C″·max(ρ₀, √c·λ)^r·r, and the tail is ≤ C c^{r/2}λ^r. **Both → 0 iff √c·λ < 1.**
+- With the crude λ₁ = 1.032 (θ = ½) this needs c < 0.939; with the certified chained unrestricted window bound (1.042)^{1/3} = 1.0138
+  per level (k = 3, letters ≤ 8, to be redone with the tail) it needs c < 0.973. The earlier "miss by 1.15" came from asking for summability.
+- **Lemma C (class cost; DRAFT).** For class ≥ j the derivative conditions Δ″ ≡ 0 (mod 3^{1+j}) are digit conditions on Δ″(z₀). The coset
+  digit z_k enters Δ″ at digit k+1 through Δ‴ (v(Δ‴) ≥ 1 always, since a ≡ b mod 6). These digits z_1..z_j are disjoint from the digits
+  z_{m−1−j} (m ≥ 2j+2) that G_j uses, and the Δ, Δ′ conditions at levels < 2j+2 are bounded letter-only (worst case). So when v(Δ‴) = 1
+  the shell average gives c ≤ ⅓ (one free ternary digit per class step; z_1 has 2 values on shell 1, so the first step is ≤ ½).
+- **What remains: the jet hierarchy.** Pairs with v(Δ‴) ≥ 2 need Δ⁗ for the same argument, and so on. Each order's degenerate set is a
+  digit condition on the first letters, so its weight should be a fixed fraction < 1. The requirement is only √c·λ < 1 with c up to 0.97, which
+  leaves a lot of room. Δ is a nonzero exponential sum, so some derivative order has bounded valuation on the shell; a Strassmann-type
+  argument should bound the hierarchy. This replaces W_D′ as the named gap.
