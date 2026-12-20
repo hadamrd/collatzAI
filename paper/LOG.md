@@ -2457,3 +2457,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e258: exact Fractions forward enumeration reproduces the DP (0.880763 at letters ≤ 8).
   - Lemma R (renewal) reduces bulk Lemma D to Lemma T (N₂ part). Correction: W_D′ summability was too strong; the finite j-range needs only √c·λ < 1.
   - Jet hierarchy: degenerate share 0.418 → 0.035 → 0.0167 (orders 3, ≤4, ≤5; stable mod 9). Next: the precision-27 step for the 1.67% residue.
+- 2026-12-21: fresh-agent hostile review of 5d. Two FATAL findings: Lemma C (class cost and window bound are not independent: same coset
+  digits, i.e. W_D again) and Lemma R→T (h_m counts N₂ entries, so Lemma T ⟺ Lemma D). Status reset: Lemma D CONJ, gap W_D. Survives:
+  Lemma G and G_j (DRAFT, checked), the N₂-avoiding window bound (VERIFIED float + tail; all-g 0.940/level at ½), and the numerics.
+  The earlier commit messages "reduces to Lemma T" and "Lemma C margin enormous" overstated; corrected in outline 5d.

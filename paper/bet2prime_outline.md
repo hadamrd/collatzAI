@@ -856,3 +856,38 @@ where E_B is the average over depth cosets of any fixed shell (or of the whole h
   then 0.023. Lemma C needs only √c·λ < 1 (c up to ≈ 0.97), so the hierarchy has an enormous margin numerically. A proof needs: each
   precision step is a congruence condition on one more letter pair whose weight is < 1 uniformly (the next letter enters Δ⁽ⁿ⁾ at the new
   digit through 3^t A_t^n g^{−A_t}, and n ranges over a full period, so degeneracy at all orders forces a congruence on (x_t, y_t)).
+
+**5d: fresh-agent hostile review (2026-12-21). Status reset; Lemma D stays CONJ, gap = W_D (unchanged in substance).**
+- **FATAL, Lemma C.** The class-cost argument multiplies a per-z window bound (Δ, Δ′ below level 2j+2) by a per-letter class cost (Δ″
+  digits via z_k). The two are not independent: z_k (k ≤ j) moves both Δ″ digit k+1 (via Δ‴) and Δ′ digit k+1+j < 2j+2 (via Δ″). The class
+  condition pins z ≈ z*(L), and Σ_L w·1{E1(L, z*(L))} is not controlled by a per-z bound. This is W_D from 5b again ("ζ pinned").
+  The correction "only √c·λ < 1 needed" is algebraically right (and should read "if", not "iff"), but nothing supplies its hypothesis.
+- **FATAL as a reduction, Lemma R → Lemma T.** h_m includes pairs that just entered N₂ from outside, so h_m ≥ (N₂ share)·E f_m, about 0.01·E f_m.
+  Lemma T is then equivalent to Lemma D, and Lemma R reduces nothing. A real reduction needs a renewal (entry flux × cost of staying in N₂,
+  loop gain < 1); the excursion summability lives there.
+- FIXABLE / MINOR:
+  - "Lemma G applies inside N₂" is not shown, since f^{N₂} is not closed under G. The class route (G/G_j/C) and the N₂ route (R/T) are
+    not joined by any argument.
+  - Lemma C off by one: class ≥ 1 does not depend on z (checked: 0 changes in 5832 pairs). Only z_1..z_{j−1} are free.
+  - e259 is unconditioned (all a ≡ b mod 6 pairs). Charged weight concentrates on tied or near-tied pairs, where every jet is degenerate,
+    so η ≈ 0.02 is not the quantity Lemma C needs.
+  - G_j needs m ≥ max(2j+2, j+s+2), and the reduction tail should use f^{(≥J)}.
+  - "1.0138 certified" had no tail term, so it is not certified.
+  - 0.9024 (k = 3) holds for shell 1 only; the all-g value is 0.9401 (k = 2).
+  - Lemma G (i) should also list π² and (1−π)². The maximum is still ρ₀.
+- **Verified correct by the review.**
+  - Lemma G, per parent: the shift t = 3^{r−2}d·unit leaves the Δ digit alone, hits the Δ′ digit with a unit exactly when v(Δ″) = 1, and
+    the class and nesting are inherited.
+  - Lemma G_j independence for m ≥ 2j+2, given the shell condition above.
+  - The reduction algebra.
+  - The e255 DP itself: transitions, precision, start-state exclusion, the tail recursion, and submultiplicativity.
+  - Pulling the max out of E_B in Lemma R.
+  - Consistency with the barrier lemma: the blow-up sits in class ≥ 1 / N₂.
+- **What survives, honestly labelled.**
+  - Lemma G: DRAFT, checked.
+  - Lemma G_j: DRAFT, checked.
+  - The N₂-avoiding uniform window bound: VERIFIED float with a proved tail, the DP independently reproduced exactly. All g:
+    ≤ 0.9401 per level (k = 2, θ = ½), 0.938 (0.501), 0.916 (0.51), 0.731 (0.6).
+  - CONJ S1.
+  - The measured facts: tied share ≈ 1%, a shallow near-tied nesting, all delay classes decaying at ≈ ⅓ in the bulk.
+  - **Open:** W_D, i.e. the joint control of class and charged conditions; equivalently, a genuine renewal for N₂ entry and stay.
