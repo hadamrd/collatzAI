@@ -342,6 +342,42 @@ Reading:
   - (i) a proof of the shell decay;
   - (ii) control of cosets above the mean, e.g. via the max per shell or a Markov bound inside each shell.
 
+**Shell lemma attempt (night loop N2, DRAFT; the gap is named at the end).**
+
+*Setup.*
+- On the minus half write g = −e^z. Shell s means v(z) = s; write z = 3^s ζ with ζ a unit.
+- For a pair with exponent sequences A_i, B_i, put ε_i = (−1)^{A_i}, ε′_i = (−1)^{B_i} and D_i = B_i − A_i. Then
+  Δ(z) = Σ_i 3^i[ε_i e^{−A_i z} − ε′_i e^{−B_i z}] = Σ_k (−z)^k M_k / k!,  with M_k := Σ_i 3^i(ε_i A_i^k − ε′_i B_i^k).
+- M₀ = Σ 3^i(ε_i − ε′_i) is the degenerate (g = −1) collision function, and v(M₀) is the first index where ε ≠ ε′.
+- *Averaging (PROVED, by definition):* E_{B ⊂ shell s} f_r(B) = 3^r Σ_{pairs} p p′ · μ_shell{z : pair charged on B_r(z)}, where charged means |Δ| ≤ 3^{−r} and |Δ′| ≤ 3^{−r} on the coset.
+
+*Step 1 (PROVED). Charged ⇒ degenerate agreement on the first s digits.*
+- If v(M₀) < s, then v(Δ) = v(M₀) < r, since every k ≥ 1 term has v ≥ s.
+- From Δ′ = −M₁ + zM₂ − …, charged also forces M₁ ≡ 0 (mod 3^s), i.e. Σ_{i<s} 3^i ε_i D_i ≡ 0 (mod 3^s).
+- These are 2 digit conditions per digit, one on parity agreement and one on D_i mod 3. Each costs ≤ κ = Σ_j q_j² (letters mod 6), so the weight is ≤ κ^s and 3^s κ^s = λ₁^s. This is the "Λ^s" factor, with Λ = λ₁ = A₂(1+θ⁶)/(1−θ⁶).
+
+*Step 2 (PROVED when v(M₂) = 0). The coset digits pin ζ.*
+- As a function of ζ, Δ′(3^sζ) = −M₁ + 3^sζM₂ − 3^{2s}ζ²M₃/2 + … has difference quotient 3^s(M₂ + O(3^s)), using v(3^{sk}/k!) ≥ s+1 for k ≥ 2.
+- If M₂ is a unit, Δ′ is a 3^{−s}-similarity in ζ. Then {ζ : v(Δ′) ≥ r} is one ball, of relative measure ≤ (3/2)·3^{−(r−s)}.
+
+*Step 3 (PROVED for r ≤ 2s, given Steps 1–2). The window s < r ≤ 2s.*
+- The ζ-dependence of Δ enters only through 3^sζM₁, which has v ≥ 2s ≥ r.
+- So Δ ≡ 0 (mod 3^r) forces M₀ ≡ 0 (mod 3^r): ε agrees on r digits. The r − s extra digits cost ρ₀ = π² + (1−π)² each.
+- Combining: E_shell f_r ≲ 3^r · κ^s ρ₀^{r−s} · 3^{−(r−s)} = λ₁^s ρ₀^{r−s}. **The predicted per-level ratio in the window is ρ₀**: 5/9 = 0.556 at θ = ½ and 0.531 at θ = 0.6. Observed: 0.53–0.55 and 0.52 (VERIFIED table above). The mechanism matches.
+
+*Step 4 (INFERENCE). Beyond r = 2s.* The Δ digit becomes ζ-dependent and generic. Each level costs one digit condition, observed at ⅓ per level.
+
+*Step 5 (PROVED given Steps 1–3 for all pairs). Lemma D′ follows from a shell bound E_shell f_r ≤ C λ₁^s ρ₀^{r−s}.*
+- By Markov inside each shell, Haar(NC_r) ≤ Σ_s 3^{−s} min(1, Cλ₁^sρ₀^{r−s}/(1−A₂)).
+- The summand is ≤ (λ₁/(3ρ₀))^s ρ₀^r. Since λ₁/(3ρ₀) ≤ 1.032/1.667 < 1 for θ ≥ ½, the sum is O(ρ₀^r + 3^{−r/2}) → 0.
+- So the crude λ₁ > 1 does not matter.
+
+*Where it fails: the named gap (W_D).*
+- Step 2 needs v(M₂) = 0. But M₂ ≡ −ε₀ d(a+b) (mod 3), and every pair charged at depth 2 has 3 ∣ d, so **v(M₂) ≥ 1 for all of them**.
+- For μ := v(M₂) ≥ 1, ζ is pinned only mod 3^{r−s−μ}. Gaining back the 3^μ needs μ further digit conditions, each ≤ κ. The crude product is (3κ)^μ = λ₁^μ, which is > 1 at θ = ½, so it does not close.
+- What is needed: the M₂ digit conditions are not independent of the M₁ and M₀ conditions already paid for, since they share the same D-walk. **Missing lemma: weight{pairs : v(M₂) ≥ μ, Step 1 and window conditions} ≤ C c^μ (weight without the M₂ condition), with 3c < 1/ρ₀** (or any bound that sums).
+- Numerically the full decay is clean (×0.53 per level), so the gap looks like bookkeeping. It is still open. Next: tabulate the distribution of v(M₂) on charged pairs.
+
 **Mechanism for D (INFERENCE, partly DRAFT).**
 - *Nesting.* If an (r+1)-pair is charged on a child coset B′ ⊂ B, then its r-truncation is charged on B.
 - *Two conditions per level.* The new letters x, y, appended after partial sums T and S, enter only at digit r. They must satisfy:

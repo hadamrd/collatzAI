@@ -2325,3 +2325,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - At θ = ½ and 0.6, the mean f_r in shell s falls geometrically after the shell: about ×½ for about s levels, then about ×⅓ per level. The degenerate value D_s decreases slowly in s.
   - Empirical shell law (INFERENCE): f_r ≈ D_s 2^{−(r−s−1)}, then 3^{−(r−2s−1)}. As a bound it would give Lemma D′, with closing depth ≈ s + C(θ).
   - Missing: a proof, and control of the cosets above the mean.
+- 2026-12-20, night tick 1, N2: shell-lemma attempt (DRAFT).
+  - The expansion Δ = Σ(−z)^k M_k/k! in shell s gives several pieces: charged ⇒ ε agrees on s digits (PROVED); a ζ-similarity when M₂ is a unit; and a window decay rate ρ₀ = π²+(1−π)². ρ₀ matches the observed 0.53–0.55 (½) and 0.52 (0.6).
+  - The shell bound gives Lemma D′ via Markov inside each shell (PROVED, robust to λ₁ > 1).
+  - Gap W_D: every depth-2-charged pair has v(M₂) ≥ 1 (3 ∣ d). We need weight{v(M₂) ≥ μ} to decay faster than 3^{−μ}ρ₀^{−1}; the crude (3κ)^μ does not close.
