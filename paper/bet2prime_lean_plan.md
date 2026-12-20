@@ -2,6 +2,12 @@
 
 Status (2026-12-19, orders (9) item 5): **A2–A5 are LEAN** in `experiments/lean/BetT1.lean`.
 
+Status (2026-12-20, orders (13) item 1: Theorem A is Workstream 0's top item): **A0 + A1 are LEAN** in `BetDefs.lean`.
+- Theorems: `syrg` (Tao's law with multiplier g), `syrg_two` (= E-chain `syr` at g = 2), `branch_sum_g`, `Q_expansion_g` (Q_{n+1}(g) = 3ΣP²·Q_n(g) + X_n(g)), `Xg_nonneg`, `syrg_mass`.
+- Standard axioms; leanchecker passed; peak 3.4 GB.
+- Audit: e240 Fractions, law = direct word sum for g ∈ {2, 5, 8, 11, 4, 7} and n ≤ 3 (BAD = 0); X ≥ 0. Wrong variants fail: g = 3 loses mass; a wrong validity filter changes the law. Lean non-vacuity: g = 3 with P 0 = 0 gives a zero level-1 law.
+- Next: A0′, the word-sum form syrg g n x = Σ_w P(w)·[Y_w(g) ≡ x] (port of ETao.syr_eq_lawK). Then X_n as a pair sum, then the g-average.
+
 Status (2026-12-20, night N3/N4): **A4 sharpened to = 1 (k ≥ 1), LEAN** in `BetT1Count.lean` (`T1_card_eq_one`). **Torsion lemma core LEAN** in `BetTorsion.lean` (`torsion_collide`: near −1, collision mod 3^n ⟺ parities agree below n).
 - Theorems: `pow_sub_pow_eq`, `Sg_mod3`, `D_sub_D`, `Uq_mod3`, `T1_factor`, `T1_root_unique`, `T1_card_le_one`, `Z_parity`.
 - Standard axioms only; leanchecker replay passed; peak 3.5 GB.

@@ -2377,3 +2377,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Measured average-loss decay: 0.40–0.47 (e239), faster than 0.556 and near the two-phase √(ρ₀/3) = 0.43.
   - Per 2d: stopped, wall recorded (outline §5c). θ* = 0.503973 stays the theorem. CONJ M and the worst-coset route dropped.
   - Item 4 was already delivered (Track Δ table: orders (12), 52b7383; Track R: trackR_rigidity.md).
+- 2026-12-20, orders (13) item 1 (Theorem A in Lean, top item): **A0 + A1 LEAN** (`BetDefs.lean`).
+  - syrg with multiplier g, syrg_two (faithful to the E-chain), branch_sum_g, Q_expansion_g, Xg_nonneg, syrg_mass.
+  - Audit e240: BAD = 0; wrong variants fail.

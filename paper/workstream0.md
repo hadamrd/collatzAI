@@ -3,6 +3,16 @@
 Rules: QUEUE.md "Standard of truth". Labels: **LEAN** (counts: standard axioms, no sorry, leanchecker replay, statement audit), **DRAFT** (paper), **CONJ**.
 Replay tool: `experiments/lean_replay.ps1 lean\File.lean thm1,thm2` (compile → axioms → forbidden-token scan → leanchecker).
 
+## TOP ITEM (director's orders (13), 2026-12-20): bank Theorem A in Lean
+
+- First the finite-level averaged form; the a.e. step goes in a separate file. Plan: `paper/bet2prime_lean_plan.md` (A0–A11).
+- README to be updated when it lands.
+- Progress:
+  - A0 + A1 LEAN (`BetDefs.lean`, 2026-12-20);
+  - T1 pieces LEAN (`BetT1.lean`, `BetT1Count.lean`);
+  - torsion core LEAN (`BetTorsion.lean`).
+- Next: A0′ word-sum form, then the pair-sum form of X_n, then A6 (T2, paper first), A7, A8 and A9.
+
 ## Status of earlier Lean files
 
 The files written before 2026-12-19 have NOT had leanchecker replay or a statement audit: Doubling, ShiftHarnack, ThinParent, Carry, PairRec, etc. Under the new standard they are **pre-LEAN** until audited. They are re-audited only when a bet uses them.
