@@ -14,8 +14,8 @@ Rules:
 Tasks, in order (mark [x] when done):
 - [x] N1. (done 2026-12-20, outline §5b "Per-shell decay") Per-shell decay table. When `experiments/data/e224_dump_r7_0.5_0.6.json` exists, run `e229_shell_decay.py` for θ index 0 and 1. Record the result in bet2prime_outline.md §5b, including a fit of f_r(B) ≈ c·Λ^s·λ^{r−s} for cosets in shell s. Is λ < 1 uniform in s?
 - [x] N2. (attempted 2026-12-20 tick 1: outline §5b "Shell lemma attempt"; Steps 1–3, 5 DRAFT/PROVED; gap W_D = v(M₂) ≥ 1 pairs) Shell lemma on paper (DRAFT, in §5b). For g in shell s, expand the collision function Δ = M₀ + 3^s ζ M₁ + O(3^{2s}), with M₀ the degenerate system at −1. Try to bound the charged weight at depth r > s through the degenerate system (torsion lemma) times a decay in r − s. Record honestly where it fails.
-- [ ] N3. Lean, torsion lemma core (it has a proof). If h ≡ −1 mod 3^n, then Yh E n h ≡ Σ 3^i(−1)^{E i} mod 3^n, and ε ↦ Σ_{i<n} 3^i ε_i is injective mod 3^n on {±1}^n. New file BetTorsion.lean, then the audit: Python Fractions, a wrong variant, a fresh-agent statement audit.
-- [ ] N4. Lean, T1 exact count = 1 (audit narrowing (a)): injective ⇒ bijective on the 3^{k−1} classes, so the root exists.
+- [x] N3. (done 2026-12-20, BetTorsion.lean LEAN, e232) Lean, torsion lemma core (it has a proof). If h ≡ −1 mod 3^n, then Yh E n h ≡ Σ 3^i(−1)^{E i} mod 3^n, and ε ↦ Σ_{i<n} 3^i ε_i is injective mod 3^n on {±1}^n. New file BetTorsion.lean, then the audit: Python Fractions, a wrong variant, a fresh-agent statement audit.
+- [x] N4. (done 2026-12-20, BetT1Count.lean LEAN, e233) Lean, T1 exact count = 1 (audit narrowing (a)): injective ⇒ bijective on the 3^{k−1} classes, so the root exists.
 - [x] N5. (done 2026-12-20 01:xx, in LOG.md) Track Δ close-out. When the agent's follow-up (crossing table and the 15 curves) arrives, record it and close Track Δ.
 - [ ] N6. Morning summary: 10 lines in LOG.md, and a final message.
 

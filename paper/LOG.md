@@ -2329,3 +2329,13 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The expansion Δ = Σ(−z)^k M_k/k! in shell s gives several pieces: charged ⇒ ε agrees on s digits (PROVED); a ζ-similarity when M₂ is a unit; and a window decay rate ρ₀ = π²+(1−π)². ρ₀ matches the observed 0.53–0.55 (½) and 0.52 (0.6).
   - The shell bound gives Lemma D′ via Markov inside each shell (PROVED, robust to λ₁ > 1).
   - Gap W_D: every depth-2-charged pair has v(M₂) ≥ 1 (3 ∣ d). We need weight{v(M₂) ≥ μ} to decay faster than 3^{−μ}ρ₀^{−1}; the crude (3κ)^μ does not close.
+- 2026-12-20, night loop N3: **torsion lemma core, LEAN** (`experiments/lean/BetTorsion.lean`).
+  - `torsion_collide`: if 3^n ∣ h+1 then 3^n ∣ Dh E F n h ⟺ ∀ i<n, E i ≡ F i (mod 2). Pieces: `Yh_torsion` (Y ≡ Σ3^i(−1)^{E i}) and `signed_inj` (balanced ternary injective mod 3^n).
+  - Standard axioms; leanchecker passed; builds at peak 3.5 GB under caps.
+  - Prior-art grep (El Jaouhari repo, Pratiher): none.
+  - Audit: e232, 4000 random cases BAD=0; wrong variant (only 3^{n−1} ∣ h+1) violated 1258×; Lean instances in BetTorsionAudit.lean, including the failing variant h=2, E=(1,0), F=(3,0), Dh=−6.
+  - Fresh-agent audit: faithful. Narrowings: integer h (harmless, only residues matter); hypothesis on h=g⁻¹ (v₃(h+1)=v₃(g+1), one line). Not formalized: the step from parity agreement to Q_n=(3ρ₀)^n (bijection by increments plus independence; elementary).
+- 2026-12-20, night loop N4: **T1 exact count = 1, LEAN** (`experiments/lean/BetT1Count.lean`), closing audit narrowing (a) of BetT1.
+  - `T1_card_eq_one`: for k ≥ 1, equal first-letter parity, 3 ∤ E0−F0 ⇒ exactly one 0≤x<3^k, x≡2 (3), with 3^k ∣ D(x). Proof: x ↦ D(x) mod 3^k is injective from the 3^{k−1} classes ≡2 into the classes ≡0, hence bijective.
+  - Standard axioms; leanchecker passed.
+  - Audit: e233, 2000 cases BAD=0. W1 (3 ∣ E0−F0) fails 200/200, W2 (parity differs) fails 200/200, W3 (k=0) fails.
