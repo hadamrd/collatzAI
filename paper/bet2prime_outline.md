@@ -814,3 +814,14 @@ where E_B is the average over depth cosets of any fixed shell (or of the whole h
   Each tied level costs A₂ in letters and requires one more digit of E and of E′ to vanish. A new coset digit randomizes the E′ digit (⅓) when
   v(E″) = 1 (Lemma G for the excursion); higher classes are delayed (G_j). So tied stretches should decay like (A₂/3) per level after a delay
   depending on the excursion's class, and Lemma T reduces again to summability of excursions by class.
+- **θ-dependence of the certified N₂-avoiding window bound (all g ≡ 2 mod 3; letters ≤ 16 + proved tail; float):**
+
+  | θ | k = 1 | k = 2 (per level) | k = 3 (per level) |
+  |---|---|---|---|
+  | 0.5 | 1.0160 | 0.9401 | 0.9024 (shell 1) |
+  | 0.501 | 1.0135 | 0.9377 | 0.9090 |
+  | 0.51 | 0.9911 | 0.9162 | (timeout) |
+  | 0.6 | 0.7883 | 0.7311 | (timeout) |
+
+  Monotone in θ on these points. Lemma R needs only κ < 1, so the k = 2 bound suffices at every tested θ. A proof for all θ > ½ still
+  needs either monotonicity of the bound in θ (the weights p_x are monotone per letter only in the tail; to be argued) or a certificate on a grid plus a Lipschitz bound.
