@@ -726,3 +726,25 @@ cosets satisfies 3^r·max f_r = 0.12, 0.22, 0.35, 0.42, 0.46 (growth slowing). T
   (the g₃ excursions). At a generic g a fixed excursion vanishes mod 3^r only on cosets of relative measure → 0. So Lemma D in the
   bulk shell is equivalent in spirit to: **the shell-averaged weight of tied returns at depth r is o(A₂^{−r}) relative to its −1 value**.
   This is the next lemma to attack, and it is a transversality statement about excursion sums as functions of g.
+
+**5d update 2: tied vs untied (e256).** Split of f_r by whether the walks have re-merged (total letter sums equal) at the deepest letter.
+θ = ½, letters ≤ 16, f agrees with the e224 dump to truncation (≤ 0.4%).
+
+| shell | r = 3 | 4 | 5 |
+|---|---|---|---|
+| s = 1 merged share | 0.096 | 0.007 | 0.010 |
+| s = 2 | 0.055* | 0.141 | 0.060 |
+| s = 3 | | 0.085* | 0.172 |
+(* = the capped top shell, containing −1.)
+
+- **In the bulk shell the tied family is negligible (≈ 1%)**; the charged weight there is carried by untied pairs (walk difference D ≠ 0).
+  Near −1 the tied family carries 6–17%, consistent with the −1 renewal (5b).
+- **Tied part, per excursion (PROVED, elementary).** A tied pair at depth r with excursion length K has Δ(z) = E(z) exactly, where
+  E(z) = Σ_{k<K} 3^k(g^{−A_k} − g^{−B_k}) is a finite exponential sum in z that is **not identically 0** (the exponent sets differ at
+  k = 0 since a ≠ b, and coefficients of equal exponents can only cancel at equal indices). Hence for each fixed excursion,
+  μ_shell{z : v(E(z)) ≥ r} → μ{E = 0} = 0 as r → ∞ (a nonzero analytic function on 3Z₃ has finitely many zeros, Strassmann).
+  So each fixed excursion's contribution 3^K w A₂^{r−K} μ{v(E) ≥ r, v(E′) ≥ r} tends to 0. Missing: summability over excursions and
+  the multi-excursion (tie/untie/retie) structure.
+- **Untied part (open, the bulk of the problem).** For D ≠ 0 the level contribution g^{−A}(1 − g^{−D}) injects a nonzero term into the
+  digits (a unit if D is odd; valuation 1 + v(D) if D is even), so survival needs carries to cancel it level after level. Next: measure the
+  untied survival split by v(D) (D ≡ 0 mod 3^k behaves like "tied for k levels"), aiming at a delay-class bound of Lemma G type for D.
