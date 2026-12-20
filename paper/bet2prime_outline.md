@@ -713,3 +713,16 @@ So Lemma D (per shell) ⟸ **Gap W_D′:** Σ_j ρ₀^{−2j} E f_{2j+2}^{(≥ j
 The random model (both words' (Y, D) uniform on 3^{2(r−1)} cells, a ≡ b mod 6 forced) predicts 9·w₆ = 0.095 and 0.220.
 So the bulk shell behaves like a random 2D image, up to a constant factor; Lemma D needs only o(1). The max over shell-1
 cosets satisfies 3^r·max f_r = 0.12, 0.22, 0.35, 0.42, 0.46 (growth slowing). The worst shell-1 coset for r ≤ 5 is the coset of g = 2.
+
+**5d update: delay classes and the worst-case window (e254, e255).**
+- e254 (brute-checked, 1.6e-11), θ = ½, shell 1, ratios r = 4→5 and 5→6: f⁽⁰⁾ 0.375, 0.319; f⁽¹⁾ 0.222, 0.326; f⁽≥²⁾ 0.137, 0.364.
+  All classes decay at ≈ ⅓ in the bulk shell. In shell 2 the class-1 ratio is 0.556 = ρ₀ at r = 6 (G_1 with the shell offset, tight).
+- e255: worst case over carry states, letters only. 3^k·max V_k = 1.032, 1.042 (k = 1, 2; letters ≤ 16) and 1.029, 1.038, 1.042
+  (k = 1..3; letters ≤ 8). The per-level factor tends to ≈ 1 at θ = ½, i.e. to the renewal rate of the tied state ((c̃, D) = (0,0):
+  carry 0, walks merged, identical tails with weight 3Σp² = A₂ per level). **So no history-uniform letter bound can give W_D′ near ½.**
+  This is consistent with the barrier lemma (5b: φ_r → ∞ on (½, θ₃)): any bound uniform over cosets must fail on (½, θ_c).
+- **Reformulation of what averaging must do (INFERENCE).** A pair reaches the tied state only after an excursion whose 3-adic sum
+  Σ_k 3^k(g^{−A_k} − g^{−B_k}) vanishes to the current precision. At g = −1 these sums are integer identities and vanish exactly
+  (the g₃ excursions). At a generic g a fixed excursion vanishes mod 3^r only on cosets of relative measure → 0. So Lemma D in the
+  bulk shell is equivalent in spirit to: **the shell-averaged weight of tied returns at depth r is o(A₂^{−r}) relative to its −1 value**.
+  This is the next lemma to attack, and it is a transversality statement about excursion sums as functions of g.
