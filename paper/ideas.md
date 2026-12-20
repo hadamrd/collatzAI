@@ -250,3 +250,19 @@ partition of Z₃^×:
   shadow of Tao's fine-scale mixing. (b) Locate the threshold for the MINIMUM (θ_min ≥ 1/2? or < 1/2?); if θ_min < 1/2
   strictly, Collatz is in the "thick" phase with margin, a robust (non-critical) version of MIN.
   (c) Literature: does the L² criticality appear in Tao 2019 or the Kontorovich–Lagarias / Wirsching work?
+
+## I25 (2026-12-20). After banking Theorem A: what Lean now holds, and the obvious next probes
+- **State.** All of the following are LEAN (`bet2prime_lean_plan.md`):
+  - Theorem A, finite averaged form, on the g ≡ 2 (mod 3) half;
+  - instances at θ = 3/5, 0.505 and 0.504;
+  - the untruncated letter law;
+  - the a.e. step in finite cylinder form.
+  The method threshold θ* = 0.503973 is now VERIFIED exactly to be the unique crossing of a strictly decreasing ρ(θ) (e250).
+- **Structural fact used (worth remembering).** The charged condition T3b reduces exactly to residues:
+  - a ≡ b (6), with a − b = 6t;
+  - u ≡ v (2), and u − v ≡ (−1)^u t (3).
+  So 9w₃ = 9ΣP²·Σ_{t≠0} θ^{6|t|}·Cinf(t mod 3) in closed form, with Cinf(1) = Cinf(2).
+- **Probes (none started).** Check ROADMAP/phase_diagram before claiming anything new.
+  1. g = 2 itself at θ ∈ (θ*, ½ + δ). Theorem A says nothing about g = 2. Compare the exact Q_n(2) with avg_g Q_n at θ = 0.504 and 0.55 (Bet 1′ / W_D territory).
+  2. A depth-3 refinement on the minus half (outline §5, DRAFT) would push θ* toward ½. The same residue reduction may give its charged weight in closed form, and then Lean certificates as here.
+  3. Interval form in Lean (one statement for every θ ≥ 0.505). This needs a polynomial sign certificate of degree about 30, for example via a Bernstein/Pólya substitution. Low value; parked.

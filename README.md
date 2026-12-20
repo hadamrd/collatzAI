@@ -139,6 +139,14 @@ which norm_num checks exactly. The consequences:
 This is proved at the single point θ = 0.505, within 0.0011 of the method's
 threshold θ* = 0.503973. At θ = ½ the same bound gives 1.0101 > 1, as it must.
 
+**θ = 63/125 = 0.504** (`BetA10c`). `thmA_of_num` turns any numerical
+certificate ρ ≤ 1 − 9/C into avg Q_n ≤ C, for the truncated law, the
+untruncated law and the finite a.e. form. The certificate at θ = 0.504 with
+C = 150000 is checked by norm_num. So Lean proves Theorem A (finite averaged
+form, g ≡ 2 mod 3 half) at θ = 0.504, which is 2.7·10⁻⁵ above θ*. At
+θ = 0.5039, below θ*, the bound is 1.000185 > 1 and no certificate exists
+(`experiments/e251_A10c_audit.py`).
+
 Facts about θ* itself are checked outside Lean
 (`experiments/e250_rho_symbolic.py`, exact Sturm sequences): the closed form
 ρ(θ) is strictly decreasing on (0,1), and it crosses 1 exactly once, at θ*.

@@ -2434,3 +2434,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-20: **outline §5 caveat 1 resolved** (VERIFIED, exact; `experiments/e250_rho_symbolic.py`). The closed form ρ₋(θ) = 3σ + 9σ(H₋ + H₊) is strictly decreasing on (0,1), and crosses 1 exactly once, at θ* = 0.503973.
   - Method: Sturm sequences in Fractions. The numerator, after removing (1−θ) factors, has degree 28. The derivative numerator has no root in (0,1).
   - W1 (no factor 9) gives a different root, 0.500422.
+- 2026-12-20, item 1: **Theorem A at θ = 63/125 = 0.504 LEAN** (`BetA10c`), 2.7·10⁻⁵ above θ*.
+  - Built on a generic certificate theorem `thmA_of_num`, which covers the truncated law, the untruncated law and the a.e. finite form.
+  - The certificate is checked by norm_num, with C = 150000.
+  - e251: BAD 0. W1 (θ = 0.5039) is impossible (ρ_b > 1); W2 fails.
+- 2026-12-20, ops note: builds of BetKinf, BetAE, BetA10b and BetA10bInf peaked at 3.85–3.92 GB, including the run_capped wrapper. That is under the 4 GB cap but over the Workstream 0 "split above 3.8 GB" rule.
+  - The cost is the topology/limits imports (InfiniteSum, SpecificLimits).
+  - Rule for future files: finite-level work must not import BetKinf. Import BetA10/BetThmAg instead (about 3.5 GB).

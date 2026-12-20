@@ -19,6 +19,17 @@ Status (2026-12-20, item 1 continued): **A0′ LEAN** in `BetWords.lean` (`syrg_
 - Wrong variants, tested pair by pair (the global weight is a↔b symmetric, so the −d/3 sign error leaves it unchanged): correct σ gives 0/520 mismatches in the T2 classification; W1 (−d/3) gives 230/520; W2 (drop (−1)^{u₁}) gives 117/520.
 - Lean plan for A6: a generic lemma "U ≡ 3·unit (mod 9) ⇒ any two roots agree mod 3^{k−1} ⇒ ≤ 3 roots", the analogue of `BetT1.root_unique_of_factor`; then the mod-9 expansion of S_A in h-coordinates.
 
+Status (2026-12-20): **θ = 63/125 = 0.504 LEAN** (`BetA10c`), 2.7·10⁻⁵ above θ\* = 0.503973.
+- `thmA_of_num` (generic): a certificate 3σ + 9σ(H₋ + H₊) ≤ 1 − 9/C with C ≥ 27 gives avgQ ≤ C for every K.
+- `thmA_of_num_inf` and `ae_of_num`: the same conclusion for the untruncated law and for the finite a.e. form.
+- `rho_num_504` (norm_num, C = 150000), giving `thmA_504`, `thmA_504_inf` and `ae_504`.
+- e251:
+  - ρ_b(0.504) = 0.99993214. The truncated ρ_K approaches it from below (0.99993208 at K = 24); BAD 0.
+  - W1 (θ = 0.5039): ρ_b = 1.000185 > 1, so no certificate exists for any C.
+  - W2 (C = 100000) fails, as it should.
+- Standard axioms; leanchecker passed (BetA10c).
+- Fresh-agent statement audit: **FAITHFUL**. The certificate is not vacuous: it fails for θ ≤ θ\* and holds exactly on (θ\*, 1). The smallest admissible C at 0.504 is about 132635. θ\* is this method's threshold, not a limit of Theorem A itself.
+
 Status (2026-12-20): **A10′ LEAN: Theorem A at θ = 101/200 = 0.505, within 0.0011 of θ\*** (`BetA10b`, `BetA10bInf`).
 - `T3b_imp`: T3b(a,u,b,v) ⇒ a ≡ b (6) and clsN(t mod 3, u mod 6, v mod 6), where a − b = 6t and the condition is u ≡ v (2), u − v ≡ (−1)^u t (3).
   - Proved by omega after case-splitting the parities.
