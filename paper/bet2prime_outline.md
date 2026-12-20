@@ -785,3 +785,11 @@ decreasing in k**. Unrestricted: 1.029, 1.038, 1.042 (the excess is entirely the
   letters ≤ 16)**, 0.901 (k = 3, letters ≤ 8, truncated). So windows of length ≥ 2 absorb the mod-6 layer below the needed 0.962.
 - Revised plan for bulk Lemma D: [paths avoiding N₂ contract uniformly, ≤ 0.940/level, window 2] + [N₂ = tied + deep near-tied:
   per-excursion transversality, plus summability] . The N₂ share is ≈ 1–1.4% of the weight in the bulk shell.
+- **Certified (float + proved tail, letters ≤ 16 exact, θ = ½):** with D ≡ 0 (mod 18) forbidden, worst case per level ≤ 1.0160 (k = 1),
+  ≤ 0.9401 (k = 2), **≤ 0.9024 (k = 3)**. The k = 2 value is identical with no shell restriction (all g ≡ 2 mod 3, including near −1).
+  So **every pair path that avoids N₂ = {D ≡ 0 mod 18} has letter-only growth ≤ C·0.9024^m over m levels, uniformly in g and in history**.
+  The −1 blow-up (barrier lemma) is carried entirely by paths that enter N₂.
+- **What is left for Lemma D:** the N₂ part (≈ 1–1.4% of bulk weight; essentially exact ties). Needed: averaged over g, each extra level
+  spent tied costs a factor < 1 (transversality of the excursion sum E and its derivative), and a renewal gluing N₂ visits with the uniform
+  contraction between visits. Then the statement to prove reads: E_shell f_r → 0 for every θ > ½.
+- Not yet: exact-rational version of the window certificate; the dependence on θ (only θ = ½ computed; θ > ½ expected smaller).
