@@ -2392,3 +2392,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-20, item 1 continued: **A8 part 1 LEAN** (`BetAvg.lean`: QH in h-coordinates, Yh_cons, col_diag, QH_succ). e242: BAD 0/120; wrong variant fails 28/33.
   - BetT2 fresh audit: FAITHFUL (0 failures; σ_Lean ≡ −σ_paper).
   - Next: BetCS (the T3 Cauchy–Schwarz bound), then BetAvg2 (fibres and type counts), then BetThmA.
+- 2026-12-20, item 1 continued: **A7 LEAN** (`BetCS.lean`).
+  - Theorems: `cs_affine` (affine Cauchy–Schwarz for collision counts mod 3^n; any real weights; α, β units), `col_T3_le`, and `T3_block_le` (2-block pair sum ≤ QH_n(h)/3^n on the minus half; the paper's 3^m⟨ν_w, ν_w′⟩ ≤ 9Q_{m−2}).
+  - Standard axioms; leanchecker passed.
+  - e243: T3 bound 150 cases, BAD 0; cs_affine 400 cases (signed weights), BAD 0.
+  - Wrong variants fail: factor 3 in place of 9, 34/150; α = 3, 29/400.
