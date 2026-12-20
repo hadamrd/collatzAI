@@ -669,3 +669,47 @@ The unlocalized averages grow, as L3 says they must.
 - the v(M₂) bookkeeping (gap W_D).
 
 **Wall recorded (orders 13, 2d).** Lemma D / D′ remains CONJ. **The theorem stays Theorem A, θ* = 0.503973.** Dropped, per item 3: the worst-coset route and CONJ M (the §5b material is kept as a record).
+
+## 5d. Lemma D reopened with a new mechanism: per-level jet randomization (2026-12-20, self-directed; e252, e253)
+
+Why reopen: Lemma D is the single step between Theorem A (θ* = 0.503973) and the sharp statement "for a.e. g ≡ 2 (mod 3),
+L² density ⟺ θ > ½". The 5c wall was about the degenerate-rate route; this is a different mechanism.
+
+**Notation.** Pair difference Δ(z) = Y_{aω}(z) − Y_{bω′}(z) on the minus half (g = −e^z), first letters a ≠ b, a ≡ b (2).
+Charged at depth r on B ⇔ Δ ≡ 0 and Δ′ ≡ 0 (mod 3^r) on B (the e224 signature (Y, D); D ≡ unit·Δ′ given the first condition).
+Nesting (PROVED, one line): an r-pair charged on B has its (r−1)-prefix pair charged on the parent coset B′.
+W_D fact: v(Δ″) ≥ 1 for every charged pair. Class j of a pair: v(Δ″(z₀)) = 1 + j. Y″_w = Σ 3^i A_i² g^{−A_i}.
+
+**Lemma G (DRAFT proof; VERIFIED e253).** Let r ≥ 4, B′ a depth-(r−1) coset, B_d (d = 0,1,2) its children. Then
+  (1/3) Σ_d f_r^{(0)}(B_d) ≤ ρ₀ · f_{r−1}^{(0)}(B′),  ρ₀ = (1+θ²)/(1+θ)²   (5/9 at θ = ½),
+where f^{(0)} is f restricted to class-0 ("good") pairs.
+- *Proof sketch.* Children differ by a shift t = 3^{r−2}d·(unit) of z₀. Two new digit conditions appear (digit r−1 of Δ and of Δ′).
+  (i) Δ digit r−1: the shift contributes tΔ′ + O(t²Δ″), of valuation ≥ r, so it does not depend on d. The new deepest letters
+  contribute (−1)^{A+x} − (−1)^{B+y} plus a carry fixed by the parent: pass probability ≤ max(ρ₀, π(1−π)) = ρ₀, π = 1/(1+θ).
+  (ii) Δ′ digit r−1: the shift contributes tΔ″ = d·(unit)·3^{r−1} (class 0), plus O(t²Δ‴) of valuation ≥ r. So for every new
+  letter pair exactly one d passes. Class is inherited (Δ″ mod 9 depends on two letters and z mod 9).
+  Bookkeeping: mean_d f_r = 3^{r−1} Σ_{parent pairs} pp′ Σ_{x,y} p_x p_y Σ_d 1{pass} ≤ ρ₀ f_{r−1}. ∎
+- *VERIFIED* (e253, letters ≤ 30, r ≤ 6, θ = ½): 39 parents, 0 violations, max ratio = 0.5556 = ρ₀ (tight, attained).
+  W1 (⅓ in place of ρ₀) violated 20 times.
+- Consequence: the good part decays at ≤ ρ₀ per level **on every coset**, not only on average. It is exactly the window rate
+  of 5b Step 3, now explained for every r, not only r ≤ 2s.
+
+**Lemma G_j (DRAFT, global form).** For class j and m ≥ 2j + 2 (+ shell offset s), E_shell f_{m+1}^{(j)} ≤ ρ₀ E_shell f_m^{(j)}.
+- The coset digit z_{m−1−j} enters digit m of Δ′ with a unit coefficient (Δ″/3^{1+j}), does not enter any earlier condition
+  (its contributions land at digits ≥ m), and does not change the class once m − 1 − j > j. So averaged over the shell it passes
+  exactly ⅓ of the time, independently of the letters. Per-parent contraction fails for j ≥ 1 (the randomizing digit is already
+  fixed in the parent), which is why only the shell average contracts. e253: max per-parent bad ratio 0.937 (θ = ½, r ≤ 6).
+
+**Reduction (PROVED given G_j).** E f_r ≤ Σ_{j ≤ (r−2)/2} ρ₀^{r−2j−2} E f_{2j+2}^{(j)} + Σ_{j > (r−2)/2} E f_r^{(j)}.
+So Lemma D (per shell) ⟸ **Gap W_D′:** Σ_j ρ₀^{−2j} E f_{2j+2}^{(≥ j)} < ∞ (then dominated convergence gives E f_r → 0).
+- Crude bounds do not close W_D′. During the first j levels the three conditions (Δ, Δ′, Δ″ digits) on one letter pair have
+  max-target probability ≈ Σp² (they are all met by x = y with zero targets), so the per-level factor is 3Σp² = A₂ (= 1 at ½),
+  and λ₁ = 1.032 after; against ρ₀^{−2} = 3.24 this fails for every θ near ½ (A₂λ₁/ρ₀² ≈ 3.3 at 0.501).
+- What the data say (e252): the class ≥ 1 share in shell 1 falls 0.30 → 0.21 → 0.12 → 0.13 (r = 3..6) and its mean decays at
+  0.25, 0.20, 0.33 per level. So the obstruction is in the bound, not in the weights.
+
+**CONJ S1 (VERIFIED r ≤ 7, θ = ½, 0.6; e224 dump).** E_{shell 1} f_r ≍ c(θ) 3^{−r}:
+3^r·E f_r = 0.109, 0.119, 0.121, 0.116, 0.113 (θ = ½, r = 3..7) and 0.353, 0.363, 0.347, 0.346, 0.346 (θ = 0.6).
+The random model (both words' (Y, D) uniform on 3^{2(r−1)} cells, a ≡ b mod 6 forced) predicts 9·w₆ = 0.095 and 0.220.
+So the bulk shell behaves like a random 2D image, up to a constant factor; Lemma D needs only o(1). The max over shell-1
+cosets satisfies 3^r·max f_r = 0.12, 0.22, 0.35, 0.42, 0.46 (growth slowing). The worst shell-1 coset for r ≤ 5 is the coset of g = 2.
