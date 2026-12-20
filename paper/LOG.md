@@ -2409,3 +2409,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Standard axioms; leanchecker passed.
   - e245: BAD 0/30; plus-half wrong variant differs 21/30.
   - README updated. Remaining: K → ∞, A10, and the a.e. step (parked).
+- 2026-12-20, item 1: **A10 LEAN** (`BetA10.lean`). `thmA_three_fifths`: at θ = 3/5, avg_g Q_n(g) ≤ 310 for every truncation K and every n ≥ 1. This is unconditional; the ρ < 1 hypothesis of thmA_g is discharged.
+  - The proof bounds ρ crudely: ΣP² ≤ 1/4, and charged pairs need a ≡ b (mod 6), so 9w₃ ≤ 18r·ΣP². This gives ρ ≤ 0.9702; the true value is about 0.778.
+  - Standard axioms; leanchecker passed.
+  - e246: BAD 0 for K = 1..15. W1 (mod 12) is violated 8/15. W2: the crude bound fails at θ = 0.5, 0.55 and 0.8, and works exactly on [0.567, 0.764].
+  - At θ = 3/5, gap (b) (K → ∞) is now only a monotone limit; not yet in Lean.

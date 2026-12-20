@@ -69,13 +69,25 @@ For geometric letters P(a) = (1−θ)θ^(a−1), the Lean definition of w₃ giv
 9w₃ = 0.010084 at θ = ½, and ρ < 1 exactly when θ > 0.503973. That numerical
 evaluation is done in Python (`experiments/e244_thmA_audit.py`), not in Lean.
 
+**A concrete instance, with no hypotheses** (`BetA10.thmA_three_fifths`).
+Take θ = 3/5 and truncate the letters at any K. Then x_n ≤ 310 for every
+n ≥ 1. The bound 310 does not depend on K. The proof bounds ρ crudely:
+- ΣP² ≤ (1−θ)/(1+θ) = 1/4;
+- a charged pair needs a ≡ b (mod 6), so 9w₃ ≤ 18r·ΣP², with r = θ⁶/(1−θ⁶);
+- so ρ ≤ 0.9703, against the true value of about 0.778.
+
+This crude bound only works for θ in about [0.567, 0.764]
+(`experiments/e246_A10_audit.py`). It does not reach θ* = 0.503973.
+
 The proof works in coordinates h = g⁻¹. `BetBridge` proves that the
 collision energy of the g-law equals the h-pair sum (`Qgm_eq_QH`), and that
 the two averages agree (`sum_Qgm_eq`).
 
 Not yet in Lean:
-- the limit to infinitely many letters;
-- the evaluation of ρ at a concrete θ;
+- the limit to infinitely many letters. At θ = 3/5 this is only a monotone
+  limit: all terms are ≥ 0 and the bound does not depend on K. It is still not
+  written in Lean;
+- ρ < 1 for θ between θ* and 0.567;
 - the "almost every g" measure-theoretic step.
 
 ## What is *not* in Lean (the "syr ↔ Tao" gap)

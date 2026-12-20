@@ -19,6 +19,23 @@ Status (2026-12-20, item 1 continued): **A0′ LEAN** in `BetWords.lean` (`syrg_
 - Wrong variants, tested pair by pair (the global weight is a↔b symmetric, so the −d/3 sign error leaves it unchanged): correct σ gives 0/520 mismatches in the T2 classification; W1 (−d/3) gives 230/520; W2 (drop (−1)^{u₁}) gives 117/520.
 - Lean plan for A6: a generic lemma "U ≡ 3·unit (mod 9) ⇒ any two roots agree mod 3^{k−1} ⇒ ≤ 3 roots", the analogue of `BetT1.root_unique_of_factor`; then the mod-9 expansion of S_A in h-coordinates.
 
+Status (2026-12-20): **A10 LEAN: an unconditional instance at θ = 3/5** (`BetA10`).
+- `BetA10.thmA_three_fifths (K n) (hn : 1 ≤ n) : avgQ (Pgeo (3/5)) K n ≤ 310`.
+  Here `Pgeo θ a = (1−θ)θ^(a−1)` for a ≥ 1 and `Pgeo θ 0 = 0`. The bound holds for every truncation K, and 310 does not depend on K.
+- Chain of lemmas:
+  - `mass_le` (ΣP ≤ 1);
+  - `S2_le` (ΣP² ≤ (1−θ)/(1+θ));
+  - `w3_le_pairs` (T3b forces 2 ∣ a−b and 3 ∣ a−b, so w₃ ≤ Σ_{a≠b, a≡b (6)} P_aP_b);
+  - `pairs_le` (≤ 2r·ΣP², r = θ⁶/(1−θ⁶), via the geometric tail along a + 6ℕ);
+  - `QH_le`/`S_le` (x₁ ≤ 9, x₂ ≤ 27).
+  At θ = 3/5 this gives ρ ≤ (1/4)(3 + 18·729/14896) = 0.9702 < 1, hence 9/(1−ρ) ≤ 302.3.
+- Standard axioms; leanchecker passed. Peak memory 3.65 GB.
+- e246, exact Fractions, K = 1..15: BAD 0. At K = 15 the true ρ is 0.778. avgQ caps hold for K ≤ 4, n ≤ 3.
+  - W1 (pairs mod 12 in place of mod 6) is violated 8/15.
+  - W2: the crude bound fails at θ = 0.55, 0.8 and 0.5, as it should. It is < 1 exactly for θ ∈ [0.567, 0.764].
+- **Honest scope.** The crude pair bound loses the true w₃ by a factor of about 8. It cannot reach θ ∈ (0.504, 0.567).
+- **Gap (b) at θ = 3/5.** It now reduces to a monotone limit: μ_n grows with K pointwise, all terms are ≥ 0, and the bound does not depend on K. This step is not yet in Lean.
+
 Status (2026-12-20): **gap (a) closed: Theorem A (finite averaged form) LEAN for the g-law** (`BetBridge`, `BetThmAg`).
 - `BetBridge.sq_sum_law`: Σ_x(law)² = pair sum.
 - `BetBridge.Qgm_eq_QH`: Qgm g = QH h whenever h·g ≡ 1 (mod 3^n).
