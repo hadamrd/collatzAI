@@ -212,14 +212,14 @@ From DQ: **(Ψ(z) − Ψ(z′))/(z − z′) ≡ d − 3(u₁ε^{u₁} − v₁�
 
 ## 5b. Depth r: Theorem A_r per coset, and the sharp theorem reduced to one decay lemma (orders (8) 1c, 2026-12-19)
 
-**Status.** Theorem A_r: PROVED (paper, DRAFT level: the DQ_r sketch below needs a written proof); its key classification is VERIFIED by brute force. Reduction: PROVED, given A_r. Lemma D: **CONJ**, with VERIFIED numerics. The gap 0.50397 → ½ is **not** closed. What remains is exactly one lemma.
+**Status.** Theorem A_r: PROVED (paper; full proof written 2026-12-20 below, fresh-agent referee check: correct with minor fixes, applied); its key classification is VERIFIED by brute force. Reduction: PROVED, given A_r. Lemma D: **CONJ**, with VERIFIED numerics. The gap 0.50397 → ½ is **not** closed. What remains is exactly one lemma.
 
 **Setup.**
 - Fix r ≥ 2. A depth-r coset is B = {g ≡ g₀ mod 3^{r−1}} inside the minus half. There are 3^{r−2} of them; for r = 2, B is the whole half. Put z₀ = log(−g₀).
 - For an r-block w = (a, u₁, …, u_{r−1}), let ℓ_w(z) = −az + log W_u(z), where W_u = 1 + 3Y_u is built from the r−1 letters.
 - The signature of w on B is σ_B(w) = (a mod 2, ℓ_w(z₀) mod 3^r, q_w mod 3^r). Here q_w = (ℓ_w(z₁) − ℓ_w(z₀))/3^{r−1} and z₁ = z₀ + log(1+3^{r−1}); this differs from the true difference quotient by a fixed unit.
 
-**Lemma DQ_r** (DRAFT sketch). Take full words extending r-blocks w, w′, and z, z′ ∈ B. Then:
+**Lemma DQ_r** (sketch; full proof below). Take full words extending r-blocks w, w′, and z, z′ ∈ B. Then:
 - (Ψ(z) − Ψ(z′))/(z − z′) ≡ unit·(q_w − q_{w′}) (mod 3^r);
 - Ψ(z) ≡ ℓ_w(z) − ℓ_{w′}(z) (mod 3^r).
 
@@ -247,9 +247,9 @@ VERIFIED (`experiments/e223_depthr_classify_check.py`):
 1. If v(y) ≥ r−1 and r ≥ 2, then (e^y − 1)/y ∈ 1 + 3^{r−1}Z₃.
    - The k = 1 term y/2 has valuation ≥ r−1.
    - For k ≥ 2, the term y^k/(k+1)! has valuation ≥ k(r−1) − k/2 ≥ 2r−3 ≥ r−1, using v₃((k+1)!) ≤ k/2.
-2. Hence W(z) − W(z′) = −3h·Σ_i 3^i(−1)^{S_i} S_i e^{−S_i z′}·(1 + O(3^{r−1})).
+2. Hence W(z) − W(z′) = −3h·(Σ_i 3^i(−1)^{S_i} S_i e^{−S_i z′} + O(3^{r−1})), the error being per term.
 3. Put t = (W(z) − W(z′))/W(z′). Then v(t) ≥ r and log(1+t) = t(1 + O(3^r)).
-4. Because of the leading factor 3, the bracket is needed only mod 3^{r−1}. There, e^{−Sz′} ≡ e^{−Sz₀} and W(z′) ≡ W(z₀) (mod 3^r), and only the indices i < r−1 matter.
+4. Because of the leading factor 3, the bracket is needed only mod 3^{r−1}. There, e^{−Sz′} ≡ e^{−Sz₀} (mod 3^{r−1}) and W(z′) ≡ W(z₀) (mod 3^r), and only the indices i < r−1 matter.
 5. So (log W_ω(z) − log W_ω(z′))/h ≡ q_ω := −3Σ_{i<r−1} 3^i(−1)^{S_i}S_i e^{−S_i z₀}/W_ω(z₀) (mod 3^r), and
    **(Ψ(z) − Ψ(z′))/h ≡ q := (b−a) + q_ω − q_{ω′} (mod 3^r)**,
    where q depends only on the two r-blocks and on B. ∎(DQ_r)
@@ -258,7 +258,7 @@ VERIFIED (`experiments/e223_depthr_classify_check.py`):
 - (i) k = v(q) < r. Then |Ψ(z) − Ψ(z′)| = 3^{−k}|z − z′| on B, for every extension of the blocks. The preimage of 3^mZ₃ lies in a ball of radius 3^{−(m−k)}, so its relative Haar measure in B is ≤ 3^{r−1+k−m}. Hence 3^m·P_B(collision) ≤ 3^{r−1+k} ≤ 3^{2r−2}.
 - (ii) v(q) ≥ r and v(ψ₀) < r. Then Ψ(z) = ψ₀ + hQ with v(hQ) ≥ 2r−1, so v(Ψ) = v(ψ₀) < r on all of B: no collision at any level ≥ r.
 - (iii) v(q) ≥ r and v(ψ₀) ≥ r: the pair is **charged**, a property of (blocks, B) only.
-  - Use Y_{wτ} = Y_w + 3^r g^{−S(w)}Y_τ, where S(w) is the letter sum of w. So Y_{wτ} mod 3^m is a bijective image of Y_τ mod 3^{m−r}.
+  - Use Y_{wτ} = Y_w + 3^r g^{−S(w)}Y_τ, where S(w) is the letter sum of w. Here Y_w := Σ_{i<r} 3^i g^{−S_i} for the finite block. So Y_{wτ} mod 3^m is an injective image of Y_τ mod 3^{m−r}.
   - By Cauchy–Schwarz, 3^m P(Y_{wτ} ≡ Y_{w′τ′}) ≤ 3^m Σ_c ν_{m−r}(c)² = 3^r Q_{m−r}(g), pointwise in g.
 
 *(D) Theorem A_r.*
@@ -266,9 +266,9 @@ VERIFIED (`experiments/e223_depthr_classify_check.py`):
 - Summing (i)–(iii) over block pairs gives E_B R_m ≤ f_r(B)·E_B Q_{m−r} + c_B, with c_B ≤ 3^{2r−2}.
 - If A₂ + f_r(B) < 1, then M_m := max_{j≤m} E_B Q_j satisfies M_m ≤ max(M_{m−1}, (A₂+f)M_{m−1} + c_B), so M is bounded.
 - Q_m is nondecreasing in m (Cauchy–Schwarz over children), so by monotone convergence E_B sup_m Q_m < ∞, and a.e. g ∈ B has sup_m Q_m < ∞, i.e. an L² density. ∎
-- *Link to e224.* ψ₀ ≡ 0 (mod 3^r) ⟺ Y_w(g₀) ≡ Y_{w′}(g₀). With h = log(1+3^{r−1}) (v = r−1), q ≡ 0 ⟺ Ψ(z₁) ≡ Ψ(z₀) (mod 3^{2r−1}) ⟺ D_w ≡ D_{w′} (mod 3^r), given the first condition. So e224's signature criterion is exactly "charged".
+- *Link to e224.* ψ₀ ≡ 0 (mod 3^r) ⟺ Y_w(g₀) ≡ Y_{w′}(g₀) (mod 3^r). With h = log(1+3^{r−1}) (v = r−1), q ≡ 0 ⟺ Ψ(z₁) ≡ Ψ(z₀) (mod 3^{2r−1}) ⟺ D_w ≡ D_{w′} (mod 3^r), given the first condition. So e224's signature criterion is exactly "charged".
 
-**Status update (2026-12-20):** Theorem A_r is **PROVED (paper, full proof above)**. The DRAFT label on DQ_r is lifted. Pending: a fresh-agent audit; Lean is not planned yet.
+**Status update (2026-12-20):** Theorem A_r is **PROVED (paper, full proof above)**. The DRAFT label on DQ_r is lifted. Fresh-agent referee: correct, minor fixes applied (an independent exact 3-adic check found 0 failures in 1500 pairs, r = 2..4). No Lean yet.
 
 **Theorem A_r.** Let w_r(B) be the weight of charged pairs, and f_r(B) := 3^r w_r(B). For m ≥ r,
 
@@ -462,13 +462,15 @@ Reading:
 - At θ = ½, φ_r turns up: 7.13·10⁻⁴ (r = 50), 7.36·10⁻⁴ (100), 8.36·10⁻⁴ (300).
 - The computed φ_r is a lower bound, since truncation only drops paths. So the growth below θ_c is robust even where the truncation-error column is useless (r > 160).
 
-*Barrier lemma (PROVED on paper, given the −1 chain; e238 Fractions check).*
+*Barrier lemma (asymptotic part PROVED on paper, given the −1 chain; e238 Fractions check; fresh-agent audit: holds with fixes, applied).*
 - Let τ_r be 3^r times the weight of first-letter pairs with T(a) ≡ T(b) (mod 3) that are tied at digit r. Two disjoint path families end tied: an x = y step from tied, and a length-3 excursion. Hence τ_r ≥ A₂τ_{r−1} + g₃τ_{r−3}, and φ_{r+1} ≥ 3τ_r.
 - Closed form, from the excursion δ₁ = 6k, δ₂ = −6k ∓ 2k, δ₃ = ±2k, with the sign set by the parity of x₂:
   **g₃(θ) = 54(1−θ)⁴ / ((1+θ)²(1−θ⁴)) · [θ¹⁸/(1−θ¹⁶) + θ¹²/(1−θ¹²)].**
   It agrees with the chain: 3.968·10⁻⁴ (½), 1.416·10⁻³ (0.6), 4.170·10⁻³ (0.8). The wrong variant without the x₂-odd branch gives 6·10⁻⁶ and fails.
 - If A₂ + g₃ > 1, the Perron root of λ³ = A₂λ² + g₃ exceeds 1. Since τ₂, τ₃, τ₄ > 0, φ_r → ∞.
-- With exact rational sign tests: **for every θ ∈ (½, θ₃), θ₃ = 0.50014917, the −1 coset never closes at any depth, and sup_B f_r(B) → ∞.** So no uniform-depth closure can reach below θ₃.
+- With exact rational sign tests: **for every θ ∈ (½, θ₃), θ₃ = 0.50014917, φ_r → ∞ (PROVED), hence sup_B f_r(B) → ∞.** ("Tied at digit r" means the state after letter r, having passed digit conditions 0..r−1.)
+- "The −1 coset never closes at any depth" needs inf_r φ_r ≥ 1 − A₂, not just φ_r → ∞. This part is **VERIFIED (float, r ≤ 300)**: min φ_r ≈ 7.05·10⁻⁴ at θ = 0.5001 (around r = 46), against 1 − A₂ ≤ 4.0·10⁻⁴ on (½, θ₃]. The audit's independent chain gave the same. A certified version would bound φ_r directly for r ≤ R and use the renewal beyond R; not done.
+- Consequence (PROVED part): on (½, θ₃) no single depth can certify the whole minus half eventually, since f_r(B_r(−1)) is unbounded.
 - The full renewal (all g_j, certified lower bound, float standard) pushes this to 0.500242.
 
 *Consequences.*
