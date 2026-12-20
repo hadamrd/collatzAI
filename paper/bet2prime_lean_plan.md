@@ -19,6 +19,27 @@ Status (2026-12-20, item 1 continued): **A0′ LEAN** in `BetWords.lean` (`syrg_
 - Wrong variants, tested pair by pair (the global weight is a↔b symmetric, so the −d/3 sign error leaves it unchanged): correct σ gives 0/520 mismatches in the T2 classification; W1 (−d/3) gives 230/520; W2 (drop (−1)^{u₁}) gives 117/520.
 - Lean plan for A6: a generic lemma "U ≡ 3·unit (mod 9) ⇒ any two roots agree mod 3^{k−1} ⇒ ≤ 3 roots", the analogue of `BetT1.root_unique_of_factor`; then the mod-9 expansion of S_A in h-coordinates.
 
+Status (2026-12-20): **gap (b) closed, and the a.e. step in finite cylinder form, LEAN at θ = 3/5** (`BetKinf`, `BetAE`).
+- `BetKinf`: definitions and results for the untruncated law.
+  - `lawInf g P n x = ∑' w : Fin n → ℕ, (∏ P(w i))·[serg = x]` is the law with infinitely many letters.
+  - `syrg_eq_box`: the K-truncated law is the partial sum over the box [0,K)^n.
+  - `summable_term`: the series is summable when ΣP ≤ 1.
+  - `tendsto_syrg`, `tendsto_Qgm`, `tendsto_avgQ`: truncations converge.
+  - **`thmA_three_fifths_inf`**: avgQinf(Pgeo 3/5) n ≤ 310 for all n ≥ 1.
+  - `lawInf_mass`: total mass 1, so the limit law is not degenerate.
+- `BetAE` (the a.e. step, separate file, as orders (13) require):
+  - `marg`: the fibre sums of the level-(n+1) law give (ΣP)·(the level-n law).
+  - `fib_card`: the fibres of ZMod 3^(n+1) → ZMod 3^n have at most 3 elements.
+  - `Qgm_step`: (ΣP)²Q_n ≤ Q_{n+1}.
+  - `QgInf_mono`: Q_n(g) is monotone in n for the infinite geometric law.
+  - `QgInf_mod`: Q_n(g) depends only on g mod 3^n.
+  - **`ae_finite`**: #{g < 3^N, g ≡ 2 (3) : ∃ n ∈ [1,N], Q_n(g) > T} ≤ 310·3^(N−1)/T.
+- Standard axioms for all of the above; leanchecker passed (BetKinf, BetAE). Fresh-agent statement audit: FAITHFUL (claims 1–4).
+- Audits, exact Fractions:
+  - e247 computes the infinite law independently by folding letters mod ord(g⁻¹). Mass BAD 0; monotone truncations BAD 0; avgQinf = 1.594, 2.083, 2.466 for n = 1, 2, 3. W1 (wrong fold period) differs 12/12.
+  - e248: marg and Qgm_step BAD 0/192; QgInf_mono and QgInf_mod BAD 0; ae_finite BAD 0. W1 (no m² factor) is violated 48/192; W2 (Q_{n+1} ≥ 3Q_n) is violated 12 times.
+- Still on paper only: N → ∞ and T → ∞ (giving sup_n Q_n(g) < ∞ for Haar-a.e. g), and sup Q_n < ∞ ⇒ L² density.
+
 Status (2026-12-20): **A10 LEAN: an unconditional instance at θ = 3/5** (`BetA10`).
 - `BetA10.thmA_three_fifths (K n) (hn : 1 ≤ n) : avgQ (Pgeo (3/5)) K n ≤ 310`.
   Here `Pgeo θ a = (1−θ)θ^(a−1)` for a ≥ 1 and `Pgeo θ 0 = 0`. The bound holds for every truncation K, and 310 does not depend on K.

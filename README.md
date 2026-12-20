@@ -90,12 +90,42 @@ The proof works in coordinates h = g⁻¹. `BetBridge` proves that the
 collision energy of the g-law equals the h-pair sum (`Qgm_eq_QH`), and that
 the two averages agree (`sum_Qgm_eq`).
 
+**Infinitely many letters** (`BetKinf.thmA_three_fifths_inf`). The Lean law
+with infinitely many letters is the series over all words in ℕ^n. The
+K-truncated law is its partial sum over the box [0,K)^n, so the truncations
+converge to it (`tendsto_syrg`). Passing to the limit gives, at θ = 3/5, that
+the average of Q_n(g) over g ≡ 2 (mod 3) is ≤ 310 for every n ≥ 1, for Tao's
+type of law with infinitely many geometric letters. `lawInf_mass` proves the
+limit law has total mass exactly 1, so it is not degenerate. An independent
+exact computation (`experiments/e247_Kinf_audit.py`) gives the true averages
+1.594, 2.083 and 2.466 for n = 1, 2, 3.
+
+**The "almost every g" step, in finite form** (`BetAE.ae_finite`, θ = 3/5).
+Lean proves that n ↦ Q_n(g) is nondecreasing (`QgInf_mono`): the law at level
+n+1, summed over each 3-element fibre mod 3^n, gives the law at level n, and
+then Cauchy–Schwarz applies. Lean also proves that Q_n(g) depends only on
+g mod 3^n (`QgInf_mod`). With Markov's inequality this gives:
+
+> among the 3^(N−1) residues g ≡ 2 (mod 3) mod 3^N, at most 310·3^(N−1)/T
+> have Q_n(g) > T for some n ≤ N.
+
+In Haar measure: the set {g : max_{n≤N} Q_n(g) > T} has measure ≤ 310/T,
+for every N. Two steps remain on paper only:
+- letting N → ∞ and then T → ∞, which gives sup_n Q_n(g) < ∞ for Haar-almost
+  every g ≡ 2 (mod 3);
+- the standard fact that a bounded sup_n Q_n means the law has an L² density.
+
+A fresh-agent statement audit rated `BetKinf` and `BetAE` FAITHFUL. Caveats:
+- "Infinitely many letters" means the letter values are not truncated; the
+  law mod 3^n only ever sees n letters.
+- Lean has no Haar measure. The phrase "measure ≤ 310/T" is the reading of a
+  count of residues.
+- With the constant 310 the bound only says something for T > 310. The
+  paper's B(0.6) is about 3.87.
+
 Not yet in Lean:
-- the limit to infinitely many letters. At θ = 3/5 this is only a monotone
-  limit: all terms are ≥ 0 and the bound does not depend on K. It is still not
-  written in Lean;
 - ρ < 1 for θ between θ* and 0.567;
-- the "almost every g" measure-theoretic step.
+- the two measure-theoretic packaging steps just listed.
 
 ## What is *not* in Lean (the "syr ↔ Tao" gap)
 

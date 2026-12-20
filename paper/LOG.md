@@ -2414,3 +2414,14 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Standard axioms; leanchecker passed.
   - e246: BAD 0 for K = 1..15. W1 (mod 12) is violated 8/15. W2: the crude bound fails at θ = 0.5, 0.55 and 0.8, and works exactly on [0.567, 0.764].
   - At θ = 3/5, gap (b) (K → ∞) is now only a monotone limit; not yet in Lean.
+- 2026-12-20, item 1: **gap (b) closed** (`BetKinf`). The infinite-letter law is a tsum over ℕ^n words, and the K-truncations converge to it.
+  - `thmA_three_fifths_inf`: avg Q_n ≤ 310 for the untruncated geometric law at θ = 3/5.
+  - `lawInf_mass`: the limit law has mass 1.
+  - e247: independent exact folding of letters mod ord(g⁻¹); BAD 0.
+- 2026-12-20, item 1: **a.e. step in finite cylinder form** (`BetAE`, separate file per orders (13)).
+  - Results: Q_n(g) is monotone (marginal identity plus Cauchy–Schwarz on 3-element fibres); Q_n(g) depends only on g mod 3^n.
+  - `ae_finite`: #{g mod 3^N : max_{n≤N} Q_n > T} ≤ 310·3^(N−1)/T.
+  - e248: BAD 0. Wrong variants fail 48/192 and 12.
+  - Remaining on paper: the N, T → ∞ measure packaging, and sup Q < ∞ ⇒ L² density.
+  - leanchecker passed for BetKinf and BetAE, run separately. One earlier BetKinf run stalled (no CPU or I/O for 14 min); it was killed and rerun.
+  - Fresh-agent statement audit: all four claims FAITHFUL. Caveats are in the README.
