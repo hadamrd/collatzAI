@@ -233,6 +233,43 @@ VERIFIED (`experiments/e223_depthr_classify_check.py`):
 - (i) is sharp: the wrong variant "≤ 3^{k−1}" is violated by 426 pairs.
 - (ii)/(iii): "collides at level min(m, 2r−1)" is constant on B in every tested case.
 
+**Proof of Lemma DQ_r and of the three cases (PROVED, written 2026-12-20, night-loop D4).**
+
+*Notation.*
+- g = −e^z with z ∈ 3Z₃. On 1+3Z₃, log is an isometry onto 3Z₃, and g ↦ z is an isometry.
+- For a word ω put S_i = ω₁ + … + ω_{i+1}, Y_ω = Σ_i 3^i g^{−S_i} and W_ω = 1 + 3Y_ω ∈ 1+3Z₃. Then Y_{aω} = g^{−a}W_ω.
+- For first letters a ≠ b: if a ≢ b (mod 2), then Y_{aω} ≡ (−1)^a and Y_{bω′} ≡ (−1)^b (mod 3) differ, so there is never a collision.
+- If a ≡ b (mod 2), the collision condition Y_{aω} ≡ Y_{bω′} (mod 3^m) becomes v(Ψ(z)) ≥ m, where Ψ(z) := (b−a)z + log W_ω(z) − log W_{ω′}(z).
+
+*(A) Ψ mod 3^r depends only on the r-blocks.* W_ω mod 3^r needs Y_ω mod 3^{r−1}, i.e. the letters ω₁..ω_{r−1}. Then log preserves congruences mod 3^r.
+
+*(B) The difference quotient.* Let z, z′ ∈ B (so z ≡ z′ ≡ z₀ mod 3^{r−1}) and h = z − z′, with v(h) ≥ r−1.
+1. If v(y) ≥ r−1 and r ≥ 2, then (e^y − 1)/y ∈ 1 + 3^{r−1}Z₃.
+   - The k = 1 term y/2 has valuation ≥ r−1.
+   - For k ≥ 2, the term y^k/(k+1)! has valuation ≥ k(r−1) − k/2 ≥ 2r−3 ≥ r−1, using v₃((k+1)!) ≤ k/2.
+2. Hence W(z) − W(z′) = −3h·Σ_i 3^i(−1)^{S_i} S_i e^{−S_i z′}·(1 + O(3^{r−1})).
+3. Put t = (W(z) − W(z′))/W(z′). Then v(t) ≥ r and log(1+t) = t(1 + O(3^r)).
+4. Because of the leading factor 3, the bracket is needed only mod 3^{r−1}. There, e^{−Sz′} ≡ e^{−Sz₀} and W(z′) ≡ W(z₀) (mod 3^r), and only the indices i < r−1 matter.
+5. So (log W_ω(z) − log W_ω(z′))/h ≡ q_ω := −3Σ_{i<r−1} 3^i(−1)^{S_i}S_i e^{−S_i z₀}/W_ω(z₀) (mod 3^r), and
+   **(Ψ(z) − Ψ(z′))/h ≡ q := (b−a) + q_ω − q_{ω′} (mod 3^r)**,
+   where q depends only on the two r-blocks and on B. ∎(DQ_r)
+
+*(C) The three cases.* Put ψ₀ = Ψ(z₀) mod 3^r, which is block data by (A).
+- (i) k = v(q) < r. Then |Ψ(z) − Ψ(z′)| = 3^{−k}|z − z′| on B, for every extension of the blocks. The preimage of 3^mZ₃ lies in a ball of radius 3^{−(m−k)}, so its relative Haar measure in B is ≤ 3^{r−1+k−m}. Hence 3^m·P_B(collision) ≤ 3^{r−1+k} ≤ 3^{2r−2}.
+- (ii) v(q) ≥ r and v(ψ₀) < r. Then Ψ(z) = ψ₀ + hQ with v(hQ) ≥ 2r−1, so v(Ψ) = v(ψ₀) < r on all of B: no collision at any level ≥ r.
+- (iii) v(q) ≥ r and v(ψ₀) ≥ r: the pair is **charged**, a property of (blocks, B) only.
+  - Use Y_{wτ} = Y_w + 3^r g^{−S(w)}Y_τ, where S(w) is the letter sum of w. So Y_{wτ} mod 3^m is a bijective image of Y_τ mod 3^{m−r}.
+  - By Cauchy–Schwarz, 3^m P(Y_{wτ} ≡ Y_{w′τ′}) ≤ 3^m Σ_c ν_{m−r}(c)² = 3^r Q_{m−r}(g), pointwise in g.
+
+*(D) Theorem A_r.*
+- Q_m = A₂Q_{m−1} + R_m pointwise: for equal first letters, g^{−a}W ≡ g^{−a}W′ (mod 3^m) iff Y ≡ Y′ (mod 3^{m−1}).
+- Summing (i)–(iii) over block pairs gives E_B R_m ≤ f_r(B)·E_B Q_{m−r} + c_B, with c_B ≤ 3^{2r−2}.
+- If A₂ + f_r(B) < 1, then M_m := max_{j≤m} E_B Q_j satisfies M_m ≤ max(M_{m−1}, (A₂+f)M_{m−1} + c_B), so M is bounded.
+- Q_m is nondecreasing in m (Cauchy–Schwarz over children), so by monotone convergence E_B sup_m Q_m < ∞, and a.e. g ∈ B has sup_m Q_m < ∞, i.e. an L² density. ∎
+- *Link to e224.* ψ₀ ≡ 0 (mod 3^r) ⟺ Y_w(g₀) ≡ Y_{w′}(g₀). With h = log(1+3^{r−1}) (v = r−1), q ≡ 0 ⟺ Ψ(z₁) ≡ Ψ(z₀) (mod 3^{2r−1}) ⟺ D_w ≡ D_{w′} (mod 3^r), given the first condition. So e224's signature criterion is exactly "charged".
+
+**Status update (2026-12-20):** Theorem A_r is **PROVED (paper, full proof above)**. The DRAFT label on DQ_r is lifted. Pending: a fresh-agent audit; Lean is not planned yet.
+
 **Theorem A_r.** Let w_r(B) be the weight of charged pairs, and f_r(B) := 3^r w_r(B). For m ≥ r,
 
   E_B Q_m ≤ A₂ E_B Q_{m−1} + f_r(B) E_B Q_{m−r} + c_B.

@@ -2351,3 +2351,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Length-3 return weight at −1 in closed form: g₃ = 54(1−θ)⁴/((1+θ)²(1−θ⁴))·[θ¹⁸/(1−θ¹⁶) + θ¹²/(1−θ¹²)]. It matches the chain.
   - τ_r ≥ A₂τ_{r−1} + g₃τ_{r−3}. Hence for θ ∈ (½, 0.50014917) the −1 coset never closes: no uniform-depth closure reaches below θ₃.
   - Fresh-agent adversarial audit launched.
+- 2026-12-20, D4: **Theorem A_r: full written proof** (outline §5b), lifting the DRAFT label on DQ_r.
+  - Valuation lemmas: (e^y−1)/y ≡ 1 mod 3^{r−1}; log(1+t)/t ≡ 1 mod 3^r.
+  - The block-only difference quotient q, then cases (i) similarity, (ii) no collision, (iii) Cauchy–Schwarz via Y_{wτ} = Y_w + 3^r g^{−S(w)}Y_τ.
+  - Exact link to e224's signature. Fresh-agent referee check launched.

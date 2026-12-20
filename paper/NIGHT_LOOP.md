@@ -20,3 +20,11 @@ Tasks, in order (mark [x] when done):
 - [ ] N6. Morning summary: 10 lines in LOG.md, and a final message.
 
 Tick counter: 1 / 8
+
+## Day continuation (2026-12-20; the user asked: "keep yourself busy, don't wait for ticks")
+Work continuously in-session. Cron ticks are only a fallback if the session goes idle. Fixed list, no additions; same caps and rules.
+- [ ] D1. Apply the fresh-agent audit verdict on the barrier lemma (outline §5b); fix or downgrade the labels.
+- [ ] D2. Record the e235 r = 300 run (does φ_r turn up at θ = ½ and 0.5001, as the renewal predicts?).
+- [ ] D3. Per-shell closing below θ_c: e224 depth 7 at θ = 0.5002 (one heavy job). Closing depth by shell; confirm that the bulk closes while the −1 coset cannot.
+- [x] D4. (written 2026-12-20, outline §5b; audit pending) Write the DQ_r classification (Theorem A_r) as a full paper proof. It is still DRAFT, and every conditional result depends on it.
+- [ ] D5. Summary: 10 lines in LOG.md, a final message, then delete the cron.
