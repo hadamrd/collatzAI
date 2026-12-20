@@ -420,6 +420,15 @@ Reading:
   - For θ ∈ (½, θ_c), λ > 1 and φ_r → ∞ (INFERENCE from the renewal): the −1 coset never closes.
   - For θ > θ_c, λ < 1.
 
+*Barrier lemma (PROVED on paper, given the −1 chain; e238 Fractions check).*
+- Let τ_r be 3^r times the weight of first-letter pairs with T(a) ≡ T(b) (mod 3) that are tied at digit r. Two disjoint path families end tied: an x = y step from tied, and a length-3 excursion. Hence τ_r ≥ A₂τ_{r−1} + g₃τ_{r−3}, and φ_{r+1} ≥ 3τ_r.
+- Closed form, from the excursion δ₁ = 6k, δ₂ = −6k ∓ 2k, δ₃ = ±2k, with the sign set by the parity of x₂:
+  **g₃(θ) = 54(1−θ)⁴ / ((1+θ)²(1−θ⁴)) · [θ¹⁸/(1−θ¹⁶) + θ¹²/(1−θ¹²)].**
+  It agrees with the chain: 3.968·10⁻⁴ (½), 1.416·10⁻³ (0.6), 4.170·10⁻³ (0.8). The wrong variant without the x₂-odd branch gives 6·10⁻⁶ and fails.
+- If A₂ + g₃ > 1, the Perron root of λ³ = A₂λ² + g₃ exceeds 1. Since τ₂, τ₃, τ₄ > 0, φ_r → ∞.
+- With exact rational sign tests: **for every θ ∈ (½, θ₃), θ₃ = 0.50014917, the −1 coset never closes at any depth, and sup_B f_r(B) → ∞.** So no uniform-depth closure can reach below θ₃.
+- The full renewal (all g_j, certified lower bound, float standard) pushes this to 0.500242.
+
 *Consequences.*
 - (Conditional, PROVED given the premises.) **CONJ M + (φ_r → 0) ⇒ for each θ > θ_c, every coset closes at one finite depth, so (given Theorem A_r) a.e. g on the minus half has an L² density.** This would move Theorem A's threshold from 0.503973 to 0.50024.
   - At θ = 0.501 it needs CONJ M only at depth 9.

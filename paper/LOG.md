@@ -2347,3 +2347,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The rate of φ_r is ≈ max(λ, ρ₀). The tied mode comes from exact first-order overlaps at −1 (PROVED example: (1,10,x,…)/(7,2,x+2,…)). Renewal: φ_r → 0 iff A₂ + G(1) < 1. G(1) = 6.4·10⁻⁴ at ½.
   - **θ_c = 0.500242**: on (½, θ_c) the worst coset is supercritical (INFERENCE). CONJ M + φ_r → 0 would give the a.e. theorem for θ > 0.50024 (from 0.503973). At θ = 0.501, φ₉ < 1 − A₂.
   - The route "−1 is the worst coset" cannot reach ½. Below θ_c only per-shell D′ can work.
+- 2026-12-20, barrier lemma (PROVED on paper; e238 exact Fractions).
+  - Length-3 return weight at −1 in closed form: g₃ = 54(1−θ)⁴/((1+θ)²(1−θ⁴))·[θ¹⁸/(1−θ¹⁶) + θ¹²/(1−θ¹²)]. It matches the chain.
+  - τ_r ≥ A₂τ_{r−1} + g₃τ_{r−3}. Hence for θ ∈ (½, 0.50014917) the −1 coset never closes: no uniform-depth closure reaches below θ₃.
+  - Fresh-agent adversarial audit launched.

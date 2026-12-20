@@ -83,7 +83,7 @@ def main():
         for r, phi, lost in res:
             ratio = f"{phi / prev:.4f}" if prev else "  -   "
             close = "CLOSES" if A2 + phi + lost < 1 else ""
-            print(f"  r={r:2d} phi={phi:.6e} ratio={ratio} lost<={lost:.1e} {close}", flush=True)
+            if r % int(__import__("os").environ.get("E235_EVERY", "1")) == 0 or r < 4: print(f"  r={r:2d} phi={phi:.6e} ratio={ratio} lost<={lost:.1e} {close}", flush=True)
             prev = phi
 
 
