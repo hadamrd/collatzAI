@@ -851,3 +851,8 @@ where E_B is the average over depth cosets of any fixed shell (or of the whole h
   θ = ½, monotone improving in θ (VERIFIED, float + proved tail, DP independently confirmed exactly); (2) renewal Lemma R reduces the rest
   to the N₂ part; (3) Lemma G (good class contracts by ρ₀ on every coset) applies inside N₂ too; (4) delayed classes: reduction needs only
   √c·λ < 1 (corrected); (5) open: the precision hierarchy of jet degeneracy (Lemma C), which is now a counting problem on the first few letters.
+- **Jet hierarchy, precision 27 (e259, θ = ½, shell 1, letters ≤ 39/12/12):** degenerate at every order mod 9: 1.665% of pairs; of those,
+  degenerate at every order mod 27 (period 18 in n, third letters added): 2.28%, i.e. **0.038% overall**. Per-precision survival η ≈ 0.017,
+  then 0.023. Lemma C needs only √c·λ < 1 (c up to ≈ 0.97), so the hierarchy has an enormous margin numerically. A proof needs: each
+  precision step is a congruence condition on one more letter pair whose weight is < 1 uniformly (the next letter enters Δ⁽ⁿ⁾ at the new
+  digit through 3^t A_t^n g^{−A_t}, and n ranges over a full period, so degeneracy at all orders forces a congruence on (x_t, y_t)).
