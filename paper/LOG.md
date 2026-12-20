@@ -2397,3 +2397,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Standard axioms; leanchecker passed.
   - e243: T3 bound 150 cases, BAD 0; cs_affine 400 cases (signed weights), BAD 0.
   - Wrong variants fail: factor 3 in place of 9, 34/150; α = 3, 29/400.
+- 2026-12-20, **orders (13) item 1, milestone: Theorem A (finite averaged form) LEAN in h-coordinates** (`BetAvg2.lean`, `BetThmA.lean`).
+  - `S_rec`: x_{n+2} ≤ 3ΣP²·x_{n+1} + 9w₃·x_n + 9.
+  - `thmA_finite`: ρ = 3ΣP² + 9w₃ < 1 ⇒ x_n bounded.
+  - Standard axioms. leanchecker passed for BetAvg2 and BetThmA, run separately (both in one process hit the 4 GB cap).
+  - e244: S_rec BAD 0/24; W1 violated 10/24; W2 not violated (weak variant, recorded).
+  - The Lean w₃ gives 9w₃(½) = 0.010084 and ρ = 1 at θ = 0.503973: θ* is reproduced from the Lean definitions.
+  - Fresh audit: FAITHFUL, but narrower than the paper headline. Open: (a) bridge QH ↔ Qgm (the g-law), (b) K → ∞, (c) ρ < 1 at a concrete θ in Lean (A10), plus the a.e. step (parked).
+  - README updated with a second Lean section that lists these gaps.

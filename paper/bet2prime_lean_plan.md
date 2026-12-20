@@ -19,6 +19,31 @@ Status (2026-12-20, item 1 continued): **A0′ LEAN** in `BetWords.lean` (`syrg_
 - Wrong variants, tested pair by pair (the global weight is a↔b symmetric, so the −d/3 sign error leaves it unchanged): correct σ gives 0/520 mismatches in the T2 classification; W1 (−d/3) gives 230/520; W2 (drop (−1)^{u₁}) gives 117/520.
 - Lean plan for A6: a generic lemma "U ≡ 3·unit (mod 9) ⇒ any two roots agree mod 3^{k−1} ⇒ ≤ 3 roots", the analogue of `BetT1.root_unique_of_factor`; then the mod-9 expansion of S_A in h-coordinates.
 
+Status (2026-12-20): **Theorem A, finite averaged form, LEAN in h-coordinates** (`BetCS`, `BetAvg2`, `BetThmA`).
+- `BetThmA.S_rec`: for P ≥ 0 with Σ_{a<K} P_a ≤ 1 and n ≥ 1,
+  S(n+2) ≤ 9ΣP²·S(n+1) + 81w₃·S(n) + 3^{n+3},
+  where S(n) = Σ_{x<3^n, x≡2 (3)} QH_n(x).
+  Equivalently x_{n+2} ≤ 3ΣP²·x_{n+1} + 9w₃·x_n + 9, with x_n = S(n)/3^{n−1} the minus-half average.
+- `BetThmA.thmA_finite`: ρ = 3ΣP² + 9w₃ < 1 ⇒ x_n ≤ max(x₁, x₂, 9/(1−ρ)) for all n ≥ 1.
+- Ingredients:
+  - `QH_succ` (A1 in h-coordinates);
+  - `SH_fibre` (finer-modulus averages);
+  - `count_nonT3` (Z, T1, Z2, T2 ⇒ ≤ 3 roots);
+  - `T3_block_le` (affine Cauchy–Schwarz);
+  - `rec_bounded` (A9).
+- Standard axioms. leanchecker: see the LOG entry (each module run separately; running two modules in one process hit the 4 GB cap).
+- e244, exact Fractions:
+  - S_rec: 24 cases, BAD 0.
+  - W1 (drop the constant) is violated 10/24.
+  - W2 (no T3 charge, 1 root per pair) is not violated at n ≤ 4, because the constant is loose there. Recorded as a weak wrong variant.
+- **The Lean definitions reproduce θ*:** 9w₃(½) = 0.010084, and ρ(θ) = 1 at θ = 0.503973 (letters < 40, float).
+- Fresh-agent statement audit: recursion and bound FAITHFUL; T3b ≡ the paper's σ ≡ 0 (28,561 tuples, 0 mismatches). **Narrower than the headline** in three ways:
+  - (a) No Lean bridge yet from QH (h-coordinate pair sum) to Qgm (the g-law from syrg/lawKg). Needed: pair sum = 3^nΣlaw², serg = cast of Yh, g↔h reindexing, mod-3^n dependence. The agent checked the equality numerically for n ≤ 3.
+  - (b) Finite letter sets only (K-truncation); the step K → ∞ is not formalized.
+  - (c) ρ(θ) < 1 at a concrete θ is not in Lean (A10).
+- The a.e. step A11 is parked, as planned.
+- **Next (in order):** bridge (a) in `BetBridge.lean`; then A10 at θ = 3/5 by norm_num (K-truncated ρ); then K → ∞.
+
 Status (2026-12-20): **A8 part 1 LEAN** in `BetAvg.lean` (h-coordinates).
 - Definitions: `QH P K n h` = 3^n Σ_{w,w′} wt·wt′·[3^n ∣ D_{w,w′}(h)], with words `Fin n → Fin K` and `Ew` the partial sums; `XH` is the part with distinct first letters.
 - Theorems:

@@ -46,6 +46,35 @@ The proof is elementary and does not use Tao's mixing estimate (Prop. 1.14):
 - a Cauchy–Schwarz bound on the odd letters, which forces X_n to stay
   positive if Q were bounded.
 
+## Second Lean result: Theorem A (finite averaged form), in g⁻¹ coordinates
+
+Generalize Tao's variable to a multiplier g ≡ 2 (mod 3) and letter weights P:
+Y_g = Σ_{i≥0} 3^i · g^−(a₀+…+a_i). Let Q_n(g) be the collision energy of its law
+mod 3^n, defined as for Syrac above. Let x_n be the average of Q_n over the
+residues g ≡ 2 (mod 3) mod 3^n. Lean proves (`BetThmA.lean`, files
+`BetT1`, `BetT1Count`, `BetT2`, `BetAvg`, `BetCS`, `BetAvg2`):
+
+- **Recursion** (`S_rec`): x_{n+2} ≤ 3ΣP²·x_{n+1} + 9w₃·x_n + 9. Here w₃ is
+  the weight of "charged" pairs of two-letter blocks.
+- **Bound** (`thmA_finite`): if ρ = 3ΣP² + 9w₃ < 1, then x_n stays bounded.
+
+These are stated for any nonnegative weights on finitely many letters with
+total mass ≤ 1. The proof uses:
+- an exact count of collision roots modulo 3^n (at most 1 or at most 3,
+  depending on the pair type);
+- a Cauchy–Schwarz bound for the charged pairs.
+
+For geometric letters P(a) = (1−θ)θ^(a−1), the Lean definition of w₃ gives
+9w₃ = 0.010084 at θ = ½, and ρ < 1 exactly when θ > 0.503973. That numerical
+evaluation is done in Python (`experiments/e244_thmA_audit.py`), not in Lean.
+
+Not yet in Lean:
+- the bridge from the h = g⁻¹ pair-sum form used in the proof to the g-law
+  (`BetDefs`/`BetWords`; checked numerically for n ≤ 3);
+- the limit to infinitely many letters;
+- the evaluation of ρ at a concrete θ;
+- the "almost every g" measure-theoretic step.
+
 ## What is *not* in Lean (the "syr ↔ Tao" gap)
 
 - Lean has no probability space and no 3-adic random variable here. The law
