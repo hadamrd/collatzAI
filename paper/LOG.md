@@ -2380,3 +2380,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-20, orders (13) item 1 (Theorem A in Lean, top item): **A0 + A1 LEAN** (`BetDefs.lean`).
   - syrg with multiplier g, syrg_two (faithful to the E-chain), branch_sum_g, Q_expansion_g, Xg_nonneg, syrg_mass.
   - Audit e240: BAD = 0; wrong variants fail.
+- 2026-12-20, item 1 continued: **A0′ LEAN** (`BetWords.syrg_eq_lawKg`, the word-sum form of the g-law).
+  - **A6 (T2 in h-coordinates) derived on paper and VERIFIED (e241).** Z2: 539 pairs, BAD 0. T2: v(U) = 1 and ≤ 3 roots, BAD 0. T3: 9·w(T3) reproduces f₂ exactly (0.010084 at ½, 0.028342 at 0.6).
+  - Pairwise wrong variants fail: W1 230/520, W2 117/520 (correct σ: 0/520).
+  - The σ formula is in bet2prime_lean_plan.md.
