@@ -840,3 +840,14 @@ where E_B is the average over depth cosets of any fixed shell (or of the whole h
   digit condition on the first letters, so its weight should be a fixed fraction < 1. The requirement is only √c·λ < 1 with c up to 0.97, which
   leaves a lot of room. Δ is a nonzero exponential sum, so some derivative order has bounded valuation on the shell; a Strassmann-type
   argument should bound the hierarchy. This replaces W_D′ as the named gap.
+- **Exact cross-check of the window DP (e258, Fractions, independent forward enumeration with memoized level 2):** 9·max W =
+  472856175/536870912 = 0.880763 at letters ≤ 8, θ = ½, mod-18 variant, equal to the DP's 0.88076. Worst state g = 2, (R, R′) = (0, 3),
+  (A, B) = (0, 12): D = 12, i.e. the mod-6 near-tied layer.
+- **Jet hierarchy measured (exact, θ = ½, shell 1, first letters a ≡ b mod 6, a ≠ b, all second letters ≤ 12).** Weight of pairs with
+  v(Δ⁽ⁿ⁾(z₀)) ≥ 2 for every 3 ≤ n ≤ N: 0.418 (N = 3), 0.035 (N = 4), 0.0167 (N = 5, 6, 7, 8). Δ⁽ⁿ⁾ mod 9 is periodic in n with period 6, so
+  the 1.67% residue is degenerate at every order mod 9 and needs the same analysis at precision 27 (where a further fixed fraction < 1 is
+  expected to survive). If each precision step keeps a fraction η < 1, Lemma C holds with c ≤ max(⅓, η)^{1/O(1)}, far inside √c·λ < 1.
+- **Status of bulk Lemma D, after this run (all DRAFT unless stated):** (1) N₂-avoiding paths contract uniformly, ≤ 0.902–0.94/level at
+  θ = ½, monotone improving in θ (VERIFIED, float + proved tail, DP independently confirmed exactly); (2) renewal Lemma R reduces the rest
+  to the N₂ part; (3) Lemma G (good class contracts by ρ₀ on every coset) applies inside N₂ too; (4) delayed classes: reduction needs only
+  √c·λ < 1 (corrected); (5) open: the precision hierarchy of jet degeneracy (Lemma C), which is now a counting problem on the first few letters.

@@ -2452,3 +2452,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Shells 2–3 (near −1): f⁽¹⁾ ratio up to 0.948 and f⁽≥²⁾ 0.640. The slow delayed decay sits near −1, where Haar mass is small.
   - The r = 6 run at letters ≤ 30 hit the 30-minute cap; it was rerun at letters ≤ 16.
 - 2026-12-20, W_D′ lead. e256: bulk-shell tied share ≈ 1% (r = 4, 5). e255 restricted to untied paths: worst-case per-level factor 0.886, 0.863, 0.839 (k = 1..3, letters ≤ 8), below the needed 0.962; unrestricted 1.029–1.042. So the only obstruction to a history-uniform bound is the tied/near-tied states. Outline 5d update 3 gives the three-part plan. Heavy runs paused: the user reported the PC slow (Chrome/VS Code load; my job had finished, peak 528 MB, capped 15% CPU).
+- 2026-12-21, long run (user: "do a long run with multiple steps"), Lemma D bulk program, all capped at 10% CPU:
+  - Window bound vs θ (N₂ = {D ≡ 0 mod 18} avoided, letters ≤ 16 + proved tail): k = 2 per level 0.940 (½), 0.938 (0.501), 0.916 (0.51), 0.731 (0.6); k = 3: 0.902 (½, shell 1), 0.909 (0.501, all g). The k = 3 runs at 0.51 and 0.6 hit the 30-min cap.
+  - e258: exact Fractions forward enumeration reproduces the DP (0.880763 at letters ≤ 8).
+  - Lemma R (renewal) reduces bulk Lemma D to Lemma T (N₂ part). Correction: W_D′ summability was too strong; the finite j-range needs only √c·λ < 1.
+  - Jet hierarchy: degenerate share 0.418 → 0.035 → 0.0167 (orders 3, ≤4, ≤5; stable mod 9). Next: the precision-27 step for the 1.67% residue.
