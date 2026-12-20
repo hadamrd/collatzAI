@@ -300,3 +300,9 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
   (λ₁/ρ₀)²/3 ≈ 1.15 at θ = ½. Closing needs a ≈ 7% better letter-only factor in the delay window (≤ ρ₀√3 = 0.962 instead
   of λ₁ = 1.032): the max-target bound is the loss, and the next letter's residue mod 3 spreads the targets (INFERENCE).
 - **CONJ S1.** Shell-1 mean charged weight ≍ c(θ)·3^{−r} (random-2D-image law), VERIFIED r ≤ 7.
+- **I27 update (W_D′ plan).** The crude λ₁ = 3κ = 1.032 (θ = ½) is entirely the single target "x ≡ y (mod 6)" (weight Σq_j² = 0.344).
+  Every other target has weight ≤ 0.180, i.e. 3 × 0.18 = 0.54. The bad target cannot persist: if x = y repeats, the difference walk
+  D = 6t is frozen and each level injects a unit (unit)·t·ζ·g^{−A_i} into digit i + 2 + v(t), so the target there is ≠ 0 (INFERENCE).
+  The plan is a certified k-level worst-case transfer bound for the delay window, with states (carries, D mod 3^K) and the max taken
+  over unknown higher digits. It generalizes the exact −1 chain (e235). Target: a factor ≤ ρ₀√3 = 0.962 per level (needed); the rough
+  two-level estimate gives ≈ 0.75.
