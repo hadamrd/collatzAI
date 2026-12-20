@@ -2405,3 +2405,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The Lean w₃ gives 9w₃(½) = 0.010084 and ρ = 1 at θ = 0.503973: θ* is reproduced from the Lean definitions.
   - Fresh audit: FAITHFUL, but narrower than the paper headline. Open: (a) bridge QH ↔ Qgm (the g-law), (b) K → ∞, (c) ρ < 1 at a concrete θ in Lean (A10), plus the a.e. step (parked).
   - README updated with a second Lean section that lists these gaps.
+- 2026-12-20, item 1: **gap (a) closed**. `BetBridge` (Qgm_eq_QH, sum_Qgm_eq) and `BetThmAg.thmA_g` (Theorem A, finite averaged form, stated for the g-law syrg/lawKg).
+  - Standard axioms; leanchecker passed.
+  - e245: BAD 0/30; plus-half wrong variant differs 21/30.
+  - README updated. Remaining: K → ∞, A10, and the a.e. step (parked).

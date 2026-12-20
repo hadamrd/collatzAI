@@ -51,8 +51,9 @@ The proof is elementary and does not use Tao's mixing estimate (Prop. 1.14):
 Generalize Tao's variable to a multiplier g ≡ 2 (mod 3) and letter weights P:
 Y_g = Σ_{i≥0} 3^i · g^−(a₀+…+a_i). Let Q_n(g) be the collision energy of its law
 mod 3^n, defined as for Syrac above. Let x_n be the average of Q_n over the
-residues g ≡ 2 (mod 3) mod 3^n. Lean proves (`BetThmA.lean`, files
-`BetT1`, `BetT1Count`, `BetT2`, `BetAvg`, `BetCS`, `BetAvg2`):
+residues g ≡ 2 (mod 3) mod 3^n. Lean proves (`BetThmAg.thmA_g`, for the g-law
+`syrg`/`lawKg`; proof in `BetT1`, `BetT1Count`, `BetT2`, `BetAvg`, `BetCS`,
+`BetAvg2`, `BetThmA`, bridge `BetBridge`):
 
 - **Recursion** (`S_rec`): x_{n+2} ≤ 3ΣP²·x_{n+1} + 9w₃·x_n + 9. Here w₃ is
   the weight of "charged" pairs of two-letter blocks.
@@ -68,9 +69,11 @@ For geometric letters P(a) = (1−θ)θ^(a−1), the Lean definition of w₃ giv
 9w₃ = 0.010084 at θ = ½, and ρ < 1 exactly when θ > 0.503973. That numerical
 evaluation is done in Python (`experiments/e244_thmA_audit.py`), not in Lean.
 
+The proof works in coordinates h = g⁻¹. `BetBridge` proves that the
+collision energy of the g-law equals the h-pair sum (`Qgm_eq_QH`), and that
+the two averages agree (`sum_Qgm_eq`).
+
 Not yet in Lean:
-- the bridge from the h = g⁻¹ pair-sum form used in the proof to the g-law
-  (`BetDefs`/`BetWords`; checked numerically for n ≤ 3);
 - the limit to infinitely many letters;
 - the evaluation of ρ at a concrete θ;
 - the "almost every g" measure-theoretic step.

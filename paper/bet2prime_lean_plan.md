@@ -19,6 +19,17 @@ Status (2026-12-20, item 1 continued): **A0′ LEAN** in `BetWords.lean` (`syrg_
 - Wrong variants, tested pair by pair (the global weight is a↔b symmetric, so the −d/3 sign error leaves it unchanged): correct σ gives 0/520 mismatches in the T2 classification; W1 (−d/3) gives 230/520; W2 (drop (−1)^{u₁}) gives 117/520.
 - Lean plan for A6: a generic lemma "U ≡ 3·unit (mod 9) ⇒ any two roots agree mod 3^{k−1} ⇒ ≤ 3 roots", the analogue of `BetT1.root_unique_of_factor`; then the mod-9 expansion of S_A in h-coordinates.
 
+Status (2026-12-20): **gap (a) closed: Theorem A (finite averaged form) LEAN for the g-law** (`BetBridge`, `BetThmAg`).
+- `BetBridge.sq_sum_law`: Σ_x(law)² = pair sum.
+- `BetBridge.Qgm_eq_QH`: Qgm g = QH h whenever h·g ≡ 1 (mod 3^n).
+- `BetBridge.inv_props`: inversion is an involution on the residues ≡ 2 (mod 3).
+- `BetBridge.sum_Qgm_eq`: Σ_{g≡2} Qgm g = S n.
+- `BetThmAg.thmA_g`: avg_g Q_n(g) ≤ max(avg Q₁, avg Q₂, 9/(1−ρ)) when ρ < 1.
+- Standard axioms; leanchecker passed (BetBridge, BetThmAg). One run hit a transient toolchain olean read failure; it passed on retry.
+- e245: averaged and pointwise bridge, 30 cases, BAD 0. Wrong variant (plus half) differs 21/30.
+- Peak memory 3.59 GB.
+- Remaining: (b) K → ∞, (c) A10 (ρ < 1 at a concrete rational θ, by norm_num), and the a.e. step (parked).
+
 Status (2026-12-20): **Theorem A, finite averaged form, LEAN in h-coordinates** (`BetCS`, `BetAvg2`, `BetThmA`).
 - `BetThmA.S_rec`: for P ≥ 0 with Σ_{a<K} P_a ≤ 1 and n ≥ 1,
   S(n+2) ≤ 9ΣP²·S(n+1) + 81w₃·S(n) + 3^{n+3},
