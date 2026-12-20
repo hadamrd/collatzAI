@@ -640,3 +640,27 @@ The unlocalized averages grow, as L3 says they must.
 2. W+: write the second-order (z²) expansion of Ψ for exact-additive-overlap pairs on the class-1 cosets, and test whether the averaged collision mass of those pairs is O(3^{−m}).
 3. ~~Depth-3 refinement on the minus half~~: done for every depth r (§5b). Uniform in the coset it gives only θ\*_5 ≈ 0.503; per coset it reduces the sharp result to Lemma D.
 4. Wall W+.
+
+## 5c. Orders (13) item 2: the sharp gap, time-boxed; result NO, so the wall is recorded (2026-12-20)
+
+**2a (PROVED).** At g = −1 the pair recursion is pure parity agreement. By `BetTorsion.torsion_collide` (LEAN), together with the elementary step of increments plus independence, the per-level collision probability is ρ₀ = π² + (1−π)², with π = 1/(1+θ). Hence
+  **λ_deg(θ) = 3ρ₀ = 3(1+θ²)/(1+θ)²**, so λ_deg(½) = 5/3 and λ_deg(½)/3 = 5/9 = 0.5556.
+
+**2b (VERIFIED, e239; e224 dumps, letters ≤ 30).** Per-level ratio of E_B f_r:
+
+| θ | ratios at r = 3..7 | λ_deg/3 | √(ρ₀/3) |
+|---|---|---|---|
+| 0.5 | 0.508, 0.460, 0.468, 0.398, 0.441 | 0.556 | 0.430 |
+| 0.501 | 0.508, 0.460, 0.467, 0.398 | 0.555 | 0.430 |
+| 0.6 | 0.505, 0.422, 0.429, 0.384, 0.405 | 0.531 | 0.421 |
+| 0.9 | 0.460, 0.370, 0.368, 0.342 | 0.501 | 0.409 |
+
+- **Answer: NO.** The averaged loss decays strictly faster than λ_deg/3, at every θ tested; at ½ the measured rate is 0.40–0.47 against 0.556.
+- The ratios sit near √(ρ₀/3) (INFERENCE). That is the two-phase value: ×ρ₀ per level in the window s < r ≤ 2s, ×⅓ per level beyond, and shell weight 3^{−s}. The largest term has s ≈ r/2.
+- So the averaged decay is *not* governed by the degenerate rate alone.
+
+**2c not attempted (2d applies).** The proposed bound loss(s, r) ≤ C λ_deg^s A₂^{r−s} is *consistent* with all data, because it is weaker than what is observed. Proving it requires the same two missing pieces as before:
+- the per-level decay beyond the window, r > 2s (Step 4 of the shell-lemma attempt), and
+- the v(M₂) bookkeeping (gap W_D).
+
+**Wall recorded (orders 13, 2d).** Lemma D / D′ remains CONJ. **The theorem stays Theorem A, θ* = 0.503973.** Dropped, per item 3: the worst-coset route and CONJ M (the §5b material is kept as a record).

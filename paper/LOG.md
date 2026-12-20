@@ -2372,3 +2372,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 8. The uniform/worst-coset route cannot reach ½. Below θ_c only per-shell D′ can work. D3 confirms that the bulk closes at θ = 0.5002.
 9. Open: Lemma D′ (per-shell, regime r > 2s); CONJ M; the untied-rate premise behind θ_c.
 10. Process: one bad launch (θ = 0.99 with a meaningless truncation, and a second heavy job) was stopped within minutes.
+- 2026-12-20, orders (13) item 2: sharp gap closed as NO.
+  - λ_deg = 3ρ₀ = 3(1+θ²)/(1+θ)² (PROVED via BetTorsion); λ_deg(½)/3 = 0.556.
+  - Measured average-loss decay: 0.40–0.47 (e239), faster than 0.556 and near the two-phase √(ρ₀/3) = 0.43.
+  - Per 2d: stopped, wall recorded (outline §5c). θ* = 0.503973 stays the theorem. CONJ M and the worst-coset route dropped.
+  - Item 4 was already delivered (Track Δ table: orders (12), 52b7383; Track R: trackR_rigidity.md).
