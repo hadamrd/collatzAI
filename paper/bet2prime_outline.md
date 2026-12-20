@@ -793,3 +793,24 @@ decreasing in k**. Unrestricted: 1.029, 1.038, 1.042 (the excess is entirely the
   spent tied costs a factor < 1 (transversality of the excursion sum E and its derivative), and a renewal gluing N₂ visits with the uniform
   contraction between visits. Then the statement to prove reads: E_shell f_r → 0 for every θ > ½.
 - Not yet: exact-rational version of the window certificate; the dependence on θ (only θ = ½ computed; θ > ½ expected smaller).
+
+**Lemma R (renewal reduction; DRAFT proof, given the window certificate).** Fix θ and a window length k such that the certified
+N₂-avoiding worst case satisfies 3^k·max_{s ∉ N₂} V_k(s) ≤ C₀κ^k with κ < 1 (θ = ½: k = 3, κ ≤ 0.9024). Let
+  h_τ := E_B[ f^{N₂}_{τ+1}(B) ]  (charged weight at depth τ+1 of pairs with D_τ = B_τ − A_τ ≡ 0 mod 18), with h_{−1} := 1,
+where E_B is the average over depth cosets of any fixed shell (or of the whole half). Then for every r,
+  E_B f_r(B) ≤ C Σ_{τ=−1}^{r−1} κ^{r−1−τ} h_τ.
+- *Proof.* Write the charged pair as a path of the pair chain (state: carries of Δ and Δ′, A, B), started at A = B = 0 (which lies in
+  N₂: that is τ = −1). Charged at depth r means the digit conditions 0..r−1 all pass at z₀ (D-collision ⇔ Δ′ ≡ 0 mod 3^r given the
+  Y-collision, since D_w − D_w′ = (h/3^{r−1})Δ′(z₀) + O(3^r)). Split by τ, the last level ≤ r−1 at which D ∈ N₂. After τ the path stays outside
+  N₂, so the letter-sum over the remaining r−1−τ levels is bounded by the certified window bound applied to its state at τ+1 (the bound is a
+  max over all states outside N₂ and all g, so it holds pointwise in g and can be pulled out of E_B). The one transition out of N₂ costs at
+  most a factor 3, and partial windows cost at most C₀·max(1, 1.016)^k. ∎
+- **Consequence.** E_B f_r → 0 ⟸ h_m → 0 (a geometric kernel convolved with a null sequence). So **bulk Lemma D reduces to Lemma T.**
+
+**Lemma T (CONJ; the transversality core).** For θ > ½ and each fixed shell, E_B f^{N₂}_m(B) → 0.
+- At g = −1 the analogue fails (barrier lemma: tied excursions vanish identically), so Lemma T genuinely needs the average over g.
+- Data (θ = ½, shell 1): h ≈ 1.3·10⁻⁵ (m = 4), 6.9·10⁻⁶ (m = 5), from e257.
+- Mechanism (INFERENCE): while exactly tied (D = 0), letters contribute nothing and Δ = E, Δ′ = E′ for the fixed excursion sum E(z).
+  Each tied level costs A₂ in letters and requires one more digit of E and of E′ to vanish. A new coset digit randomizes the E′ digit (⅓) when
+  v(E″) = 1 (Lemma G for the excursion); higher classes are delayed (G_j). So tied stretches should decay like (A₂/3) per level after a delay
+  depending on the excursion's class, and Lemma T reduces again to summability of excursions by class.
