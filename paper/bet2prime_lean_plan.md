@@ -19,6 +19,22 @@ Status (2026-12-20, item 1 continued): **A0′ LEAN** in `BetWords.lean` (`syrg_
 - Wrong variants, tested pair by pair (the global weight is a↔b symmetric, so the −d/3 sign error leaves it unchanged): correct σ gives 0/520 mismatches in the T2 classification; W1 (−d/3) gives 230/520; W2 (drop (−1)^{u₁}) gives 117/520.
 - Lean plan for A6: a generic lemma "U ≡ 3·unit (mod 9) ⇒ any two roots agree mod 3^{k−1} ⇒ ≤ 3 roots", the analogue of `BetT1.root_unique_of_factor`; then the mod-9 expansion of S_A in h-coordinates.
 
+Status (2026-12-20): **A8 part 1 LEAN** in `BetAvg.lean` (h-coordinates).
+- Definitions: `QH P K n h` = 3^n Σ_{w,w′} wt·wt′·[3^n ∣ D_{w,w′}(h)], with words `Fin n → Fin K` and `Ew` the partial sums; `XH` is the part with distinct first letters.
+- Theorems:
+  - `Yh_cons`: Y_{a·w} = h^a + 3h^a·Y_w.
+  - `col_diag`: same first letter ⇒ collision at level n+1 ⟺ the tails collide at level n (h ≡ 2 mod 3).
+  - `QH_succ`: QH(n+1) = 3ΣP_a²·QH(n) + XH(n), pointwise on the minus half.
+- Standard axioms; leanchecker passed. e242: exact Fractions check, 120 cases, BAD = 0. Wrong variant h ≡ 0 (mod 3): the identity fails 28/33.
+- BetT2 statement audit (fresh agent): **FAITHFUL**. 0 failures in 1239 Z2, 800 T2-count and 3941 factor checks; Lean σ ≡ −σ_paper.
+- Remaining plan:
+  - **BetCS**: the T3 pointwise bound, Σ_{τ,τ′} wt·wt′·col_{n+2}(auτ, bvτ′) ≤ QH_n(h)/3^n, via the law μ_n and 2μ(y)μ(φy) ≤ μ(y)² + μ(φy)².
+  - **BetAvg2**:
+    - QH_n(h) depends only on h mod 3^n;
+    - the fibre lemma Σ_{H_M} f = 3^{M−m}Σ_{H_m} f;
+    - the averaged XH bound: Z, Z2 → 0; T1, T2 → ≤ 3 roots; T3 → BetCS.
+  - **BetThmA**: x_{n+2} ≤ 3ΣP²·x_{n+1} + 9w₃·x_n + 9 ⇒ bounded when 3ΣP² + 9w₃ < 1.
+
 Status (2026-12-20): **A6 LEAN** in `BetT2.lean`.
 - Theorems: `pow_mod9`, `Sg_mod9` (S_A ≡ −(−1)^A(A − 3(s+t)N_A) mod 9), `sum3_mod9`, `Z2`, `Uq_mod9_T2` (U ≡ −3σ mod 9 with σ = (−1)^{E0}m + (−1)^{E1}(E1 − F1), where E0 − F0 = 3m), `T2_factor` (D(h) − D(h′) = (h − h′)·3V with 3 ∤ V), `root_close_of_factor`, and `T2_card_le_three` (≤ 3 roots mod 3^{k+1} on the minus half).
 - Standard axioms; leanchecker passed; peak 3.6 GB.

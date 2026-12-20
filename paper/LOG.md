@@ -2389,3 +2389,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - decide audit: a sharp instance (exactly 3 roots) and a wrong variant (T3 pair, 9 roots).
   - BetDefs/BetWords statement audit: FAITHFUL. Four notes for A8 are recorded in bet2prime_lean_plan.md.
   - Remaining for the finite Theorem A: A7 (block Cauchy–Schwarz), A8 (pair-sum + g-average, mod-3^n dependence, g↔h reindex), A9.
+- 2026-12-20, item 1 continued: **A8 part 1 LEAN** (`BetAvg.lean`: QH in h-coordinates, Yh_cons, col_diag, QH_succ). e242: BAD 0/120; wrong variant fails 28/33.
+  - BetT2 fresh audit: FAITHFUL (0 failures; σ_Lean ≡ −σ_paper).
+  - Next: BetCS (the T3 Cauchy–Schwarz bound), then BetAvg2 (fibres and type counts), then BetThmA.
