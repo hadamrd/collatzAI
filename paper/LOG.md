@@ -2355,3 +2355,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Valuation lemmas: (e^y−1)/y ≡ 1 mod 3^{r−1}; log(1+t)/t ≡ 1 mod 3^r.
   - The block-only difference quotient q, then cases (i) similarity, (ii) no collision, (iii) Cauchy–Schwarz via Y_{wτ} = Y_w + 3^r g^{−S(w)}Y_τ.
   - Exact link to e224's signature. Fresh-agent referee check launched.
+- 2026-12-20, D2: φ_r to r = 300 matches the renewal rate λ to 4 digits (½: 1.0006; 0.5001: 1.0004; 0.5004: 0.9996). φ_r turns up at θ = ½ (VERIFIED, lower-bound values).

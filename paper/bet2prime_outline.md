@@ -457,6 +457,11 @@ Reading:
   - For θ ∈ (½, θ_c), λ > 1 and φ_r → ∞ (INFERENCE from the renewal): the −1 coset never closes.
   - For θ > θ_c, λ < 1.
 
+*Long-depth confirmation (VERIFIED, e235 to r = 300).*
+- The per-level ratio settles at 1.0006 (θ = ½), 1.0004 (0.5001) and 0.9996 (0.5004). The renewal predicts 1.00064, 1.00038 and 0.99958.
+- At θ = ½, φ_r turns up: 7.13·10⁻⁴ (r = 50), 7.36·10⁻⁴ (100), 8.36·10⁻⁴ (300).
+- The computed φ_r is a lower bound, since truncation only drops paths. So the growth below θ_c is robust even where the truncation-error column is useless (r > 160).
+
 *Barrier lemma (PROVED on paper, given the −1 chain; e238 Fractions check).*
 - Let τ_r be 3^r times the weight of first-letter pairs with T(a) ≡ T(b) (mod 3) that are tied at digit r. Two disjoint path families end tied: an x = y step from tied, and a length-3 excursion. Hence τ_r ≥ A₂τ_{r−1} + g₃τ_{r−3}, and φ_{r+1} ≥ 3τ_r.
 - Closed form, from the excursion δ₁ = 6k, δ₂ = −6k ∓ 2k, δ₃ = ±2k, with the sign set by the parity of x₂:
