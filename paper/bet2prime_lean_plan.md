@@ -19,6 +19,21 @@ Status (2026-12-20, item 1 continued): **A0′ LEAN** in `BetWords.lean` (`syrg_
 - Wrong variants, tested pair by pair (the global weight is a↔b symmetric, so the −d/3 sign error leaves it unchanged): correct σ gives 0/520 mismatches in the T2 classification; W1 (−d/3) gives 230/520; W2 (drop (−1)^{u₁}) gives 117/520.
 - Lean plan for A6: a generic lemma "U ≡ 3·unit (mod 9) ⇒ any two roots agree mod 3^{k−1} ⇒ ≤ 3 roots", the analogue of `BetT1.root_unique_of_factor`; then the mod-9 expansion of S_A in h-coordinates.
 
+Status (2026-12-20): **A6 LEAN** in `BetT2.lean`.
+- Theorems: `pow_mod9`, `Sg_mod9` (S_A ≡ −(−1)^A(A − 3(s+t)N_A) mod 9), `sum3_mod9`, `Z2`, `Uq_mod9_T2` (U ≡ −3σ mod 9 with σ = (−1)^{E0}m + (−1)^{E1}(E1 − F1), where E0 − F0 = 3m), `T2_factor` (D(h) − D(h′) = (h − h′)·3V with 3 ∤ V), `root_close_of_factor`, and `T2_card_le_three` (≤ 3 roots mod 3^{k+1} on the minus half).
+- Standard axioms; leanchecker passed; peak 3.6 GB.
+- `BetT2Audit.lean` (decide):
+  - E = (1,2,3), F = (7,8,9) has exactly 3 roots mod 27, so the bound is sharp.
+  - Wrong variant: the T3 pair E = (1,2,3), F = (7,10,11) has σ ≡ 0 and 9 roots mod 27, so the σ hypothesis is needed.
+  - Z2 instance.
+- e241 cross-check: Lean σ ≡ −σ_paper (mod 3). Fresh-agent statement audit launched.
+
+Statement audit of BetDefs/BetWords (fresh agent, 2026-12-20): **FAITHFUL**, with 0 mismatches in an independent Fractions transcription (g ∈ {2, 5, 4, 7, 1}, n ≤ 3, K ≤ 4). Notes for A8/A9:
+- (i) No lemma yet that syrg g depends only on g mod 3^n; A8 needs it.
+- (ii) The plan averages over h = g⁻¹, while Lean is in g. A reindexing lemma is needed (it is a bijection on units ≡ 2 mod 3).
+- (iii) ΣP = 1 enters only at Theorem A. For a truncated geometric law the mass is 1 − θ^{L−1}, which only lowers Q.
+- (iv) Xg includes pairs a ≠ b with g^a ≡ g^b (mod 3^{n+1}), which needs 2·3^n ∣ b − a. These pairs exist only when L − 1 ≥ 2·3^n, so the T1/T2 counts must bound them.
+
 Status (2026-12-20, night N3/N4): **A4 sharpened to = 1 (k ≥ 1), LEAN** in `BetT1Count.lean` (`T1_card_eq_one`). **Torsion lemma core LEAN** in `BetTorsion.lean` (`torsion_collide`: near −1, collision mod 3^n ⟺ parities agree below n).
 - Theorems: `pow_sub_pow_eq`, `Sg_mod3`, `D_sub_D`, `Uq_mod3`, `T1_factor`, `T1_root_unique`, `T1_card_le_one`, `Z_parity`.
 - Standard axioms only; leanchecker replay passed; peak 3.5 GB.

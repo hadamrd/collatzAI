@@ -2384,3 +2384,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - **A6 (T2 in h-coordinates) derived on paper and VERIFIED (e241).** Z2: 539 pairs, BAD 0. T2: v(U) = 1 and ≤ 3 roots, BAD 0. T3: 9·w(T3) reproduces f₂ exactly (0.010084 at ½, 0.028342 at 0.6).
   - Pairwise wrong variants fail: W1 230/520, W2 117/520 (correct σ: 0/520).
   - The σ formula is in bet2prime_lean_plan.md.
+- 2026-12-20, item 1 continued: **A6 LEAN** (`BetT2.lean`: Z2, U ≡ −3σ mod 9, T2 factor, ≤ 3 roots).
+  - Standard axioms; leanchecker passed.
+  - decide audit: a sharp instance (exactly 3 roots) and a wrong variant (T3 pair, 9 roots).
+  - BetDefs/BetWords statement audit: FAITHFUL. Four notes for A8 are recorded in bet2prime_lean_plan.md.
+  - Remaining for the finite Theorem A: A7 (block Cauchy–Schwarz), A8 (pair-sum + g-average, mod-3^n dependence, g↔h reindex), A9.
