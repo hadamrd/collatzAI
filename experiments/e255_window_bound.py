@@ -12,13 +12,14 @@ Needed for W_D' (crude form): factor <= rho0*sqrt(3) = 0.962 at theta = 1/2.  k 
 3 * sum_j q_j^2 = lambda_1 = 1.032 (q_j = class masses mod 6) if the max-target state is reachable.
 Letters <= A; the tail mass of letters > A is added as a rigorous worst case (pass assumed): we use weights
 p_x for x <= A and a fudge E = 1 - sum p_x per letter, giving V_t <= ... (printed separately as 'tail bound').
-Usage: python e255_window_bound.py KMAX A theta [shell]
+Usage: python e255_window_bound.py KMAX A theta [shell] [untied]
+  untied: restrict to paths with D = B - A != 0 (mod 2*3^t) at every step (tied paths go to the transversality part).
 """
 import sys
 import numpy as np
 
 
-def run(k, A, th, shell):
+def run(k, A, th, shell, untied=False):
     pw = np.array([(1 - th) * th ** (x - 1) for x in range(1, A + 1)])
     best = 0.0; bestg = None
     gs = [g for g in range(3 ** (k + 1)) if g % 3 == 2 and ((g + 1) % 9 != 0 if shell == 1 else True)]
@@ -44,8 +45,16 @@ def run(k, A, th, shell):
                     else:
                         nR = (u // 3) % Pm; nRp = (up // 3) % Pm
                         val = V[nR, nRp, Ax % Lm, By % Lm]
+                    if untied:
+                        ok = ok & ((Ax - By) % L != 0)   # forbid D = B - A = 0 (mod 2*3^t) after the step
                     Vt += pw[xi] * pw[yi] * np.where(ok, val, 0.0)
             V = Vt
+        if untied:
+            Vs = V.copy()
+            P = 3 ** k; L = 2 * 3 ** k
+            for a in range(L):
+                Vs[:, :, a, a] = 0.0          # start states must be untied too
+            V = Vs
         m = float(V.max())
         if m > best:
             best = m; bestg = g
@@ -55,11 +64,12 @@ def run(k, A, th, shell):
 def main():
     KMAX = int(sys.argv[1]); A = int(sys.argv[2]); th = float(sys.argv[3])
     shell = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+    untied = len(sys.argv) > 5 and sys.argv[5] == 'untied'
     rho0 = (1 + th * th) / (1 + th) ** 2
     q = [sum((1 - th) * th ** (x - 1) for x in range(1, 400) if x % 6 == j) for j in range(6)]
     print(f"theta={th}: lambda1 = 3*sum q^2 = {3 * sum(v * v for v in q):.5f}; needed <= rho0*sqrt3 = {rho0 * 3 ** 0.5:.5f}")
     for k in range(1, KMAX + 1):
-        b, g = run(k, A, th, shell)
+        b, g = run(k, A, th, shell, untied)
         print(f"k={k}: 3^k max V_k = {3 ** k * b:.5f}  per-level factor = {(3 ** k * b) ** (1 / k):.5f}  (worst g = {g})", flush=True)
 
 

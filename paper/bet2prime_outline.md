@@ -748,3 +748,15 @@ cosets satisfies 3^r·max f_r = 0.12, 0.22, 0.35, 0.42, 0.46 (growth slowing). T
 - **Untied part (open, the bulk of the problem).** For D ≠ 0 the level contribution g^{−A}(1 − g^{−D}) injects a nonzero term into the
   digits (a unit if D is odd; valuation 1 + v(D) if D is even), so survival needs carries to cancel it level after level. Next: measure the
   untied survival split by v(D) (D ≡ 0 mod 3^k behaves like "tied for k levels"), aiming at a delay-class bound of Lemma G type for D.
+
+**5d update 3: the untied window contracts uniformly (e255 `untied`, VERIFIED at letters ≤ 8; LEAD).**
+Worst case over all carry states, over g mod 3^(k+1) in shell 1, restricted to paths with D = B − A ≢ 0 (mod 2·3^t) at every step:
+3^k·max V_k = 0.886, 0.745, 0.590 (k = 1, 2, 3), i.e. per-level factor 0.886, 0.863, 0.839, **below the needed ρ₀√3 = 0.962 and
+decreasing in k**. Unrestricted: 1.029, 1.038, 1.042 (the excess is entirely the tied/near-tied states).
+- Because the max is over every start state, k-windows chain: an untied path over m levels has letter-only growth ≤ (0.839)^m·const,
+  uniformly in history and coset. This is the history-uniform bound that the delayed classes need, restricted to untied paths.
+- Remaining for a proof: (i) letters > 8 (rigorous tail term; the k = 1 unrestricted value 1.029 vs 1.032 at 16 letters shows
+  the truncation is small but must be bounded); (ii) "near-tied" paths, D ≡ 0 (mod 2·3^t) but D ≠ 0, excluded here and needing
+  their own treatment (they behave like tied for about v₃(D) levels: delay-class structure again); (iii) gluing with the exactly-tied
+  part (per-excursion transversality) and the summability over excursions.
+- Plan: Lemma D (bulk) = [untied windows contract, uniform] + [tied excursions vanish on average, transversality] + [near-tied: delay bound].

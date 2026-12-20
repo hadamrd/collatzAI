@@ -2451,3 +2451,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - θ = ½, shell 1, r = 4 → 5: ratios f⁽⁰⁾ 0.375, f⁽¹⁾ 0.222, f⁽≥²⁾ 0.137 (ρ₀ = 0.556). The delayed classes decay *faster* than the good class. G_1 (global, m = 4) holds there.
   - Shells 2–3 (near −1): f⁽¹⁾ ratio up to 0.948 and f⁽≥²⁾ 0.640. The slow delayed decay sits near −1, where Haar mass is small.
   - The r = 6 run at letters ≤ 30 hit the 30-minute cap; it was rerun at letters ≤ 16.
+- 2026-12-20, W_D′ lead. e256: bulk-shell tied share ≈ 1% (r = 4, 5). e255 restricted to untied paths: worst-case per-level factor 0.886, 0.863, 0.839 (k = 1..3, letters ≤ 8), below the needed 0.962; unrestricted 1.029–1.042. So the only obstruction to a history-uniform bound is the tied/near-tied states. Outline 5d update 3 gives the three-part plan. Heavy runs paused: the user reported the PC slow (Chrome/VS Code load; my job had finished, peak 528 MB, capped 15% CPU).
