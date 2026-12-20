@@ -11,7 +11,12 @@ Replay tool: `experiments/lean_replay.ps1 lean\File.lean thm1,thm2` (compile →
   - A0 + A1 LEAN (`BetDefs.lean`, 2026-12-20);
   - T1 pieces LEAN (`BetT1.lean`, `BetT1Count.lean`);
   - torsion core LEAN (`BetTorsion.lean`).
-- Next: A0′ word-sum form, then the pair-sum form of X_n, then A6 (T2, paper first), A7, A8 and A9.
+- **Status 2026-12-20: item delivered; all pieces LEAN** (details in `bet2prime_lean_plan.md`):
+  - finite averaged form for any P with ρ < 1 (`BetThmAg.thmA_g`), with the bridge to the g-law;
+  - unconditional instances at θ = 3/5 (`BetA10`) and θ = 101/200 (`BetA10b`), the latter within 0.0011 of θ*;
+  - the untruncated law (`BetKinf`, `BetA10bInf`);
+  - the a.e. step in finite cylinder form, in a separate file (`BetAE.ae_finite`, `BetA10bInf.ae_101_200`).
+- Not in Lean: the Haar-measure packaging (N, T → ∞), and sup Q_n < ∞ ⇒ L² density.
 
 ## Status of earlier Lean files
 

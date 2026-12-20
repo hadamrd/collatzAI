@@ -2425,3 +2425,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Remaining on paper: the N, T → ∞ measure packaging, and sup Q < ∞ ⇒ L² density.
   - leanchecker passed for BetKinf and BetAE, run separately. One earlier BetKinf run stalled (no CPU or I/O for 14 min); it was killed and rerun.
   - Fresh-agent statement audit: all four claims FAITHFUL. Caveats are in the README.
+- 2026-12-20, item 1: **A10′ LEAN: Theorem A at θ = 101/200** (`BetA10b`, `BetA10bInf`). This is within 0.0011 of the method's θ* = 0.503973.
+  - T3b reduces exactly to residue conditions: a ≡ b (6), u ≡ v (2), and u − v ≡ (−1)^u·(a−b)/6 (mod 3).
+  - Hence w₃ ≤ ΣP²·(H₋ + H₊), using exact geometric class sums. The bound is tight in the limit (ratio 1.0000 at K = 26).
+  - norm_num shows ρ ≤ 0.997406 < 1 − 9/3500.
+  - Consequences: avg Q_n ≤ 3500 for the truncated and untruncated laws, and the a.e. finite form with constant 3500.
+  - e249: BAD 0. W1 (θ = ½) gives 1.0101; W3 fails 34,200 times. W2 turned out vacuous (Cinf(1) = Cinf(2)), recorded as such.
+- 2026-12-20: **outline §5 caveat 1 resolved** (VERIFIED, exact; `experiments/e250_rho_symbolic.py`). The closed form ρ₋(θ) = 3σ + 9σ(H₋ + H₊) is strictly decreasing on (0,1), and crosses 1 exactly once, at θ* = 0.503973.
+  - Method: Sturm sequences in Fractions. The numerator, after removing (1−θ) factors, has degree 28. The derivative numerator has no root in (0,1).
+  - W1 (no factor 9) gives a different root, 0.500422.

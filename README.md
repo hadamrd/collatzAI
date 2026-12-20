@@ -123,8 +123,35 @@ A fresh-agent statement audit rated `BetKinf` and `BetAE` FAITHFUL. Caveats:
 - With the constant 310 the bound only says something for T > 310. The
   paper's B(0.6) is about 3.87.
 
+**Down to θ = 101/200 = 0.505** (`BetA10b.thmA_101_200`,
+`BetA10bInf.thmA_101_200_inf`, `BetA10bInf.ae_101_200`). The charged-pair
+condition reduces to residues (`T3b_imp`):
+- the first letters satisfy a ≡ b (mod 6); write a − b = 6t;
+- the second letters satisfy u ≡ v (mod 2) and u − v ≡ (−1)^u t (mod 3).
+
+So w₃ is bounded by exact geometric class sums. The bound equals the true
+infinite-letter w₃: the ratio to the truncated w₃ is 1.0000 at K = 26 in
+`experiments/e249_A10b_audit.py`. At θ = 101/200 it gives ρ ≤ 0.99741 < 1,
+which norm_num checks exactly. The consequences:
+- avg Q_n ≤ 3500 for every truncation and for the untruncated law;
+- the finite-form a.e. statement holds with 3500 in place of 310.
+
+This is proved at the single point θ = 0.505, within 0.0011 of the method's
+threshold θ* = 0.503973. At θ = ½ the same bound gives 1.0101 > 1, as it must.
+
+Facts about θ* itself are checked outside Lean
+(`experiments/e250_rho_symbolic.py`, exact Sturm sequences): the closed form
+ρ(θ) is strictly decreasing on (0,1), and it crosses 1 exactly once, at θ*.
+
+A fresh-agent statement audit rated `BetA10b` and `BetA10bInf` FAITHFUL. Its
+caveats:
+- Lean proves only the inequality w₃ ≤ bound. That the bound equals the true
+  w₃ is a numerical check.
+- The constant 3500 is far above the true averages.
+
 Not yet in Lean:
-- ρ < 1 for θ between θ* and 0.567;
+- a single Lean statement for every θ > θ*. Each rational θ > θ* needs its own
+  numeric certificate;
 - the two measure-theoretic packaging steps just listed.
 
 ## What is *not* in Lean (the "syr ↔ Tao" gap)

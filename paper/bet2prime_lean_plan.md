@@ -19,6 +19,28 @@ Status (2026-12-20, item 1 continued): **A0′ LEAN** in `BetWords.lean` (`syrg_
 - Wrong variants, tested pair by pair (the global weight is a↔b symmetric, so the −d/3 sign error leaves it unchanged): correct σ gives 0/520 mismatches in the T2 classification; W1 (−d/3) gives 230/520; W2 (drop (−1)^{u₁}) gives 117/520.
 - Lean plan for A6: a generic lemma "U ≡ 3·unit (mod 9) ⇒ any two roots agree mod 3^{k−1} ⇒ ≤ 3 roots", the analogue of `BetT1.root_unique_of_factor`; then the mod-9 expansion of S_A in h-coordinates.
 
+Status (2026-12-20): **A10′ LEAN: Theorem A at θ = 101/200 = 0.505, within 0.0011 of θ\*** (`BetA10b`, `BetA10bInf`).
+- `T3b_imp`: T3b(a,u,b,v) ⇒ a ≡ b (6) and clsN(t mod 3, u mod 6, v mod 6), where a − b = 6t and the condition is u ≡ v (2), u − v ≡ (−1)^u t (3).
+  - Proved by omega after case-splitting the parities.
+  - e249 also checks the converse for a ≠ b: 0 failures over a, b < 40 and u, v < 30. So the residue form is exact.
+- `class_le`: the class sums mod 6 are ≤ G_α = P(rep α)/(1−θ⁶).
+- `C_le`: the second-letter sum is ≤ Cinf(r), a sum of 36 products of G's.
+- `per3_le`: a period-3 geometric bound.
+- `row_gt`, `row_lt`: pairs at distance 6(k+1) carry the weight Cinf(±(k+1) mod 3).
+- `w3_le` with `pairs_le'`: w₃ ≤ ΣP²·(H₋ + H₊).
+- `rho_num` (norm_num): 3σ + 9σ(H₋ + H₊) ≤ 1 − 9/3500 at θ = 101/200, where σ = (1−θ)/(1+θ).
+- **`thmA_101_200`**: avgQ ≤ 3500 for every K and n ≥ 1. **`thmA_101_200_inf`**: the same bound for the untruncated law.
+- `ae_general` (any θ, B), and **`ae_101_200`**: #{g mod 3^N : max_{n≤N} Q_n > T} ≤ 3500·3^(N−1)/T.
+- Standard axioms; leanchecker passed (BetA10b, BetA10bInf). Fresh-agent statement audit: FAITHFUL (proved at the point θ = 0.505 only; the bound being exact is numerical).
+- e249:
+  - T3b_imp BAD 0; converse BAD 0; C_le BAD 0; w₃ bound BAD 0.
+  - The ratio of the truncated w₃ to the Lean bound is 0.717, 0.995, 0.9998 and 1.0000 at K = 8, 14, 20, 26. So the bound is the exact infinite w₃.
+  - ρ bound = 0.997406.
+  - W1 (θ = ½) gives 1.010084 ≥ 1, as it must.
+  - W3 (drop the parity condition) makes the converse fail 34,200 times.
+  - A planned W2 (swap Cinf(1) and Cinf(2)) turned out to be vacuous: Cinf(1) = Cinf(2) exactly, so H₋ = H₊.
+- Soundness note: thmA_101_200 does not depend on Cinf being exact. The chain w₃ ≤ ΣP²(H₋ + H₊) is proved for whatever Cinf is, and exactness only affects how far down in θ the bound reaches.
+
 Status (2026-12-20): **gap (b) closed, and the a.e. step in finite cylinder form, LEAN at θ = 3/5** (`BetKinf`, `BetAE`).
 - `BetKinf`: definitions and results for the untruncated law.
   - `lawInf g P n x = ∑' w : Fin n → ℕ, (∏ P(w i))·[serg = x]` is the law with infinitely many letters.

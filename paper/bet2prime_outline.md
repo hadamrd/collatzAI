@@ -201,6 +201,11 @@ From DQ: **(Ψ(z) − Ψ(z′))/(z − z′) ≡ d − 3(u₁ε^{u₁} − v₁�
 
 **Caveats for the auditor.**
 1. Monotonicity of ρ₋ in θ is checked only on the table grid; the closed form should be checked symbolically.
+   - **Resolved 2026-12-20 (VERIFIED, exact)** by `experiments/e250_rho_symbolic.py`.
+   - Closed form: ρ₋ = 3σ + 9σ(H₋ + H₊) with σ = (1−θ)/(1+θ), the residue-class form of w₃ (`BetA10b`). Its limit equality with the truncated w₃ is checked in e249.
+   - Sturm sequences in exact rationals show ρ₋ − 1 = N/D with D > 0 on (0,1).
+   - N − D, after removing the factors (1−θ), has degree 28 and exactly one root in (0,1), at 0.503973.
+   - The derivative numerator has no root in (0,1), and ρ₋′(½) < 0. So ρ₋ is strictly decreasing on (0,1), and θ\*₋ is the unique crossing.
 2. The decomposition must treat the fold letters a ≡ b mod L as genuine a ≠ b pairs. It does, because the proof uses infinite letters.
 3. The DQ congruences are used for *all* z ≠ z′ in 3Z₃, not only nearby ones. That is the point that makes T1 and T2 global.
 
