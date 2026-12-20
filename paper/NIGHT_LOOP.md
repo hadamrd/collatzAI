@@ -17,7 +17,7 @@ Tasks, in order (mark [x] when done):
 - [x] N3. (done 2026-12-20, BetTorsion.lean LEAN, e232) Lean, torsion lemma core (it has a proof). If h ≡ −1 mod 3^n, then Yh E n h ≡ Σ 3^i(−1)^{E i} mod 3^n, and ε ↦ Σ_{i<n} 3^i ε_i is injective mod 3^n on {±1}^n. New file BetTorsion.lean, then the audit: Python Fractions, a wrong variant, a fresh-agent statement audit.
 - [x] N4. (done 2026-12-20, BetT1Count.lean LEAN, e233) Lean, T1 exact count = 1 (audit narrowing (a)): injective ⇒ bijective on the 3^{k−1} classes, so the root exists.
 - [x] N5. (done 2026-12-20 01:xx, in LOG.md) Track Δ close-out. When the agent's follow-up (crossing table and the 15 curves) arrives, record it and close Track Δ.
-- [ ] N6. Morning summary: 10 lines in LOG.md, and a final message.
+- [x] N6. (superseded by D5) Morning summary: 10 lines in LOG.md, and a final message.
 
 Tick counter: 1 / 8
 
@@ -25,6 +25,6 @@ Tick counter: 1 / 8
 Work continuously in-session. Cron ticks are only a fallback if the session goes idle. Fixed list, no additions; same caps and rules.
 - [x] D1. (applied 2026-12-20) Apply the fresh-agent audit verdict on the barrier lemma (outline §5b); fix or downgrade the labels.
 - [x] D2. (done, outline §5b "Long-depth confirmation") Record the e235 r = 300 run (does φ_r turn up at θ = ½ and 0.5001, as the renewal predicts?).
-- [ ] D3. Per-shell closing below θ_c: e224 depth 7 at θ = 0.5002 (one heavy job). Closing depth by shell; confirm that the bulk closes while the −1 coset cannot.
+- [x] D3. (done, LOG 2026-12-20) Per-shell closing below θ_c: e224 depth 7 at θ = 0.5002 (one heavy job). Closing depth by shell; confirm that the bulk closes while the −1 coset cannot.
 - [x] D4. (written 2026-12-20; referee: correct, fixes applied) Write the DQ_r classification (Theorem A_r) as a full paper proof. It is still DRAFT, and every conditional result depends on it.
-- [ ] D5. Summary: 10 lines in LOG.md, a final message, then delete the cron.
+- [x] D5. (done) Summary: 10 lines in LOG.md, a final message, then delete the cron.

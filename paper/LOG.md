@@ -2356,3 +2356,19 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The block-only difference quotient q, then cases (i) similarity, (ii) no collision, (iii) Cauchy–Schwarz via Y_{wτ} = Y_w + 3^r g^{−S(w)}Y_τ.
   - Exact link to e224's signature. Fresh-agent referee check launched.
 - 2026-12-20, D2: φ_r to r = 300 matches the renewal rate λ to 4 digits (½: 1.0006; 0.5001: 1.0004; 0.5004: 0.9996). φ_r turns up at θ = ½ (VERIFIED, lower-bound values).
+- 2026-12-20, D3 (θ = 0.5002, inside the barrier interval; e224 depth 7, letters ≤ 30, certified given A_r).
+  - Shells 1–2 close by depth ≤ 7: s=1 at depth 5 (126), 6 (33) or 7 (3); s=2 at depth 6 (36) or 7 (18). That is 216/243 = 88.9% of the minus half.
+  - Shells ≥ 3 fail at depth 7, as expected. CONJ M: 5/5 more (39/39 total).
+  - So below θ_c the bulk closes while the −1 coset cannot: exactly the per-shell picture.
+
+### Summary of the 2026-12-20 day session (D5)
+1. LEAN: BetTorsion.torsion_collide (near −1: collision mod 3^n ⟺ parities agree) and BetT1Count.T1_card_eq_one (exactly one root). Both audited.
+2. PROVED (paper, refereed): a full written proof of Theorem A_r (DQ_r classification). Every conditional result rests on it.
+3. PROVED: D′ ⟸ per-shell D (dominated convergence). The window r ≤ 2s is not the needed regime.
+4. Exact pair chain for the −1 coset (matches e224 to every digit, reaches r = 300). CONJ M (−1 is the worst coset): VERIFIED 39/39.
+5. Renewal: φ_r ~ λ^r, with 1 = A₂/λ + Σg_jλ^{−j}. λ < 1 iff θ > θ_c = 0.500242 (VERIFIED; the r = 300 rates match to 4 digits).
+6. Barrier PROVED: closed-form g₃; for θ ∈ (½, 0.5001492), f_r(B_r(−1)) → ∞. "Never closes" is VERIFIED for r ≤ 300.
+7. Conditional: CONJ M + φ_r → 0 ⇒ the a.e. theorem for θ > 0.50024 (Theorem A has 0.503973).
+8. The uniform/worst-coset route cannot reach ½. Below θ_c only per-shell D′ can work. D3 confirms that the bulk closes at θ = 0.5002.
+9. Open: Lemma D′ (per-shell, regime r > 2s); CONJ M; the untied-rate premise behind θ_c.
+10. Process: one bad launch (θ = 0.99 with a meaningless truncation, and a second heavy job) was stopped within minutes.
