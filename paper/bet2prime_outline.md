@@ -771,3 +771,17 @@ decreasing in k**. Unrestricted: 1.029, 1.038, 1.042 (the excess is entirely the
   the factor is ≤ 0.889. Inside N_k \ N_{k+1} a path behaves like a tied path for about k levels (delay structure), and the exactly tied
   part is handled by per-excursion transversality. What must be shown is that time spent in N_k costs enough: a stay in N_k should
   require D's base-3 digits to keep cancelling, and averaging over g should charge each such cancellation (INFERENCE).
+
+**5d update 5: the near-tied nesting is shallow, and the mod-6 layer is absorbed by 2–3-level windows (e257, e255 mod18).**
+- e257 (θ = ½, letters ≤ 16): share of shell-1 E f_r with D ≡ 0 (mod M):
+
+  | r | mod 2 | mod 6 | mod 18 | mod 54 | mod 162 | D = 0 (tied) |
+  |---|---|---|---|---|---|---|
+  | 4 | 0.610 | 0.124 | 0.009 | 0.007 | 0.007 | 0.007 |
+  | 5 | 0.543 | 0.132 | 0.014 | 0.010 | 0.010 | 0.010 |
+
+  Beyond mod 18 essentially everything left is exactly tied. So the hierarchy has one real intermediate layer, N₁ \ N₂ (D ≡ 0 mod 6, ≢ 0 mod 18, ≈ 12%).
+- e255 with only D ≡ 0 (mod 18) forbidden (paths may visit N₁): per-level worst case 1.016 (k = 1), **0.940 (k = 2, rigorous tail,
+  letters ≤ 16)**, 0.901 (k = 3, letters ≤ 8, truncated). So windows of length ≥ 2 absorb the mod-6 layer below the needed 0.962.
+- Revised plan for bulk Lemma D: [paths avoiding N₂ contract uniformly, ≤ 0.940/level, window 2] + [N₂ = tied + deep near-tied:
+  per-excursion transversality, plus summability] . The N₂ share is ≈ 1–1.4% of the weight in the bulk shell.

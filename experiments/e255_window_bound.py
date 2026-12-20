@@ -13,13 +13,15 @@ Needed for W_D' (crude form): factor <= rho0*sqrt(3) = 0.962 at theta = 1/2.  k 
 Letters <= A; the tail mass of letters > A is added as a rigorous worst case (pass assumed): we use weights
 p_x for x <= A and a fudge E = 1 - sum p_x per letter, giving V_t <= ... (printed separately as 'tail bound').
 Usage: python e255_window_bound.py KMAX A theta [shell] [untied]
+  modM (M = 6, 18, 54): forbid only D = 0 (mod M) at every step and at the start.
   untied: restrict to paths with D = B - A != 0 (mod 2*3^t) at every step (tied paths go to the transversality part).
 """
 import sys
 import numpy as np
+NEED = 0
 
 
-def run(k, A, th, shell, untied=False):
+def run(k, A, th, shell, untied=False, modf=None):
     pw = np.array([(1 - th) * th ** (x - 1) for x in range(1, A + 1)])
     best = 0.0; bestg = None
     Mt = [0.0] * (k + 1)
@@ -27,13 +29,13 @@ def run(k, A, th, shell, untied=False):
     for g in gs:
         V = None  # V at precision t-1, indexed by (R, R', A mod 2*3^(t-1), B mod 2*3^(t-1))
         for t in range(1, k + 1):
-            P = 3 ** t; L = 2 * 3 ** t
+            P = 3 ** t; L = 2 * 3 ** (max(t, NEED) if modf else t)
             gi = pow(g, -1, 3 ** (k + 1))
             gp = np.array([pow(gi, a, P) for a in range(L)], dtype=np.int64)  # g^-a mod 3^t, a mod L
             R = np.arange(P)[:, None, None, None]; Rp = np.arange(P)[None, :, None, None]
             Aa = np.arange(L)[None, None, :, None]; Bb = np.arange(L)[None, None, None, :]
             Vt = np.zeros((P, P, L, L))
-            Pm = 3 ** (t - 1); Lm = 2 * 3 ** (t - 1)
+            Pm = 3 ** (t - 1); Lm = 2 * 3 ** (max(t - 1, NEED) if modf else t - 1)
             for xi, x in enumerate(range(1, A + 1)):
                 Ax = (Aa + x) % L
                 for yi, y in enumerate(range(1, A + 1)):
@@ -46,16 +48,20 @@ def run(k, A, th, shell, untied=False):
                     else:
                         nR = (u // 3) % Pm; nRp = (up // 3) % Pm
                         val = V[nR, nRp, Ax % Lm, By % Lm]
-                    if untied:
+                    if modf:
+                        ok = ok & ((Ax - By) % modf != 0)
+                    elif untied:
                         ok = ok & ((Ax - By) % L != 0)   # forbid D = B - A = 0 (mod 2*3^t) after the step
                     Vt += pw[xi] * pw[yi] * np.where(ok, val, 0.0)
             V = Vt
             Mt[t] = max(Mt[t], float(V.max()))
-        if untied:
+        if untied or modf:
             Vs = V.copy()
-            P = 3 ** k; L = 2 * 3 ** k
-            for a in range(L):
-                Vs[:, :, a, a] = 0.0          # start states must be untied too
+            Lk = Vs.shape[2]
+            for a in range(Lk):
+                for b in range(Lk):
+                    if (a - b) % (modf if modf else Lk) == 0:
+                        Vs[:, :, a, b] = 0.0   # start states must avoid the forbidden set too
             V = Vs
         m = float(V.max())
         if m > best:
@@ -67,11 +73,14 @@ def main():
     KMAX = int(sys.argv[1]); A = int(sys.argv[2]); th = float(sys.argv[3])
     shell = int(sys.argv[4]) if len(sys.argv) > 4 else 0
     untied = len(sys.argv) > 5 and sys.argv[5] == 'untied'
+    modf = int(sys.argv[5][3:]) if len(sys.argv) > 5 and sys.argv[5].startswith('mod') else None
+    global NEED
+    NEED = {6: 1, 18: 2, 54: 3}.get(modf, 0) if modf else 0
     rho0 = (1 + th * th) / (1 + th) ** 2
     q = [sum((1 - th) * th ** (x - 1) for x in range(1, 400) if x % 6 == j) for j in range(6)]
     print(f"theta={th}: lambda1 = 3*sum q^2 = {3 * sum(v * v for v in q):.5f}; needed <= rho0*sqrt3 = {rho0 * 3 ** 0.5:.5f}")
     for k in range(1, KMAX + 1):
-        b, g, Mt = run(k, A, th, shell, untied)
+        b, g, Mt = run(k, A, th, shell, untied, modf)
         # rigorous tail (letters > A counted as always passing, worst case):
         # V_t^full <= V_t^trunc + err_t,  err_t = err_{t-1} * m2 + (1 - m2) * U_{t-1},  U_t = Mt[t] + err_t
         m1 = 1 - th ** A; m2 = m1 * m1
