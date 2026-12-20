@@ -288,3 +288,15 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
    singular point, integer or not, so the measure cannot distinguish integer cycles from rational periodic points at all.
 - **Reading.** "We know where the problem lives (critical point, crossing in a family, difficulty in a null set) and lack the object":
   fair. Consequence for Bet 2′: Theorem A lives on the off-critical side and cannot reach θ = ½ or g = 2.
+
+## I27 (2026-12-20). Next frontier: Lemma D via per-level jet randomization (outline §5d)
+- **Choice and why.** Lemma D is the only step between Theorem A (θ* = 0.504) and the sharp a.e. statement "L² ⟺ θ > ½",
+  the 3-adic analogue of Solomyak's theorem. That sharp statement is what would make the Bet 2′ note worth publishing.
+- **Mechanism.** At each new depth, one new coset digit and one new deepest letter pair enter. The coset digit randomizes the
+  Δ′ digit (exactly ⅓) when v(Δ″) = 1; the letters pay ≤ ρ₀ for the Δ digit. So good pairs contract by ρ₀ on every coset
+  (Lemma G, tight). Class-j pairs (v(Δ″) = 1+j) are randomized with delay j (Lemma G_j, shell average only).
+- **Gap W_D′ (named).** Control the delayed classes: Σ_j ρ₀^{−2j} E f_{2j+2}^{(≥j)} < ∞. Crude bounds miss; best crude
+  variant (spend coset digits z_1..z_j on the Δ″ digits via Δ‴, which has v = 1 minimal) misses by the factor
+  (λ₁/ρ₀)²/3 ≈ 1.15 at θ = ½. Closing needs a ≈ 7% better letter-only factor in the delay window (≤ ρ₀√3 = 0.962 instead
+  of λ₁ = 1.032): the max-target bound is the loss, and the next letter's residue mod 3 spreads the targets (INFERENCE).
+- **CONJ S1.** Shell-1 mean charged weight ≍ c(θ)·3^{−r} (random-2D-image law), VERIFIED r ≤ 7.

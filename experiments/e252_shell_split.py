@@ -53,7 +53,18 @@ def coset_split(r, g0, A, th):
     nS = q * q
     m = np.zeros(nS); mb = np.zeros(nS * 9)
     g9 = g0 % 9; gi9 = pow(g9, -1, 9)
+    law2 = law.reshape(S, nlab)
+    same_b = 0.0
     for a in range(1, A + 1):
+        # same-first-letter part of the Y''-refined collision: for fixed a, (u-state) -> sig is injective, but
+        # different labels (u1 mod 6) can share Y'' mod 9, so group labels by their Y'' value (FIX 2026-12-20).
+        t0a = (a * a * pow(gi9, a, 9)) % 9
+        for v in range(9):
+            labs = [l for l in range(nlab)
+                    if (t0a + 3 * (((a + l) ** 2) % 3) * (1 if (a + l) % 2 == 0 else 2)) % 9 == v]
+            if labs:
+                col = law2[:, labs].sum(axis=1)
+                same_b += pw[a - 1] ** 2 * float(np.dot(col, col))
         Y2 = (e[a] * base) % q
         D2 = (c[a] * base + 3 * e[a] * D) % q
         cls = Y2 + q * D2
@@ -67,10 +78,37 @@ def coset_split(r, g0, A, th):
             mb += np.bincount(cls * 9 + Ypp, weights=wgt, minlength=nS * 9)
     lawS = law.reshape(S, nlab).sum(axis=1)
     same = float(np.sum(pw ** 2) * np.sum(lawS ** 2))
-    same_b = float(np.sum(pw ** 2) * np.sum(law ** 2))   # (a, u-state, label) -> class is injective
     f = P * (float(np.dot(m, m)) - same)
     fb = P * (float(np.dot(mb, mb)) - same_b)
     return f, fb
+
+
+def brute(r, g0, A, th):
+    """Independent check: enumerate r-blocks directly, Y = sum 3^i g^-A_i, D = (Y(g1)-Y(g0))/3^(r-1), Y'' mod 9."""
+    import itertools
+    M = 3 ** (3 * r)
+    g1 = g0 * (1 + 3 ** (r - 1))
+    h0 = pow(g0, -1, M); h1 = pow(g1, -1, M)
+    p = lambda x: (1 - th) * th ** (x - 1)
+    cls = {}
+    for w in itertools.product(range(1, A + 1), repeat=r):
+        S = 0; Y0 = 0; Y1 = 0; Ypp = 0; wt = 1.0
+        for i, x in enumerate(w):
+            S += x; wt *= p(x)
+            Y0 += 3 ** i * pow(h0, S, M); Y1 += 3 ** i * pow(h1, S, M)
+            Ypp += 3 ** i * S * S * pow(h0, S, M)
+        D = ((Y1 - Y0) % M) // 3 ** (r - 1)
+        key = (Y0 % 3 ** r, D % 3 ** r)
+        cls.setdefault(key, []).append((w[0], Ypp % 9, wt))
+    f = fb = 0.0
+    for L in cls.values():
+        for (a, ya, wa) in L:
+            for (b, yb, wb) in L:
+                if a != b:
+                    f += wa * wb
+                    if ya == yb:
+                        fb += wa * wb
+    return 3 ** r * f, 3 ** r * fb
 
 
 def v3(n):
@@ -81,6 +119,15 @@ def v3(n):
 
 
 def main():
+    if sys.argv[1] == '--brute':
+        A = int(sys.argv[2]); th = float(sys.argv[3]); worst = 0.0
+        for r in (3, 4):
+            for g0 in [g for g in range(3 ** (r - 1)) if g % 3 == 2]:
+                f1, b1 = coset_split(r, g0, A, th); f2, b2 = brute(r, g0, A, th)
+                worst = max(worst, abs(f1 - f2) / max(f2, 1e-12), abs(b1 - b2) / max(b2, 1e-12))
+                print(f"r={r} g0={g0}: recursion f={f1:.6e} fb={b1:.6e} | brute f={f2:.6e} fb={b2:.6e}")
+        print(f"max relative mismatch = {worst:.2e}")
+        return
     RMAX = int(sys.argv[1]); A = int(sys.argv[2]); th = float(sys.argv[3])
     ref = None
     try:

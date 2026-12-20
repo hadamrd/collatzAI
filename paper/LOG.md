@@ -2441,3 +2441,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-20, ops note: builds of BetKinf, BetAE, BetA10b and BetA10bInf peaked at 3.85–3.92 GB, including the run_capped wrapper. That is under the 4 GB cap but over the Workstream 0 "split above 3.8 GB" rule.
   - The cost is the topology/limits imports (InfiniteSum, SpecificLimits).
   - Rule for future files: finite-level work must not import BetKinf. Import BetA10/BetThmAg instead (about 3.5 GB).
+- 2026-12-20 (self-directed, after the user's "pick the next frontier"): ideas I26 (six-facet synthesis reviewed) and **Lemma D reopened** (outline §5d, ideas I27).
+  - e252: charged weight split by v(Δ″). Cross-check against the e224 dump: 0 mismatches (r ≤ 5). Shell-1 class ≥ 1 share 0.30 → 0.13 (r = 3..6).
+  - **Lemma G (DRAFT proof, VERIFIED e253):** per parent coset, the good part (v(Δ″) = 1) contracts by ≤ ρ₀ = (1+θ²)/(1+θ)². θ = ½: 39 parents, 0 violations, max ratio 0.5556 = ρ₀ (tight); W1 (⅓) violated 20×.
+  - Lemma G_j (DRAFT, shell average): class j contracts by ρ₀ once m ≥ 2j+2. Reduction: Lemma D ⟸ gap W_D′ (delayed classes). Crude bounds miss by a factor ≈ 1.15.
+  - CONJ S1: 3^r·E_{shell 1} f_r ≈ 0.11–0.12 (θ = ½), ≈ 0.35 (θ = 0.6) for r = 3..7 (VERIFIED from the e224 dump).
+  - Bug fix (same day): e252's same-first-letter correction for the Y″ classes assumed injectivity of labels; fixed by grouping labels by Y″ value, and checked against an independent brute-force pair enumeration (r = 3, 4, letters ≤ 9: max relative mismatch 1e-12). Rerun of e253 with the fix: θ = ½: 0 violations / 39, max good ratio 0.5556 = ρ₀; θ = 0.6: 0 violations / 39, max 0.5312 = ρ₀ (tight at both); W1 (⅓) violated 20× at both; max per-parent bad ratio 0.937 (½), 0.707 (0.6). The bad-share figures in outline §5d came from the unfixed split and are to be re-measured (the shell-split rerun was interrupted).
