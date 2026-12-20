@@ -266,3 +266,25 @@ partition of Z₃^×:
   1. g = 2 itself at θ ∈ (θ*, ½ + δ). Theorem A says nothing about g = 2. Compare the exact Q_n(2) with avg_g Q_n at θ = 0.504 and 0.55 (Bet 1′ / W_D territory).
   2. A depth-3 refinement on the minus half (outline §5, DRAFT) would push θ* toward ½. The same residue reduction may give its charged weight in closed form, and then Lean certificates as here.
   3. Interval form in Lean (one statement for every θ ≥ 0.505). This needs a polynomial sign certificate of degree about 30, for example via a Bernstein/Pólya substitution. Low value; parked.
+
+## I26 (2026-12-20). Six-facet synthesis of the problem, reviewed (external synthesis; corrections and labels mine)
+Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with its review label.
+1. **Critical point (arithmetic, PROVED).** At θ = ½: letter entropy log 4 > log 3 (thick), collision sum Σ4^{−a} = 1/3, so the
+   diagonal L² term 3ΣP² = 1 exactly (4 − 1 = 3). Sharpenings: "thick" (log 4 > log 3) is the same inequality as the classical
+   negative drift log 3 − 2 log 2 < 0, so it is a reframing, not new; the qx+1, q ≥ 5 remark is the same drift heuristic.
+   "Exactly critical" holds for the diagonal only: off-diagonal collisions give ρ(½) = 1.010, and El Jaouhari shows f ∉ L² at
+   g = 2, so θ = ½ is just past the L² edge. Theorem A's θ* = 0.503973 is this criticality plus the off-diagonal correction.
+   "Tao's proof works only at the maximum of binary entropy": UNCHECKED, do not repeat.
+2. **Coincidences (partly right).** −1 fixed point (2 = 3−1): PROVED. Gersonides covers EXACT differences ±1 only (1,2,3,4,8,9);
+   approximate near-collisions of 2^s, 3^r are infinitely many (continued fraction of log3/log2), bounded by Baker. "Weil would say": rhetoric.
+3. **Average vs worst case (diagnosis fine; one claim false).** "Every tool measures averages" is FALSE: Krasikov–Lagarias
+   (≥ x^0.84 predecessors for every n ≢ 0 mod 3) is worst-case. Worst-case tools exist but are weak. "Tree more uniform than random": CONJ U (I22).
+4. **No finite object.** Finite-depth blindness = LOG Item 75 (PROVED/VERIFIED). Links to Conway undecidability / no spectral gap: SPECULATION
+   (Conway's theorem is about generalized Collatz maps, not this one).
+5. **Places protect each other.** INFERENCE / organizing idea (cf. adelic_view.md, I23–I24: thinness came from traps in the toys but from
+   low temperature in tilted Collatz, so "thin ⇔ archimedean trap" is already refuted in general).
+6. **Measure blind to the conjecture.** Track X: cycle-word sign ⇔ 2^S vs 3^k and "cheap at ½ ⇔ negative" are LEAN (BetCycles);
+   singular set upper bound PROVED, exact form CONJ (trackX_cycles.md). Strengthening: every word with 2^S < 3^k gives a rational
+   singular point, integer or not, so the measure cannot distinguish integer cycles from rational periodic points at all.
+- **Reading.** "We know where the problem lives (critical point, crossing in a family, difficulty in a null set) and lack the object":
+  fair. Consequence for Bet 2′: Theorem A lives on the off-critical side and cannot reach θ = ½ or g = 2.
