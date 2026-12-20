@@ -2321,3 +2321,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Only 1 of the 15 is the line g = t − 1, but it carries 0.771 of the θ = 0.3 level-6 excess. The other 14 carry 0.001 together.
   - INFERENCE: the 14 extras come from periodic tails with fixed-point denominator g^s − t^r = ±1 at (2,3) (2−3, 4−3, 8−9). By Gersonides (PROVED, classical), 2^s − 3^r = ±1 only for (s,r) ∈ {(1,1), (2,1), (3,2)}.
   - g² = t + 1 explains none of them.
+- 2026-12-20, night loop N1: per-shell decay table (VERIFIED).
+  - At θ = ½ and 0.6, the mean f_r in shell s falls geometrically after the shell: about ×½ for about s levels, then about ×⅓ per level. The degenerate value D_s decreases slowly in s.
+  - Empirical shell law (INFERENCE): f_r ≈ D_s 2^{−(r−s−1)}, then 3^{−(r−2s−1)}. As a bound it would give Lemma D′, with closing depth ≈ s + C(θ).
+  - Missing: a proof, and control of the cosets above the mean.

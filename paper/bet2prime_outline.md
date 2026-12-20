@@ -316,6 +316,32 @@ Closing depth of each depth-7 coset (g mod 3⁶), tabulated by s = v₃(g+1):
 - Mean f_r at θ = 0.501, r = 2..7: 0.0102, 0.0052, 0.0024, 0.0011, 0.00044, 0.00020. The ratio is about 0.45 per level.
 - **Consequence (certified given A_r).** At θ = 0.501, which is below θ\*₋ = 0.50397, a.e. g in a set of relative Haar measure 242/243 of the minus half has an L² density. This is the first result below the Theorem A threshold, but it is only positive-measure, not a.e.
 
+**Per-shell decay** (VERIFIED, `e224` dump + `e229_shell_decay.py`, letters ≤ 30, depth ≤ 7; night loop N1, 2026-12-20).
+
+Entries are the mean of f_r over the depth-r cosets in shell s = v₃(g₀+1). A star marks the coset that contains −1 (s = r−1).
+
+| θ = ½ | r = 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|
+| s = 1 | 0.01008\* | 0.00405 | 0.00147 | 0.000497 | 0.000159 | 0.000052 |
+| s = 2 | | 0.00727\* | 0.00327 | 0.00173 | 0.000508 | 0.000161 |
+| s = 3 | | | 0.00584\* | 0.00276 | 0.00148 | 0.000809 |
+| s = 4 | | | | 0.00490\* | 0.00238 | 0.00127 |
+| s = 5 | | | | | 0.00415\* | 0.00207 |
+| s = 6 | | | | | | 0.00354\* |
+
+Reading:
+- **Degenerate value.** D_s = f on the −1 coset, i.e. the starred diagonal. It decreases slowly in s, by a factor of about 0.84 per shell.
+- **After the shell.** The next step costs about ×0.40–0.50. Then come about ×0.53 steps until roughly r ≈ 2s+1, then about ×⅓ per level (shell 1: 0.36, 0.34, 0.32, 0.33; shell 2: 0.53, 0.29, 0.32).
+- **Empirical shell law (INFERENCE):** f_r(B ⊂ shell s) ≈ D_s · 2^{−(r−s−1)} for s+1 ≤ r ≤ 2s+1, and · 3^{−(r−2s−1)} beyond. It fits the expansion Δ = M₀ + 3^sζM₁ + O(3^{2s}): the degenerate parity structure survives until the 3^{2s} term, and after that the decay is generic, ⅓ per level.
+- **θ = 0.6:** same pattern. Shell 1 ratios 0.34, 0.32, 0.33, 0.33; shell 2 ratios 0.52, 0.33, 0.33; shell 3 ratios 0.52, 0.53. The starred values are 0.0283, 0.0168, 0.0106, 0.0069, 0.0046, 0.0031.
+- **Consequence if the law holds as a bound.**
+  - It would read f_r(B) ≤ D·λ^{r−s−1} with λ ≈ 0.55 and D = sup_s D_s ≤ f₂ = 9w₃⁻. This is a bound on the mean per shell; a bound for most cosets would be needed.
+  - Then NC_r ⊂ {s ≥ r − 1 − C(θ)}, with C(θ) = log(D/(1−A₂))/log(1/λ), up to the cosets above the mean.
+  - Hence Haar(NC_r) ≲ 3^{−(r−C(θ))} → 0. **That is Lemma D′, with closing depth ≈ s + C(θ) and C(θ) → ∞ as θ → ½, the director's prediction.**
+- What is missing:
+  - (i) a proof of the shell decay;
+  - (ii) control of cosets above the mean, e.g. via the max per shell or a Markov bound inside each shell.
+
 **Mechanism for D (INFERENCE, partly DRAFT).**
 - *Nesting.* If an (r+1)-pair is charged on a child coset B′ ⊂ B, then its r-truncation is charged on B.
 - *Two conditions per level.* The new letters x, y, appended after partial sums T and S, enter only at digit r. They must satisfy:
