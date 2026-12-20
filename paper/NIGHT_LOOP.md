@@ -16,7 +16,7 @@ Tasks, in order (mark [x] when done):
 - [ ] N2. Shell lemma on paper (DRAFT, in §5b). For g in shell s, expand the collision function Δ = M₀ + 3^s ζ M₁ + O(3^{2s}), with M₀ the degenerate system at −1. Try to bound the charged weight at depth r > s through the degenerate system (torsion lemma) times a decay in r − s. Record honestly where it fails.
 - [ ] N3. Lean, torsion lemma core (it has a proof). If h ≡ −1 mod 3^n, then Yh E n h ≡ Σ 3^i(−1)^{E i} mod 3^n, and ε ↦ Σ_{i<n} 3^i ε_i is injective mod 3^n on {±1}^n. New file BetTorsion.lean, then the audit: Python Fractions, a wrong variant, a fresh-agent statement audit.
 - [ ] N4. Lean, T1 exact count = 1 (audit narrowing (a)): injective ⇒ bijective on the 3^{k−1} classes, so the root exists.
-- [ ] N5. Track Δ close-out. When the agent's follow-up (crossing table and the 15 curves) arrives, record it and close Track Δ.
+- [x] N5. (done 2026-12-20 01:xx, in LOG.md) Track Δ close-out. When the agent's follow-up (crossing table and the 15 curves) arrives, record it and close Track Δ.
 - [ ] N6. Morning summary: 10 lines in LOG.md, and a final message.
 
 Tick counter: 0 / 8

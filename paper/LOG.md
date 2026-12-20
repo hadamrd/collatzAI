@@ -2316,3 +2316,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - g = 2 is typical at θ = ½ and 0.6, and anomalous at θ = 0.3 (×1.48 per level, 98th percentile). Exact Syracuse-type overlaps carry 78–99% of the excess.
     - Two variables: (a+2,1^∞) overlaps persist on g = t − 1. **g² = t + 1 is NOT an overlap curve; the lead's guess was wrong.** (2,3) is a transversal crossing of 15 overlap curves, with 32 exact overlaps against 9 at (−2,3). Finite-pair factors look generic.
 - 2026-12-20, orders (12) item 3: ρ\* = η\* = 1.64179. The cheap-at-some-θ threshold (1/ρ)(1−1/ρ)^{ρ−1} = 1/3 is the same equation as the Lagarias–Weiss covering constant η\* in covering_note.md, row D.
+- 2026-12-20, orders (12) items 1–2. Track Δ is **CLOSED** (agent, e231; cutoff: eventually periodic words, prefix ≤ 3, period ≤ 2, letters ≤ 4).
+  - (2,3) is the maximal crossing point: 15 curves and 32 overlaps. Compare (4,5), (6,7), (8,9): 1 curve each; (−2,3): 9; (2,7): 1; (2,5), (4,3), (5,3), (7,3): 0.
+  - Only 1 of the 15 is the line g = t − 1, but it carries 0.771 of the θ = 0.3 level-6 excess. The other 14 carry 0.001 together.
+  - INFERENCE: the 14 extras come from periodic tails with fixed-point denominator g^s − t^r = ±1 at (2,3) (2−3, 4−3, 8−9). By Gersonides (PROVED, classical), 2^s − 3^r = ±1 only for (s,r) ∈ {(1,1), (2,1), (3,2)}.
+  - g² = t + 1 explains none of them.

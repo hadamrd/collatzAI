@@ -72,3 +72,38 @@ Proof: P(−1) = Σ 3^j c_j with c_j ∈ {0, ±2}, and v(P(h)) = v(h − ρ) on 
 ## Open
 - Extend EP to prefix ≤ 6 and period ≤ 3. Test whether the θ = 0.3 remainder then shrinks toward the random median.
 - Count overlap curves through (2,3) as the EP size grows (finite or not?).
+
+## 6. Crossing multiplicity, orders (12) (script `experiments/e231_crossings.py`)
+Fixed cutoff for every point: EP infinite words, prefix ≤ 3, period ≤ 2, letters ≤ 4 (1024 words). Overlap curves = irreducible factors of numer(Y_u − Y_u') through the point.
+
+**Table (VERIFIED):**
+
+| Point | Where | Exact overlaps | Distinct curves |
+|---|---|---|---|
+| (2,3) | on g = t−1 | 32 | **15** |
+| (4,5), (6,7), (8,9) | on g = t−1 | 2 each | 1 each (the line) |
+| (−2,3) | on g² = t+1 | 9 | 9 |
+| (2,7) | off both | 1 | 1 |
+| (2,5), (4,3), (5,3), (7,3) | off both | 0 | 0 |
+| (3,8), (−3,8), (4,15) | on g² = t+1 | 0 | 0 |
+
+**Verdict on (2,3).**
+- (2,3) is the maximal crossing point among these.
+- g = t−1 explains only 1 of its 15 curves, and the other 14 pass through no other tested point.
+- g² = t+1 does not explain the extras either: none of the 14 passes through (−2,3).
+- INFERENCE: the extras come from periodic tails whose fixed-point denominator g^s − t^r is a unit at (2,3). These are 2−3 (period 1^∞, value −1), 4−3 (2^∞, value 1) and 8−9 ((12)^∞, (21)^∞, values −7 and −5). 13 of the 14 extra curves use such tails.
+- PROVED (classical, Gersonides): |2^s − 3^r| = 1 only for (s,r) = (1,1), (2,1), (3,2).
+
+**The 15 curves** (pairs written as prefix(period)^∞; each has a twin with every first letter shifted by +1):
+- g − t + 1 = 0 (pairs 3(1)~12(1), 4(1)~22(1)) carries **0.771 of D_6(2,6) at θ = 0.3**. With letters ≤ 6, e228 measured an EP share of 0.78.
+- The other 14 together carry 0.001 (each ≤ 0.0002). Generators per curve:
+  - g³+g²−gt−2t = 0: 14(2)~31(2)
+  - deg-4 quartics: 14(1)~33(2); 14(21)~33(12) and 33(21)~124(12); 123(2)~311(2)
+  - deg 5: 33(2)~122(1); 123(1)~313(2); 123(21)~313(12)
+  - deg 6: 142(1)~314(2); 142(21)~314(12)
+  - deg 7: 14(41)~312(23); 142(1)~331(2); 144(12)~314(1)
+  - deg 8: 143(21)~332(1)
+  - deg 9: 144(12)~333(2)
+
+  Full equations and gradients are in the e231 output.
+- **Marking:** only g = t−1 carries the θ = 0.3 excess (VERIFIED at this cutoff).
