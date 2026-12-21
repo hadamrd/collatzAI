@@ -244,3 +244,5 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Separation.lean was added to the lakefile roots, unchanged.
   - Replay PASSED. Prior-art grep: none. Audit e296. Fresh-agent attack: HOLDS.
   - Next lemma: the E1 instance of BetOverlap (unchanged plan).
+- 2026-12-21. **DONE: E1 instance** `BetOverlap.E1_exceptional` (θ ≤ 101/200). Replay PASSED; audit e300.
+  - **Next lemma:** an L = 4 block version of `Qgm_overlap`. It would lift the D2/E1 Lean ranges toward the window certificates (E1 up to 0.5199), and needs the class-merging bound for 4-blocks with several coinciding pairs.

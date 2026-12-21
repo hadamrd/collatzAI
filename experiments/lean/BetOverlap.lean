@@ -491,4 +491,125 @@ theorem D2_exceptional : ∃ z : ℤ_[3], z ^ 3 + z ^ 2 + 3 = 0 ∧ ‖z - 2‖ 
   rw [eventually_atTop]
   exact ⟨3 * m, fun n hn => (hm m le_rfl).trans ((hpow m).trans (hmono hn))⟩
 
+/-! ## The quadratic overlap point E1 (orders 18/19): root of g² + g + 3, pair (1,2,c+1) ~ (3,1,c) -/
+
+/-- Lower bound for the letter weights on `[1/2, 101/200]`. -/
+noncomputable def lbE (a : ℕ) : ℝ := if a = 0 then 0 else (99 / 200) * (1 / 2) ^ (a - 1)
+
+theorem lbE_nonneg (a : ℕ) : 0 ≤ lbE a := by unfold lbE; split_ifs <;> positivity
+
+theorem lbE_le {θ : ℝ} (h0 : 1 / 2 ≤ θ) (h1 : θ ≤ 101 / 200) (a : ℕ) : lbE a ≤ Pgeo θ a := by
+  unfold lbE Pgeo
+  split_ifs
+  · exact le_rfl
+  · exact mul_le_mul (by linarith) (pow_le_pow_left₀ (by norm_num) h0 _) (by positivity) (by linarith)
+
+/-- The constant of the E1 pair family `(1,2,c+1) ~ (3,1,c)`, `c ∈ {1,2,3}`, diagonal truncated at 8 letters. -/
+noncomputable def KE1 (θ : ℝ) : ℝ :=
+  27 * ((∑ a ∈ range 8, Pgeo θ a ^ 2) ^ 3 +
+    2 * ∑ c ∈ ({1, 2, 3} : Finset ℕ), (Pgeo θ 1 * Pgeo θ 2 * Pgeo θ (c + 1)) * (Pgeo θ 3 * Pgeo θ 1 * Pgeo θ c))
+
+theorem KE1_gt_one {θ : ℝ} (h0 : 1 / 2 < θ) (h1 : θ ≤ 101 / 200) : 1 < KE1 θ := by
+  have l := lbE_le h0.le h1
+  have hd : ∑ a ∈ range 8, lbE a ^ 2 ≤ ∑ a ∈ range 8, Pgeo θ a ^ 2 :=
+    sum_le_sum (fun a _ => pow_le_pow_left₀ (lbE_nonneg a) (l a) 2)
+  have hd3 : (∑ a ∈ range 8, lbE a ^ 2) ^ 3 ≤ (∑ a ∈ range 8, Pgeo θ a ^ 2) ^ 3 :=
+    pow_le_pow_left₀ (sum_nonneg (fun a _ => sq_nonneg _)) hd 3
+  have hp : ∀ c : ℕ, lbE 1 * lbE 2 * lbE (c + 1) * (lbE 3 * lbE 1 * lbE c) ≤
+      Pgeo θ 1 * Pgeo θ 2 * Pgeo θ (c + 1) * (Pgeo θ 3 * Pgeo θ 1 * Pgeo θ c) := by
+    intro c
+    have n := lbE_nonneg
+    exact m2 (m2 (m2 (l 1) (l 2) (n 1) (n 2)) (l (c + 1)) (mul_nonneg (n 1) (n 2)) (n _))
+      (m2 (m2 (l 3) (l 1) (n 3) (n 1)) (l c) (mul_nonneg (n 3) (n 1)) (n _))
+      (mul_nonneg (mul_nonneg (n 1) (n 2)) (n _)) (mul_nonneg (mul_nonneg (n 3) (n 1)) (n _))
+  have hps : ∑ c ∈ ({1, 2, 3} : Finset ℕ), lbE 1 * lbE 2 * lbE (c + 1) * (lbE 3 * lbE 1 * lbE c) ≤
+      ∑ c ∈ ({1, 2, 3} : Finset ℕ), Pgeo θ 1 * Pgeo θ 2 * Pgeo θ (c + 1) * (Pgeo θ 3 * Pgeo θ 1 * Pgeo θ c) :=
+    sum_le_sum (fun c _ => hp c)
+  have hnum : 1 < 27 * ((∑ a ∈ range 8, lbE a ^ 2) ^ 3 +
+      2 * ∑ c ∈ ({1, 2, 3} : Finset ℕ), lbE 1 * lbE 2 * lbE (c + 1) * (lbE 3 * lbE 1 * lbE c)) := by
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, lbE]
+    norm_num
+  unfold KE1
+  linarith
+
+theorem exists_E1 : ∃ z : ℤ_[3], z ^ 2 + z + 3 = 0 ∧ ‖z - 2‖ < 1 := by
+  set F : Polynomial ℤ := Polynomial.X ^ 2 + Polynomial.X + Polynomial.C 3 with hF
+  have h2 : F.aeval (2 : ℤ_[3]) = 9 := by simp [hF, map_ofNat]; norm_num
+  have hd : F.derivative.aeval (2 : ℤ_[3]) = 5 := by simp [hF, map_ofNat]; norm_num
+  have n9 : ‖(9 : ℤ_[3])‖ < 1 := by
+    have := (PadicInt.norm_int_lt_one_iff_dvd (p := 3) 9).mpr (by norm_num)
+    simpa using this
+  have n5 : ‖(5 : ℤ_[3])‖ = 1 := by
+    refine le_antisymm (PadicInt.norm_le_one _) (not_lt.mp (fun h => ?_))
+    have := (PadicInt.norm_int_lt_one_iff_dvd (p := 3) 5).mp (by simpa using h)
+    norm_num at this
+  obtain ⟨z, hz, hz2, -⟩ := hensels_lemma (F := F) (a := 2) (by rw [h2, hd, n5]; simpa using n9)
+  refine ⟨z, by simpa [hF, map_ofNat] using hz, by rwa [hd, n5] at hz2⟩
+
+theorem appr_relE (z : ℤ_[3]) (hz : z ^ 2 + z + 3 = 0) (N : ℕ) :
+    (((z.appr N : ℕ) : ZMod (3 ^ N))) ^ 3 + 2 * ((z.appr N : ℕ) : ZMod (3 ^ N)) - 3 = 0 := by
+  set a : ℤ_[3] := ((z.appr N : ℕ) : ℤ_[3]) with ha
+  have hq : a ^ 3 + 2 * a - 3 = (a - z) * (a ^ 2 + a * z + z ^ 2 + 2) := by
+    have : z ^ 3 + 2 * z - 3 = 0 := by linear_combination (z - 1) * hz
+    linear_combination this
+  have hk : ‖(((z.appr N : ℤ) ^ 3 + 2 * (z.appr N : ℤ) - 3 : ℤ) : ℤ_[3])‖ ≤ (3 : ℝ) ^ (-(N : ℤ)) := by
+    push_cast
+    rw [← ha, hq, norm_mul]
+    calc ‖a - z‖ * ‖a ^ 2 + a * z + z ^ 2 + 2‖ ≤ (3 : ℝ) ^ (-(N : ℤ)) * 1 :=
+          mul_le_mul (appr_close z N) (PadicInt.norm_le_one _) (norm_nonneg _) (zpow_nonneg (by norm_num) _)
+      _ = _ := mul_one _
+  have hdvd := (PadicInt.norm_int_le_pow_iff_dvd (p := 3)).mp hk
+  have hz0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ (3 ^ N)).mpr (by exact_mod_cast hdvd)
+  push_cast at hz0
+  exact hz0
+
+/-- **E1 is an exceptional point above ½.** The root `z ∈ ℤ₃` of `x² + x + 3` with `z ≡ 2 (mod 3)`
+  (E1 = (−1+√−11)/2, ≡ 424491824 mod 3^19) has `Q_n(z) → ∞` for every `θ ∈ (1/2, 101/200]`. -/
+theorem E1_exceptional : ∃ z : ℤ_[3], z ^ 2 + z + 3 = 0 ∧ ‖z - 2‖ < 1 ∧
+    ∀ θ : ℝ, 1 / 2 < θ → θ ≤ 101 / 200 →
+      Tendsto (fun n => BetKinf.QgInf (z.appr n) (Pgeo θ) n) atTop atTop := by
+  obtain ⟨z, hz, hz2⟩ := exists_E1
+  refine ⟨z, hz, hz2, fun θ h0 h1 => ?_⟩
+  have ht0 : (0 : ℝ) ≤ θ := by linarith
+  have ht1 : θ < 1 := by linarith
+  set Qf : ℕ → ℝ := fun n => BetKinf.QgInf (z.appr n) (Pgeo θ) n with hQf
+  have hcompat : ∀ n m, n ≤ m → BetKinf.QgInf (z.appr m) (Pgeo θ) n = Qf n := by
+    intro n m h
+    rw [hQf, ← BetAE.QgInf_mod, appr_mod z h]
+  have hK := KE1_gt_one h0 h1
+  have hstep : ∀ n, KE1 θ * Qf n ≤ Qf (n + 1 + 1 + 1) := by
+    intro n
+    set g := z.appr (n + 1 + 1 + 1) with hg
+    have hcl : g % 3 = 2 := appr_class z hz2 _ (by omega)
+    have hcop := BetKinf.coprime_of_mod hcl
+    have hrel0 := appr_relE z hz (n + 1 + 1 + 1)
+    rw [← hg] at hrel0
+    have e := BetWords.g_mul_inv hcop (n + 1 + 1 + 1)
+    set G : ZMod (3 ^ (n + 1 + 1 + 1)) := ((g : ℕ) : ZMod (3 ^ (n + 1 + 1 + 1))) with hG
+    set h : ZMod (3 ^ (n + 1 + 1 + 1)) := G⁻¹ with hh
+    have hrel : h ^ 1 + 3 * h ^ (2 + 1) = h ^ 3 + 3 * h ^ (1 + 3) := by
+      linear_combination h ^ 4 * hrel0 - (h * (1 + G * h + (G * h) ^ 2) + 2 * h ^ 3) * e
+    have := QgInf_overlap hcl ht0 ht1 n 1 2 3 1 (by norm_num) (by norm_num) hrel ({1, 2, 3} : Finset ℕ) 8
+    rw [hcompat n _ (by omega)] at this
+    exact this
+  have hmono : Monotone Qf := by
+    refine monotone_nat_of_le_succ (fun n => ?_)
+    have := BetAE.QgInf_step (BetKinf.coprime_of_mod (appr_class z hz2 (n + 1) (by omega))) ht0 ht1 n
+    rw [hcompat n (n + 1) (by omega)] at this
+    exact this
+  have hpow : ∀ m, KE1 θ ^ m ≤ Qf (3 * m) := by
+    intro m
+    induction m with
+    | zero => simp [hQf, QgInf_zero]
+    | succ m ih =>
+      calc KE1 θ ^ (m + 1) = KE1 θ * KE1 θ ^ m := by ring
+        _ ≤ KE1 θ * Qf (3 * m) := mul_le_mul_of_nonneg_left ih (by linarith)
+        _ ≤ Qf (3 * m + 1 + 1 + 1) := hstep _
+        _ = Qf (3 * (m + 1)) := by congr 1
+  rw [tendsto_atTop]
+  intro b
+  obtain ⟨m, hm⟩ := (tendsto_atTop.mp (tendsto_pow_atTop_atTop_of_one_lt hK)) b |>.exists_forall_of_atTop
+  rw [eventually_atTop]
+  exact ⟨3 * m, fun n hn => (hm m le_rfl).trans ((hpow m).trans (hmono hn))⟩
+
 end BetOverlap

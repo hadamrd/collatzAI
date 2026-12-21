@@ -53,6 +53,25 @@ An **overlap point** (overlap root) is a g ≡ 2 mod 3 with at least one overlap
 - **Scope.** LEAN covers θ ∈ (½, 0.501]. The range (½, 0.51512) is a computer-assisted certificate, not LEAN: e290 exact classes in Q(α) at L = 7, with an independent reviewer's Sturm count θ_c^(7) = 0.5151216632. Numerically the true θ_c(D2) ≈ 0.53–0.54.
 - **Novelty is narrow.** g = −1 already has Q_n → ∞ for every θ. D2 adds a shell-1 point, and it is an exact coincidence, not a resonance.
 
+### 1b. E1 in Lean: LEAN
+
+`BetOverlap.E1_exceptional`: ∃ z ∈ Z₃ with z² + z + 3 = 0, ‖z − 2‖ < 1, and Q_n(z) → ∞ for every θ ∈ (½, 101/200].
+
+- **The point.** E1 = (−1+√−11)/2 ≡ 424491824 mod 3^19.
+- **Proof.** It is the same template as D2 (`QgInf_overlap`), with prefixes (1,2) ~ (3,1).
+  - The relation h + 3h³ = h³ + 3h⁴ follows from z³ + 2z − 3 = (z − 1)(z² + z + 3).
+  - Constant: KE1 = 27[(Σ_{a<8}P²)³ + 2Σ_{c≤3}P₁P₂P_{c+1}·P₃P₁P_c] > 1 on the range, via corner bounds P_a ≥ (99/200)(½)^{a−1}.
+- **Standard of truth.**
+  - Replay PASSED (standard axioms, no sorry, leanchecker).
+  - Prior-art grep: none (as for D2).
+- **Audit e300.**
+  - E1² + E1 + 3 ≡ 0 mod 3^19.
+  - The prefix relation holds at every N ≤ 19.
+  - The full-word rewrite at E1 fails 0/500 times. Wrong variants: g = 2, (1,2)~(3,2), and c+1 on both sides; the last differs 500/500.
+  - KE1 = 1.0690 at ½ and 1.0287 at 0.505. The corner bound gives 1.0065.
+  - **Non-vacuity:** KE1(0.51) = 0.9895 < 1, and the diagonal alone is 27·diag³ < 1.
+- **Scope.** This constant cannot reach 0.51. The certified window values θ_c^(4..7) ≥ 0.5199…0.5344 (§2) are computer-assisted, not LEAN.
+
 ## 2. Catalogue (item 2): e291
 
 - **Scope.**
