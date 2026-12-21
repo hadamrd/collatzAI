@@ -2589,3 +2589,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Replays PASSED. e279 (326700 exact checks; wrong variants fail; one "wrong variant" turned out TRUE and was replaced), e280 (1120 exact checks, lawInf 2.2e−16), e281 (4576 exact checks; 3 | g and the period one level short both fail).
   - Fresh agents (three): no Lean defect. Docstring fixes: the orthocomplement claim needs 3 ∤ g (counterexample g = 3); "g = 3 twists are constant" holds only for 2c ≥ n.
   - Next: BetLayerProduct, giving δ_{n+1} = 3^{n+1}‖h‖² and δ_{n+2} = 3^{n+2}(1+θ²)‖O(h)‖².
+- 2026-12-21, **LEAN BetLayerProduct: the layer product law in resolvent form**, for the infinite geometric law, g ≡ 2 mod 3.
+  - delta_layer: δ_{n+1} = 3^{n+1}‖h‖², with h = f_{n+1} − (lift f_n)/3 the new layer (hv_orth: h ⊥ every lift).
+  - delta_layer_succ: δ_{n+2} = 3^{n+2}(1+θ²)‖O h‖². The lifted part contributes exactly Q_{n+1} and nothing to the increment.
+  - Helpers: lift_sum3, fiber_sum, Ov_add, Ov_lift, Ov_orth (O preserves the new layer, via orth_twist inside the tsum).
+  - Replay PASSED.
+  - e282 (written by the auditing agent): all identities hold to ≤ 2.3e−14 over 168 cases. δ_{n+2}/δ_{n+1} = λ_{n+1} of §6 (1.4e−14, VERIFIED). Five wrong variants fail; coincidences explained (θ = 0; g² ≡ 1 mod 3^{n+2}).
+  - Fresh agent: no Lean defect. Docstring relabelled: the ratio form needs δ_{n+1} > 0; λ identification VERIFIED not LEAN; O = (1−θ)R is INFERENCE.
