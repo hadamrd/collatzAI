@@ -2670,3 +2670,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - P3 FAIL: weak-root excess invisible.
   - P4 PASS: Spearman 0.943.
   - The excess at overlap roots is flat in k (converged supercritical λ); at 2 and B it decays.
+- 2026-12-21, **orders (20) P (e302, pre-registered d359fb4).** 28,557 unit roots of irreducible polynomials, deg ≤ 4, height ≤ 6.
+  - Shell 1: P(BAD | collision) = 0.42 against P(BAD | non-collision) = 0.0016 at θ = 0.505 and 0.0004 at 0.51 (Fisher p = 1e−11, 4e−14). Kill not met.
+  - All 12 collision polynomials have constant term ±3 (x² + x + 3, x³ + x² ± 3, x² − 2x + 3, …). T is monotone in θ_c^(4) except one adjacent pair. C-but-GOOD are all weak (7/7). Certified roots are all BAD.
+  - Non-collision BAD roots: at 0.51 all lie near strong roots or the L = 5 root 911060057 (post hoc). At depth 18 they are transient bumps that detach by k ≈ 12.

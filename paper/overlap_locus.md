@@ -417,3 +417,55 @@ The control, synthetic 0.003·0.85^k − 0.004·0.6^k, is recovered exactly (0.8
 - So the slow rate is non-stationary (pre-asymptotic), not contaminated by a fixed lower-order term. Weighted sums cannot sharpen it on k ≤ 17.
 - The tail-corrected product at ½ is 1.0130, inside the earlier 1.011–1.014 range (§7.13 of l2_geometry). No sharper σ(2).
 - Kill: S gives no improvement on this data. The parity mode is the one new observation.
+
+## 12. Is the bad set algebraic? Low-height polynomials (orders 20, item P; e302, pre-registered d359fb4)
+
+**Population.**
+- Polynomials: irreducible f ∈ Z[x], deg 1–4, coefficients in [−6, 6], with a simple root ≡ 2 mod 3. That gives 28,557 distinct unit roots; excluded are 18,267 with a multiple root mod 3 and 10,776 reducible ones.
+- Shells: s1 21,536, s2 6,998, s3 22.
+- C = root of an L ≤ 4 collision polynomial (e291 catalogue, matched mod 3^40).
+- BAD iff T = Σ_{k=7}^{11} log λ_k ≥ 0.
+
+**2×2 tables, shell 1** (the main table, as pre-registered):
+
+| θ | C: BAD / GOOD | N: BAD / GOOD | P(BAD \| C) | P(BAD \| N) | Fisher p |
+|---|---|---|---|---|---|
+| 0.505 | 5 / 7 | 35 / 21489 | 0.417 | 0.0016 | 1.3e−11 |
+| 0.51 | 5 / 7 | 9 / 21515 | 0.417 | 0.0004 | 4.1e−14 |
+
+Shell 2: 1/1 against 43/6953 at 0.505 (p = 0.012); 0/2 against 7/6989 at 0.51. Shell 3: no C roots.
+
+**The collision class C in shell 1** is 12 polynomials, all with constant term ±3. They are sorted by T at 0.51; certified θ_c^(4) is in brackets.
+
+| polynomial | θ_c^(4) | T at 0.51 |
+|---|---|---|
+| **x² + x + 3** (E1) | 0.5199 | +0.501 |
+| **x³ + x² + 3** (D2) | 0.5063 | +0.388 |
+| **x³ + x² − 3** | 0.5051 | +0.041 |
+| **x³ + 4x² + 3x + 3** | 0.5045 | +0.022 |
+| **x² − 2x + 3** | 0.5017 | +0.016 |
+| x⁴ + x³ + 3 | 0.5013 | −0.066 |
+| x⁴ + x³ + 4x² + 4x + 3 | 0.5011 | −0.095 |
+| x⁴ + x³ + x² + x + 3 | 0.5011 | −0.096 |
+| x⁴ + x³ − 3 | 0.5012 | −0.099 |
+| x⁴ + x³ + 3x² + 3x + 3 | 0.5011 | −0.100 |
+| x⁴ − 2x³ + 3x² − 3x + 3 | 0.5001 | −0.122 |
+| x⁴ + x³ + 3x² + 3 | 0.5000 | −0.144 |
+
+- T is monotone in θ_c^(4), with a single exception (x⁴ + x³ − 3, 0.5012, sits between two 0.5011 entries).
+- **Pre-registered expectations.**
+  - E-a (C-but-GOOD are the weak roots, θ_c^(4) < θ − 0.002): 7/7 at both θ.
+  - E-c (certified roots are BAD): 3/3 and 1/1.
+  - E-b (N-but-BAD explained by continuity within 7 digits of a θ_c ≥ 0.505 root, or by an L ≤ 5 exact root): only 11/35 at 0.505 and 5/9 at 0.51.
+- **Post hoc** (labelled; not pre-registered). Adding the L = 5 root 911060057, pair (1,2,1,1,2)~(3,1,1,1,1), θ_c^(7) ≥ 0.508:
+  - all 9/9 N-but-BAD at 0.51 lie within ≥ 8 digits of the strong roots or of it, with median T = +0.123;
+  - at 0.505, 20/35 do, and the other 15 are marginal (T ≤ 0.03, the noise tail of the T ≥ 0 rule).
+  - E-b's exact-equality test missed this proximity.
+- **Depth-18 check** of four unexplained N-but-BAD roots, among them a 12-digit neighbour of 911060057 and the marginal case: all are **transient bumps**. λ_k/M̄_k is about 1.05 for k ≤ 10, then it detaches and returns to 1.000 by k = 14–17.
+
+**Verdict (VERIFIED; label INFERENCE for the general reading).** Kill not met; the classes differ by a factor of about 260 (at 0.505) and about 1000 (at 0.51). At depth 11 the bad set among low-height algebraic points consists of:
+- (i) exact collision roots of sufficient strength (θ_c > θ);
+- (ii) 3-adic neighbours of those, out to their detachment depth;
+- (iii) marginal noise.
+
+No non-collision polynomial root is persistently bad. The weak collision roots (θ_c just above ½) are good at this depth, as their certificates predict. This is evidence for CONJ-R and OL; it is not a proof.
