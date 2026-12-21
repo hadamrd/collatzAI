@@ -319,3 +319,23 @@ Notation: μ(ξ) = E χ_ξ(Y) for ξ ∈ ½Z[1/3] (diagonal rationals); θ = ½.
     Re Σ_{η∈Z[1/3]∖0} μ(η)μ̄(3η) = Re Σ_{ζ∈H} μ(ζ)μ̄(3ζ).
 
   - That identity is not proved here. Both sides may be infinite if g_S ∉ L².
+
+**Review of §14 (fresh-agent referee, 2026-12-21; its scripts are in experiments/review/: bfG*.py brute-force G, dec.py decay of d).**
+- (a), (b): **CORRECT.** χ_ξ(1) = exp(−2πi(ξ − {ξ}₃)) with ξ − {ξ}₃ ∈ Z[1/3] ∩ Z₃ = Z. At 3^b u/2, twice that difference is odd, so χ = −1 for all odd u and all b ∈ Z.
+- The never-crossing branch of G (D > n) is **CORRECT**: brute force over all compositions with n ≤ 11, D ∈ {1…n, n+1, n+2, n+3, n+7}, worst error 2.4e−15. The wrong ranges Phi[:n∓1] fail by 1.0 and 3.7.
+- **(d): CORRECT, with two labels corrected.**
+  - The asymptotic shift b − ½ − dm/2 is confirmed by the data (b + ½ would give 0.566 and b would give 0.644). The gap to 0.7223 shrinks like 1/k, and Richardson extrapolation gives 0.7216.
+  - \|d(b)\| decays exponentially at both ends: ≈ 0.55^{\|b\|} as b → −∞, and 0.3–0.43 per step as b → +∞. Σ\|b\|\|d\| = 2.17.
+  - CORRECTION: summability is VERIFIED, not PROVED.
+    - The −∞ side is rigorous from Tao's Prop 1.17 (SOURCED) plus an O(n·3^{−n}) real factor.
+    - The +∞ side needs decay of φ_R(3^b/2), which is unproved. So **the k^{−3/2} limit and Σc = 0 are conditional on Σ_{b>0} b\|φ_R(3^b/2)\| < ∞.**
+  - CORRECTION: the right "no second cancellation" witness is S = 0.325 − 1.238i ≠ 0, not Σd ≠ 0. The latter only shows that S depends on dm.
+- **(c): PROVED (paper), with a reviewer proof, and VERIFIED.**
+  - **Setup.** Λ∖0 = {2^a 3^b u} and H = {3^b u/2}, with a ≥ 0, b ∈ Z, u coprime to 6 (unique decompositions). By (a), μ(2^a 3^b u) = (B^a c_u)(b) with B = ½(I + S). By (b), c_u = ½(I − S)d_u, where S is the shift. On ℓ²(Z), S acts as multiplication by z = e^{2πit}.
+  - **Key identity.** Σ_{a≥0}\|(1+z)/2\|^{2a}\|(1−z)/2\|² = Σ_a cos^{2a}(πt)·sin²(πt) = 1 for t ∉ Z. So by monotone convergence **Σ_{a,b}\|μ(2^a 3^b u)\|² = Σ_b\|μ(3^b u/2)\|²** in [0, ∞], for each u.
+  - **Needed hypothesis.** d_u → 0 at one end. Otherwise d_u + const gives the same c_u. The hypothesis holds unconditionally as b → −∞, by Tao's Prop 1.17 at θ = ½ plus dominated convergence for the real factor.
+  - **Conclusion.** Summing over u: Σ_{Λ∖0}\|μ\|² = Σ_H\|μ\|². Hence **‖g_S‖² = 1 + Σ_H\|μ\|²** and ‖g_{S₂}‖² = 2‖g_S‖² − 1 (in [0, ∞], Parseval for measures).
+  - θ = ½ is essential (equal binomial weights). With 0.6/0.4 weights the u = 1 data fail (0.1090 vs 0.1050).
+  - Numerics (u = 1): Z₁ = 0.1049706. X₁ over a < 20000 is 0.1046501, plus an a^{−3/2} tail of ≈ 3.2e−4, giving 0.104971.
+  - Corollaries: the cross-term identity of §14 holds whenever ‖g_S‖ < ∞; equivalently ⟨g_{S₂}, g_{S₂}(·+1)⟩ = 1.
+  - **The L² question on the solenoid reduces exactly to Σ_u Σ_b \|d_u(b)\|² = Σ_{u,b}\|μ(3^b u/2)\|²**, a one-parameter family of half-lattice coefficients per u. This feeds the tile track T (Lemma Z).
