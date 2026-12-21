@@ -87,7 +87,7 @@ Full text in `paper/QUEUE.md`, "Standard of truth".
 | `paper/bet2prime_note_draft.md` | fallback paper-note draft (internal; not to be circulated without OK) |
 | `paper/l2_geometry.md` | **current frontier**: Poisson identity, layer product law, LE conjecture, cascade picture |
 | `paper/handoff_compute_box.md` | machine sizing for a future compute box |
-| `experiments/eNNN_*.py` | numbered experiments (latest ≈ e266); each docstring states claim, check and usage |
+| `experiments/eNNN_*.py` | numbered experiments (latest ≈ e337); each docstring states claim, check and usage |
 | `experiments/run_capped.sh` | capped runner on the Linux box (mandatory); `run_capped.ps1` on the old PC |
 | `experiments/lean/` | Lake project `CollatzLean` (Mathlib pinned by git rev in `lakefile.toml`; toolchain `leanprover/lean4:v4.35.0`) |
 | `experiments/lean_replay.sh` (`.ps1` on the old PC) | standard-of-truth replay: compile → axioms → sorry scan → leanchecker |
@@ -134,11 +134,18 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
 - **Exceptional set:** a measure-zero supercritical branch tree, dimension ≈ 0.82 at θ = 0.51 (INFERENCE); B = {Q unbounded} is G_δ.
 - **Elementary mean bound** (PROVED paper): per-shell boundedness for θ > 0.51365.
 
-**In flight / next.**
-- e266 per-shell moments: normalized feedback vs Q_{n−1}, the top-digit decoupling recursion E δ_{k+1} = M̄_k·E δ_k + c_k, and the shell-s model for s = 2, 3 (θ = ½, 0.5002, 0.51, 0.6).
-- Then: two-moment closure, if feedback is real.
-- Lean for the Poisson identity (finite Plancherel plus geometric series; reuse `tao_dft_bilinear_parseval` ideas from EJ).
-- Birkhoff–Hopf contraction as a route to proving LE.
+**In flight / next (updated 2026-12-21, orders 28).**
+- **LE₂ main line, l2_geometry §7.8c–h.**
+  - Fixed-window LE₂-W is dead: the max crosses 1 even under nulls.
+  - The (P)+(LS)+(T) split is dead: (T) saturates, and merged (LS) two-sided is false.
+  - (P), the participation contraction toward ⅓, is VERIFIED to k = 12 but unproved. There is no small closed recursion (P(2) not available).
+  - The half-window LE₂-H (w = ⌈k/2⌉+2, max 0.39–0.41) implies LE₂. Its max is set by the sibling tree of the overlap root E1 (§7.8h, e335–e337).
+- **Persistent branches = overlap roots** (E1, D2, R1b; overlap_locus.md).
+  - Single-point depth recursion e336 (K ≤ 17 on CPU).
+  - Numerical θ_c(E1) ≈ 0.563–0.565; certified ≥ 0.534; Lean ≤ 0.5087.
+- Running/next: the e267 K = 14 GPU run; e329/e333–e335 on it; θ = 0.51 and 0.6 robustness; the regrowth law of sibling lineages.
+- Z-track (Collatz zeta, collatz_zeta.md): Z1 PROVED (paper), Z2 edge ≈ 0, Z3 parked.
+- Lean candidates: Lemma CE (finite Fourier-slice identity, l2_geometry §7.8e); the Z1 identity.
 
 ## 6. Writing conventions
 
