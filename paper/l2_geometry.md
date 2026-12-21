@@ -301,7 +301,12 @@ Shell 1 only (no folding):
 - **LEAN** (`BetPythagoras`, replay passed; e275 audit: 3528 exact checks, four wrong variants fail).
   - autocorr: Σ_y f(T_i y)·f(T_j y) = C_n(|i−j|).
   - Q_pythagoras (g ≡ 2 mod 3, any finite letter weights): Q_{n+1} = 3^{n+1}(‖ψ₀‖² + ‖ψ₁‖²), with ψ_p = Σ_{a<L, a≡p (2)} P(a)·U^{⌊a/2⌋} f.
-- **PROVED (paper; not yet in Lean): specialization.** For the geometric letters a ≥ 1, ψ₁ = (1−θ)(I−θ²U)^{−1}f and ψ₀ = θUψ₁ (infinite alphabet). This is the resolvent form of §7.10. The finite-L version has boundary terms; the limit needs the BetKinf pattern.
+- **LEAN** (`BetGeomRes`, replay passed; e276: 20664 exact checks, four wrong variants fail; fresh agent: no defect, L → ∞ wording relabelled).
+  - If P(0) = 0 and P(2i+2) = θP(2i+1), then E_{m+1} = θ·O_m∘T_1, so Q_{n+1} = 3^{n+1}(‖O_L‖² + θ²‖O_{L−1}‖²) (finite alphabet, g ≡ 2 mod 3).
+- **LEAN** (`BetGeomResInf.QgInf_geom_resolvent`, replay passed; e277 against the independent e260 law: 2.2e−15, four wrong variants fail; fresh agent: no defect; e260 = lawInf confirmed by direct word enumeration).
+  - Infinite geometric letters, g ≡ 2 mod 3, 0 ≤ θ < 1: QgInf_{n+1} = 3^{n+1}(1+θ²)·Σ_y O_∞(y)², with O_∞(y) = Σ'_{a odd} P(a)·lawInf_n(T_{⌊a/2⌋}y).
+  - The identification O_∞ = (1−θ)(I−θ²U_g)^{−1}f_n is a one-line Neumann-series step (INFERENCE-level bookkeeping, not stated in Lean).
+- (superseded by the two LEAN items above) **PROVED (paper; not yet in Lean): specialization.** For the geometric letters a ≥ 1, ψ₁ = (1−θ)(I−θ²U)^{−1}f and ψ₀ = θUψ₁ (infinite alphabet). This is the resolvent form of §7.10. The finite-L version has boundary terms; the limit needs the BetKinf pattern.
 - **PROVED (paper), a corollary of §7.10 and `BetAE.QgInf_mono`.** Let μ_n be the spectral measure of f_n for the unitary U_g at level n. Then
   - Q_{n+1}/Q_n = A₂·∫P_{θ²} dμ_n (P_r(ω) = (1−r²)/|1−rω|², with Haar mean 1);
   - monotonicity forces ∫P_{θ²} dμ_n ≥ 1/A₂ at every level and for every g;
