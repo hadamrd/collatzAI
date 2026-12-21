@@ -2776,3 +2776,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - (LS) is false per m (max VF/π grows 3× per level) and no easier class-wise (it tracks V/V_prev); (T) is 10–28 %.
   - KILL per orders 26: after factoring out (P), the needed bound is LE₂-W again, so the large-sieve reduction is dead.
   - Survivor: prove (P). Its L⁴ layer-spectrum content has no self-reference.
+- 2026-12-21, **T (adelic §15, e326): one shot, then parked.**
+  - Lemma T1 (PROVED paper): if the parity weight ρ ∈ (0,1) a.e., then g_S > 0 a.e. (×2-ergodicity on the solenoid). With Lemma Z, a tile forces ρ ∈ {0,1} on positive measure, so "no tile" ⟸ (R).
+  - Probe: the mixing H = E ρ(1−ρ) falls ≈ 0.95 per 3-adic digit (0.209 → 0.152, J = 2…7), with no saturation and no dependence on real resolution. (R) is open and doubtful, so the tile track is parked.

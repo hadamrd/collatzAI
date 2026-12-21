@@ -339,3 +339,19 @@ Notation: μ(ξ) = E χ_ξ(Y) for ξ ∈ ½Z[1/3] (diagonal rationals); θ = ½.
   - Numerics (u = 1): Z₁ = 0.1049706. X₁ over a < 20000 is 0.1046501, plus an a^{−3/2} tail of ≈ 3.2e−4, giving 0.104971.
   - Corollaries: the cross-term identity of §14 holds whenever ‖g_S‖ < ∞; equivalently ⟨g_{S₂}, g_{S₂}(·+1)⟩ = 1.
   - **The L² question on the solenoid reduces exactly to Σ_u Σ_b \|d_u(b)\|² = Σ_{u,b}\|μ(3^b u/2)\|²**, a one-parameter family of half-lattice coefficients per u. This feeds the tile track T (Lemma Z).
+
+## 15. T: one shot at positivity, then parked (orders 26; e326; 2026-12-21)
+Setting: S = (ℝ×Q₃)/Λ and S₂ = (ℝ×Q₃)/2Λ, with Λ = Z[1/3]; g_S and g₂ are the projected densities (assuming μ ≪ Haar).
+- **Support relation (PROVED, elementary).** y/2 and (3y+1)/2 induce isomorphisms A₀, A₁: S₂ → S, and stationarity gives μ_S = ½(A₀)_*μ_{S₂} + ½(A₁)_*μ_{S₂}. Applying ×2: S → S yields the director's relation 2E = E ∪ 3E for E = {g_S > 0}.
+- **Lemma T1 (PROVED paper).** Let ρ = g₂/(g₂ + g₂∘τ) be the parity weight on the two lifts, where τ is translation by 1 ∈ Λ∖2Λ. If ρ ∈ (0,1) a.e. on π^{−1}{g_S > 0}, then g_S > 0 Haar-a.e. (CONJ P).
+  - *Proof.* Let Z = {g_S = 0}. If z ∈ Z, then g₂ vanishes at A₀^{−1}z, a lift of 2z. Under the hypothesis, 2z ∈ Z for a.e. such z, so 2Z ⊂ Z mod 0.
+  - ×2 is a Haar-preserving surjective endomorphism of S, so m(2Z) ≥ m(Z). Hence 2Z = Z and Z = 2^{−1}Z mod 0.
+  - ×2 is ergodic on S: the dual map ξ ↦ 2ξ on Z[1/3] has no nonzero periodic points. So m(Z) ∈ {0, 1}, and m(Z) = 1 contradicts ∫g_S = 1. ∎
+- With the director's Lemma Z (a tile forces m(Z) ≥ 0.13): **a tile forces ρ ∈ {0,1} on a set of positive measure.** So "no tile" ⟸ (R): both parity lifts carry mass a.e.
+- **Probe of (R) (e326, 6e7 samples).** The parity bit is ⌊Y_R⌋ mod 2 over z = (frac Y_R, Y₃ − ⌊Y_R⌋). We measure the bias-corrected mass-weighted mixing H = E[ρ(1−ρ)]:
+  - H = 0.209, 0.192, 0.178, 0.169, 0.160, 0.152 for J = 2…7 3-adic digits;
+  - real refinement changes nothing (R = 4→5, 7→8, 10→11 give identical H);
+  - J = 8 is biased low at 2.2 samples per cell.
+  - So H falls ≈ 0.95 per 3-adic digit with no saturation down to cell volume 2e−7.
+- **Reading (INFERENCE).** Either H → H∞ > 0 slowly, or the parity bit is asymptotically a function of the 3-adic coordinate of z (ρ ∈ {0,1} a.e.). In the second case T1's hypothesis fails everywhere and this route to P is empty. The data cannot separate the two (the same undecidability as J₂, §5–6).
+- **Parked (orders 26).** The tile track reduces to (R), which is open and numerically doubtful. Both T1 and the reduction are recorded.
