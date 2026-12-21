@@ -51,4 +51,16 @@ for k in range(1, K+1):
     cm = {kk: np.mean(v) for kk, v in cond.items()}
     Xk = np.array([cm[kk] for kk in key]) - mp(k)
     mart = lam - (Xk + mp(k))
-    print(f"{k:2d}  {np.abs(lam-mp(k)).mean():.5f}    {np.abs(Xk).mean():.5f}             {np.abs(Xk).max():.5f}   {np.abs(mart).mean():.5f}")
+    sh1=(G%9==2)|(G%9==5); dev=np.abs(lam-mp(k))
+    print(f"{k:2d} shell1 max|lam-Mbar|={dev[sh1].max():.5f} shell2 max={dev[(G%27==8)|(G%27==17)].max():.5f}  {np.abs(lam-mp(k)).mean():.5f}    {np.abs(Xk).mean():.5f}             {np.abs(Xk).max():.5f}   {np.abs(mart).mean():.5f}")
+# branching-random-walk view: per-branch cumulative log lambda_2..K
+S = np.log(L[:, 1:]).sum(1)
+sh1 = (G % 9 == 2) | (G % 9 == 5)
+for name, mask in (("all", np.ones(len(G), bool)), ("shell1", sh1)):
+    Ssub = S[mask]
+    print(f"{name}: max mean log lam_2..{K} = {Ssub.max()/(K-1):+.4f}  median {np.median(Ssub)/(K-1):+.4f}  "
+          f"#branches with sum>=0: {(Ssub>=0).sum()} / {mask.sum()}  (log A2 = {np.log(A2):+.4f})")
+    # max cumulative over prefixes k=2..j
+    for j in range(2, K+1):
+        Sj = np.log(L[mask][:, 1:j]).sum(1)
+        print(f"   depth {j}: max cumulative {Sj.max():+.4f}  (#>=0: {(Sj>=0).sum()})")

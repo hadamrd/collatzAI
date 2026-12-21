@@ -139,9 +139,27 @@ Q is a multiplicative cascade on the boundary of the 3-regular coset tree, with 
 
 Measured median per-g mean log λ₁..₆: −0.037 at ½, −0.066 at 0.51 (log A₂ = −0.027).
 
-### 6.6 Baire (OPEN test, e265)
+### 6.6 Baire and multifractal structure (VERIFIED at depth ≤ 7; INFERENCE beyond)
 
-B = {g : sup_n Q_n(g) = ∞} is a G_δ set (each Q_n is locally constant). If greedy digit choices keep the mean log λ > 0 inside every coset, B is dense, so a topologically generic g fails while (conjecturally) almost every g succeeds.
+B = {g : sup_n Q_n(g) = ∞} is a G_δ set (PROVED: each Q_n is locally constant).
+
+LE extends to K = 7 (e264, θ = ½, all 2187 g mod 3⁸): E|λ₇ − M̄₇| = 0.0107 (ratio 0.57). The predictable part E|X_k| is ≈ 10 % of the total and decays at the same rate.
+- Correction to 6.4: |X_k| ≤ 2A₂Σ_j r^{3j}(1 + |ā_k(3j)|). The Ramanujan term gives 1.5× at k = 2 (c₉(3)/6 = −½).
+- The bound is attained by the g ≡ −1 coset: max|X_k| = 0.03175 at k ≥ 3, and 0.0476 at k = 2.
+
+Data at θ = 0.51, depth 7:
+- **No uniform LE.** The shell-1 max|λ_k − M̄_k| stays at 0.12–0.13 for k = 5..7.
+- **Greedy one-step paths fail** (e265): λ drops below 1 after k = 7, and the option spread shrinks to 0.011.
+- **The exact branch maximum keeps climbing.** The best shell-1 branch has cumulative Σ_{k=2}^{j} log λ_k = 0.116, 0.183, 0.295, 0.376, 0.461, 0.542 for j = 2..7, about +0.08/layer > 0. Along it, Q grows exponentially although θ > ½.
+- **Bad branches are rare but multiply.** The fraction of branches with Σ ≥ 0 decays ≈ 0.82/layer (729 → 242 of 1458), so their measure → 0. Their count grows ≈ (3·0.82)^k = 2.46^k, a supercritical branching set.
+
+Reading (INFERENCE / CONJ): the standard picture of a multiplicative cascade.
+- LE ⇒ Lebesgue-a.e. g has bounded Q for θ > ½.
+- There is a measure-zero Cantor set of g with exponentially growing Q, of Hausdorff dimension ≈ log 2.46/log 3 ≈ 0.82 at θ = 0.51 (depth-7 estimate).
+- If its points are dense, then B is a dense G_δ: topologically generic g fail while almost every g succeeds (measure/category split).
+- Density over all cosets is not yet tested.
+
+Consequence for proof strategy: no uniform-in-g argument can reach ½ (consistent with the barrier). The a.e. theorem needs a genuinely probabilistic argument (LE), and the exceptional set is large in the sense of dimension.
 
 ### Toolkit status
 
@@ -152,5 +170,5 @@ B = {g : sup_n Q_n(g) = ∞} is a G_δ set (each Q_n is locally constant). If gr
 | Weyl / Koksma–Hlawka | LE ⟺ layer spectra equidistribute against W (reformulation) |
 | Doob / Azuma / Jensen | only the lag-3 predictable part matters a.s. (PROVED) |
 | cascades | annealed/quenched explanation (INFERENCE) |
-| Baire | G_δ set; density being tested |
+| Baire / multifractal | G_δ (PROVED); supercritical bad-branch tree, dim ≈ 0.82 at θ = 0.51 (INFERENCE, depth 7) |
 | Birkhoff–Hopf | candidate to prove the 0.56 decay (not attempted) |

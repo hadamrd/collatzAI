@@ -2467,3 +2467,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Random-phase model (ℓ uniform) closes exactly: δ_{n+1} = M̄_n δ_n, bounded iff θ > ½; slope 0.468636 at ½ (D₁₆ = 8.704 vs Pratiher c₁₆ = 8.685).
   - Exact shell-1 means agree with the model to 0.15 % for n ≤ 7 (gap +0.0054 at ½, +0.0045 at 0.6, the latter with shrinking increments).
   - Obstruction = coupling ⟨W⟩_true − ⟨W⟩_random: mean ≈ 0, but corr(coupling, Q) = 0.97–1.00 (positive feedback). Next: bound the covariance.
+- 2026-12-21: L² geometry §6 (user: "apply powerful geometry/topology"):
+  - Product law δ_{k+1} = λ_k δ_k on orthogonal layers (PROVED + VERIFIED 7.5e−14); Harnack band 0.6 ≤ λ ≤ 5/3.
+  - First-moment criterion: Σ E|λ_k − M̄_k| < ∞ ⇒ a.e.-bounded Q for θ > ½ (PROVED).
+  - LE data: geometric ≈ 0.56/layer, θ-independent, VERIFIED to k = 7 (0.0107 at ½).
+  - Digit martingale: only lag-3 survives conditioning, bound attained at the −1 coset.
+  - θ = 0.51: no uniform LE (shell-1 max dev ≈ 0.12). Best branch Σ log λ grows +0.08/layer; good-branch count ≈ 2.46^k ⇒ measure-zero exceptional Cantor set, dim ≈ 0.82 (INFERENCE). B is G_δ.
+  - CAVEAT: LE is likely a layer-normalized cousin of Lemma D (lag ±1 = rotation by g² = first-letter-differ-by-2 pairs); the relation to f_r is not yet written.
