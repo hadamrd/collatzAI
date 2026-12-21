@@ -1,0 +1,20 @@
+e302 PRE-REGISTRATION (director's orders 20, item P), written 2026-12-21 BEFORE any computation of Q_n at these roots.
+
+Population: f in Z[x] irreducible over Q, 1 <= deg f <= 4, coefficients in [-6, 6], content 1, leading coeff > 0, having a
+SIMPLE root mod 3 at x = 2 (f(2) = 0 mod 3, f'(2) != 0 mod 3), hence a unique root r_f in 2 + 3Z_3 (a unit), lifted
+mod 3^60.  (Multiple-root-mod-3 cases are excluded and counted.)  Roots deduplicated mod 3^60.
+Collision class C: r_f agrees mod 3^40 with a root of the e291 catalogue from a primitive pair of length <= 4,
+letters <= 6 (our reading of "k + (letters) <= 4", which is ambiguous; the L <= 5 catalogue reported as secondary).
+Non-collision class N: the rest.
+Measurement: Q_n(r_f mod 3^13) for n <= 12 (e283 Q_batch), theta in {0.505, 0.51}; late statistic
+T = sum_{k=7}^{11} log lambda_k.  Rule: BAD iff T >= 0, else GOOD.
+Main table: shell 1 (v3(r+1) = 1). Shells 2-3 reported separately; shells >= 4 excluded (barrier-dominated at depth 11).
+
+Prediction (director's, verbatim): roots of collision polynomials are bad; roots of non-collision polynomials of the same
+degree and height are good.  Report the 2x2 table (C/N x BAD/GOOD) at each theta and every misclassified polynomial.
+Kill: no difference between the classes, i.e. P(BAD | C) - P(BAD | N) not significantly > 0 (Fisher exact, p > 0.01).
+Our own sharper expectations (also pre-registered):
+ E-a: misclassified C roots (C but GOOD) are the weak ones: certified theta_c^(4) < theta - 0.002.
+ E-b: misclassified N roots (N but BAD) lie within >= 7 digits of a C root with theta_c^(4) >= 0.505 (continuity),
+      or are roots of collision polynomials of longer pairs (in the L <= 5 catalogue).
+ E-c: every C root with certified theta_c^(4) >= theta is BAD (sanity; it is a theorem that Q_n -> infinity there).
