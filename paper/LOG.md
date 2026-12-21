@@ -2660,3 +2660,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - G no; T and S reduce to LE or give nothing. Standing wall: where the layer spectral mass sits.
   - **CONJ-R** stated (l2_geometry §7.15): Diophantine separation from all collision roots, |g − ρ| ≥ C^{−1}3^{−k}2^{−A}, implies θ_c(g) = ½. H gives the hypothesis at g = 2 with C = 1.
   - e301: random units satisfy the hypothesis (C = 1) with frequency 0.953 (L ≤ 4) and 0.900 (L ≤ 5). The covering sum diverges, so the hypothesis is probably measure-zero (INFERENCE), and CONJ-R concerns well-separated g only.
+- 2026-12-21, **ops: two workspace restarts diagnosed.**
+  - Kernel log: both were cgroup OOM kills of our python (05:22 UTC, a CUDA process with 4.9 GB RSS and the container over its limit; 14:31:38, a 31.7 GB CPU-only python, most likely a reviewer agent's uncapped script). The pod has memory.oom.group = 1, so the whole container died.
+  - The cgroup tree is read-only, so no own cgroup is possible. Fix: RLIMIT_DATA, which unlike RLIMIT_AS is compatible with CUDA (verified), applied by run_capped (`--rss`, plus a process-group watchdog) and by a venv sitecustomize.py (12 GB default) for every python, agents included. Rule recorded in CLAUDE.md §3.
+  - The e293 K = 14 run was lost. Q_batch has no leak (flat 256 MB over 1000 calls), but K = 14 needs ≈ 4 h of GPU at B = 20. Deprioritised: item 3 is answered by the K = 12 late statistic.

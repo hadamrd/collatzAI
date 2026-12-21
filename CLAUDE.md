@@ -53,6 +53,11 @@ Full text in `paper/QUEUE.md`, "Standard of truth".
   - Lean: `--mem=0 --cores=16` (an address-space cap kills Lean's thread creation; the 32 GB cgroup is the cap).
     Mathlib is prebuilt in `.lake`; a small module builds in seconds.
   - Self-test: `./run_capped.sh --mem=0.5 selftest` must print MemoryError.
+- **Memory: the pod has `memory.oom.group=1`.** One process pushing the container past 32 GB kills the WHOLE workspace (two restarts on 2026-12-21, both OOM kills of our python jobs). The cgroup tree is read-only, so we cannot make our own cgroup. Two kernel caps are in place instead:
+  - `run_capped.sh` always applies RLIMIT_DATA (`--rss=GB`, default 12; CUDA-compatible) plus a process-group RSS watchdog.
+  - The venv's `sitecustomize.py` caps every venv python at `COLLATZ_DATA_GB` (default 12).
+  - Never raise these above 20. Never run heavy python outside the venv. Brief subagents to run scripts with the venv python only.
+  - K = 18 GPU tables need about 11 GB host memory: use `--rss=16`.
 - **One heavy job at a time.** Long jobs go in the background (`run_in_background`); wait for the completion notification, don't poll.
 - **Python:** the venv `python`; use `-I` only when reading downloaded or untrusted data.
 - The old Windows PC rules (`run_capped.ps1`, PowerShell, `lean_replay.ps1`) apply only when working on that PC.
