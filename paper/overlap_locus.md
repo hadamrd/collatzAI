@@ -378,6 +378,14 @@ The typical value of T is about −0.135. 4D2 gives −0.13; 4E1 and 4R1b leave 
 - Observation: g ↦ g⁻¹ leaves the Poisson phases ℓ = log₄g² unchanged up to sign, yet it destroys the exceptional behaviour. This agrees with l2_geometry §7.14 (g = 2 against 2⁻¹: the difference is in κ̂, not in the phase map).
 - **INFERENCE.** An ergodic-invariance shortcut from "positive measure" to "almost every" would need a map preserving the word combinatorics, i.e. commuting with the IFS. No such map other than the identity is known in the class.
 
+- **CORRECTION (fresh-agent re-review, 2026-12-21).** The verdict "kill criterion met" above is a logical error. The data stand: T(φ(g)) is exact mod 3^12, and every number above was reproduced. The reading does not.
+  - g⁻¹, g⁵ and g⁷ are not ergodic. g⁻¹ is an involution, and the powers act as x ↦ 5x or 7x on the log coordinate, which has finite order mod every 3^j and preserves shells. So invariance under them could never give a 0–1 law. Of the maps tested, only 4g (the odometer x ↦ x+1) is ergodic.
+  - The 0–1 route needs G = {sup Q < ∞} invariant up to null sets. If Lemma D holds, G has full measure and is invariant under every Haar-preserving map. Moving three points of the conjecturally null set B, or decorrelating a depth-12 statistic, therefore cannot refute the route.
+  - 0/78 is the null expectation (78²/118,098 ≈ 0.05), not evidence.
+  - "φ(E1) is bounded" is INFERENCE, not VERIFIED: B is dense, and a typical depth-12 T does not exclude a late onset.
+  - Corrected verdict: **no invariance mechanism found** (not "killed").
+  - Added by the reviewer (PROVED, elementary): D_{u,v} is monic up to sign, so overlap roots are algebraic integers. 1/E1 and 1/D2 have the non-monic minimal polynomials 3x²+x+1 and 3x³+x+1, so they are overlap roots of no pair. Exact images mod 3^60 of the 48,005 catalogue roots under 1/g, g^{±3}, g⁵, g⁷, 4g and g/4: 0 roots. Under −g²: 2 roots.
+
 ## 10. Two inequalities for the critical weight (orders 19, item T): both formulations reduce to LE
 
 The lower inequality θ_c(g) ≥ ½ is the diagonal (LEAN). For the upper inequality:
@@ -393,6 +401,21 @@ The lower inequality θ_c(g) ≥ ½ is the diagonal (LEAN). For the upper inequa
   - A g-dependent equivalent norm in which the iteration contracts would have to make the layer map a contraction. In L² its norm on the layer is the supremum above, √(3ρ₀) > 1 at every level.
   - Any equivalent norm differs from L² by a bounded factor, so it cannot remove a growth factor that is uniform in the level. It can only weight frequencies by their phase, which again encodes the coupling.
 - **Finding recorded.** Both formulations reduce to LE, i.e. to the per-shell mass of κ̂ near resonant phases. There is no second inequality that avoids the coupling: the obstruction is the supremum W_θ(1) = 3ρ₀ > 1, which is the barrier's growth rate.
+
+- **CORRECTION (fresh-agent re-review, 2026-12-21; reviewer's computation, VERIFIED by independent singular values, not yet reproduced by me).**
+  - **The variational supremum is wrong in shell 1.** There κ is supported on log ≢ 0 mod 3, because Y is a unit. Translation by a unit ℓ does not preserve that support, so point masses at the root nearest 1 are not admissible layer functions.
+  - The true one-step bounds come from compressing the circulant with symbol P_r (r = θ²) to the two allowed residues mod 3:
+    - sup = A₂(1+r)(1+r²)/(1−r³): 1.3492 at ½, 1.3332 at 0.51;
+    - inf = A₂(1−r)²(1+r)/(1−r³): 0.7143 at ½, 0.6836 at 0.51.
+    - These replace 3ρ₀ = 5/3 at ½.
+    - They are identical for g = 2, 5 and E1, so they are g-independent within the shell.
+    - Sampled shell-1 λ_k (31,580 values, k ≤ 17) stay in the band; the largest is 1.148.
+  - In shells ≥ 2 (ℓ ≡ 0 mod 3) the support is U-invariant, and the max over roots above is attained.
+  - What survives: the shell-1 supremum is still > 1 for every θ ∈ (0, 1), but it tends to 1 (not to 3ρ₀) as θ → 1. By-product: a sharper shell-1 λ-band than §6.2's Harnack band (VERIFIED; paper proof only sketched).
+  - **The fixed-point "kill" is invalid as argued.** A one-step norm above 1 does not force growth of the iterates. The m-step supremum G_m over layer-k₀ data decays at θ = 0.6, g = 2, k₀ = 3: 0.967, 0.777, 0.612, …, 0.162 at m = 9 (about 0.76 per step), while the product of one-step suprema grows.
+    - At θ = 0.51, g = 2, G_m peaks at 1.47 (m = 6) and then falls to 1.415 (m = 10). At E1 it grows about 1.11 per step.
+    - So a g-dependent adapted norm is not ruled out for typical g. The open question is whether G_m decays uniformly in k₀ (burn-in ≈ 2 steps at k₀ = 3, ≈ 3 at k₀ = 6): a mixing statement.
+  - Corrected finding: "reduces to LE" remains plausible (INFERENCE), but the proof above does not establish it.
 
 ## 11. Weighted statistics (orders 19, item S; e299)
 
@@ -417,6 +440,14 @@ The control, synthetic 0.003·0.85^k − 0.004·0.6^k, is recovered exactly (0.8
 - So the slow rate is non-stationary (pre-asymptotic), not contaminated by a fixed lower-order term. Weighted sums cannot sharpen it on k ≤ 17.
 - The tail-corrected product at ½ is 1.0130, inside the earlier 1.011–1.014 range (§7.13 of l2_geometry). No sharper σ(2).
 - Kill: S gives no improvement on this data. The parity mode is the one new observation.
+
+- **CORRECTION (fresh-agent re-review, 2026-12-21).** The implementation holds, and Prony is not a rounding artefact: under ±5e−9 noise every mode moves ≤ 0.003. Two readings are weaker than stated:
+  - **The "consistent −0.61 mode" is not a mode.** Across windows the second root is −0.62, −0.61, −0.30, then +0.90 paired with −1.03, then +0.60. It is a real feature of k = 10–14, not a stationary mode.
+    - No stationary sum of ≤ 6 geometric modes fits. Linear-prediction residuals are 1e−5 to 4e−5 against 3e−9 noise.
+    - So "non-stationary" holds, but 10 points cannot separate "pre-asymptotic" from "many modes".
+  - **The tail-corrected product depends on the assumed tail rate.** Higher-order fits put the slow mode near 0.90 at ½ (0.92–0.93 at 0.51), not 0.856.
+    - The product is 1.0129, 1.0157 and 1.0173 for r = 0.856, 0.90 and 0.916.
+    - Only the first lies inside the quoted 1.011–1.014 range. The honest range at ½ is 1.013–1.017.
 
 ## 12. Is the bad set algebraic? Low-height polynomials (orders 20, item P; e302, pre-registered d359fb4)
 

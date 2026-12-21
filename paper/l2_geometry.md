@@ -277,6 +277,25 @@ Shell 1 only (no folding):
 - Data to match: γ ≈ 0.36 at θ = ½ (§7.7).
 - **Kill.** The exact formula contains a term not controlled by level-(k−1) data, e.g. one depending on the self-referential phase at the same digits. In that case record that two-digit averaging fails for the same reason one-digit averaging does.
 
+### 7.8c LE₂ two-digit averaging: result (e305; VERIFIED numerics, kill criterion met for the pointwise form)
+- **Data.** e267 at K = 11, all 59,049 base residues (Φ_k = F1 now saved), θ = ½ and 0.51, shell 1. For each m₀ mod 3^{k−2}:
+  - V2_k(m₀) = E_{s∈Z/9}Φ_k² (top two digits of m at level k);
+  - V1_{k−1}(m₀) = E_{s mod 3}Φ_{k−1}² (top digit at level k−1).
+  - Group means are exact uniform digit averages: the groups have equal size, and the global mean reproduces E Φ_k².
+- **Mean ratio.** E V2_k / E V1_{k−1} = 0.36–0.37 for k = 5…10, at both θ (k = 4: 0.32). This is the known γ ≈ 0.36 (§7.7).
+- **Pointwise ratio: no uniform contraction.**
+  - The median of V2/V1 is 0.45.
+  - The max ratio grows: 4.6, 53, 25, 110, 231, 5645 for k = 5…10 at ½ (13,583 at 0.51 for k = 10).
+  - max(V2 − 0.36·V1)/E V2 grows about 1.65× per level: 1.3, 1.8, 2.8, 4.7, 7.6, 12.7.
+- **L¹ forms: no decay.** corr(V2, V1) → 0.994 and the LS slope is 0.33, but the L¹ residual E|V2 − 0.33·V1|/E V2 stays at 0.45–0.50 for k = 5…10. The positive part E(V2 − γV1)₊/E V2 is 0.27, 0.20 and 0.16 for γ = 0.36, 0.5 and 0.7, flat in k.
+- **Concentration.** The top 1 % of m₀ carry 14 % of the V2 mass at k = 7, rising to 31 %, 36 % and 37 % at k = 8, 9, 10. Both θ agree to 2 %. For k = 3, 4, 5 the worst m₀ is the residue of D2, E1, D2; from k = 6 on it is none of E1, D2, R1b, X5.
+- **Verdict (kill criterion of §7.8b met).**
+  - The two-digit average at a fixed m₀ is not controlled by level-(k−1) data at the same m₀, up to a small error. The non-decaying 48 % fluctuation and its growing concentration on a sparse set of m₀ are the cascade/exceptional picture (§6.6) seen at window width 2.
+  - Any fixed-width digit average therefore inherits the intermittency. Pointwise control would need a window growing with k, which is LE itself (INFERENCE).
+  - The 0.36 contraction exists only in aggregate over m₀.
+- **What remains of LE₂.** It must be proved as an averaged statement whose error term is measured in a norm that sees concentration (e.g. an L^q bound on V2 with q < 1, or a large-deviation count of the m₀ where V2 > γ^k·t), not by a per-window inequality.
+- Next candidate (recorded, not started): the tail count N_k(t) = #{m₀ : V2_k(m₀) > t·E V2_k}. A cascade predicts N_k(t)/3^{k−2} ~ t^{−τ} with τ fixed.
+
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
 - The family {C_n(c)} does **not** close under one more letter step. Expanding C_{n+1}(c) produces overlaps along general affine maps y ↦ uy + b: the additive "1+" in Y = g^{−a}(1+3Y′) breaks the pure twist family. This is the algebraic face of §7.4 (L² closes one step; nothing beyond).

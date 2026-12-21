@@ -16,7 +16,7 @@ Cost ~ 3^{2K} K instead of 3^{3K}: base g runs over g mod 3^K; the 3 lifts mod 3
 
 Check mode (K <= 6): compares Q_k and lambda_k for every g against the independent brute force
 (e260.level_laws + e266 lam_k), and a WRONG variant (multiplier with conj z) that must fail.
-Usage:  python e267_le_gpu.py theta K [--check] [--cpu] [--out file.npz]
+Usage:  python e267_le_gpu.py theta K [--check] [--cpu] [--out file.npz]   (--out also stores F1, F2 = Phi_1, Phi_2 per base g, for e305)
 """
 import sys, time, numpy as np
 
@@ -189,5 +189,5 @@ for k in range(2, K):
     Ep = PI[:, k].mean()
     print(f"{k:2d}  {(F1[:, k]**2).mean()/Ep:.4f}          {(F2[:, k]**2).mean()/Ep:.4f}          {np.corrcoef(F1[:, k], F2[:, k])[0, 1]:+.4f}           {F1[:, k].mean():+.2e}")
 if OUT:
-    np.savez_compressed(OUT, theta=th, K=K, base=base, Q=Q, lam=lam, lamK=lamK, PI=PI)
+    np.savez_compressed(OUT, theta=th, K=K, base=base, Q=Q, lam=lam, lamK=lamK, PI=PI, F1=F1, F2=F2)   # F1/F2 (Phi_1, Phi_2) added 2026-12-21 for e305
     print("saved", OUT)

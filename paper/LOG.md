@@ -2678,3 +2678,14 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - B: the bump law holds. Detachment n*(m) = m exactly, then x_k ≈ 0 (|x| ≤ 0.008). The plateau is P(m) ≈ ε(z)·m − b(z) (E1: 0.122 m − 0.37; D2: 0.107 m − 0.20 at θ = 0.51) and does not depend on depth. Kill not met.
   - B2: the L ≤ 5 catalogue has no root within more than 9 digits of 2, so it cannot explain 2's excess at k ≥ 9 (H: such roots need pairs of length ≥ 6–10). At k ≤ 8 the magnitudes match, but noisily.
   - **Obstruction:** the additive bump budget Σ_ρ ε(ρ)d(ρ) diverges for every θ < 1, with base (√(1−θ²) + θ)² > 1 (heuristic). So H + additive bump law cannot give θ_c(2) = ½. The missing lemma is a sub-additive (quasi-orthogonal) interaction bound for bumps, i.e. LE in root coordinates.
+- 2026-12-21, **LE₂ two-digit averaging (e305; l2_geometry §7.8c). Kill criterion met for the pointwise form.**
+  - Data: e267 at K = 11 now saves Φ_k. Shell 1, θ = ½ and 0.51.
+  - The mean ratio E V2_k / E V1_{k−1} is 0.36–0.37 (k = 5…10), matching γ ≈ 0.36.
+  - Pointwise there is no contraction: the max ratio reaches 5645 at k = 10, and max(V2 − 0.36·V1)/E V2 grows about 1.65× per level.
+  - The L¹ residual stays at 0.48 (no decay), and the top 1 % of m₀ carry 37 % of the mass by k = 10. VERIFIED.
+  - Reading (INFERENCE): fixed-width digit averaging inherits the cascade intermittency. LE₂ needs a concentration-aware averaged statement.
+  - Next: the tail count N_k(t).
+- 2026-12-21, **G/T/S re-review (fresh agent): visible CORRECTIONs in overlap_locus §9–§11.**
+  - §9: "kill" was a logic error. The maps tested are non-ergodic, and a null set cannot be refuted by moving points. Corrected to "no invariance mechanism found". Added: overlap roots are algebraic integers, so 1/E1 and 1/D2 are roots of no pair.
+  - §10: the shell-1 variational supremum is A₂(1+r)(1+r²)/(1−r³) (1.349 at ½), not 3ρ₀. The fixed-point kill is invalid: the m-step norm decays for typical g. "Reduces to LE" is downgraded to INFERENCE.
+  - §11: −0.61 is not a stationary mode. The tail-corrected Π at ½ is 1.013–1.017, depending on the tail rate.
