@@ -176,6 +176,29 @@ Not yet in Lean:
 - Q_n is Pratiher's c_n by his definition and by matching values (c₁, c₂ in
   Lean; c₁₆ numerically).
 
+## Open problem: the Collatz Rauzy fractal (paper results, not Lean)
+
+Read Tao's variable at θ = ½ through two lenses at once, its real size and its
+3-adic digits. It is then the stationary law μ of the two Collatz branches
+
+  ψ₀(y) = y/2,   ψ₁(y) = (3y+1)/2,   chosen by a fair coin, acting on ℝ × Q₃.
+
+Each branch has Haar Jacobian exactly ½ there. Proved on paper (`paper/adelic.md` §3–§9):
+- for every letter law other than Tao's, i.e. every θ ≠ ½, the joint law is
+  singular (entropy is below volume contraction);
+- at θ = ½: μ has a density ⟺ there is a set K ⊂ ℝ × Q₃ of finite positive
+  Haar measure with K = ψ₀K ⊔ ψ₁K (a.e. disjoint) ⟺ the 2-adic Syracuse map
+  has a measure-preserving geometric natural extension on Z₂ × K. The density
+  is then constant on K. We call K the **Collatz Rauzy fractal**;
+- no such K can contain a box around the trivial-cycle point (1, 1),
+  because ψ₀₀₁₁₀(1) = ψ₁₀₀₀₀(1) = 19/32.
+
+**Open problem.** Does the Collatz Rauzy fractal exist, i.e. is the joint
+(real, 3-adic) law of Tao's variable absolutely continuous? Existence would
+imply Tao's 3-adic absolute continuity by projection. Numerics so far (exact
+cylinder L² up to depth 23) do not decide it. This is a question about the
+variable, not about the Collatz conjecture.
+
 ## Prior art
 
 - N. El Jaouhari's Lean project `uniform-syracuse-atoms-lean`

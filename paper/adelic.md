@@ -164,3 +164,10 @@ Let Y_n = Σ_{i<n} 3^i 2^{−A_{i+1}} ∈ Z[1/2]. Then Y ≡ Y_n mod 3^n in Z₃
   - In the toy (x/3, (2x+1)/3; one place), the relative pair maps y ↦ 2^j y + t evolve by t ↦ (3t + c)/2^b. That is **uniformly expanding** (factor 3 or 3/2), so off-diagonal pairs escape the overlap zone and never return: geometric convergence.
   - Here the pair map (j, t) ↦ (j + b′ − b, (2t + 3^j b′ − b)/3^b) is **not uniformly expanding at either place**: the real factor is 2 or 2/3, the 3-adic factor 1 or 3. Only the adelic volume doubles. Off-diagonal pairs can return to the overlap zone, which fits the per-level saturation (§6) and the power-law increments ΔJ₂ ≈ 0.03·n^{−0.28}.
   - Open crux: is recurrence of the pair chain compatible with ⟨P₀g_n, P₁g_n⟩ summable? A tile requires that summability for D ⊂ K, where it is identically 0, but not obviously for D ⊄ K.
+
+## 10. Orders (22) record (2026-12-21)
+- **Name.** The set K of §4/§7 is the **Collatz Rauzy fractal**. Theorem (paper; §4, §7, §9): at θ = ½, μ ≪ Haar ⟺ a tile K exists ⟺ the 2-adic Syracuse map has a geometric natural extension on Z₂ × K. The open problem is stated in README.
+- **CORRECTION to §8 (e314 reading).** "All rationals look typical, g = 2 included" was a misread caused by the statistic. The k ≥ 8 average is dominated by early-layer noise: the random sd of λ_k/M̄_k − 1 is 2.2e−3 at k = 10 and 1.2e−4 at k = 16.
+  - Per layer, against the 16 random points: **g = 2 has z = +8.2 (k = 15), +7.5 (k = 16)**. This agrees with the earlier z = +17 at k = 17, which used a larger sample and one more layer.
+  - The other rationals are typical at late layers: ½ +0.1/−0.1, −4 −1.5/−0.1, 5 −2.8/−0.1, 11 +4.3/+0.9, −13 −0.8/+3.3, the rest |z| ≤ 2.7.
+  - So the slow positive excess is **specific to g = 2, not a height effect**. Its inverse ½ has the same height and no excess (cf. l2_geometry §7.14: the difference is in κ̂, not in the phase map).
