@@ -516,6 +516,8 @@ No non-collision polynomial root is persistently bad. The weak collision roots (
 - With p_u p_v = (1−θ)^{2L} θ^{2(A−L)}, the sum Σ_{L,A} N(L,A)·ε(L,A) has the generating form Σ_n (√x + √y)^{2n}, with x = 3(1−θ)²/A₂ = 1 − θ² and y = θ².
 - Since (√(1−θ²) + θ)² = 1 + 2θ√(1−θ²) > 1 for every θ ∈ (0, 1), **Σ_ρ ε(ρ)·d(ρ) = ∞ even with d(ρ) ≥ 1.** H's bound on d does not help.
 
+- **Precision.** The measured bump has a negative intercept, b(z) ≈ 3ε(z) for E1 and 2ε(z) for D2: the dip and the early levels. So bump(ρ, d) ≈ ε(ρ)(d − b/ε) is negative for d ≤ 2, which is where almost all roots sit. The additive ledger is therefore an indefinite sum: positive and negative parts both diverge. It is not a convergent bound. This does not rescue additivity; it says the accounting needs exact cancellation.
+
 **Consequence for the plan "H + bump law ⇒ θ_c(2) = ½".**
 - An additive superposition of bumps cannot give it.
 - **The missing lemma is a non-additive interaction bound.** Bumps of distinct overlap roots must combine sub-additively (quasi-orthogonally): their total effect on log Q is bounded by a convergent functional of the root set, not by Σε·d.
