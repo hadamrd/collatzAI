@@ -403,6 +403,26 @@ Notation: V_{w,k}(m₀) is the average of Φ_k² over the top w digits (e313); c
   3. **(T) top-digit coupling:** p̂_u(ζ) for ζ ≢ 0 (mod 3^{k−w}) carries a fraction ≤ η_w → 0 of the spectral mass. That is, the spectrum depends only weakly on the top w digits of m (S_θ multipliers at the top levels).
 - **Status.** (P) is plausibly provable. (LS) is the genuine sum-product-type content (cf. §7.4: an L⁴ / multiplicative-energy statement). (T) is testable. None of the three is equivalent to LE alone, but (LS) uniform in k is at least as hard as the pointwise phase-factor control. So the kill criterion is **not met in the strict sense**, but the hard core is identified as (LS).
 - **Next test (needs spectra, not stored in the npz).** Dump p_u(m) per class from e267 at K ≤ 12. Measure C₁, c₁ in (LS) and η_w in (T) for w = log₃k + 3. This is a GPU job (one generator at a time, K ≤ 12).
+- **Test of (P), (LS), (T) (e324 GPU + e325, K = 11, θ = ½, exhaustive; w = 1 exactness check VF₁ = E_tΦ² ≤ 2.6e−14).**
+  - **(P) holds class-wise and uniformly (VERIFIED).** max_{m₀} π̄_k/π̄_{k−1} over classes mod 3^{k−w}:
+    - w = 3: 0.36–0.39;
+    - w = 4: 0.354–0.365;
+    - w = 5: 0.348–0.355;
+    - w = 6: 0.344–0.346 (k ≤ 10).
+
+    The participation contracts at ≈ 1/3 in every class: a genuine pointwise contraction, and a candidate lemma in its own right.
+  - **(LS) per m: FALSE.** VF_w(m)/π_k(m) has max 7.0, 21, 62 (w = 3, k = 8, 9, 10), growing ≈ 3× per level, and min → 0.01. The frozen phase sum at a single m is as intermittent as Φ (the self-reference sits in m itself).
+  - **(LS) class-wise: no easier than LE₂-W.** max VF̄/VF̄_prev is 0.36, 0.38, 0.56, 0.67, 1.40 (w = 4, k = 6…10), tracking V/V_prev (0.60, 0.50, 0.72, 0.83, 1.20). Freezing the spectrum removes none of the difficulty.
+  - **(T) top-digit coupling** \|V − VF̄\|/V: median 0.10–0.28, max up to 0.79, slowly falling in k at fixed w. Not small.
+  - **KILL (orders 26 criterion met).** After factoring out (P), the needed bound is the class phase-factor bound
+
+    max_{m₀} [V_w/π̄]_k / [V_{w−1}/π̄]_{k−1} ≤ γ/0.36 < 2.8,
+
+    which is LE₂-W restated. The frozen-spectrum large sieve gives no independent handle: pointwise it is false, class-wise it is equivalent.
+    - **Recorded:** the 3-adic large-sieve decomposition of LE₂-W is dead as a reduction.
+    - **What survives:** (P), the uniform class-wise participation contraction at ≈ 0.35. It is a true, clean statement about the layer spectrum's L⁴ norm (no self-reference) and is worth proving as a lemma. It does not alone give LE.
+    - The data still show the target (max ratio ≤ 0.56 at w = ⌈log₃k⌉ + 3), with the phase-factor growth ≤ 1.6 per level against 2.8 allowed.
+
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
 - The family {C_n(c)} does **not** close under one more letter step. Expanding C_{n+1}(c) produces overlaps along general affine maps y ↦ uy + b: the additive "1+" in Y = g^{−a}(1+3Y′) breaks the pure twist family. This is the algebraic face of §7.4 (L² closes one step; nothing beyond).

@@ -2771,3 +2771,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - (c) is PROVED (paper) by the referee: the shift acts as e^{2πit} on ℓ², and Σ_a cos^{2a}πt·sin²πt = 1 gives Σ_{Λ∖0}\|μ\|² = Σ_H\|μ\|², with the needed end-decay from Tao Prop 1.17. VERIFIED for u = 1 to 1e−6.
   - CORRECTIONs: the k^{−3/2} limit and Σc = 0 are conditional on decay of φ_R(3^b/2) (VERIFIED, not proved); the no-second-cancellation witness is S ≠ 0.
   - The solenoid L² question reduces to Σ_{u,b}\|μ(3^b u/2)\|².
+- 2026-12-21, **L test (e324 GPU, e325; K = 11).**
+  - (P), the participation contraction, holds class-wise uniformly (max ≈ 0.35–0.36, w ≥ 4): VERIFIED, a candidate lemma.
+  - (LS) is false per m (max VF/π grows 3× per level) and no easier class-wise (it tracks V/V_prev); (T) is 10–28 %.
+  - KILL per orders 26: after factoring out (P), the needed bound is LE₂-W again, so the large-sieve reduction is dead.
+  - Survivor: prove (P). Its L⁴ layer-spectrum content has no self-reference.
