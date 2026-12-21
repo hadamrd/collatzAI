@@ -2841,3 +2841,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The persistent branches A, B, C are E1 (g²+g+3, matching mod 3^17), D2 and R1b: the heavy LE₂ classes are CONJ-R's overlap points.
   - Single-point recursion to depth 16 along E1: Φ ≈ 0.2504 (CORRECTION: not exactly ¼); ρ = 0.5005.
   - λ₁₆ = 1.1298 (½), 1.1089 (0.51), 1.0060 (0.56), 0.9854 (0.57): numerical θ_c(E1) ≈ 0.563, consistent with the certified ≥ 0.534. VERIFIED / INFERENCE.
+- 2026-12-21, **Review of §7.8h (fresh agent).**
+  - e336 CONFIRMED (independent brute force to 6 digits; product law per g). Identification E1/D2/R1b CONFIRMED (6 independent greedy digits).
+  - CORRECTIONS:
+    - ρ = ½ is a restatement of persistence. The real lemma: persistence needs a geometric-mean ρ ≥ ½ (a lower bound).
+    - The class-max → ½ prediction is WITHDRAWN: the siblings share the class, so the family limit is ⅓. The observed 0.39–0.41 maxima come from regrowing older-sibling lineages.
+  - θ_c(E1) ≈ 0.563–0.565 (Aitken on λ₁₇). The certified F_L may saturate near 0.546.

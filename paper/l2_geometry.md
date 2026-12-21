@@ -838,3 +838,23 @@ Reading (INFERENCE):
 
     So the numerical **θ_c(E1) ≈ 0.563** (λ_∞ = 1). λ is still rising by about +0.0005 per 2 levels, so the estimate is a slight underestimate (INFERENCE, depth 16). It is consistent with the certified θ_c^(7)(E1) ≥ 0.534 (overlap_locus) and with log λ ≈ +0.10 at 0.51 (overlap_locus §183: +0.10).
   - π_k\|P_k\| along E1 is 2.44–2.50, above the shell mean of 2.05: the spectrum at the overlap point is less flat.
+- **CORRECTION (fresh-agent review of §7.8h, 2026-12-21; scripts in the session scratchpad branchreview/).**
+  - **The ρ = ½ "mechanism" is a restatement, not a proof.** Exactly, ρ = (Φ_k(sel)/Φ_{k−1})²/(2cos²α). Once α → 0 is given, "ρ = ½" is just "Φ is constant along the branch". The label PROVED is withdrawn for anything beyond this identity.
+    - What stays unexplained is why α → 0 (sin α ≈ 3e−4 at 0.565, 7e−4 at 0.6), why Φ converges (it is still creeping up), and why the siblings die.
+  - **Better elementary statement (PROVED, reviewer).** \|Φ_k(lift)\| ≤ 2\|A\|, so every lift has Φ_k² ≤ 2y. Along any path, Φ_K² ≤ Φ_{k₀}²·Π_j(2ρ_j). **A persistent path therefore needs a geometric mean of ρ ≥ ½.** So ½ is a *lower* bound for persistent branches, not a worst case. A misaligned persistent branch could keep ρ = 1/(2cos²α) > ½. The sub-bullet "½ is the asymptotic worst case" is reversed.
+  - **e336: CONFIRMED.**
+    - An independent brute force (e260.level_laws at E1, then κ, spectrum, Φ, λ) agrees to 6 digits for k ≤ 9 (½) and k ≤ 10 (0.6).
+    - λ_k(spectral) equals δ_{k+1}/δ_k to 1e−6 per g (the product law at E1).
+  - **Identification: CONFIRMED,** with a caveat. The first 12 digits of A come from the seed, so the independent evidence is the 6 greedy digits (k = 12…17, at all five θ). B ≡ D2 and C ≡ R1b mod 3^12. In the e324 data the top 3 residues at k = 10–12 are E1, D2, R1b, and ranks 4–5 are E1's −⅛ siblings.
+  - **θ_c(E1) holds, slightly low.**
+    - λ₁₇ (reviewer, low-memory rfft rewrite) = 1.129882 (½), 1.006168 (0.56), 0.995873 (0.565), 0.985555 (0.57).
+    - Near θ_c the drift is ≈ +0.0010 per 2 levels, with odd/even oscillation (the "+0.0005" quoted earlier was the θ = ½ drift).
+    - Aitken: λ_∞(0.56) ∈ [1.0065, 1.0093], λ_∞(0.565) ∈ [0.9962, 0.9995], so **θ_c(E1) ≈ 0.563–0.565**, and λ_∞(½) ≈ 1.1303.
+    - "λ_∞ > 1 ⇒ Q_n → ∞" is correct, since δ_{k+1} = λ_kδ_k exactly.
+    - Side note: geometric extrapolation of the certified F_L sequence for E1 (0.5199, 0.5261, 0.5308, 0.5344) saturates near 0.546, so the certificates may not converge to θ_c (INFERENCE).
+  - **"Half-window class max → ½" is WRONG as argued (WITHDRAWN).**
+    - The branch's siblings always share its class (they differ only in the top digit), with z = Φ²/4 each and ρ = 0. So a branch-dominated class tends to (1 + ρ_sib)/3 = **⅓**, below γ.
+    - Data for E1's class at c = +2: ratio 0.385, 0.375, 0.394 at k = 10–12. At k = 12 the branch has z-share 0.41 (ρ = 0.502), the siblings 0.20 (ρ = 0), so the family ratio is ≈ 0.336. The remaining 0.39 has ratio 0.488: regrowing lineages of *older* siblings, with ρ from 0.24 to 66.
+    - The observed class maxima 0.39–0.41 come from that non-family remainder, whose share does not decay (0.32, 0.40, 0.39 at k = 10–12). The 0.632^k argument assumed a typical class, which E1's ball is not.
+    - The K = 14 test "closer to ½" is dropped.
+  - **What survives.** The heavy residues are the overlap roots E1, D2, R1b plus their sibling trees. Within an overlap root's ball the class ratio is set by the regrowth of older-sibling lineages. Next: measure that regrowth directly (the ρ-law of sibling lineages vs age).
