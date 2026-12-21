@@ -784,3 +784,22 @@ Reading (INFERENCE):
 - **Revised target (CONJ LE₂-H).** max_{m₀} V_{w,k}(m₀)/V_{w−1,k−1}(m₀) ≤ γ < 1 with w = ⌈k/2⌉ + 2. Data: ≤ 0.41 for k ≤ 12.
   - Caveat: at this window there are only ≈ 3^{k/2} classes, and class means average 3^{k/2+2} phases. The statement is close to the mean contraction plus a √(class size) concentration bound. Reading it as "LE₂-H ≈ mean contraction + concentration of the top-half-digit average" (INFERENCE), the needed input is a concentration inequality for the half-digit average of Φ_k², not a pointwise bound.
   - Whether such concentration is easier than LE is open. At w ≤ k/2 + 1, Lemma CE's linear structure is available, since the top-w-digit subgroup acts affinely.
+- **CORRECTION (fresh-agent review of §7.8g, 2026-12-21; scripts in the session scratchpad le2hreview/).**
+  - **Computation: CORRECT.** Base points map one-to-one to m mod 3^12. Classes are equal-size and identical at both levels. A brute-force recount gives 0.600582.
+  - **The null was unfair, and the "tracks independent phases" reading is WITHDRAWN.**
+    - **Rotation null** (the top digit is a cube-root rotation: Φ = 2Re(A₊ω^t), complex-Gaussian A₊ per residue mod 3^{k−1}). At k = 12 (20 reps) the max is 0.372 (c = +2), 0.506 [0.47–0.54] (w = 6) and 1.80 (w = 4).
+    - At w = 4 the data (1.20, 1.45, 1.58 for k = 10–12) are *at or below* this null (1.35, 1.59, 1.80). The "data excess 1.1–1.35×" was an artefact of the e334 null's extra degrees of freedom.
+    - **The Gaussian match is a coincidence.** The per-residue energy x = E_tΦ²/π has median 0.19, var 1373 and max 9563 at k = 12 (Gaussian: var ≤ 1), and its variance grows ≈ 2.4× per level: heavy-tailed, intermittent (§7.7).
+    - Permutation null (x shuffled): max 2.63 / 22.8 / 413 at c = +2 / w = 6 / w = 4.
+    - Joint-permutation null (the pair (E_tΦ_k², Φ_{k−1}²) per residue kept together, corr 0.94): 0.482 / 0.830 / 4.90. The data are below even its minimum, and at c = +2 that null drifts 0.37 → 0.48 while the data stay flat.
+    - corr(log V_k, log V_{k−1}) across classes is 0.999 (w = 8), 0.993 (w = 6), 0.946 (w = 4).
+    - **So the data are not independent phases.** They are heavy-tailed, strongly inherited from level k−1, and arranged favourably within classes.
+  - **"LE₂-H ≈ mean contraction + concentration" is WRONG.**
+    - Concentration fails: residue variance grows ≈ 2.4× per level, faster than the class size (√3 per level).
+    - **LE₂-H implies the shell-1 LE₂ step** (sum the class inequality over equal classes), so it cannot be easier than LE₂.
+  - **What LE₂-H needs (restated).** For each class C of 3^{w−1} residues r mod 3^{k−1}: Σ_C 2\|A₊,k(r)\|² ≤ γ·Σ_C Φ_{k−1}(r)². This is a mass balance: the excess Σ(y − γz)₊ must be absorbed within the class. Globally the excess at γ = 0.4 is ≈ 0.15 of Σz.
+  - **New observation (reviewer, to be checked: §7.8h).** The heaviest residues have local ratio y/z ≈ **½ or ≈ 0**. At k = 12 the top z-shares are 6.7 %, 4.4 % and 2.7 % with ratios 0.502, 0.487, 0.509, then 1.7 % and 1.7 % with ratio 0.000. Wide classes mix the two kinds.
+  - **The w = 6, k = 12 outlier is one class**, m₀ = 608 mod 3^6 (ratio 0.601; next 0.553, 0.502; 3 of 486 classes exceed 0.5).
+    - It is a phase event: π̄ ratio 0.340, phase factor 0.454 → 0.802.
+    - It is driven by its w = 5 subclass 1337 (ratio 0.836, 65.5 % of the class mass).
+    - It is new at k = 12, and diluted at w = 7, 8.

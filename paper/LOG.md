@@ -2825,3 +2825,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Fixed w = 4 crosses 1 under the null too (1.06–1.18 at k = 10–12; data 1.20–1.58). The fixed-window failure is an extreme-value effect, not structure.
   - The w = 6, k = 12 excess (0.60 vs null 0.48) is a single outlier.
   - New CONJ LE₂-H (half window). VERIFIED numerics; review pending. K = 14 GPU run in progress.
+- 2026-12-21, **Review of §7.8g (fresh agent).**
+  - Computation CORRECT.
+  - CORRECTIONS:
+    - the null was unfair (the rotation null has 2 dof per residue; the data at w = 4 are at or below it);
+    - "independent phases" is withdrawn (residue energies are heavy-tailed, var grows 2.4× per level, inheritance corr 0.94);
+    - LE₂-H implies LE₂, so it is not easier.
+  - The c = +2 flatness stays below a joint-permutation null (0.48), i.e. the arrangement is favourable.
+  - New lead: heavy residues have local ratio ≈ ½ or 0. Next: e335, testing it.
