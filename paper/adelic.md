@@ -189,3 +189,51 @@ Verdict: **not found as such.** The abstract equivalence is standard; the specif
   - **No stationary law, no tile, no natural extension, no Q₃ attractor.** Closest in spirit (a real × 3-adic Collatz chain), but a different object: multiplicative random walk vs our affine IFS.
 - **Not found:** Tao's 2019 blog comments (pages 4–5 checked; 1–3 not); any "natural extension of the 3x+1 map" with a geometric fibre.
 - **Our contribution (claimed, modest):** the specific object K, the two-multiplier transcription, the coincidence obstruction at (1,1) (§5), and the identification with a geometric natural extension of the 2-adic Syracuse map. All PROVED (paper), elementary; none LEAN.
+
+## 12. JT step 1: Tao's 3-adic decay proof with a real frequency (orders 22; 2026-12-21)
+Notation (Tao arXiv:1909.03562v7 §7):
+- χ(x) = e(−ξ x/3^n); pairs b_j = a_{2j−1} + a_{2j}; θ(j,l) = signed fractional part of ξ 3^{2j−2} 2^{−l+1}/3^n.
+- Tao's "black" means |θ| ≤ ε (no cancellation); "white" means cancellation.
+
+Joint version:
+- The character is χ_{s,x}(y) = e_R(s y_R) e_3(x y_3) with |x|_3 = 3^k.
+- The phase becomes Θ(j,l) = signed fractional part of [ −s·3^{2j−2}2^{−l+1} + {x 3^{2j−2}2^{−l+1}}_3 ].
+
+Step-by-step verdict (statements read from v7 §7.1–7.2; §7.3–7.4 not read):
+
+| # | Tao step (v7) | with real frequency s | verdict |
+|---|---|---|---|
+| 1 | (1.29): Syrac ≡ Σ_{k≤n} 3^{k−1}2^{−a_[1,k]} mod 3^n (finite) | Y_R is the *infinite* series; terms with index ≥ k carry only the real phase | **survives** (extra terms only add factors of modulus ≤ 1) |
+| 2 | (7.4)–(7.6): condition on the b_j; a_{2j} are independent, uniform given b_j; \|S\| ≤ E Π\|f\| | the phase is additive over terms, so the same factorisation holds over infinitely many pairs; uniformity given the sum holds for every θ | **survives exactly** |
+| 3 | Lemma 7.2: \|f(x,3)\| = \|1 + χ(2x)\|/2 = cos πθ | same with Θ | **survives exactly** |
+| 4 | (7.12)–(7.15): θ(j+1,l) ≡ 9θ, θ(j,l−1) ≡ 2θ mod Z | the real part multiplies exactly, and the 3-adic fractional part commutes with integer multiplication mod Z | **survives exactly** (only ×9 and ×2 are used, never division) |
+| 5 | (7.16): 3 ∤ ξ ⇒ the row-n phase ∈ {1/3, 2/3} ⇒ black points have j ≤ n/2 − c·log(1/ε); this confines the triangles | Θ has no denominator. At the top 3-adic row the real part can cancel 1/3 for l ≲ log₂(\|s\|3^k). Rows j > k/2 are purely real with no top. The "sky" region l ≥ log₂\|s\| + j·log₂9 + log₂(1/ε) is one infinite black region | **breaks (with loss)**. The confinement is lost; the walk (slope 2E a > log₂ 9 ⇔ the real tail converges) enters the sky after ≈ log₂\|s\|/(2E a − log₂ 9) pairs, and white points must come from the strip before that. Separation (Claim (\*)) uses only the identities of #4, so INFERENCE: it survives (cases 2–3 unread) |
+| 6 | Prop. 7.3: the renewal walk meets ≫ log n white points, giving n^{−A} | **structural break at global rationals.** For (s,x) = (r,r) with r = 2^m u/3^k ∈ Z[1/3], the product formula gives Θ(j,l) ≡ ±{r 3^{2j−2}2^{−l+1}}_2. This is *exactly 0* for all l ≤ m + 1 − v, i.e. the whole half-plane below height ≈ m is black. With m ≈ k·E a the walk stays black through the entire 3-adic strip | **breaks**. The only cancellation left is the local-CLT window of A_k plus the last letters. Measured \|μ̂(r_k, r_k)\| ≈ 0.025/√k for k ≤ 16 (e315). CORRECTION: see the e316 rows below. At θ = ½ the decay is faster (≈ k^{−1.3…−1.5}) |
+
+**Obstruction (recorded per the kill rule).**
+- The joint Fourier route at Tao strength (k^{−A} for every A) fails on the resonant set R_k = {(r, r): r = 2^m u/3^k, m ≈ k·E a}.
+- Here the joint character *is* a 2-adic character of the reversed Collatz numerator N_k/3^k. The 2-adic numerator 2^{A_k}q_k carries no randomness below height A_k.
+- The structural reason is the **product formula on the lattice Z[1/3]**, not the real 3/2 multiplier. The diagonal rationals see the 2-adic place, where Y has no letter randomness beyond the stopping data.
+- This sits inside the box \|s\| ≤ 3^k exactly when E a ≤ 2 log₂ 3, i.e. θ ≤ 0.684.
+
+**Missing estimate (JT step 3 target, CONJ):**
+- For (s,x) in the box at adelic distance ≥ δ from every point of Z[1/3] ∩ R_k (all u), \|μ̂(s,x)\| ≤ C_{A,δ} k^{−A}.
+- On R_k, \|μ̂\| ≍ k^{−1/2}·(profile in m − kE a). The asymptotic form is open: the leading constant C* vanishes at θ = ½, see LOG.
+
+**e316 (semi-exact DP; only φ_R comes from MC, s.e. 2.2e−4). CORRECTION to the e315 "k^{−1/2}" reading.**
+
+| k | θ = ½: √k\|μ̂\| | θ = 0.6 | θ = 0.45 |
+|---|---|---|---|
+| 8 | 0.0275 | 0.0249 | 0.0149 |
+| 16 | 0.0229 | 0.0210 | 0.0118 |
+| 32 | 0.0154 | 0.0162 | 0.0034 |
+| 64 | 0.0091 | 0.0126 | 0.0050 |
+| 128 | 0.0050 | 0.0105 | 0.0090 |
+| 256 | 0.0026 (near the noise floor) | 0.0094 | 0.0126 |
+
+- **θ = ½: no √k law.** √k\|μ̂\| about halves per doubling of k from k = 16 to 64, so \|μ̂(r_k)\| ≈ k^{−1.3…−1.5}.
+  - This fits a vanishing leading local-CLT term (C* ≈ 0, exact Haar uniformity of the reversed 2-adic variable). The next order would be k^{−3/2}.
+  - The speculative "no tile" argument (Σ_k √k·\|μ̂\|² = ∞) is **not supported**: with ~k^{−3/2} the resonant L² mass is summable.
+- **θ ≠ ½: no cancellation.** θ = 0.6 levels at √k\|μ̂\| ≈ 0.009 (≈ k^{−1/2}). θ = 0.45 does not decay at all for k ≤ 256 (stable phase ≈ −0.53π). This fits the PROVED singularity for θ ≠ ½.
+- **Reading (INFERENCE).** The diagonal global-rational frequencies are a sharp θ = ½ detector: the resonance cancels to leading order exactly at the critical parameter, where a tile is still possible.
+- **JT consequence.** Tao-strength k^{−A} for *every* A probably still fails on R_k at θ = ½, if the k^{−3/2} order is nonzero (a high-precision rerun is pending). The L²-relevant decay, however, is consistent with a.c.
