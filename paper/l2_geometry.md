@@ -361,6 +361,30 @@ Shell 1 only (no folding):
   - The p99 is steadier (w = 4: 0.81–0.93; w = 5: 0.52–0.60).
   - So a pointwise lemma with a *fixed* window is unlikely to hold uniformly in k (INFERENCE). The usable form is a window w(k) → ∞, or a p-quantile (large-deviation) statement. Recorded as the LE₂ target in this form.
 
+### 7.8d LE₂ stated in growing-window and quantile form (orders 22 main line; e319, K = 12, θ = ½; 2026-12-21)
+Notation: V_{w,k}(m₀) is the average of Φ_k² over the top w digits (e313); classes m₀ mod 3^{k−w}, shell 1.
+
+- **(LE₂-Q), mass-weighted quantile form.** ε_w(k;γ) := Σ_{m₀}(V_{w,k} − γV_{w−1,k−1})₊ / Σ V_{w−1,k−1}. The classes have equal size, so exactly E Φ_k² ≤ (γ + ε_w) E Φ_{k−1}².
+  - Data (γ = ½): γ + ε = 0.574 (w = 2), 0.535 (3), 0.513 (4), ≤ 0.503 (5), 0.500 (w ≥ 6), flat for k = 8…11.
+  - **Caveat (honest).** ε ≤ Σa/Σb = mean ratio, so LE₂-Q with γ = ½ follows trivially from the mean contraction 0.365, and conversely implies a mean contraction.
+  - So LE₂-Q is a *restatement* of the L² content, not a reduction. It helps only if ε_w can be bounded class by class from local structure. Recorded as such.
+- **(LE₂-W), growing-window pointwise form (CONJ, the real target).** For w(k) = ⌈log₃ k⌉ + c:
+
+  max_{m₀} V_{w(k),k}(m₀) / V_{w(k)−1,k−1}(m₀) ≤ γ_c < 1 for all k.
+
+  - Data (VERIFIED, k ≤ 11): c = 2: max 0.38–0.84; c = 3: 0.39–0.56; c = 4: 0.36–0.44. Compare fixed w = 4, which crosses 1 at k = 10 (e313).
+  - Pointwise for every class ⇒ mean contraction ⇒ the L² content of LE (via §7.8a).
+- **Why log₃ k.** If the class-wise deviation of the normalised top-digit average has sub-Gaussian tails at scale σ_w ≈ C·3^{−w/2} (the L¹ residual scales like this, §7.8c), then the max over 3^{k−w} classes is ≈ mean + C·3^{−w/2}·√(2(k−w) ln 3). This stays bounded iff 3^{w/2} ≳ √k, i.e. w ≥ log₃ k + O(1). INFERENCE; it matches the data, where c = 3 is flat.
+- **Proof plan (DRAFT).**
+  1. Factor V_w = π̄ × (phase factor) (§7.8c review). The participation ratio π̄_k/π̄_{k−1} contracts pointwise (L¹ residual 0.010). Prove this from the layer product law: π̄ is a deterministic function of the layer weights, with a Gaussian limit 2·3^{k−1}π̄ → 2.03.
+  2. **Top-digit averaging is exact Parseval.** For k − w ≥ w, the top-w-digit subgroup of the units mod 3^k is {1 + 3^{k−w}t}. On it, x ↦ x^a is affine mod 3^k (since (1 + 3^{k−w}t)^a ≡ 1 + a·3^{k−w}t when 2(k−w) ≥ k).
+     - So the top-digit average of Φ_k² is a *complete* character sum and evaluates to a sum of squared sub-layer coefficients. V_{w,k}(m₀) becomes an explicit positive quadratic form in the level-(k−w) data of m₀. Here w ≤ k/2 holds automatically for w ≈ log₃ k.
+  3. LE₂-W becomes a comparison of two explicit quadratic forms per class: V_{w,k} vs V_{w−1,k−1}.
+     - The ratio is ≤ γ if the "new top digit" coefficients are spread (no single sub-frequency dominates). This is a 3-adic analogue of a large-sieve inequality.
+     - The needed input is a sub-Gaussian (or 2p-th moment with p ≈ log k) bound on the class-wise fluctuation. That is the named missing estimate.
+  4. Union bound over 3^{k−w} classes with w = log₃ k + c.
+- **Next.** Do step 2 exactly (a closed form for V_{w,k} as a quadratic form; check against e313 to 1e−12). That is the first falsifiable piece.
+
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
 - The family {C_n(c)} does **not** close under one more letter step. Expanding C_{n+1}(c) produces overlaps along general affine maps y ↦ uy + b: the additive "1+" in Y = g^{−a}(1+3Y′) breaks the pure twist family. This is the algebraic face of §7.4 (L² closes one step; nothing beyond).
