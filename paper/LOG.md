@@ -2743,3 +2743,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The K3 Lemma holds, with a corollary: every positive integer in the backward Collatz tree of 1 is a coincidence point.
   - CORRECTION: the K3 broken step is the two multipliers / no translation tiling, not the lattice. Z[1/3] is preserved, and the parity-selected forward branch on it is Collatz. The chain is ill-posed, not refuted.
   - e314: twelve rational neighbours of 2 (K = 17, θ = 0.51) look typical, with no height effect.
+- 2026-12-21, **adelic §9:** (i) tile ⟺ the 2-adic Syracuse map has a geometric natural extension on Z₂ × K (PROVED given §7); (ii) INFERENCE: the 1-D toy tile converges geometrically because its pair dynamics is uniformly expanding, while ours is not (the real factor 2/3 for b = 1 allows returns), which fits the power-law ΔJ₂. Tile question still open.

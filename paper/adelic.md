@@ -154,3 +154,13 @@ Let Y_n = Σ_{i<n} 3^i 2^{−A_{i+1}} ∈ Z[1/2]. Then Y ≡ Y_n mod 3^n in Z₃
 - Rationals: +0.0008 (2), +0.0002 (1/2), −0.0015 (−4), +0.0010 (5), +0.0008 (−7), +0.0033 (11), −0.0002 (14), −0.0007 (−1/4), −0.0002 (20), −0.0008 (−13), +0.0006 (23), −0.0003 (−2/5).
 - 16 random shell-1 residues: −0.0013 … +0.0024. The cumulative log-ratios have the same spread (rationals −0.19 … +0.35, random −0.21 … +0.33).
 - **Reading.** No height effect at this depth. All the rationals look typical (11 is marginally above the random range). This is consistent with "every rational g ≠ −1 is good", but weak evidence: the height bound for height H is only about 1.13·A digits for H = 2 and weaker for larger H.
+
+## 9. Two structural remarks (2026-12-21; INFERENCE unless marked)
+- **Natural-extension form (PROVED, elementary, given §7).** Let T be the 2-adic Syracuse map on Z₂ (T(x) = x/2 or (3x+1)/2 by parity) and F(x, y) = (T(x), ψ_{x mod 2}(y)) on Z₂ × ℝ × Q₃, with Jacobian 2·½ = 1.
+  - A tile K exists ⟺ F restricted to Z₂ × K is an a.e. bijection preserving Haar₂ × m|_K.
+  - Injectivity is exactly ψ₀K ∩ ψ₁K = ∅ a.e. (T(x) = T(x′) with x ≠ x′ forces different parities). Surjectivity is K = ψ₀K ∪ ψ₁K.
+  - So the CONJ asks whether the 2-adic Syracuse map has a *geometric natural extension* on a set of finite Haar measure in ℝ × Q₃. This is the Rauzy-fractal / β-transformation picture, with the diagonal integers (n, n) as F-orbits (the reviewer's lattice Z[1/3] remark).
+- **Why J₂ converges geometrically for the reviewer's 1-D toy tile but not (so far) here.**
+  - In the toy (x/3, (2x+1)/3; one place), the relative pair maps y ↦ 2^j y + t evolve by t ↦ (3t + c)/2^b. That is **uniformly expanding** (factor 3 or 3/2), so off-diagonal pairs escape the overlap zone and never return: geometric convergence.
+  - Here the pair map (j, t) ↦ (j + b′ − b, (2t + 3^j b′ − b)/3^b) is **not uniformly expanding at either place**: the real factor is 2 or 2/3, the 3-adic factor 1 or 3. Only the adelic volume doubles. Off-diagonal pairs can return to the overlap zone, which fits the per-level saturation (§6) and the power-law increments ΔJ₂ ≈ 0.03·n^{−0.28}.
+  - Open crux: is recurrence of the pair chain compatible with ⟨P₀g_n, P₁g_n⟩ summable? A tile requires that summability for D ⊂ K, where it is identically 0, but not obviously for D ⊄ K.
