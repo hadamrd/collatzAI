@@ -879,3 +879,6 @@ Reading (INFERENCE):
 - **CORRECTION (self-check of the bullet above).** "600× cancellation" over-reads it. The rms of Φ_k over all g is 1.4e−3, 9.0e−4 and 5.7e−4 at k = 10, 11, 12 (e324 K = 13), extrapolating to ≈ 3.5e−4 at k = 14. So the sibling's level-14 value of 2e−4 is **the bulk scale**: the sibling *loses its resonance and becomes typical*, rather than being specially annihilated.
   - The greedy "regrowth" to 0.007 picks the largest of three lifts at every level, so it is biased upward by selection.
   - The unselected aggregate (e337) is the fair statistic. There, ages 3–4 carry ≈ 7e−4 of the ball's z-mass per residue, against ≈ 7e−5 per residue at age 7: still ≈ 10× above the bulk, and with ratio ≈ 1.
+- **CORRECTION to the correction (wrong numbers were written before the check finished).** The true rms of Φ_k is 1.6e−2, 9.8e−3, 6.3e−3, 3.8e−3 for k = 9…12, and the median of \|Φ_k\| is 3.7e−3, 2.2e−3, 1.3e−3, 7.5e−4 (×0.58 per level).
+  - Extrapolated to k = 14: median ≈ 2.5e−4, rms ≈ 1.4e−3. So the sibling's 2e−4 at level 14 sits at the **bulk median**, about 7× below the (tail-dominated) rms. The conclusion "loss of resonance to a typical value" stands; the quoted rms figures were wrong.
+  - At k = 16 the greedy descendant's 0.0074 is ≈ 90× the extrapolated median and ≈ 15× the rms. That is selection-biased, as stated.
