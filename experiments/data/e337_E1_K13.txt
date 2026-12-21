@@ -1,0 +1,47 @@
+[run_capped] mem=8G rss<=12G cores=4 (252,253,254,255) timeout=900s nice=10 :: /home/criteo/venvs/collatz/bin/python e337_lineage_age.py data/e324_th0.5_K13.npz 114860 7
+e337 K=13 m*=114860 ball depth A=7
+
+ k=9: ball of 2187 residues, class ratio sum y/sum z = 0.3783
+   age  #res   z-share   lineage ratio
+     0      1   0.1525    0.5014
+     1      2   0.0762    0.0002
+     2      6   0.0002    11.1956
+     3     18   0.0096    0.6342
+     4     54   0.0219    0.5475
+     5    162   0.0401    0.3941
+     6    486   0.1643    0.3820
+     7   1458   0.5351    0.3792
+
+ k=10: ball of 2187 residues, class ratio sum y/sum z = 0.3695
+   age  #res   z-share   lineage ratio
+     0      1   0.2907    0.5074
+     1      2   0.1454    0.0002
+     2      6   0.0001    33.3491
+     3     18   0.0125    0.7793
+     4     54   0.0349    0.9604
+     5    162   0.0683    0.2698
+     6    486   0.0902    0.3858
+     7   1458   0.3580    0.3420
+
+ k=11: ball of 2187 residues, class ratio sum y/sum z = 0.3751
+   age  #res   z-share   lineage ratio
+     0      1   0.3980    0.4994
+     1      2   0.1990    0.0001
+     2      6   0.0001    32.3160
+     3     18   0.0125    0.9529
+     4     54   0.0393    1.1720
+     5    162   0.1356    0.2283
+     6    486   0.0746    0.4400
+     7   1458   0.1408    0.3662
+
+ k=12: ball of 2187 residues, class ratio sum y/sum z = 0.3936
+   age  #res   z-share   lineage ratio
+     0      1   0.4097    0.5017
+     1      2   0.2048    0.0000
+     2      6   0.0000    66.2131
+     3     18   0.0090    1.2908
+     4     54   0.0368    1.4115
+     5    162   0.1425    0.4240
+     6    486   0.0957    0.2435
+     7   1458   0.1015    0.3800
+[run_capped] exit=0 wall=2s

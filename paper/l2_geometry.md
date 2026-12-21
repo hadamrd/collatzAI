@@ -858,3 +858,15 @@ Reading (INFERENCE):
     - The observed class maxima 0.39–0.41 come from that non-family remainder, whose share does not decay (0.32, 0.40, 0.39 at k = 10–12). The 0.632^k argument assumed a typical class, which E1's ball is not.
     - The K = 14 test "closer to ½" is dropped.
   - **What survives.** The heavy residues are the overlap roots E1, D2, R1b plus their sibling trees. Within an overlap root's ball the class ratio is set by the regrowth of older-sibling lineages. Next: measure that regrowth directly (the ρ-law of sibling lineages vs age).
+- **Lineage regrowth around E1 (e337; K = 13, θ = ½; ball depth A = 7; VERIFIED).** Residues in E1's ball, by age a (levels since splitting from E1's digits):
+
+  | age | 0 (branch) | 1 (siblings) | 2 | 3 | 4 | 5 | 6 | 7 |
+  |---|---|---|---|---|---|---|---|---|
+  | z-share, k = 12 | 0.410 | 0.205 | 0.0000 | 0.009 | 0.037 | 0.143 | 0.096 | 0.102 |
+  | lineage ratio, k = 12 | 0.502 | 0.0000 | 66 | 1.29 | 1.41 | 0.42 | 0.24 | 0.38 |
+  | lineage ratio, k = 10 / 11 | 0.507 / 0.499 | 0.0002 / 0.0001 | 33 / 32 | 0.78 / 0.95 | 0.96 / 1.17 | 0.27 / 0.23 | 0.39 / 0.44 | 0.34 / 0.37 |
+
+  - Siblings die (Φ ≈ 0 at age 2). Their descendants **regrow from ≈ 0 over ages 2–4** (ratio > 1), then join the bulk contraction (0.23–0.44).
+  - The regrowth wave holds only ≈ 5 % of the ball's z-mass. Its ratio > 1 is what lifts the class ratio from the family value ⅓ to 0.375–0.394.
+  - E1's class is the argmax of the c = +2 half-window statistic (0.394 = max at k = 12, review §7.8h). So **the LE₂-H maximum is set by the E1 sibling tree**: branch ½, siblings 0, regrowth > 1 on a small share, bulk ≈ 0.36.
+  - Reading (INFERENCE): near an overlap root the class ratio is a fixed mixture, stable in k, which makes the half-window max ≈ 0.39–0.40 rather than drifting. Proving it would need (i) the sibling-death identity (why α → 0 and the siblings cancel), (ii) the regrowth rate from Φ ≈ 0, and (iii) a bulk bound away from the roots. None is proved.
