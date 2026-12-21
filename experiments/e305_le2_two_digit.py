@@ -62,3 +62,13 @@ for k in range(3, K):
     w = ids[np.argmax(v2 - 0.36*v1)]
     hits = [nm for nm, z in ROOTS.items() if dl[(-z) % MK] % M0 == w]
     print(f"{k:2d}  {slope:.4f}   {res:.4f}                {pp[0]:.4f} {pp[1]:.4f} {pp[2]:.4f}                     {top:.4f}                    m0={w} {hits}")
+
+# ---- tail count N_k(t) and log-scale shape (cascade test, l2_geometry 7.8c "next candidate") --------------------
+print(" k   P(V2>tE) for t=2,5,10,30,100            mean log(V2/EV2)  var log(V2/EV2)   E V2^{1/2} / (E V2)^{1/2}")
+for k in range(4, K):
+    M0 = 3**(k-2); key = m % M0; cnt = np.bincount(key, minlength=M0)
+    V2 = np.bincount(key, weights=F1[:, k]**2, minlength=M0)/cnt
+    v2 = V2[np.arange(M0) % 3 != 0]; x = v2/v2.mean()
+    tails = [(x > t).mean() for t in (2, 5, 10, 30, 100)]
+    lx = np.log(x[x > 0])
+    print(f"{k:2d}  " + " ".join(f"{q:.2e}" for q in tails) + f"     {lx.mean():+.3f}           {lx.var():.3f}            {np.sqrt(v2).mean()/np.sqrt(v2.mean()):.4f}")

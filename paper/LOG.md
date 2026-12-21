@@ -2689,3 +2689,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - §9: "kill" was a logic error. The maps tested are non-ergodic, and a null set cannot be refuted by moving points. Corrected to "no invariance mechanism found". Added: overlap roots are algebraic integers, so 1/E1 and 1/D2 are roots of no pair.
   - §10: the shell-1 variational supremum is A₂(1+r)(1+r²)/(1−r³) (1.349 at ½), not 3ρ₀. The fixed-point kill is invalid: the m-step norm decays for typical g. "Reduces to LE" is downgraded to INFERENCE.
   - §11: −0.61 is not a stationary mode. The tail-corrected Π at ½ is 1.013–1.017, depending on the tail rate.
+- 2026-12-21, **e305 tail count (l2_geometry §7.8c).**
+  - The log-body of V2/E V2 is stationary (var log ≈ 1.5, k = 4…10): not a bulk cascade.
+  - The typical m₀ contracts at about 0.34 per level, against 0.365 for the mean.
+  - The far tail (x > 30) is 2–3 isolated supercritical residues with growing size. VERIFIED.
+  - SPECULATION: γ as a pressure of the branch tree. Test: the top-share at K = 12.
