@@ -46,3 +46,19 @@ T(n) = n/2 or (3n+1)/2; for r ∈ [1, 2^k], m_r = number of odd steps in the fir
   - The prediction σ₀ = −0.16 is **not supported** by these data. It is not killed either: a smoother estimator is needed, e.g. Δ_k(s)/s near 0 to remove the first-moment zero, or a windowed RMS over k.
   - Note on scale: the main term of Z_k(s) grows like b(s)^k with b(s) = (1+3^{−s})2^{s−1} < 4/3 for s < 1. Normalising by (4/3)^k (the s = 1 residue) is natural only near s = 1. The growth of the increments for s < 0 comes from the fine-scale fluctuation term multiplied by 3^{k\\|s\\|}.
 - Next for Z2: a windowed RMS of Δ_k(s)/s, and k = 17–18 (memory permitting, 3^18 floats ≈ 3 GB per array). Z3 (two-variable) only after Z2 is pinned.
+- **Smoother estimator, k ≤ 17 (e327 chunked; data/e327_k17.txt).** Windowed RMS over three consecutive k of \|Δ_k(s)\|/\|s\| (dividing by \|s\| removes the forced zero at s = 0). Last 8 windows (k ≈ 8…17):
+  - s = +0.20: 0.21 → 0.049;
+  - s = +0.10: 0.26 → 0.11;
+  - s = +0.05: 0.30 → 0.17 (slow decay);
+  - s = −0.05: 0.40 → 0.37 (flat);
+  - s = −0.10: 0.46 → 0.56 (rising);
+  - s = −0.20: 0.64 → 1.3;
+  - s = −0.30: 0.90 → 3.4.
+  - **CORRECTION to the reading above.** The edge is not "in (0, 0.5)": it sits at **σ₀ ≈ 0**, between −0.05 and +0.1 (INFERENCE, k ≤ 17).
+  - This is inconsistent with the predicted −0.16, and with the director's "converges for s ≳ −0.25 (k ≤ 14)". Our increments at −0.2 and −0.1 grow over k = 12…17.
+  - If it holds, the Dirichlet strip of D(s) closes at s = 0 ↔ θ = ½, the Collatz point. The killed "pressure kink at 0" would then need re-examination.
+  - Caveats:
+    - this is a decay rate read off ~8 noisy levels;
+    - at s = 0 there is an exact first-moment cancellation, so behaviour near 0 is delicate;
+    - the director's scratch computation used a different estimator (values, not increments).
+  - **Needs a fresh review before any use.**

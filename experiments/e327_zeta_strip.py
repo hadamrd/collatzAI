@@ -33,6 +33,7 @@ def hurwitz(s, a, N=10):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kmax", type=int, default=16)
+    ap.add_argument("--grid", default="")
     a = ap.parse_args()
     try:
         import mpmath
@@ -41,7 +42,7 @@ def main():
             print(f"[check] hurwitz({s},{x}) err {e:.1e}")
     except ImportError:
         print("[check] mpmath missing")
-    S = [-1.0, -0.75, -0.6, -0.5, -0.4, -0.3, -0.25, -0.2, -0.1, 0.0, 0.2, 0.5]
+    S = [float(x) for x in a.grid.split(",")] if a.grid else [-1.0, -0.75, -0.6, -0.5, -0.4, -0.3, -0.25, -0.2, -0.1, 0.0, 0.2, 0.5]
     nu = np.ones(1)
     hist = {s: [] for s in S}
     print(" k   ||dnu||_2   ||dnu||_1   Z_k(0)/(4/3)^k  " + "  ".join(f"|D(s={s})|" for s in S))
@@ -54,14 +55,18 @@ def main():
         new *= 0.75
         d = new - nu[m % Mp]
         l2 = math.sqrt((d ** 2).mean()); l1 = np.abs(d).mean()
-        r = np.arange(1, Mk + 1, dtype=np.int64)
-        nr = new[r % Mk]; dr = d[r % Mk]
-        aa = r / Mk
-        z0 = (nr * (0.5 - aa)).sum()
+        acc = {s: 0.0 for s in S}; z0 = 0.0
+        CH = 1 << 23
+        for c0 in range(1, Mk + 1, CH):  # chunked over r to bound memory
+            r = np.arange(c0, min(c0 + CH, Mk + 1), dtype=np.int64)
+            nr = new[r % Mk]; dr = d[r % Mk]; aa = r / Mk
+            z0 += (nr * (0.5 - aa)).sum()
+            for s in S:
+                acc[s] += (dr * hurwitz(s, aa)).sum()
+            del r, nr, dr, aa
         row = []
         for s in S:
-            Hz = hurwitz(s, aa)
-            inc = 3.0 ** (-k * s) * (dr * Hz).sum()
+            inc = 3.0 ** (-k * s) * acc[s]
             hist[s].append(abs(inc)); row.append(abs(inc))
         print(f"{k:2d}  {l2:.3e}  {l1:.3e}  {z0:+.6f}   " + "  ".join(f"{x:.2e}" for x in row), flush=True)
         nu = new
@@ -70,7 +75,8 @@ def main():
     for s in S:
         y = np.log(np.array(hist[s]) + 1e-300)
         sl = np.polyfit(ks[-6:], y[-6:], 1)[0]
-        print(f"   s={s:+.2f}  c(s)={-sl:+.4f}")
+        rms = [math.sqrt(np.mean(np.array(hist[s][i:i+3])**2)) / (abs(s) if s else 1) for i in range(len(hist[s]) - 2)]
+        print(f"   s={s:+.2f}  c(s)={-sl:+.4f}   windowed RMS |Delta|/|s| (k..k+2): " + " ".join(f"{x:.1e}" for x in rms[-8:]))
 
 
 if __name__ == "__main__":
