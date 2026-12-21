@@ -58,6 +58,12 @@ def G(n, k, D):
     Phi = np.zeros(D, complex)
     Phi[0] = f[0, 0]  # B_0 = 0
     lden = lbinom(n - 1, k - 1)
+    if D > n:  # walk never reaches D (m < 0): every term j = 0..k-1 is non-integral; sum over full compositions
+        for t in range(1, k):
+            cs = np.concatenate([[0], np.cumsum(Phi)[:-1]])
+            Phi = f[t, :] * cs
+            Phi[:t] = 0
+        return Phi[:n].sum() * math.exp(-lden)  # B_{k-1} <= n-1, last part = n - B_{k-1} >= 1
     total = 0.0 + 0.0j
     t = 0
     while True:

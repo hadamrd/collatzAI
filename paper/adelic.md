@@ -298,3 +298,24 @@ Setup:
   - Off-centre resonances decay *faster* than the centre (local exponent ≈ 1.9 at δ = 0.15). So there is no O(1/√k) shoulder in s.
   - The L²-divergence route (thickened resonances with Σ1/k = ∞) is **not revived**. INFERENCE: the resonant L² mass is summable, for u = 1.
 - **Bug note.** A first e321 run used the direct 3-adic character. That code overflows int64 for k ≥ 20, since 3^k·3^k > 2^63. e315 (k ≤ 16) is unaffected, and the e315 sampler now asserts k ≤ 19.
+
+## 14. Merge with the director's lattice results (orders 26, M; e322; 2026-12-21)
+Notation: μ(ξ) = E χ_ξ(Y) for ξ ∈ ½Z[1/3] (diagonal rationals); θ = ½.
+- **(a) PROVED (paper) + VERIFIED.** 2μ(2ξ) = μ(ξ) + μ(3ξ) for ξ ∈ Z[1/3], by stationarity, since χ_ξ(1) = ē₂(ξ) = 1 on Z[1/3].
+  - Hence μ(2^a 3^b u) = E c_u(b + Bin(a,½)) with c_u(b) = μ(3^b u).
+  - e322: the e316 DP μ(2^a 3^{−k}) equals the binomial average to ≤ 2e−15 (k = 4, 7, 10; a ≤ 2k+4).
+- **(b) PROVED + VERIFIED.** c_u(b) = ½[d_u(b) − d_u(b+1)], d_u(b) = μ(3^b u/2), because χ_{3^b u/2}(1) = −1.
+  - Checked for b = −34…40 to ≤ 1e−14. Negative b uses the DP at m = 0 and m = −1; the never-crossing branch of G was added for this.
+  - **It is the same identity as the referee's C* telescoping.** For b ≥ 0 the 3-adic part is integral, so φ_R(2^d) = μ(2^d) and φ_R(3^s/2) = d₁(s). Two independent derivations agree.
+- **(d) The k^{−3/2} is reproduced exactly, with no second cancellation.**
+  - With a = 2k + dm, exactly μ(2^a 3^{−k}) = ½Σ_b d(b)[p_a(b+k) − p_a(b+k−1)].
+  - The d-sum gives k^{1.5}\|μ\| = 0.5841 (k = 64), 0.6785 (256), 0.7162 (2048), identical to e320; dm = 4 is also identical (0.6160, 0.8994).
+  - **Mechanism.** The resonance m = 2k puts b = −k at the *centre* of Bin(2k,½). There Δp(x) ≈ −(4x/a)p_max vanishes to first order: O(a^{−3/2}) at O(1) offsets versus O(a^{−1}) at typical offsets ~√a, which is the director's estimate.
+  - Limit: k^{3/2}\|μ\| → π^{−1/2}\|S\|, S = Σ_b(b − ½ − dm/2)d(b). This gives **0.7223** (dm = 0) and 1.0381 (dm = 4), matching the approach 0.716 / 1.019 at k = 2048.
+  - Σ_b d(b) = −0.019 + 0.283i ≠ 0, so there is no second cancellation. Σ_b c(b) = ½(d(−∞) − d(∞)) = 0 is the first (C*) cancellation.
+- **(c) not re-derived (open; sent to review).** ‖g_S‖² = 1 + Σ_H\|μ\|² with H = ½Z[1/3] ∖ Z[1/3]. Equivalently ‖g_{S₂}‖² = 2‖g_S‖² − 1 for the projection mod 2Z[1/3].
+  - Stationarity on S₂ → S (y/2 and (3y+1)/2 are both isomorphisms S₂ ≅ S, and ×3 is a Haar automorphism of S) reduces it to the cross-term identity
+
+    Re Σ_{η∈Z[1/3]∖0} μ(η)μ̄(3η) = Re Σ_{ζ∈H} μ(ζ)μ̄(3ζ).
+
+  - That identity is not proved here. Both sides may be infinite if g_S ∉ L².
