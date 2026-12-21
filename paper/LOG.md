@@ -2815,3 +2815,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - P(2): the 4th moment has no small closed recursion. §7.4 non-closure; Prony on exact K = 12 means finds no recurrence of order ≤ 4 (residual ≥ 3e−4). The rate is 0.336 ≈ (1/3)(1.009), but there is no eigenvalue problem to solve. P(2) as posed is not available.
   - P(3): Postnikov is already in use (log coordinates), and stationary phase handles complete sums only.
   - T-vs-w: the GPU run at K = 13 with w ≤ 8 is in progress.
+- 2026-12-21, **Orders 28 T/LS (e324 K = 13 GPU 3210 s with w ≤ 8; e332, e325; §7.8f).**
+  - The (T) median vs w is U-shaped (k = 12: 0.157, 0.152, 0.115, 0.092, 0.109, 0.178, 0.284 for w = 2…8). It saturates and grows, so the split is lossy.
+  - Merged (LS) two-sided is FALSE: C₁/c₁ = 82, 229, 994 at w = 6 (k = 10…12). The one-sided max growth of 1.17–1.22 per level is LE₂-W restated (kill).
+  - LE₂-W at k = 12: w = 6 gives 0.601 (rising from 0.49); w = 8 gives 0.394 (flat). This suggests a window w ≈ k/2.

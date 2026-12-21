@@ -39,7 +39,7 @@ else:
     except ImportError:
         xp = np
 A2 = 3*(1-th)/(1+th); r = th*th
-WS = (1, 2, 3, 4, 5, 6)
+WS = (1, 2, 3, 4, 5, 6, 7, 8)   # 7, 8 added for orders 28 T-vs-w
 ma = lambda k: A2*(1+r**(3**k))/(1-r**(3**k))
 mp = lambda k: ma(0) if k == 0 else (3*ma(k)-ma(k-1))/2
 

@@ -14,7 +14,7 @@ MK = 3 ** K; dl = -np.ones(MK, np.int64); p = 1
 for j in range(3 ** (K - 1)):
     dl[p] = j; p = p * 4 % MK
 m = dl[(-base) % MK]
-WS = [w for w in range(1, 7) if f'VF{w}' in d.files]
+WS = [w for w in range(1, 9) if f'VF{w}' in d.files]
 print(f"e325 theta={float(d['theta'])} K={K}")
 for k in range(2, K):
     M1 = 3 ** (k - 1); key = m % M1; cnt = np.bincount(key, minlength=M1)

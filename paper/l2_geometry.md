@@ -733,3 +733,32 @@ Reading (INFERENCE):
 - The two-moment hierarchy is a faithful description, not a proof device.
 - The decoupling defect E[δ²m₂]/(E m₂ E δ²) − 1 is again a covariance between past mass and the next-layer quotient: the same feedback as c_k one moment up.
 - Proving its summability is Lemma D in L²(g) form. No bypass. Item 4 is closed as "closure valid as a model, no new leverage".
+
+### 7.8f Orders 28, T and LS: top-digit coupling against the window w (e324 K = 13, 3210 s GPU, w ≤ 8; e332, e325; θ = ½, shell 1; 2026-12-21)
+- **(T) vs w at fixed k (VERIFIED).** Median over classes of \|V_w − VF̄_w\|/V_w:
+
+  | w | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+  |---|---|---|---|---|---|---|---|
+  | k = 11 | 0.156 | 0.152 | 0.116 | 0.107 | 0.126 | 0.214 | 0.331 |
+  | k = 12 | 0.157 | 0.152 | 0.115 | 0.092 | 0.109 | 0.178 | 0.284 |
+
+  - p90 ≈ 0.27–0.55; max ≈ 0.8–0.99 for w ≥ 4.
+  - **U-shaped, minimum near w = 5, rising for w ≥ 6.**
+  - Reading (INFERENCE): once w approaches k/2, the top w digits include digits that move the spectrum itself. The frozen-spectrum approximation then degrades as the window grows.
+  - So (T) **does not shrink with w; it saturates and then grows** at the program's window w(k) = ⌈log₃k⌉ + 3 = 6 (for k = 10…27). By the orders' criterion, the split (P)+(LS)+(T) is **lossy**.
+- **Merged (LS)** (T folded in: R_w = V_w/π̄_w per class, i.e. the m-dependent spectrum inside the phase sum):
+  - **Two-sided form: FALSE.** C₁/c₁ = 82, 229, 994 at w = 6 (k = 10, 11, 12), growing ≈ 3–4× per level. c₁ → 0 because some classes have tiny V. Fixed-w rows grow at the same ≈ 3× per level (w = 4: 977, 3034, 11917).
+  - **One-sided growth is mild.** max_cls R_w(k) / max_cls R_{w−1}(k−1) = 1.17–1.22 (w = 5…8, k = 12); the median ratio is 1.03–1.12. The allowed value is < 2.8.
+  - But a one-sided max bound does not give a per-class ratio bound: the lower side is needed and is false. So merged (LS) in the stated two-sided form is dead. What remains is LE₂-W itself (the per-class ratio). **Kill recorded:** after merging, the needed bound is LE₂-W restated.
+- **LE₂-W at k = 12 (new level).** max_cls V_{w,k}/V_{w−1,k−1}:
+  - w = 6 (the program's window): 0.439, 0.488, **0.601** for k = 10, 11, 12;
+  - w = 7: 0.43, 0.46;
+  - w = 8: 0.396, 0.394;
+  - w = 5: 0.84, 0.63, 0.85;
+  - w = 4: 1.20, 1.45, 1.58.
+  - The drift at w = 6 is visible because w(k) stays at 6 for k = 10…27 (⌈log₃k⌉ is constant). It is still < 1, but rising ≈ +0.06 per level. This weakens the c = 3 window choice (INFERENCE). A window w(k) ≈ k/2 (e.g. w = 8 at k = 12: 0.394, flat) may be needed. That would be compatible with Lemma CE's range w ≤ k/2 + 1, although CE is only a relabelling.
+- **Status after orders 28.**
+  - **(P):** the class contraction toward 1/3 is VERIFIED to k = 12 (max 0.338–0.349), but there is no proof and no small closure (P(2) not available).
+  - **(T):** saturates, so the split is lossy.
+  - **(LS), merged:** two-sided is false; one-sided is LE₂-W.
+  - The open core is still LE₂-W, now with a better-motivated window w ≈ k/2.
