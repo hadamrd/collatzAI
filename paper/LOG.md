@@ -2753,3 +2753,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - At θ = 0.6, ≈ 0.009/√k; at θ = 0.45, no decay for k ≤ 256. Both fit the proved singularity.
   - The resonance cancels to leading order exactly at θ = ½ (INFERENCE: a critical-point detector).
   - JT step-1 table in adelic §12: steps 1–4 survive exactly; the 3-adic confinement (7.16) breaks with loss; Prop 7.3 breaks structurally on Z[1/3]-diagonal frequencies (product formula). High-precision θ = ½ rerun pending.
+- 2026-12-21, **KT (adelic §13).** KT1 (PROVED paper): in a tile, no incomparable-pair coincidence point is a density point of K. Corollary: (1,1) and the diagonal backward-tree integers are non-density points of K. KT2 KILL: near-coincidence at bounded |j| covers only measure O(ρ²), because coincidence points of bounded-|j| relative maps lie in the locally finite set ∪(3^j−1)^{−1}Z[1/3]. Unbounded |j| needs a density rate (boundary regularity) and is not pursued.

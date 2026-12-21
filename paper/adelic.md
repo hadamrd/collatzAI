@@ -237,3 +237,25 @@ Step-by-step verdict (statements read from v7 §7.1–7.2; §7.3–7.4 not read)
 - **θ ≠ ½: no cancellation.** θ = 0.6 levels at √k\|μ̂\| ≈ 0.009 (≈ k^{−1/2}). θ = 0.45 does not decay at all for k ≤ 256 (stable phase ≈ −0.53π). This fits the PROVED singularity for θ ≠ ½.
 - **Reading (INFERENCE).** The diagonal global-rational frequencies are a sharp θ = ½ detector: the resonance cancels to leading order exactly at the critical parameter, where a tile is still possible.
 - **JT consequence.** Tao-strength k^{−A} for *every* A probably still fails on R_k at θ = ½, if the k^{−3/2} order is nonzero (a high-precision rerun is pending). The L²-relevant decay, however, is consistent with a.c.
+
+## 13. KT: near-coincidence covering (orders 22, time-boxed; 2026-12-21)
+Setup:
+- Use the max-metric balls B(y,ρ) = [y_R ± ρ] × (y_3 + 3^{⌈−log₃ρ⌉}Z₃). The space is doubling, so Lebesgue differentiation holds and a.e. point of K is a density point.
+- In a tile, K = ⊔_{|w|=n} ψ_w K a.e. for each n. Hence ψ_u K ∩ ψ_v K is null for incomparable u, v (extend both to a common length).
+
+**Lemma KT1 (generalized K3; PROVED paper, elementary).** Let K be a tile and u, v incomparable words. If ψ_u(y*) = ψ_v(y*), then y* is not a density point of K.
+- *Proof.* ψ_u and ψ_v are diagonal affine maps. They send B(y*,ρ) onto boxes around the common point z = ψ_u(y*). Their side ratios at the two places are fixed: |r_u| vs |r_v| at ∞, and |r_u|_3 vs |r_v|_3.
+- So there is a box C ∋ z, comparable to both image boxes with constants depending only on (u,v), that occupies a fraction ≥ c(u,v) > 0 of each.
+- If K has density > 1 − c/2 in B(y*,ρ), then ψ_uK and ψ_vK each fill more than half of C, so ψ_uK ∩ ψ_vK has positive measure. Contradiction. ∎
+- **Corollary.** In a tile, (1,1) and every diagonal point n of the backward tree of 1 under y ↦ 2y, (2y−1)/3 (so every positive integer in the backward Collatz tree of 1) is a point of K that is **not** a density point.
+  - These points lie in K because (1,1) is the fixed point of ψ₀ψ₁, and K is invariant under the inverse-branch images involved (§5).
+
+**KT2 (KILL): a.e. near-coincidence at bounded |j| is impossible.**
+- Pulled back to y, a near-coincidence at scale ρ is a same-length incomparable pair whose relative map g = ψ_u^{−1}ψ_v: y ↦ 3^j y + t satisfies |g(y) − y| ≲ ρ at both places.
+  - Different lengths reduce to this by extension.
+  - Bounded |j| is needed so that g(B) ∩ B is a fixed fraction of B.
+- Here t = (S_v − S_u)/3^{m_u} ∈ **Z[1/3]**. So y lies within O(ρ) of y*_g = −t/(3^j − 1) ∈ (3^j − 1)^{−1}Z[1/3].
+- For |j| ≤ J this is a finite union of lattices in ℝ × Q₃ (Z[1/3] is discrete and cocompact). Locally finite, so m(E_ρ ∩ B_R) = O_{J,R}(ρ²) → 0.
+- Near-coincident points therefore have vanishing measure at bounded |j|, and **the covering cannot reach a.e. point**.
+- Any covering argument needs |j| → ∞. Then the overlap fraction is ≤ 3^{−|j|}, so it needs a *rate* in the density theorem at typical points (density > 1 − 3^{−|j|}/2 at the matching scale). Nothing gives that a priori: a tile with a fat boundary is not excluded.
+- **Status.** KT1 is banked (paper). KT2 kills the bounded-|j| covering. The unbounded-|j| version is equivalent to a quantitative boundary-regularity statement for K. It is not pursued (time box).
