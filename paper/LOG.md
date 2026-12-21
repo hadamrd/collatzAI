@@ -2833,3 +2833,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - LE₂-H implies LE₂, so it is not easier.
   - The c = +2 flatness stays below a joint-permutation null (0.48), i.e. the arrangement is favourable.
   - New lead: heavy residues have local ratio ≈ ½ or 0. Next: e335, testing it.
+- 2026-12-21, **Persistent branches (e335; §7.8h).**
+  - The z-weighted law of the local ratio ρ = y/z is stationary for k = 9…12 (23 % at ρ ≈ ½, 28 % at ρ < 0.05; mean 0.365).
+  - The heaviest residues are 3-adic branches with Φ → ¼ and lifts (¼, −⅛, −⅛), hence ρ = ½ exactly (PROVED mechanism); λ → 1.1287 along branch A (supercritical, known from §6.6).
+  - Prediction: at the half window the branch dominates its class, so the class max tends to ½ (the sharp LE₂-H constant). Test at K = 14.

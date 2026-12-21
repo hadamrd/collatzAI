@@ -803,3 +803,23 @@ Reading (INFERENCE):
     - It is a phase event: π̄ ratio 0.340, phase factor 0.454 → 0.802.
     - It is driven by its w = 5 subclass 1337 (ratio 0.836, 65.5 % of the class mass).
     - It is new at k = 12, and diluted at w = 7, 8.
+
+### 7.8h Persistent resonant branches and the local ratio ½ (e335; K = 13, θ = ½, shell 1; 2026-12-21)
+- **Stationary local-ratio law (VERIFIED, k = 9…12).** For a residue r mod 3^{k−1}, set z = Φ_{k−1}(r)², y = E_tΦ_k(r + t3^{k−1})² = 2\|A₊,k(r)\|², and ρ = y/z. The z-weighted law of ρ is the same at every level checked:
+
+  | ρ range | < 0.05 | 0.05–0.15 | 0.15–0.25 | 0.25–0.45 | 0.45–0.55 | 0.55–1 | > 1 |
+  |---|---|---|---|---|---|---|---|
+  | z-mass | 0.27–0.29 | 0.17–0.18 | 0.09–0.11 | 0.11–0.12 | **0.22–0.23** | 0.06–0.07 | 0.04 |
+
+  Its mean, Σy/Σz = 0.365, 0.366, 0.364, 0.369, is the known γ. The bimodality {0, ½} found by the reviewer holds for heavy residues and makes up ≈ half of the mass. The light 10 % of z-mass has mean ρ ≈ 1.1–1.17.
+- **The heaviest residues are 3-adic branches (VERIFIED).** At each level the top residue extends the previous one by one prepended digit: …1120002 → 11120002 → 211120002 → 2211120002 → 12211120002 (branch A). Along it:
+  - Φ_{k−1} = 0.2472, 0.2475, 0.2493, 0.2492, 0.2496 → **¼**;
+  - its three lifts are ≈ (+¼, −⅛, −⅛), so ρ = 0.501, 0.507, 0.499, 0.502;
+  - λ_k → **1.1287** (1.1237, 1.1269, 1.1266, 1.1278, 1.1284, 1.1287 for k = 7…12), and Q_k(g_A) = 12.56 at k = 13 against a shell-1 mean of 7.31. This is the supercritical branch of §6.6/§7.5 (+0.12/layer at ½).
+  - Branches B (Φ ≈ 0.21 → 0.20, slowly falling) and C (Φ ≈ 0.16) behave the same way, with ρ ≈ 0.49.
+  - The −⅛ siblings die at the next level (ρ ≈ 0.000–0.005): they are the ρ ≈ 0 mode.
+  - No small-rational form for the limit points: rational reconstruction of g mod 3^12 gives 599/160, −376/409, 79/269.
+- **Mechanism for ρ = ½ (PROVED, elementary).** Φ_k(r,t) = 2\|A\|cos(α + 2πt/3) with A = A₊,k(r) (§7.8). If the branch persists, i.e. the continuing lift has α → 0 and Φ_k(lift) = Φ_{k−1}(r), then the lifts are (2a, −a, −a) with 2a = Φ_{k−1}. So y = 2a² and z = 4a², giving ρ = ½ exactly. Persistence of Φ is also what keeps λ_k − M̄ ≈ 2A₂r·Φ + … bounded away from 0, so persistent branches are the supercritical ones.
+- **Consequence for LE₂-H (INFERENCE, testable).** A branch keeps z ≈ Φ² ≈ 1/16, while a half-window class (3^{w−1} residues, w ≈ k/2) has total mass ≈ 3^{k/2}·EΦ² ∝ (√3·0.365)^k = 0.632^k. So **the branch increasingly dominates its class, and the class max at the half window should rise toward ½ from below.** Data: 0.39–0.46, pre-asymptotic. So LE₂-H's sharp constant would be γ = ½, set by the supercritical branches, not the mean 0.365.
+  - A single path cannot keep ρ > ½ forever with aligned phases: z would grow like (2ρ)^k, against \|Φ\| ≤ 1. This suggests ½ is the asymptotic worst case for persistent branches (heuristic, not proved; transient ρ > ½ is allowed).
+  - Test: at K = 14 (running), the class containing branch A should have ratio closer to ½ than at K = 13.
