@@ -461,7 +461,27 @@ Notation: V_{w,k}(m₀) is the average of Φ_k² over the top w digits (e313); c
       - LE₂-W at w = 6 gives a max V ratio of 0.488;
       - the (T) median is 0.152 / 0.116 / 0.107 / 0.126 for w = 3…6 (stable);
       - the (T) max is 0.80–0.83.
-  - **Reading.** Of the three pieces, (P) is the one that is uniform and improving with k. The obstruction to LE₂-W is entirely the phase-factor/(T) part, which is where the self-reference lives.
+  - **Reading.** Of the three pieces, (P) is the one that is uniform and improving with k.
+- **Lemma CE (class energy = joint energy with the derivative coordinate). PROVED (paper); VERIFIED exact (e330); fresh review pending.**
+  - **Setting.** Fix level n with N = 3^{n−1}, and let L = log₄(1+3Y) ∈ Z/N. The layer energy is E(g) = Σ_{3∤u}\|κ̂_g(u)\|⁴. Take the class g_t = g₀(1+3^h t), t ∈ Z/M, M = 3^{n−1−h}, and assume **2h ≥ n−1**.
+  - **Statement.**
+
+    mean_t E(g_t) = (1/M)·Σ_{3∤u}Σ_{v mod M} \|μ̂_{g₀}(u,v)\|⁴,
+
+    where μ_{g₀} is the joint law of (L, ζ) at the single point g₀ and ζ = −dl(1 − 3^{h+1}ZW^{−1})/3^h mod M.
+  - Here Z = Σ_i 3^i A_{i+1} g₀^{−A_{i+1}} = −g·∂Y/∂g is the derivative variable. It satisfies the self-similar rule (Y,Z) = g^{−a}(1+3Y′, a(1+3Y′) + 3Z′).
+  - *Proof.*
+    1. x^{−A} ≡ 1 − A3^h t mod 3^{2h}, so Y_t ≡ Y₀ − 3^h tZ mod 3^{n−1}.
+    2. log₄(1+3^{h+1}y) is linear in y mod 3^{2h+1}, so L_t ≡ L₀ − 3^h tζ mod N.
+    3. Expand \|κ̂_t(u)\|⁴ over four copies. Averaging over t gives the indicator of Δζ ≡ 0 mod M (3∤u). That is the 2-D Parseval. ∎
+  - **Checks (e330).**
+    - Brute force over the M class members vs the 2-D formula: rel. err ≤ 7e−16 at n = 5 (h = 2) and n = 7 (h = 3), θ = ½ and 0.6, g₀ ∈ {2, 5, 8, 11, 26}.
+    - Wrong variant (no ζ constraint, i.e. g₀ alone) fails by 6–94 %.
+    - Control with the hypothesis violated (n = 7, h = 2): err 2–5e−3, so 2h ≥ n−1 is needed.
+  - **What it buys.** The class-averaged (P) at window w (h = k−w+1) becomes a **single-point, phase-free** statement: the 2-D layer energy of the self-similar pair (log W, ζ) contracts by about 1/3 per level. The self-referential phase ℓ(g) is gone, and the top-digit average has become an extra coordinate. This is the 4th-moment analogue of §7.8d step 2 (top-digit averaging is Parseval).
+  - **What it does not buy.** The pair measure is still seen through multiplicative characters (the sum-product content of §7.4). So (P) is now a clean single-g L⁴ statement for a 2-D self-similar measure, but it is not proved.
+  - Lean candidate (finite, exact): the identity at the level of finite sums (next session's lemma; prior-art grep needed).
+ The obstruction to LE₂-W is entirely the phase-factor/(T) part, which is where the self-reference lives.
   - **Proof idea for (P) (SPECULATION; literature not checked).** κ̂_{k+1} = K_k·(S_θ ⊙ κ̂_k), where K_k(u,ξ) = Σ_{σ,j} e(ξj/3^k)e(−u·log₄(1+3σ4^j)/3^{k+1}) is a fixed mixed exponential sum modulo a prime power. Such sums have exact stationary-phase evaluations. Lead, from secondary sources only (arXiv 2311.17706, 2508.11231): Cochrane–Zheng's p-adic stationary phase gives closed forms mod p^m for *rational* phases, and Cochrane–Granville (arXiv 2604.02614) refine it to explicit bounds for mixed sums. Caveat: our phase j ↦ log₄(1+3σ4^j) is 3-adic analytic, not rational, so the theory applies only by analogy. The primary paper has not been read. A near-Gaussian L⁴ of the image would then follow from the critical-point structure of K_k. Not pursued yet.
 
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)

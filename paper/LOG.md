@@ -2806,3 +2806,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Reviewer proof: Z_k/b^k → 0 for z > 2 − log₂(1+3^{−s}).
   - Without normalization, the strip z > 1+s (width |s|, closing at 0) appears, but only CONDITIONAL on all n reaching the 1–2 cycle, and trivially.
   - Recommend parking Z3.
+- 2026-12-21, **Lemma CE (e330).** The class average over g₀(1+3^h t) (2h ≥ n−1) of the layer energy Σ_{3∤u}\|κ̂\|⁴ equals the 2-D energy of the joint law of (L, ζ) at g₀ alone, where ζ comes from the derivative variable Z = −g∂Y/∂g, with (Y,Z) = g^{−a}(1+3Y′, a(1+3Y′)+3Z′).
+  - PROVED (paper); VERIFIED exact (≤ 7e−16). The wrong variant fails (6–94 %), and the hypothesis-violated control fails (2–5e−3).
+  - Turns the class-wise (P) into a phase-free single-g L⁴ statement. Not a proof of (P).
+  - Review pending. Lean candidate for the next session.

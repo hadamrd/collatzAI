@@ -356,3 +356,4 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - Monte Carlo is inconclusive (the controls behave alike).
 - Next: an exact joint-L² recursion, and a literature check on rational-base (3/2) numeration and p-adic Rauzy fractals.
 - **Update (2026-12-21, review):** the singularity half is folklore and holds for all letter laws except 2^{−a}. Sharpened CONJ: μ_{1/2} is the stationary law of the Collatz branches {y/2, (3y+1)/2} on ℝ × Q₃, and its a.c. would force a self-affine tile K = K/2 ⊔ (3K+1)/2 (adelic.md §4).
+- **I-CE** (2026-12-21): class averaging over the top digits of g = adding the derivative coordinate ζ (from Z = −g∂Y/∂g) to the discrete-log law; turns class-wise L⁴ statements (P) into single-g 2-D energy statements (l2_geometry §7.8e, Lemma CE, e330).
