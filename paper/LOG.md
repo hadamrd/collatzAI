@@ -2724,3 +2724,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CORRECTIONs: "contract at both places" is wrong (only on average); the transfer-formula indicator is vacuous; "independent criticality" is overstated (same root cause, P = Jacobian).
   - New: at ½, μ is the stationary law of the **Collatz branches** y/2 and (3y+1)/2 on ℝ × Q₃ (each with Jacobian ½). Under entropy regularity, a.c. forces a tile K = K/2 ⊔ (3K+1)/2 (DRAFT).
   - The CONJ is restated as the Collatz tile. Decisive question: m(ψ₀K ∩ ψ₁K) = 0.
+- 2026-12-21, **orders (21) received (Collatz tile: K1 exact J₂, K2 contact graph, K3 property-(F) analogue).** Recorded: P as "bad only via collision", and the super-separation of 2, which means CONJ-R must be Hochman-type (overlap_locus §15).
+  - Prior-art search for K3: Rozier (arXiv:1805.00133) has a real × 2-adic plane embedding of the parity map, self-similar, dimension 1. Steiner–Thuswaldner (arXiv:1203.0758) give rational self-affine tiles, base 3/2, in ℝ × Q₂ with a single multiplier. Eliahou–Verger-Gaugry (arXiv:2504.13716): base-3/2 numeration and Collatz. None treats the two-multiplier IFS {y/2, (3y+1)/2} on ℝ × Q₃.
+- 2026-12-21, **orders (21) K1 and K3 (adelic.md §5; e310, e311).**
+  - K1, exact cylinder J₂ (brute-force verified): at θ = ½, J₂ ≈ C·n^{0.72} to n = 23 bits. The increments decay like n^{−0.28}, with no plateau. The kill (linear growth) is not met, but the singular control θ = 0.45 tracks ½ almost exactly, so K1 is undecided. Only bounded J₂ ⇒ L² is proved; the converse is not.
+  - K3: the trivial-cycle point (1, 1) has scale-free overlaps from the exact coincidence ψ₀₀₁₁₀(1) = ψ₁₀₀₀₀(1) = 19/32. **Lemma (PROVED):** no Collatz tile contains a box around (1, 1). The Pisot "(F) ⟺ interior point" chain breaks at the lattice step: Z[1/2] is dense, so coincidence points are unavoidable.
+  - Generic boxes: overlaps start later as the box shrinks.
+  - Next: a fresh-agent review of the §5 lemma, of the J₂ facts and of the a.c. ⇒ tile draft; then K2.

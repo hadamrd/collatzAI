@@ -71,3 +71,35 @@ Let Y_n = Σ_{i<n} 3^i 2^{−A_{i+1}} ∈ Z[1/2]. Then Y ≡ Y_n mod 3^n in Z₃
   - Both marginals are compatible: the 3-adic one is a.c. (Tao Prop 1.14, as recorded in phase_diagram); the real one has entropy/Lyapunov ratio ≈ 4.8.
   - Against: critical self-similar sets are generically null (Kenyon 1997, from memory), though rational data is the favourable case.
   - Related work, from memory and unverified: Steiner–Thuswaldner, rational self-affine tiles in ℝ × Q_p, but for a single expanding matrix, not two multipliers ½ and 3/2.
+
+## 5. Orders (21): K1 exact J₂, and the trivial-cycle point (2026-12-21; e310, e311)
+**K1 set-up (PROVED, elementary).** Start from g₀ = 1_D/m(D), D = [0,R] × Z₃, and apply the transfer operator P of the bit IFS {ψ₀, ψ₁} (coin θ).
+- Then g_n = Pⁿg₀ = Σ_{|w|=n} p_w 2ⁿ 1_{ψ_w D}/m(D), and J₂(n) = ‖g_n‖² = m(D)^{−2} Σ_{u,v} p_u p_v 4ⁿ m(ψ_u D ∩ ψ_v D). This is exact: ψ_w D is an interval with rational endpoints times a 3-adic ball.
+- (a) J₂ is nondecreasing: ‖Pg‖² = (Σ_b 2p_b²)‖g‖² + 2⟨cross⟩. The diagonal factor is 1 + (2θ−1)², exactly 1 at ½, so at ½ all growth is overlap.
+- (b) ψ_W(U) − ψ_W(Y′) → 0 a.s. at both places, so sup J₂ < ∞ ⇒ μ has an L² density.
+- The converse (tile ⇒ bounded J₂ for this D) is INFERENCE only. There is no lattice of translates covering D by finitely many copies of K.
+
+**K1 result (exact; VERIFIED against an independent Fractions brute force for n ≤ 6, error 0; the wrong variant without the 3-adic condition differs).**
+- θ = ½, R = 4: J₂(n) = 0.25, 0.3125, …, 0.7329 (n = 10), 1.0100 (18), 1.1664 (23).
+- Increments: 0.0382 (n = 10), 0.0324 (18), 0.0302 (23). They decay like n^{−0.28}, with a stable local exponent (−0.280 on 10→18, −0.287 on 18→23), so J₂ ≈ C·n^{0.72}. The per-step increment ratio drifts toward 1, which is not geometric.
+- R = 2 and 6 give the same increments (0.0320, 0.0322 at n = 18).
+- Controls:
+  - θ = 0.6 grows exponentially (increments 0.09 → 0.127), as forced.
+  - **θ = 0.45, singular by §3, tracks ½ almost exactly** (increment 0.0309 at n = 18).
+- **Verdict.**
+  - The kill criterion (linear growth like Q_n) is not met: the growth is sublinear.
+  - But J₂ shows no plateau to n = 23, and ½ is not separable from a nearby provably singular law at this depth.
+  - K1 does not decide the tile. It does not support a bounded density with this D (INFERENCE). No theorem either way.
+
+**Box test (e311).** For a box E, O_n(E) = m(E)^{−1} Σ_{u≠v} m(ψ_uE ∩ ψ_vE) is the off-diagonal overlap. If E ⊂ K for a tile K, then O_n(E) = 0 for all n (subsets of disjoint pieces are disjoint).
+- Generic support points (4 random centres, real part in [0.6, 1.6], 3-adic class mod 3⁸): the first n with O_n > 0 moves later as the box shrinks (half-width 2^{−3} → 2^{−7}: first n from 8–10 to 15–17), and the overlaps are tiny (1e−7 to 1e−3 at n = 18).
+- **The trivial-cycle point (1, 1)** (ψ₀ψ₁(1) = 1, the cycle 1 → 2 → 1): O_n is **independent of the box** (half-width 2^{−3} … 2^{−7}, 3-adic depth 1–3), is positive from n = 5, and reaches 0.14 at n = 18. (2, 2): the same from n = 6.
+  - Cause (exact): **ψ₀₀₁₁₀(1) = ψ₁₀₀₀₀(1) = 19/32**. The first path is 1 → ½ → 5/4 → 19/8 → 19/16 → 19/32; the second is 1 → ½ → ¼ → ⅛ → 1/16 → 19/32. The two linear parts are 9/32 and 3/32.
+- **Lemma (PROVED, elementary).** No set K with K = ψ₀K ⊔ ψ₁K (a.e. disjoint, so all ψ_wK of equal length are a.e. disjoint) contains, up to a null set, a box around (1, 1).
+  - *Proof.* If E ⊂ K is such a box, ψ_{00110}E and ψ_{10000}E are open sets both containing a neighbourhood of 19/32. Their intersection has positive measure and lies in ψ_{00110}K ∩ ψ_{10000}K. ∎
+  - The same holds at every point y*(u, v) = (s_v − s_u)/(r_u − r_v) (diagonal rationals), which exists for every pair with different numbers of 1s. A tile must have density < 1 at all of them: a countable, presumably dense, null set. That is not a contradiction.
+
+**K3 consequence.** The naive Pisot-type chain "Collatz ⟺ property (F) ⟺ trivial-cycle point interior to K" breaks at its last arrow: (1, 1) is provably not interior to any Collatz tile.
+- The named broken step is the **lattice**. The ψ_b preserve the dense group Z[1/2] (diagonal in ℝ × Q₃), not a discrete lattice, so exact coincidences ψ_u(y) = ψ_v(y) at rational points are unavoidable.
+- In Pisot numeration, discreteness of Z[β] confines such coincidences to tile boundaries. In Akiyama's dictionary, "0 lies in a second tile" is exactly the failure of (F). Here the analogue occurs at the trivial cycle, while Collatz is believed true. So the dictionary entry is invalid in this form (INFERENCE).
+- Pending: a literature check of Akiyama's (F) theorem statement (from memory, not verified).

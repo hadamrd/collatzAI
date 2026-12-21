@@ -584,3 +584,11 @@ No non-collision polynomial root is persistently bad. The weak collision roots (
     - The intercept is a registration delay: b/ε ≈ 3.0 and 2.5, against L = 3 for both pairs.
     - Measured small-d bumps lie inside the generic spread (generic P = −0.007, sd 0.17): E1 d = 2: −0.08 ± 0.13, d = 3: +0.08 ± 0.12; D2 d = 2: −0.05 ± 0.17, d = 3: −0.01 ± 0.14.
     - The "indefinite ledger" reading is withdrawn.
+
+## 15. Orders (21) record (2026-12-21)
+- **P, stated precisely.** The data support "bad only via collision", not "bad iff collision".
+  - 58 % of the collision roots are fine (C: 5/12 BAD).
+  - Every non-collision BAD root seen so far sits within a few digits of a strong collision root (transient bumps). This last part is INFERENCE (§12 correction).
+- **Strategic note.** g = 2 is super-separated: a typical g is closer to collision roots than the height bound H allows for 2 (about 1.26·A digits against 1.13·A; e301 Hyp_1 fractions 0.953 → 0.900 as L goes 4 → 5). So 2 lies in a measure-zero class (INFERENCE).
+  - No almost-every-g theorem (Lemma D) can reach 2 by itself.
+  - The right target is Hochman-type: exponential separation ⇒ θ_c(g) = ½ (CONJ-R, §7.15 of l2_geometry).
