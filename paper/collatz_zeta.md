@@ -23,3 +23,26 @@ T(n) = n/2 or (3n+1)/2; for r ∈ [1, 2^k], m_r = number of odd steps in the fir
 - An unreviewed preprint (preprints.org 202511.1440, versions 1–6) applies a "Dirichlet transform" of the backward transfer operator, with a "zeta-type pole at s = 1". It claims a spectral-gap proof of Collatz. We treat it as unreliable, and it does not state our identity.
 - **Not found:** Σ T^k(n)^{−s} as a Hurwitz combination, or the value at 0, in the sources searched. Lagarias's annotated bibliography has not been grepped yet (next).
 - **Link to θ** (for the record): weighting branches by 3^{−s} gives P(even) = θ(s) = 1/(1 + 3^{−s}). So s = 0 ↔ θ = ½ (Tao's point) and s = 1 ↔ θ = ¾. b(s) = (1 + 3^{−s})2^{s−1} has b(0) = 1. This is ordinary thermodynamic formalism (pressure), with no further content.
+
+## 3. Z2: strip edge of D(s) (e327, k ≤ 16; VERIFIED numerics, INFERENCE reading; 2026-12-21)
+- **Exact tables.** N_k(m) = #T^{−k}(m) = N_{k−1}(2m) + [m ≡ 2 (3)]·N_{k−1}((2m−1)/3), periodic mod 3^k. With ν_k = N_k/(4/3)^k:
+  - D_k(s) = 3^{−ks}Σ_r ν_k(r)ζ(s, r/3^k);
+  - Δ_k(s) = D_k − D_{k−1} = 3^{−ks}Σ_r [ν_k(r) − ν_{k−1}(r)]ζ(s, r/3^k).
+- **Checks.**
+  - The Euler–Maclaurin Hurwitz matches mpmath to ≤ 2e−15.
+  - The Hurwitz form matches brute-force Σ_{n≤2e6} T^k(n)^{−s} at s = 2 and 1.5, k = 3, 5, 7 (differences = the n > 2e6 tail).
+  - Z_k(0)/(4/3)^k = −0.500000 for all k ≤ 16, as in §1.
+- **Increments \\|Δ_k(s)\\|** (k = 12…16):
+  - s = 0.5: 7.1e−3, 2.2e−2, 8.2e−3, 7.7e−3, 3.1e−3 (decaying, from 0.18 at k = 4);
+  - s = 0.2: 1.0e−2, 1.8e−2, 4.3e−3, 5.8e−3, 1.5e−2 (erratic, no clear decay);
+  - s = −0.1: 9.9e−3, 1.8e−2, 4.3e−2, 5.8e−2, 6.2e−2 (no decay);
+  - s = 0: exactly 0 (the §1 identity, a first-moment cancellation);
+  - s = −0.25: 0.057, 0.044, 0.43, 0.59, 0.49 (growing);
+  - s = −0.5: 3.0, 1.2, 10.5, 16.4, 11.2 (growing).
+- **Fluctuations of ν.** ‖ν_k − ν_{k−1}‖₂ = 3.2e−2, 2.5e−2, 2.1e−2, 1.8e−2, 1.5e−2 (k = 12…16), ratio ≈ 0.84 per level; the L¹ norm behaves the same. So δ ≈ 0.17–0.18, and the director's prediction gives σ₀ = −δ/log 3 ≈ −0.16.
+- **Reading (INFERENCE).**
+  - Up to k = 16 the increments do not converge anywhere in [−0.3, 0.2] except at s = 0, where they vanish identically. They do converge at s = 0.5.
+  - So the numerical edge lies in roughly (0, 0.5), not ≈ −0.25. The data are too erratic to pin it (the increments oscillate by factors of 3–10 between levels).
+  - The prediction σ₀ = −0.16 is **not supported** by these data. It is not killed either: a smoother estimator is needed, e.g. Δ_k(s)/s near 0 to remove the first-moment zero, or a windowed RMS over k.
+  - Note on scale: the main term of Z_k(s) grows like b(s)^k with b(s) = (1+3^{−s})2^{s−1} < 4/3 for s < 1. Normalising by (4/3)^k (the s = 1 residue) is natural only near s = 1. The growth of the increments for s < 0 comes from the fine-scale fluctuation term multiplied by 3^{k\\|s\\|}.
+- Next for Z2: a windowed RMS of Δ_k(s)/s, and k = 17–18 (memory permitting, 3^18 floats ≈ 3 GB per array). Z3 (two-variable) only after Z2 is pinned.
