@@ -494,7 +494,7 @@ Notation: V_{w,k}(m₀) is the average of Φ_k² over the top w digits (e313); c
     - Test-design flaw: g₀ = 8, 26, 80 lie in the same class, not in different shells.
 - **Orders 28, P(2): the closure test (2026-12-21).**
   - The 4th moment does not close on a small state space. The letter step W = 1 + 3g^{−a}W′ does not preserve the 4-copy relation W₁W₂ ≡ W₃W₄ (the "p = 4 does not close" observation of §7.4). The only exact finite recursion is the transfer operator on the 4-copy joint law, with 3^{4k} states, whose size grows with k.
-  - **Empirical check for a hidden small closure (Prony, data/e324 K = 12, exact data to 1e−14).**
+  - **Empirical check for a hidden small closure (Prony, e331 on e324 K = 12, data/e331_K12.txt; exact data to 1e−14).**
     - The shell-1 mean layer energies E_k have ratios 0.347, 0.344, 0.340, 0.339, 0.337, 0.336 (k = 7…12).
     - Best linear recurrences of order 1–4 leave relative residuals 3.5e−3, 8.4e−4, 1.3e−3, 3.5e−4, with unstable roots (0.350; 0.349 / −0.23; …).
     - All-g data: residuals 4e−2 … 6e−4.
