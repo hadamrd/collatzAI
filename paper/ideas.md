@@ -320,3 +320,10 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
   - E|λ−M̄|/E√π_k constant in k (e267 PI);
   - π_k·|P_k| bounded;
   - literature check (Bourgain, sum-product in Z/q, q arbitrary) before any claim.
+
+## I30 (2026-12-21). Per-shell moment hierarchy (l2_geometry §8; e266, e273)
+- Lemma D per-shell form + monotonicity (PROVED).
+- Exact first-moment recursion with covariance c_k (PROVED + VERIFIED).
+- Two-moment closure (VERIFIED as a model, n = 7).
+- Outcome: each moment's closure defect is the same past-mass/next-layer covariance, so the hierarchy reformulates Lemma D and does not bypass it.
+- Open range after Theorem A: (½, 0.503973].

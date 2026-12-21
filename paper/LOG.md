@@ -2506,3 +2506,63 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Replay PASSED; prior-art grep none; e271 exact audit: 108 checks, 0 violations; equality at g = 3^{n+1}−1 (6/6, sharpness VERIFIED, not Lean); wrong variants (g ≡ 1 mod 3; diagonal factor) fail.
   - Fresh agent: no defect. The parity bound is strictly stronger than the trivial 3(ΣP)². Scope: finite L; the factor 5/3 = 3ρ₀ is the infinite-geometric-alphabet limit (PROVED paper, not Lean). It gives a sharp ceiling, not a step toward Lemma D.
   - Theory: resolvent form Q_{n+1}/Q_n = 3(1−θ)²(1+θ²)‖(I−θ²U_g)^{−1}f_n‖²/‖f_n‖² (PROVED paper, VERIFIED 8.9e−16, e272), l2_geometry §7.10. It gives a Fourier-free Poisson identity and an operator proof of both Harnack bounds.
+- 2026-12-20, item 1: **A10′ LEAN: Theorem A at θ = 101/200** (`BetA10b`, `BetA10bInf`). This is within 0.0011 of the method's θ* = 0.503973.
+  - T3b reduces exactly to residue conditions: a ≡ b (6), u ≡ v (2), and u − v ≡ (−1)^u·(a−b)/6 (mod 3).
+  - Hence w₃ ≤ ΣP²·(H₋ + H₊), using exact geometric class sums. The bound is tight in the limit (ratio 1.0000 at K = 26).
+  - norm_num shows ρ ≤ 0.997406 < 1 − 9/3500.
+  - Consequences: avg Q_n ≤ 3500 for the truncated and untruncated laws, and the a.e. finite form with constant 3500.
+  - e249: BAD 0. W1 (θ = ½) gives 1.0101; W3 fails 34,200 times. W2 turned out vacuous (Cinf(1) = Cinf(2)), recorded as such.
+- 2026-12-20: **outline §5 caveat 1 resolved** (VERIFIED, exact; `experiments/e250_rho_symbolic.py`). The closed form ρ₋(θ) = 3σ + 9σ(H₋ + H₊) is strictly decreasing on (0,1), and crosses 1 exactly once, at θ* = 0.503973.
+  - Method: Sturm sequences in Fractions. The numerator, after removing (1−θ) factors, has degree 28. The derivative numerator has no root in (0,1).
+  - W1 (no factor 9) gives a different root, 0.500422.
+- 2026-12-20, item 1: **Theorem A at θ = 63/125 = 0.504 LEAN** (`BetA10c`), 2.7·10⁻⁵ above θ*.
+  - Built on a generic certificate theorem `thmA_of_num`, which covers the truncated law, the untruncated law and the a.e. finite form.
+  - The certificate is checked by norm_num, with C = 150000.
+  - e251: BAD 0. W1 (θ = 0.5039) is impossible (ρ_b > 1); W2 fails.
+- 2026-12-20, ops note: builds of BetKinf, BetAE, BetA10b and BetA10bInf peaked at 3.85–3.92 GB, including the run_capped wrapper. That is under the 4 GB cap but over the Workstream 0 "split above 3.8 GB" rule.
+  - The cost is the topology/limits imports (InfiniteSum, SpecificLimits).
+  - Rule for future files: finite-level work must not import BetKinf. Import BetA10/BetThmAg instead (about 3.5 GB).
+- 2026-12-20 (self-directed, after the user's "pick the next frontier"): ideas I26 (six-facet synthesis reviewed) and **Lemma D reopened** (outline §5d, ideas I27).
+  - e252: charged weight split by v(Δ″). Cross-check against the e224 dump: 0 mismatches (r ≤ 5). Shell-1 class ≥ 1 share 0.30 → 0.13 (r = 3..6).
+  - **Lemma G (DRAFT proof, VERIFIED e253):** per parent coset, the good part (v(Δ″) = 1) contracts by ≤ ρ₀ = (1+θ²)/(1+θ)². θ = ½: 39 parents, 0 violations, max ratio 0.5556 = ρ₀ (tight); W1 (⅓) violated 20×.
+  - Lemma G_j (DRAFT, shell average): class j contracts by ρ₀ once m ≥ 2j+2. Reduction: Lemma D ⟸ gap W_D′ (delayed classes). Crude bounds miss by a factor ≈ 1.15.
+  - CONJ S1: 3^r·E_{shell 1} f_r ≈ 0.11–0.12 (θ = ½), ≈ 0.35 (θ = 0.6) for r = 3..7 (VERIFIED from the e224 dump).
+  - Bug fix (same day): e252's same-first-letter correction for the Y″ classes assumed injectivity of labels; fixed by grouping labels by Y″ value, and checked against an independent brute-force pair enumeration (r = 3, 4, letters ≤ 9: max relative mismatch 1e-12). Rerun of e253 with the fix: θ = ½: 0 violations / 39, max good ratio 0.5556 = ρ₀; θ = 0.6: 0 violations / 39, max 0.5312 = ρ₀ (tight at both); W1 (⅓) violated 20× at both; max per-parent bad ratio 0.937 (½), 0.707 (0.6). The bad-share figures in outline §5d came from the unfixed split and are to be re-measured (the shell-split rerun was interrupted).
+- 2026-12-20, W_D′ data. The fixed e252 split reproduces the earlier numbers exactly, so outline §5d stands. e254 splits by delay class j = v(Δ″)−1 ∈ {0, 1, ≥2} via Y″ mod 27; brute-force cross-check at r = 4, letters ≤ 9: mismatch 1.6e-11.
+  - θ = ½, shell 1, r = 4 → 5: ratios f⁽⁰⁾ 0.375, f⁽¹⁾ 0.222, f⁽≥²⁾ 0.137 (ρ₀ = 0.556). The delayed classes decay *faster* than the good class. G_1 (global, m = 4) holds there.
+  - Shells 2–3 (near −1): f⁽¹⁾ ratio up to 0.948 and f⁽≥²⁾ 0.640. The slow delayed decay sits near −1, where Haar mass is small.
+  - The r = 6 run at letters ≤ 30 hit the 30-minute cap; it was rerun at letters ≤ 16.
+- 2026-12-20, W_D′ lead. e256: bulk-shell tied share ≈ 1% (r = 4, 5). e255 restricted to untied paths: worst-case per-level factor 0.886, 0.863, 0.839 (k = 1..3, letters ≤ 8), below the needed 0.962; unrestricted 1.029–1.042. So the only obstruction to a history-uniform bound is the tied/near-tied states. Outline 5d update 3 gives the three-part plan. Heavy runs paused: the user reported the PC slow (Chrome/VS Code load; my job had finished, peak 528 MB, capped 15% CPU).
+- 2026-12-21, long run (user: "do a long run with multiple steps"), Lemma D bulk program, all capped at 10% CPU:
+  - Window bound vs θ (N₂ = {D ≡ 0 mod 18} avoided, letters ≤ 16 + proved tail): k = 2 per level 0.940 (½), 0.938 (0.501), 0.916 (0.51), 0.731 (0.6); k = 3: 0.902 (½, shell 1), 0.909 (0.501, all g). The k = 3 runs at 0.51 and 0.6 hit the 30-min cap.
+  - e258: exact Fractions forward enumeration reproduces the DP (0.880763 at letters ≤ 8).
+  - Lemma R (renewal) reduces bulk Lemma D to Lemma T (N₂ part). Correction: W_D′ summability was too strong; the finite j-range needs only √c·λ < 1.
+  - Jet hierarchy: degenerate share 0.418 → 0.035 → 0.0167 (orders 3, ≤4, ≤5; stable mod 9). Next: the precision-27 step for the 1.67% residue.
+- 2026-12-21: fresh-agent hostile review of 5d. Two FATAL findings: Lemma C (class cost and window bound are not independent: same coset
+  digits, i.e. W_D again) and Lemma R→T (h_m counts N₂ entries, so Lemma T ⟺ Lemma D). Status reset: Lemma D CONJ, gap W_D. Survives:
+  Lemma G and G_j (DRAFT, checked), the N₂-avoiding window bound (VERIFIED float + tail; all-g 0.940/level at ½), and the numerics.
+  The earlier commit messages "reduces to Lemma T" and "Lemma C margin enormous" overstated; corrected in outline 5d.
+- 2026-12-21: L² geometry (user idea "scalar product + geometry"), paper/l2_geometry.md, e260/e261.
+  - Poisson-kernel identity Q_n(g) = Σ_ξ W_θ(e(ξℓ/N))|κ̂(ξ)|², with W_θ = A₂·Poisson(θ²) and κ = discrete-log law of 1+3Y. PROVED (paper) + VERIFIED ≤ 2e−14 (shells 1, 2, 3, 12; θ = ½, 0.6); the wrong radius fails. Generalizes ladder/item 110 to all g.
+  - Readings: Haar mean of W = A₂ (θ = ½ threshold); W(1) = 3ρ₀ (Lemma G constant); g = −1 has all phases trivial, so Q_n = (5/3)Q_{n−1} exactly (the barrier).
+  - Random-phase model (ℓ uniform) closes exactly: δ_{n+1} = M̄_n δ_n, bounded iff θ > ½; slope 0.468636 at ½ (D₁₆ = 8.704 vs Pratiher c₁₆ = 8.685).
+  - Exact shell-1 means agree with the model to 0.15 % for n ≤ 7 (gap +0.0054 at ½, +0.0045 at 0.6, the latter with shrinking increments).
+  - Obstruction = coupling ⟨W⟩_true − ⟨W⟩_random: mean ≈ 0, but corr(coupling, Q) = 0.97–1.00 (positive feedback). Next: bound the covariance.
+- 2026-12-21: L² geometry §6 (user: "apply powerful geometry/topology"):
+  - Product law δ_{k+1} = λ_k δ_k on orthogonal layers (PROVED + VERIFIED 7.5e−14); Harnack band 0.6 ≤ λ ≤ 5/3.
+  - First-moment criterion: Σ E|λ_k − M̄_k| < ∞ ⇒ a.e.-bounded Q for θ > ½ (PROVED).
+  - LE data: geometric ≈ 0.56/layer, θ-independent, VERIFIED to k = 7 (0.0107 at ½).
+  - Digit martingale: only lag-3 survives conditioning, bound attained at the −1 coset.
+  - θ = 0.51: no uniform LE (shell-1 max dev ≈ 0.12). Best branch Σ log λ grows +0.08/layer; good-branch count ≈ 2.46^k ⇒ measure-zero exceptional Cantor set, dim ≈ 0.82 (INFERENCE). B is G_δ.
+  - CAVEAT: LE is likely a layer-normalized cousin of Lemma D (lag ±1 = rotation by g² = first-letter-differ-by-2 pairs); the relation to f_r is not yet written.
+- 2026-12-21: per-shell moments (task list items 1–6; e266, e267; l2_geometry §7). All exhaustive mod 3⁷, capped at 10 % CPU.
+  - (1) Q_n is nondecreasing for every g (PROVED, Cauchy–Schwarz; VERIFIED min δ = 0.363 at ½, 0.292 at 0.51). Lemma D is restated per shell: sup_n E_shell Q_n < ∞ for all s (monotone convergence + countable union). For θ > θ* = 0.504 this already follows from Theorem A (INFERENCE, not in Lean). So the open range is (½, θ*].
+  - (2) Feedback is real after normalization: corr(coupling, Q_{n−1}) = 0.80 → 0.97 (shell 1, n = 4..7), similar on shells 2–3 and at 0.51.
+  - (3) Exact recursion E δ_{k+1} = M̄_k E δ_k + c_k (err ≤ 3e−15). c_k/Eδ_k on shell 1 = +2.3e−3, +8.6e−4, −8.9e−5, −8.7e−5 at ½.
+  - (5) The shell-s model is within 0.15 % of exact at n = 7 on shells 1–3, at ½, 0.5002 and 0.51 (exact is always above the model).
+  - θ = 0.5002 is undetermined: the margin 1 − A₂ = 5.3e−4; shells 1–2 are below it, but shell 3 (+3.8e−3) has only two nonzero orders.
+  - (4) e267 two-moment closure: one-step prediction of δ₇ to 2e−5 (mean) and 1.6 % (variance) on shell 1. It fails on young shell 3 (variance off by 45 %). Second moments decouple to 1.4e−4. sd/mean of δ_k saturates at ≈ 0.18. INFERENCE: the decoupling defect is the same feedback one moment up, so there is no bypass. The n = 8 test is deferred to a compute box.
+  - (6) Prior-art grep for the Poisson identity: none locally (EJ only has generic DFT Parseval to reuse); the external check is pending.
+  - θ = 0.6 e266 run hit the 40-min cap (not needed: inside Theorem A range).
+  - Next: Lean for the Poisson identity's core (the finite geometric/Poisson series).
+- 2026-12-21, merge note: the old-PC commit ad89288 (entry above, "per-shell moments") was merged into the compute-box line. Renumbered on merge to avoid collisions: its l2_geometry §7 → **§8**, its idea I29 → **I30**, and its script e267_two_moment.py → **e273_two_moment.py** (e267 is the GPU LE recursion). References to "e267 two-moment" and "§7" in the entry above mean e273 and §8. No content changed.
