@@ -265,3 +265,12 @@ Shell 1 only (no folding):
 - LE₂ (§7.7) ⟺ geometric decay of E_g|A₊,k(ℓ₀(g))|² (up to the predictable lags 3 | c).
 - Data (shell 1): 2E|A₊|²/E π ≈ 0.30–0.42 (½) and 0.37–0.65 (0.6), against 1 for an independent phase.
 - Next (theory): find the mechanism making ℓ₀(g) avoid the half-spectrum peaks of κ_g; and an exact recursion for A₊ along the letter expansion (Y = g^{−a}(1+3Y′) relates κ_k to κ_{k−1} through the multiplier S_θ).
+
+### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
+- LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
+- The family {C_n(c)} does **not** close under one more letter step. Expanding C_{n+1}(c) produces overlaps along general affine maps y ↦ uy + b: the additive "1+" in Y = g^{−a}(1+3Y′) breaks the pure twist family. This is the algebraic face of §7.4 (L² closes one step; nothing beyond).
+- The family that does close is indexed by the affine group. That is **already in the repo**: LOG ≈ line 501 (C_n(ψ) for affine isometries ψ), the pair transfer operator 𝓛 (`lq_3adic.md` §9, LEAN `PairRec.lean`), and the pair chain of outline §5d.
+- The ×2×3 / Einsiedler–Lindenstrauss analogy of §7.2 was also raised before (LOG ≈ line 2301). §7.2's version (dilation on the frequency side, archimedean distance to 0) is a restatement, not a new connection.
+- What the two pictures add to each other:
+  - The Poisson twists are the one-step image of the diagonal pair state.
+  - LE₂ (§7.7) is a statement about the pair chain started at the lag-1 twist state (u = g², b = (g²−1)/3), compared with the random-phase surrogate (u an independent unit).

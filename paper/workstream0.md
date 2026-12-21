@@ -208,3 +208,10 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
     for g ≡ 2 mod 3, Q_{n+1} = 3^{n+1}[w_0·C_n(0) + 2Σ_{1≤c<L/2} w_c·C_n(c)], with w_c = Σ_{a<L, a+2c<L} P_aP_{a+2c} (truncated at L), C_n(c) = Σ_y syrg(y)·syrg(T_c y), 3^n C_n(0) = Q_n.
     - g ≡ 2 mod 3 is needed (for g ≡ 1 mod 3 odd lags contribute).
     - Assembles `Q_expansion_g` + `Xg_parity_split` + `cross_twist`. The infinite-letter limit is a separate step (as in `BetKinf`).
+- 2026-12-21 (user "go ahead"). **BetPoissonElem: LEAN.**
+  - Theorems: `pair_term`, `Q_twist_expansion`, `twist_zero`, `C_zero`. For g ≡ 2 mod 3 and any finite alphabet [0, L) with any real P: Q_{n+1} = 3^{n+1}Σ_{a,b<L}[a≡b (2)]P_aP_b·C_n(|a−b|/2), and 3^n C_n(0) = Q_n.
+  - Replay PASSED. Prior-art grep: none (the affine pair operator in `PairRec`/`lq_3adic` §9 is ours and is the closure family, not this identity).
+  - Audit: e270 exact, 144 checks, 0 failures; wrong variants (no parity / g ≡ 1 mod 3 / lag (a+b)/2) fail 72, 4 and 28 times.
+  - Fresh agent: no defect. It independently checked that elementary side = e260 Fourier side = direct Q to 4e−15 (g ∈ {2, 5, 8, 26, 80}, θ ∈ {½, 0.6}, n ≤ 4), and per-lag Plancherel C(c) = N^{−1}Σ|κ̂|²e(ξcℓ/N) to 1.4e−15.
+  - Scope: the finite-alphabet step only. The infinite geometric letter sum and the Plancherel step stay PROVED (paper) + VERIFIED.
+  - **Next lemmas:** (1) the per-lag Plancherel C_n(c) = N^{−1}Σ_ξ|κ̂(ξ)|²e(ξcℓ/N) (finite DFT; reuse EJ `tao_dft_bilinear_parseval` ideas); (2) the infinite-letter limit (BetKinf pattern). Together they give the Poisson identity in Lean.
