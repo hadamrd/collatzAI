@@ -92,3 +92,20 @@ Measured R_k(s,z) := Z_k/b(s)^k − ζ(z), which is analytic at z = 1 (the finit
 - What does close at s = 0 is the *rate* D(s) ∝ s² at which the bulk normalization takes over (INFERENCE). It closes because the trivial cycle and typical trajectories have odd-step frequency ½ = the b(s)-tilted frequency only at s = 0.
 - Reading (INFERENCE): the two-variable series is governed by the 1–2 cycle and by large deviations of parity vectors. Its k-limit at the pole scale carries no information beyond D(s). A meaningful "strip" would need a w-dependent normalization (the growth rate of Z_k off the line, a pressure), which is the next thing to compute if Z3 continues.
 - Status: to be reviewed.
+
+**Review of §4 (fresh agent, 2026-12-21; independent mpmath continuation agrees with R() to ≤ 5e−15 at 9 of 10 (k,s,z) points, including z = 1 and 0.75, and to 1.4e−10 at the tenth, z = 0.25).**
+- Shift identity: CORRECT (exact check, k ≤ 14). The bound sharpens to 0 ≤ β − α ≤ 1/6, since β − α = Σ_i 3^{−i}2^{k_i−k}.
+- **CORRECTION (pole).** "One simple pole" holds only for Re z > 0. The m ≥ 1 terms put poles at z = 1 − m; at z = 0 the residue is −sΣ_r wt_r ε_r ≠ 0.
+- **CORRECTION (scope of the s < 0 claim).** Positivity proves divergence only for z > 1. The finite part on z = 1 and the continuation at z < 1 for s < 0 are numerics only (e.g. s = −0.5, z = 0.5 is not monotone in k). "Diverges on both sides (trivially)" is withdrawn.
+- **Partial proof for s > 0 (PROVED, reviewer; elementary).** Since β ≥ α, Z_k/b^k ≤ (Σ_{r ≤ 2^k} r^{−w})/b^k + 2^{k(1−z)}ζ(z) → 0 for z > z₀(s) = 2 − log₂(1+3^{−s}) (z₀ = 1.077, 1.343, 1.585 at s = 0.1, 0.5, 1). Only 1 < z ≤ z₀(s) is open.
+- **CORRECTION (rate; the D(s) heuristic is WRONG).**
+  - For z > 1 + s, 2^{−s} ≤ Z_k ≤ ζ(w), so Z_k/b^k decays at exactly **log b(s) ≈ 0.144·s**: linear at s = 0, not quadratic.
+  - Measured rates at z = 2 (k = 22): 0.0158, 0.0559, 0.107, 0.265 for s = 0.1, 0.3, 0.5, 1, against log b = 0.0159, 0.0567, 0.109, 0.288.
+  - The heuristic missed that small n sit in the 1–2 cycle, where T^k(n) = O(1).
+  - The sentences "what does close at s = 0 is the rate D(s) ∝ s²" and "rate ≈ D(s)" are withdrawn.
+- **CORRECTION (verdict depends on the normalization).**
+  - Under b(s)^k: no positive-width strip (fair).
+  - With no normalization, Z_k(s,w) tends (period 2 in k) to the cycle series L(s,w) = Σ_n n^{−w}c_n, with c_n ∈ {1, 2^{−s}} set by the parity of n's stopping time. It converges for w > 1, i.e. z > 1 + s, at distance |s| from the pole line: a strip that is positive for s ≠ 0, closes at s = 0, and has a kink there.
+  - **This limit is CONDITIONAL on every n reaching the 1–2 cycle (i.e. on the Collatz conjecture itself; known only for finite ranges).** A divergent orbit or another cycle would change it. It is also *trivial* given that assumption: it comes from the change of variables w = z − s plus the cycle. So it carries no information about Collatz and must not be read as evidence for anything.
+  - Numerics (trend only, k ≤ 22): s = 0.5, z = 2 climbs toward L (2.13 → 2.19 vs L = 2.32, even k). The reviewer's scratch scripts are c1–c4.py.
+- **Net (Z3 step 1).** The director's "strip closes at s = 0" is reproduced only in this conditional, trivial form, and is not met under the b(s)^k normalization. Recommend parking Z3 unless the director has a different normalization in mind.

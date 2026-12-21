@@ -2797,3 +2797,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The class-averaged δ ratio is 1.000.
   - (P) is the uniform piece; the LE₂-W obstruction is the phase/(T) part. VERIFIED. A K = 12 extension is running.
 - 2026-12-21, **(P) at K = 12 (e324 GPU 313 s; e329, e325).** The class max of π̄ is still falling (w = 3: 0.3485; w = 8: 0.338), and the E π|P| ratio is 1.009. LE₂-W at w = 6, k = 11 gives 0.488. The (T) median is stable at 0.11–0.15. VERIFIED.
+- 2026-12-21, **Z3 review (fresh agent).**
+  - Code CORRECT (independent mpmath, ≤ 5e−15).
+  - CORRECTIONS:
+    - poles at z = 1 − m;
+    - the s < 0 divergence is proved only for z > 1;
+    - the rate is log b(s) ≈ 0.144s (linear), not log cosh, so the D(s) claim is withdrawn.
+  - Reviewer proof: Z_k/b^k → 0 for z > 2 − log₂(1+3^{−s}).
+  - Without normalization, the strip z > 1+s (width |s|, closing at 0) appears, but only CONDITIONAL on all n reaching the 1–2 cycle, and trivially.
+  - Recommend parking Z3.
