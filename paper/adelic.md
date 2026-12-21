@@ -171,3 +171,21 @@ Let Y_n = Σ_{i<n} 3^i 2^{−A_{i+1}} ∈ Z[1/2]. Then Y ≡ Y_n mod 3^n in Z₃
   - Per layer, against the 16 random points: **g = 2 has z = +8.2 (k = 15), +7.5 (k = 16)**. This agrees with the earlier z = +17 at k = 17, which used a larger sample and one more layer.
   - The other rationals are typical at late layers: ½ +0.1/−0.1, −4 −1.5/−0.1, 5 −2.8/−0.1, 11 +4.3/+0.9, −13 −0.8/+3.3, the rest |z| ≤ 2.7.
   - So the slow positive excess is **specific to g = 2, not a height effect**. Its inverse ½ has the same height and no excess (cf. l2_geometry §7.14: the difference is in κ̂, not in the phase map).
+
+## 11. R0 prior art (orders 22; 2026-12-21; SOURCED where quoted, otherwise "not found")
+Question: is "density ⟺ tile ⟺ natural extension" for {y/2, (3y+1)/2} on ℝ × Q₃ already known?
+Verdict: **not found as such.** The abstract equivalence is standard; the specific object appears unnamed.
+- **Abstract equivalence: standard (Lagarias–Wang style).** For an IFS whose Haar Jacobians sum to 1, the following are routine measure theory: positive-measure attractor ⟺ a.e.-disjoint pieces ⟺ the natural measure is normalized Haar on K. Our §7 is this argument transcribed to ℝ × Q₃ with two multipliers. We claim nothing new at this level.
+- **Steiner–Thuswaldner, rational self-affine tiles** (arXiv:1203.0758; arXiv:2110.09112): a *single* rational base A, digit set D, tile in ℝ^d × ∏ Q_p. Base 3/2 lives in ℝ × Q₂ (2/3 contracts at ∞ and at 2). Ours has **two multipliers** (½ and 3/2) living in ℝ × Q₃. It is not a digit-system tile, so it is not covered.
+- **Akiyama–Frougny–Sakarovitch** (Israel J. Math. 168 (2008) 53–91): rational-base (p/q) numeration, right-to-left digits, unique integer expansions, applied to Mahler's 3/2 problem. A language/numeration paper; the abstract has no ℝ × Q_p tile.
+- **Akiyama, "Self affine tiling and Pisot numeration system"** (Pis_tile.pdf, read from the PDF): *Theorem 2:* "Let β be a Pisot unit with property (F). Then for each x ∈ S, Φ(x) ∈ Inn(T). Especially, the origin is an inner point of the central tile T."
+  - (F) is Fin(β) = Z[β⁻¹]_{≥0}. Only the implication is stated there.
+  - The "(F) ⟺ 0 is an *exclusive* inner point" form (§7 reviewer) is still **unverified**; it is attributed to Akiyama 2002 (JMSJ).
+- **Bernstein–Lagarias 1996** (2-adic conjugacy Φ of T to the shift; solenoidal; permutations of Z/2^n). This is the coding map of our natural extension F, but in a 2-adic-only setting, with no ℝ × Q₃ fibre.
+- **Rozier** (arXiv:1805.00133) uses a real × 2-adic plane embedding, a different place.
+- **Petojević–Tamura** (arXiv:2611.39424, preprint 29 Nov 2026, read in HTML through §10.9):
+  - Random Collatz chain on ℝ × Z₃ with the *log* real coordinate: u ↦ u − log 2 or u + log(3/2), and z ↦ z/2 or (3z+1)/2. The "+1" acts only 3-adically.
+  - Section 10: 𝒯 on ℝ × Z₃ × Z₂, with μ = e^u du dz dβ. "The map 𝒯 is nonsingular" (Lemma 10.1). "The law of X_n is absolutely continuous … by nonsingularity" (proof of Prop. 10.3) concerns time-n laws. Also Liouville ⟺ ergodicity.
+  - **No stationary law, no tile, no natural extension, no Q₃ attractor.** Closest in spirit (a real × 3-adic Collatz chain), but a different object: multiplicative random walk vs our affine IFS.
+- **Not found:** Tao's 2019 blog comments (pages 4–5 checked; 1–3 not); any "natural extension of the 3x+1 map" with a geometric fibre.
+- **Our contribution (claimed, modest):** the specific object K, the two-multiplier transcription, the coincidence obstruction at (1,1) (§5), and the identification with a geometric natural extension of the 2-adic Syracuse map. All PROVED (paper), elementary; none LEAN.

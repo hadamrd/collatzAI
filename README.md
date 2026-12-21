@@ -201,6 +201,12 @@ variable, not about the Collatz conjecture.
 
 ## Prior art
 
+- Collatz Rauzy fractal: we found no prior statement of the tile / natural-extension
+  equivalence for {y/2, (3y+1)/2} on ℝ × Q₃. The abstract equivalence is standard
+  (Lagarias–Wang style). Rational self-affine tiles (Steiner–Thuswaldner, arXiv:1203.0758)
+  use a single base, and base 3/2 lives in ℝ × Q₂. Petojević–Tamura (arXiv:2611.39424)
+  study a log-real × Z₃ Collatz chain (nonsingularity, ergodicity) with no tile or
+  stationary law. Details in `paper/adelic.md` §11.
 - N. El Jaouhari's Lean project `uniform-syracuse-atoms-lean`
   (github.com/neljaouh/uniform-syracuse-atoms-lean) already proves, using a
   Lean formalization of Tao's mixing estimate, two stronger results:
