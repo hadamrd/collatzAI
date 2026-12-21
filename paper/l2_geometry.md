@@ -876,3 +876,6 @@ Reading (INFERENCE):
   - At levels 15 and 16 the greedy path regrows to Φ = 0.0064 and 0.0074 (ρ = 456, then 1.6), with λ = 1.0028, 1.0037.
   - For scale, the bulk \|Φ\| is ≈ √(EΦ²) ≈ 3e−4 at k ≈ 16, so the regrown descendants stay ≈ 20× heavier than the bulk.
   - The cancellation is not exact: \|A₊\| ≈ 1.3e−4 against ⅛ on the branch. Its cause (how the sibling's own level-14 spectrum, built from its different digit, nearly annihilates the half-spectrum sum at its phase) is unexplained.
+- **CORRECTION (self-check of the bullet above).** "600× cancellation" over-reads it. The rms of Φ_k over all g is 1.4e−3, 9.0e−4 and 5.7e−4 at k = 10, 11, 12 (e324 K = 13), extrapolating to ≈ 3.5e−4 at k = 14. So the sibling's level-14 value of 2e−4 is **the bulk scale**: the sibling *loses its resonance and becomes typical*, rather than being specially annihilated.
+  - The greedy "regrowth" to 0.007 picks the largest of three lifts at every level, so it is biased upward by selection.
+  - The unselected aggregate (e337) is the fair statistic. There, ages 3–4 carry ≈ 7e−4 of the ball's z-mass per residue, against ≈ 7e−5 per residue at age 7: still ≈ 10× above the bulk, and with ratio ≈ 1.
