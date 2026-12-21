@@ -327,3 +327,9 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - Two-moment closure (VERIFIED as a model, n = 7).
 - Outcome: each moment's closure defect is the same past-mass/next-layer covariance, so the hierarchy reformulates Lemma D and does not bypass it.
 - Open range after Theorem A: (½, 0.503973].
+
+## I31 (2026-12-21). Overlap points: explicit exceptional g above ½ (deep_dive_2026-12-21.md; e288, e290)
+- Algebraic g where distinct letter words give the same affine map (3-adic Garsia/Pisot). D2 = root of x³ + x² + 3 in 2 + 3Z₃: rewrite (1,3,a+1) ~ (3,2,a).
+- Elementary positivity bound Q_{n+L} ≥ 3^L Σ_class weight² · Q_n; exact classes in Q(α) certify Q_n(D2) → ∞ for θ ∈ (½, 0.51512).
+- Complements the barrier g = −1: the exceptional set meets shell 1 through exact coincidences. g = 2 is protected by `offset_inj` (LEAN).
+- Lean target: BetOverlap (block bound + explicit family; L = 3 pair family already gives growth at θ = ½ and slightly above).

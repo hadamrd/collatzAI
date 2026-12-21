@@ -2609,3 +2609,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Item 3: the neighbours 2 + j·3^k turn typical soon after the forced agreement (levels 5–13).
   - Item 4: the excess rate drifts (0.95 → 0.88 at ½); at ½ it is the σ slow mode by construction; at 0.55 two components; at 0.6 the rate approaches 1 − θ².
   - Item 5 not stated. Next candidate: the algebraic 2Z+1 dilation as what distinguishes g = 2.
+- 2026-12-21, **deep dive + overlap points** (paper/deep_dive_2026-12-21.md; e288, e289, e290).
+  - H\* (integer fixed point) FALSIFIED: 11/4, 16/5, 25/8 typical. H\*1 (lag-1 fixed-point resonance), pre-registered in f432a62, FALSIFIED by its own criterion. Only 2 and B (root of g³ − 2g² − 3) remain slow outliers (z = +17, +14.7 at k = 17); post hoc, SPECULATION.
+  - **Overlap points (new):** D2 (x³ + x² + 3), D4, D6, D7 have exact word-map collisions (3-adic Garsia/Pisot), e.g. (1,3,a+1) ≡ (3,2,a) at D2. Layer tables: λ(D2) = 1.072 at θ = 0.51 (stationary), so Q grows exponentially above ½; subcritical at 0.55.
+  - **Exact certificate (e290; elementary positivity bound Q_{n+L} ≥ F_L Q_n, classes exact in Q(α)):** Q_n(D2) → ∞ for θ ∈ (½, 0.51512). Control g = 2: F_L = A₂^L exactly. Pending adversarial review; not LEAN.
+  - Top-digit dephasing identity VERIFIED to 3.3e−11 (e289); it is the operator form of the elementary bound 0.51365 (not new as a bound; Lean-able). The k-digit martingale variant is no easier than Theorem A (noted so it is not retried).
+  - Next: fresh-agent review of the certificate; Lean target BetOverlap (positivity block bound + the D2 rewrite family) after prior-art grep.
