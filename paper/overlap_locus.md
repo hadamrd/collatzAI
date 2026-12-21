@@ -70,6 +70,11 @@ An **overlap point** (overlap root) is a g ≡ 2 mod 3 with at least one overlap
   - The full-word rewrite at E1 fails 0/500 times. Wrong variants: g = 2, (1,2)~(3,2), and c+1 on both sides; the last differs 500/500.
   - KE1 = 1.0690 at ½ and 1.0287 at 0.505. The corner bound gives 1.0065.
   - **Non-vacuity:** KE1(0.51) = 0.9895 < 1, and the diagonal alone is 27·diag³ < 1.
+- **Fresh-agent statement attack: HOLDS on all five items.**
+  - The root is unique: the other root is 737769642 mod 3^19, with v₃ = 1.
+  - The relation is exactly the rewrite.
+  - KE1 crosses 1 at θ ≈ 0.50865. Lean itself proves the wrong variant `KE1 (51/100) < 1`.
+  - Exact Q_8 at θ = 0.505: 5.94 at E1, 4.68 at 2, 4.30 at a random g.
 - **Scope.** This constant cannot reach 0.51. The certified window values θ_c^(4..7) ≥ 0.5199…0.5344 (§2) are computer-assisted, not LEAN.
 
 ## 2. Catalogue (item 2): e291
