@@ -355,3 +355,14 @@ Setting: S = (ℝ×Q₃)/Λ and S₂ = (ℝ×Q₃)/2Λ, with Λ = Z[1/3]; g_S an
   - So H falls ≈ 0.95 per 3-adic digit with no saturation down to cell volume 2e−7.
 - **Reading (INFERENCE).** Either H → H∞ > 0 slowly, or the parity bit is asymptotically a function of the 3-adic coordinate of z (ρ ∈ {0,1} a.e.). In the second case T1's hypothesis fails everywhere and this route to P is empty. The data cannot separate the two (the same undecidability as J₂, §5–6).
 - **Parked (orders 26).** The tile track reduces to (R), which is open and numerically doubtful. Both T1 and the reduction are recorded.
+- **Review (fresh agent, 2026-12-21; it re-derived T1 and reran e326 on a 10⁷-sample R×J grid).**
+  - **T1 verdict: CORRECT.**
+    - CORRECTION: absolute continuity μ ≪ Haar is itself open, so it is a hypothesis of the lemma, not just part of the setting.
+    - The proof needs only A₀ (A₁ alone also works, with ×(2/3)).
+    - Cleaner invariance form: Z ⊂ T^{−1}Z mod 0 with m(T^{−1}Z) = m(Z).
+  - **e326 estimator: CORRECT, but H is biased slightly low.** Dropping cells with n < 2 removes the singleton mass, which is ≤ 0.2 % for J ≤ 7. In any case H = coarse-grained E[Var(b | cell)] is monotone under refinement by construction, so only its rate and limit carry information.
+  - **CORRECTION ("real refinement changes nothing").** At coarse R it is false. At J = 6, going from R = 0 to R = 10 lowers H from 0.177 to 0.160, saturating near R ≈ 7. At J = 0, H = 0.243 for every R (the real coordinate alone carries no parity information). The per-digit rate 0.92–0.95, measured with R saturated, stands. The decrements 0.017, 0.014, 0.008, 0.009 are not clearly geometric, and are compatible with H hitting 0 near J ≈ 25.
+  - **CORRECTION (reading).**
+    - H∞ > 0 shows only ρ ∈ (0,1) on a set of positive measure, while (R) needs it a.e. So the probe can refute (R) but never support it, and the first branch of the "either/or" is not evidence for the route.
+    - The second branch should read "b is a function of z", not "of the 3-adic coordinate"; the R-dependence above contradicts the latter.
+  - Parking stands.

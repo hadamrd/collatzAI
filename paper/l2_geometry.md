@@ -422,6 +422,27 @@ Notation: V_{w,k}(m₀) is the average of Φ_k² over the top w digits (e313); c
     - **Recorded:** the 3-adic large-sieve decomposition of LE₂-W is dead as a reduction.
     - **What survives:** (P), the uniform class-wise participation contraction at ≈ 0.35. It is a true, clean statement about the layer spectrum's L⁴ norm (no self-reference) and is worth proving as a lemma. It does not alone give LE.
     - The data still show the target (max ratio ≤ 0.56 at w = ⌈log₃k⌉ + 3), with the phase-factor growth ≤ 1.6 per level against 2.8 allowed.
+- **Review of the kill (fresh agent, 2026-12-21).**
+  - **VF code: CORRECT.**
+    - It was rebuilt independently from e260.level_laws at K = 6 (error ≤ 2e−15 for w ≤ 5).
+    - VF_w equals the explicit phase average E_s\|Σp_u e(u(ℓ+2s·3^{k−w})/3^k)\|² to 1.5e−15.
+    - A K = 9 rerun matches the stored K = 11 table where they overlap.
+    - The w = 1 check is exact but cannot see w ≥ 2 bugs; the brute force covers those.
+  - **(LS) per m: FALSE at every w (strengthened).** max/min of VF/π is ≈ 265 at w = 5 and ≈ 85 at w = 6 (k = 10). Two-sided (LS) also fails class-wise: max/min VF̄/π̄ ≈ 38 at w = 6, k = 10.
+  - **CORRECTION ("class-wise no easier than LE₂-W").** This was inferred from the w = 4 row only. At the program's window w = 5–6, the frozen class ratio is clearly easier than V:
+
+    | w, k | VF̄ ratio | V ratio | (P) ratio |
+    |---|---|---|---|
+    | 6, 10 | 0.362 | 0.439 | 0.344 |
+    | 5, 10 | 0.593 | 0.837 | 0.348 |
+
+    The frozen phase factor grows only ≈ 1.05 per level at w = 6, so the excess sits in **(T)**.
+  - **CORRECTION ((T) trend).** The (T) fraction rises with k at fixed w; it is not "slowly falling".
+  - **Corrected status.**
+    - The large-sieve reduction *as stated* (uniform two-sided (LS)) is dead.
+    - The one-sided class-wise frozen bound is not refuted at w ≥ 5 (k ≤ 10).
+    - So the remaining obstruction is (T): the top-digit dependence of the spectrum, median 0.10–0.28, max 0.79, rising.
+    - The "V ratio = (P) × phase factor" bookkeeping is a tautology, so after (P) the content is LE₂-W's, now localized to (T) at w ≥ 5.
 
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
