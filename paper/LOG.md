@@ -2708,3 +2708,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The "constant term ±3" is forced: h(0) = ±3^{L−2}, j ≥ 1 PROVED for m = 2, plus the height cap. The "no persistent N-bad" verdict is downgraded to INFERENCE.
   - §13 is mostly an identity: n* = m is forced and the slope is the root's mean profile. The content is the m-independence of the dip.
   - §14: the conclusion (a centred interaction bound ≈ LE) holds, but the base-(√(1−θ²)+θ)² argument ignores registration. The cleaner refutation is that the uncentred budget contradicts Theorem A at typical g. The negative-intercept remark is WRONG (registration delay) and is withdrawn.
+- 2026-12-21, **e305 review (fresh agent): §7.8c CORRECTION; I33 withdrawn.**
+  - The mechanics hold (5e−14).
+  - The w = 2 non-contraction is a fixed-window artefact: a random-phase null shows the same symptoms. The rising tail share is a sample-size effect. The V2–S correlation is about 85 % a mod-81 class effect. E e^{5S} is flat at ½, so I33 is contradicted.
+  - New lead: the w = 5 window contracts pointwise (max ratio ≤ 0.8, k ≤ 11). γ = π̄ contraction (0.337, pointwise) × phase-factor growth (about 1.08).
+  - Next: reproduce w = 5, then state the wide-window lemma.

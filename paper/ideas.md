@@ -343,3 +343,4 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - Two-digit averaging fails pointwise. The V2 tail sits on the supercritical branches: log V2 ≈ a + 5·S with R² ≈ 0.45, where S = Σ log λ_i.
 - SPECULATION: E Φ_k² ≍ E e^{bS_{k−2}} with b ≈ 5. Then LE is a large-deviation (pressure) bound for S at exponent b, with the exceptional tree of §6.6 entering as a counted object rather than an error term.
 - Kill: b_k drifts to 0, or R² → 0, at k ≥ 13.
+- **CORRECTION (2026-12-21, fresh-agent review):** I33 is contradicted. E e^{5S} is constant at θ = ½ while γ = 0.367 at both θ; S is a coarse mod-81 class function, not a walk. Withdrawn. The surviving lead is the wide-window pointwise contraction (w ≥ 5) of l2_geometry §7.8c.

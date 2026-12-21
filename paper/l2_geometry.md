@@ -334,6 +334,26 @@ Shell 1 only (no folding):
   - Reading (SPECULATION, recorded as I33): E Φ_k² ≈ c·E exp(b·S_{k−2}) with b ≈ 5. Then γ = 0.365 is an exponential moment, a pressure at exponent b ≈ 5 of the log-growth walk S, and LE becomes a large-deviation bound for S at that exponent.
     - Caution: S and V2 share layer history, so the correlation may partly be built in. b ≈ 5 is a fit, not a derived exponent.
 
+- **CORRECTION (fresh-agent review of §7.8c, 2026-12-21; scripts in the session scratchpad review9/; mechanics verified to 5e−14 by brute force at K = 7).** The numbers above hold. Most of their reading does not.
+  - **"No pointwise / L¹ contraction" is mostly an artefact of the window.** An independent-random-phase null with the data's own π̄ reproduces both symptoms:
+    - L¹ residual 0.70, flat in k (data: 0.48, tighter than random);
+    - max ratio 10 → 1700, a denominator effect (V1/E V1 is 1e−3 to 1e−6 at the argmax).
+    - A fixed window of width 2 can never give a pointwise inequality, even in the most favourable world. The "kill" of §7.8b is therefore uninformative, not a structural obstruction.
+  - **Wider windows contract pointwise.** Compare V_{w,k} (average over the top w digits) with V_{w−1,k−1}:
+    - L¹ residual 0.48, 0.30, 0.15–0.20, 0.08–0.14 for w = 2…5, scaling about 3^{−w/2};
+    - max ratio at w = 5 ≤ 0.8 for every k ≤ 11; at w = 4 ≤ 0.83 for k ≤ 9 (1.2, 1.4 at k = 10, 11). (VERIFIED by the reviewer; to be reproduced.)
+  - **Decomposition V2 = π̄ × phase factor.**
+    - The participation π̄_k/π̄_{k−1} contracts pointwise: L¹ residual 0.096 → 0.010, ratio 0.337, and 2·3^{k−1}·π̄ → 2.03 (the Gaussian value).
+    - All the non-contraction sits in the phase factor V2/π̄, which grows about 1.07 per level (mean 0.33 → 0.45).
+    - So γ ≈ 0.365 ≈ (1/3 dimension count) × 1.08. LE₂ needs the phase factor to grow by less than 3 per level.
+  - **"Rising top-1 % share" is a sample-size effect** (the sample grows 3× per level; at k = 7, "top 1 %" is one residue). At a fixed subsample of 162 the medians are 0.14, 0.25, 0.10, 0.11, 0.13: no rise. Fixed-threshold tails are stationary or thinning, with Hill index about 1–1.6: a stationary power tail.
+  - **The V2–S correlation is real but coarse.**
+    - It survives the random-phase control: {S ≥ 0} would carry 13 % at random phase, against 51 % observed.
+    - But sd(S) saturates at 0.17, and S is 95 % determined by m₀ mod 3^4. About 85–90 % of the correlation is a fixed mod-81 class effect.
+    - Within classes the slope is 9, 12, 17 (mod 27, 81, 243): not one exponent.
+  - **I33 is contradicted.** At ½, E e^{5S} stays at 1.29 (per-level ratios → 1.001), while E V2 contracts at 0.367 at both θ. γ is carried by the intercept (π̄ × phase factor), not by any moment of S. The "pressure" reading is withdrawn.
+  - Surviving target (DRAFT): a pointwise wide-window lemma, V_{w,k} ≤ γ_w·V_{w−1,k−1} with γ_w < 1 for w ≥ 5. Equivalently, the phase factor E[Φ²/π̄] grows by less than 3 per level, uniformly over coarse classes.
+
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
 - The family {C_n(c)} does **not** close under one more letter step. Expanding C_{n+1}(c) produces overlaps along general affine maps y ↦ uy + b: the additive "1+" in Y = g^{−a}(1+3Y′) breaks the pure twist family. This is the algebraic face of §7.4 (L² closes one step; nothing beyond).
