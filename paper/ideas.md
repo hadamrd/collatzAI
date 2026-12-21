@@ -349,3 +349,9 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - The product formula gives f̂_n(x) = E[e_ℝ(xY_n/3^n)·ē₂(xY_n/3^n)] (PROVED, VERIFIED exactly).
 - This moves the problem to ℝ × Q₂ × Q₃ (the {2,3}-solenoid), where the real place is smooth and has Fourier-decay tools, and the 2-adic place carries the letters (the Collatz dynamics).
 - Next: split Q_n into the real-phase part and the twist part.
+
+## I35 (2026-12-21). Collatz tile: the joint law of (Y_ℝ, Y₃) at θ = ½ (adelic.md §3; e308)
+- PROVED (paper): for θ ≠ ½ the joint law is singular (Shannon entropy < log-Jacobian). θ = ½ is the unique a.c. candidate, since P(a) = Jacobian 2^{−a}.
+- CONJ: μ_{1/2} is a.c. on ℝ × Q₃. This is a Rauzy-fractal / natural-extension analogue for Syracuse, and it implies Tao's μ₃ ≪ Haar.
+- Monte Carlo is inconclusive (the controls behave alike).
+- Next: an exact joint-L² recursion, and a literature check on rational-base (3/2) numeration and p-adic Rauzy fractals.

@@ -2714,3 +2714,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - New lead: the w = 5 window contracts pointwise (max ratio ≤ 0.8, k ≤ 11). γ = π̄ contraction (0.337, pointwise) × phase-factor growth (about 1.08).
   - Next: reproduce w = 5, then state the wide-window lemma.
 - 2026-12-21, **adelic picture (I34; paper/adelic.md; e307).** f̂_n(x) = E[e_ℝ(xY_n/3^n)·ē₂(xY_n/3^n)], by the product formula. PROVED; exact check n ≤ 4, error 8e−15; the wrong variant fails by ≥ 1. Next: the real-phase vs twist split of Q_n.
+- 2026-12-21, **adelic §3 (I35; e308).**
+  - PROVED (paper, elementary): the joint law of (Y_ℝ, Y₃) is singular for every θ ≠ ½ (Shannon–McMillan covering, entropy < log-Jacobian). At ½, P(a) equals the Jacobian, so ½ is the unique candidate for an a.c. joint law. This is a second criticality at ½, independent of A₂ = 1.
+  - CONJ "Collatz tile": joint a.c. at ½.
+  - e308 Monte Carlo (J₂, H(a₁ | cell)) is inconclusive: the controls at 0.45 and 0.6 behave alike, with deficits of only 0.7 % and 2.9 %.
+  - Next: a fresh-agent check of the singularity proof, then an exact joint recursion.

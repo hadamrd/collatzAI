@@ -18,3 +18,30 @@ Let Y_n = Σ_{i<n} 3^i 2^{−A_{i+1}} ∈ Z[1/2]. Then Y ≡ Y_n mod 3^n in Z₃
 - Next (DRAFT plan):
   - (i) Measure how much of |f̂_n(x)|² is explained by the real phase alone: the real Fourier transform of Y_ℝ at frequency x/3^n, against the twist.
   - (ii) Write Q_n as a sum over x of |E[e_ℝ · ē₂]|². The near-collision pairs of overlap_locus are exactly the pairs where both the real and the 2-adic phases align. Check whether the Lean height theorem H is the real-place half of this.
+
+## 3. The joint law on ℝ × Q₃ and the special role of θ = ½ (2026-12-21)
+**Setting.** μ_θ is the law of (Y_ℝ, Y₃), defined for θ > 0.369. It is stationary: μ = Σ_a P(a)·(φ_a)_*μ with φ_a(y) = 2^{−a}(1+3y). The Haar Jacobian of φ_a on ℝ × Q₃ is |3·2^{−a}|_ℝ·|3·2^{−a}|₃ = 2^{−a}.
+
+**Proposition (PROVED, paper, elementary).** For every θ ∈ (0.369, 1) other than ½, μ_θ is singular with respect to Lebesgue × Haar.
+- *Proof.*
+  1. Let H = h(θ)/(1−θ) be the Shannon entropy per letter and λ = E[a]·log 2 = log 2/(1−θ) the log-Jacobian per letter. Then H < λ ⟺ h(θ) < log 2 ⟺ θ ≠ ½.
+  2. Fix a bounded window W with μ(W) ≥ 1−ε, and let G_k be the Shannon–McMillan typical words of length k (p_w ≥ e^{−k(H+δ)}, A_w log 2 ≥ k(λ−δ), μ-mass of G_k ≥ 1−ε).
+  3. By stationarity, E_k = ∪_{w∈G_k} φ_w(W) has μ(E_k) ≥ (1−ε)².
+  4. Its Haar measure is at most e^{k(H+δ)}·e^{−k(λ−δ)}·m(W) → 0.
+  5. So μ gives mass close to 1 to sets of arbitrarily small Haar measure, hence μ is singular. ∎
+- **At θ = ½ the argument gives nothing:** P(a) = 2^{−a} equals the Jacobian, so entropy equals volume contraction exactly. Tao's parameter is the **unique** θ at which the joint real–3-adic law can be absolutely continuous.
+- This is a second criticality at ½, independent of the 3-adic one. The 3-adic threshold A₂ = 1 comes from Rényi-2 entropy = log 3; this one from Shannon entropy = log-Jacobian on ℝ × Q₃. Both sit at ½.
+
+**CONJ (Collatz tile).** μ_{1/2} is absolutely continuous on ℝ × Q₃.
+- With P(a) = Jacobian, an a.c. stationary density f satisfies f = Σ_a f∘φ_a^{−1}·1_{φ_a(ℝ×Q₃)} (transfer operator of the inverse branches y ↦ (2^a y − 1)/3, i.e. Syracuse steps).
+- It implies Tao's μ₃ ≪ Haar by projection, since a projection of an a.c. measure is a.c.
+- INFERENCE: this is the analogue, for the Syracuse map, of the Rauzy-fractal / natural-extension picture of Pisot numeration.
+  - x₀ = −Σ_i 2^{A_i}3^{−(i+1)} converges 2-adically (Lagarias's conjugacy), while Y = Σ 3^i 2^{−A_{i+1}}, with reciprocal term ratios, converges in ℝ × Q₃.
+  - Together (x₀, Y) realize the natural extension of 2-adic Syracuse on Z₂ × ℝ × Q₃ with measure Haar₂ × μ.
+  - Leads to check (from memory, NOT verified): rational-base numeration (Akiyama–Frougny–Sakarovitch, base 3/2) and Rauzy fractals with p-adic components for non-unit Pisot numbers (Siegel and others).
+
+**Numerics (e308, Monte Carlo 10–20M samples, window Y_ℝ < 4): inconclusive.**
+- J₂ (joint L² at resolution 3^{−n} × h) grows under 3-adic refinement at θ = ½: 0.65 → 1.44 for n = 2…10, with increments shrinking.
+- J₂ also grows at the singular controls: 0.45 gives 0.56 → 1.14; 0.6 gives 1.09 → 2.40, with strong h-dependence.
+- H(a₁ | cell), the first letter given the cell, falls 0.85 → 0.25 bits for n = 1…8 at all three θ.
+- The singularity deficits at 0.45 and 0.6 are only 0.7 % and 2.9 % of the entropy, so the reachable resolution cannot separate them from ½. A decisive test needs an exact (non-Monte-Carlo) computation of the joint L² at depth, or a proof.
