@@ -2581,3 +2581,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Helpers: twist_of_sq, hasSum_odd_Pgeo (1/(1+θ)), hasSum_even_Pgeo (θ/(1+θ)). Replay PASSED.
   - e278: barrier identity matches e260 to 6.6e−16; wrong variants (no hypothesis, θ-free 5/3, mod 3^n only) fail by ≥ 4.6e−2; θ = 0 skipped with reason. Upper bound: 160 cases, 0 violations; 0.99·3ρ₀ violated (16).
   - Fresh agents (two rounds): no Lean defect. Docstring defects found and fixed: "ρ₀ = 1/3" was false (ρ₀ = (1+θ²)/(1+θ)² > ½); "attained" needed the Lean upper bound, now added; "sup_g Q_n = ∞" was false for fixed n (max over finitely many residues), now "max_g Q_n ≥ (3ρ₀)^n Q_0 → ∞"; the iterate and the ratio form are labelled INFERENCE.
+- 2026-12-21, **LEAN BetLayer + BetLayerInf**: steps (a)–(c) of the layer product law in resolvent form (l2_geometry §7.12). Prior-art grep: none (EJ's marginal results are in ZMod/word form; our BetAE.marg is reused).
+  - twist_red: T^{(n+1)}_c(y) mod 3^n = T^{(n)}_c(y mod 3^n), for any g (so lifts are U-invariant).
+  - twist_of_pow, twist_totient: Euler period φ(3^{n+1})k.
+  - orth_twist: for 3 ∤ g, h ⊥ lifts ⇒ h∘T_i ⊥ lifts (the new layer is invariant).
+  - syrg_marg, lawInf_marg: the fibre sum of the level-(n+1) law is the level-n law, in ℕ coordinates; infinite geometric law.
+  - Replays PASSED. e279 (326700 exact checks; wrong variants fail; one "wrong variant" turned out TRUE and was replaced), e280 (1120 exact checks, lawInf 2.2e−16), e281 (4576 exact checks; 3 | g and the period one level short both fail).
+  - Fresh agents (three): no Lean defect. Docstring fixes: the orthocomplement claim needs 3 ∤ g (counterexample g = 3); "g = 3 twists are constant" holds only for 2c ≥ n.
+  - Next: BetLayerProduct, giving δ_{n+1} = 3^{n+1}‖h‖² and δ_{n+2} = 3^{n+2}(1+θ²)‖O(h)‖².
