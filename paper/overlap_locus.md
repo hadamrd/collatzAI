@@ -300,3 +300,72 @@ The general form `root_sep` covers equal length and arbitrary totals, with cross
 4. **Verdict (INFERENCE beyond the tested constructions).** E is killed.
    - Untested: determinants in the n-dimensional digit vectors (2^{e_{ij}})_j. They satisfy a single linear congruence mod 3^n, so the same objection applies. A Heath-Brown-type determinant method in growing dimension n gives exponents that degenerate.
    - A Stepanov or ERH-type gain would need points of an algebraic variety of bounded dimension and degree. The histories are not such points.
+
+## 9. Positive probability to almost every (orders 19, item G): no invariance found
+
+**Question.** Is {g : sup Q_n < ∞} invariant under a Haar-ergodic map of 2 + 3Z₃? If so, positive measure would give full measure. Experiment e298: θ = 0.51, all 118,098 shell-1 residues mod 3^12, with the late statistic T(g) = Σ_{k=7}^{11} log λ_k from §3.
+
+| map | shell-1 kept | corr(T, T∘φ) | late-bad → late-bad |
+|---|---|---|---|
+| g⁻¹ | 1.000 | +0.003 | 0/78 |
+| g⁵ | 1.000 | +0.004 | 0/78 |
+| g⁷ | 1.000 | −0.008 | 0/78 |
+| 4g | 0.500 | −0.040 | 0/29 |
+| g + 3⁶ (control) | 1.000 | −0.028 | 0/78 |
+| random permutation (control) | | −0.002 | |
+
+**The decisive probe.** E1, D2 and R1b are certified unbounded at θ = 0.51 (F_L certificates, §2). Their late statistics are +0.50, +0.39 and +0.27. Their images all decay at the typical rate:
+
+| point | g⁻¹ | g⁵ | g⁷ |
+|---|---|---|---|
+| E1 | −0.12 | −0.13 | −0.11 |
+| D2 | −0.15 | −0.14 | −0.12 |
+| R1b | −0.14 | −0.13 | −0.13 |
+
+The typical value of T is about −0.135. 4D2 gives −0.13; 4E1 and 4R1b leave shell 1.
+
+**Verdict.** Kill criterion met, VERIFIED at depth 12 for these maps.
+- The unbounded set is not invariant under g⁻¹, g⁵, g⁷ or 4g.
+- The exceptional set is attached to exact algebraic coincidences of the specific point, and these maps do not carry overlap roots to overlap roots.
+- Observation: g ↦ g⁻¹ leaves the Poisson phases ℓ = log₄g² unchanged up to sign, yet it destroys the exceptional behaviour. This agrees with l2_geometry §7.14 (g = 2 against 2⁻¹: the difference is in κ̂, not in the phase map).
+- **INFERENCE.** An ergodic-invariance shortcut from "positive measure" to "almost every" would need a map preserving the word combinatorics, i.e. commuting with the IFS. No such map other than the identity is known in the class.
+
+## 10. Two inequalities for the critical weight (orders 19, item T): both formulations reduce to LE
+
+The lower inequality θ_c(g) ≥ ½ is the diagonal (LEAN). For the upper inequality:
+
+- **Variational form over the top digits: killed (PROVED, paper, from l2_geometry §7.12).**
+  - λ_{n+1} = A₂·∫P_{θ²}dν_{n+1}/ν_{n+1}(𝕋), where ν_{n+1} is the spectral measure of the new layer. It lives on the new primitive 3^{n+1−v}-th roots of unity, v = v₃(log₄g²).
+  - For fixed shell, this set of roots does not depend on g. The supremum of the Rayleigh quotient over all layer functions is max_ω A₂P_{θ²}(ω), taken at the root nearest 1. As n → ∞ it tends to W_θ(1) = 3(1+θ²)/(1+θ)² = 3ρ₀, which is > 1 for every θ ∈ (0, 1).
+  - The infimum is attained near ω = −1.
+  - So no variational bound on Π λ_k that ignores where ν puts its mass can be < 1. An upper bound needs ν to give little mass to the near-resonant roots (ω close to 1). That is exactly the coupling between ℓ(g) and the layer spectrum, i.e. LE, which the order wanted to avoid.
+  - The barrier g = −1 is the case in which ν sits entirely at ω = 1, and it attains 3ρ₀ (5/3 at ½).
+- **Fixed-point form: killed (INFERENCE).**
+  - Write the density as a fixed point of f = R_g U f, with U f(z) = θf(z) + 3(1−θ)f((z−1)/3)·1[z ≡ 1 (3)] (independent of g) and R_g f(y) = f(gy) unitary.
+  - A g-dependent equivalent norm in which the iteration contracts would have to make the layer map a contraction. In L² its norm on the layer is the supremum above, √(3ρ₀) > 1 at every level.
+  - Any equivalent norm differs from L² by a bounded factor, so it cannot remove a growth factor that is uniform in the level. It can only weight frequencies by their phase, which again encodes the coupling.
+- **Finding recorded.** Both formulations reduce to LE, i.e. to the per-shell mass of κ̂ near resonant phases. There is no second inequality that avoids the coupling: the obstruction is the supremum W_θ(1) = 3ρ₀ > 1, which is the barrier's growth rate.
+
+## 11. Weighted statistics (orders 19, item S; e299)
+
+**Estimators.** The excess e_k = λ_k(2)/M̄_k − 1 for k = 8…17 (e283 tables) is fed to:
+- (A) Aitken Δ² on the ratio sequence;
+- (P) two-mode Prony on windows of four terms, which is exact for a r^k + b s^k;
+- (T) a tail-corrected log-product.
+
+The control, synthetic 0.003·0.85^k − 0.004·0.6^k, is recovered exactly (0.8500, 0.6000).
+
+| θ | raw ratio (k = 13–16) | Prony leading mode (windows 10–13 … 14–17) | log Π_{k≤17} λ/M̄ | tail-corrected Π |
+|---|---|---|---|---|
+| 0.5 | 0.896, 0.912, 0.893, 0.881 | 0.916, 0.916, 0.908, (−1.03), 0.856 | +0.00765 | 1.0130 |
+| 0.51 | 0.947, 0.960, 0.926, 0.905 | 1.012, 0.994, 0.958, (−2.5), 0.857 | −0.0278 | 0.9771 |
+| 0.55 | sign change at k ≈ 14 | unstable | −0.196 | 0.8235 |
+| 0.6 | 0.680, 0.681, 0.675, 0.638 | 0.679, 0.681, 0.680, 0.682 (Aitken) | −0.474 | — |
+
+**Reading (VERIFIED numbers, INFERENCE reading).**
+- At θ = 0.6 there is a single clean mode at 0.680 ± 0.002.
+- At θ ≤ 0.51, cancelling one correction does not stabilise the rate: the leading Prony mode drifts 0.92 → 0.86 over k = 12–17.
+- A consistent second mode ≈ −0.61 appears at θ = ½, 0.501 (windows 10–13, 11–14). It is a k-parity oscillation, visible in the raw ratios as 0.948, 0.896, 0.912, 0.893.
+- So the slow rate is non-stationary (pre-asymptotic), not contaminated by a fixed lower-order term. Weighted sums cannot sharpen it on k ≤ 17.
+- The tail-corrected product at ½ is 1.0130, inside the earlier 1.011–1.014 range (§7.13 of l2_geometry). No sharper σ(2).
+- Kill: S gives no improvement on this data. The parity mode is the one new observation.

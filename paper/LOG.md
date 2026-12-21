@@ -2649,3 +2649,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Excess 3-divisibility is random-like (0.40, 0.108 against 1/3, 1/9).
     - The gap to close is a mixing quantity: max multiplicity is 5e5 below trivial at n = 12; max/mean = 12.2.
   - Next: G probes (g versus g^{−1}, g^5, 4g) on the GPU after e293 K = 14 and e295; then T; S.
+- 2026-12-21, **orders (19) G, T, S** (overlap_locus.md §9–11; e298, e299).
+  - G, kill met: no invariance. Under g⁻¹, g⁵, g⁷ and 4g, the late-growth statistic of g and its image are uncorrelated (|r| ≤ 0.04, all 118,098 shell-1 residues mod 3^12, θ = 0.51). 0/78 late-bad residues map to late-bad ones. The images of the certified-unbounded E1, D2 and R1b decay typically (T ≈ −0.12 against −0.135 typical). VERIFIED.
+  - T, killed; it reduces to LE. Variational form: the supremum of the layer Rayleigh quotient is max A₂P_{θ²} over the new primitive roots, which tends to W_θ(1) = 3ρ₀ > 1 for every θ and does not depend on g within a shell (PROVED paper from §7.12). The fixed-point / equivalent-norm form hits the same supremum (INFERENCE).
+  - S: no sharpening. Aitken and Prony recover the controls exactly. At θ = 0.6 there is a single mode at 0.680. At ½ the leading mode drifts 0.92 → 0.86 even after cancellation (non-stationary), and a k-parity mode ≈ −0.61 appears. The tail-corrected Π λ/M̄ at ½ is 1.0130, inside the old range.
