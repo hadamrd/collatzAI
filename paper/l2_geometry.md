@@ -374,6 +374,32 @@ Shell 1 only (no folding):
   - At ½ the slow rate is not 1 − θ² = 0.75, consistent with sigma_status ("X rate = slow mode" FALSIFIED).
 - **Reading (INFERENCE).** What singles out g = 2 is algebraic, not Diophantine. The candidate is the exact pair-state self-loop 2Z+1 (ψ(x) = 2x + 1 commutes with φ₁, fixed point −1; LEAN `loop_2z1`), which carries ≈ 98 % of D_k (sigma_status). A test: does the analogous dilation exist and carry mass for other g, and does its absence explain why 2^m, 2^{−1} and the neighbours are typical?
 
+### 7.15 Overlap points and CONJ-R (director's orders 18–20; details in overlap_locus.md)
+- **LEAN.** Two explicit exceptional points above ½:
+  - D2, root of x³ + x² + 3 (`BetOverlap.D2_exceptional`, θ ≤ 0.501);
+  - E1, root of x² + x + 3 (`E1_exceptional`, θ ≤ 0.505).
+  - Both are roots of low-height, trinomial-like polynomials. They agree with 2 to only 1 and 2 digits (D2 ≡ 5 mod 9, E1 ≡ 2 mod 9).
+- **LEAN `BetHeight.root_sep_eq`.** Every overlap root ρ of a pair of length k and total A has |ρ − 2|₃ > 3^{−k}2^{−A}.
+- **Orders 19.**
+  - G: no ergodic invariance (g⁻¹, g⁵, g⁷, 4g).
+  - T: both formulations reduce to LE.
+  - S: no sharpening.
+  - E: the m-fold determinant gives nothing beyond pairwise.
+  - **Standing wall:** where the layer spectral mass sits, i.e. how much mass ν puts near the resonant roots. The supremum of the layer quotient is W_θ(1) = 3ρ₀ > 1 for every g.
+- **CONJ-R.** Suppose g ∈ 2 + 3Z₃ and C ≥ 1 are such that, for every pair of distinct words (w, w′) of equal length k and equal total A, every root ρ ∈ Z₃ of P_{w,w′} satisfies |g − ρ|₃ ≥ C^{−1}3^{−k}2^{−A}. Then θ_c(g) = ½, i.e. sup_n Q_n(g) < ∞ for every θ > ½.
+  - H proves the hypothesis for g = 2 with C = 1. So CONJ-R ⇒ θ_c(2) = ½.
+  - **How restrictive is the hypothesis (e301, VERIFIED for short pairs, INFERENCE beyond)?** Fraction of random shell-1 units satisfying it with C = 1:
+
+    | pairs used | fraction | median margin |
+    |---|---|---|
+    | L ≤ 4 (300 units) | 0.953 | −2.79 |
+    | L ≤ 5 (40 units) | 0.900 | −2.20 |
+
+    - The margin is max over pairs of v₃(g − ρ) − (k + A log₃2).
+    - The fraction falls with L. A covering heuristic with unrestricted letters, Σ_k C(A−1, k−1)²·3^{−k}·2^{−A} ~ ((1+3^{−½})²/2)^A ≈ 1.24^A, diverges.
+    - So the hypothesis probably fails for almost every g (INFERENCE). CONJ-R is then a statement about well-separated (badly approximable) parameters such as 2, and it does not conflict with Lemma D (an a.e. statement).
+  - CONJ-R is the current attack target. Evidence for or against it is in overlap_locus.md §12 onwards.
+
 ## 8. Per-shell moments (2026-12-21, items 1–3, 5, 6 of the task list; e266)
 
 Data: e266, exhaustive over all g ≡ 2 mod 3 mod 3⁷, split by shell s = v₃(g+1) ∈ {1, 2, 3}, θ = ½, 0.5002, 0.51. The θ = 0.6 run hit the 40-min cap and is not reported.

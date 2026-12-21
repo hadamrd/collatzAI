@@ -2655,3 +2655,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - S: no sharpening. Aitken and Prony recover the controls exactly. At θ = 0.6 there is a single mode at 0.680. At ½ the leading mode drifts 0.92 → 0.86 even after cancellation (non-stationary), and a k-parity mode ≈ −0.61 appears. The tail-corrected Π λ/M̄ at ½ is 1.0130, inside the old range.
 - 2026-12-21. **LEAN `BetOverlap.E1_exceptional`.** The quadratic point (−1+√−11)/2 has Q_n → ∞ for θ ∈ (½, 0.505]: the length-3 constant KE1 with corner bounds; the 0.51989 value is window-certified only.
   - Replay PASSED; audit e300 (relation, rewrite 0/500 failures, wrong variants; KE1(0.51) = 0.9895 < 1); fresh-agent attack HOLDS (all items; Lean proves the wrong variant KE1(0.51) < 1).
+- 2026-12-21, **orders (20) record.**
+  - D2 and E1 are LEAN exceptional points: roots of the trinomial-like x³ + x² + 3 and x² + x + 3, agreeing with 2 to 1 and 2 digits.
+  - G no; T and S reduce to LE or give nothing. Standing wall: where the layer spectral mass sits.
+  - **CONJ-R** stated (l2_geometry §7.15): Diophantine separation from all collision roots, |g − ρ| ≥ C^{−1}3^{−k}2^{−A}, implies θ_c(g) = ½. H gives the hypothesis at g = 2 with C = 1.
+  - e301: random units satisfy the hypothesis (C = 1) with frequency 0.953 (L ≤ 4) and 0.900 (L ≤ 5). The covering sum diverges, so the hypothesis is probably measure-zero (INFERENCE), and CONJ-R concerns well-separated g only.
