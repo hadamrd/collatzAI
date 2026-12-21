@@ -104,6 +104,21 @@ Q_n/Q_{n−1} and every λ_k equal A₂ times a positive harmonic function at th
 
 which is 0.6 ≤ λ ≤ 5/3 at ½. The top is attained by the g ≡ −1 coset (VERIFIED: max λ_k = 5/3 at every k).
 
+**Shell-1 sharpening (2026-12-21; found by the fresh-agent re-review of overlap_locus §10, reproduced in e306).**
+- Y is a unit, so log₄(1+3Y) ≢ 0 mod 3: (1+3x ≡ 1 mod 9 ⟺ 3 | x), so κ is supported on j ≢ 0 mod 3 (PROVED).
+- In position space, W acts as A₂Σ_n r^{|n|} times translation by nℓ (r = θ²). In shell 1, ℓ is a unit mod 3, so along each ℓ-orbit the support pattern is (allowed, allowed, forbidden), period 3.
+- The compressed Toeplitz form has a 2×2 Bloch symbol. At Bloch phase 0 it has diagonal (1+r³)/(1−r³) and off-diagonal (r+r²)/(1−r³). Its eigenvalues give
+
+  A₂(1−r)²(1+r)/(1−r³) ≤ λ ≤ A₂(1+r)(1+r²)/(1−r³)   (0.714 ≤ λ ≤ 1.349 at ½; 0.684, 1.333 at 0.51).
+
+- Status:
+  - The upper bound is PROVED (paper) for the unprojected quotient (Perron–Frobenius: positive coefficients, so the maximum is at Bloch phase 0).
+  - The lower bound at phase 0 is VERIFIED numerically only.
+  - The layer-projected quotient is VERIFIED for k ≤ 6: sup 1.3275 (k = 3) increases to 1.34918 (k = 6) from below.
+  - Wrong variant (all j allowed) gives back 5/3. Shell 2 also gives 5/3.
+  - Sampled shell-1 λ_k (k ≤ 17) have max 1.148.
+- The upper bound is still > 1 for every θ < 1 (it tends to 1 as θ → 1), so this tightens constants but does not by itself bound Q.
+
 ### 6.3 First-moment criterion (PROVED, paper)
 
 If Σ_k E_g|λ_k(g) − M̄_k| < ∞, then for θ > ½, Q_n(g) is bounded for almost every g.

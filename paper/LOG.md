@@ -2694,3 +2694,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The typical m₀ contracts at about 0.34 per level, against 0.365 for the mean.
   - The far tail (x > 30) is 2–3 isolated supercritical residues with growing size. VERIFIED.
   - SPECULATION: γ as a pressure of the branch tree. Test: the top-share at K = 12.
+- 2026-12-21, **shell-1 λ band (e306; l2_geometry §6.2).** The reviewer's closed form was reproduced independently. In shell 1, 0.714 ≤ λ ≤ 1.349 at ½, against Harnack's [0.6, 5/3].
+  - Why: κ is supported off 3Z, and the compressed Toeplitz form has a 2×2 Bloch symbol.
+  - Status: the upper bound is PROVED (paper) for the unprojected quotient; the layer-projected quotient is VERIFIED for k ≤ 6. The wrong variant (unrestricted support) gives 5/3.
+  - The bound is still > 1 for every θ, so this tightens constants only.
