@@ -438,6 +438,7 @@ Notation: V_{w,k}(m₀) is the average of Φ_k² over the top w digits (e313); c
 
     The frozen phase factor grows only ≈ 1.05 per level at w = 6, so the excess sits in **(T)**.
   - **CORRECTION ((T) trend).** The (T) fraction rises with k at fixed w; it is not "slowly falling".
+  - **CORRECTION to the line above (re-read of data/e325_K11.txt).** Both trends hold, for different statistics. The median of (T) *falls* at fixed w (w = 5: 0.235, 0.192, 0.171, 0.130, 0.101 for k = 6…10). Its max *rises* (0.31 → 0.76). The class-max of the frozen ratio VF̄/VF̄_prev also drifts upward at fixed w (w = 5: 0.34, 0.35, 0.36, 0.42, 0.59; w = 6: 0.33…0.36). This is the same extreme-value drift as V (§7.8c). So the frozen object is uniformly smaller, but it is not free of the class-max problem.
   - **Corrected status.**
     - The large-sieve reduction *as stated* (uniform two-sided (LS)) is dead.
     - The one-sided class-wise frozen bound is not refuted at w ≥ 5 (k ≤ 10).

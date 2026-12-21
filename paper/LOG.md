@@ -2785,3 +2785,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - T1 CORRECT (a.c. moved into the hypothesis).
   - e326: CORRECTION. Real refinement matters at coarse R, and the probe can only refute (R), never support it. Parking stands.
   - L: VF code CORRECT, and (LS) per m is FALSE at all w. CORRECTION: "class-wise ≡ LE₂-W" rested on w = 4 only. At w = 5–6 the frozen ratio (0.36 vs V 0.44, P 0.34) grows only ≈ 1.05 per level. The obstruction is (T), the top-digit coupling, which rises with k. Next: (P) lemma, and quantify (T).
+- 2026-12-21, **Z3 step 1 (e328, k ≤ 22; collatz_zeta §4).**
+  - Exact residue-class form: the pole at z = s+w = 1 has residue exactly b(s)^k (PROVED; checks 1e−13, wrong variant fails, s = 0 control).
+  - s ∈ (−1,0): Z_k/b^k → ∞ for z > 1 (PROVED, via positivity and the cycle).
+  - s > 0: Z_k/b^k → 0 for z > 1 (R → −ζ(z); VERIFIED trend). The pole-line finite part diverges linearly, and z < 1 diverges.
+  - No positive-width strip at any s ≠ 0, so the prediction is not confirmed and the kill is not met. Only the convergence *rate* closes at s = 0: D(s) = log cosh(s ln3/2) (INFERENCE).
+  - Next: a review; if Z3 continues, a w-dependent growth rate (pressure).

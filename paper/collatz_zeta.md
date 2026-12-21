@@ -62,3 +62,33 @@ T(n) = n/2 or (3n+1)/2; for r ∈ [1, 2^k], m_r = number of odd steps in the fir
     - at s = 0 there is an exact first-moment cancellation, so behaviour near 0 is delicate;
     - the director's scratch computation used a different estimator (values, not increments).
   - **Needs a fresh review before any use.**
+
+## 4. Z3 step 1: two-variable series Z_k(s,w) = Σ n^{−w}T^k(n)^{−s} normalized by b(s)^k (e328, k ≤ 22; 2026-12-21)
+Setup. Write z = s + w and b(s) = (1+3^{−s})2^{s−1}.
+
+**Exact structure (PROVED, elementary; VERIFIED).**
+- On n = r + 2^k j, T^k(n) = t_r + 3^{b_r}j. Hence Z_k(s,w) = Σ_r 2^{−kw}3^{−b_r s}Σ_j (j+α_r)^{−w}(j+β_r)^{−s}, with α = r/2^k, β = t_r/3^b, 0 ≤ β − α < ½.
+- This continues Z_k meromorphically in z with one simple pole at z = 1. Its **residue there is exactly b(s)^k**, since Σ_r 2^{−k}(2^k/3^{b_r})^s = b(s)^k. So b(s)^k is the right normalization *of the pole*.
+- Checks:
+  - the Hurwitz form agrees with brute-force partial sums to ≤ 8e−13 (z = 3, 3.5; k = 3, 5);
+  - the wrong variant (dropping the (β−α)^m corrections) fails at 1e−7…1e−9;
+  - control s = 0 gives R ≡ 0 (7e−15).
+
+Measured R_k(s,z) := Z_k/b(s)^k − ζ(z), which is analytic at z = 1 (the finite part on the pole line).
+- **s ∈ (−1, 0): the normalized series diverges for every z > 1 (PROVED, trivial).** All terms are positive, and the n = 1 term is T^k(1)^{−s} ≥ 1, while b(s) < 1 on (−1,0). So Z_k/b^k ≥ b(s)^{−k} → ∞. The cause is the trivial 1–2 cycle. Data: at s = −0.1, −0.3, −0.5, R_k(z = 1) grows 0.34 → 0.99, 0.67 → 2.5, 0.44 → 3.0 over k = 14…22, with a k-parity oscillation from T^k(1) ∈ {1,2}.
+- **s > 0, z > 1: Z_k/b^k → 0, i.e. R_k → −ζ(z) (VERIFIED trend; the mechanism is INFERENCE).**
+  - k = 22, z = 2 (−ζ(2) = −1.645): R = −1.636 (s = 1), −1.601 (0.75), −1.447 (0.5), −1.103 (0.3), −0.441 (0.1).
+  - Each fixed-n term tends to 0, since (n/T^kn)^s ≤ n^s and b > 1. The pole's mass escapes to n ≍ 2^k.
+  - Heuristic: small residues have *typical* parity vectors, whose normalized weight is e^{−kD(s)} with **D(s) = log cosh(s·ln3/2)** ≈ s²(ln 3)²/8. Hence the convergence rate is ≈ D(s): 0.0015, 0.014, 0.037, 0.083, 0.144 at s = 0.1, 0.3, 0.5, 0.75, 1. This is consistent with the order of the curves, but the rate is not fitted. D(1) = log(2/√3) is the Collatz drift, by the identity cosh(ln3/2) = 2/√3.
+- **On the pole line z = 1, s > 0: the finite part diverges linearly.** dR/dk at k = 22 is −0.06, −0.19, −0.28, −0.36, −0.42 for s = 0.1, 0.3, 0.5, 0.75, 1. The naive heuristic slope is −log 2 = −0.69, which is wrong. The slope looks like a large-deviation (pressure-type) function of s; not analysed.
+- **z < 1: diverges** for every s ≠ 0 (e.g. s = 1, z = 0.5: ×1.26 per level).
+
+**Verdict on the prediction (orders 23).**
+- Under the b(s)^k normalization there is **no positive-width strip around the pole line for any s ≠ 0**:
+  - s < 0 diverges on both sides (trivially, via the cycle);
+  - s > 0 converges only on z > 1, and only to the trivial limit 0 (b^k is the pole's scale, not the regular part's);
+  - the line z = 1 itself diverges.
+- So "positive width for s ≠ 0" is **not confirmed**, and the kill ("width positive and smooth through 0") is **not met** either.
+- What does close at s = 0 is the *rate* D(s) ∝ s² at which the bulk normalization takes over (INFERENCE). It closes because the trivial cycle and typical trajectories have odd-step frequency ½ = the b(s)-tilted frequency only at s = 0.
+- Reading (INFERENCE): the two-variable series is governed by the 1–2 cycle and by large deviations of parity vectors. Its k-limit at the pole scale carries no information beyond D(s). A meaningful "strip" would need a w-dependent normalization (the growth rate of Z_k off the line, a pressure), which is the next thing to compute if Z3 continues.
+- Status: to be reviewed.
