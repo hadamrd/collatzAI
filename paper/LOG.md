@@ -2796,3 +2796,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Shell-1 E π|P| ratios decay geometrically, with limit ≈ 2.06 (Gaussian 2).
   - The class-averaged δ ratio is 1.000.
   - (P) is the uniform piece; the LE₂-W obstruction is the phase/(T) part. VERIFIED. A K = 12 extension is running.
+- 2026-12-21, **(P) at K = 12 (e324 GPU 313 s; e329, e325).** The class max of π̄ is still falling (w = 3: 0.3485; w = 8: 0.338), and the E π|P| ratio is 1.009. LE₂-W at w = 6, k = 11 gives 0.488. The (T) median is stable at 0.11–0.15. VERIFIED.

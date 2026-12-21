@@ -454,8 +454,15 @@ Notation: V_{w,k}(m₀) is the average of Φ_k² over the top w digits (e313); c
   - The unnormalized class energy δ_k²π_k (class average) has ratio range 0.322–0.346 (w = 5) and 0.334–0.340 (w = 7) at k = 11.
   - The class-averaged δ_k ratio is 1.000 ± 0.001 for w ≥ 3 (the digit martingale of §6.4: E[λ | F] = M̄ + X with X tiny).
   - Shell-1 E π_k|P_k|: 1.739, 1.812, 1.882, 1.940, 1.976, 2.010, 2.032 (k = 5…11). The per-level ratios 1.042, 1.039, 1.031, 1.019, 1.017, 1.011 decay roughly geometrically (≈ 0.75), so the extrapolated limit is ≈ 2.06, near the complex-Gaussian value 2 (INFERENCE: L⁴ dimension of the layer spectrum = 1).
+  - **K = 12 extension (e324 K = 12, 313 s GPU; data/e329_K12.txt, e325_K12.txt).**
+    - At k = 12 the class max (median) is 0.3485 (0.3364) for w = 3, 0.3445 for w = 5 and 0.3379 for w = 8. It is still falling.
+    - The shell-1 E π|P| is 2.050 (ratio 1.0090).
+    - In e325 at k = 11:
+      - LE₂-W at w = 6 gives a max V ratio of 0.488;
+      - the (T) median is 0.152 / 0.116 / 0.107 / 0.126 for w = 3…6 (stable);
+      - the (T) max is 0.80–0.83.
   - **Reading.** Of the three pieces, (P) is the one that is uniform and improving with k. The obstruction to LE₂-W is entirely the phase-factor/(T) part, which is where the self-reference lives.
-  - **Proof idea for (P) (SPECULATION; literature not checked).** κ̂_{k+1} = K_k·(S_θ ⊙ κ̂_k), where K_k(u,ξ) = Σ_{σ,j} e(ξj/3^k)e(−u·log₄(1+3σ4^j)/3^{k+1}) is a fixed mixed exponential sum modulo a prime power. Such sums have exact stationary-phase evaluations (Cochrane–Zheng type, to be SOURCED). A near-Gaussian L⁴ of the image would then follow from the critical-point structure of K_k. Not pursued yet.
+  - **Proof idea for (P) (SPECULATION; literature not checked).** κ̂_{k+1} = K_k·(S_θ ⊙ κ̂_k), where K_k(u,ξ) = Σ_{σ,j} e(ξj/3^k)e(−u·log₄(1+3σ4^j)/3^{k+1}) is a fixed mixed exponential sum modulo a prime power. Such sums have exact stationary-phase evaluations. Lead, from secondary sources only (arXiv 2311.17706, 2508.11231): Cochrane–Zheng's p-adic stationary phase gives closed forms mod p^m for *rational* phases, and Cochrane–Granville (arXiv 2604.02614) refine it to explicit bounds for mixed sums. Caveat: our phase j ↦ log₄(1+3σ4^j) is 3-adic analytic, not rational, so the theory applies only by analogy. The primary paper has not been read. A near-Gaussian L⁴ of the image would then follow from the critical-point structure of K_k. Not pursued yet.
 
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
