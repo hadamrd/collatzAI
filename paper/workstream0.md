@@ -198,3 +198,13 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Replay (`lean_replay.sh`): standard axioms, no sorry, leanchecker exit 0. Prior-art grep (EJ e4a195f, Pratiher): none.
   - Audit: e268 exact mirror, 0 failures; non-vacuous (2112 nonzero same-parity terms); wrong variant g ≡ 1 mod 3 fails. Fresh agent: no defect; hg is necessary (Lean counterexample g = 1). Scope: finite alphabet [0, L).
   - **Next lemma: the twist lemma.** For b = a + 2c, Σ_x gbrg_a·gbrg_b = P_aP_b·Σ_y syrg(y)·syrg(T_{2c} y), T_{2c}(y) = (g^{2c}(1+3y) mod 3^{n+1} − 1)/3 (via `branch_sum_g`). It is the elementary core of the Poisson identity (l2_geometry §1).
+- 2026-12-21 (same day, user "go ahead"). **BetTwist: LEAN.**
+  - Theorems: `sq_mod_three`, `shift_residue`, `valid_shift`, `gbrg_shift`, `cross_twist`. For 3 ∤ g, the cross term between letter branches a and a+2c equals P(a)P(a+2c)·Σ_y syrg_n(y)·syrg_n(T_c y), with 1+3T_c(y) ≡ g^{2c}(1+3y) mod 3^{n+1}.
+  - Replay PASSED. Prior-art grep: EJ's "twist" (`tiltedWordWeight_twist`) is an unrelated word-weight identity, so none.
+  - Audit: e269 exact, 2940 checks, 0 failures; 1974 nonzero lag>0 terms; wrong variants (g^c twist, odd lag) mismatch 966 and 2100 times.
+  - Fresh-agent statement audit: no defect; c = 0 gives T_0 = id on y < 3^n (proved in scratch Lean).
+    - Mirror fixes: docstring (P is nonzero beyond L, as in Lean); the odd-lag wrong variant is TRUE for g ≡ 1 mod 3, so it is now counted for g ≡ 2 mod 3 only. Rerun PASSED.
+  - **Next lemma: the elementary finite Poisson identity** (precise form from the audit; checked 60/60 in Python):
+    for g ≡ 2 mod 3, Q_{n+1} = 3^{n+1}[w_0·C_n(0) + 2Σ_{1≤c<L/2} w_c·C_n(c)], with w_c = Σ_{a<L, a+2c<L} P_aP_{a+2c} (truncated at L), C_n(c) = Σ_y syrg(y)·syrg(T_c y), 3^n C_n(0) = Q_n.
+    - g ≡ 2 mod 3 is needed (for g ≡ 1 mod 3 odd lags contribute).
+    - Assembles `Q_expansion_g` + `Xg_parity_split` + `cross_twist`. The infinite-letter limit is a separate step (as in `BetKinf`).

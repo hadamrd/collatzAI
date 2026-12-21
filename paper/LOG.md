@@ -2497,3 +2497,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CORRECTION: the §7.6 Gaussian-independence agreement at ½ is coincidental. All-shell E Φ²/E π → 1.75 and lag corr ≈ 0.4 (high-shell folding).
   - Shell 1: lag correlation ≈ 0, so the dilation hypothesis is FALSIFIED. E Φ²/E π = 0.3–0.65 < 1 (favourable self-reference). Kurtosis ×2.4/layer (intermittent).
   - New CONJ LE₂ (shell-1 L² decay of Φ, γ ≈ 0.36–0.37 measured) ⇒ LE in shell 1.
+- 2026-12-21, LEAN `BetTwist.cross_twist` (twist lemma). Branch cross terms are twisted autocorrelations along g^{2c}. Replay PASSED; e269 audit PASSED (2940 exact checks + 2 wrong variants); prior-art grep none. Fresh-agent statement audit: no defect (two mirror-labelling fixes applied). Next: assemble the elementary Poisson identity (truncated weights, g ≡ 2 mod 3). Theory: top-digit identity E_t Φ² = 2|A₊(ℓ₀)|² (l2_geometry §7.8, PROVED paper).

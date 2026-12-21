@@ -253,3 +253,15 @@ Shell 1 only (no folding):
 - Data (c = 1): γ ≈ 0.36 (½) and ≈ 0.37 (0.6), far below 1.
 - LE₂ is a normalized 4-copy quantity: δ_k·Φ_k(ℓ) is the layer-k twisted-collision increment at twist g².
 - Not new: the unnormalized variant Σ E|δ_{k+1} − M̄_kδ_k| < ∞ is e266's decoupling recursion, equivalent in strength to the per-shell Lemma D (annealed).
+
+### 7.8 Top-digit identity for the phase sums (PROVED, paper)
+- Fix g mod 3^k. Then κ_k, hence the layer spectrum p_u, is fixed, and so is ℓ₀ := ℓ mod 3^{k−1}.
+- g ↦ g + j3^k changes g² by the factor 1 + 2jg^{−1}3^k. Since log₄(1 + 3^k Z₃) = 3^{k−1}Z₃, ℓ runs bijectively over ℓ₀ + 3^{k−1}t, t ∈ Z/3.
+- e(u3^{k−1}t/3^k) = ω^{ut} depends only on u mod 3, and p_{−u} = p_u. Hence, for 3 ∤ c:
+  **Φ_k(cℓ) = A₊(cℓ₀)ω^{ct} + conj(A₊(cℓ₀))ω^{−ct}**, with A₊(m) := Σ_{u≡1 (3)} p_u e(um/3^k).
+  - E_t Φ_k(cℓ) = 0: this is §6.4's "only lags ≡ 0 mod 3 are predictable".
+  - **E_t Φ_k(cℓ)² = 2|A₊(cℓ₀)|²**, exactly.
+- Consequence: the whole martingale part of λ_k is a cube-root rotation of the half-spectrum sums A₊ evaluated at ℓ₀. ℓ₀ is measurable with respect to the same digits (g mod 3^k) as the spectrum, so the self-reference cannot be averaged away by the top digit.
+- LE₂ (§7.7) ⟺ geometric decay of E_g|A₊,k(ℓ₀(g))|² (up to the predictable lags 3 | c).
+- Data (shell 1): 2E|A₊|²/E π ≈ 0.30–0.42 (½) and 0.37–0.65 (0.6), against 1 for an independent phase.
+- Next (theory): find the mechanism making ℓ₀(g) avoid the half-spectrum peaks of κ_g; and an exact recursion for A₊ along the letter expansion (Y = g^{−a}(1+3Y′) relates κ_k to κ_{k−1} through the multiplier S_θ).
