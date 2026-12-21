@@ -26,8 +26,11 @@ try:
     while True: b.append(bytearray(64<<20))
 except MemoryError: print('MemoryError after', len(b)*64, 'MB (cap works)'); sys.exit(0)"
 fi
-NCPU=$(nproc); [[ "$CORES" -gt "$NCPU" ]] && CORES=$NCPU
-CPUS="$((NCPU-CORES))-$((NCPU-1))"
+# allowed CPU ids (the container mask need not be contiguous): take the last CORES of them
+ALLOWED=$(awk '/Cpus_allowed_list/{print $2}' /proc/self/status | tr ',' '\n' | \
+  awk -F- '{ if (NF==1) print $1; else for (i=$1;i<=$2;i++) print i }')
+NCPU=$(echo "$ALLOWED" | wc -l); [[ "$CORES" -gt "$NCPU" ]] && CORES=$NCPU
+CPUS=$(echo "$ALLOWED" | tail -n "$CORES" | paste -sd, -)
 PRE=()
 if [[ "$MEM" != 0 ]]; then
   BYTES=$(python3 -c "print(int(float('$MEM')*(1<<30)))")

@@ -2615,3 +2615,22 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - **Exact certificate (e290; elementary positivity bound Q_{n+L} ≥ F_L Q_n, classes exact in Q(α)):** Q_n(D2) → ∞ for θ ∈ (½, 0.51512). Control g = 2: F_L = A₂^L exactly. Pending adversarial review; not LEAN.
   - Top-digit dephasing identity VERIFIED to 3.3e−11 (e289); it is the operator form of the elementary bound 0.51365 (not new as a bound; Lean-able). The k-digit martingale variant is no easier than Theorem A (noted so it is not retried).
   - Next: fresh-agent review of the certificate; Lean target BetOverlap (positivity block bound + the D2 rewrite family) after prior-art grep.
+
+- 2026-12-21, **director's orders (18), the overlap locus** (paper/overlap_locus.md; e291–e295; BetOverlap).
+  - Item 1, **LEAN `BetOverlap.D2_exceptional`**: the root z ≡ 2 mod 3 of x³ + x² + 3 has QgInf(z mod 3^n) → ∞ for every θ ∈ (½, 0.501].
+    - Replay PASSED; prior-art grep none; audit e292; the fresh-agent statement attack found no defect.
+    - The range up to 0.51512 is computer-assisted only.
+  - Item 2, catalogue e291 (L ≤ 5, letters ≤ 6): 48005 roots, 843 with certified θ_c^(4) > ½, 5 ≥ 0.505, 1 ≥ 0.51 (E1, root of g² + g + 3, 0.51989).
+    - Every exact overlap root has θ_c > ½ (PROVED paper; reviewer confirms).
+    - **CORRECTION** before commit: the draft's "E1 only above 0.51" is an L_cert = 4 artefact. At L = 5, R1b certifies 0.5103.
+  - Item 3, e293, K = 12, θ = 0.51:
+    - the top-40 cumulative-S branches all sit on E1 or D2;
+    - the reviewer showed that cumulative S is fixed by levels ≤ 4 (corr 0.974), so the "dim ≈ 0.82" of §6.6 was a count decay, not a dimension (CORRECTION);
+    - the clean late-sum statistic (Σ_{7..11} log λ ≥ 0) selects 78 residues, all near overlap roots (E1 27, D2 28, R1b 9, D4 1, R5 1, the L = 5 root 911060057 12). VERIFIED, reproduced.
+    - K = 14 run pending.
+  - Item 4, e294: sep_L(2) = 1, 4, 7, 9 for L = 2…5. This is median-typical at L ≤ 4, and at L = 5 it equals the minimum over 300 random units (13 % tie). g = 2 sits at the well-separated extreme. sep_L = root_L (PROVED paper, Hensel, letters ≤ 6).
+  - Item 5: the half-spin condition z*₁/z*₂ = −g^{±1} has solution set exactly {2, B}, so it gives no third point.
+    - **CORRECTION** in the deep-dive note: g = 2 is −g^{−1}, not −g.
+    - The third-point test from the overlap condition is pre-registered (ef44279, plus an addendum before the run: R1b not a true prediction, k ≤ 11 already computed).
+  - Item 6: CONJ OL recorded, restated after review. Index by word total, not length, since roots of a fixed length accumulate. OL ⇒ dim B_θ = 0 ⇒ Lemma D.
+  - Next: e293 K = 14 class counts and late sums; e295 run; E1 Lean instance.

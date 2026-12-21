@@ -1,0 +1,64 @@
+[run_capped] mem=0G cores=8 (248,249,250,251,252,253,254,255) timeout=5400s nice=10 :: python e293_branches_vs_overlaps.py 0.51 12 40
+theta=0.51 K=12: 118098 shell-1 residues mod 3^12
+ j  #(S_j>=0)  fraction   count ratio
+ 2     59049  0.50000   
+ 3     39366  0.33333   0.667 (x3 per level -> 2.000)
+ 4     37179  0.31481   0.944 (x3 per level -> 2.833)
+ 5     30618  0.25926   0.824 (x3 per level -> 2.471)
+ 6     24543  0.20782   0.802 (x3 per level -> 2.405)
+ 7     19602  0.16598   0.799 (x3 per level -> 2.396)
+ 8     15336  0.12986   0.782 (x3 per level -> 2.347)
+ 9     12105  0.10250   0.789 (x3 per level -> 2.368)
+10      9018  0.07636   0.745 (x3 per level -> 2.235)
+11      6073  0.05142   0.673 (x3 per level -> 2.020)
+
+best 40 branches at depth 11: g mod 3^12, S_11, agreement with -1 and with root sets
+  401906  S=+0.8854  v(g+1)=1  theta_c>=0.51:12  theta_c>=0.505:12  theta_c>0.501:12  certified(>0.5):12
+  307949  S=+0.8487  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:12  theta_c>0.501:12  certified(>0.5):12
+  485096  S=+0.6985  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:11  theta_c>0.501:11  certified(>0.5):11
+  130802  S=+0.6874  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:11  theta_c>0.501:11  certified(>0.5):11
+   47612  S=+0.6865  v(g+1)=1  theta_c>=0.51:11  theta_c>=0.505:11  theta_c>0.501:11  certified(>0.5):11
+  224759  S=+0.6862  v(g+1)=1  theta_c>=0.51:11  theta_c>=0.505:11  theta_c>0.501:11  certified(>0.5):11
+   71753  S=+0.6070  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+  426047  S=+0.6006  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+  189851  S=+0.5859  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+  248900  S=+0.5838  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+   12704  S=+0.5835  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+  366998  S=+0.5760  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+  460955  S=+0.5585  v(g+1)=1  theta_c>=0.51:10  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+  342857  S=+0.5584  v(g+1)=1  theta_c>=0.51:10  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+  106661  S=+0.5583  v(g+1)=1  theta_c>=0.51:10  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+  283808  S=+0.5578  v(g+1)=1  theta_c>=0.51:10  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+  165710  S=+0.5573  v(g+1)=1  theta_c>=0.51:10  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+  520004  S=+0.5569  v(g+1)=1  theta_c>=0.51:10  theta_c>=0.505:10  theta_c>0.501:10  certified(>0.5):10
+  268583  S=+0.5140  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+   91436  S=+0.5105  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  327632  S=+0.5034  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  445730  S=+0.4993  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  504779  S=+0.4966  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  150485  S=+0.4931  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  111119  S=+0.4852  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  465413  S=+0.4811  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  386681  S=+0.4804  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+   32387  S=+0.4772  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  209534  S=+0.4769  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  170168  S=+0.4769  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  288266  S=+0.4759  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  524462  S=+0.4754  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  347315  S=+0.4745  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+   52070  S=+0.4721  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  406364  S=+0.4669  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  229217  S=+0.4658  v(g+1)=1  theta_c>=0.51:1  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  382223  S=+0.4386  v(g+1)=1  theta_c>=0.51:9  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  421589  S=+0.4381  v(g+1)=1  theta_c>=0.51:9  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  303491  S=+0.4379  v(g+1)=1  theta_c>=0.51:9  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+  500321  S=+0.4365  v(g+1)=1  theta_c>=0.51:9  theta_c>=0.505:9  theta_c>0.501:9  certified(>0.5):9
+
+mean agreement depth: best-40 vs 300 random shell-1 residues
+  theta_c>=0.51    (    1 roots): best 3.92   random 1.74
+  theta_c>=0.505   (    5 roots): best 9.65   random 3.05
+  theta_c>0.501    (   23 roots): best 9.65   random 4.20
+  certified(>0.5)  (  843 roots): best 9.65   random 7.17
+  all              (48005 roots): best 10.20   random 10.63
+  barrier -1: best 1.00   random 1.00
+[run_capped] exit=0 wall=43s

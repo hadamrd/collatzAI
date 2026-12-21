@@ -333,3 +333,8 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - Elementary positivity bound Q_{n+L} ≥ 3^L Σ_class weight² · Q_n; exact classes in Q(α) certify Q_n(D2) → ∞ for θ ∈ (½, 0.51512).
 - Complements the barrier g = −1: the exceptional set meets shell 1 through exact coincidences. g = 2 is protected by `offset_inj` (LEAN).
 - Lean target: BetOverlap (block bound + explicit family; L = 3 pair family already gives growth at θ = ½ and slightly above).
+
+## I32 (2026-12-21). The overlap locus as the exceptional set (overlap_locus.md; orders 18)
+- CONJ OL: B_θ consists of the barrier tower and of points super-exponentially approximated (in word total) by exact overlap roots. It implies dim B_θ = 0 and Lemma D.
+- Evidence (K = 12, θ = 0.51): every residue still growing at depth 7–11 sits near an overlap root, ranked by certified θ_c. The strongest root is E1 (g² + g + 3), at θ_c^(7) ≥ 0.534.
+- Tools: catalogue e291; exact F_L certificates; sep_L = root_L (Hensel).

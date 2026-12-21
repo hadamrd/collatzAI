@@ -227,3 +227,15 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
     - (a) twist reduction: T^{(n+1)}_c(y) mod 3^n = T^{(n)}_c(y mod 3^n);
     - (b) marginal: lawInf_n(z) = Σ_{y<3^{n+1}, y≡z mod 3^n} lawInf_{n+1}(y) (cf. BetAE.marg);
     - (c) split f_{n+1} = ⅓π*f_n + h with h ⊥ lifts. Both pieces are U-invariant, so δ_{n+1} = 3^{n+1}‖h‖² and δ_{n+2} = 3^{n+2}(1+θ²)‖O_∞(h)‖².
+- 2026-12-21 (director's orders 18, item 1). **BetOverlap: LEAN.**
+  - Main theorem `D2_exceptional`: ∃ z ∈ ℤ₃ with z³ + z² + 3 = 0, ‖z − 2‖ < 1, and QgInf(z.appr n) → ∞ for every θ ∈ (½, 0.501]. It is the first proved point of B = {Q unbounded} above ½ off the barrier tower.
+  - Chain: `serg_pair` (exact length-3 rewrite) → `blk_pair` / `sq_sum_ge` → `Qgm_overlap` (Q_{n+3} ≥ KD2·Q_n) → `QgInf_overlap` → `KD2_gt_one` → `exists_D2` (Hensel) → `appr_*`.
+  - Replay PASSED: compile; standard axioms for D2_exceptional, QgInf_overlap, Qgm_overlap, serg_pair, KD2_gt_one, exists_D2; no sorry; leanchecker.
+  - Prior-art grep: none. EJ collision files are g = 2 upper bounds; Pratiher has no algebraic g.
+  - Audit (e292):
+    - the rewrite holds at D2, 0/1400 failures; wrong variants (unequal totals, g = 2) fail 1400/1400;
+    - the exact-fraction block bound holds;
+    - the KD2 values are recorded, and Lean accepts the wrong variant `KD2 (6/10) < 1`.
+  - Fresh-agent statement attack: faithful, no defect. Details in overlap_locus.md §1.
+  - Scope: LEAN covers θ ≤ 0.501 only. (½, 0.51512) is computer-assisted (e290 plus an independent Sturm count), not LEAN.
+  - **Next lemma:** the E1 instance (g² + g + 3 = 0, pair (1,2,c+1) ~ (3,1,c)) through the same `QgInf_overlap` template with the prefixes changed. The certified range would be up to θ ≈ 0.52 with an L = 4 constant, so a larger Lean range.

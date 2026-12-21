@@ -1,0 +1,225 @@
+# The overlap locus (director's orders 18, 2026-12-21)
+
+Setting and notation as in `l2_geometry.md`.
+- Q_n(g) = 3^n Σ_x P(Y_g ≡ x mod 3^n)².
+- Geometric letters P(a) = (1−θ)θ^{a−1}.
+- A₂ = 3(1−θ)/(1+θ).
+
+An **overlap pair** is two distinct letter words u ≠ v with equal length L and equal total A = Σu = Σv. Their centres must agree at g:
+
+  c_u(g) = Σ_{i<L} 3^i g^{−(u₁+…+u_{i+1})} = c_v(g).
+
+Then u and v are the same affine map y ↦ c + 3^L g^{−A} y, at every position of every word. The rewriting is exact: this is the 3-adic Garsia/Pisot phenomenon.
+
+An **overlap point** (overlap root) is a g ≡ 2 mod 3 with at least one overlap pair. Equal multipliers are required: a coincidence of centres alone, with different A, does not merge the maps (reviewer finding, deep dive Part 2).
+
+**Positivity bound** (PROVED paper; Lean form below): Q_{n+L} ≥ F_L·Q_n, with
+
+  F_L = 3^L Σ_{classes of (A, c)} (class weight)².
+
+## 1. D2 in Lean (item 1): LEAN
+
+`BetOverlap.D2_exceptional` (experiments/lean/BetOverlap.lean):
+
+```
+∃ z : ℤ_[3], z^3 + z^2 + 3 = 0 ∧ ‖z − 2‖ < 1 ∧
+  ∀ θ : ℝ, 1/2 < θ → θ ≤ 501/1000 → Tendsto (fun n => QgInf (z.appr n) (Pgeo θ) n) atTop atTop
+```
+
+- **What it says.** For the 3-adic root D2 of x³ + x² + 3 with D2 ≡ 2 mod 3 (2433713 mod 3^19, shell 1), the L² mass at level n of Y_{D2} goes to infinity for every θ in (½, 0.501].
+  - QgInf is the infinite-letter Q_n, already linked to Q_n of Y_g by `BetKinf` and `BetAE`.
+  - D2 is the first proved member of B = {g : Q_n(g) unbounded} above ½ other than the barrier tower around −1.
+- **Proof chain.**
+  - `serg_pair`: the length-3 rewrite (1,3,c+1) ~ (3,2,c) holds whenever the prefix relation holds.
+  - `blk_pair` / `sq_sum_ge`: keep the diagonal plus disjoint pairs.
+  - `Qgm_overlap`: 27·((Σ_{a<L}P²)³ + 2Σ_{c∈C} P₁P₃P_{c+1}·P₃P₂P_c)·Q_n ≤ Q_{n+3}.
+  - `QgInf_overlap`: the letter limit.
+  - `KD2_gt_one`: the constant exceeds 1 on (½, 0.501].
+  - `exists_D2`: Hensel at 2, with F′(2) = 16 a unit.
+  - `appr_*`: the relation holds at z.appr N mod 3^N, for every N.
+- **Standard of truth.**
+  - Replay PASSED: compile; axioms propext, Classical.choice, Quot.sound only; no sorry; leanchecker.
+  - Prior-art grep: none. El Jaouhari's collision files are upper bounds at g = 2; Pratiher has no algebraic g.
+- **Audit (e292).**
+  - The rewrite was checked at D2 with 0/1400 failures. Wrong variants W1 (unequal totals) and W2 (g = 2) differ in 1400/1400.
+  - The exact-fraction block bound was checked at θ = ½ and 0.501, n ≤ 2.
+  - KD2(0.5) = 1.01712, KD2(0.501) = 1.00916, KD2(0.51) = 0.940. As a wrong variant, Lean accepts `KD2 (6/10) < 1`.
+- **Fresh-agent statement attack: faithful, no defect.**
+  - QgInf is the true Q_n of Y_z (not a junk tsum).
+  - z is unique: the other two roots have valuation ½, so they are not in Z₃.
+  - The template cannot give a false claim at g = 2: there the relation fails at every level N ≥ 2, since h + 3h⁴ − h³ − 3h⁵ = 15/32 at h = ½.
+  - At any fixed integer g the relation holds at only finitely many levels.
+  - Its independent numerics at θ = 0.501 give Q_7(D2) = 5.50 against Q_7(2) = 4.43.
+- **Scope.** LEAN covers θ ∈ (½, 0.501]. The range (½, 0.51512) is a computer-assisted certificate, not LEAN: e290 exact classes in Q(α) at L = 7, with an independent reviewer's Sturm count θ_c^(7) = 0.5151216632. Numerically the true θ_c(D2) ≈ 0.53–0.54.
+- **Novelty is narrow.** g = −1 already has Q_n → ∞ for every θ. D2 adds a shell-1 point, and it is an exact coincidence, not a resonance.
+
+## 2. Catalogue (item 2): e291
+
+- **Scope.**
+  - All primitive pairs (u₁ ≠ v₁, u_L ≠ v_L, equal length and total) with L ≤ 5 and letters ≤ 6.
+  - Roots of c_u − c_v in the class g ≡ 2 mod 3, lifted mod 3^60.
+  - Barrier roots (v₃(g+1) ≥ 8) are dropped.
+- **Counts.** 31 distinct roots for L ≤ 3, 1309 for L ≤ 4, 48005 for L ≤ 5. No degenerate (multiple) roots.
+- **Certified θ_c^(4).** This is the largest θ with F_4(θ) ≥ 1. It is computed with exact keys mod 3^60 (all coincidences of length-4 blocks, not only the generating pair).
+
+| θ_c^(4) ≥ | root (mod 3^19) | shell | defining pair | polynomial |
+|---|---|---|---|---|
+| **0.51989** | **E1** 424491824 | 1 | (1,2,2)~(3,1,1) | g² + g + 3 (E1 = (−1+√−11)/2, conjugate 3/E1) |
+| 0.50656 | 1009181960 | 2 | (1,1,2,2)~(3,1,1,1) | |
+| 0.50656 | R1b 495407720 | 1 | (1,2,1,2)~(3,1,1,1) | |
+| 0.50634 | **D2** 2433713 | 1 | (1,3,2)~(3,2,1) | x³ + x² + 3 (θ_c^(7) ≥ 0.51512) |
+| 0.50506 | D4 243646589 | 1 | (1,4,1)~(3,1,2) | |
+| 0.50451 | R5 112142561 | 1 | (1,1,4)~(3,2,1) | |
+
+- **Distribution** (all 48005 roots; CORRECTED after review, the first draft printed the counts above 0.500005 and 0.5002 under the labels 0.5 and 0.5001):
+
+  | θ_c^(4) above | 0.5 | 0.5001 | 0.501 | 0.505 | 0.51 | 0.52 |
+  |---|---|---|---|---|---|---|
+  | roots | 843 | 171 | 23 | 5 | 1 (E1) | 0 |
+
+- **Certified θ_c^(L) grows with the window L** (fresh-agent reviewer, independent F_L code, keys at 3^60 and 3^120; VERIFIED):
+
+  | L | E1 | D2 | R1b | shell-2 root 1009181960 |
+  |---|---|---|---|---|
+  | 4 | 0.51989 | 0.50634 | 0.50655 | 0.50655 |
+  | 5 | 0.52606 | 0.50957 | **0.5103** | **0.51055** |
+  | 6 | 0.53078 | 0.51251 | 0.5133 | 0.51314 |
+  | 7 | 0.53442 | 0.51512 | 0.51576 | 0.51537 |
+
+  - The L = 5 root 911060057, pair (1,2,1,1,2)~(3,1,1,1,1), has θ_c^(4) = ½ but θ_c^(7) ≥ 0.50805.
+- **Truncation.** 478 roots of L = 4 pairs show θ_c^(4) = ½, although the argument above proves θ_c > ½ for them. This is letter truncation: the diagonal deficit at Amax = 24 is about 2e−10, larger than the gains of their heavy words (about 1e−12). So "θ_c^(4) = ½" in the file means "below resolution".
+
+- **Caveat.** Roots that come only from L = 5 pairs get θ_c^(4) = ½ by construction, since a length-4 window cannot see them. Their true θ_c is > ½ (next point).
+- **Which roots have θ_c > ½? All of them (PROVED, paper).**
+  - At θ = ½, the diagonal alone gives F_L = 3^L·(Σ_a 4^{−a})^L = 1.
+  - A single merged pair adds 2·3^L·p_u·p_v > 0.
+  - So F_L(½) > 1, and by continuity Q_n → ∞ on (½, ½ + ε_r).
+  - **Every exact overlap point is exceptional just above ½**, with ε_r tiny for long or heavy words.
+- **INFERENCE.** The strongest roots are short words with small letters, and E1, a quadratic point, dominates at every L. **CORRECTION** (reviewer): the first draft said "E1 is the only certified root above 0.51". That is an artefact of L_cert = 4. At L = 5, R1b and the shell-2 root 1009181960 certify above 0.51 too, and at L = 7 R1b certifies above D2.
+- **sep_L = root_L is a theorem** (PROVED paper, by the reviewer; letters ≤ 6). Mod 3, c_u − c_v ≡ ±x^{e}(x^m − 1) with m = |u₁ − v₁| ∈ {1, …, 5}.
+  - The roots of x^m − 1 mod 3 in the class x ≡ 2 are x = −1, and only when m is even.
+  - Since 3 ∤ m that root is simple, so Hensel gives one root ρ with v₃(c_u(g) − c_v(g)) = v₃(g − ρ) for g ≡ 2 mod 3.
+  - This also explains why the catalogue has no degenerate roots. It fails once letters ≥ 7 allow 3 | m.
+
+## 3. Bad branches point at overlap roots (item 3): e293
+
+Exhaustive over shell-1 g mod 3^K, θ = 0.51. A branch is bad at depth j if S_j(g) = Σ_{k=2}^{j} log λ_k(g) ≥ 0.
+
+**K = 12** (118098 residues):
+- Bad-branch counts for j = 3…11: 39366, 37179, 30618, 24543, 19602, 15336, 12105, 9018, 6073.
+- The per-level count ratio falls: 0.80, 0.78, 0.79, 0.745, 0.673.
+- As a 3-adic growth rate (×3 per level) that is 2.40 at j = 6–9, then 2.24 and 2.02.
+
+**The 40 best branches at depth 11 all sit in 3-adic balls around exactly two points.**
+- They are E1 (agreement 9–12 digits) and D2 (9–12 digits).
+- Top two: g = 401906 ≡ E1 mod 3^12 (S = 0.885) and g = 307949 ≡ D2 mod 3^12 (S = 0.849).
+- Mean agreement with the five θ_c ≥ 0.505 roots: 9.65 for the best 40, against 3.05 for 300 random shell-1 residues.
+- With the whole 48005-root catalogue: 10.2 against 10.6. A dense set carries no signal; this is the control.
+- Agreement with the barrier −1 is 1 against 1.
+
+**The whole bad set concentrates around E1 and D2, more so with depth.** The table gives the fraction of bad branches agreeing with E1 or D2 to ≥ d digits:
+
+| | d = 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| j = 7 (19602 bad) | 0.756 | 0.351 | 0.223 | 0.074 | 0.025 | 0.008 |
+| j = 9 (12105) | 0.871 | 0.393 | 0.321 | 0.120 | 0.040 | 0.013 |
+| j = 11 (6073) | 0.960 | 0.547 | 0.434 | 0.240 | 0.080 | 0.027 |
+| all residues | 0.333 | 0.111 | 0.037 | 0.012 | 0.004 | 0.001 |
+
+- At j = 11 the concentration is 20× the baseline at d = 6. Label: VERIFIED for these numbers, INFERENCE for the reading.
+- K = 14: see §3b (pending at time of writing).
+
+**Saturation.** At j = 11 the whole 3^6 ball around E1 is bad (729/729 residues mod 3^12), and so is D2's. Together they hold 24 % of the bad set.
+- Control: random points sharing E1's or D2's residue mod 3^3 or 3^4 do not show this. Their mean fraction at d = 6 is 0.007–0.022, against 0.120. Inside E1's 3^4 ball, every bad branch lies in E1's own 3^5 ball.
+
+**But the bad set is not two balls.** The table counts distinct classes mod 3^d that contain a bad branch:
+
+| d | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|
+| all shell-1 classes | 18 | 54 | 162 | 486 | 1458 | 4374 | 13122 |
+| bad at j = 5 | 7 | 18 | 42 | 126 | 378 | 1134 | 3402 |
+| bad at j = 7 | 9 | 18 | 36 | 89 | 242 | 726 | 2178 |
+| bad at j = 9 | 8 | 16 | 30 | 67 | 169 | 468 | 1345 |
+| bad at j = 11 | 8 | 13 | 26 | 49 | 109 | 269 | 733 |
+
+- At coarse scales the count grows about ×2 per digit (local dimension ≈ log₃2 = 0.63). It reaches ×3 only near the resolution limit d ≈ j + 1.
+- At fixed scale the counts are still falling with depth: at d = 7, 126 → 89 → 67 → 49, about ×0.73 per two levels.
+- A finite limit set would make the count at fixed d stabilise at ≤ #points. A limit set of dimension D would make it stabilise near 3^{Dd}.
+
+**Reading (INFERENCE, corrected the same day before commit).**
+- The bad-count ratio alone cannot separate the two pictures. N balls of radius 3^{−κj} and a tree of dimension D both give a constant ratio, 3^{−κ} or 3^{D−1}. So the §6.6 "dimension ≈ 0.82" was never a dimension measurement. It is the decay rate of the bad count.
+- The class count is the discriminator. At K = 12 it has not stabilised, so the dimension of the limit set is undetermined.
+- What is established is only this: the strongest overlap roots E1 and D2 carry the most persistent bad branches, with saturated balls, and they are the two deepest attractors of the tree.
+
+**Reviewer's correction (fresh agent, same day): the cumulative-S picture is largely an artefact. VERIFIED reproduction.**
+- S_j is fixed by the early levels: corr(S_11, S_4) = 0.974, while corr(S_11 − S_6, S_6) = −0.01.
+- The mean of log λ_k is −0.027 for every k ≥ 4. It takes the same value inside the E1 and D2 balls once k is at least the agreement depth d.
+- A point agreeing d digits with E1 has log λ_k ≈ +0.1 for k ≤ d − 2, a dip at k = d − 1, and then −0.027.
+- So the saturated balls and the "concentration growing with depth" are continuity around two supercritical points plus a uniform drift. The ×0.8 decay of the bad count is the upper tail of S_6 crossing a moving threshold: neither a dimension nor a branching rate. "Deepest attractors" only restates that E1 and D2 have the largest exact λ.
+- **Exact late λ at θ = 0.51** (log λ_k, k ≈ 9–11): E1 +0.10, D2 +0.075, R1b +0.053, D4 +0.008, R5 +0.003, B −0.022, g = 2 −0.026.
+- **Cleaner statistic: the late sum Σ_{k=7}^{11} log λ_k ≥ 0.** It selects only 78 residues mod 3^12.
+  - Reproduced independently: 78 residues; 27 near E1, 28 near D2, 9 near R1b, 1 near D4, 1 near R5 and 12 near 911060057. 73 of the 78 lie within 8+ digits of their root.
+  - 65 of them lie within 8+ digits of E1, D2 or R1b.
+  - A few lie near D4, R5 and a weaker L = 4 root.
+  - An 8-member cluster mod 3^6 sits on 911060057, an L = 5 root invisible to the L = 4 window (log λ ≈ +0.027).
+- **Corrected answer to item 3 (VERIFIED at K = 12, INFERENCE beyond).** With the late-sum statistic, the residues still growing at depth 7–11 are, almost without exception, close neighbours of overlap roots, ranked by certified θ_c. The cumulative-S "bad tree" of l2_geometry §6.6 was dominated by early-level noise.
+
+## 4. Separation exponent of g = 2 (item 4): e294
+
+- **Definitions.**
+  - sep_L(g) = max over primitive pairs of length L of v₃(c_u(g) − c_v(g)).
+  - root_L(g) = max agreement of g with the catalogue roots of length ≤ L.
+- **The two agree.** By Hensel, near-agreement of two centres means nearness to their root (one exception: rand5 at L = 4, where the nearer root comes from L = 3).
+
+| L | #pairs | g = 2 | D2 | D2+3⁴ | D2+3⁸ | D2+3¹² | 8 random units |
+|---|---|---|---|---|---|---|---|
+| 2 | 55 | 1 | 1 | 1 | 1 | 1 | 1 (all) |
+| 3 | 1398 | 4 | 40 (exact) | 4 | 8 | 12 | 4, 4, 5, 4, 5, 11, 4, 4 |
+| 4 | 44613 | 7 | 40 | 7 | 8 | 12 | 9, 10, 9, 8, 6, 7, 7, 9 |
+| 5 | 1459980 | 9 | 40 | 11 | 9 | 12 | 9, 12, 10, 11, 13, 12, 9, 12 |
+
+- **g = 2 is at the well-separated extreme** (VERIFIED, L ≤ 5).
+  - It is median-typical at L = 3, 4.
+  - At L = 5, among 300 random units (reviewer rerun), root_5(2) = 9 equals the observed minimum: no unit is strictly below and 13 % tie.
+  - **CORRECTION:** the draft said "at or below every random unit for L = 4"; rand4 has 6 < 7.
+  - The counting heuristic uses the number of distinct roots, not pairs, because many pairs share a root or have none in the class. The max agreement of a random unit with N roots is about log₃ N + O(1), which gives ≈ 3.1, 6.5, 9.8 for L ≤ 3, 4, 5. The random units sit at or above this, and 2 sits at it.
+- **D2's neighbours** D2 + 3^k inherit an agreement of exactly k with D2, so near the overlap root sep_L = k for every L ≥ 3. They are "close but not on" the locus.
+- **What this does and does not show.** It is a separation statement up to L = 5 only. A Hochman-type exponential separation for g = 2 (sep_L ≤ cL for all L) is open. `offset_inj` (LEAN) gives only that the centres are distinct, with no rate.
+
+## 5. B and the half-spin condition (item 5)
+
+- **Letter fixed points.** z*_a = g^a/(g^a − 3), in z = 1 + 3Y coordinates.
+- **Half-spin alignment** is the checkable condition z*₁/z*₂ = −g^{±1}. With z*₁/z*₂ = (g² − 3)/(g(g − 3)):
+  - z*₁/z*₂ = −g^{−1} ⟺ g² + g − 6 = (g − 2)(g + 3) = 0;
+  - z*₁/z*₂ = −g ⟺ g³ − 2g² − 3 = 0.
+- **The solution set in the class g ≡ 2 mod 3 is exactly {2, B}.**
+  - g = −3 is not a unit.
+  - B is the unique root of g³ − 2g² − 3 in 2 + 3Z₃ (71316464 mod 3^19, shell 1); exact check (B³ − 2B² − 3) ≡ 0 mod 3^19.
+  - So the condition **cannot predict a third point.** It is a two-point coincidence, and the pre-registered generalisation H*1 already failed (f432a62, e288).
+- **CORRECTION** (deep_dive_2026-12-21.md §6): g = 2 has z*₁/z*₂ = −1/2 = −g^{−1}, not −g. B is the −g branch.
+- **B is not an overlap point.** Its max agreement with catalogue roots is 4, 7, 10 for L ≤ 3, 4, 5: random-typical (§4).
+- **Third-point test from the overlap condition**, pre-registered in ef44279 (`experiments/data/e295_preregistration.txt`) before any computation:
+  - prediction: R1b, D4, R5 (certified θ_c^(4) < 0.51) are supercritical at θ = 0.51, and B is not;
+  - **Pre-registration problem** (reviewer, recorded before the e295 run):
+    - R1b is not a genuine prediction: F_5 already certifies θ_c(R1b) ≥ 0.5103 > 0.51.
+    - Exact λ_k for R1b, D4, R5 and B up to k = 11 were already in the e293 S array, saved at 13:38, before the pre-registration at 13:42, although they had not been looked at.
+    - So only k = 14–17 is new information, and the honest targets of P1 are D4 and R5 (log λ ≈ +0.008, +0.003 at k ≈ 10: marginal).
+    - The criteria stay as committed; the result will be read with this caveat.
+  - result: §5b.
+
+## 6. CONJ (item 6): the overlap-locus conjecture
+
+**Overlap roots of a fixed length accumulate** (reviewer). The length-3 family (1, 3+s, b)~(3, s, b+1) (s = 1 gives D4) has, for s = 2·3^k, roots converging to the root ρ of g² + g − 3 (1119426026 mod 3^19), with v₃(r_s − ρ) = 4, 5, 6, 7 for k = 2…5. So indexing by word length alone is wrong: there are infinitely many roots per length. **CORRECTION** of the first draft, which indexed by length and claimed an equivalence.
+
+**CONJ OL (restated).** Index overlap pairs by total A (the multiplier exponent), and let r range over overlap roots. For θ ∈ (½, 1),
+
+  B_θ = {g ∈ 2 + 3Z₃ : sup_n Q_n(g) = ∞} ⊆ {−1-tower} ∪ {g : v₃(g − r_A) ≥ ω(A) for infinitely many A, along roots r_A of pairs of total A},
+
+for some ω with ω(A)/A → ∞. That is: g is exceptional only if it is super-exponentially well approximated by overlap roots, measured against the total of the coinciding words, or lies on the barrier tower. Exact overlap points belong to the right side trivially (v₃ = ∞).
+
+- **Status.** CONJ. It is a loose 3-adic analogue of the exact-overlaps conjecture for Bernoulli convolutions. Hochman's conjecture is about dimension; OL is an L²-endpoint statement.
+- **Consequence.** The number of pairs of total A is at most exponential in A. With ω superlinear, the right side has Hausdorff dimension 0 (standard covering), so OL ⇒ dim B_θ = 0 ⇒ Lemma D. Since it is strictly stronger than Lemma D, it is not a route to Lemma D by itself.
+- **Unproved presuppositions.** Monotonicity of B_θ in θ, needed for θ_c(g) to be well defined as a threshold. The earlier "closure" form (closure of {r : θ_c(r) ≥ θ}) is meaningful only if that set has small closure, which is unknown, so it is dropped.
+- **Exact overlaps.** They are countable. D2 (LEAN) and E1 (certified) are genuinely in B_θ for θ near ½. The barrier −1 is the degenerate point: every pair with equal total has equal centre mod 3^{v₃(g+1)}.
+- **Consistency.** OL is consistent with the −1 barrier, with Theorem A (B_θ null where ρ(θ) < 1), and with the K = 12 data. At K = 12 it cannot be contradicted: a random residue already agrees 10.5 digits on average with some L ≤ 5 root.
+- **Tension with l2_geometry §6.6 ("dim ≈ 0.82"): resolved as a mis-reading** (§3). The 0.82 was a decay rate of cumulative-S counts dominated by early levels, not a dimension.

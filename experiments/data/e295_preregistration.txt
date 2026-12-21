@@ -26,3 +26,8 @@ Predictions (pass/fail criteria fixed now):
   P4 (ranking): among {E1, D2, R1b, D4, R5, W}, Spearman correlation between certified theta_c and e_17 >= 0.6.
   Random controls must be subcritical (gm < 1) with |z_17| < 4, else the test is void.
 Overall: the overlap-locus picture PASSES item 5 if P1 and P2 pass; P3/P4 are secondary.
+
+ADDENDUM (2026-12-21, appended after a fresh-agent review and BEFORE the e295 run; criteria above unchanged):
+- R1b is not a genuine prediction: F_5 already certifies theta_c(R1b) >= 0.5103 > 0.51 (reviewer's independent F_L).
+- Exact lambda_k for R1b, D4, R5, B up to k = 11 were already in data/e293_S_t0.51_K12.npy (saved 13:38, before this file
+  at 13:42), although not inspected. Only k = 14..17 is new information. Honest prediction targets for P1: D4 and R5.
