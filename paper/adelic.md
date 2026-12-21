@@ -208,7 +208,7 @@ Step-by-step verdict (statements read from v7 §7.1–7.2; §7.3–7.4 not read)
 | 3 | Lemma 7.2: \|f(x,3)\| = \|1 + χ(2x)\|/2 = cos πθ | same with Θ | **survives exactly** |
 | 4 | (7.12)–(7.15): θ(j+1,l) ≡ 9θ, θ(j,l−1) ≡ 2θ mod Z | the real part multiplies exactly, and the 3-adic fractional part commutes with integer multiplication mod Z | **survives exactly** (only ×9 and ×2 are used, never division) |
 | 5 | (7.16): 3 ∤ ξ ⇒ the row-n phase ∈ {1/3, 2/3} ⇒ black points have j ≤ n/2 − c·log(1/ε); this confines the triangles | Θ has no denominator. At the top 3-adic row the real part can cancel 1/3 for l ≲ log₂(\|s\|3^k). Rows j > k/2 are purely real with no top. The "sky" region l ≥ log₂\|s\| + j·log₂9 + log₂(1/ε) is one infinite black region | **breaks (with loss)**. The confinement is lost; the walk (slope 2E a > log₂ 9 ⇔ the real tail converges) enters the sky after ≈ log₂\|s\|/(2E a − log₂ 9) pairs, and white points must come from the strip before that. Separation (Claim (\*)) uses only the identities of #4, so INFERENCE: it survives (cases 2–3 unread) |
-| 6 | Prop. 7.3: the renewal walk meets ≫ log n white points, giving n^{−A} | **structural break at global rationals.** For (s,x) = (r,r) with r = 2^m u/3^k ∈ Z[1/3], the product formula gives Θ(j,l) ≡ ±{r 3^{2j−2}2^{−l+1}}_2. This is *exactly 0* for all l ≤ m + 1 − v, i.e. the whole half-plane below height ≈ m is black. With m ≈ k·E a the walk stays black through the entire 3-adic strip | **breaks**. The only cancellation left is the local-CLT window of A_k plus the last letters. Measured \|μ̂(r_k, r_k)\| ≈ 0.025/√k for k ≤ 16 (e315). CORRECTION: see the e316 rows below. At θ = ½ the decay is faster (≈ k^{−1.3…−1.5}) |
+| 6 | Prop. 7.3: the renewal walk meets ≫ log n white points, giving n^{−A} | **structural break at global rationals.** For (s,x) = (r,r) with r = 2^m u/3^k ∈ Z[1/3], the product formula gives Θ(j,l) ≡ ±{r 3^{2j−2}2^{−l+1}}_2. This is *exactly 0* for all l ≤ m + 1 + v₂(u) (CORRECTION, review: earlier 'm+1−v' had an undefined v and the wrong sign), i.e. the whole half-plane below height ≈ m is black. With m ≈ k·E a the walk stays black through the entire 3-adic strip | **breaks**. The only cancellation left is the local-CLT window of A_k plus the last letters. Measured \|μ̂(r_k, r_k)\| ≈ 0.025/√k for k ≤ 16 (e315). CORRECTION: see the e316 rows below. At θ = ½ the decay is faster (≈ k^{−1.3…−1.5}) |
 
 **Obstruction (recorded per the kill rule).**
 - The joint Fourier route at Tao strength (k^{−A} for every A) fails on the resonant set R_k = {(r, r): r = 2^m u/3^k, m ≈ k·E a}.
@@ -259,3 +259,27 @@ Setup:
 - Near-coincident points therefore have vanishing measure at bounded |j|, and **the covering cannot reach a.e. point**.
 - Any covering argument needs |j| → ∞. Then the overlap fraction is ≤ 3^{−|j|}, so it needs a *rate* in the density theorem at typical points (density > 1 − 3^{−|j|}/2 at the matching scale). Nothing gives that a priori: a tile with a fat boundary is not excluded.
 - **Status.** KT1 is banked (paper). KT2 kills the bounded-|j| covering. The unbounded-|j| version is equivalent to a quantitative boundary-regularity statement for K. It is not pursued (time box).
+
+**CORRECTION / review of §12 (fresh-agent referee, 2026-12-21; its scripts are imported as e320).**
+- **A (product-formula reduction): CORRECT.** Exact Fraction check on 2000 (r, q). An end-to-end MC with no product formula matches the e316 pipeline within 1 s.e. for k = 3…6.
+- **C (DP G): CORRECT.** Brute force over all compositions matches to 4e−15 (468 cases, k ≤ 6, including t+1 = k and k = 1).
+- **B: the formula is right, the reason was wrong.**
+  - Haar uniformity of Z gives the formula C* = Σ_{d≥0}φ_R(2^d) − φ_R(½). It does *not* make C* vanish.
+  - **C* = 0 is VERIFIED to 3e−15** (exact φ recursion, e320), by a *real-place* telescoping at θ = ½:
+    - φ_R(2^d) = E φ_R(3^{Bin(d,½)});
+    - φ_R(3^s) = ½φ_R(3^s/2) − ½φ_R(3^{s+1}/2);
+    - hence **C* = −lim_s φ_R(3^s/2)**.
+  - The same holds for C*(u), every odd u.
+  - So C* = 0 ⟸ φ_R(3^s/2) → 0. That would follow from Riemann–Lebesgue if the real marginal of Y is a.c., which is not proved here. Numerically |φ_R(3^s/2)| ≈ 3^{−s}.
+- **Resonant decay, exact (e320, θ = ½): |μ̂(r_k, r_k)| ≈ 0.72·k^{−3/2}** (VERIFIED, not proved).
+  - k^{1.5}|μ̂| = 0.584, 0.643, 0.679, 0.699, 0.710, 0.716 for k = 64…2048 (local exponents 1.26 → 1.49).
+  - CORRECTION: "k^{−1.3…1.5}" was pre-asymptotic, and the e316 k = 256 value was *not* at the noise floor (exact 0.00265).
+  - With this, "Tao strength k^{−A} for every A fails on R_k at θ = ½" holds **at the level of numerics** (exponent 3/2).
+- **θ ≠ ½ (CORRECTION).** √k|μ̂| → 0.0084 at θ = 0.6. At θ = 0.45 it is still rising at k = 1024 (0.0148, local exponent 0.41), so "no decay for k ≤ 256" was a transient.
+- **Readings downgraded to INFERENCE.**
+  - "Critical-point detector" is close to circular: the cancellation uses Haar uniformity (iff P(a) = 2^{−a}) plus the telescoping. Neither uses a.c. of the joint law, so this is **no evidence for the tile CONJ**.
+  - "k^{−1/2} fits the proved singularity" is a non sequitur: decay along a sparse ray is compatible with both singular and a.c. laws. Withdrawn.
+  - "Resonant L² mass summable" is INFERENCE:
+    - only u = 1 was counted. The referee finds the k^{−3/2} constant decaying in u: 0.68, 0.14, 0.044, 0.009, 0.001 at k = 256 for u = 1, 5, 101, 1025, 2²⁰+1, i.e. about u^{−0.6…0.7}, while there are about (9/4)^k values of u;
+    - and turning points into L² mass needs an s-thickening with E Y_R = ∞.
+- **Obstruction paragraph, restated.** On R_k at θ = ½ the joint transform decays like k^{−3/2} (VERIFIED to k = 2048). A Tao-type k^{−A}-for-all-A joint bound is therefore false on R_k (numerics). The named missing estimate for JT step 3 stays the *off-resonance* bound.

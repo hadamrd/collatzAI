@@ -1,0 +1,11 @@
+[run_capped] mem=4G rss<=6G cores=4 (252,253,254,255) timeout=3000s nice=10 :: python e320_phi_exact.py 0.5 64,128,256,512
+theta=0.5  'C*' formula value = -3.299e-15+3.053e-16j (|.|=3.31e-15)
+  64   128 |mu|=1.1407e-03 sqrt(k)|mu|=0.00913 k^1.5|mu|=0.5841 arg/pi=+0.535 (0s)
+  64   132 |mu|=1.2031e-03 sqrt(k)|mu|=0.00963 k^1.5|mu|=0.6160 arg/pi=+0.508 (0s)
+ 128   256 |mu|=4.4374e-04 sqrt(k)|mu|=0.00502 k^1.5|mu|=0.6426 arg/pi=+0.556  local exponent 1.362 (0s)
+ 128   260 |mu|=5.4417e-04 sqrt(k)|mu|=0.00616 k^1.5|mu|=0.7880 arg/pi=+0.531 (0s)
+ 256   512 |mu|=1.6565e-04 sqrt(k)|mu|=0.00265 k^1.5|mu|=0.6785 arg/pi=+0.568  local exponent 1.422 (1s)
+ 256   516 |mu|=2.1958e-04 sqrt(k)|mu|=0.00351 k^1.5|mu|=0.8994 arg/pi=+0.546 (1s)
+ 512  1024 |mu|=6.0349e-05 sqrt(k)|mu|=0.00137 k^1.5|mu|=0.6992 arg/pi=+0.575  local exponent 1.457 (3s)
+ 512  1028 |mu|=8.3254e-05 sqrt(k)|mu|=0.00188 k^1.5|mu|=0.9645 arg/pi=+0.554 (2s)
+[run_capped] exit=0 wall=10s

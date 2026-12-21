@@ -2758,3 +2758,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The quantile form LE₂-Q (γ + ε_w ≤ 0.574 at w = 2, 0.50 at w ≥ 5, flat in k) is only a restatement: it is implied by the mean contraction 0.365.
   - The real target is the growing-window pointwise form LE₂-W with w(k) = ⌈log₃k⌉ + 3: max ratio ≤ 0.56 for k ≤ 11 (VERIFIED); log₃ k is the sub-Gaussian union-bound scale.
   - Proof plan: top-digit averaging is an exact complete character sum, since the subgroup 1 + 3^{k−w}Z acts affinely when w ≤ k/2. So V_{w,k} is an explicit quadratic form, and LE₂-W becomes a 3-adic large-sieve comparison. Next: the closed form, checked against e313.
+- 2026-12-21, **referee of JT (adelic §12 review; e320 imported).** A (product formula) and C (DP) are CORRECT by exact and brute-force checks.
+  - CORRECTION: C* = 0 holds exactly (3e−15), but by a real-place telescoping C* = −lim φ_R(3^s/2), not by 2-adic Haar.
+  - Exact resonant decay at ½: |μ̂(r_k)| ≈ 0.72·k^{−3/2}, VERIFIED to k = 2048 (the earlier exponents were pre-asymptotic). At θ = 0.6 it is ≈ 0.0084/√k; the θ = 0.45 non-decay was a transient.
+  - "Critical-point detector" and "L² mass summable" are downgraded to INFERENCE; "fits singularity" is withdrawn.
+  - JT verdict: Tao-strength joint decay fails on the Z[1/3]-diagonal set at exponent 3/2 (numerics). The off-resonance bound stays CONJ.
