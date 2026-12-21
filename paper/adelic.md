@@ -120,3 +120,9 @@ Let Y_n = Σ_{i<n} 3^i 2^{−A_{i+1}} ∈ Z[1/2]. Then Y ≡ Y_n mod 3^n in Z₃
 - **Equidistribution heuristic: killed.** If the pair mass were uniform over lattice points, the off-diagonal J₂ would tend to Σ_j P_n(j) = 1 for every R, and K would be a Z[1/3]-fundamental domain with density 1.
   - The per-level saturation contradicts the first point: the j = 0 contribution rises, while P_n(0) ~ n^{−1/2} falls.
   - e312 kills the second: the solenoid characters E[e(ξY_ℝ − {ξY₃}₃)], ξ ∈ Z[1/3], are 7e−3 to 0.12 (10M samples, s.e. 3e−4), for example 0.112 at ξ = 1/3 and 0.038 at ξ = 1. So μ does not project to Haar on (ℝ × Q₃)/Z[1/3].
+- **e309 window test (60M samples; VERIFIED numbers, reading INFERENCE).** D_W = μ(W)^{−1}Σ_{cells⊂W} μ(cell)²/vol; the tile picture predicts the same limit c in every window.
+  - At θ = ½, D_W is still rising in both n (3-adic) and h (real) at n = 10: 1.005 in [0, ½) and 1.075 in [½, 1). The tail windows lag strongly (0.30 in [16, 32)), consistent with the resolution lag of about one 3-adic digit per ×3/2.
+  - If the tile holds, c > 1.07, i.e. m(K) < 0.93.
+  - Control θ = 0.7 (singular, entropy deficit 12 %): D_W saturates in n (4.884 → 4.887) but grows under real refinement (4.9 → 7.5). Its singularity sits in the real direction.
+  - At ½ the growth is in both directions, with no saturation yet. Undecided.
+  - Real tail at ½: t·P(Y_ℝ > t) = 0.72, 1.38, 1.75, 1.87, 1.91 for t = 1, 4, 16, 64, 256 (Kesten κ = 1; the constant may be 2).
