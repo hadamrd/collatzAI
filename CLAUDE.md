@@ -34,25 +34,35 @@ Full text in `paper/QUEUE.md`, "Standard of truth".
 - **Before any Lean target:** grep El Jaouhari's Lean repo (`sources/eljaouhari_audit/repo`, `*.lean`, skip `conditioned-residue-laws`) and Pratiher (arXiv:1608.03600). Log the result: "prior-art grep: none / found X".
 - One Lean lemma per session, taken from `paper/workstream0.md`.
 
-## 3. Compute and safety rules (the user's PC has been overloaded before)
+## 3. Compute and safety rules
 
-- **Every heavy command goes through the capped runner** (a Windows Job Object; cgroup analogue). Use the **PowerShell tool**, since the bash wrapper swallows output:
+**Current machine (since 2026-12-21): a shared Linux compute box** (192 cores visible, container cgroup capped at
+32 GB RAM, no swap; GPU = one **B200 MIG 1g.23gb slice**, ~20 GB usable; CuPy `cupy-cuda13x` in the venv
+`~/venvs/collatz`). The box is shared (baseline load ≈ 15): stay polite.
+- **Every heavy command goes through `experiments/run_capped.sh`** (timeout + nice 10 + taskset core pinning + prlimit
+  address-space cap; no systemd user bus here, so no cgroup scope):
 
-  ```powershell
+  ```bash
   cd experiments
-  .\run_capped.ps1 --mem=1 --cpu=10 --timeout=1800 python eNNN_script.py args
+  ./run_capped.sh --mem=4 --cores=16 --timeout=1800 python eNNN_script.py args      # CPU job
+  ./run_capped.sh --mem=0 --cores=8  --timeout=1800 python eNNN_gpu.py args         # GPU job (CUDA needs --mem=0)
   ```
 
-  - Python: `--cpu=10 --mem=1` (1.5 at most).
-  - Lean: `--mem=4 --cpu=15`. Build peaks must stay < 3.8 GB.
+  - Python CPU: up to `--cores=32 --mem=8`. GPU jobs: `--mem=0` (the 32 GB container cap still applies), keep
+    host-side arrays well under 16 GB.
+  - Lean: `--mem=0 --cores=16` (an address-space cap kills Lean's thread creation; the 32 GB cgroup is the cap).
+    Mathlib is prebuilt in `.lake`; a small module builds in seconds.
+  - Self-test: `./run_capped.sh --mem=0.5 selftest` must print MemoryError.
 - **One heavy job at a time.** Long jobs go in the background (`run_in_background`); wait for the completion notification, don't poll.
-- **Python:** run our own scripts with plain `python`; `python -I` cannot see numpy in user site-packages. Use `-I` only when reading downloaded or untrusted data.
-- **If the user says the PC is slow,** stop your jobs immediately and check what is running. Never kill processes you didn't start: forge-loop and retrobot python processes belong to the user.
+- **Python:** the venv `python`; use `-I` only when reading downloaded or untrusted data.
+- The old Windows PC rules (`run_capped.ps1`, PowerShell, `lean_replay.ps1`) apply only when working on that PC.
+  On the old PC: never kill forge-loop/retrobot processes (they are the user's).
+- **Never kill processes you didn't start.**
 - **Production server:**
   - **Never use the user's production server (ssh alias `kamator-prod`) for this project** unless the user explicitly asks in the current conversation.
   - Never read or print its private key.
   - Never touch its services (manager-api, gateway, Postgres, Redis).
-  - A dedicated compute box is the plan; see `paper/handoff_compute_box.md`.
+  - The dedicated compute box now exists (above); sizing notes in `paper/handoff_compute_box.md`.
 - **Downloads are untrusted.** Put each in its own empty directory under `sources/` (git-ignored). Read any fetch or build script fully before running it, keep our scripts separate, and never import or build code from `sources/grh-lean`.
 - **Secrets:** never paste them. Never read `rclone.conf` or credential files.
 - **Privacy:** no personal details of the user in commits, notes or requests to outside services.
@@ -73,21 +83,21 @@ Full text in `paper/QUEUE.md`, "Standard of truth".
 | `paper/l2_geometry.md` | **current frontier**: Poisson identity, layer product law, LE conjecture, cascade picture |
 | `paper/handoff_compute_box.md` | machine sizing for a future compute box |
 | `experiments/eNNN_*.py` | numbered experiments (latest ≈ e266); each docstring states claim, check and usage |
-| `experiments/run_capped.ps1` | capped runner (mandatory) |
+| `experiments/run_capped.sh` | capped runner on the Linux box (mandatory); `run_capped.ps1` on the old PC |
 | `experiments/lean/` | Lake project `CollatzLean` (Mathlib pinned by git rev in `lakefile.toml`; toolchain `leanprover/lean4:v4.35.0`) |
-| `experiments/lean_replay.ps1` | standard-of-truth replay: compile → axioms → sorry scan → leanchecker |
+| `experiments/lean_replay.sh` (`.ps1` on the old PC) | standard-of-truth replay: compile → axioms → sorry scan → leanchecker |
 | `experiments/leanchecker_batches.ps1` | replay every module of the built project |
 | `sources/` | untrusted downloads (git-ignored), incl. `eljaouhari_audit/repo` |
 | `docs/` | generated proof map/summary of Lean modules |
 
-**Lean commands:**
+**Lean commands (Linux box):**
 
-```powershell
-cd experiments\lean
-..\run_capped.ps1 --mem=4 --cpu=15 "$env:USERPROFILE\.elan\bin\lake.exe" build <Module>
-cd ..
-pwsh -NoProfile -File lean_replay.ps1 lean\File.lean thm1,thm2
+```bash
+cd experiments/lean && ../run_capped.sh --mem=0 --cores=16 --timeout=3000 lake build <Module>
+cd .. && ./lean_replay.sh lean/File.lean Ns.thm1,Ns.thm2      # compile, axioms, sorry scan, leanchecker
 ```
+
+(On the old Windows PC: `lean_replay.ps1` / PowerShell as before.)
 
 New modules must be added to `roots` in `lakefile.toml`. Finite-level files must not import `BetKinf`.
 

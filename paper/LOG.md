@@ -2474,3 +2474,16 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Digit martingale: only lag-3 survives conditioning, bound attained at the −1 coset.
   - θ = 0.51: no uniform LE (shell-1 max dev ≈ 0.12). Best branch Σ log λ grows +0.08/layer; good-branch count ≈ 2.46^k ⇒ measure-zero exceptional Cantor set, dim ≈ 0.82 (INFERENCE). B is G_δ.
   - CAVEAT: LE is likely a layer-normalized cousin of Lemma D (lag ±1 = rotation by g² = first-letter-differ-by-2 pairs); the relation to f_r is not yet written.
+- 2026-12-21, new compute box (shared Linux box, 32 GB cgroup, B200 MIG 1g.23gb slice) + theory/Lean turn (user: "spend more on theory and theorem proving").
+  - Infra: `experiments/run_capped.sh` (timeout/nice/taskset/prlimit; self-test passes) and `lean_replay.sh` (bash port); CuPy installed. Lean needs --mem=0 (prlimit breaks thread creation).
+  - e267 (GPU log-coordinate Fourier recursion, cost 3^{2K} instead of 3^{3K}). Checked against the e260/e266 brute force ≤ 2e−14; the wrong variant (conj z) fails by 0.06–0.66. Fresh-agent audit: no defect (independent full-table brute force at K = 6; product law holds to 2.6e−14 on the K = 12 output).
+  - LE VERIFIED to k = 12 (θ = ½, 0.51; exhaustive mod 3^13): E|λ_12 − M̄| = 7.27e−4 (½), with ratio 0.58–0.59, stable. E·3^{k/2} ≈ 0.50–0.53, so the decay is close to 3^{−k/2}, not ρ₀. Depth 13 at ½: see the next entry.
+  - CORRECTION (l2_geometry §6.6): at θ = 0.51, the shell-1 exceptional fraction decays faster with depth (ratio 0.67 at j = 11, 12). The "dim ≈ 0.82" estimate is not stable (≈ 0.64 at j = 12, falling).
+  - Theory, l2_geometry §7 (user's "angles / spectrum / motion" notes):
+    - archimedean spectral measure σ_g: sup Q < ∞ ⟺ σ_g finite, with the balance ∫(A₂P_{θ²} − 1)dσ_g = 0 (PROVED, paper);
+    - g acts by dilation, not rotation;
+    - depth direction corrected: lowering θ = forward heat flow;
+    - multiplicative factorization ν̂(χ) = S_θ(χ(g))κ̂: L² closes, L⁴ does not;
+    - LE read as an L⁴ / sum-product statement (INFERENCE).
+  - LEAN: `BetParity` (gbrg_parity_orth, offd_parity_split, Xg_parity_split): for g ≡ 2 mod 3, branches of different letter parity are exactly orthogonal. Replay PASSED (standard axioms, leanchecker exit 0). Prior-art grep (EJ e4a195f, re-cloned): none. Audit e268 (exact Fractions): 0 failures; 2112 nonzero same-parity cross terms (non-vacuous); the wrong variant g ≡ 1 mod 3 fails (84 nonzero cross-parity products). Fresh-agent statement audit: no defect. It proved in Lean that the split fails without hg (g = 1: X = 6 vs 0) and that X ≠ 0 (non-vacuous). Scope: every finite letter truncation L; the infinite-letter limit (routine monotone) is not in Lean.
+  - Next: the twist lemma (cross term = P_aP_b·twisted autocorrelation at g^{2c}) in Lean; the L⁴ participation test (e267 PI output).

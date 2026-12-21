@@ -27,3 +27,4 @@ logs/
 .idea/
 Thumbs.db
 .DS_Store
+experiments/data/*.npz

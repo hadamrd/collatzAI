@@ -172,3 +172,51 @@ Consequence for proof strategy: no uniform-in-g argument can reach ½ (consisten
 | cascades | annealed/quenched explanation (INFERENCE) |
 | Baire / multifractal | G_δ (PROVED); supercritical bad-branch tree, dim ≈ 0.82 at θ = 0.51 (INFERENCE, depth 7) |
 | Birkhoff–Hopf | candidate to prove the 0.56 decay (not attempted) |
+
+## 7. The archimedean spectral measure σ_g, and LE as an L⁴ (sum-product) statement (2026-12-21)
+
+Prompted by the user's notes on "angles, a spectrum, and a way to move". Script: experiments/e267_le_gpu.py.
+
+### 7.1 Angles (PROVED, restating §1)
+Branches with odd letter difference are exactly orthogonal (sign character, disjoint residues). Only even differences 2c carry angles. Their pair weight is (A₂/3)θ^{2|c|}, which is the origin of the radius r = θ². The angle at difference 2c is the autocorrelation of κ at shift cℓ, along the single direction g².
+
+### 7.2 The archimedean spectral measure (PROVED, paper; a direct consequence of §1 and the layer stability of §6.1)
+- Layer k of κ_{n−1} sits at frequencies ξ = 3^{n−1−k}u, 3∤u. Its weight is |κ̂_k(u)|² and its atom is at e(uℓ/3^k), so the layer is independent of n.
+- Define σ_g := Σ_{k≥0} Σ_{3∤u mod 3^k} |κ̂_k(u)|² δ_{e(uℓ/3^k)}, a positive **atomic** measure on the 3-adic rationals of the ordinary circle R/Z. Let σ_n be its truncation to k < n.
+- §1 reads **Q_n = A₂·∫P_{θ²} dσ_n**, with σ_n(R/Z) = Q_{n−1}, where P is the Poisson kernel.
+- Hence **sup Q < ∞ ⟺ σ_g is finite**. In that case it obeys the balance **∫(A₂P_{θ²} − 1) dσ_g = 0** (monotone convergence).
+- Literal Bochner/spectral type gives nothing: the dual of Z₃ (the Prüfer group) is discrete, so every spectral measure there is pure point. The meaningful classification is where σ_g's archimedean mass sits:
+  - g = −1: all mass at the point 1;
+  - random-phase model: high layers equidistributed;
+  - exceptional tree (§6.6): atoms crowd toward 0.
+- g acts on frequencies by **dilation** ξ ↦ ℓξ, an automorphism of the dual group, not by rotation. For every unit ℓ the multiset {uℓ/3^k} is exactly equidistributed. So no Diophantine condition on ℓ alone exists. The small divisors come from the correlation between ℓ and κ_g, which itself depends on g: a self-referential cocycle (INFERENCE).
+- The analogy with ×2×3-type questions (3-adic dilation seen through archimedean distance to 0) is closer than the almost Mathieu one (SPECULATION).
+- Avila-type tools need a stationary cocycle f(Tᵏg). Our λ_k(g) is non-stationary along the tree. A renormalization T with λ_{k+1}(g) ≈ λ_k(Tg) is unknown (open).
+
+### 7.3 Depth picture (PROVED identity; corrected direction)
+- Q_n/A₂ is the Poisson integral of σ_n at the real point θ² of the disc.
+- P_r ∗ P_s = P_{rs}. **Lowering θ moves toward the centre**, where the kernel is flatter: the heat flow runs forward. Raising θ sharpens the kernel onto the resonance at 1.
+- θ > ½ lowers the kernel mean below 1 (A₂ < 1) but narrows its peak (width ≈ 1 − θ²).
+- σ_g itself also depends on θ, so this is a guiding picture only.
+
+### 7.4 Why L² closes and L⁴ does not (PROVED factorization; VERIFIED ≤ 1e−14 via the e267 check)
+- On (Z/3^{k+1})^*, multiplication by g^{−a} is a translation, so for every character χ:
+  **ν̂_{k+1}(χ) = S_θ(χ(g)) · κ̂_k(χ restricted to 1+3Z)**, with S_θ(z) = Σ_a P_a z̄^a.
+- Consequence: every Fourier moment of ν_{k+1} is a sum over the layer spectrum of κ_k weighted by |S|^p.
+- **p = 2 closes** because physical ℓ² is invariant under the injection y ↦ log(1+3y) (Plancherel on both sides): this is the Poisson identity, Theorem A, the product law.
+- **p = 4 does not close** (observation; no theorem that no closure exists): that injection turns additive structure into multiplicative structure and does not preserve the Fourier ℓ⁴ norm.
+- Deviation: λ_k − M̄_k = A₂ Σ_{c≠0} r^{|c|}[Φ_k(cℓ) − ρ_k(c)], where Φ_k(m) = Σ_{3∤u} p_u e(um/3^k), p_u = |κ̂_k(u)|²/Σ_layer|κ̂_k|², and ρ_k is the Ramanujan average over primitive phases.
+- Independent-phase heuristic: E|Φ_k|² ≈ π_k := Σ_u p_u², the layer-normalized **multiplicative energy** of 1+3Y. It is the count of (1+3Y₁)(1+3Y₃) ≡ (1+3Y₂)(1+3Y₄), divided by δ_k².
+- Prediction: E|λ_k − M̄_k| ≍ E√π_k. A flat spectrum gives π_k ≈ 2/|P_k| = 3^{1−k}, hence β = 3^{−1/2} = 0.577; β = 3^{−D₂/2} in general.
+- **Reading (INFERENCE):** LE is an L⁴ statement about a self-similar measure seen through multiplicative characters, i.e. a sum-product phenomenon. This would explain why every L² route ends as "Lemma D in disguise".
+- Literature to check before any claim (NOT yet SOURCED): Bourgain's sum-product theorem and exponential-sum estimates over subgroups in Z/q for arbitrary q (including prime powers).
+
+### 7.5 Numerics at depth 12–13 (VERIFIED, e267; exhaustive over g mod 3^{K+1}; GPU recursion checked against brute force ≤ 2e−14, wrong variant fails; fresh-agent audit: no defect)
+- E|λ_k − M̄_k|, θ = ½: k = 8..12: 6.221e−3, 3.616e−3, 2.106e−3, 1.250e−3, 7.273e−4. Ratios 0.584, 0.581, 0.582, 0.594, 0.582.
+- θ = 0.51: 7.657e−4 at k = 12, with the same ratios.
+- E·3^{k/2} = 0.505, 0.504, 0.512, 0.526, 0.530 (k = 6, 8, 10, 11, 12): close to 3^{−k/2}, drifting slightly slower. This revises §6.3's "≈ 0.56 ≈ ρ₀".
+- **CORRECTION to §6.6 (exceptional tree, θ = 0.51, shell 1):**
+  - The fraction of branches with S_j ≥ 0 decays at ratio 0.80, 0.78, 0.79, 0.75, 0.67, 0.67 (j = 7..12), i.e. faster with depth (3.4 % at j = 12).
+  - The depth-7 estimate "dim ≈ 0.82" is not stable. The same formula gives ≈ 0.64 at j = 12 and is still falling. Do not quote 0.82.
+  - The best shell-1 branch still climbs, ≈ +0.09/layer (S₁₂ = +0.988).
+- All-shell max S_j and max λ only show the trivial g ≡ −1 branch.

@@ -311,3 +311,12 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - Every g: Q_n = spectral average of A₂·Poisson_{θ²} at phases ξ·log₄(g²). The sharp threshold ½ is the Haar mean of the weight. The random-phase model is exactly solvable with threshold ½.
 - Lemma D's difficulty is entirely the covariance between κ_g's spectrum and ℓ(g), measured ≈ 0.1–0.2 % of Q but correlated 0.99 with Q.
 - Attack: bound E_shell[coupling_k·Q] geometrically, starting from the dominant lag c = ±1 (weight θ²).
+
+## I29 (2026-12-21). σ_g and the L⁴ reading of LE (paper/l2_geometry.md §7)
+- σ_g = Σ_k Σ_{3∤u} |κ̂_k(u)|² δ_{e(uℓ/3^k)}: an atomic measure on the archimedean circle. Q_n = A₂∫P_{θ²}dσ_n, so bounded Q ⟺ σ_g finite (PROVED, paper).
+- The small divisors are a correlation between ℓ(g) and κ_g (dilation action), not a Diophantine property of ℓ.
+- L² closes because physical ℓ² survives y ↦ log(1+3y). LE needs the layer participation Σp_u² (a multiplicative 4-energy), which does not close: a sum-product-type problem (INFERENCE).
+- Tests:
+  - E|λ−M̄|/E√π_k constant in k (e267 PI);
+  - π_k·|P_k| bounded;
+  - literature check (Bourgain, sum-product in Z/q, q arbitrary) before any claim.

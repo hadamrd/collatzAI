@@ -192,3 +192,9 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - 1a clean. 1b no prior art. 1c reduced to Lemma D (CONJ).
   - Item 2 plan: A0–A11, BetT1 first.
   - No Lean was written this session.
+
+- 2026-12-21 (Linux compute box). **BetParity: LEAN.**
+  - Theorems: `two_pow_mod_three`, `gbrg_parity_orth`, `offd_parity_split`, `Xg_parity_split`. For g ≡ 2 mod 3, branches of different letter parity are orthogonal, so X_n splits into even and odd parts.
+  - Replay (`lean_replay.sh`): standard axioms, no sorry, leanchecker exit 0. Prior-art grep (EJ e4a195f, Pratiher): none.
+  - Audit: e268 exact mirror, 0 failures; non-vacuous (2112 nonzero same-parity terms); wrong variant g ≡ 1 mod 3 fails. Fresh agent: no defect; hg is necessary (Lean counterexample g = 1). Scope: finite alphabet [0, L).
+  - **Next lemma: the twist lemma.** For b = a + 2c, Σ_x gbrg_a·gbrg_b = P_aP_b·Σ_y syrg(y)·syrg(T_{2c} y), T_{2c}(y) = (g^{2c}(1+3y) mod 3^{n+1} − 1)/3 (via `branch_sum_g`). It is the elementary core of the Poisson identity (l2_geometry §1).
