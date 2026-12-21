@@ -501,6 +501,18 @@ Shell 2: 1/1 against 43/6953 at 0.505 (p = 0.012); 0/2 against 7/6989 at 0.51. S
 
 No non-collision polynomial root is persistently bad. The weak collision roots (θ_c just above ½) are good at this depth, as their certificates predict. This is evidence for CONJ-R and OL; it is not a proof.
 
+- **CORRECTION / addendum (fresh-agent review of §12–14, 2026-12-21; reviewer rebuilt everything on CPU, tables reproduced exactly).**
+  - **Main result HOLDS.** It is not circular: C is defined from c_u − c_v with no Q input. Dropping the roots already certified by §2 (θ_c^(4) ≥ θ), it stays significant: 2/9 BAD, p = 1.0e−4 at 0.505; 4/11 BAD, p = 2.6e−11 at 0.51.
+  - **New control, which strengthens the result.** Non-collision roots of collision shape (monic, constant term ±3): 0/633 BAD at both θ. C against these gives p = 8.7e−10. The shape alone does not make a root bad.
+  - **The "constant term ±3" pattern is forced, not found.**
+    - h = g^{A−min(u_L,v_L)}(c_u − c_v) has h(0) = ±3^{L−2}: the i = L−1 terms cancel, so i = L−2 gives the lowest power. It also has leading coefficient ±1 and h(1) = 0.
+    - So the irreducible factor through a class-2 root has f(0) = ±3^j with 0 ≤ j ≤ L−2.
+    - For |u₁−v₁| = 2, j = 0 would force f = g + 1 (the barrier), so j ≥ 1 (reviewer's proof, PROVED paper). For m = 4 this is VERIFIED only: no j = 0 among 4,808 factors (L ≤ 4) and 4,000 sampled L = 5 pairs.
+    - The height cap 6 then forces j = 1. Most L = 4 factors have j = 2 (constant ±9) and are cut by the cap.
+    - Equivalently, every class-2 overlap root is Galois-conjugate to a non-unit root (E1 against 3/E1).
+  - **Downgrade.** "No non-collision root is persistently bad" rests on depth-18 runs of only 4 roots, three of them neighbours of one strong root. At 0.51, 5 of the 9 N-but-BAD roots agree with a strong root to 10 digits, so their T over k = 7–11 is that root's own profile, a window artefact. This verdict is INFERENCE, not VERIFIED.
+  - The pre-registration commit precedes the results by about 3.5 minutes. The order is recorded, but nobody else can confirm it.
+
 ## 13. Bump law near E1 and D2 (orders 20, item B; e303)
 
 **Setup.** g_m agrees with z ∈ {E1, D2} to exactly m digits (random different digit m, random higher digits), m = 4…14, three perturbations each, θ ∈ {0.505, 0.51}, depth K = 17.
@@ -522,6 +534,11 @@ No non-collision polynomial root is persistently bad. The weak collision roots (
   log(Q_∞(g)/Q_∞^model) ≈ Σ_{k<m} x_k(z) + dip ≈ ε(z)·m − b(z).
 
   Nothing grows after detachment. Kill criteria (no detachment; n* not linear): not met.
+
+- **CORRECTION (same review): §13 is weaker than stated; most of it is an identity.**
+  - λ_k depends only on g mod 3^k, so λ_k(g_m) = λ_k(z) for k ≤ m−1. n* ≥ m is forced, and with the "stays above 0.1·|λ(z) − M̄|" rule, n* = m is nearly automatic. "c = 1.000, zero spread" carried almost no risk.
+  - The plateau is P(m) = Σ_{k<m} x_k(z) + dip + tail, so its slope ε is just the mean of the root's own profile x_k(z): 0.12 for E1 at 0.51.
+  - The real content: dip + tail does not depend on m. The reviewer measured x_m = −0.058 to −0.069 for E1 and −0.07 to −0.096 for D2 (m = 3–7). This holds (VERIFIED).
 
 ## 14. Budget test at g = 2 (orders 20, item B2; e304): obstruction found
 
@@ -554,3 +571,16 @@ No non-collision polynomial root is persistently bad. The weak collision roots (
 - **The missing lemma is a non-additive interaction bound.** Bumps of distinct overlap roots must combine sub-additively (quasi-orthogonally): their total effect on log Q is bounded by a convergent functional of the root set, not by Σε·d.
 - That is an equidistribution statement about how the near-coincidences of exponentially many pairs at g interfere. It is the standing wall (LE) again, now in root coordinates.
 - Note the base: √(1−θ²) + θ plays the role that the layer supremum W_θ(1) plays in §10. Both exceed 1 for every θ, and both say that worst-case accounting is hopeless.
+
+- **CORRECTION (same review): §14's conclusion holds, but its argument is partly wrong.**
+  - **Arithmetic right, wrong sum.** The base (√(1−θ²)+θ)² is computed correctly (1.866 at ½), but the sum Σ ε·d ignores **registration**. A pair of length L cannot act before depth L (measured: x₁ = 0, then a ramp to ε by k ≈ 4 for an L = 3 pair). H gives d ≤ 1.63L, so most roots have d < L and contribute about 0.
+    - The registered typical-g budget per length is about 0.4·A₂^{−L}/√L, with base 1/A₂.
+    - So "diverges for every θ < 1" is WRONG for the registered ledger. Below ½ that base is < 1; at ½ the outcome hangs on polynomial factors.
+  - **Stronger refutation (reviewer, INFERENCE).** For θ > ½ that typical-g budget still diverges exponentially (the L = 40 term at θ = 3/5 is about 2.3e3). This contradicts Theorem A (LEAN) and e304's own random-unit control (sd ε = 1.1e−4).
+    - So the **uncentred** additive ledger is already false at a typical g. Since M̄_k is the exact shell mean, E_g x_k ≈ 0 forces centring: dips must balance bumps.
+    - The conclusion "the missing lemma is a centred, non-additive interaction bound ≈ LE" therefore HOLDS, on a cleaner argument.
+  - **The negative-intercept remark (the "Precision" bullet above) is WRONG.**
+    - It extrapolates the fit below m = 4.
+    - The intercept is a registration delay: b/ε ≈ 3.0 and 2.5, against L = 3 for both pairs.
+    - Measured small-d bumps lie inside the generic spread (generic P = −0.007, sd 0.17): E1 d = 2: −0.08 ± 0.13, d = 3: +0.08 ± 0.12; D2 d = 2: −0.05 ± 0.17, d = 3: −0.01 ± 0.14.
+    - The "indefinite ledger" reading is withdrawn.

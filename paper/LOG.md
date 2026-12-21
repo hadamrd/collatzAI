@@ -2703,3 +2703,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - corr(log V2, S) ≈ 0.68. The regression slope is b ≈ 5, with R² ≈ 0.45.
   - At 0.51 the supercritical set (13 % of residues at k = 10) carries 51 % of the V2 mass. VERIFIED.
   - SPECULATION: γ is a pressure of the S-walk at exponent about 5.
+- 2026-12-21, **P/B/B2 review (fresh agent): visible CORRECTIONs in overlap_locus §12–§14.**
+  - §12 holds. It survives dropping the certified roots (p = 1e−4, 3e−11), and a new control (0/633 shape-matched N roots BAD) strengthens it.
+  - The "constant term ±3" is forced: h(0) = ±3^{L−2}, j ≥ 1 PROVED for m = 2, plus the height cap. The "no persistent N-bad" verdict is downgraded to INFERENCE.
+  - §13 is mostly an identity: n* = m is forced and the slope is the root's mean profile. The content is the m-independence of the dip.
+  - §14: the conclusion (a centred interaction bound ≈ LE) holds, but the base-(√(1−θ²)+θ)² argument ignores registration. The cleaner refutation is that the uncentred budget contradicts Theorem A at typical g. The negative-intercept remark is WRONG (registration delay) and is withdrawn.
