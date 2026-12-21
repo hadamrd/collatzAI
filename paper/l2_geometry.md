@@ -823,3 +823,18 @@ Reading (INFERENCE):
 - **Consequence for LE₂-H (INFERENCE, testable).** A branch keeps z ≈ Φ² ≈ 1/16, while a half-window class (3^{w−1} residues, w ≈ k/2) has total mass ≈ 3^{k/2}·EΦ² ∝ (√3·0.365)^k = 0.632^k. So **the branch increasingly dominates its class, and the class max at the half window should rise toward ½ from below.** Data: 0.39–0.46, pre-asymptotic. So LE₂-H's sharp constant would be γ = ½, set by the supercritical branches, not the mean 0.365.
   - A single path cannot keep ρ > ½ forever with aligned phases: z would grow like (2ρ)^k, against \|Φ\| ≤ 1. This suggests ½ is the asymptotic worst case for persistent branches (heuristic, not proved; transient ρ > ½ is allowed).
   - Test: at K = 14 (running), the class containing branch A should have ratio closer to ½ than at K = 13.
+- **Identification and depth-16 follow-up (e336, single-point log-Fourier recursion; reproduces the e324 values along branch A for k ≤ 12 exactly: Φ 0.2472…0.2496, λ₁₂ = 1.128738).**
+  - **The branches are the overlap roots of overlap_locus.md (VERIFIED by congruence).**
+    - Branch A = **E1** (root of g² + g + 3): g_A ≡ E1 mod 3^17, and the greedy continuation from k = 12 to 16 follows E1's digits.
+    - Branch B = **D2** (root of g³ + g² + 3), mod 3^12.
+    - Branch C = **R1b**, mod 3^12.
+    - So the heavy residues that set the LE₂ class maxima are exactly the overlap points of CONJ-R, consistent with the late-growth census in overlap_locus §183 ff. (This reconciles §7.8c's "from k = 6 the worst m₀ is none of E1, D2, R1b, X5", which concerned the width-2 window V2.)
+  - **CORRECTION to "Φ → ¼".** Along E1 at θ = ½, Φ_k = 0.24989, 0.25010, 0.25030, 0.25041 (k = 13…16). It crosses ¼ and keeps creeping up, so the limit is ≈ 0.2505, not exactly ¼ (INFERENCE). The ρ = ½ mechanism does not depend on the value. ρ along E1 is 0.5011, 0.5008, 0.5008, 0.5005.
+  - **λ along E1 at depth 16** (the digits are θ-independent):
+
+    | θ | 0.5 | 0.51 | 0.53 | 0.54 | 0.55 | 0.56 | 0.57 | 0.6 |
+    |---|---|---|---|---|---|---|---|---|
+    | λ₁₆ | 1.1298 | 1.1089 | 1.0676 | 1.0471 | 1.0266 | 1.0060 | 0.9854 | 0.9227 |
+
+    So the numerical **θ_c(E1) ≈ 0.563** (λ_∞ = 1). λ is still rising by about +0.0005 per 2 levels, so the estimate is a slight underestimate (INFERENCE, depth 16). It is consistent with the certified θ_c^(7)(E1) ≥ 0.534 (overlap_locus) and with log λ ≈ +0.10 at 0.51 (overlap_locus §183: +0.10).
+  - π_k\|P_k\| along E1 is 2.44–2.50, above the shell mean of 2.05: the spectrum at the overlap point is less flat.

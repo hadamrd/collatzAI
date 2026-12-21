@@ -2837,3 +2837,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The z-weighted law of the local ratio ρ = y/z is stationary for k = 9…12 (23 % at ρ ≈ ½, 28 % at ρ < 0.05; mean 0.365).
   - The heaviest residues are 3-adic branches with Φ → ¼ and lifts (¼, −⅛, −⅛), hence ρ = ½ exactly (PROVED mechanism); λ → 1.1287 along branch A (supercritical, known from §6.6).
   - Prediction: at the half window the branch dominates its class, so the class max tends to ½ (the sharp LE₂-H constant). Test at K = 14.
+- 2026-12-21, **Branches = overlap roots (e336).**
+  - The persistent branches A, B, C are E1 (g²+g+3, matching mod 3^17), D2 and R1b: the heavy LE₂ classes are CONJ-R's overlap points.
+  - Single-point recursion to depth 16 along E1: Φ ≈ 0.2504 (CORRECTION: not exactly ¼); ρ = 0.5005.
+  - λ₁₆ = 1.1298 (½), 1.1089 (0.51), 1.0060 (0.56), 0.9854 (0.57): numerical θ_c(E1) ≈ 0.563, consistent with the certified ≥ 0.534. VERIFIED / INFERENCE.
