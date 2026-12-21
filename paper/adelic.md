@@ -45,3 +45,29 @@ Let Y_n = Σ_{i<n} 3^i 2^{−A_{i+1}} ∈ Z[1/2]. Then Y ≡ Y_n mod 3^n in Z₃
 - J₂ also grows at the singular controls: 0.45 gives 0.56 → 1.14; 0.6 gives 1.09 → 2.40, with strong h-dependence.
 - H(a₁ | cell), the first letter given the cell, falls 0.85 → 0.25 bits for n = 1…8 at all three θ.
 - The singularity deficits at 0.45 and 0.6 are only 0.7 % and 2.9 % of the entropy, so the reachable resolution cannot separate them from ½. A decisive test needs an exact (non-Monte-Carlo) computation of the joint L² at depth, or a proof.
+
+## 4. Review of §1 and §3 (fresh agent, 2026-12-21) and the Collatz-branch form of the conjecture
+- **§3 Proposition HOLDS** (every step checked: convergence threshold, stationarity, Jacobians, Shannon–McMillan for an infinite alphabet, full singularity via Borel–Cantelli).
+  - It **generalises**: λ − H = D(P ‖ Geom(½)) ≥ 0, so the joint law is singular for **every** i.i.d. letter law with finite entropy except P(a) = 2^{−a}.
+  - **Novelty: folklore** (the volume bound "dimension ≤ entropy/Lyapunov"; the non-archimedean factor changes nothing). It is recorded as an observation, not a new result.
+- **CORRECTION 1.** §1 says the maps "contract at both places". Wrong: for a = 1 the real factor is 3/2, so they contract only on average (θ > 0.369). The proof uses volume only and is unaffected.
+- **CORRECTION 2.** In the §3 CONJ formula the indicator 1_{φ_a(ℝ×Q₃)} is vacuous, since φ_a is a bijection of ℝ × Q₃. The relation is f = Σ_a f∘φ_a^{−1}.
+- **CORRECTION 3.** "Second criticality, independent of A₂ = 1" is overstated. Everything that hits at ½ does so because P(a) = Jacobian:
+  - every joint Rényi sum equals 1;
+  - the real Kesten exponent is κ = 1 (E[3·2^{−a}] = 1 ⟺ θ = ½), so E Y_ℝ = ∞ exactly for θ ≤ ½;
+  - A₂ = 1 is a different quantity (a crossing, not a tangency) with the same root cause.
+- **§1 identity: HOLDS, trivial** (Tate: the adelic character is trivial on Q). It carries no cancellation by itself.
+- **Collatz-branch form (reviewer; PROVED, elementary).** At θ = ½ the geometric letters are runs of fair coin flips, and φ_a = ψ₀^{a−1}∘ψ₁ with ψ₀(y) = y/2 and ψ₁(y) = (3y+1)/2, **the two branches of the Collatz map**. Each has Haar Jacobian ½ on ℝ × Q₃ (|3/2|_ℝ·|3/2|₃ = ½). So μ_{1/2} is the stationary law of the Collatz branches, run with a fair coin, acting on ℝ × Q₃.
+- **a.c. forces a tile (reviewer's argument; DRAFT, to be re-checked).** If μ = f·m with ∫f|log f| < ∞:
+  - the mutual information between the first k coins and Y is k·log 2, so the coding is a.e. injective and ψ₀μ ⊥ ψ₁μ;
+  - then f is invariant under the inverse map, which is isomorphic to a Bernoulli shift, hence ergodic;
+  - so f = c·1_K with K = ψ₀(K) ⊔ ψ₁(K) essentially disjoint, i.e. 2K = K ⊔ (3K+1), and 0 < m(K) = 1/c < ∞.
+- **CONJ (Collatz tile, restated).** There is a set K ⊂ ℝ × Q₃ of finite positive Haar measure with K = K/2 ⊔ (3K+1)/2 up to null sets, and μ_{1/2} = m|_K/m(K).
+  - Predictions: e308's J₂ levels off at c; the real marginal density is bounded; the law of Y₃ given Y_ℝ is flat on each fibre.
+  - The decisive question is whether m(ψ₀K ∩ ψ₁K) = 0.
+- **No simple obstruction found (reviewer):**
+  - No exact overlaps: the bit-words give distinct translations.
+  - No atoms or line concentrations. At the fixed point −1 the 3-adic growth (3/2)^n is matched exactly by the real spread (3/2)^n, and likewise at every periodic point, since p_w = Jac_w.
+  - Both marginals are compatible: the 3-adic one is a.c. (Tao Prop 1.14, as recorded in phase_diagram); the real one has entropy/Lyapunov ratio ≈ 4.8.
+  - Against: critical self-similar sets are generically null (Kenyon 1997, from memory), though rational data is the favourable case.
+  - Related work, from memory and unverified: Steiner–Thuswaldner, rational self-affine tiles in ℝ × Q_p, but for a single expanding matrix, not two multipliers ½ and 3/2.

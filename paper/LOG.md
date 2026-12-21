@@ -2719,3 +2719,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CONJ "Collatz tile": joint a.c. at ½.
   - e308 Monte Carlo (J₂, H(a₁ | cell)) is inconclusive: the controls at 0.45 and 0.6 behave alike, with deficits of only 0.7 % and 2.9 %.
   - Next: a fresh-agent check of the singularity proof, then an exact joint recursion.
+- 2026-12-21, **adelic review (fresh agent).**
+  - The §3 singularity Proposition HOLDS. It generalises to all letter laws except 2^{−a}, via λ − H = KL divergence, and is folklore in form.
+  - CORRECTIONs: "contract at both places" is wrong (only on average); the transfer-formula indicator is vacuous; "independent criticality" is overstated (same root cause, P = Jacobian).
+  - New: at ½, μ is the stationary law of the **Collatz branches** y/2 and (3y+1)/2 on ℝ × Q₃ (each with Jacobian ½). Under entropy regularity, a.c. forces a tile K = K/2 ⊔ (3K+1)/2 (DRAFT).
+  - The CONJ is restated as the Collatz tile. Decisive question: m(ψ₀K ∩ ψ₁K) = 0.
