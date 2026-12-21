@@ -1,0 +1,20 @@
+[run_capped] mem=8G rss<=10G cores=8 (248,249,250,251,252,253,254,255) timeout=2400s nice=10 :: python e317_ghost.py --N 1000000 --ks 6,10,14
+k=6 m=12  mu(r)=0.00119+0.01058j |0.01065|  s.e.=1.0e-03
+   eta=(0.15,0/3)  mu(eta)=0.3466  |mu(r+eta)|=0.01154  pred=0.00369  ratio=2.740+1.506j  anti=0.00044
+   eta=(0.4,0/3)  mu(eta)=0.1414  |mu(r+eta)|=0.00751  pred=0.00151  ratio=4.983-0.247j  anti=0.00143
+   eta=(0.0,1/3)  mu(eta)=0.5769  |mu(r+eta)|=0.00580  pred=0.00614  ratio=0.908-0.260j  anti=0.00078
+   eta=(0.15,1/3)  mu(eta)=0.2266  |mu(r+eta)|=0.00717  pred=0.00241  ratio=2.390+1.767j  anti=0.00058
+   eta=(0.3,2/3)  mu(eta)=0.0677  |mu(r+eta)|=0.00254  pred=0.00072  ratio=3.496+0.449j  anti=0.00101
+k=10 m=20  mu(r)=0.00088+0.00880j |0.00885|  s.e.=1.0e-03
+   eta=(0.15,0/3)  mu(eta)=0.3485  |mu(r+eta)|=0.00719  pred=0.00308  ratio=2.304+0.368j  anti=0.00108
+   eta=(0.4,0/3)  mu(eta)=0.1412  |mu(r+eta)|=0.00253  pred=0.00125  ratio=2.026+0.016j  anti=0.00046
+   eta=(0.0,1/3)  mu(eta)=0.5766  |mu(r+eta)|=0.00554  pred=0.00510  ratio=1.084-0.065j  anti=0.00034
+   eta=(0.15,1/3)  mu(eta)=0.2279  |mu(r+eta)|=0.00477  pred=0.00202  ratio=2.301+0.555j  anti=0.00095
+   eta=(0.3,2/3)  mu(eta)=0.0666  |mu(r+eta)|=0.00161  pred=0.00059  ratio=2.628-0.727j  anti=0.00037
+k=14 m=28  mu(r)=0.00075+0.00714j |0.00718|  s.e.=1.0e-03
+   eta=(0.15,0/3)  mu(eta)=0.3468  |mu(r+eta)|=0.00527  pred=0.00249  ratio=1.995+0.706j  anti=0.00017
+   eta=(0.4,0/3)  mu(eta)=0.1399  |mu(r+eta)|=0.00201  pred=0.00100  ratio=1.994-0.086j  anti=0.00027
+   eta=(0.0,1/3)  mu(eta)=0.5774  |mu(r+eta)|=0.00378  pred=0.00415  ratio=0.910+0.055j  anti=0.00154
+   eta=(0.15,1/3)  mu(eta)=0.2266  |mu(r+eta)|=0.00255  pred=0.00163  ratio=1.403+0.702j  anti=0.00175
+   eta=(0.3,2/3)  mu(eta)=0.0667  |mu(r+eta)|=0.00245  pred=0.00048  ratio=4.946-1.315j  anti=0.00102
+[run_capped] exit=0 wall=16s

@@ -283,3 +283,18 @@ Setup:
     - only u = 1 was counted. The referee finds the k^{−3/2} constant decaying in u: 0.68, 0.14, 0.044, 0.009, 0.001 at k = 256 for u = 1, 5, 101, 1025, 2²⁰+1, i.e. about u^{−0.6…0.7}, while there are about (9/4)^k values of u;
     - and turning points into L² mass needs an s-thickening with E Y_R = ∞.
 - **Obstruction paragraph, restated.** On R_k at θ = ½ the joint transform decays like k^{−3/2} (VERIFIED to k = 2048). A Tao-type k^{−A}-for-all-A joint bound is therefore false on R_k (numerics). The named missing estimate for JT step 3 stays the *off-resonance* bound.
+
+**Neighbourhood of the resonances (e317, e321; θ = ½; VERIFIED numerics).**
+- **e317 ghost test (k ≤ 14, N = 1e6).** μ̂(r_k + η) ≈ μ̂(η)μ̂(r_k) holds for a 3-adic offset (η = (0, 1/3): ratio 0.91–1.08). It fails for real offsets δ (ratio ≈ 2).
+  - That fits the leading term cancelling (C* = 0): the product formula's leading term is φ_R(δ)·C* = 0, so only correlations remain.
+- **e321 off-centre decay** (reduced form; δ = 0 control matches exact e320 at k = 32: 0.00282 vs 0.00272). |μ̂(r_k + δ, r_k)|:
+
+| k | δ = 0 | δ = 0.05 | δ = 0.15 | δ = 0.4 |
+|---|---|---|---|---|
+| 8 | 0.0094 | 0.0097 | 0.0085 | 0.0041 |
+| 16 | 0.0058 | 0.0052 | 0.0035 | 0.0017 |
+| 32 | 0.0028 | 0.0017 | 0.0009 | 0.0003 (≈ s.e.) |
+
+  - Off-centre resonances decay *faster* than the centre (local exponent ≈ 1.9 at δ = 0.15). So there is no O(1/√k) shoulder in s.
+  - The L²-divergence route (thickened resonances with Σ1/k = ∞) is **not revived**. INFERENCE: the resonant L² mass is summable, for u = 1.
+- **Bug note.** A first e321 run used the direct 3-adic character. That code overflows int64 for k ≥ 20, since 3^k·3^k > 2^63. e315 (k ≤ 16) is unaffected, and the e315 sampler now asserts k ≤ 19.

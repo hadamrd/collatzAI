@@ -32,6 +32,7 @@ def sample(N, theta, k, nterms, rng):
         YR += p3 * np.exp2(-A[:, i].astype(np.float64))
         p3 *= 3.0
     M = 3 ** k
+    assert k <= 19, "int64 overflow in 3-adic products for k >= 20 (use the reduced form, e321)"
     inv2 = pow(2, -1, M)
     Y3 = np.zeros(N, dtype=np.int64)
     for i in range(k):
