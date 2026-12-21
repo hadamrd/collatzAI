@@ -213,9 +213,9 @@ Exhaustive over shell-1 g mod 3^K, θ = 0.51. A branch is bad at depth j if S_j(
 
 **CONJ OL (restated).** Index overlap pairs by total A (the multiplier exponent), and let r range over overlap roots. For θ ∈ (½, 1),
 
-  B_θ = {g ∈ 2 + 3Z₃ : sup_n Q_n(g) = ∞} ⊆ {−1-tower} ∪ {g : v₃(g − r_A) ≥ ω(A) for infinitely many A, along roots r_A of pairs of total A},
+  B_θ = {g ∈ 2 + 3Z₃ : sup_n Q_n(g) = ∞} ⊆ {−1} ∪ {g : v₃(g − r_A) ≥ ω(A) for infinitely many A, along roots r_A of pairs of total A},
 
-for some ω with ω(A)/A → ∞. That is: g is exceptional only if it is super-exponentially well approximated by overlap roots, measured against the total of the coinciding words, or lies on the barrier tower. Exact overlap points belong to the right side trivially (v₃ = ∞).
+for some ω with ω(A)/A → ∞. That is: g is exceptional only if it is super-exponentially well approximated by overlap roots, measured against the total of the coinciding words, or is the barrier −1. (The {−1} term is redundant, since −1 is itself an exact overlap root, e.g. (1,3)~(3,1); reviewer.) Exact overlap points belong to the right side trivially (v₃ = ∞).
 
 - **Status.** CONJ. It is a loose 3-adic analogue of the exact-overlaps conjecture for Bernoulli convolutions. Hochman's conjecture is about dimension; OL is an L²-endpoint statement.
 - **Consequence.** The number of pairs of total A is at most exponential in A. With ω superlinear, the right side has Hausdorff dimension 0 (standard covering), so OL ⇒ dim B_θ = 0 ⇒ Lemma D. Since it is strictly stronger than Lemma D, it is not a route to Lemma D by itself.
@@ -223,3 +223,80 @@ for some ω with ω(A)/A → ∞. That is: g is exceptional only if it is super-
 - **Exact overlaps.** They are countable. D2 (LEAN) and E1 (certified) are genuinely in B_θ for θ near ½. The barrier −1 is the degenerate point: every pair with equal total has equal centre mod 3^{v₃(g+1)}.
 - **Consistency.** OL is consistent with the −1 barrier, with Theorem A (B_θ null where ρ(θ) < 1), and with the K = 12 data. At K = 12 it cannot be contradicted: a random residue already agrees 10.5 digits on average with some L ≤ 5 root.
 - **Tension with l2_geometry §6.6 ("dim ≈ 0.82"): resolved as a mis-reading** (§3). The 0.82 was a decay rate of cumulative-S counts dominated by early levels, not a dimension.
+
+## 7. Height squeeze at g = 2 (orders 19, item H)
+
+**LEAN `BetHeight.root_sep_eq`** (experiments/lean/BetHeight.lean; imports Separation.lean). Take distinct words u ≠ v with letters ≥ 1, equal length k and equal total A. For every z ∈ Z₃ with Gz(z, rev u) = Gz(z, rev v) (for a unit z this means c_u(z) = c_v(z), i.e. z is an overlap root of the pair) and every e:
+
+  3^e ∣ (z − 2) ⇒ 3^e < 3^k·2^A, i.e. v₃(z − 2) < k + A·log₃2.
+
+The general form `root_sep` covers equal length and arbitrary totals, with cross-multiplied offsets and bound 3^k·2^{S_u}·2^{S_v}.
+
+- **Proof idea: a squeeze via the factor theorem, with no derivative bound.**
+  - In Z₃, z − 2 divides Gz(z, r) − Gz(2, r), by induction using z^b − 2^b = (z − 2)(…).
+  - Gz(2, r) is the integer G(r) of Separation.lean.
+  - At an overlap root z, the difference Gz(z, rev u) − Gz(z, rev v) is 0. So z − 2 divides the integer D = G(rev u) − G(rev v).
+  - D ≠ 0 by `offset_inj` (no exact overlaps at 2), and |D| < 3^k 2^A by `G_lt`. Product formula: 3^{v₃(D)} ≤ |D|.
+  - The order's kill criterion (sup|P′| uncontrolled) does not arise: the Newton step is replaced by the exact divisibility (z − 2) ∣ P(2) in Z₃[z].
+- **Standard of truth.**
+  - Replay PASSED: compile; axioms propext, Classical.choice, Quot.sound; no sorry; leanchecker.
+  - Prior-art grep: none. El Jaouhari's "separat" hits are prose; our own Separation.lean bounds |F(w) − F(w′)|₃ at g = 2 but says nothing about roots.
+  - Audit e296:
+    - (1) G(rev w) = 2^A c_w(2) exactly (Fractions, all words L ≤ 4, letters ≤ 5): 0 failures.
+    - (2) For all 589,898 primitive pairs with L ≤ 5, letters ≤ 6, that have a root in 2 + 3Z₃: the root identity holds mod 3^60, the bound holds, and moreover v₃(ρ − 2) = v₃(D) in every case. This is the sharp form, as the Hensel argument of §2 predicts.
+    - (3) Wrong variants fail. W1 (3^e < 3^k, dropping 2^A) fails 5804 times; W2 (v₃(ρ − 2) ≤ v₃(D) − 1) fails on every pair.
+  - **Fresh-agent statement attack: HOLDS on all items.**
+    - Gz = z^A c_w(z) checked with Fractions on 3000 words at 5 parameters; the unreversed wrong variant mismatches 2285 times.
+    - The theorem is non-vacuous. For example (3,4,2)~(5,3,1) has a root with v₃(z − 2) = 3 and D = 54. The maximum found is (2,3,5,6)~(6,4,5,1): v₃ = 7 against a bound of 14.09.
+    - Pairs of different length cannot overlap. Equal length with unequal totals forces z = −1.
+    - Over 273 rationals p/q and all short pairs, every exact overlap sits at g = −1.
+    - Caveat: Lean covers roots in Z₃ only. Algebraic roots outside Q₃ need the same argument in O_K (paper).
+- **How tight is the size part?** The table shows the largest share of the size bound actually used:
+
+  | L | 2 | 3 | 4 | 5 |
+  |---|---|---|---|---|
+  | max of v₃(ρ − 2)/(L + A log₃2) | 0.22 | 0.50 | 0.55 | 0.62 |
+
+  The exact separation is v₃(ρ − 2) = v₃(D(2)): the 3-adic valuation of a nonzero integer of size < 3^L 2^A. The height bound is its archimedean ceiling.
+- **Every rational g (PROVED, paper; under review).** Let g = p/q in lowest terms with 3 ∤ pq, g ≡ 2 mod 3 and g ≠ −1. Let H = max(|p|, |q|) ≥ 2.
+  - Freeness: some prime ℓ ≠ 3 has v_ℓ(g) ≠ 0. In c_w(g) = Σ_j 3^{j−1} g^{−S_j} the terms have pairwise distinct ℓ-adic valuations −S_j·v_ℓ(g). Comparing c_u = c_v term by term from the dominant one forces S_j(u) = S_j(v) for all j, so u = v. Same argument as `offset_inj`.
+  - Squeeze: q^A·Gz(g, r) is an integer of absolute value < 3^k H^A, and z − g divides Gz(z, r) − Gz(g, r).
+  - Hence v₃(z − g) < k + A·log₃H for every overlap root z.
+  - g = −1 is excluded because it is an overlap point (the barrier).
+- **Reading.** g = 2, and every rational g ≠ −1 in the class, is exponentially but never super-exponentially close to the overlap locus, measured in word total A: v₃ < (1 + log₃H)·A. Label: LEAN for g = 2, paper for rational g.
+- **Under CONJ OL (§6) this gives θ_c(2) = ½.**
+  - The right side of OL requires v₃(g − r_A) ≥ ω(A) with ω(A)/A → ∞ for infinitely many A. That is excluded for g = 2 by `root_sep_eq`.
+  - g = 2 is not −1.
+  - So OL ⇒ sup_n Q_n(2) < ∞ for every θ > ½. The diagonal bound Q_n ≥ A₂^n → ∞ for θ < ½ holds for every g, so θ_c(2) = ½, and the same holds for every rational g ≠ −1. At θ = ½ itself, g = 2 also has Q_n → ∞ (LEAN, EHead/ELink).
+  - This is conditional on OL (CONJ). It is not a result about Q_n(2).
+- **Honest scope.** This is a modest extension of the separation lemma: the same product-formula squeeze, transferred from offsets to root distances. Its value is that it is exactly the arithmetic input that the overlap-locus conjecture asks of a parameter. g = 2 meets it, and Liouville-type 3-adic g need not.
+
+## 8. Multi-history determinant (orders 19, item E): NO
+
+**Question.** Take m histories (words of length n) landing in one class mod 3^n. Can an auxiliary integer built from them give, via the product formula, a multiplicity bound better than pairwise separation? Experiment e297, g = 2.
+
+1. **Pairwise separation is vacuous at length n.**
+   - Y mod 3^n depends on exactly n letters.
+   - `separation` / `root_sep` give 3^e < 3^k 2^{S+S′}, which at k = n, e = n always holds.
+   - The only pairwise content is spacing: the m offsets G_i ≡ x·2^A mod 3^n lie in [0, 3^n 2^A), so m ≤ 2^A + 1 per total A. That is the trivial bound.
+2. **Determinants in the binary data (G_i, 2^{A_i}) give nothing new.**
+   - The m-fold binary Vandermonde det[G_i^k 2^{A_i(m−1−k)}] equals ∏_{i<j}(G_j 2^{A_i} − G_i 2^{A_j}), the product of the pairwise minors. This is the classical identity, checked exactly in 400 cases for m = 3, 4.
+   - The 3×3 determinant D3 = det[1, G_i, 2^{A_i}] is ≡ 0 mod 3^n, but only mod 3^n.
+     - It **vanishes identically** for equal totals (402/402 triples).
+     - It also vanishes on 612 structured triples with shared prefixes.
+     - With unequal totals its excess divisibility v₃(D3) − n is random-like: P(≥ 1) = 0.40, P(≥ 2) = 0.108, against 1/3 and 1/9 for random integers (n = 9, letters ≤ 4, 75098 triples).
+   - Both failure modes of the kill criterion occur: the determinant vanishes identically, or it is no better than pairwise.
+3. **The gap that any m-fold method would have to close** (exact DP counts; label VERIFIED):
+
+   | n | max_x N_{2n}(x) | mean | max/mean | trivial 2^{2n}/max |
+   |---|---|---|---|---|
+   | 6 | 4 | 0.63 | 6.3 | 1.0e3 |
+   | 9 | 11 | 1.24 | 8.9 | 2.4e4 |
+   | 12 | 31 | 2.54 | 12.2 | 5.4e5 |
+
+   - The true maximal multiplicity is exponentially below the trivial bound. Its ratio to the mean grows slowly, roughly like √n to n.
+   - Closing that gap is an equidistribution (mixing) statement about the exponent tuples e_j mod 2·3^{n−j−1} (2 is a primitive root mod 3^k).
+   - The product formula sees only archimedean size, and the congruence carries no information beyond mod 3^n. So an auxiliary integer cannot see this gap.
+4. **Verdict (INFERENCE beyond the tested constructions).** E is killed.
+   - Untested: determinants in the n-dimensional digit vectors (2^{e_{ij}})_j. They satisfy a single linear congruence mod 3^n, so the same objection applies. A Heath-Brown-type determinant method in growing dimension n gives exponents that degenerate.
+   - A Stepanov or ERH-type gain would need points of an algebraic variety of bounded dimension and degree. The histories are not such points.

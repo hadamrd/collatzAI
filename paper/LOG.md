@@ -2634,3 +2634,18 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - The third-point test from the overlap condition is pre-registered (ef44279, plus an addendum before the run: R1b not a true prediction, k ≤ 11 already computed).
   - Item 6: CONJ OL recorded, restated after review. Index by word total, not length, since roots of a fixed length accumulate. OL ⇒ dim B_θ = 0 ⇒ Lemma D.
   - Next: e293 K = 14 class counts and late sums; e295 run; E1 Lean instance.
+
+- 2026-12-21, **director's orders (19), borrowed ideas: H and E** (overlap_locus.md §7, §8; e296, e297).
+  - **H: LEAN `BetHeight.root_sep_eq`.** Every 3-adic overlap root z of two distinct words of length k and total A satisfies v₃(z − 2) < k + A log₃2.
+    - Squeeze via the factor theorem: (z − 2) ∣ D(2) ≠ 0 (offset_inj), |D(2)| < 3^k 2^A (G_lt). No P′ bound is needed, so the kill criterion does not arise.
+    - Replay PASSED; prior-art grep none.
+    - Audit e296: 589,898 pair-roots with L ≤ 5, 0 failures; v₃(ρ − 2) = v₃(D) exactly in every case; wrong variants fail.
+    - Fresh agent: HOLDS.
+    - Rational g ≠ −1: PROVED paper (ℓ-adic freeness plus the same squeeze).
+    - Under CONJ OL: θ_c(2) = ½ (conditional).
+  - **E: NO** (kill criterion met, both modes).
+    - Pairwise separation is vacuous at length n.
+    - Binary m-fold determinants factor into pairwise minors (exact), or vanish identically for equal totals.
+    - Excess 3-divisibility is random-like (0.40, 0.108 against 1/3, 1/9).
+    - The gap to close is a mixing quantity: max multiplicity is 5e5 below trivial at n = 12; max/mean = 12.2.
+  - Next: G probes (g versus g^{−1}, g^5, 4g) on the GPU after e293 K = 14 and e295; then T; S.

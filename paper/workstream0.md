@@ -239,3 +239,8 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Fresh-agent statement attack: faithful, no defect. Details in overlap_locus.md §1.
   - Scope: LEAN covers θ ≤ 0.501 only. (½, 0.51512) is computer-assisted (e290 plus an independent Sturm count), not LEAN.
   - **Next lemma:** the E1 instance (g² + g + 3 = 0, pair (1,2,c+1) ~ (3,1,c)) through the same `QgInf_overlap` template with the prefixes changed. The certified range would be up to θ ≈ 0.52 with an L = 4 constant, so a larger Lean range.
+- 2026-12-21 (orders 19, item H). **BetHeight: LEAN** (`root_sep`, `root_sep_eq`, `Gz_sub_dvd`, `pow_lt_of_dvd`).
+  - Statement: overlap roots z of pairs of length k and total A satisfy 3^e ∣ z − 2 ⇒ 3^e < 3^k 2^A.
+  - Separation.lean was added to the lakefile roots, unchanged.
+  - Replay PASSED. Prior-art grep: none. Audit e296. Fresh-agent attack: HOLDS.
+  - Next lemma: the E1 instance of BetOverlap (unchanged plan).
