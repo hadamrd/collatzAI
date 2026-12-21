@@ -316,6 +316,12 @@ Shell 1 only (no folding):
   - Reading (INFERENCE): the contraction rate γ of E Φ² splits into a bulk part (stationary log shape, contracting at about 0.34) and an exceptional part (count × size of supercritical residues), whose mass share is rising (top 1 %: 37 % at k = 10).
     - If the share tends to 1, γ is a pressure: γ = lim (Σ over exceptional residues of V2)^{1/k}. Then LE becomes a thermodynamic-formalism statement about the branch tree of §6.6: pressure < 0 at ½ after the 3^{−k} normalization.
     - This is the first formulation of LE in which the exceptional set enters as a counted object rather than as an error. It is SPECULATION until the share is measured at K ≥ 12.
+- **K = 12 check (θ = ½; VERIFIED).** k ≤ 10 reproduces K = 11 exactly, since Φ_k depends on m mod 3^k only. At k = 11:
+  - The top-1 % share rises again: 0.14, 0.31, 0.36, 0.37, 0.41 for k = 7…11.
+  - The body is unchanged: var log = 1.54, L¹ residual 0.49, slope 0.331.
+  - E√V2/√(E V2) = 0.68, still falling.
+  - Residues with x > 100 number 2, 3, 5 for k = 9, 10, 11, out of 1458, 4374, 13122. The count grows about 1.6× per level against 3× for all residues. Too few to fit an exponent.
+  - The speculation survives one more level and remains SPECULATION. A real test needs the share at k ≥ 13 (K = 14 is about 4 h, deferred) or a direct count of supercritical branches.
 
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.

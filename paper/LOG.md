@@ -2698,3 +2698,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Why: κ is supported off 3Z, and the compressed Toeplitz form has a 2×2 Bloch symbol.
   - Status: the upper bound is PROVED (paper) for the unprojected quotient; the layer-projected quotient is VERIFIED for k ≤ 6. The wrong variant (unrestricted support) gives 5/3.
   - The bound is still > 1 for every θ, so this tightens constants only.
+- 2026-12-21, **e305 at K = 12 (θ = ½).** At k = 11 the top-1 % share is 0.41 (rising from 0.37), var log stays at 1.54, and the x > 100 count is 2, 3, 5 for k = 9–11. The pressure speculation survives one level. VERIFIED. Next: the P/B/B2 review, then a direct count of supercritical branches versus V2 mass.
