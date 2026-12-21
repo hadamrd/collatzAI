@@ -231,6 +231,30 @@ Exhaustive over shell-1 g mod 3^K, θ = 0.51. A branch is bad at depth j if S_j(
     - The criteria stay as committed; the result will be read with this caveat.
   - result: §5b.
 
+### 5b. Result of the pre-registered third-point test (e295; K = 18, θ = 0.51, run after the addendum)
+
+| point | certified θ_c^(4) | gm λ_{14..17} | excess e_14 … e_17 | z₁₇ |
+|---|---|---|---|---|
+| E1 | 0.5199 | **1.1088** | +0.139 (flat) | +2570 |
+| D2 | 0.5063 | **1.0729** | +0.102 (flat) | +1868 |
+| R1b | 0.5066 | **1.0546** | +0.083 (flat) | +1538 |
+| **D4** | 0.5051 | **1.0103** | +0.038 (flat) | +701 |
+| **R5** | 0.5045 | **1.0037** | +0.031 (flat) | +571 |
+| W (weak root) | 0.500006 | 0.9736 | ±1.5e−4 (sign changes) | +1.7 |
+| B (half-spin) | — | 0.9746 | +1.8e−3 → +7e−4 | +12.8 |
+| g = 2 | — | 0.9744 | +9.5e−4 → +7.6e−4 | +14.0 |
+| rand1, rand2 | — | 0.9735, 0.9735 | ~1e−5 | 0.0, −1.1 |
+
+- **P1 PASS.**
+  - The honest targets D4 and R5 are supercritical at θ = 0.51, above their certified θ_c^(4) of 0.5051 and 0.5045. So the true θ_c exceeds the L = 4 certificate, as predicted.
+  - R1b also passes, but it was not a genuine prediction (addendum).
+- **P2 PASS.** B is subcritical, with a decaying excess like g = 2's.
+- **P3 FAIL.** The weak root's excess is invisible at depth 17: its sign changes and its size is about 1e−4.
+- **P4 PASS.** The Spearman correlation between θ_c and e₁₇ is 0.943.
+- The controls are valid.
+- **Structure (VERIFIED).** At every strong overlap root the excess is flat in k: λ_k has converged to a supercritical rate λ_∞(r) > M̄. At g = 2 and B it decays instead. Exact overlap roots are a different kind of exception from the "slow outliers" 2 and B.
+- **Answer to item 5.** The overlap condition predicts third points, and the prediction works (D4, R5). The half-spin condition predicts none.
+
 ## 6. CONJ (item 6): the overlap-locus conjecture
 
 **Overlap roots of a fixed length accumulate** (reviewer). The length-3 family (1, 3+s, b)~(3, s, b+1) (s = 1 gives D4) has, for s = 2·3^k, roots converging to the root ρ of g² + g − 3 (1119426026 mod 3^19), with v₃(r_s − ρ) = 4, 5, 6, 7 for k = 2…5. So indexing by word length alone is wrong: there are infinitely many roots per length. **CORRECTION** of the first draft, which indexed by length and claimed an equivalence.

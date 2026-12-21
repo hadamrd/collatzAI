@@ -2664,3 +2664,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Kernel log: both were cgroup OOM kills of our python (05:22 UTC, a CUDA process with 4.9 GB RSS and the container over its limit; 14:31:38, a 31.7 GB CPU-only python, most likely a reviewer agent's uncapped script). The pod has memory.oom.group = 1, so the whole container died.
   - The cgroup tree is read-only, so no own cgroup is possible. Fix: RLIMIT_DATA, which unlike RLIMIT_AS is compatible with CUDA (verified), applied by run_capped (`--rss`, plus a process-group watchdog) and by a venv sitecustomize.py (12 GB default) for every python, agents included. Rule recorded in CLAUDE.md §3.
   - The e293 K = 14 run was lost. Q_batch has no leak (flat 256 MB over 1000 calls), but K = 14 needs ≈ 4 h of GPU at B = 20. Deprioritised: item 3 is answered by the K = 12 late statistic.
+- 2026-12-21, **e295 third-point test (pre-registered ef44279 + addendum).**
+  - P1 PASS: D4 and R5 are supercritical at 0.51 (gm λ = 1.0103, 1.0037) beyond their certified θ_c^(4).
+  - P2 PASS: B is subcritical (0.9746).
+  - P3 FAIL: weak-root excess invisible.
+  - P4 PASS: Spearman 0.943.
+  - The excess at overlap roots is flat in k (converged supercritical λ); at 2 and B it decays.
