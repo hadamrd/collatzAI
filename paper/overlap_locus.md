@@ -592,3 +592,20 @@ No non-collision polynomial root is persistently bad. The weak collision roots (
 - **Strategic note.** g = 2 is super-separated: a typical g is closer to collision roots than the height bound H allows for 2 (about 1.26·A digits against 1.13·A; e301 Hyp_1 fractions 0.953 → 0.900 as L goes 4 → 5). So 2 lies in a measure-zero class (INFERENCE).
   - No almost-every-g theorem (Lemma D) can reach 2 by itself.
   - The right target is Hochman-type: exponential separation ⇒ θ_c(g) = ½ (CONJ-R, §7.15 of l2_geometry).
+
+## Numerical θ_c of the three strongest roots by single-point depth recursion (e336, depth 16; 2026-12-21)
+Greedy persistent-lift continuation from k = 12 to 16 follows each root exactly: final g ≡ E1, D2, R1b mod 3^17 (the first 12 digits are seeded from the e335 residues). λ₁₆ (δ_{k+1}/δ_k at the point; checked against brute force for k ≤ 10 by the §7.8h reviewer):
+
+| θ | 0.50 | 0.51 | 0.52 | 0.53 | 0.54 | 0.55 | 0.56 | 0.57 |
+|---|---|---|---|---|---|---|---|---|
+| E1 | 1.1298 | 1.1089 | – | 1.0676 | 1.0471 | 1.0266 | 1.0060 | 0.9854 |
+| D2 | 1.0958 | 1.0725 | 1.0496 | 1.0269 | 1.0044 | 0.9821 | – | – |
+| R1b | 1.0794 | 1.0545 | 1.0297 | 1.0050 | 0.9804 | 0.9559 | – | – |
+
+- **Numerical θ_c (λ_∞ = 1; INFERENCE, depth 16).**
+  - E1 ≈ 0.563–0.565 (Aitken on λ₁₇, §7.8h review).
+  - **D2 ≈ 0.542**; its λ drifts down by ≈ 0.0006 over 2 levels, so the true value is slightly lower.
+  - **R1b ≈ 0.532**; its λ drifts down by ≈ 0.0003.
+- These are consistent with the earlier "true θ_c(D2) ≈ 0.53–0.54" (§1).
+- **The ordering differs from the certificates.** §1b notes that "at L = 7 R1b certifies above D2", but numerically D2 (0.542) > R1b (0.532). So F_L certificate rankings are not reliable guides to the true θ_c ordering (INFERENCE). As with E1 (certified sequence saturating near 0.546 against a true ≈ 0.564), the certificates seem to stop short.
+- Φ along the roots at k = 16, θ = ½: E1 0.2504, D2 0.1914, R1b 0.1588; ρ ≈ 0.50 for all three.

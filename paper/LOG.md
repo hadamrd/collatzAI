@@ -2851,3 +2851,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-21, **Sibling path (e336).** Off E1 at level 13 (Φ = −⅛, λ = 0.936): at level 14 Φ ≈ 2e−4 (600× cancellation), then it regrows to 0.0074 by level 16 (≈ 20× the bulk scale). The cancellation mechanism is unexplained. VERIFIED.
 - 2026-12-21, CORRECTION (self): the sibling's 2e−4 is the bulk rms scale (≈ 3.5e−4 at k = 14), so it is loss of resonance, not special cancellation. Greedy regrowth is selection-biased; the fair statistic is e337's age table (ages 3–4 ≈ 10× bulk per residue).
 - 2026-12-21, CORRECTION to the correction: the rms figures I quoted were wrong (true rms 3.8e−3 at k = 12; median 7.5e−4). The sibling's 2e−4 at k = 14 is ≈ the bulk median, so the conclusion stands. Lesson: no numbers in notes before the check prints.
+- 2026-12-21, **θ_c of the overlap roots (e336, depth 16; overlap_locus, new section).**
+  - Numerical θ_c: E1 ≈ 0.564, D2 ≈ 0.542, R1b ≈ 0.532 (greedy continuation matches each root mod 3^17).
+  - The true order D2 > R1b reverses the L = 7 certificate order; the certificates stop short of the true θ_c. INFERENCE.
