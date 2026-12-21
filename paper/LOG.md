@@ -2791,3 +2791,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - s > 0: Z_k/b^k → 0 for z > 1 (R → −ζ(z); VERIFIED trend). The pole-line finite part diverges linearly, and z < 1 diverges.
   - No positive-width strip at any s ≠ 0, so the prediction is not confirmed and the kill is not met. Only the convergence *rate* closes at s = 0: D(s) = log cosh(s ln3/2) (INFERENCE).
   - Next: a review; if Z3 continues, a w-dependent growth rate (pressure).
+- 2026-12-21, **(P) at K = 11 (e329).**
+  - The class-wise max of π̄_k/π̄_{k−1} *falls* toward 1/3 as k grows (w = 3: 0.390 → 0.353; w = 8: 0.339), with no extreme-value drift, unlike V and VF̄.
+  - Shell-1 E π|P| ratios decay geometrically, with limit ≈ 2.06 (Gaussian 2).
+  - The class-averaged δ ratio is 1.000.
+  - (P) is the uniform piece; the LE₂-W obstruction is the phase/(T) part. VERIFIED. A K = 12 extension is running.

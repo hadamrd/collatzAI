@@ -444,6 +444,18 @@ Notation: V_{w,k}(m₀) is the average of Φ_k² over the top w digits (e313); c
     - The one-sided class-wise frozen bound is not refuted at w ≥ 5 (k ≤ 10).
     - So the remaining obstruction is (T): the top-digit dependence of the spectrum, median 0.10–0.28, max 0.79, rising.
     - The "V ratio = (P) × phase factor" bookkeeping is a tautology, so after (P) the content is LE₂-W's, now localized to (T) at w ≥ 5.
+- **(P) has no extreme-value drift (e324 K = 11, θ = ½, shell 1; VERIFIED; e329, data/e329_K11.txt).**
+  - Class-wise max (median) of π̄_k/π̄_{k−1}:
+    - w = 3: 0.390 (0.349) at k = 7, falling to 0.353 (0.337) at k = 11;
+    - w = 5: 0.355 → 0.346;
+    - w = 8: 0.340 → 0.339.
+
+    The max *decreases* toward 1/3 as the number of classes grows. This is the opposite of V and VF̄, whose class max drifts up (§7.8c, the e325 table).
+  - The unnormalized class energy δ_k²π_k (class average) has ratio range 0.322–0.346 (w = 5) and 0.334–0.340 (w = 7) at k = 11.
+  - The class-averaged δ_k ratio is 1.000 ± 0.001 for w ≥ 3 (the digit martingale of §6.4: E[λ | F] = M̄ + X with X tiny).
+  - Shell-1 E π_k|P_k|: 1.739, 1.812, 1.882, 1.940, 1.976, 2.010, 2.032 (k = 5…11). The per-level ratios 1.042, 1.039, 1.031, 1.019, 1.017, 1.011 decay roughly geometrically (≈ 0.75), so the extrapolated limit is ≈ 2.06, near the complex-Gaussian value 2 (INFERENCE: L⁴ dimension of the layer spectrum = 1).
+  - **Reading.** Of the three pieces, (P) is the one that is uniform and improving with k. The obstruction to LE₂-W is entirely the phase-factor/(T) part, which is where the self-reference lives.
+  - **Proof idea for (P) (SPECULATION; literature not checked).** κ̂_{k+1} = K_k·(S_θ ⊙ κ̂_k), where K_k(u,ξ) = Σ_{σ,j} e(ξj/3^k)e(−u·log₄(1+3σ4^j)/3^{k+1}) is a fixed mixed exponential sum modulo a prime power. Such sums have exact stationary-phase evaluations (Cochrane–Zheng type, to be SOURCED). A near-Gaussian L⁴ of the image would then follow from the critical-point structure of K_k. Not pursued yet.
 
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
