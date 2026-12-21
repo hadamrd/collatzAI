@@ -266,6 +266,17 @@ Shell 1 only (no folding):
 - Data (shell 1): 2E|A₊|²/E π ≈ 0.30–0.42 (½) and 0.37–0.65 (0.6), against 1 for an independent phase.
 - Next (theory): find the mechanism making ℓ₀(g) avoid the half-spectrum peaks of κ_g; and an exact recursion for A₊ along the letter expansion (Y = g^{−a}(1+3Y′) relates κ_k to κ_{k−1} through the multiplier S_θ).
 
+### 7.8b LE₂ via two-digit averaging: set-up (orders 20, "resume LE2"; DRAFT plan, nothing proved yet)
+- **Coordinates.** Write g = −4^m. The layer spectrum p_u at level k depends on m mod 3^{k−1}; the phase ℓ = 2m mod 3^k depends on m mod 3^k.
+- **One-digit average (§7.8, PROVED).** Averaging over m ↦ m + t·3^{k−1} gives E_t Φ_k(cℓ)² = 2|A₊(cℓ₀)|². The spectrum stays fixed, so the self-reference survives.
+- **Two-digit average.** Fix m₀ = m mod 3^{k−2} and average over m = m₀ + s·3^{k−2}, s ∈ Z/9.
+  - s mod 9 moves the phase.
+  - s mod 3 also moves the spectrum: the level-k multiplier uses z = e(mξ/3^{k−1}), which changes by e(sξ/3) on the top layer 3 ∤ ξ of κ_{k−1}.
+- **If the spectrum were frozen**, the average would be E_s Φ_k² = 2Σ_{r∈{1,4,7}} |A_r|², with A_r = Σ_{u≡r (9)} p_u e(uℓ₀′/3^k): one more dephasing step.
+- **Target lemma (LE₂-step).** An exact formula for E_{s∈Z/9} Φ_k(cℓ)² in terms of level-(k−1) spectral data and the top-layer rotation e(sξ/3). Then a contraction E_{2 digits} Φ_k² ≤ γ·E_{2 digits} Φ_{k−1}² + (small), with γ < 1 in shell 1.
+- Data to match: γ ≈ 0.36 at θ = ½ (§7.7).
+- **Kill.** The exact formula contains a term not controlled by level-(k−1) data, e.g. one depending on the self-referential phase at the same digits. In that case record that two-digit averaging fails for the same reason one-digit averaging does.
+
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
 - The family {C_n(c)} does **not** close under one more letter step. Expanding C_{n+1}(c) produces overlaps along general affine maps y ↦ uy + b: the additive "1+" in Y = g^{−a}(1+3Y′) breaks the pure twist family. This is the algebraic face of §7.4 (L² closes one step; nothing beyond).
