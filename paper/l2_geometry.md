@@ -82,3 +82,75 @@ Lemma D, the sharp a.e. statement, is equivalent to the feedback not winning on 
   - Target: E_shell[coupling_k · Q] ≤ C·λ^k with λ < 1 for θ > ½. That would give the sharp averaged threshold, improving Theorem A from θ* = 0.504 to ½.
   - Note: this is a mean statement, not yet a.e.
   - Caveat: deep shells need the shell-s version of the model. The model's shell-s contribution ~ (5/9)^s converges. Whether the true deep-shell coupling stays controlled for θ slightly above ½ is exactly the barrier question (§4.1 of the note), so the sharp averaged threshold is not claimed.
+
+## 6. Layer geometry: orthogonal tower, product law, cascade (2026-12-21, user: "with a scalar product comes a lot of geometry")
+
+### 6.1 Product law (PROVED, paper; VERIFIED err 7.5e−14, all 729 g ≡ 2 mod 3 mod 3⁷, θ = ½, 0.51)
+
+The 3-adic subgroup tower splits the density vector into orthogonal layers v_k (frequency order k): Q = Σ‖v_k‖².
+- Layer k depends only on Y mod 3^k, i.e. on g mod 3^k.
+- Its phases depend only on ℓ mod 3^k, i.e. on g mod 3^{k+1}.
+- Hence the layers are level-independent, and with δ_k = Q_k − Q_{k−1}:
+
+  **δ_{k+1}(g) = λ_k(g)·δ_k(g)**, where λ_k(g) = ⟨v_k, W(U_ℓ)v_k⟩/‖v_k‖² is the Rayleigh quotient of the Poisson metric on layer k.
+
+So Q_n(g) = Q₁ + δ₁·Σ_j Π_{1≤k<j} λ_k(g).
+
+### 6.2 Harnack band (PROVED)
+
+Q_n/Q_{n−1} and every λ_k equal A₂ times a positive harmonic function at the point θ² of the disc, normalized by its value at 0 (Herglotz). Hence
+
+  (1−θ)²/(1+θ²) · 3 ≤ λ_k ≤ 3(1+θ²)/(1+θ)²,
+
+which is 0.6 ≤ λ ≤ 5/3 at ½. The top is attained by the g ≡ −1 coset (VERIFIED: max λ_k = 5/3 at every k).
+
+### 6.3 First-moment criterion (PROVED, paper)
+
+If Σ_k E_g|λ_k(g) − M̄_k| < ∞, then for θ > ½, Q_n(g) is bounded for almost every g.
+
+Proof: monotone convergence gives Σ|λ_k − M̄_k| < ∞ a.e. With λ, M̄ ≥ W_min > 0 this gives Σ|log λ_k − log M̄_k| < ∞. So Π λ_k ≤ C(g)·Π M̄_k, and M̄_k → A₂ < 1.
+
+This would be the L² content of Lemma D, the sharp a.e. theorem. There is no feedback issue: it is a pure first-moment condition.
+
+Data (VERIFIED, exhaustive, all shells), E|λ_k − M̄_k| for k = 1..6:
+- θ = ½: 0.317, 0.211, 0.109, 0.060, 0.034, 0.019 (ratios 0.66, 0.52, 0.55, 0.56, 0.56).
+- θ = 0.51: 0.325, 0.216, 0.113, 0.061, 0.035, 0.019.
+
+The decay is geometric, ≈ 0.56/layer, nearly θ-independent, close to ρ₀ = 5/9. **CONJ (Layer Equidistribution, LE): E|λ_k − M̄_k| ≤ C·β^k with β < 1.** LE implies the sharp a.e. L² theorem for all θ > ½.
+
+### 6.4 Digit martingale (PROVED, paper)
+
+The top digit of g (position k) leaves the layer-k spectrum fixed and rotates its phases by cube roots of unity. So
+
+  E[λ_k | g mod 3^k] = A₂·Σ_{3|c} θ^{2|c|}·σ̂_k(c).
+
+Only lags ≡ 0 mod 3 survive, and |X_k| ≤ 2A₂θ⁶/(1−θ⁶) (≈ 0.032 at ½). The remainder is a bounded martingale difference, so (1/n)Σ(log λ_k − E[log λ_k | F_k]) → 0 a.s. (Azuma). Jensen gives E[log λ | F] ≤ log E[λ | F].
+
+Consequence: a.s. lim sup (1/n) log Π λ_k ≤ lim sup avg log(M̄_k + X_k).
+- The uniform bound on X_k alone gives only θ > 0.512, worse than Theorem A.
+- The gain must come from the decay of X_k (to be measured, e264).
+
+### 6.5 Cascade reading (INFERENCE)
+
+Q is a multiplicative cascade on the boundary of the 3-regular coset tree, with edge weights λ_k.
+- The mean (Theorem A) is the annealed quantity, log E λ.
+- Lemma D is the quenched quantity, E log λ.
+- By Jensen, quenched < annealed: the classic annealed/quenched gap (Kahane–Peyrière, directed polymers). This explains why the a.e. threshold can be ½ while Theorem A's mean method stops at 0.504.
+
+Measured median per-g mean log λ₁..₆: −0.037 at ½, −0.066 at 0.51 (log A₂ = −0.027).
+
+### 6.6 Baire (OPEN test, e265)
+
+B = {g : sup_n Q_n(g) = ∞} is a G_δ set (each Q_n is locally constant). If greedy digit choices keep the mean log λ > 0 inside every coset, B is dense, so a topologically generic g fails while (conjecturally) almost every g succeeds.
+
+### Toolkit status
+
+| tool | result |
+|---|---|
+| Hilbert / Pythagoras / Rayleigh | product law (PROVED + VERIFIED) |
+| Herglotz + Harnack | sharp a-priori band (PROVED) |
+| Weyl / Koksma–Hlawka | LE ⟺ layer spectra equidistribute against W (reformulation) |
+| Doob / Azuma / Jensen | only the lag-3 predictable part matters a.s. (PROVED) |
+| cascades | annealed/quenched explanation (INFERENCE) |
+| Baire | G_δ set; density being tested |
+| Birkhoff–Hopf | candidate to prove the 0.56 decay (not attempted) |
