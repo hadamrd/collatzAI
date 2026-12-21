@@ -73,7 +73,7 @@ def run_batch(gs, wrong=False):
     mL = dl_top[(-lifts) % MT]                                        # m mod 3^K per lift
     m = xp.asarray(mL[:, 0])
     Q = np.zeros((B, K+1)); Q[:, 0] = 1.0
-    lam = np.zeros((B, K)); lamK = np.zeros((B, 3)); PI = np.zeros((B, K))
+    lam = np.zeros((B, K)); lamK = np.zeros((B, 3)); PI = np.zeros((B, K+1))
     Khat = xp.ones((B, 1), dtype=complex)                            # FFT of kappa_0 (Z/1)
     for k in range(1, K+1):
         N = 3**(k-1); Mk = 3**k
@@ -93,7 +93,7 @@ def run_batch(gs, wrong=False):
         uu = xp.arange(Mk)[prim]
         Ssum = S.sum(1)
         pik = (S**2).sum(1)/Ssum**2          # layer participation pi_k = sum p_u^2 (normalized layer 4-energy)
-        PI[:, k-1 if k == K else k] = xp.asnumpy(pik) if xp is not np else pik
+        PI[:, k] = xp.asnumpy(pik) if xp is not np else pik
         def lam_for(mm):
             ell = (2*mm) % Mk
             zz = xp.exp(2j*np.pi*((ell[:, None]*uu[None, :]) % Mk)/Mk)
@@ -166,9 +166,13 @@ for j in range(2, K+1):
     print(f"{j:2d}  {f:.5f}      {f/pf if pf else 0:.3f}   {S[:, j-2].max():+.4f}")
     pf = f
 print(" k   E sqrt(pi_k)   E|lam-Mbar|/E sqrt(pi_k)   E pi_k * |P_k|    (L4 / participation test; |P_k| = 2*3^(k-1))")
-for k in range(1, K):
-    sp = np.sqrt(PI[:, k]).mean(); d = np.abs(lam[:, k]-mp(k)).mean()
-    print(f"{k:2d}  {sp:.4e}     {d/sp:.4f}                    {PI[:, k].mean()*2*3**(k-1):.4f}")
+gauss = lambda k: np.sqrt(2/np.pi)*A2*np.sqrt(2*r*r/(1-r*r))   # Gaussian-spectrum prediction of the ratio
+print(f"     Gaussian-spectrum prediction of the ratio: {gauss(0):.4f};  Gaussian 4th moment gives E pi_k |P_k| -> 2")
+for k in range(1, K+1):
+    vals = lam[:, k] if k < K else lamK.reshape(-1)
+    pk = PI[:, k] if k < K else np.repeat(PI[:, k], 3)
+    sp = np.sqrt(pk).mean(); d = np.abs(vals-mp(k)).mean()
+    print(f"{k:2d}  {sp:.4e}     {d/sp:.4f}                    {pk.mean()*2*3**(k-1):.4f}")
 if OUT:
     np.savez_compressed(OUT, theta=th, K=K, base=base, Q=Q, lam=lam, lamK=lamK, PI=PI)
     print("saved", OUT)

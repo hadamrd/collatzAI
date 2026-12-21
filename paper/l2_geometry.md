@@ -220,3 +220,19 @@ Branches with odd letter difference are exactly orthogonal (sign character, disj
   - The depth-7 estimate "dim ≈ 0.82" is not stable. The same formula gives ≈ 0.64 at j = 12 and is still falling. Do not quote 0.82.
   - The best shell-1 branch still climbs, ≈ +0.09/layer (S₁₂ = +0.988).
 - All-shell max S_j and max λ only show the trivial g ≡ −1 branch.
+
+### 7.6 Test of the L⁴ mechanism (VERIFIED, e267 with the PI output, exhaustive mod 3^12, k ≤ 11)
+Decomposition: E|λ_k − M̄_k| = [spectral factor E√π_k] × [phase factor R_k].
+- **Spectral factor:** E π_k·|P_k| = 1.00, 1.32, 1.55, 1.67, 1.81, 1.91, 1.99, 2.06, 2.11, 2.16, 2.18 (θ = ½, k = 1..11); θ = 0.6 is within 0.03 of this.
+  - A Gaussian (chaotic) layer spectrum gives exactly 2 (E|X|⁴ = 2(E|X|²)²). The data approach 2 and overshoot slowly (+1.5 %/layer at k = 11).
+  - This matches β ≈ 0.58 being slightly above 3^{−1/2}.
+- **Phase factor**, with a parameter-free Gaussian prediction: Φ ~ N(0, π_k), independent over the lags c, gives R = √(2/π)·A₂·√(2r²/(1−r²)).
+  - θ = ½: predicted 0.2913; measured R_k = 0.289, 0.287, 0.286, 0.285, 0.291 (k = 7..11). **Agreement ≈ 2 %.**
+  - θ = 0.6: predicted 0.3266; measured 0.374, 0.385, 0.399, 0.410, 0.434 (k = 7..11). **Above the prediction and rising ≈ 3–6 %/layer.** At larger r the phases are not decorrelated.
+  - Candidate cause (CONJ, to test): near-invariance of the layer spectrum under u ↦ 2u (g ≡ 2 mod 3), which correlates Φ(2ℓ) with Φ(ℓ).
+  - E|λ−M̄| still decays at θ = 0.6, because the spectral factor shrinks ≈ 0.58/layer.
+- **Reading:**
+  - LE ⟸ (a) layer multiplicative energy π_k ≤ C(1+ε)^k·3^{−k} (near-Gaussian L⁴), and (b) a phase factor of subexponential growth.
+  - (a) is a sum-product-type Fourier statement about 1+3Y. (b) is the self-referential coupling between ℓ(g) and κ_g.
+  - At θ = ½ the data say (b) is pure decorrelation. At θ = 0.6 (b) carries real, slowly growing structure. This is the next thing to understand.
+- Depth-13 LE (θ = ½, all 1 594 323 g mod 3^14, 1898 s GPU): E|λ_13 − M̄| = 4.302e−4, ratio 0.592. E·3^{k/2} = 0.543 at k = 13 (0.505 at k = 6).

@@ -2487,3 +2487,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - LE read as an L⁴ / sum-product statement (INFERENCE).
   - LEAN: `BetParity` (gbrg_parity_orth, offd_parity_split, Xg_parity_split): for g ≡ 2 mod 3, branches of different letter parity are exactly orthogonal. Replay PASSED (standard axioms, leanchecker exit 0). Prior-art grep (EJ e4a195f, re-cloned): none. Audit e268 (exact Fractions): 0 failures; 2112 nonzero same-parity cross terms (non-vacuous); the wrong variant g ≡ 1 mod 3 fails (84 nonzero cross-parity products). Fresh-agent statement audit: no defect. It proved in Lean that the split fails without hg (g = 1: X = 6 vs 0) and that X ≠ 0 (non-vacuous). Scope: every finite letter truncation L; the infinite-letter limit (routine monotone) is not in Lean.
   - Next: the twist lemma (cross term = P_aP_b·twisted autocorrelation at g^{2c}) in Lean; the L⁴ participation test (e267 PI output).
+- 2026-12-21, L⁴ mechanism test (e267 PI, k ≤ 11) and depth 13 (l2_geometry §7.6).
+  - Depth 13 (θ = ½): E|λ_13 − M̄| = 4.30e−4, ratio 0.592 (VERIFIED).
+  - Layer participation: π_k·|P_k| → 2.18, near the Gaussian value 2.
+  - Phase factor at θ = ½: 0.285–0.291, against the parameter-free Gaussian prediction 0.2913 (≈ 2 %).
+  - At θ = 0.6 it rises 0.37 → 0.43, above the prediction 0.327: the phases are not decorrelated there.
+  - Next: test the u ↦ 2u near-invariance of the layer spectrum (corr Φ(ℓ), Φ(2ℓ)); Lean twist lemma.
