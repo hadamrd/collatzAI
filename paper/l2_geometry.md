@@ -236,3 +236,20 @@ Decomposition: E|λ_k − M̄_k| = [spectral factor E√π_k] × [phase factor R
   - (a) is a sum-product-type Fourier statement about 1+3Y. (b) is the self-referential coupling between ℓ(g) and κ_g.
   - At θ = ½ the data say (b) is pure decorrelation. At θ = 0.6 (b) carries real, slowly growing structure. This is the next thing to understand.
 - Depth-13 LE (θ = ½, all 1 594 323 g mod 3^14, 1898 s GPU): E|λ_13 − M̄| = 4.302e−4, ratio 0.592. E·3^{k/2} = 0.543 at k = 13 (0.505 at k = 6).
+
+### 7.7 Lag diagnostics: CORRECTION to §7.6, and the LE₂ form (VERIFIED, e267, k ≤ 10, exhaustive mod 3^12)
+**CORRECTION (§7.6):** the 2 % agreement at θ = ½ with the "independent Gaussian phase" prediction is **not** evidence for that model. The model's ingredients fail:
+- All shells: E Φ₁²/E π grows 1.00 → 1.75 (½) and → 2.18 (0.6) at k = 10, and corr(Φ(ℓ), Φ(2ℓ)) ≈ +0.39–0.66.
+- Both effects come from the high shells, where v₃(ℓ) ≥ 1 folds the phases onto coarser layers.
+
+Shell 1 only (no folding):
+- corr(Φ₁, Φ₂) ∈ [−0.03, +0.04] for k ≥ 5. **The dilation hypothesis of §7.6 is FALSIFIED in shell 1.**
+- E Φ₁²/E π = 0.30–0.42 (½) and 0.37–0.65 (0.6): below 1, slowly rising (≈ 1.04–1.10/layer). At its own phase ℓ(g) the layer spectrum of g is *less* resonant than at a random phase. That is a favourable self-reference.
+- Kurtosis of Φ₁: 1.5, 2.5, 3.4, 6.2, 12, 30, 69, 166, 405 (½, k = 2..10), ≈ ×2.4/layer. The deviation is **intermittent**: carried by sparse sets of g (cascade picture, §6.5), far from Gaussian.
+- The phase factor E|λ−M̄|/E√π in shell 1: 0.19–0.20 (½) and 0.25–0.30 (0.6).
+
+**CONJ LE₂ (shell 1):** E_shell1 Φ_k(cℓ)² ≤ Cγ^k with γ < 1, uniformly over units c.
+- LE₂ ⇒ LE in shell 1 (Cauchy–Schwarz, then the r^{|c|}-weighted sum over c) ⇒ the first-moment criterion of §6.3 there.
+- Data (c = 1): γ ≈ 0.36 (½) and ≈ 0.37 (0.6), far below 1.
+- LE₂ is a normalized 4-copy quantity: δ_k·Φ_k(ℓ) is the layer-k twisted-collision increment at twist g².
+- Not new: the unnormalized variant Σ E|δ_{k+1} − M̄_kδ_k| < ∞ is e266's decoupling recursion, equivalent in strength to the per-shell Lemma D (annealed).

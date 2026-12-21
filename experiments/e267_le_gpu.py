@@ -73,7 +73,7 @@ def run_batch(gs, wrong=False):
     mL = dl_top[(-lifts) % MT]                                        # m mod 3^K per lift
     m = xp.asarray(mL[:, 0])
     Q = np.zeros((B, K+1)); Q[:, 0] = 1.0
-    lam = np.zeros((B, K)); lamK = np.zeros((B, 3)); PI = np.zeros((B, K+1))
+    lam = np.zeros((B, K)); lamK = np.zeros((B, 3)); PI = np.zeros((B, K+1)); F1 = np.zeros((B, K+1)); F2 = np.zeros((B, K+1))
     Khat = xp.ones((B, 1), dtype=complex)                            # FFT of kappa_0 (Z/1)
     for k in range(1, K+1):
         N = 3**(k-1); Mk = 3**k
@@ -102,11 +102,16 @@ def run_batch(gs, wrong=False):
             return xp.asnumpy(out) if xp is not np else out
         if k < K:
             lam[:, k] = lam_for(m)        # m mod 3^K suffices (k+1 <= K)
+            for c, Fc in ((1, F1), (2, F2)):   # Phi_c = sum_u p_u e(u c l / 3^k)  (lag-c phase sums, mean 0 for k >= 2)
+                ell = (2*c*m) % Mk
+                ph = xp.cos(2*np.pi*((ell[:, None]*uu[None, :]) % Mk)/Mk)
+                v = (ph*S).sum(1)/Ssum
+                Fc[:, k] = xp.asnumpy(v) if xp is not np else v
         else:
             for t in range(3):
                 lamK[:, t] = lam_for(xp.asarray(mL[:, t]))   # lambda_K lives in lamK
         del S
-    return Q, lam, lamK, PI
+    return Q, lam, lamK, PI, F1, F2
 
 base = np.array([g for g in range(3**K) if g % 3 == 2], dtype=np.int64)
 
@@ -123,7 +128,7 @@ if CHECK:
         z = np.exp(2j*np.pi*u*dl[(g*g) % Mk]/Nk)
         return ((A2*(1-r*r)/np.abs(1-r*z)**2)*s).sum()/s.sum()
     for wrong in (False, True):
-        Q, lam, lamK, _ = run_batch(base, wrong=wrong)
+        Q, lam, lamK, *_ = run_batch(base, wrong=wrong)
         eQ = eL = 0.0
         for i, g in enumerate(base):
             for t in range(3):
@@ -138,14 +143,14 @@ if CHECK:
 
 # ---- production run ---------------------------------------------------------------------------------------------
 Bsz = max(1, min(len(base), int(4e7 // 3**K)))
-Qs, Ls, LKs, PIs = [], [], [], []
+Qs, Ls, LKs, PIs, F1s, F2s = [], [], [], [], [], []
 t0 = time.time()
 for b0 in range(0, len(base), Bsz):
-    Q, lam, lamK, PI = run_batch(base[b0:b0+Bsz])
-    Qs.append(Q); Ls.append(lam); LKs.append(lamK); PIs.append(PI)
+    Q, lam, lamK, PI, F1, F2 = run_batch(base[b0:b0+Bsz])
+    Qs.append(Q); Ls.append(lam); LKs.append(lamK); PIs.append(PI); F1s.append(F1); F2s.append(F2)
     if (b0 // Bsz) % 20 == 0:
         print(f"  batch {b0//Bsz+1}/{-(-len(base)//Bsz)}  {time.time()-t0:.0f}s", flush=True)
-Q = np.concatenate(Qs); lam = np.concatenate(Ls); lamK = np.concatenate(LKs); PI = np.concatenate(PIs)
+Q = np.concatenate(Qs); lam = np.concatenate(Ls); lamK = np.concatenate(LKs); PI = np.concatenate(PIs); F1 = np.concatenate(F1s); F2 = np.concatenate(F2s)
 print(f"theta={th} K={K} #g={3*len(base)} (mod 3^{K+1})  A2={A2:.6f}  wall={time.time()-t0:.0f}s")
 print(" k   Mbar_k    E[lam_k]   E|lam-Mbar|  ratio   sd        min lam  max lam   E Q_k")
 prev = None
@@ -173,6 +178,16 @@ for k in range(1, K+1):
     pk = PI[:, k] if k < K else np.repeat(PI[:, k], 3)
     sp = np.sqrt(pk).mean(); d = np.abs(vals-mp(k)).mean()
     print(f"{k:2d}  {sp:.4e}     {d/sp:.4f}                    {pk.mean()*2*3**(k-1):.4f}")
+sh1 = (base % 9 != 8)          # shell 1: v3(g+1) = 1 (no folding of the phases)
+print(" shell 1 only:  k   E Phi1^2/E pi   E Phi2^2/E pi   corr   E|lam-Mbar|/E sqrt(pi)   kurtosis(Phi1)")
+for k in range(2, K):
+    Ep = PI[sh1, k].mean(); f1 = F1[sh1, k]; f2 = F2[sh1, k]
+    rat = np.abs(lam[sh1, k]-mp(k)).mean()/np.sqrt(PI[sh1, k]).mean()
+    print(f"              {k:2d}  {(f1**2).mean()/Ep:.4f}          {(f2**2).mean()/Ep:.4f}       {np.corrcoef(f1, f2)[0, 1]:+.3f}   {rat:.4f}                   {(f1**4).mean()/(f1**2).mean()**2:.2f}")
+print(" k   E Phi1^2/E pi   E Phi2^2/E pi   corr(Phi1,Phi2)   E Phi1   (independent-phase model: 1, 1, 0, 0)")
+for k in range(2, K):
+    Ep = PI[:, k].mean()
+    print(f"{k:2d}  {(F1[:, k]**2).mean()/Ep:.4f}          {(F2[:, k]**2).mean()/Ep:.4f}          {np.corrcoef(F1[:, k], F2[:, k])[0, 1]:+.4f}           {F1[:, k].mean():+.2e}")
 if OUT:
     np.savez_compressed(OUT, theta=th, K=K, base=base, Q=Q, lam=lam, lamK=lamK, PI=PI)
     print("saved", OUT)

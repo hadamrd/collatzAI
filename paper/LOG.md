@@ -2493,3 +2493,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Phase factor at θ = ½: 0.285–0.291, against the parameter-free Gaussian prediction 0.2913 (≈ 2 %).
   - At θ = 0.6 it rises 0.37 → 0.43, above the prediction 0.327: the phases are not decorrelated there.
   - Next: test the u ↦ 2u near-invariance of the layer spectrum (corr Φ(ℓ), Φ(2ℓ)); Lean twist lemma.
+- 2026-12-21, lag diagnostics (l2_geometry §7.7).
+  - CORRECTION: the §7.6 Gaussian-independence agreement at ½ is coincidental. All-shell E Φ²/E π → 1.75 and lag corr ≈ 0.4 (high-shell folding).
+  - Shell 1: lag correlation ≈ 0, so the dilation hypothesis is FALSIFIED. E Φ²/E π = 0.3–0.65 < 1 (favourable self-reference). Kurtosis ×2.4/layer (intermittent).
+  - New CONJ LE₂ (shell-1 L² decay of Φ, γ ≈ 0.36–0.37 measured) ⇒ LE in shell 1.
