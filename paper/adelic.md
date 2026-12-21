@@ -126,3 +126,31 @@ Let Y_n = Σ_{i<n} 3^i 2^{−A_{i+1}} ∈ Z[1/2]. Then Y ≡ Y_n mod 3^n in Z₃
   - Control θ = 0.7 (singular, entropy deficit 12 %): D_W saturates in n (4.884 → 4.887) but grows under real refinement (4.9 → 7.5). Its singularity sits in the real direction.
   - At ½ the growth is in both directions, with no saturation yet. Undecided.
   - Real tail at ½: t·P(Y_ℝ > t) = 0.72, 1.38, 1.75, 1.87, 1.91 for t = 1, 4, 16, 64, 256 (Kesten κ = 1; the constant may be 2).
+
+## 7. Review of §4–§6 (fresh agent, 2026-12-21; scripts in scratchpad review11/) and corrections
+- **§4 "a.c. forces a tile": HOLDS, and the entropy condition is not needed. Upgraded to PROVED (paper).**
+  - From f = Σ_b f∘ψ_b^{−1} we get f(ψ_b^{−1}y) ≤ f(y). With Y₀ = ψ_{b₁}(Y₁), both distributed as μ, f(Y₁) ≤ f(Y₀) a.s. with equal laws, so they are equal a.s. The other branch term then vanishes.
+  - This gives disjointness of the pieces and f∘S = f μ-a.e. S is a factor of the Bernoulli shift (π∘σ = S∘π), hence ergodic for μ, so f = c on {f > 0} and m(K) = 1/c ∈ (0, ∞).
+  - Converse: m|_K/m(K) is stationary, and the stationary law is unique. **So the CONJ is exactly "a Collatz tile exists".**
+- **§5 K1 facts (a), (b): HOLD.**
+  - **CORRECTION.** The kill criterion "linear growth" could never fire. J₂ is unconditionally at most linear: g_n = N_n/R with N_n(y) = #{w : ψ_w^{−1}y ∈ D}. The inverse branches preserve the lattice Z[1/3], and for each m at most ⌊R⌋+1 lattice points fit, so **J₂(n) ≤ (n+1)(⌊R⌋+1)/R** (PROVED, reviewer; distinctness of equal-length maps checked n ≤ 12, 2-adic argument in general).
+  - Tile ⇒ bounded J₂: no valid argument. Lattice counting fails because 2K = K ⊔ (3K+1) gives rescaled copies, not lattice translates. A 1-D two-ratio toy tile (x/3, (2x+1)/3, K = [0,1]) has J₂ converging geometrically for D ⊄ K, so boundedness is plausible but unproved. K1 cannot be a rigorous kill either way.
+- **§5 Lemma (no tile contains a box around (1, 1)): HOLDS.**
+  - The coincidence is verified exactly. Equal-length pieces are disjoint at every depth.
+  - "Up to null sets" suffices: the density of K in such boxes is at most 5/6.
+  - (1, 1) ∈ supp μ as the fixed point of ψ₀₁, which contracts at both places.
+  - **Corollary (PROVED, reviewer).** Appending a common suffix d moves the coincidence point to ψ_d^{−1}(1). So every point of the backward tree of 1 under y ↦ 2y, (2y−1)/3 is a coincidence point. In particular every positive integer in the backward Collatz tree of 1 is one: 2, 4, 8, 5, 16, …
+  - Curiosity (INFERENCE): **if Collatz holds, every positive integer (n, n) is a coincidence point.** These are lattice points of Z[1/3], hence discrete, so this alone gives no density statement. Whether coincidence points (over all pairs) are dense in supp μ, which would make the essential interior of any tile empty, is unchecked.
+- **K3 diagnosis: CORRECTION.** The "lattice step" was the wrong culprit.
+  - A discrete lattice exists: Z[1/3], the cut-and-project of Z[1/6] with 2-adic window Z₂. It is preserved by the inverse branches.
+  - On Z[1/3] exactly one forward branch stays in the lattice (ψ₀ for even numerators, ψ₁ for odd). **That is the parity-selected Collatz map**, so the integer dynamics *is* encoded, as Z[β] is in Pisot theory.
+  - The real break is the **non-uniform linear parts** (½ against 3/2). With one common multiplier, ψ_u(y) = ψ_v(y) forces u = v, so the Lemma's mechanism has no Pisot counterpart. And 2K = K ⊔ (3K+1) admits no self-replicating translation tiling, so Akiyama's "0 lies in a second tile" has no analogue.
+  - Akiyama (from memory, reviewer, unverified): for Pisot units, (F) ⟺ 0 is an *exclusive* inner point of the central tile. Non-unit and p-adic versions are due to Minervino–Steiner.
+  - Verdict: the naive chain is **ill-posed, not refuted**. A correct transcription would need a tiling notion adapted to two multipliers.
+- **§6 lattice remark, refined.** The pair-level lattice of §6 is the same Z[1/3]. The cleanest statement: the inverse branches act on Z[1/3] ⊂ ℝ × Q₃, and the forward parity-selected branch is Collatz.
+
+## 8. Rational neighbours of 2 (orders 21 standing; e314; VERIFIED numbers, INFERENCE reading)
+- Setting: θ = 0.51, K = 17, shell 1. Twelve rationals with no exact collisions: 2, 1/2, −4, 5, −7, 11, 14, −1/4, 20, −13, 23, −2/5. Late excess = mean_{k≥8} log(λ_k/M̄_k).
+- Rationals: +0.0008 (2), +0.0002 (1/2), −0.0015 (−4), +0.0010 (5), +0.0008 (−7), +0.0033 (11), −0.0002 (14), −0.0007 (−1/4), −0.0002 (20), −0.0008 (−13), +0.0006 (23), −0.0003 (−2/5).
+- 16 random shell-1 residues: −0.0013 … +0.0024. The cumulative log-ratios have the same spread (rationals −0.19 … +0.35, random −0.21 … +0.33).
+- **Reading.** No height effect at this depth. All the rationals look typical (11 is marginally above the random range). This is consistent with "every rational g ≠ −1 is good", but weak evidence: the height bound for height H is only about 1.13·A digits for H = 2 and weaker for larger H.

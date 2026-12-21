@@ -2737,3 +2737,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The Z[1/3]-fundamental-domain speculation is killed by e312: solenoid characters are up to 0.12, against s.e. 3e−4.
 - 2026-12-21, **e309 (60M samples):** at ½, D_W in the central windows exceeds 1 (1.075 at n = 10) and is still growing in both directions; no saturation yet. The θ = 0.7 control saturates 3-adically but not in the real direction. Real tail t·P(Y_ℝ > t) → 1.91. Undecided.
 - 2026-12-21, **e313: wide-window contraction reproduced** (w = 5 max ≤ 0.84, w = 6 ≤ 0.49, k ≤ 11), **with a caveat:** at fixed w the max ratio grows with k (w = 4 crosses 1 at k = 10). The LE₂ target becomes a growing window or a quantile/large-deviation statement.
+- 2026-12-21, **tile review (fresh agent) + e314.**
+  - a.c. ⟺ tile is now PROVED (paper) without the entropy condition: the CONJ is exactly "a Collatz tile exists".
+  - CORRECTION: J₂ ≤ (n+1)(⌊R⌋+1)/R holds unconditionally (lattice Z[1/3] counting), so the K1 "linear growth" kill was vacuous.
+  - The K3 Lemma holds, with a corollary: every positive integer in the backward Collatz tree of 1 is a coincidence point.
+  - CORRECTION: the K3 broken step is the two multipliers / no translation tiling, not the lattice. Z[1/3] is preserved, and the parity-selected forward branch on it is Collatz. The chain is ill-posed, not refuted.
+  - e314: twelve rational neighbours of 2 (K = 17, θ = 0.51) look typical, with no height effect.
