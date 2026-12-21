@@ -222,3 +222,8 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - **Next lemma (route to the full Poisson identity without ZMod DFT, l2_geometry §7.10):** `twist_comp` T_{c+1} = T ∘ T_c on [0, 3^n), T a permutation; then the finite Pythagoras form Q_{n+1} = 3^{n+1}(‖Σ_i P_{2i}U^i f‖² + ‖Σ_i P_{2i+1}U^i f‖²).
 - 2026-12-21: **DONE** `BetTwistPerm` (twist_comp, twist_iter, sum_twist: T_c permutes the level) and `BetPythagoras` (autocorr, Q_pythagoras). Both replay PASSED; audits e274, e275; fresh-agent audits.
   - **Next lemma:** geometric specialization. With P(a) = (1−θ)θ^{a−1} for 1 ≤ a < L and P(0) = 0, show ψ₁ = (1−θ)·φ_{⌊L/2⌋} and ψ₀ = (1−θ)θ·φ_{⌊(L−1)/2⌋}∘T_1, where φ_m = Σ_{i<m} θ^{2i} U^i f. Hence Q_{n+1} = 3^{n+1}(1−θ)²(‖φ_{⌊L/2⌋}‖² + θ²‖φ_{⌊(L−1)/2⌋}‖²) (finite resolvent form); then the L → ∞ limit (BetKinf).
+- 2026-12-21: **DONE** `BetGeomRes` (finite resolvent form) and `BetGeomResInf.QgInf_geom_resolvent` (infinite geometric law: QgInf_{n+1} = 3^{n+1}(1+θ²)‖O_∞‖²); `BetBarrier.QgInf_barrier` (g ≡ −1 mod 3^{n+1}: QgInf_{n+1} = 3(1+θ²)/(1+θ)²·QgInf_n; audit in progress).
+  - **Next lemma: the layer product law in Lean, via the resolvent** (l2_geometry §7.12):
+    - (a) twist reduction: T^{(n+1)}_c(y) mod 3^n = T^{(n)}_c(y mod 3^n);
+    - (b) marginal: lawInf_n(z) = Σ_{y<3^{n+1}, y≡z mod 3^n} lawInf_{n+1}(y) (cf. BetAE.marg);
+    - (c) split f_{n+1} = ⅓π*f_n + h with h ⊥ lifts. Both pieces are U-invariant, so δ_{n+1} = 3^{n+1}‖h‖² and δ_{n+2} = 3^{n+2}(1+θ²)‖O_∞(h)‖².

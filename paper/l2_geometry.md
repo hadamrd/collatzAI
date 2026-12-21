@@ -315,6 +315,16 @@ Shell 1 only (no folding):
   - Lemma D is equivalent to: for a.e. g, the excess ∫P_{θ²}dμ_n − 1/A₂ is summable in n (an equivalent restatement; INFERENCE that this is the natural form, not new content).
 - The full Poisson identity in Lean is then the cycle decomposition of U_g. The orbits are the cosets of ⟨ℓ⟩ in ℤ/3^n, with ℓ = log₄ g², and the DFT runs on each cycle. That is the next, heavier Lean target.
 
+### 7.12 The layer product law in resolvent form (PROVED, paper; a restatement of §6 in cycle coordinates, nothing new claimed)
+- Reduction mod 3^n intertwines the twists at levels n+1 and n, so lifts and their orthocomplement are both U_g-invariant.
+- Write f_{n+1} = ⅓π*f_n + h_{n+1} with h ⊥ lifts. Then:
+  - δ_{n+1} = 3^{n+1}‖h_{n+1}‖²;
+  - δ_{n+2} = 3^{n+2}(1−θ)²(1+θ²)‖(I−θ²U)^{−1}h_{n+1}‖²;
+  - λ_{n+1} = A₂·∫P_{θ²}dν_{n+1}/ν_{n+1}(𝕋), where ν_{n+1} is the spectral measure of the new layer h_{n+1}.
+- ν lives on the primitive 3^{n+1−v}-th roots of unity, v = v₃(log₄ g²), the eigenvalues new at this level. M̄ is the uniform average of A₂P_{θ²} over them (ma(k) = A₂(1+r^{3^k})/(1−r^{3^k}) is the average over all 3^k-th roots).
+- So **LE says:** on average over g, the new layer's spectral measure is equidistributed over the new primitive roots (INFERENCE: the same content as §6, in the coordinates in which Lean now works).
+- Lean plan: workstream0 "Next lemma".
+
 ## 8. Per-shell moments (2026-12-21, items 1–3, 5, 6 of the task list; e266)
 
 Data: e266, exhaustive over all g ≡ 2 mod 3 mod 3⁷, split by shell s = v₃(g+1) ∈ {1, 2, 3}, θ = ½, 0.5002, 0.51. The θ = 0.6 run hit the 40-min cap and is not reported.
