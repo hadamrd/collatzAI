@@ -469,3 +469,55 @@ Shell 2: 1/1 against 43/6953 at 0.505 (p = 0.012); 0/2 against 7/6989 at 0.51. S
 - (iii) marginal noise.
 
 No non-collision polynomial root is persistently bad. The weak collision roots (θ_c just above ½) are good at this depth, as their certificates predict. This is evidence for CONJ-R and OL; it is not a proof.
+
+## 13. Bump law near E1 and D2 (orders 20, item B; e303)
+
+**Setup.** g_m agrees with z ∈ {E1, D2} to exactly m digits (random different digit m, random higher digits), m = 4…14, three perturbations each, θ ∈ {0.505, 0.51}, depth K = 17.
+
+- **Detachment: n*(m) = m exactly** in all 132 cases (c = 1.000, zero spread).
+  - Part of this is forced: λ_k depends only on g mod 3^{k+1}, so g_m is identical to z for k ≤ m − 1.
+  - The content is that detachment is immediate and permanent. The profile of log(λ_k/M̄_k) shows a dip of −0.05 to −0.07 at k = m, then |x_k| ≤ 0.008 for every k > m (VERIFIED, E1 at θ = 0.51, m = 6, 9, 12).
+- **Plateau: linear in m and independent of depth.** The accumulated excess P(m) = Σ_k log(λ_k/M̄_k) changes by ≤ 0.02 between k = m and k = 16.
+
+  | z, θ | P(m) fit | late per-level excess ε(z) of z |
+  |---|---|---|
+  | E1, 0.505 | −0.380 + 0.1204 m | 0.126 |
+  | D2, 0.505 | −0.237 + 0.1078 m | 0.094 |
+  | E1, 0.51 | −0.365 + 0.1221 m | 0.130 |
+  | D2, 0.51 | −0.199 + 0.1071 m | 0.097 |
+
+- **Bump law (VERIFIED m ≤ 14).** A point at distance 3^{−m} from an exceptional root z gets a bounded, permanent multiplicative bump in Q:
+
+  log(Q_∞(g)/Q_∞^model) ≈ Σ_{k<m} x_k(z) + dip ≈ ε(z)·m − b(z).
+
+  Nothing grows after detachment. Kill criteria (no detachment; n* not linear): not met.
+
+## 14. Budget test at g = 2 (orders 20, item B2; e304): obstruction found
+
+**Feasible part (L ≤ 5 catalogue, θ = ½).**
+- 180 catalogue roots lie within d ≥ 6 digits of 2. All are weak (θ_c^(4) at the resolution floor), and none lies beyond d = 9.
+- The superposition prediction is x_k(2) ≈ B_k = Σ_{ρ: d(ρ) > k} ε(ρ), where ε is measured from λ_{12..16} of each root.
+- The noise floor (20 random units) is sd(ε) = 1.1e−4.
+
+| k | x_k(2) | B_k | roots with d > k |
+|---|---|---|---|
+| 6 | −1.45e−3 | +3.2e−3 | 65 |
+| 7 | +9.2e−4 | +1.3e−4 | 17 |
+| 8 | +1.58e−3 | +2.1e−3 | 3 |
+| 9–16 | +1.6e−3 … +9.9e−4 | 0 | 0 |
+
+- For k ≥ 9 the L ≤ 5 catalogue has nothing to offer. By H, a root agreeing beyond k digits needs a pair of length L ≥ k/(1 + log₃2) ≈ k/1.63, so 2's excess at k = 9–16 can only come from pairs of length ≥ 6–10.
+- At k ≤ 8 the orders of magnitude match but the signs do not (k = 6).
+- An exhaustive test with L ≤ 12, as ordered, is infeasible: about 6^12 words per length.
+
+**Obstruction: the additive budget diverges for every θ < 1** (INFERENCE; heuristic count).
+- A primitive pair of length L and total A has ε ≈ (2/L)·3^L p_u p_v·A₂^{−L}, from merging one class in F_L.
+- There are about C(A−1, L−1)² such pairs.
+- With p_u p_v = (1−θ)^{2L} θ^{2(A−L)}, the sum Σ_{L,A} N(L,A)·ε(L,A) has the generating form Σ_n (√x + √y)^{2n}, with x = 3(1−θ)²/A₂ = 1 − θ² and y = θ².
+- Since (√(1−θ²) + θ)² = 1 + 2θ√(1−θ²) > 1 for every θ ∈ (0, 1), **Σ_ρ ε(ρ)·d(ρ) = ∞ even with d(ρ) ≥ 1.** H's bound on d does not help.
+
+**Consequence for the plan "H + bump law ⇒ θ_c(2) = ½".**
+- An additive superposition of bumps cannot give it.
+- **The missing lemma is a non-additive interaction bound.** Bumps of distinct overlap roots must combine sub-additively (quasi-orthogonally): their total effect on log Q is bounded by a convergent functional of the root set, not by Σε·d.
+- That is an equidistribution statement about how the near-coincidences of exponentially many pairs at g interfere. It is the standing wall (LE) again, now in root coordinates.
+- Note the base: √(1−θ²) + θ plays the role that the layer supremum W_θ(1) plays in §10. Both exceed 1 for every θ, and both say that worst-case accounting is hopeless.

@@ -1,0 +1,62 @@
+[run_capped] mem=0G rss<=14G cores=8 (248,249,250,251,252,253,254,255) timeout=3600s nice=10 :: python e303_bump_law.py
+
+E1 theta=0.505: lambda_inf(z) ~ 1.11935 vs Mbar 0.98671; P(z) = +1.7647
+  m= 4: n* = [4, 4, 4]  mean  4.00   plateau P = +0.1168
+  m= 5: n* = [5, 5, 5]  mean  5.00   plateau P = +0.2324
+  m= 6: n* = [6, 6, 6]  mean  6.00   plateau P = +0.3362
+  m= 7: n* = [7, 7, 7]  mean  7.00   plateau P = +0.4663
+  m= 8: n* = [8, 8, 8]  mean  8.00   plateau P = +0.5633
+  m= 9: n* = [9, 9, 9]  mean  9.00   plateau P = +0.6883
+  m=10: n* = [10, 10, 10]  mean 10.00   plateau P = +0.8172
+  m=11: n* = [11, 11, 11]  mean 11.00   plateau P = +0.9400
+  m=12: n* = [12, 12, 12]  mean 12.00   plateau P = +1.0772
+  m=13: n* = [13, 13, 13]  mean 13.00   plateau P = +1.1862
+  m=14: n* = [14, 14, 14]  mean 14.00   plateau P = +1.3171
+  fit n* = -0.00 + 1.000 m   (residual max 0.00)
+  fit plateau P = -0.3797 + 0.1204 m ; per-level excess of z at late k: 0.1261
+
+D2 theta=0.505: lambda_inf(z) ~ 1.08410 vs Mbar 0.98671; P(z) = +1.5871
+  m= 4: n* = [4, 4, 4]  mean  4.00   plateau P = +0.1526
+  m= 5: n* = [5, 5, 5]  mean  5.00   plateau P = +0.3193
+  m= 6: n* = [6, 6, 6]  mean  6.00   plateau P = +0.3862
+  m= 7: n* = [7, 7, 7]  mean  7.00   plateau P = +0.5617
+  m= 8: n* = [8, 8, 8]  mean  8.00   plateau P = +0.6273
+  m= 9: n* = [9, 9, 9]  mean  9.00   plateau P = +0.7415
+  m=10: n* = [10, 10, 10]  mean 10.00   plateau P = +0.8600
+  m=11: n* = [11, 11, 11]  mean 11.00   plateau P = +0.9641
+  m=12: n* = [12, 12, 12]  mean 12.00   plateau P = +1.0502
+  m=13: n* = [13, 13, 13]  mean 13.00   plateau P = +1.1529
+  m=14: n* = [14, 14, 14]  mean 14.00   plateau P = +1.2519
+  fit n* = -0.00 + 1.000 m   (residual max 0.00)
+  fit plateau P = -0.2370 + 0.1078 m ; per-level excess of z at late k: 0.0941
+
+E1 theta=0.51: lambda_inf(z) ~ 1.10894 vs Mbar 0.97351; P(z) = +1.8208
+  m= 4: n* = [4, 4, 4]  mean  4.00   plateau P = +0.1609
+  m= 5: n* = [5, 5, 5]  mean  5.00   plateau P = +0.2396
+  m= 6: n* = [6, 6, 6]  mean  6.00   plateau P = +0.3692
+  m= 7: n* = [7, 7, 7]  mean  7.00   plateau P = +0.4687
+  m= 8: n* = [8, 8, 8]  mean  8.00   plateau P = +0.5912
+  m= 9: n* = [9, 9, 9]  mean  9.00   plateau P = +0.7232
+  m=10: n* = [10, 10, 10]  mean 10.00   plateau P = +0.8478
+  m=11: n* = [11, 11, 11]  mean 11.00   plateau P = +0.9745
+  m=12: n* = [12, 12, 12]  mean 12.00   plateau P = +1.0965
+  m=13: n* = [13, 13, 13]  mean 13.00   plateau P = +1.2353
+  m=14: n* = [14, 14, 14]  mean 14.00   plateau P = +1.3597
+  fit n* = -0.00 + 1.000 m   (residual max 0.00)
+  fit plateau P = -0.3653 + 0.1221 m ; per-level excess of z at late k: 0.1302
+
+D2 theta=0.51: lambda_inf(z) ~ 1.07252 vs Mbar 0.97351; P(z) = +1.6266
+  m= 4: n* = [4, 4, 4]  mean  4.00   plateau P = +0.2083
+  m= 5: n* = [5, 5, 5]  mean  5.00   plateau P = +0.3181
+  m= 6: n* = [6, 6, 6]  mean  6.00   plateau P = +0.4509
+  m= 7: n* = [7, 7, 7]  mean  7.00   plateau P = +0.5554
+  m= 8: n* = [8, 8, 8]  mean  8.00   plateau P = +0.6819
+  m= 9: n* = [9, 9, 9]  mean  9.00   plateau P = +0.7846
+  m=10: n* = [10, 10, 10]  mean 10.00   plateau P = +0.8805
+  m=11: n* = [11, 11, 11]  mean 11.00   plateau P = +0.9842
+  m=12: n* = [12, 12, 12]  mean 12.00   plateau P = +1.0819
+  m=13: n* = [13, 13, 13]  mean 13.00   plateau P = +1.1827
+  m=14: n* = [14, 14, 14]  mean 14.00   plateau P = +1.2829
+  fit n* = -0.00 + 1.000 m   (residual max 0.00)
+  fit plateau P = -0.1992 + 0.1071 m ; per-level excess of z at late k: 0.0969
+[run_capped] exit=0 wall=88s

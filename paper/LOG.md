@@ -2674,3 +2674,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Shell 1: P(BAD | collision) = 0.42 against P(BAD | non-collision) = 0.0016 at θ = 0.505 and 0.0004 at 0.51 (Fisher p = 1e−11, 4e−14). Kill not met.
   - All 12 collision polynomials have constant term ±3 (x² + x + 3, x³ + x² ± 3, x² − 2x + 3, …). T is monotone in θ_c^(4) except one adjacent pair. C-but-GOOD are all weak (7/7). Certified roots are all BAD.
   - Non-collision BAD roots: at 0.51 all lie near strong roots or the L = 5 root 911060057 (post hoc). At depth 18 they are transient bumps that detach by k ≈ 12.
+- 2026-12-21, **orders (20) B and B2** (e303, e304).
+  - B: the bump law holds. Detachment n*(m) = m exactly, then x_k ≈ 0 (|x| ≤ 0.008). The plateau is P(m) ≈ ε(z)·m − b(z) (E1: 0.122 m − 0.37; D2: 0.107 m − 0.20 at θ = 0.51) and does not depend on depth. Kill not met.
+  - B2: the L ≤ 5 catalogue has no root within more than 9 digits of 2, so it cannot explain 2's excess at k ≥ 9 (H: such roots need pairs of length ≥ 6–10). At k ≤ 8 the magnitudes match, but noisily.
+  - **Obstruction:** the additive bump budget Σ_ρ ε(ρ)d(ρ) diverges for every θ < 1, with base (√(1−θ²) + θ)² > 1 (heuristic). So H + additive bump law cannot give θ_c(2) = ½. The missing lemma is a sub-additive (quasi-orthogonal) interaction bound for bumps, i.e. LE in root coordinates.
