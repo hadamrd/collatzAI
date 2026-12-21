@@ -2474,3 +2474,13 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Digit martingale: only lag-3 survives conditioning, bound attained at the −1 coset.
   - θ = 0.51: no uniform LE (shell-1 max dev ≈ 0.12). Best branch Σ log λ grows +0.08/layer; good-branch count ≈ 2.46^k ⇒ measure-zero exceptional Cantor set, dim ≈ 0.82 (INFERENCE). B is G_δ.
   - CAVEAT: LE is likely a layer-normalized cousin of Lemma D (lag ±1 = rotation by g² = first-letter-differ-by-2 pairs); the relation to f_r is not yet written.
+- 2026-12-21: per-shell moments (task list items 1–6; e266, e267; l2_geometry §7). All exhaustive mod 3⁷, capped at 10 % CPU.
+  - (1) Q_n is nondecreasing for every g (PROVED, Cauchy–Schwarz; VERIFIED min δ = 0.363 at ½, 0.292 at 0.51). Lemma D is restated per shell: sup_n E_shell Q_n < ∞ for all s (monotone convergence + countable union). For θ > θ* = 0.504 this already follows from Theorem A (INFERENCE, not in Lean). So the open range is (½, θ*].
+  - (2) Feedback is real after normalization: corr(coupling, Q_{n−1}) = 0.80 → 0.97 (shell 1, n = 4..7), similar on shells 2–3 and at 0.51.
+  - (3) Exact recursion E δ_{k+1} = M̄_k E δ_k + c_k (err ≤ 3e−15). c_k/Eδ_k on shell 1 = +2.3e−3, +8.6e−4, −8.9e−5, −8.7e−5 at ½.
+  - (5) The shell-s model is within 0.15 % of exact at n = 7 on shells 1–3, at ½, 0.5002 and 0.51 (exact is always above the model).
+  - θ = 0.5002 is undetermined: the margin 1 − A₂ = 5.3e−4; shells 1–2 are below it, but shell 3 (+3.8e−3) has only two nonzero orders.
+  - (4) e267 two-moment closure: one-step prediction of δ₇ to 2e−5 (mean) and 1.6 % (variance) on shell 1. It fails on young shell 3 (variance off by 45 %). Second moments decouple to 1.4e−4. sd/mean of δ_k saturates at ≈ 0.18. INFERENCE: the decoupling defect is the same feedback one moment up, so there is no bypass. The n = 8 test is deferred to a compute box.
+  - (6) Prior-art grep for the Poisson identity: none locally (EJ only has generic DFT Parseval to reuse); the external check is pending.
+  - θ = 0.6 e266 run hit the 40-min cap (not needed: inside Theorem A range).
+  - Next: Lean for the Poisson identity's core (the finite geometric/Poisson series).

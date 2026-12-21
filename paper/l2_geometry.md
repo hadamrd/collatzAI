@@ -172,3 +172,96 @@ Consequence for proof strategy: no uniform-in-g argument can reach ½ (consisten
 | cascades | annealed/quenched explanation (INFERENCE) |
 | Baire / multifractal | G_δ (PROVED); supercritical bad-branch tree, dim ≈ 0.82 at θ = 0.51 (INFERENCE, depth 7) |
 | Birkhoff–Hopf | candidate to prove the 0.56 decay (not attempted) |
+
+## 7. Per-shell moments (2026-12-21, items 1–3, 5, 6 of the task list; e266)
+
+Data: e266, exhaustive over all g ≡ 2 mod 3 mod 3⁷, split by shell s = v₃(g+1) ∈ {1, 2, 3}, θ = ½, 0.5002, 0.51. The θ = 0.6 run hit the 40-min cap and is not reported.
+
+### 7.1 Monotonicity and the per-shell form of Lemma D (PROVED, paper; VERIFIED)
+- Q_{n−1}(g) ≤ Q_n(g) for every g. The law mod 3^{n−1} is the pushforward of the law mod 3ⁿ; Cauchy–Schwarz over the three lifts gives (p₁+p₂+p₃)² ≤ 3(p₁²+p₂²+p₃²). So Q_n is a martingale norm.
+- VERIFIED: min over g and k of δ_k = 0.363 (½), 0.362 (0.5002), 0.292 (0.51). Every δ_k > 0.
+- Restatement. Q_n(g) depends only on g mod 3ⁿ and is nondecreasing, so Q_∞ = lim Q_n exists in [1, ∞]. By monotone convergence, E_shell Q_∞ = sup_n E_shell Q_n. If that is finite for every s, then Q_∞ < ∞ a.e. on each shell. The shells are countably many and cover all g ≠ −1, a null set.
+  - **Lemma D (per-shell form, CONJ):** for θ > ½ and every s ≥ 1, sup_n E_{shell s} Q_n < ∞.
+- Remark (INFERENCE; immediate from Theorem A as stated, not in Lean): each shell has positive Haar weight. So E_shell Q_n ≤ (global mean)/(shell weight), and Theorem A gives the per-shell form for θ > θ* = 0.503973. The open range is (½, θ*]. θ = 0.51 is a control inside the known range; θ = 0.5002 is in the open range.
+
+### 7.2 Feedback is real after normalization (VERIFIED)
+e261 correlated the coupling with Q_n, which contains it. e266 correlates with Q_{n−1}:
+
+| shell | n = 4 | 5 | 6 | 7 | θ |
+|---|---|---|---|---|---|
+| 1 | 0.795 | 0.913 | 0.950 | 0.970 | ½ |
+| 1 | 0.799 | 0.918 | 0.955 | 0.973 | 0.51 |
+| 2 | — | 0.79 | 0.89 | 0.94 | ½ |
+| 3 | — | — | 0.82 | 0.91 | ½ |
+
+The mean coupling stays ≈ 0 (|mean| ≤ 1e−3, sd ≈ 0.02). The correlation rises toward 1 with n at both θ. The coupling is a mean-zero term aligned with the past mass: a variance channel, not a drift.
+
+### 7.3 Exact top-digit decoupling recursion (PROVED, paper; VERIFIED err ≤ 3e−15)
+- δ_k is F_k-measurable (F_k: g mod 3^k), and E[λ_k | F_k] = M̄_k^{(s)} + X_k (§6.4). Taking expectations in δ_{k+1} = λ_k δ_k gives
+  **E δ_{k+1} = M̄_k E δ_k + c_k, with c_k = E[δ_k X_k].**
+- c_k = 0 exactly for k ≤ s+1: no lag-3 information yet.
+- Table of c_k/E δ_k (this is the per-order "covariance term" of item 3):
+
+| shell | θ | k = s+2 | s+3 | s+4 | s+5 |
+|---|---|---|---|---|---|
+| 1 | ½ | +2.30e−3 | +8.57e−4 | −8.85e−5 | −8.69e−5 |
+| 1 | 0.51 | +2.62e−3 | +9.77e−4 | −1.05e−4 | −9.65e−5 |
+| 2 | ½ | +3.56e−3 | −1.64e−3 | −2.70e−5 | |
+| 2 | 0.51 | +3.94e−3 | −1.79e−3 | −2.51e−5 | |
+| 3 | ½ | +3.56e−3 | +3.85e−3 | | |
+| 3 | 0.51 | +3.94e−3 | +4.30e−3 | | |
+
+- Reading: if c_k/E δ_k → γ_s, the shell mean has increment ratio → A₂ + γ_s. It is bounded iff A₂ + γ_s < 1 (borderline aside).
+  - At 0.51: 1 − A₂ = 0.0265 ≫ |γ| ≤ 4.3e−3. Shell-1 E δ_k decays at 0.9735 per layer, as predicted (control passes).
+  - The shell-1 and shell-2 ratios change sign and shrink after two nonzero orders. Shell 3 has only two nonzero orders at n = 7.
+
+### 7.4 Shell-s random-phase model vs exact (VERIFIED)
+The model is M̄^{(s)}_k = W(1) for k < s and mp(k−s+1) for k ≥ s.
+
+E_shell Q₇, exact / model:
+
+| θ | shell 1 | shell 2 | shell 3 |
+|---|---|---|---|
+| ½ | 4.4914 / 4.4860 | 6.7014 / 6.6957 | 9.8720 / 9.8577 |
+| 0.5002 | 4.4842 / 4.4788 | 6.6917 / 6.6859 | 9.8591 / 9.8448 |
+| 0.51 | 4.1523 / 4.1469 | 6.2408 / 6.2350 | 9.2610 / 9.2468 |
+
+- The model is exact through level s+2, and within 0.15 % at level 7 on every shell.
+- Exact is always above the model: Σ c_k > 0 so far.
+
+### 7.5 θ = 0.5002: undetermined (VERIFIED numbers, no conclusion)
+- 1 − A₂ = 5.3e−4. Shells 1 and 2 have γ ≈ −9e−5 and −3e−5 at the last two orders: compatible with boundedness. Shell 3 sits at +3.8e−3, seven times the margin, with only two nonzero orders.
+- The shell-1 limit would be ≈ 880 if bounded: not observable at n ≤ 8.
+- The question is whether the c_k ratio stays below 1 − A₂ for every shell. That is Lemma D restated, not a bypass.
+
+### 7.6 Prior-art grep for the Poisson identity (item 6)
+- El Jaouhari repo (`sources/eljaouhari_audit/repo`): only generic finite DFT Parseval (`tao_dft_bilinear_parseval`, `tao_dft_norm_sq_parseval` in FiniteFourierParseval.lean) and the g = 2 collision file FiniteFourierCollision. No Poisson-kernel or lag identity for general g.
+- Pratiher (arXiv:1608.03600): only the g = 2 recursion, as recorded in our notes; not re-read locally.
+- External literature check: pending.
+- Result: "prior-art grep: none (local); found generic Parseval to reuse".
+
+### 7.7 Two-moment closure (item 4; e267; VERIFIED one-step test at n = 7, the n = 8 test deferred to a compute box)
+Exact moment relations, from δ_{k+1} = λ_kδ_k and δ_k ∈ F_k:
+- E δ_{k+1} = M̄_k E δ_k + E[δ_k X_k];
+- E δ_{k+1}² = E[δ_k² m₂,k], with m₂,k = E[λ_k² | F_k].
+
+Closure, fitted on k ≤ 5 and used to predict δ₇:
+- E[δX] is replaced by ρ·sd δ·sd X + E δ·E X, with sd X extrapolated geometrically;
+- E[δ² m₂] is replaced by E m₂ · E δ².
+
+| θ, shell | E δ₇ pred / exact | Var δ₇ pred / exact | E Q₇ pred / exact |
+|---|---|---|---|
+| ½, 1 | 0.470040 / 0.470032 | 6.79e−3 / 6.69e−3 | 4.49143 / 4.49143 |
+| 0.51, 1 | 0.387591 / 0.387587 | 5.14e−3 / 5.06e−3 | 4.15233 / 4.15233 |
+| 0.51, 3 | 1.124795 / 1.129759 | 3.50e−2 / 2.41e−2 | 9.25601 / 9.26097 |
+
+What the numbers say (VERIFIED, depth 7):
+- **Second moments decouple almost exactly.** E[δ²m₂]/(E m₂·E δ²) = 1.00014–1.0006 on shell 1 for k ≥ 4, and 1.002 on the young shell 3.
+- **E m₂ = E λ_k² → 1.0002 at ½ and 0.9479 at 0.51.** That is ≈ M̄² plus Var λ. Var λ decays with LE.
+- **The relative spread of δ_k saturates.** On shell 1, sd δ/E δ = 0.128, 0.159, 0.169, 0.173 (k = 3..6) at ½, and 0.134, 0.168, 0.178, 0.182 at 0.51. So δ_k concentrates around its mean at fixed relative width ≈ 0.18. Neither a heavy tail nor a collapse.
+- **The closure works on mature shell 1** (first moment to 2e−5 relative, variance to 1.6 %). **It fails on shell 3** (variance off by 45 %). There only two nonzero layers exist, and ρ jumps 0.99 → 0.71.
+
+Reading (INFERENCE):
+- The two-moment hierarchy is a faithful description, not a proof device.
+- The decoupling defect E[δ²m₂]/(E m₂ E δ²) − 1 is again a covariance between past mass and the next-layer quotient: the same feedback as c_k one moment up.
+- Proving its summability is Lemma D in L²(g) form. No bypass. Item 4 is closed as "closure valid as a model, no new leverage".

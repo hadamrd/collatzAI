@@ -311,3 +311,10 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - Every g: Q_n = spectral average of A₂·Poisson_{θ²} at phases ξ·log₄(g²). The sharp threshold ½ is the Haar mean of the weight. The random-phase model is exactly solvable with threshold ½.
 - Lemma D's difficulty is entirely the covariance between κ_g's spectrum and ℓ(g), measured ≈ 0.1–0.2 % of Q but correlated 0.99 with Q.
 - Attack: bound E_shell[coupling_k·Q] geometrically, starting from the dominant lag c = ±1 (weight θ²).
+
+## I29 (2026-12-21). Per-shell moment hierarchy (l2_geometry §7; e266, e267)
+- Lemma D per-shell form + monotonicity (PROVED).
+- Exact first-moment recursion with covariance c_k (PROVED + VERIFIED).
+- Two-moment closure (VERIFIED as a model, n = 7).
+- Outcome: each moment's closure defect is the same past-mass/next-layer covariance, so the hierarchy reformulates Lemma D and does not bypass it.
+- Open range after Theorem A: (½, 0.503973].
