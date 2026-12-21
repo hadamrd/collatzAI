@@ -870,3 +870,9 @@ Reading (INFERENCE):
   - The regrowth wave holds only ≈ 5 % of the ball's z-mass. Its ratio > 1 is what lifts the class ratio from the family value ⅓ to 0.375–0.394.
   - E1's class is the argmax of the c = +2 half-window statistic (0.394 = max at k = 12, review §7.8h). So **the LE₂-H maximum is set by the E1 sibling tree**: branch ½, siblings 0, regrowth > 1 on a small share, bulk ≈ 0.36.
   - Reading (INFERENCE): near an overlap root the class ratio is a fixed mixture, stable in k, which makes the half-window max ≈ 0.39–0.40 rather than drifting. Proving it would need (i) the sibling-death identity (why α → 0 and the siblings cancel), (ii) the regrowth rate from Φ ≈ 0, and (iii) a bulk bound away from the roots. None is proved.
+- **Sibling death and regrowth along a single path (e336 with a sibling seed: E1's digits to level 12, a sibling digit at level 13, then greedy; θ = ½; VERIFIED).** Both siblings behave identically:
+  - At level 13, Φ = −0.12495 and λ = 0.9363 (a deficit).
+  - At level 14, the lifts are (2.2e−4, −3e−5, −1.9e−4): **a 600× cancellation**, ρ ≈ 0.
+  - At levels 15 and 16 the greedy path regrows to Φ = 0.0064 and 0.0074 (ρ = 456, then 1.6), with λ = 1.0028, 1.0037.
+  - For scale, the bulk \|Φ\| is ≈ √(EΦ²) ≈ 3e−4 at k ≈ 16, so the regrown descendants stay ≈ 20× heavier than the bulk.
+  - The cancellation is not exact: \|A₊\| ≈ 1.3e−4 against ⅛ on the branch. Its cause (how the sibling's own level-14 spectrum, built from its different digit, nearly annihilates the half-spectrum sum at its phase) is unexplained.

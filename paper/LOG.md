@@ -2848,3 +2848,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - The class-max → ½ prediction is WITHDRAWN: the siblings share the class, so the family limit is ⅓. The observed 0.39–0.41 maxima come from regrowing older-sibling lineages.
   - θ_c(E1) ≈ 0.563–0.565 (Aitken on λ₁₇). The certified F_L may saturate near 0.546.
 - 2026-12-21, **E1 lineage regrowth (e337).** In E1's ball the branch has ratio ½ (share 0.41) and the siblings die (ratio 0, share 0.2). Their descendants regrow over ages 2–4 (ratio 0.8–66, share ≈ 5 %), then join the bulk (≈ 0.36). This mixture is stable for k = 10–12 and sets the half-window max (E1's class is the argmax, 0.394). VERIFIED; mechanism unproved.
+- 2026-12-21, **Sibling path (e336).** Off E1 at level 13 (Φ = −⅛, λ = 0.936): at level 14 Φ ≈ 2e−4 (600× cancellation), then it regrows to 0.0074 by level 16 (≈ 20× the bulk scale). The cancellation mechanism is unexplained. VERIFIED.
