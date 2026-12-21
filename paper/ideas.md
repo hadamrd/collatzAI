@@ -306,3 +306,8 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
   The plan is a certified k-level worst-case transfer bound for the delay window, with states (carries, D mod 3^K) and the max taken
   over unknown higher digits. It generalizes the exact −1 chain (e235). Target: a factor ≤ ρ₀√3 = 0.962 per level (needed); the rough
   two-level estimate gives ≈ 0.75.
+
+## I28 (2026-12-21). L² geometry: Poisson-kernel identity + random-phase model (paper/l2_geometry.md)
+- Every g: Q_n = spectral average of A₂·Poisson_{θ²} at phases ξ·log₄(g²). The sharp threshold ½ is the Haar mean of the weight. The random-phase model is exactly solvable with threshold ½.
+- Lemma D's difficulty is entirely the covariance between κ_g's spectrum and ℓ(g), measured ≈ 0.1–0.2 % of Q but correlated 0.99 with Q.
+- Attack: bound E_shell[coupling_k·Q] geometrically, starting from the dominant lag c = ±1 (weight θ²).

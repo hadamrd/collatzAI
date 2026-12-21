@@ -2461,3 +2461,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   digits, i.e. W_D again) and Lemma R→T (h_m counts N₂ entries, so Lemma T ⟺ Lemma D). Status reset: Lemma D CONJ, gap W_D. Survives:
   Lemma G and G_j (DRAFT, checked), the N₂-avoiding window bound (VERIFIED float + tail; all-g 0.940/level at ½), and the numerics.
   The earlier commit messages "reduces to Lemma T" and "Lemma C margin enormous" overstated; corrected in outline 5d.
+- 2026-12-21: L² geometry (user idea "scalar product + geometry"), paper/l2_geometry.md, e260/e261.
+  - Poisson-kernel identity Q_n(g) = Σ_ξ W_θ(e(ξℓ/N))|κ̂(ξ)|², with W_θ = A₂·Poisson(θ²) and κ = discrete-log law of 1+3Y. PROVED (paper) + VERIFIED ≤ 2e−14 (shells 1, 2, 3, 12; θ = ½, 0.6); the wrong radius fails. Generalizes ladder/item 110 to all g.
+  - Readings: Haar mean of W = A₂ (θ = ½ threshold); W(1) = 3ρ₀ (Lemma G constant); g = −1 has all phases trivial, so Q_n = (5/3)Q_{n−1} exactly (the barrier).
+  - Random-phase model (ℓ uniform) closes exactly: δ_{n+1} = M̄_n δ_n, bounded iff θ > ½; slope 0.468636 at ½ (D₁₆ = 8.704 vs Pratiher c₁₆ = 8.685).
+  - Exact shell-1 means agree with the model to 0.15 % for n ≤ 7 (gap +0.0054 at ½, +0.0045 at 0.6, the latter with shrinking increments).
+  - Obstruction = coupling ⟨W⟩_true − ⟨W⟩_random: mean ≈ 0, but corr(coupling, Q) = 0.97–1.00 (positive feedback). Next: bound the covariance.
