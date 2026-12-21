@@ -762,3 +762,25 @@ Reading (INFERENCE):
   - **(T):** saturates, so the split is lossy.
   - **(LS), merged:** two-sided is false; one-sided is LE₂-W.
   - The open core is still LE₂-W, now with a better-motivated window w ≈ k/2.
+
+### 7.8g LE₂ with a half window, against an independent-phase null (e333, e334; K = 13 data, θ = ½, shell 1; 2026-12-21)
+- **Half window (e333, VERIFIED).** max over classes of V_{w,k}/V_{w−1,k−1}, with w = ⌈k/2⌉ + c:
+
+  | c | k = 7 | 8 | 9 | 10 | 11 | 12 |
+  |---|---|---|---|---|---|---|
+  | 0 | 0.50 | 0.72 | 0.55 | 0.84 | 0.49 | 0.60 |
+  | +1 | 0.39 | 0.56 | 0.44 | 0.44 | 0.43 | 0.46 |
+  | +2 | 0.36 | 0.39 | 0.41 | 0.40 | 0.40 | 0.39 |
+
+  - The median is 0.36–0.38 and the mean ratio 0.364–0.369 throughout (the known γ ≈ 0.365).
+  - The number of classes is ≈ 3^{k/2−c}, so it still grows.
+- **Independent-phase null (e334).** Φ_k(m) ~ N(0, π_k(m)) is drawn independently per residue m mod 3^k, with the data's own π; same classes, 5 repetitions. (A first version drew per base point; that is wrong, because Φ_k depends on m mod 3^k only. It was fixed before any use.)
+  - **Fixed windows fail under the null too.** At w = 4 the null max is 0.83, 1.06, 1.08, 1.18 for k = 9…12; the data give 0.83, 1.20, 1.45, 1.58. So the crossing of 1 at fixed w is mostly an **extreme-value effect present in the most favourable (random) world**, with a data excess of about 1.1–1.35×. CONFIRMS the §7.8c review's point. Fixed-window LE₂-W is not a viable target, even if LE is true.
+  - **Half window, c = +2.** Null max 0.372, 0.377, 0.371, 0.378, 0.365, 0.366 (k = 7…12) against data 0.358, 0.392, 0.405, 0.395, 0.396, 0.394: data/null = 0.96–1.09, flat.
+  - **c = +1.** data/null = 0.86–1.24.
+  - **w = 6 at k = 12.** Data 0.601 against null 0.478 [0.44–0.53]: a genuine excess, at one level only.
+  - Medians: data 0.36–0.38 against null 0.336–0.342. The ≈ 7–10 % excess is the known phase-factor growth (§7.6: at θ = ½ the phase factor is ≈ pure decorrelation, ≈ 1.07 per level).
+- **Reading (INFERENCE).** At θ = ½ the class-wise top-digit statistics of Φ_k are those of independent phases with the true participation, up to a 5–10 % excess in the bulk and occasional outlier classes. The window question is a pure extreme-value question: with a window w ≥ k/2 + 2 the null's max stays ≈ 0.37, and the data follow it.
+- **Revised target (CONJ LE₂-H).** max_{m₀} V_{w,k}(m₀)/V_{w−1,k−1}(m₀) ≤ γ < 1 with w = ⌈k/2⌉ + 2. Data: ≤ 0.41 for k ≤ 12.
+  - Caveat: at this window there are only ≈ 3^{k/2} classes, and class means average 3^{k/2+2} phases. The statement is close to the mean contraction plus a √(class size) concentration bound. Reading it as "LE₂-H ≈ mean contraction + concentration of the top-half-digit average" (INFERENCE), the needed input is a concentration inequality for the half-digit average of Φ_k², not a pointwise bound.
+  - Whether such concentration is easier than LE is open. At w ≤ k/2 + 1, Lemma CE's linear structure is available, since the top-w-digit subgroup acts affinely.

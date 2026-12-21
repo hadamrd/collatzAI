@@ -2819,3 +2819,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The (T) median vs w is U-shaped (k = 12: 0.157, 0.152, 0.115, 0.092, 0.109, 0.178, 0.284 for w = 2…8). It saturates and grows, so the split is lossy.
   - Merged (LS) two-sided is FALSE: C₁/c₁ = 82, 229, 994 at w = 6 (k = 10…12). The one-sided max growth of 1.17–1.22 per level is LE₂-W restated (kill).
   - LE₂-W at k = 12: w = 6 gives 0.601 (rising from 0.49); w = 8 gives 0.394 (flat). This suggests a window w ≈ k/2.
+- 2026-12-21, **LE₂ half window + independent-phase null (e333, e334; §7.8g).**
+  - With w = ⌈k/2⌉+2 the class max of V_{w,k}/V_{w−1,k−1} is 0.36–0.41 (k = 7…12), flat.
+  - The Gaussian independent-phase null (per residue, the data's own π) gives 0.365–0.378. The data track it (×0.96–1.09).
+  - Fixed w = 4 crosses 1 under the null too (1.06–1.18 at k = 10–12; data 1.20–1.58). The fixed-window failure is an extreme-value effect, not structure.
+  - The w = 6, k = 12 excess (0.60 vs null 0.48) is a single outlier.
+  - New CONJ LE₂-H (half window). VERIFIED numerics; review pending. K = 14 GPU run in progress.
