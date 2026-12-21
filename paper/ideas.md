@@ -344,3 +344,8 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - SPECULATION: E Φ_k² ≍ E e^{bS_{k−2}} with b ≈ 5. Then LE is a large-deviation (pressure) bound for S at exponent b, with the exceptional tree of §6.6 entering as a counted object rather than an error term.
 - Kill: b_k drifts to 0, or R² → 0, at k ≥ 13.
 - **CORRECTION (2026-12-21, fresh-agent review):** I33 is contradicted. E e^{5S} is constant at θ = ½ while γ = 0.367 at both θ; S is a coarse mod-81 class function, not a walk. Withdrawn. The surviving lead is the wide-window pointwise contraction (w ≥ 5) of l2_geometry §7.8c.
+
+## I34 (2026-12-21). Adelic picture: Tao's 3-adic Fourier transform = real oscillatory sum × 2-adic twist (adelic.md; e307)
+- The product formula gives f̂_n(x) = E[e_ℝ(xY_n/3^n)·ē₂(xY_n/3^n)] (PROVED, VERIFIED exactly).
+- This moves the problem to ℝ × Q₂ × Q₃ (the {2,3}-solenoid), where the real place is smooth and has Fourier-decay tools, and the 2-adic place carries the letters (the Collatz dynamics).
+- Next: split Q_n into the real-phase part and the twist part.

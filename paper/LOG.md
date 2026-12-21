@@ -2713,3 +2713,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The w = 2 non-contraction is a fixed-window artefact: a random-phase null shows the same symptoms. The rising tail share is a sample-size effect. The V2–S correlation is about 85 % a mod-81 class effect. E e^{5S} is flat at ½, so I33 is contradicted.
   - New lead: the w = 5 window contracts pointwise (max ratio ≤ 0.8, k ≤ 11). γ = π̄ contraction (0.337, pointwise) × phase-factor growth (about 1.08).
   - Next: reproduce w = 5, then state the wide-window lemma.
+- 2026-12-21, **adelic picture (I34; paper/adelic.md; e307).** f̂_n(x) = E[e_ℝ(xY_n/3^n)·ē₂(xY_n/3^n)], by the product formula. PROVED; exact check n ≤ 4, error 8e−15; the wrong variant fails by ≥ 1. Next: the real-phase vs twist split of Q_n.
