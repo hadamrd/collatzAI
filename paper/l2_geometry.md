@@ -354,6 +354,13 @@ Shell 1 only (no folding):
   - **I33 is contradicted.** At ½, E e^{5S} stays at 1.29 (per-level ratios → 1.001), while E V2 contracts at 0.367 at both θ. γ is carried by the intercept (π̄ × phase factor), not by any moment of S. The "pressure" reading is withdrawn.
   - Surviving target (DRAFT): a pointwise wide-window lemma, V_{w,k} ≤ γ_w·V_{w−1,k−1} with γ_w < 1 for w ≥ 5. Equivalently, the phase factor E[Φ²/π̄] grows by less than 3 per level, uniformly over coarse classes.
 
+- **Independent reproduction of the wide-window contraction (e313, K = 12, θ = ½; VERIFIED).** max_{m₀} V_{w,k}/V_{w−1,k−1} over shell-1 classes m₀ mod 3^{k−w}:
+  - w = 5: 0.42, 0.38, 0.56, 0.55, 0.84, 0.63 for k = 6…11. This reproduces the reviewer's "≤ 0.8" (0.84 at k = 10).
+  - w = 6: 0.36 … 0.49 (k ≤ 11).
+  - **Caveat (new).** At fixed w the max ratio rises with k as the number of classes grows (an extreme-value effect): w = 4 gives 0.38, 0.60, 0.50, 0.72, 0.83, 1.20, 1.45 for k = 5…11, crossing 1 at k = 10.
+  - The p99 is steadier (w = 4: 0.81–0.93; w = 5: 0.52–0.60).
+  - So a pointwise lemma with a *fixed* window is unlikely to hold uniformly in k (INFERENCE). The usable form is a window w(k) → ∞, or a p-quantile (large-deviation) statement. Recorded as the LE₂ target in this form.
+
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
 - The family {C_n(c)} does **not** close under one more letter step. Expanding C_{n+1}(c) produces overlaps along general affine maps y ↦ uy + b: the additive "1+" in Y = g^{−a}(1+3Y′) breaks the pure twist family. This is the algebraic face of §7.4 (L² closes one step; nothing beyond).

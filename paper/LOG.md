@@ -2736,3 +2736,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Exact reduction: ΔJ₂(n) = 2⟨P₀g, P₁g⟩, the overlap of the two first pieces. So bounded J₂ ⟺ this overlap is summable. Measured ≈ 0.03·n^{−0.28}: undecided.
   - The Z[1/3]-fundamental-domain speculation is killed by e312: solenoid characters are up to 0.12, against s.e. 3e−4.
 - 2026-12-21, **e309 (60M samples):** at ½, D_W in the central windows exceeds 1 (1.075 at n = 10) and is still growing in both directions; no saturation yet. The θ = 0.7 control saturates 3-adically but not in the real direction. Real tail t·P(Y_ℝ > t) → 1.91. Undecided.
+- 2026-12-21, **e313: wide-window contraction reproduced** (w = 5 max ≤ 0.84, w = 6 ≤ 0.49, k ≤ 11), **with a caveat:** at fixed w the max ratio grows with k (w = 4 crosses 1 at k = 10). The LE₂ target becomes a growing window or a quantile/large-deviation statement.
