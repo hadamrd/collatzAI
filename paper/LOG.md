@@ -2502,3 +2502,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Replay PASSED; e270 audit PASSED (144 exact + 3 wrong variants); fresh agent no defect, with the Fourier link verified independently to 4e−15.
   - l2_geometry §7.9: the twist family closes only over the affine group. That closure is already in the repo (pair operator 𝓛), and the ×2×3 remark was raised before: cross-referenced, nothing new claimed.
   - Next: Lean per-lag Plancherel, then the infinite-letter limit, which completes the Poisson identity in Lean.
+- 2026-12-21, LEAN `BetGrowth.Q_succ_le`: universal one-step growth bound Q_{n+1} ≤ 3((ΣP_even)² + (ΣP_odd)²)Q_n for g ≡ 2 mod 3, P ≥ 0 (top of the Harnack band, for the ratio Q_{n+1}/Q_n only, NOT for the layer quotients λ_k).
+  - Replay PASSED; prior-art grep none; e271 exact audit: 108 checks, 0 violations; equality at g = 3^{n+1}−1 (6/6, sharpness VERIFIED, not Lean); wrong variants (g ≡ 1 mod 3; diagonal factor) fail.
+  - Fresh agent: no defect. The parity bound is strictly stronger than the trivial 3(ΣP)². Scope: finite L; the factor 5/3 = 3ρ₀ is the infinite-geometric-alphabet limit (PROVED paper, not Lean). It gives a sharp ceiling, not a step toward Lemma D.
+  - Theory: resolvent form Q_{n+1}/Q_n = 3(1−θ)²(1+θ²)‖(I−θ²U_g)^{−1}f_n‖²/‖f_n‖² (PROVED paper, VERIFIED 8.9e−16, e272), l2_geometry §7.10. It gives a Fourier-free Poisson identity and an operator proof of both Harnack bounds.

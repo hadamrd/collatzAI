@@ -274,3 +274,20 @@ Shell 1 only (no folding):
 - What the two pictures add to each other:
   - The Poisson twists are the one-step image of the diagonal pair state.
   - LE₂ (§7.7) is a statement about the pair chain started at the lag-1 twist state (u = g², b = (g²−1)/3), compared with the random-phase surrogate (u an independent unit).
+
+### 7.10 Resolvent form of the Poisson identity (PROVED, paper, elementary; VERIFIED 8.9e−16, e272)
+- Let f_n be the law of Y mod 3^n, a vector on [0, 3^n).
+- Let T(y) = (g²(3y+1) mod 3^{n+1})/3. It is a permutation of [0, 3^n), with T_c = T^c.
+- Let (Uf)(y) = f(Ty), a unitary permutation operator, and R = (I − θ²U)^{−1}.
+- Even letters a = 2i act on the class x ≡ 1 (mod 3) as U^i; odd letters a = 2i+1 act on x ≡ 2 as U^i (`BetParity`, `BetTwist`). Summing the geometric weights:
+
+  **Q_{n+1}/Q_n = 3(1−θ)²(1+θ²) · ‖(I − θ²U_g)^{−1} f_n‖² / ‖f_n‖²**
+
+  - The even part is (1−θ)θ·UR f and the odd part is (1−θ)·R f; ‖URf‖ = ‖Rf‖.
+- This is the Poisson identity with no Fourier analysis and no discrete logarithm. Its spectral form is §1, because A₂(1−θ⁴) = 3(1−θ)²(1+θ²).
+- **Harnack band, operator proof.** (1−θ²)‖h‖ ≤ ‖(I−θ²U)h‖ ≤ (1+θ²)‖h‖ for unitary U gives 3(1−θ)²/(1+θ²) ≤ Q_{n+1}/Q_n ≤ 3(1+θ²)/(1+θ)².
+  - The upper bound for the ratio Q_{n+1}/Q_n is LEAN for finite alphabets (`BetGrowth.Q_succ_le`, via Cauchy–Schwarz). It is not a Lean bound on λ_k (§6.2's λ-band is stronger, and stays PROVED paper). The factor 3ρ₀ is the infinite-alphabet limit.
+  - Equality on top ⟺ U f_n = f_n, i.e. f_n is invariant under multiplication by g² (the barrier g = −1).
+- **Reading.** Growth above 1 means f_n has a large component near the eigenvalue 1 of U_g, i.e. is nearly g²-invariant. Lemma D (a.e. boundedness for θ > ½) says that for almost every g the level laws do not stay correlated with their own g²-twist.
+- Wrong variant (resolvent radius θ instead of θ²) fails by ≥ 0.65.
+- **Lean route** to the full identity, avoiding ZMod DFTs: T_c = T^c, then the finite "Pythagoras" form Q_{n+1} = 3^{n+1}(‖Σ_i P_{2i}U^i f‖² + ‖Σ_i P_{2i+1}U^i f‖²), then the infinite-letter limit.

@@ -215,3 +215,8 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Fresh agent: no defect. It independently checked that elementary side = e260 Fourier side = direct Q to 4e−15 (g ∈ {2, 5, 8, 26, 80}, θ ∈ {½, 0.6}, n ≤ 4), and per-lag Plancherel C(c) = N^{−1}Σ|κ̂|²e(ξcℓ/N) to 1.4e−15.
   - Scope: the finite-alphabet step only. The infinite geometric letter sum and the Plancherel step stay PROVED (paper) + VERIFIED.
   - **Next lemmas:** (1) the per-lag Plancherel C_n(c) = N^{−1}Σ_ξ|κ̂(ξ)|²e(ξcℓ/N) (finite DFT; reuse EJ `tao_dft_bilinear_parseval` ideas); (2) the infinite-letter limit (BetKinf pattern). Together they give the Poisson identity in Lean.
+- 2026-12-21. **BetGrowth: LEAN.**
+  - Theorem `Q_succ_le`: Q_{n+1} ≤ 3((ΣP_even)² + (ΣP_odd)²)Q_n for g ≡ 2 mod 3, P ≥ 0, any finite L. Also `gw_sum`, `sq_split`, `class_cs`.
+  - Replay PASSED; prior-art grep none (EJ collision bounds are g = 2 word-cost bounds).
+  - Audit: e271, 108 exact checks, 0 violations; equality at g ≡ −1 (sharp, VERIFIED); wrong variants fail. Fresh agent: no defect; the bound is on the Q ratio only, not λ_k.
+  - **Next lemma (route to the full Poisson identity without ZMod DFT, l2_geometry §7.10):** `twist_comp` T_{c+1} = T ∘ T_c on [0, 3^n), T a permutation; then the finite Pythagoras form Q_{n+1} = 3^{n+1}(‖Σ_i P_{2i}U^i f‖² + ‖Σ_i P_{2i+1}U^i f‖²).
