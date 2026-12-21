@@ -1,0 +1,11 @@
+[run_capped] mem=6G rss<=8G cores=4 (252,253,254,255) timeout=1800s nice=10 :: python e323_le2_mspectrum.py data/e305_th0.5_K12.npz
+e323 theta=0.5 K=12
+k= 4 spread=0e+00  mass by v3(eta): 1.000 0.000 0.000 0.000  eta=0:0.000 | w=2: Parseval err 2e-17, M_w=0.0000 (iid 0.1111) | w=3: Parseval err 3e-18, M_w=0.0000 (iid 0.0370)
+k= 5 spread=0e+00  mass by v3(eta): 1.000 0.000 0.000 0.000 0.000  eta=0:0.000 | w=2: Parseval err 1e-17, M_w=0.0000 (iid 0.1111) | w=3: Parseval err 3e-18, M_w=0.0000 (iid 0.0370) | w=4: Parseval err 2e-18, M_w=0.0000 (iid 0.0123)
+k= 6 spread=0e+00  mass by v3(eta): 1.000 0.000 0.000 0.000 0.000  eta=0:0.000 | w=2: Parseval err 3e-17, M_w=0.0000 (iid 0.1111) | w=3: Parseval err 5e-18, M_w=0.0000 (iid 0.0370) | w=4: Parseval err 2e-18, M_w=0.0000 (iid 0.0123)
+k= 7 spread=0e+00  mass by v3(eta): 1.000 0.000 0.000 0.000 0.000  eta=0:0.000 | w=2: Parseval err 3e-17, M_w=0.0000 (iid 0.1111) | w=3: Parseval err 3e-18, M_w=0.0000 (iid 0.0370) | w=4: Parseval err 1e-18, M_w=0.0000 (iid 0.0123)
+k= 8 spread=1e-16  mass by v3(eta): 1.000 0.000 0.000 0.000 0.000  eta=0:0.000 | w=2: Parseval err 1e-16, M_w=0.0000 (iid 0.1111) | w=3: Parseval err 7e-18, M_w=0.0000 (iid 0.0370) | w=4: Parseval err 3e-18, M_w=0.0000 (iid 0.0123)
+k= 9 spread=1e-16  mass by v3(eta): 1.000 0.000 0.000 0.000 0.000  eta=0:0.000 | w=2: Parseval err 2e-16, M_w=0.0000 (iid 0.1111) | w=3: Parseval err 1e-17, M_w=0.0000 (iid 0.0370) | w=4: Parseval err 3e-18, M_w=0.0000 (iid 0.0123)
+k=10 spread=1e-16  mass by v3(eta): 1.000 0.000 0.000 0.000 0.000  eta=0:0.000 | w=2: Parseval err nan, M_w=0.0000 (iid 0.1111) | w=3: Parseval err nan, M_w=0.0000 (iid 0.0370) | w=4: Parseval err nan, M_w=0.0000 (iid 0.0123)
+k=11 spread=0e+00  mass by v3(eta): 1.000 0.000 0.000 0.000 0.000  eta=0:0.000 | w=2: Parseval err nan, M_w=0.0000 (iid 0.1111) | w=3: Parseval err nan, M_w=0.0000 (iid 0.0370) | w=4: Parseval err nan, M_w=0.0000 (iid 0.0123)
+[run_capped] exit=0 wall=2s

@@ -385,6 +385,24 @@ Notation: V_{w,k}(m₀) is the average of Φ_k² over the top w digits (e313); c
   4. Union bound over 3^{k−w} classes with w = log₃ k + c.
 - **Next.** Do step 2 exactly (a closed form for V_{w,k} as a quadratic form; check against e313 to 1e−12). That is the first falsifiable piece.
 
+### 7.8e LE₂-W: the needed sum bound (orders 26, L; e323; 2026-12-21)
+- **Exact Fourier form (VERIFIED, err ≤ 2e−16, k ≤ 9).** Let Φ̂_k(η) = 3^{−k}Σ_m Φ_k(m)e(−ηm/3^k) on Z/3^k (shell-1 restricted). For each class m₀ mod 3^{k−w}:
+
+  V_{w,k}(m₀) = Σ_{r ∈ (Z/3^w)^*} \|F_{k,r}(m₀)\|²,  F_{k,r}(m₀) = Σ_{η≡r (3^w)} Φ̂_k(η) e(ηm₀/3^k).
+
+  - **All the m-spectral mass lies on 3 ∤ η, exactly** (e323: 1.000 for k = 4…11). This is §7.8's E_tΦ_k = 0, so the classes 3 \| r drop out.
+- **Honest kill check.** Written this way, LE₂-W is Σ_r\|F_{k,r}(m₀)\|² ≤ γΣ_{r'}\|F_{k−1,r'}(m₀)\|². That is the statement itself, so the Fourier rewriting alone is **tautological** and meets the kill criterion's spirit. "Complete character sum" gives exactness, not a bound. Content enters only through the layer recursion.
+- **Decomposition through the recursion (DRAFT).** Φ_k(m) = Σ_u p_u(m) e(2um/3^k), with the spectrum p_u depending on m mod 3^{k−1}. So Φ̂_k(η) = Σ_u p̂_u(η − 2u): a phase part (frequency 2u) convolved with the m-dependence of the spectrum. LE₂-W follows from three named estimates:
+  1. **(P) participation contraction, pointwise:** π_k(m₀)/π_{k−1}(m₀) ≤ (1+ε)/3, uniformly over classes. Data (§7.8c review): ratio 0.337, L¹ residual 0.010. It looks provable from the layer product law (π is a deterministic function of the layer weights).
+  2. **(LS) the needed sum bound, a 3-adic large sieve at the self-referential phase.** For the frozen spectrum, with A_{k,r}(m₀) = Σ_{u≡r (3^w)} p_u e(2um₀/3^k):
+
+     c₁ π_k(m₀) ≤ Σ_{r∈(Z/3^w)^*} \|A_{k,r}(m₀)\|² ≤ C₁ π_k(m₀),  uniformly in k and m₀, with C₁/c₁ < 3(1−ε)/(1+ε).
+
+     - Two-sided because the comparison is level to level.
+     - The random-phase value of the middle sum is π_k. Data: phase factor 0.33 → 0.45, growing about 1.07 per level. So the upper constant is not uniform yet; what is needed is growth below 3 per level.
+  3. **(T) top-digit coupling:** p̂_u(ζ) for ζ ≢ 0 (mod 3^{k−w}) carries a fraction ≤ η_w → 0 of the spectral mass. That is, the spectrum depends only weakly on the top w digits of m (S_θ multipliers at the top levels).
+- **Status.** (P) is plausibly provable. (LS) is the genuine sum-product-type content (cf. §7.4: an L⁴ / multiplicative-energy statement). (T) is testable. None of the three is equivalent to LE alone, but (LS) uniform in k is at least as hard as the pointwise phase-factor control. So the kill criterion is **not met in the strict sense**, but the hard core is identified as (LS).
+- **Next test (needs spectra, not stored in the npz).** Dump p_u(m) per class from e267 at K ≤ 12. Measure C₁, c₁ in (LS) and η_w in (T) for w = log₃k + 3. This is a GPU job (one generator at a time, K ≤ 12).
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
 - The family {C_n(c)} does **not** close under one more letter step. Expanding C_{n+1}(c) produces overlaps along general affine maps y ↦ uy + b: the additive "1+" in Y = g^{−a}(1+3Y′) breaks the pure twist family. This is the algebraic face of §7.4 (L² closes one step; nothing beyond).
