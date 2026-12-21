@@ -323,6 +323,17 @@ Shell 1 only (no folding):
   - Residues with x > 100 number 2, 3, 5 for k = 9, 10, 11, out of 1458, 4374, 13122. The count grows about 1.6× per level against 3× for all residues. Too few to fit an exponent.
   - The speculation survives one more level and remains SPECULATION. A real test needs the share at k ≥ 13 (K = 14 is about 4 h, deferred) or a direct count of supercritical branches.
 
+- **V2 against the cumulative growth (e305; VERIFIED).** Let S(m₀) = Σ_{i=2}^{k−2} log λ_i, an exact function of m₀.
+  - corr(log V2_k, S) = 0.67–0.76 at both θ (k = 6…11).
+  - At θ = 0.51 the supercritical set {S ≥ 0} shrinks from 31 % to 13 % of residues (k = 6…10). Its mean x rises from 2.1 to 3.9, and it carries 67 % → 51 % of the V2 mass.
+  - Regression log V2 = a_k + b_k·S + ε:
+    - b_k ≈ 5.0–5.5 at ½ and 4.6–5.0 at 0.51, slowly falling;
+    - R² ≈ 0.45;
+    - the residual variance grows slowly, 0.61 → 0.85;
+    - a lognormal residual undershoots E V2 by a factor rising from 1.02 to 1.48, so the residual is heavy-tailed too.
+  - Reading (SPECULATION, recorded as I33): E Φ_k² ≈ c·E exp(b·S_{k−2}) with b ≈ 5. Then γ = 0.365 is an exponential moment, a pressure at exponent b ≈ 5 of the log-growth walk S, and LE becomes a large-deviation bound for S at that exponent.
+    - Caution: S and V2 share layer history, so the correlation may partly be built in. b ≈ 5 is a fit, not a derived exponent.
+
 ### 7.9 Link to the affine pair operator (cross-reference; nothing new claimed)
 - LEAN `BetPoissonElem.Q_twist_expansion` (2026-12-21): Q_{n+1} = 3^{n+1}Σ_{a≡b (2)} P_aP_b C_n(|a−b|/2), where C_n(c) is the overlap of the level-n law with its image under the affine map T_c(y) = g^{2c}y + (g^{2c}−1)/3.
 - The family {C_n(c)} does **not** close under one more letter step. Expanding C_{n+1}(c) produces overlaps along general affine maps y ↦ uy + b: the additive "1+" in Y = g^{−a}(1+3Y′) breaks the pure twist family. This is the algebraic face of §7.4 (L² closes one step; nothing beyond).

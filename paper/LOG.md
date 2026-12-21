@@ -2699,3 +2699,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Status: the upper bound is PROVED (paper) for the unprojected quotient; the layer-projected quotient is VERIFIED for k ≤ 6. The wrong variant (unrestricted support) gives 5/3.
   - The bound is still > 1 for every θ, so this tightens constants only.
 - 2026-12-21, **e305 at K = 12 (θ = ½).** At k = 11 the top-1 % share is 0.41 (rising from 0.37), var log stays at 1.54, and the x > 100 count is 2, 3, 5 for k = 9–11. The pressure speculation survives one level. VERIFIED. Next: the P/B/B2 review, then a direct count of supercritical branches versus V2 mass.
+- 2026-12-21, **e305: V2 against S (I33).**
+  - corr(log V2, S) ≈ 0.68. The regression slope is b ≈ 5, with R² ≈ 0.45.
+  - At 0.51 the supercritical set (13 % of residues at k = 10) carries 51 % of the V2 mass. VERIFIED.
+  - SPECULATION: γ is a pressure of the S-walk at exponent about 5.

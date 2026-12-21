@@ -72,3 +72,29 @@ for k in range(4, K):
     tails = [(x > t).mean() for t in (2, 5, 10, 30, 100)]
     lx = np.log(x[x > 0])
     print(f"{k:2d}  " + " ".join(f"{q:.2e}" for q in tails) + f"     {lx.mean():+.3f}           {lx.var():.3f}            {np.sqrt(v2).mean()/np.sqrt(v2.mean()):.4f}")
+
+# ---- is the V2 tail the supercritical tree?  S_{k-2}(m0) = sum_{i=2}^{k-2} log lambda_i is a function of m0 ------
+lam = d['lam']
+print(" k   corr(log V2, S)  E[x | S>=0]  P(S>=0)  share of V2 mass on {S>=0}   share on top-1% of S   E[x | S in bottom half]")
+for k in range(6, K):
+    M0 = 3**(k-2); key = m % M0; cnt = np.bincount(key, minlength=M0)
+    V2 = np.bincount(key, weights=F1[:, k]**2, minlength=M0)/cnt
+    Sb = np.log(lam[:, 2:k-1]).sum(1)                          # per base, depends on m mod 3^{k-2} only
+    S = np.bincount(key, weights=Sb, minlength=M0)/cnt
+    assert np.allclose(S[key], Sb, atol=1e-9)
+    s1 = np.arange(M0) % 3 != 0; v2, Ss = V2[s1], S[s1]; x = v2/v2.mean()
+    pos = Ss >= 0; top = Ss >= np.quantile(Ss, 0.99); bot = Ss <= np.median(Ss)
+    c = np.corrcoef(np.log(v2), Ss)[0, 1]
+    print(f"{k:2d}   {c:+.3f}           {x[pos].mean() if pos.any() else float('nan'):7.2f}     {pos.mean():.4f}   "
+          f"{v2[pos].sum()/v2.sum():.4f}                       {v2[top].sum()/v2.sum():.4f}                 {x[bot].mean():.3f}")
+
+# ---- regression log V2_k = a_k + b_k S_{k-2} + eps : is V2 an exponential of the cumulative growth? --------------
+print(" k   b_k     a_k+k*log(.365)  resid var   R^2    E V2 / E[exp(a+bS)]   (lognormal-resid corrected)")
+for k in range(6, K):
+    M0 = 3**(k-2); key = m % M0; cnt = np.bincount(key, minlength=M0)
+    V2 = np.bincount(key, weights=F1[:, k]**2, minlength=M0)/cnt
+    S = np.bincount(key, weights=np.log(lam[:, 2:k-1]).sum(1), minlength=M0)/cnt
+    s1 = np.arange(M0) % 3 != 0; y = np.log(V2[s1]); Ss = S[s1]
+    b, a = np.polyfit(Ss, y, 1); res = y - a - b*Ss
+    pred = np.exp(a + b*Ss).mean()*np.exp(res.var()/2)
+    print(f"{k:2d}  {b:.3f}   {a - k*np.log(0.365):+.3f}           {res.var():.3f}     {1-res.var()/y.var():.3f}   {V2[s1].mean()/pred:.3f}")
