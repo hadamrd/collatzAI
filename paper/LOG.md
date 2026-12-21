@@ -2603,3 +2603,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - θ > ½: λ_k(2) < 1 for k ≥ 4, so g = 2 is on a good branch.
   - Item 3: ladder identity VERIFIED; cross-level double resolvent REFUTED (overshoots by the CS factor ≈ 1.14); 3b true but not a growth mechanism; spectral mass near 1 typical at n ≤ 10.
   - Mechanism hypothesis ℓ(2) = 1 with a testable prediction for item 4. Next: items 4, 5.
+- 2026-12-21, **director's orders (17)** (l2_geometry §7.14; e285, e286).
+  - Item 1, height test: FALSIFIED by the pre-registered criterion. 2^m (ℓ = 5, 7, 11, 13) and ℓ = −1, −5 are typical by k = 15–17; only g = 2 stands out (z = +17).
+  - Item 2: the layer spectrum is Haar-flat (±1 %) by size and by phase for every g; the excess sits at coarse phases. CORRECTION of the §7.13 mechanism hypothesis.
+  - Item 3: the neighbours 2 + j·3^k turn typical soon after the forced agreement (levels 5–13).
+  - Item 4: the excess rate drifts (0.95 → 0.88 at ½); at ½ it is the σ slow mode by construction; at 0.55 two components; at 0.6 the rate approaches 1 − θ².
+  - Item 5 not stated. Next candidate: the algebraic 2Z+1 dilation as what distinguishes g = 2.

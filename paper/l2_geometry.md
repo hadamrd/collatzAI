@@ -350,6 +350,30 @@ Shell 1 only (no folding):
   - **3c.** The spectral mass of f_n near eigenvalue 1 is 3× Haar (|φ| < 1/27: 0.221 vs 0.074 at n = 9). That is typical: comparators give 0.196–0.248, and r_n gives 0.185 vs 0.179–0.197. At n ≤ 10 the gross spectral profile of g = 2 is not special. The outlier status above shows only at k ≥ 12 and in the fine layer quotient.
   - **3d.** The ladder structure is identical for every g ≡ 2 mod 3 (the derivation never uses g = 2). The "(4,5), (6,7)" line was not run: in this project's 3-adic family it has no unambiguous reading (likely the 5-adic and 7-adic analogues g = p − 1, which need a separate code base). Deferred.
 
+### 7.14 Height test, layer spectrum, neighbours, rates (director's orders (17); e285, e286; 2026-12-21)
+- **CORRECTION to the mechanism hypothesis of §7.13** (ℓ(2) = 1 puts the low log-frequencies on the Poisson peak). It is not supported: items 1–2 below contradict it.
+- **Item 1, height test: FALSIFIED** by the pre-registered criterion ("falsified if only g = 2 stands out").
+  - Layer tables at θ = ½ and 0.51, k ≤ 17, for g = 2^m (m = 5, 7, 11, 13; ℓ = m; shell 1) and g = 2^{−1}, 2^{−5} ∈ ℤ₃ (ℓ = −1, −5).
+  - At k = 15–17 all six are typical among shell-1 generators: percentiles 3–95 %, |z| ≤ 2, excess ≤ 3e−4 in modulus with changing sign.
+  - ℓ = −5 is high up to k = 13 (98 %, z = +2.2), then typical.
+  - g = 2 alone climbs to z = +17 (½) and +14 (0.51) at k = 17 (VERIFIED; samples NS = 40–3000 per level, so z at k ≥ 14 is rough).
+  - So the excess of λ_k(g) is not controlled by the archimedean size of ℓ(g). The height conjecture of item 5 is not stated.
+- **Item 2, layer spectrum (k = 12, θ = ½; e286): VERIFIED negative.**
+  - For g = 2, 2⁵, 2^{−1} and three random g, the spectrum S_u = |κ̂_k(u)|² has the Haar share on |u| < 3^{k−j} (j = 1..5) to ±1 %, and the same holds in phase. It is not concentrated at small u for any g.
+  - The excess λ_k − M̄_k = Σ_shell (W − W̄)(p − 1/N) comes from the coarse phase shells |φ| > 1/81 (j ≤ 3) as ≈ 0.5 % modulations, not from the fine phases near the peak.
+  - At a single level g = 2 is not unique: a random g gives +0.00118 against +0.00144 at k = 12. g = 2 and g = 2^{−1} have identical Poisson weights (ℓ = ±1) but excesses +0.00144 and +0.00022: the difference is in S(g), not in the phase map.
+- **Item 3, neighbours 2 + j·3^k (k = 2..8, j = 1, 2): VERIFIED.**
+  - λ_i agrees with λ_i(2) for i ≤ k − 1, which is forced since λ_i depends on g mod 3^{i+1}.
+  - After that the neighbours turn typical within a few levels: crude turn-off (|λ_i − λ_i(2)| > 0.5 sd onward) at levels 5–13, no clear trend in k. 2 + 3² shadows 2 up to i = 10.
+  - None keeps the excess: it is a property of the exact point 2, not of a 3-adic neighbourhood.
+- **Item 4, rates (g = 2, k = 12..17, e285_rate_table): no single number.**
+  - θ = ½: successive excess ratios 0.948, 0.896, 0.912, 0.893, 0.881, still drifting down. The σ slow-mode fits (k ≤ 19) gave 0.82–0.85. At ½, M̄ = 1, so this excess is (s_{k+1} − s_k)/s_k: the same quantity as the slow mode by construction, and "0.89" is pre-asymptotic.
+  - θ = 0.51: 0.95 → 0.905, drifting.
+  - θ = 0.55: the excess changes sign near k = 14, so there are two components: fast negative, slow positive.
+  - θ = 0.6: one fast negative component, ratio 0.68 → 0.64, approaching 1 − θ² = 0.640 (the 2Z+1 loop rate; suggestive only).
+  - At ½ the slow rate is not 1 − θ² = 0.75, consistent with sigma_status ("X rate = slow mode" FALSIFIED).
+- **Reading (INFERENCE).** What singles out g = 2 is algebraic, not Diophantine. The candidate is the exact pair-state self-loop 2Z+1 (ψ(x) = 2x + 1 commutes with φ₁, fixed point −1; LEAN `loop_2z1`), which carries ≈ 98 % of D_k (sigma_status). A test: does the analogous dilation exist and carry mass for other g, and does its absence explain why 2^m, 2^{−1} and the neighbours are typical?
+
 ## 8. Per-shell moments (2026-12-21, items 1–3, 5, 6 of the task list; e266)
 
 Data: e266, exhaustive over all g ≡ 2 mod 3 mod 3⁷, split by shell s = v₃(g+1) ∈ {1, 2, 3}, θ = ½, 0.5002, 0.51. The θ = 0.6 run hit the 40-min cap and is not reported.
