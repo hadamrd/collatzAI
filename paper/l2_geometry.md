@@ -325,6 +325,31 @@ Shell 1 only (no folding):
 - So **LE says:** on average over g, the new layer's spectral measure is equidistributed over the new primitive roots (INFERENCE: the same content as §6, in the coordinates in which Lean now works).
 - Lean plan: workstream0 "Next lemma".
 
+### 7.13 The Collatz generator g = 2 against the layer model (2026-12-21; e283, e284; director's orders (16) items 1–3)
+- **Cross-check.** e283 (log-coordinate recursion, one g, depth 18, 12 s) reproduces the old-PC law17 values exactly: Q₁₇(2) = 9.156767868 vs c₁₇ = 9.1567688, δ₁₈ = 0.4722335 vs s₁₈ = 0.4722335 (VERIFIED). Also Q vs the e260 fold ≤ 2e−15; the shell-1 exhaustive mean of λ_k/M̄_k = 1.000 (k ≥ 4; k = 3: 1.003, the known bump).
+- **θ = ½ (VERIFIED, k ≤ 17).**
+  - λ_k(2)/M̄_k > 1 for every k ≥ 7.
+  - The excess 0.00167 (k = 10) → 0.00088 (k = 17) decays at ≈ 0.88–0.89/layer.
+  - Σ_{k≤17} log(λ_k/M̄_k) = +0.00765.
+  - Extrapolated limit of Π λ_k/M̄_k: 1.0142 if the excess decays geometrically, 1.011 if linearly. So σ(2) ≈ 0.4737–0.4753 against the model's 0.468636.
+  - Consistent with the director's 1.014 and with σ ≈ 0.475 ± 0.002 (sigma_status), not sharper (INFERENCE).
+- **Percentile of λ_k(2) among shell-1 g (sampled, NS = 3000 → 40).**
+  - θ = ½: 47 % (k = 6) → 87 % (10) → 97 % (12) → above every sample for k ≥ 14; z = +3.7 (k = 13), +17 (k = 17).
+  - θ = 0.51: the same climb (z = +2.4 at k = 13, +14 at k = 17).
+  - Typical generators concentrate on M̄_k at ≈ 0.58/layer (LE), while g = 2 keeps a coherent positive excess decaying only at ≈ 0.89/layer.
+  - **g = 2 is an increasingly extreme outlier in the layer quotients, yet still converging** (VERIFIED).
+- **θ > ½ (VERIFIED, k ≤ 17).**
+  - At θ = 0.501, 0.505, 0.51, 0.55, 0.6, λ_k(2) < 1 for all k ≥ 4, so δ_k(2) decreases. λ_k(2)/A₂ − 1 = +0.00086, +0.00082, +0.00076, +0.00033, −0.0005 at k = 17 (A₂ = M̄_∞).
+  - So g = 2 is on a good branch just above ½ (Q_n(2) bounded if the decaying excess persists; INFERENCE), not on an exceptional branch.
+  - The cumulative Σ log(λ/M̄) is negative for θ ≥ 0.505 (early layers below the model) and positive at 0.501 (+0.0042).
+- **Mechanism hypothesis (INFERENCE).** For g = 2, ℓ = log₄ g² = 1: U_2 is the unit shift in log coordinates, a single 3^n-cycle. The low log-frequencies of κ̂, where its mass sits, land at the smallest phases ξ/3^k, near the Poisson peak at 1. A generic ℓ scatters them. Prediction for item 4: on 2 + 3^k j, ℓ ≡ 1 to depth ≈ k, so the excess should persist to level ≈ k and then randomize.
+- **Item 3 (e284, n ≤ 10).**
+  - **Ladder identity** (PROVED paper, any g ≡ 2 mod 3; VERIFIED ≤ 4e−17 for 12 g): f_{n+1} vanishes on x ≡ 0 mod 3. On x ≡ 2 it is (1−θ)R_n f_n, and on x ≡ 1 it is θ(1−θ)U_n R_n f_n, each pulled back to level n. These are the ψ vectors of `BetPythagoras`, and the "c R r" form holds with r = f_n at the lower level.
+  - **3a.** With r = (I−θ²U)f at the same level the double-resolvent growth formula is a tautology. The cross-level version (growth_{n+1} = K‖R_n²f_n‖²/‖R_nf_n‖²) is **REFUTED**: it overshoots by exactly the Cauchy–Schwarz factor, ≈ 1.14 for every g tested (1.455 vs 1.215 at n = 1; 1.241 vs 1.080 at n = 9, g = 2).
+  - **3b.** ‖R²r‖²‖r‖² ≥ ‖Rr‖⁴ holds for every r and g (PROVED, paper: R is normal, so it is Cauchy–Schwarz). Applied within one level it would make the growth ratios nondecreasing, while they decrease to 1. The gain is lost in the cross-level gluing. So log-convexity is no growth mechanism.
+  - **3c.** The spectral mass of f_n near eigenvalue 1 is 3× Haar (|φ| < 1/27: 0.221 vs 0.074 at n = 9). That is typical: comparators give 0.196–0.248, and r_n gives 0.185 vs 0.179–0.197. At n ≤ 10 the gross spectral profile of g = 2 is not special. The outlier status above shows only at k ≥ 12 and in the fine layer quotient.
+  - **3d.** The ladder structure is identical for every g ≡ 2 mod 3 (the derivation never uses g = 2). The "(4,5), (6,7)" line was not run: in this project's 3-adic family it has no unambiguous reading (likely the 5-adic and 7-adic analogues g = p − 1, which need a separate code base). Deferred.
+
 ## 8. Per-shell moments (2026-12-21, items 1–3, 5, 6 of the task list; e266)
 
 Data: e266, exhaustive over all g ≡ 2 mod 3 mod 3⁷, split by shell s = v₃(g+1) ∈ {1, 2, 3}, θ = ½, 0.5002, 0.51. The θ = 0.6 run hit the 40-min cap and is not reported.

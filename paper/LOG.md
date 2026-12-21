@@ -2596,3 +2596,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Replay PASSED.
   - e282 (written by the auditing agent): all identities hold to ≤ 2.3e−14 over 168 cases. δ_{n+2}/δ_{n+1} = λ_{n+1} of §6 (1.4e−14, VERIFIED). Five wrong variants fail; coincidences explained (θ = 0; g² ≡ 1 mod 3^{n+2}).
   - Fresh agent: no Lean defect. Docstring relabelled: the ratio form needs δ_{n+1} > 0; λ identification VERIFIED not LEAN; O = (1−θ)R is INFERENCE.
+- 2026-12-21, **director's orders (16), items 1–3** (l2_geometry §7.13; e283, e284).
+  - Depth-18 recursion for g = 2 reproduces law17 exactly.
+  - θ = ½: λ_k(2)/M̄_k − 1 decays 0.00167 → 0.00088 (k = 10 → 17); Σ log = +0.00765; Π-limit 1.011–1.014 (director's 1.014 consistent).
+  - Percentile of λ_k(2) among shell-1 g rises to above every sample for k ≥ 14 (z = +17 at k = 17; same at 0.51): g = 2 is an extreme but converging outlier.
+  - θ > ½: λ_k(2) < 1 for k ≥ 4, so g = 2 is on a good branch.
+  - Item 3: ladder identity VERIFIED; cross-level double resolvent REFUTED (overshoots by the CS factor ≈ 1.14); 3b true but not a growth mechanism; spectral mass near 1 typical at n ≤ 10.
+  - Mechanism hypothesis ℓ(2) = 1 with a testable prediction for item 4. Next: items 4, 5.
