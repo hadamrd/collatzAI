@@ -1,0 +1,28 @@
+e295 PRE-REGISTRATION (director's orders 18, item 5: "use the condition to predict a third point, then test")
+Written 2026-12-21 BEFORE any Q_n computation at these generators.
+
+Condition under test (overlap locus, orders 18 item 6 CONJ): exceptional behaviour at theta slightly above 1/2 is
+carried by exact overlap roots (e291 catalogue), ranked by theta_c; the half-spin condition z*1/z*2 = -g^{+-1} has
+solution set exactly {2, B} in the class (no third point predictable from it), B = root of g^3-2g^2-3 (71316464 mod
+3^19) is NOT an overlap root (max agreement with L<=5 catalogue roots = 10 digits, typical for random units, e294).
+
+Generators (residues mod 3^19, all shell 1):
+  E1  424491824  theta_c^(4) >= 0.51989  (certified supercritical at 0.51: control, not a prediction)
+  D2  2433713    theta_c^(7) >= 0.51512  (certified: control)
+  R1b 495407720  theta_c^(4) >= 0.50656  pair (1,2,1,2)~(3,1,1,1)   PREDICTION target
+  D4  243646589  theta_c^(4) >= 0.50506  pair (1,4,1)~(3,1,2)       PREDICTION target
+  R5  112142561  theta_c^(4) >= 0.50451  pair (1,1,4)~(3,2,1)       PREDICTION target
+  W   841738505  theta_c^(4) >= 0.500006 pair (1,4,2,4)~(5,3,2,1)   weak root
+  B   71316464   half-spin point, not an overlap root
+  g = 2 (data/e283_g2_K18.txt) and two random shell-1 units (seed fixed in e295).
+Measurement: e283 'single' tables, K = 18, theta = 0.51; lambda_k, Mbar_k, excess e_k = lambda_k/Mbar_k - 1,
+z-score of lambda_k among the shell-1 samples data/e283_sample_t0.51_k{k}.npy, k = 14..17.
+
+Predictions (pass/fail criteria fixed now):
+  P1 (third point): R1b, D4, R5 are supercritical at theta = 0.51: geometric mean of lambda_k over k = 14..17 > 1
+     for at least 2 of the 3, and z(lambda_17) > +5 for all 3.
+  P2 (B is not exceptional in the overlap sense): gm lambda_{14..17}(B) < 1, and z_17(B) below every one of R1b, D4, R5.
+  P3 (weak exact overlap still shows): e_k(W) > 0 for every k = 14..17.
+  P4 (ranking): among {E1, D2, R1b, D4, R5, W}, Spearman correlation between certified theta_c and e_17 >= 0.6.
+  Random controls must be subcritical (gm < 1) with |z_17| < 4, else the test is void.
+Overall: the overlap-locus picture PASSES item 5 if P1 and P2 pass; P3/P4 are secondary.
