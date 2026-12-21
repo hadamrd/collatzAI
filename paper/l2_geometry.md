@@ -292,6 +292,24 @@ Shell 1 only (no folding):
 - Wrong variant (resolvent radius θ instead of θ²) fails by ≥ 0.65.
 - **Lean route** to the full identity, avoiding ZMod DFTs: T_c = T^c, then the finite "Pythagoras" form Q_{n+1} = 3^{n+1}(‖Σ_i P_{2i}U^i f‖² + ‖Σ_i P_{2i+1}U^i f‖²), then the infinite-letter limit.
 
+### 7.11 Lean route to the resolvent form; spectral reading of monotonicity (2026-12-21)
+- **LEAN** (`BetTwistPerm`, replay passed; e274 audit, wrong variants fail; fresh-agent audit: no defect).
+  - For g coprime to 3: 3·T_c(y)+1 = g^{2c}(3y+1) mod 3^{n+1}.
+  - T_{c+d} = T_d ∘ T_c, and T_c = T_1^[c] on [0, 3^n).
+  - T_c maps [0, 3^n) injectively into itself, so Σ_y F(T_c y) = Σ_y F(y).
+  - Hence U_g f = f ∘ T_1 is norm-preserving (a one-line corollary, not stated as a separate theorem).
+- **LEAN** (`BetPythagoras`, replay passed; e275 audit: 3528 exact checks, four wrong variants fail).
+  - autocorr: Σ_y f(T_i y)·f(T_j y) = C_n(|i−j|).
+  - Q_pythagoras (g ≡ 2 mod 3, any finite letter weights): Q_{n+1} = 3^{n+1}(‖ψ₀‖² + ‖ψ₁‖²), with ψ_p = Σ_{a<L, a≡p (2)} P(a)·U^{⌊a/2⌋} f.
+- **PROVED (paper; not yet in Lean): specialization.** For the geometric letters a ≥ 1, ψ₁ = (1−θ)(I−θ²U)^{−1}f and ψ₀ = θUψ₁ (infinite alphabet). This is the resolvent form of §7.10. The finite-L version has boundary terms; the limit needs the BetKinf pattern.
+- **PROVED (paper), a corollary of §7.10 and `BetAE.QgInf_mono`.** Let μ_n be the spectral measure of f_n for the unitary U_g at level n. Then
+  - Q_{n+1}/Q_n = A₂·∫P_{θ²} dμ_n (P_r(ω) = (1−r²)/|1−rω|², with Haar mean 1);
+  - monotonicity forces ∫P_{θ²} dμ_n ≥ 1/A₂ at every level and for every g;
+  - so f_n is never spectrally Haar-generic for U_g when θ > ½ (A₂ < 1);
+  - at g = −1 (U = I, μ = δ₁) the ratio is A₂(1+θ²)/(1−θ²) = W(1) = 5/3 at θ = ½, which is the barrier.
+  - Lemma D is equivalent to: for a.e. g, the excess ∫P_{θ²}dμ_n − 1/A₂ is summable in n (an equivalent restatement; INFERENCE that this is the natural form, not new content).
+- The full Poisson identity in Lean is then the cycle decomposition of U_g. The orbits are the cosets of ⟨ℓ⟩ in ℤ/3^n, with ℓ = log₄ g², and the DFT runs on each cycle. That is the next, heavier Lean target.
+
 ## 8. Per-shell moments (2026-12-21, items 1–3, 5, 6 of the task list; e266)
 
 Data: e266, exhaustive over all g ≡ 2 mod 3 mod 3⁷, split by shell s = v₃(g+1) ∈ {1, 2, 3}, θ = ½, 0.5002, 0.51. The θ = 0.6 run hit the 40-min cap and is not reported.

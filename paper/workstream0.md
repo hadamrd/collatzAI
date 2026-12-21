@@ -220,3 +220,5 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Replay PASSED; prior-art grep none (EJ collision bounds are g = 2 word-cost bounds).
   - Audit: e271, 108 exact checks, 0 violations; equality at g ≡ −1 (sharp, VERIFIED); wrong variants fail. Fresh agent: no defect; the bound is on the Q ratio only, not λ_k.
   - **Next lemma (route to the full Poisson identity without ZMod DFT, l2_geometry §7.10):** `twist_comp` T_{c+1} = T ∘ T_c on [0, 3^n), T a permutation; then the finite Pythagoras form Q_{n+1} = 3^{n+1}(‖Σ_i P_{2i}U^i f‖² + ‖Σ_i P_{2i+1}U^i f‖²).
+- 2026-12-21: **DONE** `BetTwistPerm` (twist_comp, twist_iter, sum_twist: T_c permutes the level) and `BetPythagoras` (autocorr, Q_pythagoras). Both replay PASSED; audits e274, e275; fresh-agent audits.
+  - **Next lemma:** geometric specialization. With P(a) = (1−θ)θ^{a−1} for 1 ≤ a < L and P(0) = 0, show ψ₁ = (1−θ)·φ_{⌊L/2⌋} and ψ₀ = (1−θ)θ·φ_{⌊(L−1)/2⌋}∘T_1, where φ_m = Σ_{i<m} θ^{2i} U^i f. Hence Q_{n+1} = 3^{n+1}(1−θ)²(‖φ_{⌊L/2⌋}‖² + θ²‖φ_{⌊(L−1)/2⌋}‖²) (finite resolvent form); then the L → ∞ limit (BetKinf).
