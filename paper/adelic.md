@@ -103,3 +103,20 @@ Let Y_n = Σ_{i<n} 3^i 2^{−A_{i+1}} ∈ Z[1/2]. Then Y ≡ Y_n mod 3^n in Z₃
 - The named broken step is the **lattice**. The ψ_b preserve the dense group Z[1/2] (diagonal in ℝ × Q₃), not a discrete lattice, so exact coincidences ψ_u(y) = ψ_v(y) at rational points are unavoidable.
 - In Pisot numeration, discreteness of Z[β] confines such coincidences to tile boundaries. In Akiyama's dictionary, "0 lies in a second tile" is exactly the failure of (F). Here the analogue occurs at the trivial cycle, while Collatz is believed true. So the dictionary entry is invalid in this form (INFERENCE).
 - Pending: a literature check of Akiyama's (F) theorem statement (from memory, not verified).
+
+## 6. Orders (21) K2: the pair (contact) graph (2026-12-21; e310 --byj, e312)
+- **The lattice exists at the pair level (PROVED, elementary).** For |u| = |v| = n, the relative map is ρ_{u,v} = ψ_u^{−1}ψ_v: y ↦ 3^j y + t, with j = m_v − m_u and t = 2ⁿ(s_v − s_u)/3^{m_u} ∈ **Z[1/3]**.
+  - Z[1/3] is a lattice (discrete, covolume 1) in ℝ × Q₃, and ρ has Haar Jacobian 1.
+  - Appending a bit pair (b, b′) gives (j, t) ↦ (j + b′ − b, (2t + 3^j b′ − b)/3^b).
+  - Overlap: m(ψ_uD ∩ ψ_vD) = 2^{−n}·m(D ∩ ρD).
+  - For each j, only finitely many t give ρD ∩ D ≠ ∅: t ∈ Z with |t| ≤ R(1+3^j) for j ≥ 0, and t ∈ 3^jZ bounded for j < 0.
+- **Graph verdict.** It does not close finitely. Each level j is finite (lattice), but j = m_v − m_u performs an unbounded symmetric walk, so new levels keep opening. Whether far states return is not analysed (b = 1 steps contract real |t| by 2/3).
+- **Per-level data** (θ = ½, R = 4, n ≤ 22; values in J₂ units):
+  - Each signed level saturates: j = 0 gives 0.047, 0.139, 0.178, 0.203, 0.221, 0.234, 0.245 for n = 3, 6, …, 21 (limit ≈ 0.28). |j| = 1 (both signs) tends to ≈ 0.56, i.e. ≈ 0.28 per sign.
+  - Higher levels open about every 3 steps (|j| = 2 at n ≈ 6, 3 at ≈ 9, 4 at ≈ 12, …) and fill slowly: |j| = 2 is still growing linearly at n = 21 (0.129).
+- **Exact reduction (PROVED, elementary).** Pairs with a common outer prefix x have the relative map of their suffixes. Hence ΔJ₂(n) = 2⟨P₀g_{n−1}, P₁g_{n−1}⟩, with P_b g = g∘ψ_b^{−1}: the increment is exactly the overlap of the two first-level pieces at depth n.
+  - So sup J₂ < ∞ ⟺ Σ_n ⟨P₀g_{n−1}, P₁g_{n−1}⟩ < ∞. This is the quantitative form of "m(ψ₀K ∩ ψ₁K) = 0".
+  - Measured: ΔJ₂(n) ≈ 0.03·n^{−0.28} up to n = 23, which is not summable if it persists. Undecided.
+- **Equidistribution heuristic: killed.** If the pair mass were uniform over lattice points, the off-diagonal J₂ would tend to Σ_j P_n(j) = 1 for every R, and K would be a Z[1/3]-fundamental domain with density 1.
+  - The per-level saturation contradicts the first point: the j = 0 contribution rises, while P_n(0) ~ n^{−1/2} falls.
+  - e312 kills the second: the solenoid characters E[e(ξY_ℝ − {ξY₃}₃)], ξ ∈ Z[1/3], are 7e−3 to 0.12 (10M samples, s.e. 3e−4), for example 0.112 at ξ = 1/3 and 0.038 at ξ = 1. So μ does not project to Haar on (ℝ × Q₃)/Z[1/3].

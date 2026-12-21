@@ -16,7 +16,7 @@ Facts (PROVED, elementary):
 Output: J2(n), its diagonal part (= 1/m(D) * (1+(2th-1)^2)^n), the off-diagonal overlap part, and increments.
 Check: n <= 6 brute force over all pairs with Fractions (independent code path).  Wrong variant (must differ): drop the
 3-adic condition (real overlaps only).
-Usage: python e310_tile_J2_exact.py theta Nmax [R] [--check]
+Usage: python e310_tile_J2_exact.py theta Nmax [R] [--check] [--byj]   (--byj: split by j = difference of ones-counts)
 """
 import sys, numpy as np
 from fractions import Fraction as Fr
@@ -44,7 +44,7 @@ def J2_fast(n, th, R, wrong=False):
     m, S, res = words(n)
     p0, p1 = float(th), float(1 - th)
     w = (p0**(n - m)) * (p1**m) * 2.0**n                       # p_w 2^n
-    tot = 0.0; diag = 0.0
+    tot = 0.0; diag = 0.0; global BYJ; BYJ = {}
     for m1 in range(n+1):
         i1 = np.nonzero(m == m1)[0]
         for m2 in range(m1, n+1):
@@ -79,6 +79,7 @@ def J2_fast(n, th, R, wrong=False):
             val = s / 2.0**n * 3.0**(-m2)                        # real length back to R units, times 3-adic measure
             mult = 1 if m1 == m2 else 2
             tot += mult*val
+            BYJ[m2 - m1] = BYJ.get(m2 - m1, 0.0) + mult*val/float(R)**2
             if m1 == m2 and not wrong:
                 diag += (W1**2).sum() * (l1 / 2.0**n) * 3.0**(-m1)   # u = v terms
     mD = float(R)
@@ -126,4 +127,7 @@ for n in range(0, NMAX+1):
     else:
         J, d = J2_fast(n, th, R)
     print(f"{n:2d}  {J:.8f}  {d:.6f}  {J-d:.8f}  {'' if prev is None else f'{J-prev:+.6f}'}   {(J-d)/d:.5f}", flush=True)
+    if '--byj' in sys.argv and n > 0:
+        BYJ[0] -= d
+        print("      off-diagonal by |j| = |m_v - m_u|: " + " ".join(f"{jj}:{BYJ[jj]:.4f}" for jj in sorted(BYJ) if BYJ[jj] > 1e-6))
     prev = J

@@ -2731,3 +2731,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - K3: the trivial-cycle point (1, 1) has scale-free overlaps from the exact coincidence ψ₀₀₁₁₀(1) = ψ₁₀₀₀₀(1) = 19/32. **Lemma (PROVED):** no Collatz tile contains a box around (1, 1). The Pisot "(F) ⟺ interior point" chain breaks at the lattice step: Z[1/2] is dense, so coincidence points are unavoidable.
   - Generic boxes: overlaps start later as the box shrinks.
   - Next: a fresh-agent review of the §5 lemma, of the J₂ facts and of the a.c. ⇒ tile draft; then K2.
+- 2026-12-21, **orders (21) K2 (adelic.md §6).**
+  - The relative pair maps live on the lattice Z × Z[1/3]. Each level j is finite, but j is an unbounded walk, so the graph does not close; each signed level saturates at ≈ 0.28.
+  - Exact reduction: ΔJ₂(n) = 2⟨P₀g, P₁g⟩, the overlap of the two first pieces. So bounded J₂ ⟺ this overlap is summable. Measured ≈ 0.03·n^{−0.28}: undecided.
+  - The Z[1/3]-fundamental-domain speculation is killed by e312: solenoid characters are up to 0.12, against s.e. 3e−4.
