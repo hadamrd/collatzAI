@@ -481,6 +481,29 @@ Notation: V_{w,k}(m₀) is the average of Φ_k² over the top w digits (e313); c
   - **What it buys.** The class-averaged (P) at window w (h = k−w+1) becomes a **single-point, phase-free** statement: the 2-D layer energy of the self-similar pair (log W, ζ) contracts by about 1/3 per level. The self-referential phase ℓ(g) is gone, and the top-digit average has become an extra coordinate. This is the 4th-moment analogue of §7.8d step 2 (top-digit averaging is Parseval).
   - **What it does not buy.** The pair measure is still seen through multiplicative characters (the sum-product content of §7.4). So (P) is now a clean single-g L⁴ statement for a 2-D self-similar measure, but it is not proved.
   - Lean candidate (finite, exact): the identity at the level of finite sums (next session's lemma; prior-art grep needed).
+  - **CORRECTION (fresh-agent review, 2026-12-21).**
+    - **Identity: CORRECT.** The binomial step is exact mod 3^{2h}, and the log step is linear mod 3^{2h+1}. The quadratic binomial term makes **2h ≥ n−1 sharp**: the boundary cases (7,3) and (9,4) are exact to 6e−16, while (6,2) and (8,3) fail at 3e−4 to 7e−2.
+    - Independent checks: a Monte Carlo of the joint (Y,Z) law gives TV ≤ 0.005 (sampling noise); the pushforward of μ equals the law of L at each g_t pointwise (3e−17); e330 is exact for n ≤ 9.
+    - **"What it buys" is OVERSTATED and withdrawn.**
+      - For 3∤u, μ̂(u,v) = κ̂_{g_t}(u) with t = −vu^{−1} mod M, term by term. So CE is a **Fourier-slice relabelling**: the 2-D spectrum is the class's M one-dimensional spectra stacked together, not a reduction.
+      - It covers the *unnormalized* class energy, not π̄ = E_t[E/δ²]. δ varies by 1.5–1.8× within a class, and E[π] differs from E₂/D₂² by 2.5–3.8 %.
+      - "Phase-free" adds nothing, since (P) never contained ℓ(g).
+      - It needs w ≤ k/2 + 1. The e329 rows with w = 8 (k ≤ 12) are outside the lemma.
+    - The mechanism is the 4th-moment version of §7.8 / §7.8d step 2 (top-digit average = complete sum), so it is not new in substance.
+    - Correct label: **Lemma CE, an exact Fourier-slice identity (PROVED paper, VERIFIED); it restates the unnormalized class energy and does not reduce (P).** Still a cheap finite Lean target.
+    - Test-design flaw: g₀ = 8, 26, 80 lie in the same class, not in different shells.
+- **Orders 28, P(2): the closure test (2026-12-21).**
+  - The 4th moment does not close on a small state space. The letter step W = 1 + 3g^{−a}W′ does not preserve the 4-copy relation W₁W₂ ≡ W₃W₄ (the "p = 4 does not close" observation of §7.4). The only exact finite recursion is the transfer operator on the 4-copy joint law, with 3^{4k} states, whose size grows with k.
+  - **Empirical check for a hidden small closure (Prony, data/e324 K = 12, exact data to 1e−14).**
+    - The shell-1 mean layer energies E_k have ratios 0.347, 0.344, 0.340, 0.339, 0.337, 0.336 (k = 7…12).
+    - Best linear recurrences of order 1–4 leave relative residuals 3.5e−3, 8.4e−4, 1.3e−3, 3.5e−4, with unstable roots (0.350; 0.349 / −0.23; …).
+    - All-g data: residuals 4e−2 … 6e−4.
+    - So there is **no linear recurrence of order ≤ 4**, i.e. no small closed state space visible.
+  - **Verdict on the kill criterion.** The leading rate is 1/3-ish: 0.336 ≈ (1/3)(1.009), drifting down. But P(2) fails earlier, at the *closure* step: there is no k-uniform finite recursion whose eigenvalue could be computed. The honest operator is the 4-copy operator, and its contraction rate *is* (P). Recorded as: **P(2) as posed is not available. (P) stays an L⁴ / sum-product statement (§7.4).**
+  - P(3) tools.
+    - Postnikov's formula (χ on 1+pZ = additive character of the p-adic log) is what our log₄ coordinates and Lemma CE already use. It gives linearization at high levels (2h ≥ n−1), never across all digits.
+    - p-adic stationary phase for analytic phases (Iwaniec–Kowalski ch. 12, to be checked against the book before any use) evaluates *complete* sums. The layer spectrum of a self-similar measure is not a complete sum, so stationary phase applies only to the fixed kernel K_k (the §7.8e speculation), not to the 4th moment itself.
+    - So no tool closes (P) directly. INFERENCE.
  The obstruction to LE₂-W is entirely the phase-factor/(T) part, which is where the self-reference lives.
   - **Proof idea for (P) (SPECULATION; literature not checked).** κ̂_{k+1} = K_k·(S_θ ⊙ κ̂_k), where K_k(u,ξ) = Σ_{σ,j} e(ξj/3^k)e(−u·log₄(1+3σ4^j)/3^{k+1}) is a fixed mixed exponential sum modulo a prime power. Such sums have exact stationary-phase evaluations. Lead, from secondary sources only (arXiv 2311.17706, 2508.11231): Cochrane–Zheng's p-adic stationary phase gives closed forms mod p^m for *rational* phases, and Cochrane–Granville (arXiv 2604.02614) refine it to explicit bounds for mixed sums. Caveat: our phase j ↦ log₄(1+3σ4^j) is 3-adic analytic, not rational, so the theory applies only by analogy. The primary paper has not been read. A near-Gaussian L⁴ of the image would then follow from the critical-point structure of K_k. Not pursued yet.
 

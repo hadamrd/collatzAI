@@ -2810,3 +2810,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - PROVED (paper); VERIFIED exact (≤ 7e−16). The wrong variant fails (6–94 %), and the hypothesis-violated control fails (2–5e−3).
   - Turns the class-wise (P) into a phase-free single-g L⁴ statement. Not a proof of (P).
   - Review pending. Lean candidate for the next session.
+- 2026-12-21, **Orders 28 P(1)/P(2).**
+  - CE review: the identity is CORRECT and 2h ≥ n−1 is sharp. CORRECTION: it is a Fourier-slice relabelling (μ̂(u,v) = κ̂_{g_t}(u)); it covers the unnormalized energy only, not π̄, and needs w ≤ k/2+1. "What it buys" is withdrawn.
+  - P(2): the 4th moment has no small closed recursion. §7.4 non-closure; Prony on exact K = 12 means finds no recurrence of order ≤ 4 (residual ≥ 3e−4). The rate is 0.336 ≈ (1/3)(1.009), but there is no eigenvalue problem to solve. P(2) as posed is not available.
+  - P(3): Postnikov is already in use (log coordinates), and stationary phase handles complete sums only.
+  - T-vs-w: the GPU run at K = 13 with w ≤ 8 is in progress.
