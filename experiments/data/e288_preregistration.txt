@@ -1,0 +1,13 @@
+e288 pre-registration (2026-12-21), written BEFORE the tables for these g were computed.
+Observed so far: g = 2 (letters 1,2 fixed points z*_a = g^a/(g^a-3) related by z*_1/z*_2 = -g, |m| = 1) and
+B = root of g^3-2g^2-3 (|m| = 1, same letter pair) are extreme persistent outliers (z = +17, +14.7 at k = 17, theta = 1/2);
+A = root of g^2+g-3 (|m| = 2) is typical.  Integer fixed point generators 11/4, 16/5, 25/8 typical (H* falsified).
+Hypothesis H*1: an outlier arises when two letter fixed points satisfy z*_a/z*_b = -g^{+-1} (lag-1 resonance).
+Predictions at theta = 1/2, k = 17, against the 40 shell-1 samples:
+  |m| = 1 (C1..C5): z > +3 and positive excess persisting k = 13..17; strongest for pairs with heavy letters
+     (C1: (1,4)&(2,3), C2: (1,4), C3: (2,3)); (3,4) pairs C4, C5 may be weak.
+  |m| = 2 (D1..D7): typical, |z| < 3 at k = 17.
+Failure criterion: H*1 is falsified if fewer than 2 of C1..C3 have z > 3 at k = 17, or if 2+ of D1..D7 have z > 3.
+Candidates (mod 3^19), all shell 1, v3(g-2) <= 3:
+C1 628396931 (x^4+x^3-3x^2-3)  C2 724643573 (x^5-2x^4-3)  C3 857519672 (x^3+x^2-6)  C4 639042473 (x^4+x^3-6)
+C5 452320259 (x^5+x^4-3x^2-3)  D1 305876423  D2 2433713  D3 436178729  D4 243646589  D5 600241631  D6 808123172  D7 47907101
