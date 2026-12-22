@@ -2896,3 +2896,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-22, **review of e340: CORRECTION.**
   - The per-g concentration of π_k/π_{k−1} at ⅓ is trivial: every null reproduces it, and the data are less concentrated than the phase nulls. "Not average-only" is withdrawn.
   - What survives (VERIFIED): X_k = π_k|P_k| converges at each g to a non-constant limit (sd 0.04; increments sd 0.008); the tail of R is heavy (max 30 null-sds above ⅓).
+- 2026-12-22, **e341.**
+  - X_∞ = lim π_k|P_k| is a 3-adically smooth function of g: 90 % of its variance is fixed by m mod 3^5 and 99 % by m mod 3^8 (θ = ½, K = 14).
+  - The phase energy Φ² is top-digit (≤ 1.3 % explained by the low 8 digits).
+  - So the two factors of the energy separate in scale. VERIFIED; the decoupling reading is INFERENCE.

@@ -1,0 +1,18 @@
+[run_capped] mem=10G rss<=12G cores=8 (248,249,250,251,252,253,254,255) timeout=1800s nice=10 :: /home/criteo/venvs/collatz/bin/python e341_Xlimit_structure.py data/e267_th0.6_K12.npz
+e341 theta=0.6 K=12 #g=118098  Var X = 7.827e-04
+ d   R2(X | m mod 3^d)   R2(Phi1^2 | m mod 3^d)   [control]
+  1   0.1436              0.0001
+  2   0.1644              0.0003
+  3   0.4635              0.0009
+  4   0.7354              0.0025
+  5   0.8379              0.0063
+  6   0.8977              0.0149
+  7   0.9327              0.0305
+  8   0.9524              0.0765
+  9   0.9679              0.2233
+ 10   0.9840              0.6662
+ 11   1.0000              1.0000
+ corr(X_K, Q_K) = +0.2092
+ corr(X_K, log Q_K) = +0.2055
+ corr(X_K, lam_{K-1}) = +0.0160
+[run_capped] exit=0 wall=2s

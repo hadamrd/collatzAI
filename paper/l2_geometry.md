@@ -993,3 +993,10 @@ Notation: X_k(g) = π_k(g)·|P_k|, with |P_k| = 2·3^{k−1}. A complex-Gaussian
     - X_k(g) appears to converge at each g to a **non-constant** limit X_∞(g). At k = 14, sd over g of X₁₄ is 0.0405 (≈ 25× the Gaussian value) and barely shrinks (≈ 0.96 per level). Meanwhile sd(X₁₄ − X_k) falls 0.098 → 0.008 for k = 6…13, and sd(X_k − X_{k−1}) is 0.0079 at k = 14.
     - The tail of R_k is heavy: max R = 0.3515 is ≈ 30 Gaussian-model sds above ⅓, but only 0.005 % of g have R > 0.345.
   - So the meaningful (P)-type statements are: (i) X_k(g) is Cauchy at each g (CONJ), and (ii) sup_g R_k ≤ ⅓(1+ε) off the persistent branches (CONJ, the w = 1 case of §7.8e).
+- **e341: X_∞ is a low-digit function; the phase energy is a top-digit function (VERIFIED, 2026-12-22).**
+  - Method: the variance share of X_K explained by m mod 3^d, R²_d = Var E[X | m mod 3^d] / Var X, over shell-1 g.
+  - θ = ½, K = 14, for d = 1…12: R²_d = 0.086, 0.123, 0.451, 0.775, 0.905, 0.957, 0.978, 0.990, 0.995, 0.997, 0.9985, 0.9993. The unexplained share halves per digit for d ≥ 5.
+  - Control, Φ₁² at level 13 (it depends on m mod 3^13): R²_d ≤ 0.013 for d ≤ 8, 0.22 at d = 11, 0.67 at d = 12.
+  - θ = 0.6, K = 12: R²_d = 0.84 (d = 5), 0.95 (d = 8), 0.98 (d = 10); the unexplained share falls ≈ 0.7 per digit. The control is again ≤ 0.08 for d ≤ 8.
+  - corr(X_K, Q_K) = +0.21 at both θ; corr(X_K, λ_{K−1}) ≈ 0.
+  - **Reading (INFERENCE).** The two factors of the layer energy Φ_k² ≈ π_k × (phase factor) separate in 3-adic scale. The participation is set by the lowest ~6 digits of m (coarse g); the phase factor is set by the top digits. This is the scale separation a product/decoupling argument for E Φ_k² would need: E Φ_k² ≈ E_low[π_k · E_top(phase | low)]. It is not a proof; the coupling term is (T) of §7.8f, which does not vanish.
