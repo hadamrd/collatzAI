@@ -87,7 +87,7 @@ Full text in `paper/QUEUE.md`, "Standard of truth".
 | `paper/bet2prime_note_draft.md` | fallback paper-note draft (internal; not to be circulated without OK) |
 | `paper/l2_geometry.md` | **current frontier**: Poisson identity, layer product law, LE conjecture, cascade picture |
 | `paper/handoff_compute_box.md` | machine sizing for a future compute box |
-| `experiments/eNNN_*.py` | numbered experiments (latest ≈ e339); each docstring states claim, check and usage |
+| `experiments/eNNN_*.py` | numbered experiments (latest ≈ e345); each docstring states claim, check and usage |
 | `experiments/run_capped.sh` | capped runner on the Linux box (mandatory); `run_capped.ps1` on the old PC |
 | `experiments/lean/` | Lake project `CollatzLean` (Mathlib pinned by git rev in `lakefile.toml`; toolchain `leanprover/lean4:v4.35.0`) |
 | `experiments/lean_replay.sh` (`.ps1` on the old PC) | standard-of-truth replay: compile → axioms → sorry scan → leanchecker |
@@ -134,18 +134,24 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
 - **Exceptional set:** a measure-zero supercritical branch tree, dimension ≈ 0.82 at θ = 0.51 (INFERENCE); B = {Q unbounded} is G_δ.
 - **Elementary mean bound** (PROVED paper): per-shell boundedness for θ > 0.51365.
 
-**In flight / next (updated 2026-12-21, orders 28).**
-- **LE₂ main line, l2_geometry §7.8c–h.**
-  - Fixed-window LE₂-W is dead: the max crosses 1 even under nulls.
-  - The (P)+(LS)+(T) split is dead: (T) saturates, and merged (LS) two-sided is false.
-  - (P), the participation contraction toward ⅓, is VERIFIED to k = 12 but unproved. There is no small closed recursion (P(2) not available).
-  - The half-window LE₂-H (w = ⌈k/2⌉+2, max 0.39–0.41) implies LE₂. Its max is set by the sibling tree of the overlap root E1 (§7.8h, e335–e337).
+**In flight / next (updated 2026-12-22; orders 28 worked through).**
+- **LE₂ main line, l2_geometry §7.8c–o.**
+  - Fixed-window LE₂-W is dead. The (P)+(LS)+(T) split is dead.
+  - (P) is VERIFIED to k = 14 (class max 0.347 → ⅓) but unproved, with no small closed recursion.
+  - Pointwise concentration of π_k/π_{k−1} is trivial (§7.8l review). X_k = π_k|P_k| converges per g to a low-digit function (§7.8l, e341).
+  - The half-window LE₂-H (w = ⌈k/2⌉+2) has max ≤ 0.41 (k ≤ 13, θ ∈ {0.5, 0.51, 0.6}); it implies LE₂.
+    - Given (P), its open content is the phase-factor bound (§7.8m review: a restatement of the 7.8e KILL).
+    - The 3-adic arrangement lowers the max compared with a random arrangement (§7.8n).
 - **Persistent branches = overlap roots** (E1, D2, R1b; overlap_locus.md).
-  - Single-point depth recursion e336 (K ≤ 17 on CPU).
-  - Numerical θ_c(E1) ≈ 0.563–0.565; certified ≥ 0.534; Lean ≤ 0.511 (`BetOverlapFam`, 2026-12-22; the family method's limit is 0.512).
-- Running/next: the e267 K = 14 GPU run; e329/e333–e335 on it; θ = 0.51 and 0.6 robustness; the regrowth law of sibling lineages.
+  - Regrowth law (§7.8o): siblings E_1 = ½ and they die; young cohorts deplete; the root class tends to ≤ γ ≈ 0.37 (INFERENCE).
+  - Numerical θ_c(E1) ≈ 0.564; certified ≥ 0.534; Lean ≤ 0.511 (`BetOverlapFam`; the family method's limit is 0.512).
+- **Lean.**
+  - Done 2026-12-22: `BetOverlapFam` and `BetPlancherel` (the per-lag Plancherel, conditional on a discrete-log bijection ι).
+  - **Next lemma:** existence of ι: 4 has order 3^n mod 3^{n+1} (Mathlib LTE `padicValNat.pow_sub_pow`), giving the discrete-log bijection with ι∘T_c = ι + c·log₄g². Then the Lean Fourier form of the finite-letter Poisson identity.
+  - Lean builds need `run_capped.sh --mem=0 --nodata --rss=16`.
+- **Before framing a programme-level consequence, grep §7.8e/f.** Two 2026-12-22 findings were restatements.
 - Z-track (Collatz zeta, collatz_zeta.md): Z1 PROVED (paper), Z2 edge ≈ 0, Z3 parked.
-- Lean candidates: Lemma CE (finite Fourier-slice identity, l2_geometry §7.8e); the Z1 identity.
+- Other Lean candidates: Lemma CE (finite Fourier-slice identity, l2_geometry §7.8e); the Z1 identity.
 
 ## 6. Writing conventions
 
