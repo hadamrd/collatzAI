@@ -117,3 +117,28 @@ Take the sentence S(g): "there is M with Q_n(g) ≤ M for all n".
   - None of this touches local boundedness of Q_∞ on G∖{−1}: the growth is along sequences tending to −1.
   - Mechanism candidate (unproved): in the self-affine recursion for the event T ≡ uZ, one coefficient performs a
     mean-zero random walk (the matched letter differences). The carried constants stay bounded only for small rational u.
+
+### 6.4 Rational directions to depth 40 (e373; 2026-12-22)
+- Method (exact in expectation): for u = p/q, the event q(A₁−A₂) ≡ pZ mod 3^j unrolls into an integer Markov chain
+  (signs, b, k) with b′ = e(b + cd), k′ = (a₁′ + a₂′ + b′ + k)/3, which must pass a mod-3 test at each step (PROVED,
+  unrolling). Sampling each step conditioned on passing, with weight 3·P(pass | state), gives an unbiased estimator
+  of R_j(u). Check: it agrees with the exact R_j (e372) within one standard error for j ≤ 8.
+- Results (10⁵ paths; R_8 → R_40):
+  - θ = 0.6: u = 4: 2.001 → 9.307 (≈ ×1.045 per level, exponential). u = 1, 2, 5, −1/2: 1.66–1.73 → 3.22–4.38,
+    accelerating. u = 7, 10: ≈ linear, +0.008 to +0.014 per level.
+  - θ = 0.75: u = 4: 1.127 → 1.277 (linear, +0.0043 per level, steady). u = 1, 2, 5, −1/2: +0.0012 to +0.002 per level.
+    u = 7: flat within noise. u = 10: +0.0002 per level.
+  - θ = 0.9: u = 4: +2e−5 per level (6.4e−4 over 32 levels, 9 standard errors); u = 2 similar; u = 1, 5, −1/2 at most
+    1e−5 per level; u = 7, 10 flat.
+- Upstairs control (e267 tables, depth 12): small integers g = 2, 5, −4, −7, 8, 11, 14, −10 and g = 1/2 are not bad.
+  Their increments are around or below the median over all g (θ = 0.75: 2e−6 to 5e−5 against a median of 1.9e−5).
+  So the rational directions belong to the fiber (the limit s → ∞ along −1 + 3^s u), not to the rational points.
+- Consequences:
+  - Pole_θ is false at θ = 0.6 (INFERENCE from VERIFIED data to j = 40). Along u = 4,
+    Q_∞(−1 + 4·3^s) ≥ (3π)^s R_s(4) ≈ (3π·1.045)^s, a strictly stronger pole in that direction.
+  - At 0.75 and 0.9 the growth along rational rays looks linear, a log factor (INFERENCE; slow, not proved).
+  - Each rational direction seems to carry its own critical θ_c(u) (u = 7: between 0.6 and 0.75; u = 4: above 0.9 if the
+    θ = 0.9 trend is real). This is the fiber analogue of θ_c(ρ) for overlap roots. If small-height rationals are the
+    only bad directions at fixed θ, the fiber's bad set at that θ is sparse, as upstairs.
+  - None of this puts any g ≠ −1 into B. The spatial truth value upstairs is unaffected; what fails is the uniform shape
+    of the pole.

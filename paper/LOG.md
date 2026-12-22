@@ -3052,3 +3052,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Scan mod 3^7 at θ = 0.75: the slow directions are small rationals (±4, ±2, ±5, ±1, −1/2).
   - VERIFIED; independent check pending. INFERENCE: Pole_θ is false at 0.6 (log factor along rational rays). The fiber reproduces the a.e.-good / special-points-bad structure.
   - Next: decide θ = 0.75 at larger j (finite-state reduction of the T ≡ uZ recursion for rational u); compute a critical θ_c(u) per rational direction.
+- 2026-12-22, **e373: rational directions of the nearby fiber to depth 40** (exact-weight importance sampling of the integer recursion; matches exact R_j within 1 SE for j ≤ 8).
+  - θ = 0.6: R_j(4) 2.00 → 9.31 (j = 8 → 40), ≈ ×1.045 per level; other small rationals accelerate; u = 7, 10 roughly linear.
+  - θ = 0.75: u = 4 linear (+0.0043 per level), u = 1, 2, 5, −1/2 slower, u = 7 flat. θ = 0.9: u = 2, 4 at +2e−5 per level.
+  - Control: small integer g upstairs are not bad (depth 12).
+  - VERIFIED. INFERENCE: Pole_θ false at 0.6 (stronger pole along u = 4); per-direction critical θ_c(u), the fiber analogue of θ_c(ρ). It puts no g ≠ −1 into B.
