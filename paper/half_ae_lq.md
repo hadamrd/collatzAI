@@ -170,7 +170,14 @@ h-derivative, Y_{xw} = h^x A, Y'_{xw} = x h^{x−1} A + 3h^x Y'_w, A = 1 + 3Y_w.
      slower than 3^r, uniformly over the cosets used.
 4. **What is provable now, and why it is not enough.**
    - Cauchy–Schwarz gives C(Φ) ≤ ‖ν‖². The same mod-6 rule gives ‖ν_m‖² ≤ (ΣP² + W₆)‖ν_{m−1}‖², hence f'_r ≤ 3W₆(1 + 3W₆)^{r−1}: bounded, with no decay.
+     **CORRECTION** (same day): not bounded. (1 + 3W₆)^{r−1} = 1.032^{r−1} grows slowly. Cauchy–Schwarz gives slow growth, not decay.
    - The joint law is far from uniform: its entropy is ≤ log 4 per letter, against log 9 of state growth, so ‖ν_m‖² ≥ 3^{−m} ≫ 3^{−(2m−1)}.
    - The decay must come from the twist moving mass off itself. That is a 2D (jet) analogue of the 1D twisted correlations C_n(c) behind the Poisson
      identity (BetTwist, BetPlancherel, BetPoisson in Lean).
    - Next: derive a jet Poisson identity, writing C(Φ) through the Fourier transform of ν, and look for the cancellation there.
+5. **Where the max sits (VERIFIED, e372).** f'_r depends only on g mod 3^{r−2}.
+   - Over shell-1 classes at r = 4..7, the mean R is 1.22, 1.28, 1.22, 1.19 (stable).
+   - The max R is 1.64, 3.23, 3.66, 4.35. It sits on g ≡ 2 mod 9, 2 mod 27, 56 mod 81, 218 mod 243: every time the residue branch of the overlap root R1b (495407720; overlap_locus.md).
+   - The max therefore decays per level by ≈ 1.19/3 ≈ 0.40, not ⅓ (r = 6→7). That is still geometric, which is all route (I) needs: ε_c ≤ 1/m with c ≈ log m.
+   - INFERENCE: the charge max follows a persistent bad branch, as the LE₂-H max did (§7.8o of l2_geometry). A uniform-in-coset proof must handle overlap-root balls separately.
+   - Open: why R1b, whose root word (1,2,1,2)~(3,1,1,1) has Δ = −2 and so is not itself a charged pair.

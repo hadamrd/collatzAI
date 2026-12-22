@@ -3031,3 +3031,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The ⅓ is pair weight over joint state count: f'_r ≈ 27 W₆ R_r 3^{−r} with R ≈ 1.2 on average and max ≤ 3.7 (r ≤ 6, VERIFIED).
   - CONJ C½ ⟺ R grows slower than 3^r. Cauchy–Schwarz gives only boundedness (no decay).
   - Next: a jet (2D) Poisson identity for C(Φ).
+- 2026-12-22, **e372: the charge max follows the R1b branch** (half_ae_lq.md §8.5).
+  - At θ = ½, R_r = f'_r/(27W₆3^{−r}) has mean ≈ 1.2, stable for r = 4..7.
+  - Its max (1.64, 3.23, 3.66, 4.35) sits on the residue branch of the overlap root R1b at every level (VERIFIED).
+  - So the max decays ≈ 0.40 per level, not ⅓. Still geometric.
+  - CORRECTION to §8.4: the Cauchy–Schwarz bound grows like 1.032^r and is not bounded.
+  - Fresh-agent review of §8.1–4 is running.
