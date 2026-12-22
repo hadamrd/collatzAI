@@ -2859,3 +2859,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - At w = 6–7 the top LE₂ classes are not near overlap roots (1–3 matching digits, chance level), and excising root classes changes nothing (max 0.601 / 0.460).
   - At w = 8 (k = 12) E1's class is the max. At w = 4, E1's regrowing sibling lineages appear (1.41).
   - CORRECTION: "LE₂-H max = E1 tree" holds only at c = +2.
+- 2026-12-22, e334 gains `--rot`, the fair rotation null (complex A₊ per residue mod 3^{k−1}). It reproduces the §7.8g review: at k = 12 the data are below the null at w = 4 (1.58 vs 1.97) and above its range at w = 6 (0.601 vs 0.48–0.57). Ready for the K = 14 rerun.

@@ -2,12 +2,12 @@
 Null: Phi_k(m) ~ N(0, pi_k(m)) independently over residues m mod 3^k (Phi_k depends on m mod 3^k only) (real Gaussian: Phi real since p_{-u} = p_u), using
 the data's own pi_k (PI from an e324 npz).  Same shell-1 classes and windows as e333.  Compares max / p99 / median
 of V_{w,k}/V_{w-1,k-1} under the null (R repetitions) with the data.
-Usage: python e334_le2_null.py file.npz [R]
+Usage: python e334_le2_null.py file.npz [R] [--rot]   (--rot: rotation null, the fair one; default: per-residue independent)
 """
 import sys, math
 import numpy as np
 
-d = np.load(sys.argv[1]); R = int(sys.argv[2]) if len(sys.argv) > 2 else 5
+d = np.load(sys.argv[1]); R = int(sys.argv[2]) if len(sys.argv) > 2 and not sys.argv[2].startswith('--') else 5
 K = int(d['K']); base = d['base']; F1 = d['F1']; PI = d['PI']
 MK = 3 ** K; dl = -np.ones(MK, np.int64); p = 1
 for j in range(3 ** (K - 1)):
@@ -21,7 +21,25 @@ def V(X, w, k):
     return (np.bincount(key, weights=X ** 2, minlength=M0) / np.maximum(cnt, 1))[s1]
 
 
+ROT = '--rot' in sys.argv
+
+
 def draw(k):
+    if ROT:
+        return draw_rot(k)
+    return draw_ind(k)
+
+
+def draw_rot(k):
+    """rotation null (fair, 7.8g review): complex Gaussian A_+ per residue r mod 3^{k-1}, E|A|^2 = pi/2,
+    Phi_k(r + t 3^{k-1}) = 2 Re(A omega^t)  (top digit = cube-root rotation, 7.8)."""
+    M1 = 3 ** (k - 1)
+    A = (rng.standard_normal(M1) + 1j * rng.standard_normal(M1)) / 2.0   # E|A|^2 = 1/2
+    r = m % M1; t = (m // M1) % 3
+    return 2 * np.real(A[r] * np.exp(2j * np.pi * t / 3)) * np.sqrt(PI[:, k])
+
+
+def draw_ind(k):
     """one Gaussian per residue m mod 3^k (Phi_k depends on m mod 3^k only), variance pi_k(m)."""
     z = rng.standard_normal(3 ** k)
     return z[m % 3 ** k] * np.sqrt(PI[:, k])
