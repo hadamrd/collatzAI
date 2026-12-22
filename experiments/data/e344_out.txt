@@ -1,0 +1,6 @@
+[run_capped] mem=4G rss<=12G cores=4 (252,253,254,255) timeout=1800s nice=10 :: /home/criteo/venvs/collatz/bin/python e344_plancherel_audit.py
+(1) exact transport hypotheses: 390 checks, 0 failures
+(2) Plancherel: max |RHS - C_n(c)| = 6.36e-41 over g in {2,5,26}, n <= 4, c <= 3
+    wrong variants (min error over n >= 2, must be >> 0): no 1/N 0.43; F^2 0.00191; shifted phase 0.00265
+FAILURES 0
+[run_capped] exit=0 wall=2s

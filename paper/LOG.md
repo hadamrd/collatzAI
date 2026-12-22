@@ -2912,3 +2912,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The LE₂ class maxima are lower than when the same (z, y) residues are assigned to classes at random: half window 0.382 vs 0.472 (k = 13); w = 4: 2.07 vs 9.6.
   - Keeping groups of 3^j residues intact (j ≤ 4) does not recover the data. The reading is the Fourier-slice (VF̄) structure of ball sums.
   - VERIFIED; the mechanism is INFERENCE.
+- 2026-12-22, **BetPlancherel: LEAN** (`autocorr_plancherel`, `C_plancherel`). It is the per-lag Plancherel step of the Poisson identity, conditional on a discrete-log bijection ι.
+  - Replay PASSED. Audit e344: 0 failures; wrong variants fail. Fresh agent: HOLDS (modest content; normalization matches the paper).
+  - Next: Lean existence of ι (4 generates the units ≡ 1 mod 3).

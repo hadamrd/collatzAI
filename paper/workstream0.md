@@ -268,3 +268,17 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Scope: a single point and a narrow range (numerical θ_c(E1) ≈ 0.564). It says nothing about Lemma D.
   - Infrastructure: `run_capped.sh --nodata` (Lean only) skips RLIMIT_DATA, under which Lean's pthread_create fails; the RSS watchdog stays on. `lean_replay.sh` uses it.
   - **Next lemma:** an L = 4 block version (several coinciding pairs per 4-block), or the per-lag Plancherel step of the Poisson identity.
+- 2026-12-22. **BetPlancherel: LEAN.**
+  - `autocorr_plancherel`: on ZMod N, Σ_j f(j)f(j+s) = N⁻¹Σ_k 𝓕f(k)𝓕f(−k)e(ks/N) for real f (Mathlib `ZMod.dft`).
+  - `C_plancherel`: the twisted autocorrelation C_n(c) of `BetPoissonElem` equals N⁻¹Σ_k 𝓕κ(k)𝓕κ(−k)e(k·c·s/N) for any ι that bijects [0, 3^n) onto ZMod 3^n and conjugates T_c to the shift by c·s, with κ∘ι = syrg_n. `char_sum` is the orthogonality step.
+  - Replay PASSED.
+  - Prior-art grep: EJ has a generic bilinear Parseval (`tao_dft_bilinear_parseval`) but not the per-lag form; ours is independent, with no import.
+  - Audit e344:
+    - the discrete log ι(y) = log₄(1+3y), s = log₄g², meets all hypotheses (390 exact checks, 0 failures; the wrong s + 1 fails);
+    - the identity holds to 6e−41 (mpmath);
+    - the wrong variants (no 1/N, 𝓕², shifted phase) fail.
+  - Fresh-agent attack: **HOLDS**.
+    - The hypotheses are jointly satisfiable and the normalization matches the paper (assembled with `Q_twist_expansion` it reproduces Q_{n+1} to 1e−15; prefactor 3·(1−θ)/(1+θ) = A₂).
+    - Content is modest: reindexing plus textbook Plancherel. The `twist < 3^n` conjunct is redundant.
+    - The weight is symmetric in k, so a sign-flip variant would pass; the shifted-phase variant is the meaningful one.
+  - **Next lemma:** existence of ι. 4 generates the units ≡ 1 mod 3 in (ℤ/3^{n+1})^× (order 3^n, LTE), giving the discrete-log bijection with ι∘T_c = ι + c·log₄g². Then the Lean Fourier form of the finite-letter Poisson identity.
