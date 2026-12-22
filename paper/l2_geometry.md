@@ -929,3 +929,22 @@ Reading (INFERENCE):
   - The single heaviest residue holds z-share 0.069–0.088 with ρ = 0.50–0.51 (one residue at each k).
   - The z-weighted ρ histogram is again bimodal: 0.22–0.25 of the mass at ρ ≈ ½, 0.26–0.28 at ρ < 0.05.
 - **Status.** Every qualitative feature of §7.8g–i holds at θ = 0.6: geometric LE with β ≈ 0.6, (P) → ⅓, a flat LE₂-H max, the bimodal ρ law and ρ = ½ heavy branches. Only the bulk excess and the narrow-window anomaly are larger.
+
+### 7.8k Robustness at θ = 0.51 (e267 θ = 0.51 K = 12, 215 s; same analyses; 2026-12-22)
+- **LE.** The ratio is 0.58–0.60 for k = 8…12; E\|λ₁₂ − M̄\| = 7.657e−4.
+- **Supercritical fraction.** frac(S_j ≥ 0) falls 0.186 → 0.070 for j = 7…12, a ratio of 0.80–0.86 per level. That is slow, consistent with the exceptional tree having dimension ≈ 0.82 at θ = 0.51 (§6.6, INFERENCE).
+- **(P).** Class max (median) at k = 12: 0.3479 (0.3361) at w = 3, 0.3405 at w = 6, 0.3376 at w = 8.
+  - The shell-1 E π\|P\| ratio is 1.0082 at k = 12.
+  - The δ ratio is 0.9735 = A₂.
+- **LE₂-H.** c = +2 max for k = 7…11 is 0.357, 0.395, 0.406, 0.396, 0.398.
+- **Rotation null, k = 11.**
+  - Data/null: c = +2: 0.398 / 0.365 (1.09); c = +1: 0.439 / 0.401 (1.09); c = 0: 0.489 / 0.482.
+  - Fixed w = 4: 1.505 against 1.405 [1.14–1.81], inside the null range.
+  - The bulk medians are 0.358–0.364 against 0.337–0.340 (excess 1.07).
+- **e335.**
+  - Σy/Σz = 0.365–0.367.
+  - One heaviest residue at each k (z-share 0.074–0.096) has ρ = 0.50–0.52.
+- **Robustness summary over θ ∈ {0.5, 0.51, 0.6} (VERIFIED, K = 12–14).**
+  - The same structure appears at all three: LE β ≈ 0.58–0.60, (P) → ⅓, LE₂-H c = +2 max ≤ 0.43, one dominant ρ = ½ residue, and a bimodal ρ law.
+  - The bulk excess over the rotation null is 1.07 at θ = 0.5 and 0.51 and 1.12 at θ = 0.6.
+  - Only θ = 0.6 shows a narrow-window (w = 4) maximum outside the null range.

@@ -1,0 +1,35 @@
+[run_capped] mem=6G rss<=12G cores=8 (248,249,250,251,252,253,254,255) timeout=3000s nice=10 :: /home/criteo/venvs/collatz/bin/python e334_le2_null.py data/e267_th0.51_K12.npz --rot
+e334 K=12 R=5   (data | null mean [null min..max of the max])
+ window w = ceil(k/2)+0
+  k= 7 w=4: data max 0.504 p99 0.490 med 0.361 | null max 0.653 [0.549..0.721] p99 0.642 med 0.325
+  k= 8 w=4: data max 0.740 p99 0.687 med 0.377 | null max 1.011 [0.764..1.453] p99 0.898 med 0.353
+  k= 9 w=5: data max 0.547 p99 0.523 med 0.376 | null max 0.608 [0.528..0.691] p99 0.576 med 0.340
+  k=10 w=5: data max 0.828 p99 0.599 med 0.372 | null max 0.600 [0.550..0.720] p99 0.555 med 0.340
+  k=11 w=6: data max 0.489 p99 0.456 med 0.364 | null max 0.482 [0.477..0.494] p99 0.462 med 0.337
+ window w = ceil(k/2)+1
+  k= 7 w=5: data max 0.390 p99 0.389 med 0.341 | null max 0.446 [0.338..0.547] p99 0.443 med 0.328
+  k= 8 w=5: data max 0.567 p99 0.545 med 0.360 | null max 0.601 [0.548..0.651] p99 0.584 med 0.340
+  k= 9 w=6: data max 0.437 p99 0.434 med 0.376 | null max 0.422 [0.401..0.483] p99 0.418 med 0.334
+  k=10 w=6: data max 0.439 p99 0.429 med 0.376 | null max 0.464 [0.439..0.493] p99 0.453 med 0.342
+  k=11 w=7: data max 0.439 p99 0.429 med 0.361 | null max 0.401 [0.388..0.419] p99 0.394 med 0.338
+ window w = ceil(k/2)+2
+  k= 7 w=6: data max 0.357 p99 0.357 med 0.344 | null max 0.381 [0.326..0.442] p99 0.381 med 0.353
+  k= 8 w=6: data max 0.395 p99 0.394 med 0.370 | null max 0.377 [0.365..0.391] p99 0.375 med 0.334
+  k= 9 w=7: data max 0.406 p99 0.405 med 0.376 | null max 0.361 [0.345..0.376] p99 0.361 med 0.341
+  k=10 w=7: data max 0.396 p99 0.395 med 0.373 | null max 0.382 [0.377..0.389] p99 0.381 med 0.340
+  k=11 w=8: data max 0.398 p99 0.395 med 0.358 | null max 0.365 [0.346..0.376] p99 0.364 med 0.337
+ fixed w = 4
+  k= 5: data max 0.384 med 0.376 | null max 0.477 [0.301..0.814] med 0.407
+  k= 6: data max 0.625 med 0.358 | null max 0.539 [0.381..0.839] med 0.345
+  k= 7: data max 0.504 med 0.361 | null max 0.965 [0.629..1.251] med 0.367
+  k= 8: data max 0.740 med 0.377 | null max 0.971 [0.745..1.195] med 0.363
+  k= 9: data max 0.828 med 0.377 | null max 1.108 [0.891..1.485] med 0.354
+  k=10: data max 1.196 med 0.374 | null max 1.378 [1.102..1.784] med 0.343
+  k=11: data max 1.505 med 0.368 | null max 1.405 [1.136..1.814] med 0.344
+ fixed w = 6
+  k= 7: data max 0.357 med 0.344 | null max 0.379 [0.303..0.429] med 0.352
+  k= 8: data max 0.395 med 0.370 | null max 0.423 [0.396..0.481] med 0.344
+  k= 9: data max 0.437 med 0.376 | null max 0.428 [0.389..0.449] med 0.343
+  k=10: data max 0.439 med 0.376 | null max 0.467 [0.435..0.510] med 0.337
+  k=11: data max 0.489 med 0.364 | null max 0.469 [0.446..0.492] med 0.340
+[run_capped] exit=0 wall=2s
