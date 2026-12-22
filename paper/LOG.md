@@ -2979,3 +2979,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Reduction (INFERENCE): if CONJ M holds (f_{s+2+j}(u) ≤ f_{s+j}(u) for s ≥ s₀, j ≤ C(θ)), then shells s₀ and s₀+1 closing at offset C closes every deeper shell. Lemma D′ at θ then needs M plus a finite certificate for the shells < s₀ + 2 (today's kernel machinery). In the window j ≤ s, M is a statement about the single object ν (e355).
   - Risk: the per-shell ratio creeps toward 1. If it converges to 1, M becomes a borderline statement about the limit profile.
   - Next: f_{s+j} for s up to 10 at small j (fresh GPU runs, j ≤ 3); derive the profile from ν; test M on all u.
+- 2026-12-22, **e358: CORRECTION to the e357 entry (limit of the energy ratio of ν).** r_n = 3^n Σ ν(level-n ball)².
+  - "r_{n+1}/r_n → A₂" is false for large θ. PROVED (paper): Cauchy–Schwarz over the 3^n values of B gives r_n ≥ Q_n(A)/3^n, so the growth rate is at least (1+θ²)/(1+θ)², which exceeds A₂ once θ > 1/√2. At θ = 0.8 the ratios fall to 0.5146 (n = 6), against A₂ = 0.333 and the lower bound 0.506. For θ near ½ the limit A₂ remains consistent with the data (not proved).
+  - PROVED (paper), VERIFIED (n ≤ 6, nine θ, 0 violations; the mod-12 variant fails 54 times): A₂ ≤ r_n/r_{n−1} ≤ A₂(1+θ⁶)/(1−θ⁶). So the energy is infinite for θ ≤ ½ and finite for θ > 0.51365. "Finite iff θ > ½" is numerics in the gap (½, 0.51365], not a theorem.
+  - The upper constant is the known one-step λ₁ (bet2prime_outline). So the crude energy bound for ν is not new information.
+  - Also: `paper/topos_view.md`, a dictionary of the programme (language only, no result).
+  - Next: unchanged, test and derive CONJ M (I38) from ν.
