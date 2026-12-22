@@ -1000,3 +1000,21 @@ Notation: X_k(g) = π_k(g)·|P_k|, with |P_k| = 2·3^{k−1}. A complex-Gaussian
   - θ = 0.6, K = 12: R²_d = 0.84 (d = 5), 0.95 (d = 8), 0.98 (d = 10); the unexplained share falls ≈ 0.7 per digit. The control is again ≤ 0.08 for d ≤ 8.
   - corr(X_K, Q_K) = +0.21 at both θ; corr(X_K, λ_{K−1}) ≈ 0.
   - **Reading (INFERENCE).** The two factors of the layer energy Φ_k² ≈ π_k × (phase factor) separate in 3-adic scale. The participation is set by the lowest ~6 digits of m (coarse g); the phase factor is set by the top digits. This is the scale separation a product/decoupling argument for E Φ_k² would need: E Φ_k² ≈ E_low[π_k · E_top(phase | low)]. It is not a proof; the coupling term is (T) of §7.8f, which does not vanish.
+
+### 7.8m The LE₂ class ratio factors into participation × phase; the phase factor carries everything (e342; 2026-12-22)
+- **Exact identity.** For shell-1 classes m₀ mod 3^{k−w}, let V = class mean of Φ_k², Π = class mean of π_k and C = V/Π (the phase factor). Then
+  r = V_{w,k}/V_{w−1,k−1} = rP · rC, with rP = Π_{w,k}/Π_{w−1,k−1} and rC = C_{w,k}/C_{w−1,k−1}.
+  The check rP·rC = r holds to 4e−16.
+- **Variance shares across classes (VERIFIED; θ = ½ K = 14, θ = 0.51 and 0.6 K = 12).**
+  - var(log rP)/var(log r) ≤ 0.008 in every half-window and fixed-window row with k ≥ 8.
+  - var(log rC)/var(log r) = 0.96–1.04, with |2cov| ≤ 0.05.
+  - The participation factor is uniform: max rP ≤ 0.346 (half windows k ≥ 9: ≤ 0.341; k = 13: 0.336).
+- **The class max is the phase factor.** At the argmax class, rP sits at 0.334–0.347 every time, and rC is:
+  - half window c = +2: 1.14–1.20 (θ = ½), 1.21–1.29 (θ = 0.6);
+  - fixed w = 6: up to 1.77;
+  - fixed w = 4: 2.1 → 6.2 (k = 8 → 13), which is why fixed w = 4 dies.
+- **The bulk excess is the phase factor too.** median rC = 1.07–1.10 (θ = ½, 0.51) and 1.12 (θ = 0.6). These are the bulk excesses of §7.8i–k.
+- **Consequence for the program (INFERENCE, review pending).**
+  - (P), the participation contraction, contributes < 1 % of the class-to-class variation of the LE₂ ratio and sets none of its maxima. Proving (P) alone (orders 28 top priority) would leave LE₂-H open.
+  - All of the open content is the phase-factor bound: **CONJ (PF):** sup over half-window classes of rC ≤ 3(1−ε). Observed ≤ 1.29, so the margin is large.
+  - The global phase factor E Φ²/E π grows ≈ 1.07–1.12 per level (the e267 column E Φ₁²/E π: θ = 0.6 rises 0.43 → 0.73 over k = 6…11). This is the coherent (non-random-phase) part, consistent with the heavy residues of §7.8g/h.

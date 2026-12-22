@@ -2900,3 +2900,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - X_∞ = lim π_k|P_k| is a 3-adically smooth function of g: 90 % of its variance is fixed by m mod 3^5 and 99 % by m mod 3^8 (θ = ½, K = 14).
   - The phase energy Φ² is top-digit (≤ 1.3 % explained by the low 8 digits).
   - So the two factors of the energy separate in scale. VERIFIED; the decoupling reading is INFERENCE.
+- 2026-12-22, **e342: LE₂ class ratio = participation factor × phase factor (exact).**
+  - The participation factor is uniform (max ≤ 0.346) and carries < 1 % of the class variance. The phase factor C = V/π̄ carries all of it, including every class max (half window rC ≤ 1.29; fixed w = 4 up to 6.2) and the bulk excess (median 1.07–1.12).
+  - So (P) alone cannot give LE₂-H; the open part is the phase factor (CONJ PF).
+  - VERIFIED; the program reading is INFERENCE, review pending.
