@@ -2893,3 +2893,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The per-g ratio π_k/π_{k−1} concentrates at ⅓: sd 0.042 → 0.0013 over k = 5…14 (≈ 0.68 per level); the same at θ = 0.6.
   - The max decays slowly (0.39 → 0.35).
   - VERIFIED; pointwise (P) is CONJ. Review pending.
+- 2026-12-22, **review of e340: CORRECTION.**
+  - The per-g concentration of π_k/π_{k−1} at ⅓ is trivial: every null reproduces it, and the data are less concentrated than the phase nulls. "Not average-only" is withdrawn.
+  - What survives (VERIFIED): X_k = π_k|P_k| converges at each g to a non-constant limit (sd 0.04; increments sd 0.008); the tail of R is heavy (max 30 null-sds above ⅓).

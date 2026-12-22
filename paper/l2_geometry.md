@@ -971,3 +971,25 @@ Notation: X_k(g) = π_k(g)·|P_k|, with |P_k| = 2·3^{k−1}. A complex-Gaussian
   - (P) is not an average-only phenomenon. At almost every single g the participation contracts by ⅓ per level, with fluctuations ≈ 0.68^k.
   - The class-averaged (P) of §7.8e is therefore implied by the pointwise law plus a tail bound. A proof could target the per-g recursion of π_k directly.
   - Fresh-agent review pending.
+- **Review of 7.8l (fresh agent, 2026-12-22): mostly TRIVIAL / RESTATEMENT, no bug.**
+  - The reviewer reimplemented the recursion on the CPU; it matches the stored PI to 8e−14.
+  - Nulls at K = 11 on 1500 g. The table gives sd R₁₁, the sd decay per level, max R₁₁ and corr(X_k, X_{k−1}):
+
+    | model | sd R₁₁ | decay per level | max R₁₁ | corr |
+    |---|---|---|---|---|
+    | true | 0.0042 | 0.66–0.72 | 0.355 | 0.87 |
+    | random m per level | 0.0074 | 0.69–0.72 | 0.370 | 0.48 |
+    | random phases | 0.0034 | 0.57 | 0.344 | ≈ 0 |
+    | random injection | 0.0027 | 0.55–0.61 | 0.343 | ≈ 0 |
+    | iid Gaussian | 0.0028 | 0.57–0.61 | 0.342 | ≈ 0 |
+
+  - Scripts: experiments/review/e340_rev_*.py; output: data/e340_rev_nulls_K11.txt.
+  - **CORRECTION.**
+    - R_k = ⅓·X_k/X_{k−1}. The ⅓ is the frequency count, and concentration needs only X_k = O(1) plus averaging, which every null reproduces. The data are *less* concentrated than the phase nulls.
+    - The 0.68 decay comes from the positive kernel (shared by the random-m null), not from extra rigidity.
+    - "(P) is not an average-only phenomenon" is WITHDRAWN. Pointwise (P) is the w = 1 end of the class family of §7.8e: at k = 14 the class max is 0.3515 / 0.3497 / 0.3493 / 0.3430 for w = 1 / 2 / 3 / 5.
+    - "Class (P) is implied by pointwise" is trivially true and buys nothing.
+  - **What survives (VERIFIED).**
+    - X_k(g) appears to converge at each g to a **non-constant** limit X_∞(g). At k = 14, sd over g of X₁₄ is 0.0405 (≈ 25× the Gaussian value) and barely shrinks (≈ 0.96 per level). Meanwhile sd(X₁₄ − X_k) falls 0.098 → 0.008 for k = 6…13, and sd(X_k − X_{k−1}) is 0.0079 at k = 14.
+    - The tail of R_k is heavy: max R = 0.3515 is ≈ 30 Gaussian-model sds above ⅓, but only 0.005 % of g have R > 0.345.
+  - So the meaningful (P)-type statements are: (i) X_k(g) is Cauchy at each g (CONJ), and (ii) sup_g R_k ≤ ⅓(1+ε) off the persistent branches (CONJ, the w = 1 case of §7.8e).
