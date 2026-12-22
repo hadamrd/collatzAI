@@ -18,6 +18,8 @@ the component of f_{n+1} orthogonal to the lifts of level-n vectors (`hv_orth`).
 So, when δ_{n+1} > 0 (not proved here), the layer quotient δ_{n+2}/δ_{n+1} = 3(1+θ²)‖O h‖²/‖h‖² is a Rayleigh quotient
 of O on the new layer alone: the lifted part of f_{n+1} contributes exactly Q_{n+1} at the next level and nothing to the
 increment. That it equals λ_{n+1} of §6 (the Fourier-layer quotient) is VERIFIED (e282, 1.4e−14), not Lean.
+UPDATE 2026-12-22: the Fourier form is now LEAN: `BetLayerPoisson.layer_poisson` / `layer_quotient` (with
+`BetLayerFourier.layer_parseval`).
 
 * `lift_sum`, `fiber_sum` : finite bookkeeping for lifts and fibres of reduction mod 3^n.
 * `Ov`, `summable_Ov`, `Ov_add`, `Ov_lift`, `Ov_orth` : the resolvent operator is linear, commutes with lifting

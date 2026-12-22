@@ -3133,3 +3133,13 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - Consequence (INFERENCE): the phase map sees only 3-adic structure of ℓ (the −1 pole), not small-height rational
   approximations, so transcendence-type input has nothing to act on. Details in openai_atg_review.md, addendum.
 - Next: back to the Lean next lemma (layer form of the Poisson identity), per CLAUDE.md.
+
+## 2026-12-22: LEAN, layer form of the Poisson identity (BetLayerFourier, BetLayerPoisson)
+- `layer_parseval`: Σ_{3∤k}|𝓕κ_{n+1}|² = Q_{n+1} − Q_n (`low_parseval`: 3∣k gives Q_n). It is coordinate-generic.
+- `layer_poisson`: δ_{n+2} = Σ_{3∤k} W_θ(e(kℓ/3^{n+1}))|𝓕κ_{n+1}|². `layer_quotient`: λ_{n+1} is the W_θ-average
+  over the new layer (when δ_{n+1} ≠ 0). This makes the Fourier form of the layer product law (l2_geometry §6) LEAN;
+  before, it was VERIFIED (e282).
+- Checks: replay passed; audit e375 (exact 4e−39, wrong variants fail); two fresh agents HOLDS WITH CAVEATS
+  (wording fixed).
+- Prior-art grep: none (EJ ConductorFrequency is a 3-power frequency factorization only).
+- Next: Lemma CE.

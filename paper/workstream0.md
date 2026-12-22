@@ -349,3 +349,27 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Replay PASSED. Audit e359. Fresh agent: HOLDS. Prior-art grep: none (El Jaouhari: multiplier 2 hard-coded; Pratiher: g = 2).
   - **Next:** claim 2, the shell valuation law (v₃(D(h)) ≥ min_k v₃(T_k) + ks, with equality when the minimum is unique) for polynomials.
 - 2026-12-22. **BetJetShell: LEAN** (shell valuation law: `Dh_taylor`, `shell_lower`, `shell_exact`). Replay PASSED; audit e370; fresh agent HOLDS. **Next:** an elementary root count mod 3^n for claims 3–4, without Weierstrass preparation.
+- 2026-12-22. **BetLayerFourier + BetLayerPoisson: LEAN.** The layer form of the Poisson identity (l2_geometry §1, §6).
+  - `BetLayerFourier.layer_parseval`: Σ_{k ∈ ZMod 3^{n+1}, 3∤k}|𝓕κ_{n+1}(k)|² = Q_{n+1} − Q_n; `low_parseval`: the 3∣k part is Q_n.
+    - Route: κ_{n+1} = hk + lk (new layer read through the discrete log, plus the lift). 𝓕lk vanishes on 3∤k
+      (`ft_lk_zero`: invariance under the log-shift by 3^n). 𝓕hk vanishes on 3∣k (`ft_hk_zero`: those characters
+      factor through reduction, `iota_red`, then `hv_orth`). Finish with Parseval and `delta_layer`.
+    - Coordinate-generic: it holds in any reduction-compatible coordinates (raw y included). The docstring says so.
+  - `BetLayerPoisson.layer_poisson`: δ_{n+2} = Σ_{3∤k} W_θ(e(kℓ/3^{n+1}))·|𝓕κ_{n+1}(k)|².
+    - `layer_quotient`: when δ_{n+1} ≠ 0 (not proved), λ_{n+1} is the |𝓕κ_{n+1}|²-weighted W_θ-average over 3∤k.
+    - Route: `delta_layer_succ`, plus `Ov_rec` (the resolvent recursion of O on any vector), diagonalized by
+      `ft_resolvent` in log coordinates. Here the discrete log is genuinely needed.
+    - The BetLayerProduct docstring line "VERIFIED (e282), not Lean" has a visible UPDATE line.
+  - Replay PASSED (BetLayerFourier, BetLayerPoisson, BetLayerProduct).
+  - Prior-art grep (EJ: parseval, dft, 𝓕, discrete log): EJ `ConductorFrequency` factors Tao's frequencies by
+    3-powers; no layer split in discrete-log coordinates. Pratiher: not applicable (g = 2 recursion only, §8.6).
+  - Audit e375: 0 failures.
+    - Exact laws (fractions, 40-digit DFT): error 4e−39.
+    - Infinite law (float): 5e−15 for the split; ≤ 2e−15 relative to Q for `layer_poisson`.
+    - Wrong variants fail: 9∤k (error 3.09), random coordinates (5.48), Q_{n+1}−Q_{n−1}, ℓ+1 (≥ 7e−4), all k (≥ 1.45),
+      raw coordinates for `layer_poisson` (≥ 2.6e−4).
+    - Raw coordinates tie exactly when 3ℓ ≡ 0 mod N (W constant on the layer). The audit prints and excludes those cases.
+  - Fresh agents, both **HOLDS WITH CAVEATS**: coordinate-genericity of the split; wording (ℓ modulus, the quotient
+    as a corollary, special cases θ = 0 and ℓ ≡ 0). All fixed.
+  - Scope: a formalization of known paper identities. It says nothing new about Lemma D.
+  - **Next lemma:** Lemma CE (finite Fourier-slice identity, l2_geometry §7.8e / line 467). Grep EJ first.

@@ -149,7 +149,8 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
   - Done 2026-12-22: `BetOverlapFam`, `BetPlancherel`, `BetDlog` and `BetPoisson` (the full Poisson identity, `QgInf_poisson`). With `C_plancherel_dlog`, the per-lag Plancherel step is unconditional.
   - Done 2026-12-22 (coarse Theorem A_r, I36, plan `paper/bet2prime_Ar_lean_plan.md` R1–R7 all LEAN): `BetArPoly`, `BetArBlock`, `BetArAvg.thmAr_finite`, `BetArTrunc`, `BetArCertK` (kernel tables, ~11 min build), `BetArCert.thmAr_502`, `BetArInf.thmAr_502_inf` / `ae_502`: at θ = 251/500 < θ*, the coset average of Q_m on g ≡ 5 mod 9 is bounded (constant 3^6/δ ≈ 4.2e5). Only a third of the minus half; Haar-a.e. packaging not in Lean.
   - `decide +kernel` certificates: split checks into chunks (memory grows within one declaration); keep the kernel file Mathlib-free, assembly elsewhere.
-  - **Next lemma:** layer form of the Poisson identity: Σ_{3∤k}|κ̂(k)|² = Q_n − Q_{n−1}, and the layer quotient λ_n as the W_θ-average over 3∤k (grep `BetLayer*` first).
+  - Done 2026-12-22: `BetLayerFourier` (layer Parseval: Σ_{3∤k}|κ̂_{n+1}|² = Q_{n+1} − Q_n, coordinate-generic) and `BetLayerPoisson` (`layer_poisson`, `layer_quotient`: λ_{n+1} = W_θ-average over 3∤k).
+  - **Next lemma:** Lemma CE (finite Fourier-slice identity, l2_geometry §7.8e).
   - Lean builds need `run_capped.sh --mem=0 --nodata --rss=16`.
 - **Before framing a programme-level consequence, grep §7.8e/f/h.** Three 2026-12-22 readings were restatements or overreach (7.8l, 7.8m, 7.8o).
 - **θ = 0.501, whole minus half closes at depth 9** (e348, 27 cosets, margin 5.4e−5; fresh agent HOLDS WITH CAVEATS). Given Theorem A_r, a.e. L² density at θ = 0.501: PROVED (paper), computer-assisted (float64), single θ, not LEAN. The depth-9 limit is θ ≈ 0.50098; θ_c = 0.500242 is the hard limit of any coset method (−1 renewal, outline §5b).
