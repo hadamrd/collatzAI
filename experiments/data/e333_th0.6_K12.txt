@@ -1,0 +1,51 @@
+[run_capped] mem=6G rss<=12G cores=8 (248,249,250,251,252,253,254,255) timeout=1800s nice=10 :: /home/criteo/venvs/collatz/bin/python e333_le2_half.py data/e267_th0.6_K12.npz
+e333 theta=0.6 K=12
+ mean check done
+
+ window w = ceil(k/2) + -1
+  k= 5 w=2 #cls=    18  max 1.624  p99 1.619  median 0.369  meanratio 0.383
+  k= 6 w=2 #cls=    54  max 118.977  p99 89.802  median 0.420  meanratio 0.378
+  k= 7 w=3 #cls=    54  max 2.422  p99 2.260  median 0.379  meanratio 0.355
+  k= 8 w=3 #cls=   162  max 5.102  p99 2.624  median 0.424  meanratio 0.386
+  k= 9 w=4 #cls=   162  max 1.202  p99 1.066  median 0.380  meanratio 0.381
+  k=10 w=4 #cls=   486  max 1.282  p99 1.043  median 0.391  meanratio 0.378
+  k=11 w=5 #cls=   486  max 0.830  p99 0.635  median 0.380  meanratio 0.376
+
+ window w = ceil(k/2) + 0
+  k= 5 w=3 #cls=     6  max 0.800  p99 0.796  median 0.403  meanratio 0.383
+  k= 6 w=3 #cls=    18  max 3.964  p99 3.553  median 0.484  meanratio 0.378
+  k= 7 w=4 #cls=    18  max 0.571  p99 0.560  median 0.349  meanratio 0.355
+  k= 8 w=4 #cls=    54  max 0.799  p99 0.764  median 0.391  meanratio 0.386
+  k= 9 w=5 #cls=    54  max 0.570  p99 0.551  median 0.388  meanratio 0.381
+  k=10 w=5 #cls=   162  max 0.703  p99 0.632  median 0.383  meanratio 0.378
+  k=11 w=6 #cls=   162  max 0.492  p99 0.481  median 0.375  meanratio 0.376
+
+ window w = ceil(k/2) + 1
+  k= 5 w=4 #cls=     2  max 0.419  p99 0.418  median 0.386  meanratio 0.383
+  k= 6 w=4 #cls=     6  max 0.787  p99 0.769  median 0.368  meanratio 0.378
+  k= 7 w=5 #cls=     6  max 0.423  p99 0.421  median 0.344  meanratio 0.355
+  k= 8 w=5 #cls=    18  max 0.595  p99 0.579  median 0.383  meanratio 0.386
+  k= 9 w=6 #cls=    18  max 0.432  p99 0.431  median 0.384  meanratio 0.381
+  k=10 w=6 #cls=    54  max 0.482  p99 0.482  median 0.373  meanratio 0.378
+  k=11 w=7 #cls=    54  max 0.477  p99 0.463  median 0.371  meanratio 0.376
+
+ window w = ceil(k/2) + 2
+  k= 6 w=5 #cls=     2  max 0.414  p99 0.413  median 0.378  meanratio 0.378
+  k= 7 w=6 #cls=     2  max 0.362  p99 0.362  median 0.354  meanratio 0.355
+  k= 8 w=6 #cls=     6  max 0.417  p99 0.416  median 0.385  meanratio 0.386
+  k= 9 w=7 #cls=     6  max 0.401  p99 0.401  median 0.393  meanratio 0.381
+  k=10 w=7 #cls=    18  max 0.430  p99 0.429  median 0.377  meanratio 0.378
+  k=11 w=8 #cls=    18  max 0.407  p99 0.405  median 0.375  meanratio 0.376
+
+ window fix6
+  k= 7 w=6 #cls=     2  max 0.362  p99 0.362  median 0.354  meanratio 0.355
+  k= 8 w=6 #cls=     6  max 0.417  p99 0.416  median 0.385  meanratio 0.386
+  k= 9 w=6 #cls=    18  max 0.432  p99 0.431  median 0.384  meanratio 0.381
+  k=10 w=6 #cls=    54  max 0.482  p99 0.482  median 0.373  meanratio 0.378
+  k=11 w=6 #cls=   162  max 0.492  p99 0.481  median 0.375  meanratio 0.376
+
+ window fix8
+  k= 9 w=8 #cls=     2  max 0.391  p99 0.390  median 0.379  meanratio 0.381
+  k=10 w=8 #cls=     6  max 0.398  p99 0.397  median 0.375  meanratio 0.378
+  k=11 w=8 #cls=    18  max 0.407  p99 0.405  median 0.375  meanratio 0.376
+[run_capped] exit=0 wall=2s

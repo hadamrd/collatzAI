@@ -906,3 +906,26 @@ Reading (INFERENCE):
   - So at depth 13 the class-max statistics are those of the rotation null with the true participation, inflated by the bulk excess. No class anomaly beyond that is visible at this depth (contrast §7.8g review at k = 12, w = 6).
 - **Local-ratio law at k = 13 (e335).** Σy/Σz = 0.3625. The two heaviest residues (z-share 0.099) have ρ = 0.496 (the E1 / D2 branches), and the next 33 residues have ρ split between ½ and 0 (0.50 / 0.48 shares). Stationary.
 - **Status.** LE₂-H (c = +2) is VERIFIED at k ≤ 13 with max ≤ 0.41. It implies LE₂ (§7.8g review), so its proof is still LE₂'s. Data/null ≈ 1.08 at the max.
+
+### 7.8j Robustness at θ = 0.6 (e267 θ = 0.6 K = 12 on GPU, 216 s, all g mod 3^13; e329, e333, e334 --rot, e335; 2026-12-22)
+- **LE (VERIFIED).** E\|λ_k − M̄\| drops by 0.60 per level for k = 7…12, reaching 1.118e−3 at k = 12. θ = ½ gives ≈ 0.59, so β is again nearly θ-independent.
+  - max λ = A₂(1+r)/(1−r) = 1.5938 at every k. That is the g = −1 point (§barrier).
+  - The supercritical fraction frac(S_j ≥ 0) falls 0.0059 → 0.00093 for j = 7…12, about 0.6–0.77 per level. It decays, unlike at θ = ½.
+- **(P) (VERIFIED).** Class max (median) of π̄_k/π̄_{k−1} at k = 12:
+  - 0.3437 (0.3345) at w = 3;
+  - 0.3369 at w = 6;
+  - 0.3354 at w = 8.
+  - These are the same as at θ = ½, falling toward ⅓.
+  - The shell-1 E π\|P\| ratios are 1.0041 and 1.0032 at k = 11, 12.
+  - The δ ratio is 0.7500 ± 0.0001 at w ≥ 7. This is A₂ = ¾, the digit martingale scaled by A₂.
+- **Half-window LE₂-H.** c = +2 max for k = 7…11 is 0.362, 0.417, 0.401, 0.430, 0.407. It stays flat and below 0.44.
+- **Bulk.** The mean ratio is 0.376 against 0.363 at θ = ½. The medians are 0.371–0.393 against the null's 0.335–0.337, so the bulk excess is ≈ 1.12 (θ = ½: ≈ 1.07).
+- **Rotation null, k = 11.**
+  - Data/null: c = +2: 0.407 / 0.362 (1.12); c = +1: 0.477 / 0.399 (**1.20**); c = 0: 0.492 / 0.478.
+  - Fixed w = 4: data 2.31 against null 1.40 [1.14–1.81]. The data lies **above** the null range here, unlike at θ = ½.
+  - So at θ = 0.6 the fixed-window max does carry a class anomaly beyond the bulk excess. The half windows sit at about the bulk excess, except c = +1 (1.20). INFERENCE: the narrow-window anomaly at θ = 0.6 is the heavy residue below, whose class dominates small windows.
+- **Local-ratio law (e335).**
+  - Σy/Σz = 0.376–0.381 for k = 9…11.
+  - The single heaviest residue holds z-share 0.069–0.088 with ρ = 0.50–0.51 (one residue at each k).
+  - The z-weighted ρ histogram is again bimodal: 0.22–0.25 of the mass at ρ ≈ ½, 0.26–0.28 at ρ < 0.05.
+- **Status.** Every qualitative feature of §7.8g–i holds at θ = 0.6: geometric LE with β ≈ 0.6, (P) → ⅓, a flat LE₂-H max, the bimodal ρ law and ρ = ½ heavy branches. Only the bulk excess and the narrow-window anomaly are larger.

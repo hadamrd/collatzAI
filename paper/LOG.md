@@ -2867,3 +2867,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Fixed w = 6: 0.542 (the k = 12 outlier receded); fixed w = 4: 2.07 (null 2.20, dead).
   - Rotation null: data/null = 1.07–1.10 at the half window, the same as the bulk excess.
   - VERIFIED.
+- 2026-12-22, **θ = 0.6 robustness (e267 K = 12, 216 s; §7.8j).**
+  - LE ratio 0.60 per level; supercritical fraction decaying ≈ 0.7 per level.
+  - (P) class max 0.3437 → ⅓.
+  - δ ratio = A₂ = 0.75.
+  - LE₂-H c = +2 max ≤ 0.43 (flat).
+  - Rotation-null data/null 1.12 (c = +2), 1.20 (c = +1); fixed w = 4 data 2.31 vs null 1.40 (above, unlike θ = ½).
+  - Bulk excess 1.12.
+  - VERIFIED. Next: θ = 0.51.
