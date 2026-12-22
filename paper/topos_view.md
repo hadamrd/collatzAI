@@ -63,6 +63,10 @@ Take the sentence S(g): "there is M with Q_n(g) ≤ M for all n".
   ν = law(A, B) (e357). Then E_{u unit} R_j(u) = (3/2)(1−π)·Σ_{b<j} (r_b − r_{b+1}/(3π)) + r_j.
   - So E_u R_∞ < ∞ iff Σ_b r_b < ∞ (for π < 1). With e358 this holds for θ > 0.51365 and fails for θ ≤ ½. The thresholds
     are e358's; nothing new about ½.
+  - Update (2026-12-22, from the parallel session's −1 pair chain to n = 300–400, LOG CORRECTION to e357/e358): ν's energy
+    ratio settles above 1 on (½, θ_c], θ_c = 0.500242 (1.000111 at θ = 0.5002). Through the identity above, E_u R_∞ = ∞
+    there as well (each r_b has a positive coefficient). So the averaged nearby fiber is finite exactly for θ > θ_c
+    (VERIFIED by that chain, not proved), the same 0.500242 as the §5b renewal threshold of the −1 coset.
   - Consequence: the shell mean at level 2s is exact, E_{shell s} Q_{2s} = (3π)^s·E_u R_s (e355 printed these numbers;
     the closed form is new).
 - **What it does not give (fresh-agent review).** Inside the window, Q on shell s is of order (3π)^s, which is large.

@@ -3076,3 +3076,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - What remains open: f_{s+j} ≤ K_jλ^s with K_j decaying geometrically in j, i.e. an offset C(s) growing linearly in s (slope ≈ 1e−4 at 0.5002). That would still give D′. CONJ, a different statement.
   - e366 control (partial, j ≤ 3): 9 cosets at r = 4..6 match the e348 dump to ≤ 2.3e−13; the no-twist variant is off by 60–260 %.
   - e366: the reviewer's window formula. On g₀ = −1 + 3^s u, depth s + j, 2 ≤ j ≤ s, f is e235's −1 pair chain with one twist v·Γ at digit s, where Γ is the C₂-jet of the first j letters. Banked with a wrong variant (twist dropped).
+- 2026-12-22, **consequence for e361 of the ν-energy CORRECTION above:** the unit-average identity makes E_u R_∞ = ∞ on (½, θ_c], θ_c = 0.500242, too. The averaged nearby fiber at −1 is finite exactly for θ > θ_c (VERIFIED via the n = 300–400 chain; PROVED only for θ > 0.51365). topos_view.md §6.1 updated.
