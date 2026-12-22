@@ -143,13 +143,13 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
     - Given (P), its open content is the phase-factor bound (§7.8m review: a restatement of the 7.8e KILL).
     - The 3-adic arrangement lowers the max compared with a random arrangement (§7.8n).
 - **Persistent branches = overlap roots** (E1, D2, R1b; overlap_locus.md).
-  - Regrowth law (§7.8o): siblings E_1 = ½ and they die; young cohorts deplete; the root class tends to ≤ γ ≈ 0.37 (INFERENCE).
+  - Regrowth (§7.8o + review): mostly a restatement of 7.8h. The root-class prediction is withdrawn (stable root-ball excess; E1's class 0.38–0.39). The k = 13 LE₂-H max is a generic class, not E1's.
   - Numerical θ_c(E1) ≈ 0.564; certified ≥ 0.534; Lean ≤ 0.511 (`BetOverlapFam`; the family method's limit is 0.512).
 - **Lean.**
   - Done 2026-12-22: `BetOverlapFam` and `BetPlancherel` (the per-lag Plancherel, conditional on a discrete-log bijection ι).
   - **Next lemma:** existence of ι: 4 has order 3^n mod 3^{n+1} (Mathlib LTE `padicValNat.pow_sub_pow`), giving the discrete-log bijection with ι∘T_c = ι + c·log₄g². Then the Lean Fourier form of the finite-letter Poisson identity.
   - Lean builds need `run_capped.sh --mem=0 --nodata --rss=16`.
-- **Before framing a programme-level consequence, grep §7.8e/f.** Two 2026-12-22 findings were restatements.
+- **Before framing a programme-level consequence, grep §7.8e/f/h.** Three 2026-12-22 readings were restatements or overreach (7.8l, 7.8m, 7.8o).
 - Z-track (Collatz zeta, collatz_zeta.md): Z1 PROVED (paper), Z2 edge ≈ 0, Z3 parked.
 - Other Lean candidates: Lemma CE (finite Fourier-slice identity, l2_geometry §7.8e); the Z1 identity.
 

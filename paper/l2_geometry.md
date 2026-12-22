@@ -1056,3 +1056,14 @@ Notation: X_k(g) = π_k(g)·|P_k|, with |P_k| = 2·3^{k−1}. A complex-Gaussian
   - Data at c = +2 (E1's class): 0.394 (k = 12), 0.382 (k = 13), falling. This is consistent with the 7.8h-review withdrawal of "class max → ½".
   - The residual excess comes from the regrowing cohorts of ages 3–4 (lineage ratios 1.3–1.6, energy ≈ 0.1 in branch units).
   - Prediction: the E1-class ratio at the half window keeps falling toward ≈ 0.37.
+- **Review of 7.8o (fresh agent, 2026-12-22): OVERREACH. No bug; numbers reproduce.**
+  - Checks: the root m values agree with the largest-|Φ| lift at every level j = 5…13 (both θ); Φ is constant on residues; the age definition is the same as e337.
+  - **CORRECTION: E_1 = ½ is a tautology.** The three lifts sum to 0 exactly, so E_1 = 3/(2cos²α) − 1 ≥ ½, with equality iff the siblings are equal (α → 0, already in 7.8h).
+  - **CORRECTION: G_1 → 0** is the 7.8h sibling death.
+  - **CORRECTION: "old cohorts at 3γ" is the null.** Around 200 random shell-1 points the cohort ratios have median 0.367–0.358 for ages 5–8. "±0.1" was too tight (E1: G₅, G₆ = 1.27, 0.73, 1.25, 0.64).
+  - **CORRECTION: the root-class prediction is WITHDRAWN.**
+    - The young-cohort z-energy depletes, but its y-excess over γ does not. In branch units at E1 it is +0.023, 0.052, 0.099, 0.099, 0.120, 0.113 (k = 8…13), and 0.07–0.17 at θ = 0.6. That excess alone keeps E1's class above ⅓.
+    - E1's class ratio for k = 7…13 is 0.358, 0.367, 0.377, 0.385, 0.375, 0.394, 0.379: a parity sawtooth, rising at even k, not falling.
+  - **CORRECTION to 7.8o and to the 7.8h attribution at c = +2.** The k = 13 c = +2 max 0.3821 is class 65 mod 3^4, a generic class matching none of the 7 roots. E1's class (2 mod 81) is 0.3790, rank 2. So the c = +2 max is not E1's class at k = 13.
+  - **Kept (VERIFIED, new but small).** The regrowth output of ages 3–4 is stable in branch units: E_5(k+1) = 0.34, 0.35, 0.38, 0.37 at E1. That points to a fixed root-ball excess, not a vanishing one. CONJ: the root-ball class ratio stays ≈ 0.38–0.39 and could only approach γ from above, through slow growth of the old-cohort mass.
+  - Review scripts: experiments/review/e345_rev_r*.py.

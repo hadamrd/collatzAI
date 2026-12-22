@@ -2920,3 +2920,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Young cohorts deplete with k (E1: E_3 ×0.75 per level), so the regrowth is pushed outward.
   - The branch-plus-siblings unit has ratio ⅓, so the root class tends to ≤ γ ≈ 0.37 (INFERENCE). Consistent with E1's class 0.394 → 0.382.
   - VERIFIED.
+- 2026-12-22, **review of e345: OVERREACH (CORRECTION).**
+  - E_1 = ½ is a tautology (the lifts sum to 0), G_1 → 0 is 7.8h, and G_old ≈ 3γ is the null.
+  - The root-class prediction "→ ≤ γ" is withdrawn: the young-cohort y-excess does not deplete, and E1's class shows a parity sawtooth (0.394, 0.379), not a decline.
+  - The k = 13 c = +2 max is a generic class, not E1's (correction of the 7.8h attribution).
+  - Kept: a stable root-ball excess (E_5 ≈ 0.35–0.38 in branch units).
