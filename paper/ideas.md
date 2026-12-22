@@ -364,3 +364,9 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - f′_r ≥ f_r costs about one level. At θ = 0.502, depth 4, the cosets g ≡ 5 mod 9 close (f′ = 0.00294 < 1 − A₂ = 0.00533).
 - Target: the first Lean result below θ* = 0.503973, on a third of the minus half. Not a route to Lemma D′ for all r.
 - 2026-12-22 update: **LEAN instance** at θ = 251/500 on g ≡ 5 mod 9 (`BetArInf.thmAr_502_inf`, `ae_502`; kernel certificate `BetArCertK`). The first Lean boundedness result below θ*, on a third of the minus half.
+
+## I37 (2026-12-22). Blow-up at −1: the near-barrier measures are projections of one measure along the moment curve (e354, e355)
+- Shells near −1 close at depth ≈ s + C(θ), and more cleanly as s grows (e354). This suggests a limiting object at −1.
+- Object: the random coefficient vector C = (C_0, C_1, …) of Y_{−1+ε} = Σ ε^k C_k. Each μ_{−1+3^s u} is the law of ⟨C, (1, t, t², …)⟩ with t = 3^s u.
+- Lemma D near −1 would become a 3-adic restricted projection theorem: almost every projection of law(C) along the moment curve has bounded L² mass. Real-case tools: Kaufman energy, Gan–Guo–Wang/Pramanik–Yang–Zahl, decoupling.
+- Status: first-order identity VERIFIED exactly (e355). Transfer: SPECULATION. Kill test: if the energy of law(C) does not change behaviour at θ = ½, the reformulation carries no threshold information.
