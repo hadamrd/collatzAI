@@ -294,3 +294,14 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
     - e344: the hypotheses hold for the real discrete log.
   - Fresh agent: **HOLDS**. κ is pinned (ι is concrete and onto); s is forced by the twist clause (c = 1, y = 0); conventions match; n = 0 is trivial. g % 3 = 2 is stronger than needed (3 ∤ g suffices).
   - **Next lemma:** assemble the Lean Fourier form of the finite-letter Poisson identity: `Q_twist_expansion` + `C_plancherel_dlog` gives Q_{n+1} = 3^{n+1}N⁻¹Σ_{a,b}[a≡b(2)]P_aP_b Σ_k|𝓕κ(k)|²e(k·lag·s/N). Then the geometric-letter limit (BetKinf pattern), which gives W_θ.
+- 2026-12-22. **BetPoisson: LEAN.** The full Poisson identity (l2_geometry §1).
+  - **`QgInf_poisson`**: g ≡ 2 mod 3, 0 ≤ θ < 1, infinite geometric letters: Q_{n+1} = Σ_k W_θ(e(kℓ/3^n))·|𝓕κ(k)|², with W_θ(z) = 3(1−θ)²(1+θ²)/|1−θ²z|².
+  - `W_eq` (W_θ = A₂ × Poisson kernel of radius θ²), `parseval_kap` (Σ_k|𝓕κ(k)|² = Q_n), `Q_fourier` (finite-letter form, arbitrary weights).
+  - κ and ℓ are explicit: `unlog_spec` (1+3y = 4^x) and `four_pow_ell` (4^ℓ = g²).
+  - Route: the planned letter limit was not needed. `QgInf_geom_resolvent` has it already; the odd-letter vector solves o(j) = (1−θ)κ(j) + θ²o(j+ℓ) (`Oinf_rec`), which the DFT diagonalizes.
+  - Replay PASSED. Prior-art grep (EJ: poisson, discrete log, resolvent): none; Pratiher: g = 2 recursion only, per our notes (§8.6), not re-read.
+  - Audit e347: 0 failures. Identity to 2.4e−15 (θ = 0.3 to 0.8, six g, n ≤ 6); wrong variants fail (radius θ, ℓ+1, no 1−θ⁴, raw coordinates, no parity, no 1/N).
+    - Raw coordinates tie exactly when 3ℓ ≡ 0 mod N: the log shift by N/3 is the raw shift by N/3 (checked exactly, n ≤ 7). The first audit run flagged this tie as a failure; it is a vacuous case of the variant.
+  - Fresh agent: **HOLDS** (own numerics ≤ 3e−15, θ from 0 to 0.99). Wording nits fixed.
+  - Scope: a formalization of a known paper identity. It says nothing new about Lemma D.
+  - **Next lemma:** the layer form, Σ_{3∤k}|𝓕κ(k)|² = Q_n − Q_{n−1}, and λ_n as the W_θ-average over 3∤k (grep `BetLayer*` first).

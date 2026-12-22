@@ -3,7 +3,9 @@
 Prompted by the user: "maybe L2 could give us some sort of scalar product and a geometry".
 Scripts: experiments/e260_poisson_identity.py and experiments/e261_coupling.py, all runs capped at 10 % CPU.
 
-## 1. Identity (PROVED, paper; VERIFIED to machine precision)
+## 1. Identity (LEAN; VERIFIED to machine precision)
+
+**LEAN (2026-12-22):** `BetPoisson.QgInf_poisson`, for g ≡ 2 mod 3, 0 ≤ θ < 1, infinite geometric letters. There n is shifted by one: Q_{n+1}, N = 3^n. `parseval_kap` is Σ_ξ|κ̂(ξ)|² = Q_n; `W_eq` is the A₂·Poisson form of W_θ.
 
 Setting:
 - Y = g^{−a}(1+3Y′), with letters P(a) = (1−θ)θ^{a−1}.

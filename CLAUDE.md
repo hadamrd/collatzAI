@@ -146,8 +146,8 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
   - Regrowth (§7.8o + review): mostly a restatement of 7.8h. The root-class prediction is withdrawn (stable root-ball excess; E1's class 0.38–0.39). The k = 13 LE₂-H max is a generic class, not E1's.
   - Numerical θ_c(E1) ≈ 0.564; certified ≥ 0.534; Lean ≤ 0.511 (`BetOverlapFam`; the family method's limit is 0.512).
 - **Lean.**
-  - Done 2026-12-22: `BetOverlapFam`, `BetPlancherel` and `BetDlog`. With `C_plancherel_dlog`, the per-lag Plancherel step is unconditional.
-  - **Next lemma:** assemble the Fourier form of the finite-letter Poisson identity (`Q_twist_expansion` + `C_plancherel_dlog`), then the geometric-letter limit giving W_θ.
+  - Done 2026-12-22: `BetOverlapFam`, `BetPlancherel`, `BetDlog` and `BetPoisson` (the full Poisson identity, `QgInf_poisson`). With `C_plancherel_dlog`, the per-lag Plancherel step is unconditional.
+  - **Next lemma:** layer form of the Poisson identity: Σ_{3∤k}|κ̂(k)|² = Q_n − Q_{n−1}, and the layer quotient λ_n as the W_θ-average over 3∤k (grep `BetLayer*` first).
   - Lean builds need `run_capped.sh --mem=0 --nodata --rss=16`.
 - **Before framing a programme-level consequence, grep §7.8e/f/h.** Three 2026-12-22 readings were restatements or overreach (7.8l, 7.8m, 7.8o).
 - Z-track (Collatz zeta, collatz_zeta.md): Z1 PROVED (paper), Z2 edge ≈ 0, Z3 parked.

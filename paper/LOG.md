@@ -2934,3 +2934,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - `C_plancherel_dlog` gives the per-lag Plancherel step of the Poisson identity unconditionally.
   - Replay PASSED. Audits e346, e344. Fresh agent: HOLDS (s pinned after a review fix).
   - Prior art: EJ's ord 2 = 2·3^q implies our order lemma.
+- 2026-12-22, **BetPoisson: LEAN.** The full Poisson identity Q_{n+1} = Σ_k W_θ(e(kℓ/3^n))|κ̂(k)|² for infinite geometric letters, plus the finite-letter Fourier form.
+  - Obtained from `QgInf_geom_resolvent` by a DFT of the resolvent recursion; no new limit argument.
+  - Replay PASSED. Audit e347: error 2.4e−15, wrong variants fail. Fresh agent: HOLDS. Prior-art grep: none.
+  - Formalizes a known paper identity; no new information on Lemma D. Next: its layer form (3∤k).
