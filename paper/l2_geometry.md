@@ -1067,3 +1067,18 @@ Notation: X_k(g) = π_k(g)·|P_k|, with |P_k| = 2·3^{k−1}. A complex-Gaussian
   - **CORRECTION to 7.8o and to the 7.8h attribution at c = +2.** The k = 13 c = +2 max 0.3821 is class 65 mod 3^4, a generic class matching none of the 7 roots. E1's class (2 mod 81) is 0.3790, rank 2. So the c = +2 max is not E1's class at k = 13.
   - **Kept (VERIFIED, new but small).** The regrowth output of ages 3–4 is stable in branch units: E_5(k+1) = 0.34, 0.35, 0.38, 0.37 at E1. That points to a fixed root-ball excess, not a vanishing one. CONJ: the root-ball class ratio stays ≈ 0.38–0.39 and could only approach γ from above, through slow growth of the old-cohort mass.
   - Review scripts: experiments/review/e345_rev_r*.py.
+
+### 7.8p Literature check for the L⁴ factor (§7.4 "NOT yet SOURCED" item; 2026-12-22)
+- **Bourgain–Chang, C. R. Acad. Sci. Paris Ser. I 339 (2004) 463–466, "Sum-product theorem and exponential sum estimates in residue classes with modulus involving few prime factors" (SOURCED; read in full).**
+  - Hypotheses throughout: q = p₁^{α₁}⋯p_r^{α_r} with **α₁+…+α_r < C** and **every p_i > q^{ε₀}**.
+  - Results:
+    - Thm 1.1 (sum-product): |A+A| + |A·A| < |A|^{1+ε} forces \|A\| > q^{2−δ} or \|π_p(A)\| < Cq^δ for some p\|q.
+    - Thm 2.1: \|Σ_{x∈H} e_q(ax)\| < C\|H\|q^{−δ} for subgroups with \|π_p(H)\| > q^ε.
+    - Thm 2.5: incomplete sums Σ_{s≤t} e_q(aθ^s), assuming O_p(θ) > q^ε.
+  - **Not applicable to our modulus q = 3^{n+1}.** p = 3 is fixed and the exponent is unbounded, so both hypotheses fail.
+  - It is in fact the excluded case. The obstruction to sum-product mod q is "large intersection with a translate of a subring", and mod 3^n the subrings 3^jℤ and the groups 1 + 3^jℤ (≅ ℤ/3^{n−j} through log₄) are exactly the structure of κ. The fixed-p, r → ∞ regime is the p-adic one; the relevant tools there are the director's list: Postnikov's linearization and p-adic stationary phase.
+- **Orponen–de Saxcé–Shmerkin, arXiv:2309.03068, "On the Fourier decay of multiplicative convolutions" (SOURCED, abstract and Thm 1.5).**
+  - Statement: for probability measures μ_j on [−1,1] with δ-scale s_j-energy ≤ δ^{−ε} and Σs_j > 1, the transform of the multiplicative convolution decays: \|∫e(−ξx₁⋯x_n)dμ₁⋯dμ_n\| ≤ \|ξ\|^{−τ}.
+  - Real line only; no p-adic analogue is stated.
+  - Relevance (INFERENCE): structurally the closest known statement to the L⁴ factor (a), the Fourier decay of the multiplicative structure of 1+3Y. A p-adic analogue would need a replacement for the subring obstruction.
+- **Net (SOURCED negative).** No off-the-shelf theorem covers (a) for the modulus 3^n. This is consistent with §7.4's reading that LE is a sum-product-type statement in a regime (fixed p) where the generic sum-product machinery is degenerate.

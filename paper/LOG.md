@@ -2925,3 +2925,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The root-class prediction "→ ≤ γ" is withdrawn: the young-cohort y-excess does not deplete, and E1's class shows a parity sawtooth (0.394, 0.379), not a decline.
   - The k = 13 c = +2 max is a generic class, not E1's (correction of the 7.8h attribution).
   - Kept: a stable root-ball excess (E_5 ≈ 0.35–0.38 in branch units).
+- 2026-12-22, **literature check (§7.8p).**
+  - Bourgain–Chang (CRAS 2004) needs a bounded exponent and large primes; our 3^n is the excluded fixed-p case (the subrings 3^jℤ are the obstruction).
+  - Orponen–de Saxcé–Shmerkin (2309.03068) is real-line multiplicative-convolution Fourier decay, with no p-adic analogue.
+  - SOURCED negative: no off-the-shelf bound for the L⁴ factor at modulus 3^n.
