@@ -50,7 +50,7 @@ Full text in `paper/QUEUE.md`, "Standard of truth".
 
   - Python CPU: up to `--cores=32 --mem=8`. GPU jobs: `--mem=0` (the 32 GB container cap still applies), keep
     host-side arrays well under 16 GB.
-  - Lean: `--mem=0 --cores=16` (an address-space cap kills Lean's thread creation; the 32 GB cgroup is the cap).
+  - Lean: `--mem=0 --nodata --rss=16 --cores=16`. Address-space and RLIMIT_DATA caps both kill Lean's thread creation; `--nodata` keeps the RSS watchdog, and `lean_replay.sh` already uses it.
     Mathlib is prebuilt in `.lake`; a small module builds in seconds.
   - Self-test: `./run_capped.sh --mem=0.5 selftest` must print MemoryError.
 - **Memory: the pod has `memory.oom.group=1`.** One process pushing the container past 32 GB kills the WHOLE workspace (two restarts on 2026-12-21, both OOM kills of our python jobs). The cgroup tree is read-only, so we cannot make our own cgroup. Two kernel caps are in place instead:
@@ -87,7 +87,7 @@ Full text in `paper/QUEUE.md`, "Standard of truth".
 | `paper/bet2prime_note_draft.md` | fallback paper-note draft (internal; not to be circulated without OK) |
 | `paper/l2_geometry.md` | **current frontier**: Poisson identity, layer product law, LE conjecture, cascade picture |
 | `paper/handoff_compute_box.md` | machine sizing for a future compute box |
-| `experiments/eNNN_*.py` | numbered experiments (latest ≈ e337); each docstring states claim, check and usage |
+| `experiments/eNNN_*.py` | numbered experiments (latest ≈ e339); each docstring states claim, check and usage |
 | `experiments/run_capped.sh` | capped runner on the Linux box (mandatory); `run_capped.ps1` on the old PC |
 | `experiments/lean/` | Lake project `CollatzLean` (Mathlib pinned by git rev in `lakefile.toml`; toolchain `leanprover/lean4:v4.35.0`) |
 | `experiments/lean_replay.sh` (`.ps1` on the old PC) | standard-of-truth replay: compile → axioms → sorry scan → leanchecker |
@@ -98,7 +98,7 @@ Full text in `paper/QUEUE.md`, "Standard of truth".
 **Lean commands (Linux box):**
 
 ```bash
-cd experiments/lean && ../run_capped.sh --mem=0 --cores=16 --timeout=3000 lake build <Module>
+cd experiments/lean && ../run_capped.sh --mem=0 --nodata --rss=16 --cores=16 --timeout=3000 lake build <Module>
 cd .. && ./lean_replay.sh lean/File.lean Ns.thm1,Ns.thm2      # compile, axioms, sorry scan, leanchecker
 ```
 
@@ -142,7 +142,7 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
   - The half-window LE₂-H (w = ⌈k/2⌉+2, max 0.39–0.41) implies LE₂. Its max is set by the sibling tree of the overlap root E1 (§7.8h, e335–e337).
 - **Persistent branches = overlap roots** (E1, D2, R1b; overlap_locus.md).
   - Single-point depth recursion e336 (K ≤ 17 on CPU).
-  - Numerical θ_c(E1) ≈ 0.563–0.565; certified ≥ 0.534; Lean ≤ 0.5087.
+  - Numerical θ_c(E1) ≈ 0.563–0.565; certified ≥ 0.534; Lean ≤ 0.511 (`BetOverlapFam`, 2026-12-22; the family method's limit is 0.512).
 - Running/next: the e267 K = 14 GPU run; e329/e333–e335 on it; θ = 0.51 and 0.6 robustness; the regrowth law of sibling lineages.
 - Z-track (Collatz zeta, collatz_zeta.md): Z1 PROVED (paper), Z2 edge ≈ 0, Z3 parked.
 - Lean candidates: Lemma CE (finite Fourier-slice identity, l2_geometry §7.8e); the Z1 identity.

@@ -4,6 +4,8 @@
 #                 which reserve huge virtual ranges -- the container's own 32 GB cgroup still applies)
 #   --cores=N     pin to N cores (taskset), chosen from the least-loaded end of the CPU list
 #   --timeout=S   wall-clock kill (whole process group, SIGTERM then SIGKILL after 30 s)
+#   --nodata      Lean only: skip RLIMIT_DATA (Lean reserves large private mappings; pthread_create fails
+#                 under it). The process-group RSS watchdog stays on; use with --mem=0 --rss<=16.
 #   --rss=GB      per-process RLIMIT_DATA hard cap (kernel: allocation fails with MemoryError) AND a resident-memory
 #                 watchdog on the whole job (process-group sum), default 12; watchdog polls every 2 s, SIGKILL when exceeded. Needed because --mem=0 GPU jobs have no other host-memory cap, and the pod has
 #                 memory.oom.group set: one process over the 32 GB cgroup kills the WHOLE container (workspace restart).
@@ -12,13 +14,14 @@
 # Usage: ./run_capped.sh --mem=4 --cores=16 --timeout=1800 python e267_x.py args
 # Self-test: ./run_capped.sh --mem=0.5 selftest   (must print MemoryError)
 set -euo pipefail
-MEM=4; CORES=8; TO=1800; RSS=12
+MEM=4; CORES=8; TO=1800; RSS=12; NODATA=0
 while [[ $# -gt 0 && "$1" == --* ]]; do
   case "$1" in
     --mem=*) MEM="${1#--mem=}";;
     --cores=*) CORES="${1#--cores=}";;
     --timeout=*) TO="${1#--timeout=}";;
     --rss=*) RSS="${1#--rss=}";;
+    --nodata) NODATA=1;;
     --) shift; break;;
     *) echo "unknown option $1" >&2; exit 2;;
   esac; shift
@@ -44,6 +47,10 @@ PRE=(prlimit --data="$DBYTES")
 if [[ "$MEM" != 0 ]]; then
   BYTES=$(python3 -c "print(int(float('$MEM')*(1<<30)))")
   PRE=(prlimit --data="$DBYTES" --as="$BYTES")
+fi
+if [[ "$NODATA" == 1 ]]; then
+  [[ "$MEM" != 0 ]] && { echo "[run_capped] --nodata needs --mem=0" >&2; exit 2; }
+  PRE=(env)
 fi
 echo "[run_capped] mem=${MEM}G rss<=${RSS}G cores=$CORES ($CPUS) timeout=${TO}s nice=10 :: $*" >&2
 T0=$(date +%s)

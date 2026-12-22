@@ -1,0 +1,20 @@
+[run_capped] mem=4G rss<=12G cores=4 (252,253,254,255) timeout=1800s nice=10 :: /home/criteo/venvs/collatz/bin/python e339_e1fam_audit.py
+(2) g=E1 n=1: block-identity mismatches 0  (expect 0)
+(2) g=E1 n=2: block-identity mismatches 0  (expect 0)
+(2) g=2 n=1: block-identity mismatches 216  (expect >0)
+(2) g=2 n=2: block-identity mismatches 648  (expect >0)
+(3) th=51/100 n=0: KF=1.014950  KF*Q_n=1.014950 <= Q_n+3=2.611089 True;  wrong(pair x1000) 93.2565 violates: True
+(3) th=51/100 n=1: KF=1.014950  KF*Q_n=1.682310 <= Q_n+3=3.123991 True;  wrong(pair x1000) 154.5755 violates: True
+(3) th=51/100 n=2: KF=1.014950  KF*Q_n=2.138176 <= Q_n+3=3.673006 True;  wrong(pair x1000) 196.4617 violates: True
+(3) th=51/100 n=3: KF=1.014950  KF*Q_n=2.650125 <= Q_n+3=4.275021 True;  wrong(pair x1000) 243.5011 violates: True
+(3) th=511/1000 n=0: KF=1.007340  KF*Q_n=1.007340 <= Q_n+3=2.603753 True;  wrong(pair x1000) 93.0952 violates: True
+(3) th=511/1000 n=1: KF=1.007340  KF*Q_n=1.668826 <= Q_n+3=3.111454 True;  wrong(pair x1000) 154.2277 violates: True
+(3) th=511/1000 n=2: KF=1.007340  KF*Q_n=2.118664 <= Q_n+3=3.653719 True;  wrong(pair x1000) 195.8002 violates: True
+(3) th=511/1000 n=3: KF=1.007340  KF*Q_n=2.622863 <= Q_n+3=4.247184 True;  wrong(pair x1000) 242.3968 violates: True
+(4) cert [1/2,507/1000]: KF(lbI) = 1.005009 > 1: True
+(4) cert [507/1000,51/100]: KF(lbI) = 1.000740 > 1: True
+(4) cert [51/100,511/1000]: KF(lbI) = 1.002586 > 1: True
+(4) WRONG cert [511/1000,41/80]: KF(lbI) = 0.988941 (must be < 1): True
+(4) KF(Pgeo 0.5125) = 0.996013 (< 1: the method's limit is below 0.5125)
+FAILURES 0
+[run_capped] exit=0 wall=2s

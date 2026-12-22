@@ -246,3 +246,25 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Next lemma: the E1 instance of BetOverlap (unchanged plan).
 - 2026-12-21. **DONE: E1 instance** `BetOverlap.E1_exceptional` (θ ≤ 101/200). Replay PASSED; audit e300.
   - **Next lemma:** an L = 4 block version of `Qgm_overlap`. It would lift the D2/E1 Lean ranges toward the window certificates (E1 up to 0.5199), and needs the class-merging bound for 4-blocks with several coinciding pairs.
+- 2026-12-22. **BetOverlapFam: LEAN.**
+  - Main theorem `E1_exceptional_fam`: ∃ z ∈ ℤ₃ with z² + z + 3 = 0, ‖z − 2‖ < 1, and Q_n(z) → ∞ for every θ ∈ (½, **511/1000**]. The previous range was 101/200.
+  - Chain:
+    - `Qgm_overlap_fam`: the family overlap bound for any finite index set of colliding block pairs, Q_{n+3} ≥ 27((ΣP²)³ + 2Σ_k w(p k)w(q k))Q_n.
+    - `blk_E1`: the shifted pairs (1+j, 2, c+1) ~ (3+j, 1, c), from h^j × the E1 relation.
+    - `QgInf_E1fam`: the infinite geometric law, with j < 6, c < 9 and the diagonal truncated at 14 letters.
+    - `KF_mono`, `lbI_le`, `cert1`–`cert3`: three exact interval certificates on [½, 0.507], [0.507, 0.51] and [0.51, 0.511], giving `KF_gt_one`.
+  - Replay PASSED: compile; standard axioms for E1_exceptional_fam, Qgm_overlap_fam, QgInf_E1fam, KF_gt_one and blk_E1; no sorry; leanchecker.
+  - Prior-art grep: none. The EJ hits ("stopping", "coherence") are generic Tao-renewal files with no algebraic g.
+  - Audit (e339, exact fractions):
+    - the block identity holds at E1 (0 mismatches at n = 1, 2) and fails at g = 2 (216 and 648 mismatches);
+    - Q_{n+3} ≥ KF·Q_n holds for n ≤ 3 at θ ∈ {0.51, 0.511}; the wrong variant (pair term ×1000) violates it;
+    - the wrong certificate on [0.511, 0.5125] gives 0.9889 < 1, and **Lean rejects it** (the goal reduces to False);
+    - KF(Pgeo 0.5125) = 0.996 < 1.
+  - Fresh-agent statement attack: **HOLDS**.
+    - QgInf(z.appr n) is the intended level-n L² mass.
+    - hrel ⟺ (g−1)(g²+g+3) ≡ 0, so the proof does not apply to generic g.
+    - Pgeo is a probability law; disjointness and injectivity are discharged correctly.
+    - The method's limit for this family is ≈ 0.51197.
+  - Scope: a single point and a narrow range (numerical θ_c(E1) ≈ 0.564). It says nothing about Lemma D.
+  - Infrastructure: `run_capped.sh --nodata` (Lean only) skips RLIMIT_DATA, under which Lean's pthread_create fails; the RSS watchdog stays on. `lean_replay.sh` uses it.
+  - **Next lemma:** an L = 4 block version (several coinciding pairs per 4-block), or the per-lag Plancherel step of the Poisson identity.

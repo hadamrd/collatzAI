@@ -2882,3 +2882,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - LE₂-H c = +2 max ≤ 0.41.
   - Data/null 1.09; bulk excess 1.07; fixed w = 4 inside the null.
   - The structure is the same across θ ∈ {0.5, 0.51, 0.6}. VERIFIED.
+- 2026-12-22, **BetOverlapFam: LEAN.**
+  - `E1_exceptional_fam`: Q_n(E1) → ∞ for every θ ∈ (½, 511/1000] (was 101/200). It uses the shifted overlap family (1+j, 2, c+1) ~ (3+j, 1, c) and three exact interval certificates.
+  - Replay PASSED. Prior-art grep: none.
+  - Audit e339: 0 failures; wrong variants fail; Lean rejects a wrong certificate. Fresh agent: HOLDS.
+  - The method's limit is 0.512; D2 gains almost nothing (limit 0.503).
+  - Infrastructure: `run_capped.sh --nodata` for Lean, since RLIMIT_DATA broke Lean thread creation.
