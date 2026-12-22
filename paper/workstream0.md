@@ -348,3 +348,4 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - `Dh_sub_Dh_neg_one`, `parity_val_exact` (v₃(D(−1)) = J), `parity_law_neg_one`, `parity_law_shell` (3^s ∣ h+1, N ≤ min(n,s): 3^N ∣ D(h) ⟺ first N partial-sum parities agree).
   - Replay PASSED. Audit e359. Fresh agent: HOLDS. Prior-art grep: none (El Jaouhari: multiplier 2 hard-coded; Pratiher: g = 2).
   - **Next:** claim 2, the shell valuation law (v₃(D(h)) ≥ min_k v₃(T_k) + ks, with equality when the minimum is unique) for polynomials.
+- 2026-12-22. **BetJetShell: LEAN** (shell valuation law: `Dh_taylor`, `shell_lower`, `shell_exact`). Replay PASSED; audit e370; fresh agent HOLDS. **Next:** an elementary root count mod 3^n for claims 3–4, without Weierstrass preparation.

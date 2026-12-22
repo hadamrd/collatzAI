@@ -3004,3 +3004,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - VERIFIED (e267 tables, depth 12): at θ = 0.6 the coset maxima away from −1 have geometrically shrinking increments (consistent with saturation); at θ = 0.5 and 0.51 they still grow 13–15 % per level.
   - Root catalogue: the share of depth-m cosets with a root certified above 0.51 is 0.5, 0.125, 0.038, 0.013, 0.004 (m = 2…6).
   - INFERENCE: a topological threshold θ_top above ½ may exist (non-empty open truth value) while Lemma D holds a.e. Not computed. θ = 0.75 and 0.9 runs are under way.
+- 2026-12-22, **BetJetShell: LEAN** (claim 2 of half_ae_lq.md §7, the shell valuation law; equal-length words, finite level, integer h).
+  - `Dh_taylor` gives D(−1+x) = Σ (−1)^k T_k x^k. `shell_lower`: 3^s ∣ x ⇒ v₃(D) ≥ min_k v₃(T_k) + ks. `shell_exact`: equality when v₃(x) = s and the minimizer is unique.
+  - Replay PASSED. Audit e370: 3,000 cases, 0 failures; the wrong variants fail 2947 / 598 / 463 times. Fresh agent: HOLDS (independent check on gap words at deep h). Prior-art grep: none.
+  - Scope: the 3-adic, infinite-word and unequal-length versions remain paper only.
+  - Next: the counting claims 3–4 (Strassmann) need Weierstrass preparation, which is not in Mathlib. Try an elementary polynomial root count mod 3^n, and look at the N ∈ {0, 1, 3} regularity.

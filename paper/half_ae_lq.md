@@ -94,6 +94,13 @@ partial sums S_i: (h+1) ∣ D(h) − D(−1); v₃(D(−1)) = J; for 3^s ∣ h+1
 for i < N. PROVED (paper), not in Lean: 3-adic lenses and infinite words (by congruence and truncation), the
 equivalence of partial-sum and letter parity prefixes, and the unequal-length case. Audit e359; fresh agent HOLDS.
 
+**LEAN (`BetJetShell`, 2026-12-22):** claim 2 for equal-length words at finite level n and integer h:
+D(−1+x) = Σ_k (−1)^k T_k x^k (`Dh_taylor`); 3^s ∣ x ⇒ v₃(D(−1+x)) ≥ φ(s) (`shell_lower`); v₃(x) = s exactly and a unique
+minimizer ⇒ equality (`shell_exact`). Valid for every s ≥ 0, so it also covers h ≢ −1 mod 3 (off the lens space).
+PROVED (paper), not in Lean: 3-adic h and infinite words (congruence, truncation at n ≥ φ(s)+1, s ≥ 1, using φ(s) < ∞
+for distinct words), unequal lengths, concavity of φ, tie shells s ≤ J, distance ≥ 3^{−J}. Audit e370; independent
+check on gap words at deep h (mod 3^40, 0 failures); fresh agent HOLDS.
+
 Setting: gap words w ≠ w' (finite or infinite), partial sums S_i, S'_i, h = 1/g, lens space h ∈ −1 + 3ℤ₃,
 D(h) = Σ_i 3^i (h^{S_i} − h^{S'_i}). Taylor coefficients at the barrier:
   T_k = Σ_i 3^i [(−1)^{S_i} C(S_i,k) − (−1)^{S'_i} C(S'_i,k)],   D(−1 + x) = Σ_k (−1)^k T_k x^k.
