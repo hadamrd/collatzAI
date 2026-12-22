@@ -1026,3 +1026,17 @@ Notation: X_k(g) = π_k(g)·|P_k|, with |P_k| = 2·3^{k−1}. A complex-Gaussian
   - **CONJ PF is equivalent to LE₂-H given (P)**: a relabelling, not a reduction. The "consequence for the program" bullet above is WITHDRAWN as new; it stands only as a restatement of 7.8e.
   - Kept: the per-θ numbers (VERIFIED). Side observation: the data's max rC (1.14–1.29 at half windows) is **below** the shuffled null's max (1.1–2.5, growing with k). This agrees with the 7.8g review: the within-class arrangement is favourable.
   - Review script: experiments/review/e342_rev_shuffle.py.
+
+### 7.8n The 3-adic arrangement lowers the LE₂ class maxima (e343; K = 14, θ = ½; 2026-12-22)
+- **Setup.** For residues r mod 3^{k−1}, z = Φ_{k−1}(r)² and y = the mean of Φ_k² over the 3 lifts. The class ratio Σ_C y / Σ_C z is the §7.8h mass balance; it matches e333 to 1e−13.
+- **Null N3.** Keep each residue's pair (z, y), so the joint law of (z, ρ) is exact, and assign residues to classes at random.
+- **Result (VERIFIED).** Data max against N3 max (mean of 10 draws):
+  - half window c = +2: 0.382 vs 0.472 (k = 13) and 0.394 vs 0.480 (k = 12); the data are below at every k = 8…13;
+  - fixed w = 6, k = 13: 0.542 vs 1.32;
+  - fixed w = 4, k = 13: 2.07 vs 9.6.
+  - Medians are unchanged (the mean is the same).
+  - So **the true arrangement of residues into 3-adic balls lowers the class maxima**, by ≈ 20 % at the half window and ≈ 5× at w = 4. The heavy tail of §7.8g would produce larger maxima under a random arrangement.
+- **Group-preserving nulls.** Keeping groups of 3^j residues that share r mod 3^{k−1−j} intact (j = 1…4) does not recover the data: at the half window, k = 13, the null maxima are 0.440, 0.456, 0.559, 0.411.
+  - So the compensation is not a sibling-triple effect alone. A (2a, −a, −a) sibling triple does have group ratio exactly ⅓, but keeping triples is not enough.
+  - The ladder is not monotone, because larger intact groups mean fewer independent units per class. Sanity: at w = 4, j = 3 = w − 1 keeps whole classes and reproduces the data exactly.
+- **Reading (INFERENCE).** A class sum Σ_{r ∈ ball} \|A₊(r)\|² is a Fourier slice: averaging over the ball kills the cross terms u ≠ u′ unless u ≡ u′ mod 3^{w−1}. This is the frozen-spectrum average VF̄ of §7.8e/f. The favourable arrangement is therefore this slice structure, which a random null destroys. It is not new mechanism, but it quantifies how much LE₂-H gains from it: the half-window max 0.38 against 0.47 for the same residues arranged at random.

@@ -2908,3 +2908,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The participation × phase split is definitional; a phase-shuffled null reproduces the variance share. The program reading is the 7.8e KILL restated, and CONJ PF ≡ LE₂-H given (P).
   - Kept: the data max rC is below the shuffled-null max (favourable arrangement).
   - Process note: grep §7.8e/f before framing a programme-level consequence.
+- 2026-12-22, **e343.**
+  - The LE₂ class maxima are lower than when the same (z, y) residues are assigned to classes at random: half window 0.382 vs 0.472 (k = 13); w = 4: 2.07 vs 9.6.
+  - Keeping groups of 3^j residues intact (j ≤ 4) does not recover the data. The reading is the Fourier-slice (VF̄) structure of ball sums.
+  - VERIFIED; the mechanism is INFERENCE.
