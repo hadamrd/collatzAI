@@ -2938,3 +2938,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Obtained from `QgInf_geom_resolvent` by a DFT of the resolvent recursion; no new limit argument.
   - Replay PASSED. Audit e347: error 2.4e−15, wrong variants fail. Fresh agent: HOLDS. Prior-art grep: none.
   - Formalizes a known paper identity; no new information on Lemma D. Next: its layer form (3∤k).
+- 2026-12-22, **e348: certified closing to depth 9 inside the open window** (GPU port of e224; only open cosets refined; letters ≤ 40; control vs e224 dump 1.2e−14).
+  - Certified-closing share of the minus half at depth 9: 98.90 % (θ = 0.5002; it was 88.89 % at depth 7), 96.52 % (0.5001), 95.84 % (0.50005). Certified given Theorem A_r (PROVED paper) and float64.
+  - Haar(NC_r) at 0.5002: 0.111, 0.034, 0.011 for r = 7, 8, 9. Open cosets sit in shells s ≥ 4 (or s ≥ 3); closing depth ≈ s + C(θ), with C growing about one level per halving of θ − ½ (INFERENCE).
+  - VERIFIED. This is numerical support for Lemma D′, not a proof; no new idea. Details: bet2prime_outline §5b.
+  - Next: a closed form or bound for f_r on shell s at depth r > s + C. Lemma D′ needs it uniform in r, and the −1-coset pair chain (e235) is the template.

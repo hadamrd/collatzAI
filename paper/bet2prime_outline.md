@@ -350,6 +350,20 @@ Closing depth of each depth-7 coset (g mod 3⁶), tabulated by s = v₃(g+1):
   - The failures are confined to shells near −1: s ≥ 6, then s ≥ 4, then s ≥ 3.
   - Within a shell the closing depth is not a function of s alone (s = 4 at 0.5005: 4 close, 2 fail).
   - Every observation so far fits the director's "closing depth ≈ s + C(θ), C(θ) → ∞" (VERIFIED for depth ≤ 7, three θ values).
+- **Depth 8–9, only the open cosets refined (e348, GPU port of e224; letters ≤ 40, same rigorous tail bound; 2026-12-22).**
+  - Control: reproduces the e224 depth-7 dump at θ = 0.5002 to 1.2e−14 (letters ≤ 30).
+  - Certified-closing share of the minus half (VERIFIED; certified given Theorem A_r and float64). Every coset left open is certified-fail at its depth; none is undecided.
+
+    | θ | 1 − A₂ | depth 7 | depth 8 | depth 9 | open cosets at depth 9, by s = v₃(g₀+1) |
+    |---|---|---|---|---|---|
+    | 0.5002 | 5.3e−4 | 88.89 % | 96.57 % | **98.90 %** | s = 4: 4/54, 5: 11/18, 6–8: all |
+    | 0.5001 | 2.7e−4 | 88.48 % | 94.92 % | **96.52 %** | s = 4: 49/54, 5–8: all |
+    | 0.50005 | 1.3e−4 | 68.31 % | 88.75 % | **95.84 %** | s = 3: 10/162, 4–8: all |
+
+  - Consequence (certified given A_r): at θ = 0.5002, a.e. g in a set of relative Haar measure ≥ 0.989 of the minus half has an L² density. Previously the figure was 0.889 at depth 7.
+  - Haar(NC_r) at θ = 0.5002: 0.111, 0.034, 0.011, i.e. about ×⅓ per level once the delay is passed, as Lemma D′ needs. At 0.5001 the 8 → 9 ratio is only 0.68, because shell 4 is still closing.
+  - INFERENCE: the closing depth is ≈ s + C(θ), and C(θ) gains about one level each time θ − ½ halves. This fits 1 − A₂ ∝ θ − ½ together with f_r(B) falling by about half per level.
+  - This is numerical support for Lemma D′ at three fixed θ, not a proof. No result here is uniform in r.
 - At θ = 0.51 and 0.52 every coset closes at depth 2. Theorem A already covers these, so they say nothing about C(θ).
 - **The prediction holds at θ = 0.501.**
   - The closing depth grows with s, roughly s + 2 to s + 3.
