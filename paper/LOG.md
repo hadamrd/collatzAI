@@ -3044,3 +3044,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CORRECTION: "⅓ = W₆/state count" is numerology. The ⅓ is the S1 random model, and CONJ C½ ⟺ sup_shell1 R_r ≤ Cγ^r with γ < 3.
   - What survives: the exact twisted-correlation identity, and the R1b location of the max (e372).
   - Next: a Fourier form of C(Φ), handling the overlap-root balls separately.
+- 2026-12-22, **e370–e372: the pole at −1 and the bad directions of the nearby fiber (topos_view.md §6.3).**
+  - PROVED: Q_∞(g) ≥ (3π)^{v₃(g+1)} (parity law); Q_N(g) ≤ (3π)^s Q_{N−s}(g) for v₃(g+1) ≥ s (Cauchy–Schwarz, circular for uniformity).
+  - Depth-12 tables (e267 at θ = 0.75 and 0.9, new; plus 0.6): the shell max of Q_12/(3π)^s is flat in s (1.83, 1.11, 1.008). This first suggested CONJ Pole_θ (W = Q_∞(3π)^{−s} bounded).
+  - e370 (direct Q to level 14, θ = 0.6, shells 5–7; controls W_s = 1 and W_2s = R_s to 1e−14): W still rising at k = 14 (top u: ≈ 1.90–1.93).
+  - e371/e372 (fiber recursion, GPU to j = 8): at θ = 0.6, R_j(4) increments 0.114, 0.113, 0.113, 0.115 (j = 5–8), not decaying; controls decay ×0.70–0.77. At θ = 0.75 and 0.9 the increments for u = ±2, ±4 shrink with ratios rising towards 1 (undecided).
+  - Scan mod 3^7 at θ = 0.75: the slow directions are small rationals (±4, ±2, ±5, ±1, −1/2).
+  - VERIFIED; independent check pending. INFERENCE: Pole_θ is false at 0.6 (log factor along rational rays). The fiber reproduces the a.e.-good / special-points-bad structure.
+  - Next: decide θ = 0.75 at larger j (finite-state reduction of the T ≡ uZ recursion for rational u); compute a critical θ_c(u) per rational direction.

@@ -89,3 +89,31 @@ Take the sentence S(g): "there is M with Q_n(g) ≤ M for all n".
   topological threshold θ_top(C) ≥ sup_{ρ∈C} θ_c(ρ) per coset C. It is not computed; depth 12 cannot separate saturation
   from slow growth, and the catalogue's θ_c are weak lower bounds (E1: 0.52 certified against 0.564 numerical).
 - Runs at θ = 0.75 and 0.9 (e267, K = 12) are under way to see whether the coset maxima settle faster.
+
+### 6.3 The pole at −1 and the bad directions of the nearby fiber (e370–e372; 2026-12-22)
+- **Lower bound (PROVED, parity law).** On the shell v₃(g+1) = s, Q_s(g) = (3π)^s exactly. Hence
+  Q_∞(g) ≥ |g+1|_3^{−α}, α = log₃(3π) ∈ (0.37, 0.47) for θ ∈ [½, 1). Since α < 1, this pole is integrable.
+- **Splitting (PROVED, Cauchy–Schwarz on the fresh tails):** Q_N(g) ≤ (3π)^s·Q_{N−s}(g) for v₃(g+1) ≥ s. The pole factor
+  splits off exactly, but the remainder is bounded by Q at the same g, so this gives no uniformity.
+- **CONJ Pole_θ (stated, then put in doubt):** W(g) := Q_∞(g)·(3π)^{−v₃(g+1)} is bounded.
+  - Depth-12 tables (e267, all g mod 3^12) support it at first sight. The shell max of Q_12/(3π)^s is 1.83 (θ = 0.6,
+    shells 2–5), 1.105–1.115 (θ = 0.75, shells 1–7) and 1.008 (θ = 0.9, all shells); the means are 1.58, 1.087 and 1.008.
+  - It fails at θ ≤ 0.511 (E1 ∈ B, LEAN).
+- **The nearby fiber has bad directions (VERIFIED, e371/e372, j ≤ 8; independent check pending).** W(−1 + 3^s u) ≥ R_s(u)
+  (PROVED: window law plus monotonicity), so the sup of R_j over directions decides Pole_θ near −1.
+  - θ = 0.6: R_j(4), j = 5…8 = 1.6594, 1.7722, 1.8855, 2.0005. The increments do not decay (0.114, 0.113, 0.113, 0.115).
+    Control directions (u = 7, random) have increments shrinking by ×0.70–0.77 per level.
+  - θ = 0.75 and 0.9: the increments for u = ±2, ±4 shrink with ratios rising towards 1 (θ = 0.75, u = 4: 0.875, 0.92,
+    0.94). Random directions: ratio ≈ 0.5, or increments already 0. Undecided at this depth.
+  - Scan of all units mod 3^7 at θ = 0.75: the slow directions are small 3-adic rationals, u = ±4, ±2, ±5, ±1 and −1/2
+    (= 1093 mod 3^7), with increment ratios 0.86–0.92 against a median of 0.46.
+- Reading (INFERENCE):
+  - At θ = 0.6, Pole_θ is very likely false as stated. Along rational rays g = −1 + 3^s u the regular part grows at least
+    linearly in s, i.e. Q_∞ ≳ |g+1|^{−α}·log(1/|g+1|) there.
+  - In sheaf words: the nearby fiber is again a problem of the original type. Almost every direction is fine
+    (E_u R_∞ < ∞, §6.1), while a sparse set of special (rational) directions is not, just as overlap roots and −1 are
+    upstairs. Specialization at −1 maps the pair (measure truth value, spatial truth value) to the same pair one level
+    down. The log factor is the shape that a unipotent Jordan block of the scaling operator would produce (analogy only).
+  - None of this touches local boundedness of Q_∞ on G∖{−1}: the growth is along sequences tending to −1.
+  - Mechanism candidate (unproved): in the self-affine recursion for the event T ≡ uZ, one coefficient performs a
+    mean-zero random walk (the matched letter differences). The carried constants stay bounded only for small rational u.
