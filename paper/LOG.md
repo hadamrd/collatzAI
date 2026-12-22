@@ -3037,3 +3037,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - So the max decays ≈ 0.40 per level, not ⅓. Still geometric.
   - CORRECTION to §8.4: the Cauchy–Schwarz bound grows like 1.032^r and is not bounded.
   - Fresh-agent review of §8.1–4 is running.
+- 2026-12-22, **Fresh-agent review of half_ae_lq §8.**
+  - The factorization holds (exact brute force).
+  - CORRECTION: the mod-6 rule is prior LEAN (`BetA10b.T3b_imp`).
+  - CORRECTION: the Cauchy–Schwarz bound fails at r = 2. The correct form is 5W₆(65/63)^{r−2}, which is outline §5d's λ₁.
+  - CORRECTION: "⅓ = W₆/state count" is numerology. The ⅓ is the S1 random model, and CONJ C½ ⟺ sup_shell1 R_r ≤ Cγ^r with γ < 3.
+  - What survives: the exact twisted-correlation identity, and the R1b location of the max (e372).
+  - Next: a Fourier form of C(Φ), handling the overlap-root balls separately.

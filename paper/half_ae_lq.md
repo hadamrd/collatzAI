@@ -181,3 +181,20 @@ h-derivative, Y_{xw} = h^x A, Y'_{xw} = x h^{x−1} A + 3h^x Y'_w, A = 1 + 3Y_w.
    - The max therefore decays per level by ≈ 1.19/3 ≈ 0.40, not ⅓ (r = 6→7). That is still geometric, which is all route (I) needs: ε_c ≤ 1/m with c ≈ log m.
    - INFERENCE: the charge max follows a persistent bad branch, as the LE₂-H max did (§7.8o of l2_geometry). A uniform-in-coset proof must handle overlap-root balls separately.
    - Open: why R1b, whose root word (1,2,1,2)~(3,1,1,1) has Δ = −2 and so is not itself a charged pair.
+6. **Fresh-agent review of §8.1–4 (2026-12-22): CORRECTIONS.**
+   - **CORRECTION (8.1, not new).** The mod-6 rule is already LEAN for the original charge (`BetA10b.T3b_imp`, "⇒ a ≡ b (6)"). It is also used in bet2prime_outline §5d and in LOG e357/e363. It only says that (Y mod 3, Y′ mod 3) encodes the first letter mod 6. It needs r ≥ 2. Brute force re-confirmed it (r ≤ 4, nine g, shells 1–4).
+   - **8.2–8.3 HOLD.**
+     - Exact `Fraction` brute force: difference 0. Pointwise iff over every pair with 6 | Δ: 0 failures.
+     - Wrong variants fail: −Δ gives 6396 mismatches; dropping the Δ/3 term gives 4998.
+     - Φ is triangular-affine with unit slopes, hence a bijection.
+     - Addition: v₃(T_Δ(Y) − Y) = s + v₃(Δ) − 1, so Φ fixes the low Y-digits in deep shells.
+   - **CORRECTION (8.4, bound false at r = 2).**
+     - f′_2 = 5W₆ exactly, which exceeds 3W₆. At m = 1 only parity is forced, and ‖ν₁‖² = 5/9.
+     - The correct bound is f′_r ≤ 5W₆(1+3W₆)^{r−2}.
+     - 1 + 3W₆ = 65/63 is exactly the crude λ₁ = 1.032 of outline §5d. It is not new.
+   - **CORRECTION (8.3, numerology).**
+     - W₆ is the same at every level, so it cancels in f′_{r+1}/f′_r. The per-level ⅓ is the 3^r normalization (×3) over the state-count growth (×9). W₆ only fixes the prefactor 27W₆.
+     - The "uniform twisted correlation" model is CONJ S1 of outline §5d (9w₆ there, 27W₆ here for the coarse charge).
+     - "C½ ⟺ R = o(3^r)" is a tautology, and too weak. The precise form is CONJ C½ ⟺ sup over shell-1 cosets of R_r ≤ Cγ^r for some γ < 3. e372's max data (ratio ≈ 1.19 at r = 6→7) is consistent with γ ≈ 1.2.
+   - The shell-1 restriction is essential: over all cosets the max sits at g ≡ −1 mod 3^{r−2} (the barrier).
+   - **Net.** The new content of §8 is the exact twisted-correlation form (8.2–8.3 as identities) and the R1b location of the max (8.5). The ⅓ is not explained beyond the S1 random model.
