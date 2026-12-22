@@ -363,3 +363,4 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - All three cases are then polynomial congruences (`BetArPoly`, LEAN).
 - f′_r ≥ f_r costs about one level. At θ = 0.502, depth 4, the cosets g ≡ 5 mod 9 close (f′ = 0.00294 < 1 − A₂ = 0.00533).
 - Target: the first Lean result below θ* = 0.503973, on a third of the minus half. Not a route to Lemma D′ for all r.
+- 2026-12-22 update: **LEAN instance** at θ = 251/500 on g ≡ 5 mod 9 (`BetArInf.thmAr_502_inf`, `ae_502`; kernel certificate `BetArCertK`). The first Lean boundedness result below θ*, on a third of the minus half.

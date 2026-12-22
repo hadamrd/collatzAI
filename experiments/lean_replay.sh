@@ -14,7 +14,7 @@ TMP=$(mktemp --suffix=.lean -p "$HERE/lean" axcheck_XXXX)
 AX=$("$CAP" --mem=0 --nodata --rss=16 --cores=4 --timeout=1200 lake env lean "$TMP" 2>&1); rm -f "$TMP"
 echo "$AX" | grep -v "^\[run_capped\]"
 if echo "$AX" | grep -qE 'sorryAx|error'; then echo "FAIL: axioms"; exit 5; fi
-N=$(echo "$AX" | grep -c "depends on axioms" || true)
+N=$(echo "$AX" | grep -cE "depends on axioms|does not depend on any axioms" || true)
 [[ "$N" -eq "${#T[@]}" ]] || { echo "FAIL: expected ${#T[@]} axiom lines, got $N"; exit 5; }
 if echo "$AX" | grep "depends on axioms" | sed 's/.*\[\(.*\)\]/\1/' | tr ',' '\n' | sed 's/ //g' \
    | grep -vxE 'propext|Classical.choice|Quot.sound' | grep -q .; then echo "FAIL: nonstandard axiom"; exit 6; fi

@@ -371,6 +371,7 @@ Closing depth of each depth-7 coset (g mod 3⁶), tabulated by s = v₃(g+1):
   - No non-closing coset appears far from −1.
 - Mean f_r at θ = 0.501, r = 2..7: 0.0102, 0.0052, 0.0024, 0.0011, 0.00044, 0.00020. The ratio is about 0.45 per level.
 - **Consequence (certified given A_r).** At θ = 0.501, which is below θ\*₋ = 0.50397, a.e. g in a set of relative Haar measure 242/243 of the minus half has an L² density. This is the first result below the Theorem A threshold, but it is only positive-measure, not a.e.
+- **LEAN instance (2026-12-22).** At θ = 251/500, on the cosets g ≡ 5 mod 9, the coset average of Q_m is bounded by 3^6/δ for all m (`BetArInf.thmAr_502_inf`; coarse charge, depth 4, kernel certificate). This is the Lean counterpart of the depth-4 closings, on a third of the minus half.
 
 **Per-shell decay** (VERIFIED, `e224` dump + `e229_shell_decay.py`, letters ≤ 30, depth ≤ 7; night loop N1, 2026-12-20).
 

@@ -339,3 +339,8 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
     - at θ = ½ the averages grow, so the hypothesis does real work.
   - Scope: finite letters, one coset, finite averaged form. R5 (K → ∞), R6 (the Lean certificate ρ < 1 at θ = 251/500) and R7 (a.e.) remain.
   - **Next:** R6. Kernel-feasibility test of a table-checked certificate (`decide +kernel`) is under way.
+- 2026-12-22. **BetArTrunc + BetArCertK + BetArCert + BetArInf: LEAN. Coarse Theorem A_4 instance at θ = 251/500** (plan R5–R7).
+  - `BetArInf.thmAr_502_inf`: for g₀ ∈ {5, 14, 23} and m ≥ 3, (Σ_{g<3^m, g≡g₀ (27)} QgInf g (Pgeo θ) m)/3^(m−3) ≤ 3^6/δ, δ = 1.7196e−3. `BetArInf.ae_502`: the finite Markov form.
+  - Structure: the general theorem `thmAr_finite` (proved) reduces boundedness to ρ = 3ΣP² + 81·w_ch < 1. `w_ch` is bounded by a finite integer sum (`wch_geo_trunc` tail, `Pgeo_le_Qw` rounding up, `wch_eq`, `nat_trunc`), and the kernel checks that sum (`nat_total` from K1–K3, then K4).
+  - Lessons: `decide +kernel` memory grows within a declaration (a 2.25M-step check went over 14 GB), so split into chunks. Keep the slow kernel file free of Mathlib and put the assembly in a separate module (11 min per rebuild otherwise). `lean_replay.sh` now accepts "does not depend on any axioms".
+  - Replay PASSED for all four modules. Audit e353. Fresh agent: HOLDS.

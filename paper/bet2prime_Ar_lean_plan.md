@@ -24,6 +24,6 @@ mod 3^{r−1}, in h = g⁻¹ coordinates. Every step is then a polynomial congru
 | R3 | coset average: E_B Q_m ≤ A₂·E_B Q_{m−1} + f′_r(B)·E_B Q_{m−r} + c_B (`QH_succ`, `QH_mod`, coset fibre sums like `SH_fibre`, R1, R2) | **LEAN** 2026-12-22 (`BetArAvg.SBQ_rec`) |
 | R3′ | glue named by the R1 review: coset size (3^{m−c} residues below 3^m); Dh mod 3^m depends on the first m terms and on h mod 3^m (check BetAvg2 `col_mod`); k depends only on h₀ mod 3^c and the first c letters (`Ydh_trunc` + a mod lemma); the summability of Σ P(E)P(F)·3^k | |
 | R4 | lag-r recursion: A₂ + f′ < 1 ⇒ bounded (generalize `rec_bounded`) | **LEAN** 2026-12-22 (`BetArAvg.lag_bounded`, **`thmAr_finite`**) |
-| R5 | K → ∞ for the coset average (BetKinf pattern) | |
-| R6 | certificate: f′₄(B) ≤ F < 1 − A₂ at θ = 251/500 for g₀ = 5, 14, 23 mod 27; folded letters mod 54, exact class weights | hardest computationally; use the margin for a cruder bound |
-| R7 | finite a.e. form on the coset (`BetAE.ae_finite` pattern) | |
+| R5 | K → ∞ for the coset average (BetKinf pattern) | **LEAN** 2026-12-22 (`BetArInf.coset_sum_eq`, `coset_inf_le`, **`thmAr_502_inf`**) |
+| R6 | certificate: f′₄(B) ≤ F < 1 − A₂ at θ = 251/500 for g₀ = 5, 14, 23 mod 27; folded letters mod 54, exact class weights | **LEAN** 2026-12-22 (`BetArTrunc`, `BetArCertK` kernel tables, `BetArCert.thmAr_502`; δ = 1.72e−3; audit e353) |
+| R7 | finite a.e. form on the coset (`BetAE.ae_finite` pattern) | **LEAN** 2026-12-22 (`BetArInf.ae_502`; the Haar-a.e. step is not in Lean) |

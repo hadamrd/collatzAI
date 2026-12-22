@@ -147,6 +147,8 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
   - Numerical θ_c(E1) ≈ 0.564; certified ≥ 0.534; Lean ≤ 0.511 (`BetOverlapFam`; the family method's limit is 0.512).
 - **Lean.**
   - Done 2026-12-22: `BetOverlapFam`, `BetPlancherel`, `BetDlog` and `BetPoisson` (the full Poisson identity, `QgInf_poisson`). With `C_plancherel_dlog`, the per-lag Plancherel step is unconditional.
+  - Done 2026-12-22 (coarse Theorem A_r, I36, plan `paper/bet2prime_Ar_lean_plan.md` R1–R7 all LEAN): `BetArPoly`, `BetArBlock`, `BetArAvg.thmAr_finite`, `BetArTrunc`, `BetArCertK` (kernel tables, ~11 min build), `BetArCert.thmAr_502`, `BetArInf.thmAr_502_inf` / `ae_502`: at θ = 251/500 < θ*, the coset average of Q_m on g ≡ 5 mod 9 is bounded (constant 3^6/δ ≈ 4.2e5). Only a third of the minus half; Haar-a.e. packaging not in Lean.
+  - `decide +kernel` certificates: split checks into chunks (memory grows within one declaration); keep the kernel file Mathlib-free, assembly elsewhere.
   - **Next lemma:** layer form of the Poisson identity: Σ_{3∤k}|κ̂(k)|² = Q_n − Q_{n−1}, and the layer quotient λ_n as the W_θ-average over 3∤k (grep `BetLayer*` first).
   - Lean builds need `run_capped.sh --mem=0 --nodata --rss=16`.
 - **Before framing a programme-level consequence, grep §7.8e/f/h.** Three 2026-12-22 readings were restatements or overreach (7.8l, 7.8m, 7.8o).
