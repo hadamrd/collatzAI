@@ -2915,3 +2915,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-22, **BetPlancherel: LEAN** (`autocorr_plancherel`, `C_plancherel`). It is the per-lag Plancherel step of the Poisson identity, conditional on a discrete-log bijection ι.
   - Replay PASSED. Audit e344: 0 failures; wrong variants fail. Fresh agent: HOLDS (modest content; normalization matches the paper).
   - Next: Lean existence of ι (4 generates the units ≡ 1 mod 3).
+- 2026-12-22, **e345 regrowth law (§7.8o).**
+  - At E1, D2 and R1b: siblings E_1 = ½ exactly (the (2a, −a, −a) triple) and dying completely; old cohorts grow at G ≈ 1.10 = 3γ.
+  - Young cohorts deplete with k (E1: E_3 ×0.75 per level), so the regrowth is pushed outward.
+  - The branch-plus-siblings unit has ratio ⅓, so the root class tends to ≤ γ ≈ 0.37 (INFERENCE). Consistent with E1's class 0.394 → 0.382.
+  - VERIFIED.

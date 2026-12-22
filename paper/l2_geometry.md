@@ -1040,3 +1040,19 @@ Notation: X_k(g) = π_k(g)·|P_k|, with |P_k| = 2·3^{k−1}. A complex-Gaussian
   - So the compensation is not a sibling-triple effect alone. A (2a, −a, −a) sibling triple does have group ratio exactly ⅓, but keeping triples is not enough.
   - The ladder is not monotone, because larger intact groups mean fewer independent units per class. Sanity: at w = 4, j = 3 = w − 1 keeps whole classes and reproduces the data exactly.
 - **Reading (INFERENCE).** A class sum Σ_{r ∈ ball} \|A₊(r)\|² is a Fourier slice: averaging over the ball kills the cross terms u ≠ u′ unless u ≡ u′ mod 3^{w−1}. This is the frozen-spectrum average VF̄ of §7.8e/f. The favourable arrangement is therefore this slice structure, which a random null destroys. It is not new mechanism, but it quantifies how much LE₂-H gains from it: the half-window max 0.38 against 0.47 for the same residues arranged at random.
+
+### 7.8o Regrowth law of sibling lineages (e345; K = 14, θ = ½; roots E1, D2, R1b; 2026-12-22)
+- **Definitions.** Cohort energy in branch units: E_a(k) = Σ_{age a} Φ_{k−1}(r)² / Φ_{k−1}(branch)². Growth over one level: G_a(k) = E_{a+1}(k+1)/E_a(k). Age is as in e337.
+- **Siblings (VERIFIED).** E_1 = 0.5000 at all three roots for k ≥ 9 (E1), k ≥ 10 (R1b), and 0.5017 at k = 14 (D2, still converging). This is the (2a, −a, −a) triple: 2(⅛)²/(¼)² = ½.
+  - The siblings die more and more completely: G_1 = 0.020, 0.003, 0.001, 0.000 (E1, k = 7…10) and 0.030 at k = 13 (D2).
+- **Old cohorts (VERIFIED).** G_a ≈ 1.10 ± 0.1 for a ≥ 5 at every root. That is 3γ with γ = Σy/Σz ≈ 0.367: an old lineage behaves like bulk, and its share grows against the constant branch.
+- **Young cohorts are depleting: the regrowth is pushed outward (VERIFIED; it is not stationary).**
+  - E1: E_2 = 0.0101 → 0.0000 and E_3 = 0.085 → 0.012 for k = 8…14 (≈ ×0.75 per level); E_4 = 0.27 → 0.08.
+  - R1b: E_2, E_3 → 0 similarly; E_4 ≈ 0.18 (flat).
+  - D2 (Φ_b² still falling, 0.058 → 0.039): every fixed a ≥ 2 decays ≈ ×0.65 per level.
+  - So the 3-adic neighbourhood of radius 3^{−(k−1−a)} around a persistent branch becomes cleaner as k grows, for each fixed a. Correspondingly G_2, G_3 blow up (E1: 33 → 371; R1b: G_3 up to 52) because they regrow from ever smaller energies.
+- **Root-class formula (INFERENCE).** A half-window class around a root contains the branch (ρ = ½), the siblings (E_1 = ½, ρ ≈ 0) and cohorts a ≥ 2 of total energy S at lineage ratio ≈ γ. Its ratio is therefore ≈ (½ + γS + excess of young cohorts)/(3/2 + S).
+  - The branch-plus-siblings unit has ratio exactly ⅓, so as the young cohorts deplete the root class tends to ≤ max(⅓, γ) ≈ 0.367.
+  - Data at c = +2 (E1's class): 0.394 (k = 12), 0.382 (k = 13), falling. This is consistent with the 7.8h-review withdrawal of "class max → ½".
+  - The residual excess comes from the regrowing cohorts of ages 3–4 (lineage ratios 1.3–1.6, energy ≈ 0.1 in branch units).
+  - Prediction: the E1-class ratio at the half window keeps falling toward ≈ 0.37.
