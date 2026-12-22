@@ -3057,3 +3057,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - θ = 0.75: u = 4 linear (+0.0043 per level), u = 1, 2, 5, −1/2 slower, u = 7 flat. θ = 0.9: u = 2, 4 at +2e−5 per level.
   - Control: small integer g upstairs are not bad (depth 12).
   - VERIFIED. INFERENCE: Pole_θ false at 0.6 (stronger pole along u = 4); per-direction critical θ_c(u), the fiber analogue of θ_c(ρ). It puts no g ≠ −1 into B.
+- 2026-12-22, **fresh-agent check of e371/e372 (rational directions): CONFIRMED.** Its own recursion matches brute force exactly.
+  - C1 (s-independence) reproduced to 6 digits; C2 values reproduced to all digits; letter cut at 60 instead of 30 changes R_8(4) by 2e−6, so truncation is not the cause.
+  - C3 full scan mod 3^7 reproduced. Caveat: the 9th–12th directions (725, 1462, 733, 1454) are near-copies of ±4 (they agree mod 3^6), not new directions.
+  - Its warning: at j ≤ 8 divergence is only INFERENCE, and increment ratios climb at every θ, so θ = 0.6 vs 0.75 is partly a slower transient. e373 (j ≤ 40) settles θ = 0.6 for u = 4 (sustained ×1.045 per level). θ ≥ 0.72 stays undecided (slow regime).
