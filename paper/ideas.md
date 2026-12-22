@@ -376,6 +376,7 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - f_{s+j}(−1 + 3^s u) ≈ c_s·Φ_{j, s mod 2}(u), with c_s decreasing (×0.85–0.88 per shell, θ-independent). The blow-up measure ν has 3-adic Kaufman energy finite iff θ > ½ (growth ratio → A₂).
 - Programme: CONJ M (monotonicity in s) + finitely many certified base shells ⇒ Lemma D′ at θ. M is a property of the renormalized object, uniform in s; the base case is a computation.
 - Status: data VERIFIED (s ≤ 7, j ≤ 4, three θ near ½); the reduction is INFERENCE; M is CONJ. Kill test: a shell where f_{s+2+j}(u) > f_{s+j}(u) for some u at larger s.
+- **CORRECTION (2026-12-22, later):** mostly a restatement of bet2prime_outline §5b (2026-12-20: shell law with D_s = φ_{s+1}, renewal, θ_c = 0.50024). "CONJ M" clashes with e236's CONJ M; renamed CONJ Ms. Since φ_r eventually grows on (½, θ_c), Ms is expected to fail there (INFERENCE). The "Kaufman energy finite iff θ > ½" threshold is just the diagonal rate A₂ (e363). e365: no violation to s = 13 in the window j ≤ s, but the per-shell ratio creeps 0.85 → 0.93, tracking φ.
 
 ## I39 (2026-12-22). Collision jets at −1: Newton polygons of the collision functions (paper/half_ae_lq.md §6–7)
 - Every collision function D_{w,w'} reduces mod 3 to h^{a₁}(1 − h^Δ); lens roots come only from the (1+h) factor (Δ even). Every bad lens is a 3-adic deformation of the barrier −1.
