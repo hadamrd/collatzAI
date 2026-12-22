@@ -357,3 +357,9 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - Next: an exact joint-L² recursion, and a literature check on rational-base (3/2) numeration and p-adic Rauzy fractals.
 - **Update (2026-12-21, review):** the singularity half is folklore and holds for all letter laws except 2^{−a}. Sharpened CONJ: μ_{1/2} is the stationary law of the Collatz branches {y/2, (3y+1)/2} on ℝ × Q₃, and its a.c. would force a self-affine tile K = K/2 ⊔ (3K+1)/2 (adelic.md §4).
 - **I-CE** (2026-12-21): class averaging over the top digits of g = adding the derivative coordinate ζ (from Z = −g∂Y/∂g) to the discrete-log law; turns class-wise L⁴ statements (P) into single-g 2-D energy statements (l2_geometry §7.8e, Lemma CE, e330).
+
+## I36 (2026-12-22). Coarse Theorem A_r: a polynomial charge, Lean-able (bet2prime_Ar_lean_plan.md; e349, e350)
+- Charge a pair of r-blocks when Y_w(h₀) ≡ Y_w′(h₀) mod 3^r **and** Y′_w(h₀) ≡ Y′_w′(h₀) mod 3^{r−1} (formal derivative, h = g⁻¹). This is coarser than the paper's log-coordinate charge by one power of 3.
+- All three cases are then polynomial congruences (`BetArPoly`, LEAN).
+- f′_r ≥ f_r costs about one level. At θ = 0.502, depth 4, the cosets g ≡ 5 mod 9 close (f′ = 0.00294 < 1 − A₂ = 0.00533).
+- Target: the first Lean result below θ* = 0.503973, on a third of the minus half. Not a route to Lemma D′ for all r.

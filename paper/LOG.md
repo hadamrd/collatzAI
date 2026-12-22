@@ -2943,3 +2943,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Haar(NC_r) at 0.5002: 0.111, 0.034, 0.011 for r = 7, 8, 9. Open cosets sit in shells s ≥ 4 (or s ≥ 3); closing depth ≈ s + C(θ), with C growing about one level per halving of θ − ½ (INFERENCE).
   - VERIFIED. This is numerical support for Lemma D′, not a proof; no new idea. Details: bet2prime_outline §5b.
   - Next: a closed form or bound for f_r on shell s at depth r > s + C. Lemma D′ needs it uniform in r, and the −1-coset pair chain (e235) is the template.
+- 2026-12-22, **coarse Theorem A_r started (I36).**
+  - e349: a polynomial charge (Y mod 3^r, Y′ mod 3^{r−1}) is valid (f′ ≥ f on every coset; brute force = recursion to 4e−16) and costs about one level. At θ = 0.502, depth 4, the cosets g ≡ 5 mod 9 close: f′ = 0.00294 < 1 − A₂ = 0.00533. VERIFIED.
+  - e350: brute force on the three case claims, 0 failures; the wrong variants fail.
+  - **BetArPoly: LEAN** (R1: derivative congruence on a coset, ≤ 3^k roots, constancy). Replay PASSED; fresh agent HOLDS.
+  - Next: R2 (r-block Cauchy–Schwarz). Target: Lean boundedness on g ≡ 5 mod 9 at θ = 251/500, below θ*.

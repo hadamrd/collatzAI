@@ -305,3 +305,14 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Fresh agent: **HOLDS** (own numerics ≤ 3e−15, θ from 0 to 0.99). Wording nits fixed.
   - Scope: a formalization of a known paper identity. It says nothing new about Lemma D.
   - **Next lemma:** the layer form, Σ_{3∤k}|𝓕κ(k)|² = Q_n − Q_{n−1}, and λ_n as the W_θ-average over 3∤k (grep `BetLayer*` first).
+- 2026-12-22. **BetArPoly: LEAN** (coarse Theorem A_r, step R1; plan in `paper/bet2prime_Ar_lean_plan.md`).
+  - On a coset B = {h ≡ h₀ mod 3^c}, with Y′ = formal derivative (`Ydh`):
+    - `Uq_cast`: the difference quotient of D = Y_E − Y_F is ≡ Y′_E(h₀) − Y′_F(h₀) mod 3^c;
+    - `Ydh_trunc`: this depends only on the first c exponents;
+    - `coarse_card`: if v₃ of the derivative difference is k < c, there are ≤ 3^k roots mod 3^m in B;
+    - `coarse_const` and `coarse_no_collision`: if the derivatives agree mod 3^c, D is constant mod 3^{2c} on B, so there is no collision at levels ≥ c+1 when D(h₀) ≢ 0 mod 3^{c+1}.
+  - Polynomial only (no exp/log). It generalizes T1/T2 to any depth, with a coarser charge than the paper's A_r.
+  - Replay PASSED. Prior-art grep (EJ: derivative / difference quotient): none.
+  - Audit: e350 brute force (2500 pairs, 0 failures; the wrong variants 3^{k−1} and U mod 3^r fail); e349 (f′ ≥ f, recursion = brute force to 4e−16).
+  - Fresh agent: **HOLDS** (the bound is attained, wrong variants fail). One docstring overclaim fixed; the glue it named is logged as plan item R3′.
+  - **Next lemma:** R2, the r-block split and charged Cauchy–Schwarz (generalize `BetCS.col_T3_le`).
