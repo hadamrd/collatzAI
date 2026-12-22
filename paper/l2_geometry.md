@@ -1018,3 +1018,11 @@ Notation: X_k(g) = π_k(g)·|P_k|, with |P_k| = 2·3^{k−1}. A complex-Gaussian
   - (P), the participation contraction, contributes < 1 % of the class-to-class variation of the LE₂ ratio and sets none of its maxima. Proving (P) alone (orders 28 top priority) would leave LE₂-H open.
   - All of the open content is the phase-factor bound: **CONJ (PF):** sup over half-window classes of rC ≤ 3(1−ε). Observed ≤ 1.29, so the margin is large.
   - The global phase factor E Φ²/E π grows ≈ 1.07–1.12 per level (the e267 column E Φ₁²/E π: θ = 0.6 rises 0.43 → 0.73 over k = 6…11). This is the coherent (non-random-phase) part, consistent with the heavy residues of §7.8g/h.
+- **Review of 7.8m (fresh agent, 2026-12-22): SOUND-BUT-RESTATEMENT, no bug. CORRECTION:**
+  - r = rP·rC holds by definition (C := V/Π); the 4e−16 check tests nothing.
+  - rP equals the class mean of the pointwise ratio R_k to within 6e−4, so its spread is bounded by the trivially concentrated pointwise spread (7.8l review).
+  - A phase-shuffled null (keep π, permute Φ²/π across g at each level) reproduces the < 1 % rP variance share. So "rC carries all variance" is not a property of the data.
+  - The programmatic consequence is the **7.8e KILL bullet restated** at w = ⌈k/2⌉+2: "after factoring out (P), the needed bound is the class phase-factor bound … which is LE₂-W restated". (P) was never claimed to control the max.
+  - **CONJ PF is equivalent to LE₂-H given (P)**: a relabelling, not a reduction. The "consequence for the program" bullet above is WITHDRAWN as new; it stands only as a restatement of 7.8e.
+  - Kept: the per-θ numbers (VERIFIED). Side observation: the data's max rC (1.14–1.29 at half windows) is **below** the shuffled null's max (1.1–2.5, growing with k). This agrees with the 7.8g review: the within-class arrangement is favourable.
+  - Review script: experiments/review/e342_rev_shuffle.py.

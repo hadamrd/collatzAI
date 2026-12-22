@@ -2904,3 +2904,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The participation factor is uniform (max ≤ 0.346) and carries < 1 % of the class variance. The phase factor C = V/π̄ carries all of it, including every class max (half window rC ≤ 1.29; fixed w = 4 up to 6.2) and the bulk excess (median 1.07–1.12).
   - So (P) alone cannot give LE₂-H; the open part is the phase factor (CONJ PF).
   - VERIFIED; the program reading is INFERENCE, review pending.
+- 2026-12-22, **review of e342: CORRECTION.**
+  - The participation × phase split is definitional; a phase-shuffled null reproduces the variance share. The program reading is the 7.8e KILL restated, and CONJ PF ≡ LE₂-H given (P).
+  - Kept: the data max rC is below the shuffled-null max (favourable arrangement).
+  - Process note: grep §7.8e/f before framing a programme-level consequence.
