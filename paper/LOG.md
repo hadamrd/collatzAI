@@ -2948,3 +2948,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e350: brute force on the three case claims, 0 failures; the wrong variants fail.
   - **BetArPoly: LEAN** (R1: derivative congruence on a coset, ≤ 3^k roots, constancy). Replay PASSED; fresh agent HOLDS.
   - Next: R2 (r-block Cauchy–Schwarz). Target: Lean boundedness on g ≡ 5 mod 9 at θ = 251/500, below θ*.
+- 2026-12-22, **coarse Theorem A_r: LEAN** (`BetArBlock`, `BetArAvg.thmAr_finite`; finite letters, any depth, one coset).
+  - If 3ΣP² + 3^{c+1}w_ch < 1, the coset average of Q_m is bounded. Replay PASSED. Audit e351: 0 failures; the wrong variant is violated. Fresh agent: HOLDS.
+  - Remaining for the θ = 0.502 instance: the certificate (R6), K → ∞ (R5) and a.e. (R7).

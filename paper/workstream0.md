@@ -316,3 +316,26 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Audit: e350 brute force (2500 pairs, 0 failures; the wrong variants 3^{k−1} and U mod 3^r fail); e349 (f′ ≥ f, recursion = brute force to 4e−16).
   - Fresh agent: **HOLDS** (the bound is attained, wrong variants fail). One docstring overclaim fixed; the glue it named is logged as plan item R3′.
   - **Next lemma:** R2, the r-block split and charged Cauchy–Schwarz (generalize `BetCS.col_T3_le`).
+- 2026-12-22. **BetArBlock + BetArAvg: LEAN. Coarse Theorem A_r, finite averaged form** (plan R2–R4).
+  - **`thmAr_finite`**: c ≥ 1, h₀ ≡ 2 mod 3, letters < K with P ≥ 0, ΣP ≤ 1. If ρ = 3ΣP² + 3^{c+1}·w_ch < 1, the average of Q_m over the coset h ≡ h₀ mod 3^c is ≤ 3^{2c}/(1−ρ) for all m ≥ c.
+  - Chain:
+    - `Yh_full`, `Dh_full`: the block/tail split.
+    - `Bk_le`: pointwise r-block Cauchy–Schwarz.
+    - `XH_blocks`.
+    - `SB_fibre`: coset fibres.
+    - `SB_col_nonch`: non-charged pairs have ≤ 3^c colliding residues (BetArPoly).
+    - `SB_Bk_ch`.
+    - `SBQ_rec`: S_{c+t+1} ≤ 9ΣP²S_{c+t} + 3^{c+t+1}(w_ch 3^{c+1}S_t/3^t + 3^c).
+    - `lag_bounded`.
+  - Replay PASSED (both modules).
+  - Audit e351:
+    - SBQ_rec holds exactly in 24 cases; the wrong variant without the constant is violated 14/24;
+    - 3^{c+1}·w_ch (Lean definition) = e349 f′ to 4e−16;
+    - the conclusion holds on an instance.
+  - Fresh agent: **HOLDS**.
+    - SB covers 3^{m−c} residues; w_ch depends only on h₀ mod 3^c;
+    - coarse charge ⊇ paper charge (3000 pairs);
+    - at θ = 0.502, c = 3 the Lean definitions give 81·w_ch = 0.002938 on g₀ ∈ {5, 14, 23}, so ρ = 0.99761;
+    - at θ = ½ the averages grow, so the hypothesis does real work.
+  - Scope: finite letters, one coset, finite averaged form. R5 (K → ∞), R6 (the Lean certificate ρ < 1 at θ = 251/500) and R7 (a.e.) remain.
+  - **Next:** R6. Kernel-feasibility test of a table-checked certificate (`decide +kernel`) is under way.

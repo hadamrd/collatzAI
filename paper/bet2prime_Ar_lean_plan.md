@@ -20,10 +20,10 @@ mod 3^{r−1}, in h = g⁻¹ coordinates. Every step is then a polynomial congru
 | # | content | status |
 |---|---|---|
 | R1 | `BetArPoly`: on B = {h ≡ h₀ mod 3^c}, U ≡ Y′_E(h₀) − Y′_F(h₀) mod 3^c; case (i) ≤ 3^k roots; cases (ii)/(iii) D constant mod 3^{2c} | **LEAN** 2026-12-22 |
-| R2 | r-block split Y_{wτ} = Y_w + 3^r h^{S(w)} Y_τ, and the charged Cauchy–Schwarz 3^m⟨ν_w, ν_{w′}⟩ ≤ 3^r Q_{m−r}(h) pointwise (generalize `BetCS.col_T3_le` from 2-blocks) | next |
-| R3 | coset average: E_B Q_m ≤ A₂·E_B Q_{m−1} + f′_r(B)·E_B Q_{m−r} + c_B (`QH_succ`, `QH_mod`, coset fibre sums like `SH_fibre`, R1, R2) | |
+| R2 | r-block split Y_{wτ} = Y_w + 3^r h^{S(w)} Y_τ, and the charged Cauchy–Schwarz 3^m⟨ν_w, ν_{w′}⟩ ≤ 3^r Q_{m−r}(h) pointwise (generalize `BetCS.col_T3_le` from 2-blocks) | **LEAN** 2026-12-22 (`BetArBlock`) |
+| R3 | coset average: E_B Q_m ≤ A₂·E_B Q_{m−1} + f′_r(B)·E_B Q_{m−r} + c_B (`QH_succ`, `QH_mod`, coset fibre sums like `SH_fibre`, R1, R2) | **LEAN** 2026-12-22 (`BetArAvg.SBQ_rec`) |
 | R3′ | glue named by the R1 review: coset size (3^{m−c} residues below 3^m); Dh mod 3^m depends on the first m terms and on h mod 3^m (check BetAvg2 `col_mod`); k depends only on h₀ mod 3^c and the first c letters (`Ydh_trunc` + a mod lemma); the summability of Σ P(E)P(F)·3^k | |
-| R4 | lag-r recursion: A₂ + f′ < 1 ⇒ bounded (generalize `rec_bounded`) | |
+| R4 | lag-r recursion: A₂ + f′ < 1 ⇒ bounded (generalize `rec_bounded`) | **LEAN** 2026-12-22 (`BetArAvg.lag_bounded`, **`thmAr_finite`**) |
 | R5 | K → ∞ for the coset average (BetKinf pattern) | |
 | R6 | certificate: f′₄(B) ≤ F < 1 − A₂ at θ = 251/500 for g₀ = 5, 14, 23 mod 27; folded letters mod 54, exact class weights | hardest computationally; use the margin for a cruder bound |
 | R7 | finite a.e. form on the coset (`BetAE.ae_finite` pattern) | |
