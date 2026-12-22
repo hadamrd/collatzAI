@@ -145,3 +145,32 @@ how thick). Averaged over lenses it is sharp at the barrier: pairs with equal pa
 distinct first letters and 3 ∤ Δ (Δ = a₁ − a₁', even) have m ≤ 1, N ≤ 1: they contribute O(1) to the averaged Q_n
 (Theorem A's case (i)). The danger is concentrated in pairs with long common parity prefix or 3 | Δ, i.e. the
 charged pairs. It does not by itself prove Lemma D or CONJ C½.
+
+## 8. Where the ⅓ comes from: the charge is a twisted joint correlation (2026-12-22, e371)
+
+Notation of e349: an r-block word has the joint state Z = (Y mod 3^r, Y' mod 3^{r−1}), with Y' the formal
+h-derivative, Y_{xw} = h^x A, Y'_{xw} = x h^{x−1} A + 3h^x Y'_w, A = 1 + 3Y_w. A pair with distinct first letters
+(a, b) is charged when Z_{aw} = Z_{bw'}.
+
+1. **Mod-6 rule (PROVED paper, r ≥ 2; VERIFIED).** Charged ⇒ a ≡ b mod 6.
+   - Mod 3 the value condition reads h^a ≡ h^b, so Δ = a − b is even.
+   - Then the derivative condition mod 3 reads Δ·h^{a−1} ≡ 0, so 3 | Δ.
+   - e371 check: θ = ½, all shell-1 cosets, r = 2..6. The part of f'_r from Δ ≢ 0 mod 6 is ≤ 8e−16, i.e. zero.
+2. **Factorization (PROVED paper).** For 6 | Δ the charge condition is equivalent to Z_{w'} = Φ_{a,b}(Z_w) for the r−1 tails.
+   - Φ(Y, Y') = (T_Δ(Y), h^Δ Y' + (Δ/3) h^{Δ−1}(1 + 3Y)) is a bijection of the level-(r−1) joint state space.
+   - Hence f'_r = 3^r Σ_{a≠b, 6|Δ} P_a P_b C_{r−1}(Φ_{a,b}), with C(Φ) = Σ_z ν(z) ν(Φz) the twisted correlation of the joint
+     law ν of (Y, Y').
+3. **The ⅓, explained.** The joint state space has 3^{2r−3} points.
+   - If the twisted correlations were "uniform", C ≈ 3^{−(2r−3)}, then f'_r ≈ 27 W₆ 3^{−r}, with W₆ = Σ_{a≠b, 6|Δ} P_aP_b = 0.01058 at θ = ½.
+   - The ratio R_r = f'_r / (27 W₆ 3^{−r}) over shell-1 cosets (VERIFIED):
+     - mean 1.67, 1.59, 1.22, 1.28, 1.22 (r = 2..6);
+     - median 0.97, 0.92 (r = 5, 6);
+     - max 1.67, 1.59, 1.64, 3.23, 3.66.
+   - So the per-level ×⅓ is the ratio of pair weight to joint state count. CONJ C½ ⟺ the normalized twisted joint correlations R grow
+     slower than 3^r, uniformly over the cosets used.
+4. **What is provable now, and why it is not enough.**
+   - Cauchy–Schwarz gives C(Φ) ≤ ‖ν‖². The same mod-6 rule gives ‖ν_m‖² ≤ (ΣP² + W₆)‖ν_{m−1}‖², hence f'_r ≤ 3W₆(1 + 3W₆)^{r−1}: bounded, with no decay.
+   - The joint law is far from uniform: its entropy is ≤ log 4 per letter, against log 9 of state growth, so ‖ν_m‖² ≥ 3^{−m} ≫ 3^{−(2m−1)}.
+   - The decay must come from the twist moving mass off itself. That is a 2D (jet) analogue of the 1D twisted correlations C_n(c) behind the Poisson
+     identity (BetTwist, BetPlancherel, BetPoisson in Lean).
+   - Next: derive a jet Poisson identity, writing C(Φ) through the Fourier transform of ν, and look for the cancellation there.

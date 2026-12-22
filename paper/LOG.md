@@ -3025,3 +3025,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - In the blow-up window j ≤ s, every s → s+2 ratio, for all u, is < 1 (0.66–0.84). The 17 "violations" are all j = 4, s = 2 → 4, outside the window (j > s). VERIFIED to s = 13.
   - The u-mean per-shell ratio at j = 2 creeps steadily: 0.846, 0.863, 0.867, 0.871, 0.881, 0.887, 0.894, 0.906, 0.910, 0.923, 0.930 (s = 2..12). f_{s+2}/φ_{s+1} drifts up slowly as well (0.45 → 0.54, s = 2..8). This matches the growth of φ's ratio toward 1 in §5b. Data consistent with the CORRECTION above; no violation yet at these depths.
   - Next: the θ = 0.501 full-closure run (e348, depth 9).
+- 2026-12-22, **The ⅓ decay of the charge at θ = ½: mechanism found, not proved** (half_ae_lq.md §8, e371).
+  - Charged pairs need a ≡ b mod 6 (PROVED paper; VERIFIED: the rest is ≤ 8e−16).
+  - The charge factorizes as 3^r Σ_{6|Δ} P_aP_b·C(Φ_ab), where C is a twisted correlation of the joint (value, derivative) law (PROVED paper).
+  - The ⅓ is pair weight over joint state count: f'_r ≈ 27 W₆ R_r 3^{−r} with R ≈ 1.2 on average and max ≤ 3.7 (r ≤ 6, VERIFIED).
+  - CONJ C½ ⟺ R grows slower than 3^r. Cauchy–Schwarz gives only boundedness (no decay).
+  - Next: a jet (2D) Poisson identity for C(Φ).
