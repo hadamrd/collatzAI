@@ -344,3 +344,7 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Structure: the general theorem `thmAr_finite` (proved) reduces boundedness to ρ = 3ΣP² + 81·w_ch < 1. `w_ch` is bounded by a finite integer sum (`wch_geo_trunc` tail, `Pgeo_le_Qw` rounding up, `wch_eq`, `nat_trunc`), and the kernel checks that sum (`nat_total` from K1–K3, then K4).
   - Lessons: `decide +kernel` memory grows within a declaration (a 2.25M-step check went over 14 GB), so split into chunks. Keep the slow kernel file free of Mathlib and put the assembly in a separate module (11 min per rebuild otherwise). `lean_replay.sh` now accepts "does not depend on any axioms".
   - Replay PASSED for all four modules. Audit e353. Fresh agent: HOLDS.
+- 2026-12-22. **BetJet: LEAN** (collision jets at −1, parity law; half_ae_lq.md §7 claim 1, equal-length/finite-level/integer-h scope).
+  - `Dh_sub_Dh_neg_one`, `parity_val_exact` (v₃(D(−1)) = J), `parity_law_neg_one`, `parity_law_shell` (3^s ∣ h+1, N ≤ min(n,s): 3^N ∣ D(h) ⟺ first N partial-sum parities agree).
+  - Replay PASSED. Audit e359. Fresh agent: HOLDS. Prior-art grep: none (El Jaouhari: multiplier 2 hard-coded; Pratiher: g = 2).
+  - **Next:** claim 2, the shell valuation law (v₃(D(h)) ≥ min_k v₃(T_k) + ks, with equality when the minimum is unique) for polynomials.
