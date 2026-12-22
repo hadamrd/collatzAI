@@ -3112,3 +3112,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - (b) ε_k/(1−A₂) at g = 2 is the same to 3–4 digits at θ = 0.505, 0.502, 0.5005, 0.5001: −0.0319, −0.0237, −0.0185, −0.0138, −0.0105, −0.0079 (k = 10..15). E1 (+0.30) and D2 (+0.20) are θ-independent too. So the deviation is a first-order derivative in θ and does not blow up relative to 1 − A₂. Its sign at 2 helps. VERIFIED (K = 16). Open: that it tends to 0 in k (trend only).
   - Target restated: (T) sup_m R_m(2, θ) < ∞ for θ ≥ ½ (the upper half of Pratiher Conj 5.7 at θ = ½). Since Q_m = Σ_j A₂^{m−j}R_j, (T) at a fixed θ > ½ gives Q_∞(2, θ) ≤ sup R/(1 − A₂).
   - Lean certificate shape (sketch, INFERENCE): at a fixed θ > ½ (e.g. 251/500, below θ\*), a finite truncation of the relation states at g = 2 (ψ = αx + β mod 3^J, plus a lumped near-identity class), a rational weight vector h with T h ≤ h + c on the truncation, letter tail as in `wch_geo_trunc`, kernel-checked as in BetArCertK, plus a general lemma "sub-invariant h ⇒ R_m ≤ C". Known obstruction (lq_3adic item 46): near-identity successors of far states mimic the diagonal (rate A₂), so h must treat them by comparison with the diagonal. The naive profile was falsified there. That design problem is the next unit, not a computation.
+- 2026-12-22, **OpenAI's December manuscripts / arithmetic tensor geometry: read and assessed (paper/openai_atg_review.md).**
+  - Sparse clone of openai/math @ 25d68c07 (787 preprints) into sources/openai_math (git-ignored, nothing built or run).
+  - Three fresh-agent reads of the LaTeX: ATG core, ERH, and two self-similar-measure preprints.
+  - Findings (INFERENCE; the claims themselves are SOURCED, unrefereed):
+    - ATG's load-bearing step is a ≈3000-line induction resting on OpenAI's own November tensor-spectrum preprint, not in Lean.
+    - The ERH paper is a Stepanov–Bombieri scheme with tensor functionals that exist only by compactness.
+    - The Lean sources are absent from the checkout, so axioms cannot be audited here.
+  - Transfer to Lemma D: none. ATG's divisibility sits on tensor values rather than our index map, gives lower (wrong-direction) L² bounds, and has no parameter averaging. The self-similar preprints have no a.e.-parameter or exceptional-set control. No preprint mentions Collatz/Syracuse/3-adic measures.
+  - Prior-art grep: none applicable.
