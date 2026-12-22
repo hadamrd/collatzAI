@@ -609,3 +609,17 @@ Greedy persistent-lift continuation from k = 12 to 16 follows each root exactly:
 - These are consistent with the earlier "true θ_c(D2) ≈ 0.53–0.54" (§1).
 - **The ordering differs from the certificates.** §1b notes that "at L = 7 R1b certifies above D2", but numerically D2 (0.542) > R1b (0.532). So F_L certificate rankings are not reliable guides to the true θ_c ordering (INFERENCE). As with E1 (certified sequence saturating near 0.546 against a true ≈ 0.564), the certificates seem to stop short.
 - Φ along the roots at k = 16, θ = ½: E1 0.2504, D2 0.1914, R1b 0.1588; ρ ≈ 0.50 for all three.
+- **Weaker roots (e336 with all 16 digits forced to the root, m from the discrete log of −g mod 3^17; the E1/D2/R1b values reproduce the greedy finals).** λ₁₆ at the root (λ_k is stable to ±0.0003 for k = 12…16 in every case):
+
+  | root (certified θ_c^(4) from the table above) | θ = 0.50 | 0.505 | 0.51 | 0.52 | numerical θ_c |
+  |---|---|---|---|---|---|
+  | shell-2 root 1009181960 (0.50656) | 1.0729 | 1.0605 | 1.0481 | 1.0234 | ≈ 0.530 |
+  | L5 911060057 (θ_c^(7) ≥ 0.50805) | 1.0546 | 1.0415 | 1.0284 | 1.0024 | ≈ 0.521 |
+  | D4 243646589 (0.50506) | 1.0335 | 1.0219 | 1.0104 | 0.9880 | ≈ 0.515 |
+  | R5 112142561 (0.50451) | 1.0279 | 1.0157 | 1.0037 | 0.9799 | ≈ 0.512 |
+
+  - Φ at the root (k = 16, θ = ½) is 0.146, 0.109, 0.066, 0.056 respectively.
+- **Census of numerical θ_c (INFERENCE, depth 16):** E1 0.564 > D2 0.542 > R1b 0.532 > shell-2 root 0.530 > L5 0.521 > D4 0.515 > R5 0.512.
+  - Every root is supercritical somewhat above its certified θ_c, by 0.008–0.03.
+  - Larger Φ at the root means a larger θ_c, roughly monotone (E1 0.250 → 0.564; R5 0.056 → 0.512).
+  - Consistent with §183's late log λ at 0.51: D4 +0.008 against our log 1.0104 = +0.010; R5 +0.003 against +0.0037.
