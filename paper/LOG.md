@@ -2888,3 +2888,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Audit e339: 0 failures; wrong variants fail; Lean rejects a wrong certificate. Fresh agent: HOLDS.
   - The method's limit is 0.512; D2 gains almost nothing (limit 0.503).
   - Infrastructure: `run_capped.sh --nodata` for Lean, since RLIMIT_DATA broke Lean thread creation.
+- 2026-12-22, **e340 (participation excess; §7.8l).**
+  - The non-Gaussian excess E π|P| − 2 = 0.07 is bulk: the median is 2.060 and the top 1 % carries 3 %. It is not on the root balls.
+  - The per-g ratio π_k/π_{k−1} concentrates at ⅓: sd 0.042 → 0.0013 over k = 5…14 (≈ 0.68 per level); the same at θ = 0.6.
+  - The max decays slowly (0.39 → 0.35).
+  - VERIFIED; pointwise (P) is CONJ. Review pending.

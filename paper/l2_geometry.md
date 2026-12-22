@@ -948,3 +948,26 @@ Reading (INFERENCE):
   - The same structure appears at all three: LE β ≈ 0.58–0.60, (P) → ⅓, LE₂-H c = +2 max ≤ 0.43, one dominant ρ = ½ residue, and a bimodal ρ law.
   - The bulk excess over the rotation null is 1.07 at θ = 0.5 and 0.51 and 1.12 at θ = 0.6.
   - Only θ = 0.6 shows a narrow-window (w = 4) maximum outside the null range.
+
+### 7.8l Where the participation excess lives; pointwise (P) (e340, K = 14, θ = ½; θ = 0.6 at K = 12; 2026-12-22)
+Notation: X_k(g) = π_k(g)·|P_k|, with |P_k| = 2·3^{k−1}. A complex-Gaussian spectrum with the u ↔ −u pairing gives E X → 2; the data give E X₁₄ = 2.070.
+- **(a) The excess is bulk, not tail (VERIFIED).**
+  - At k = 14: median 2.060, mean 2.070, q99 2.188, max 2.579.
+  - The top 1 % of g carries 3.3 % of (mean − 2), and the top 0.1 % carries 0.5 %.
+  - X is inherited: corr(X_k, X_{k−1}) rises 0.80 → 0.98 for k = 10…14.
+- **(b) The overlap roots do not carry it (VERIFIED).**
+  - Excising the 7 root balls m ≡ root mod 3^d (d = 2…13) leaves mean X within 0.003 of the full mean, the same as 7 random balls.
+  - The root balls themselves have X rising with d: 2.07 at d = 4, 2.15 at d = 8, 2.21 at d = 13. They are heavy but of negligible mass.
+  - The top 0.1 % of X shares 4.2 digits on average with the nearest root (random g: 2.3), and 21 % of it shares ≥ 6 digits (random 1.3 %).
+- **(c) Pointwise (P): the per-g ratio R_k = π_k/π_{k−1} concentrates at ⅓ (VERIFIED, new).**
+  - sd(R_k) = 0.0416, 0.0262, 0.0193, 0.0128, 0.0090, 0.0058, 0.0043, 0.0027, 0.0019, 0.0013 for k = 5…14. That is ≈ 0.68 per level; independent Gaussian averaging over |P_k| frequencies would give 3^{−1/2} = 0.577.
+  - The median is 0.3349 at k = 14; the 0.1 %/99.9 % quantiles are 0.3297 / 0.3396.
+  - θ = 0.6, K = 12: sd 0.0024 at k = 12, median 0.3345 (the same).
+- **(d) The max of R_k decays slowly and is mostly not at the roots.**
+  - max R_k for k = 8…14: 0.3906, 0.3723, 0.3662, 0.3589, 0.3524, 0.3511, 0.3515.
+  - The excess over ⅓ falls 0.057 → 0.017 and flattens. Argmaxes share only 3–4 digits with a root for k ≤ 13. At k = 14 the argmax is in E1's ball (10 digits); with it excised the max is 0.3505.
+  - **CONJ (pointwise P):** sup_g R_k(g) ≤ ⅓(1 + ε_k) with ε_k → 0 off the persistent branches. The data cannot distinguish ε_k → 0 from a floor ≈ 0.05.
+- **Reading (INFERENCE).**
+  - (P) is not an average-only phenomenon. At almost every single g the participation contracts by ⅓ per level, with fluctuations ≈ 0.68^k.
+  - The class-averaged (P) of §7.8e is therefore implied by the pointwise law plus a tail bound. A proof could target the per-g recursion of π_k directly.
+  - Fresh-agent review pending.
