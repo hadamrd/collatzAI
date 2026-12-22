@@ -282,3 +282,15 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
     - Content is modest: reindexing plus textbook Plancherel. The `twist < 3^n` conjunct is redundant.
     - The weight is symmetric in k, so a sign-flip variant would pass; the shifted-phase variant is the meaningful one.
   - **Next lemma:** existence of ι. 4 generates the units ≡ 1 mod 3 in (ℤ/3^{n+1})^× (order 3^n, LTE), giving the discrete-log bijection with ι∘T_c = ι + c·log₄g². Then the Lean Fourier form of the finite-letter Poisson identity.
+- 2026-12-22. **BetDlog: LEAN.**
+  - `order_four`: ord(4 mod 3^{n+1}) = 3^n, via `four_pow_three_pow`: 4^{3^m} = 1 + 3^{m+1}u with u ≡ 1 mod 3.
+  - `exists_dlog` / `dl` / `iota`: the discrete log y ↦ log₄(1+3y) ∈ ZMod 3^n. It is injective on [0, 3^n) (`iota_inj`) and onto (`iota_surj`); the proof counts the images of j ↦ 4^j and t ↦ 1+3t.
+  - `twist_spec`, `exists_iota`: ι(T_c y) = ι(y) + c·log₄g² for g ≡ 2 mod 3.
+  - **`C_plancherel_dlog`: the per-lag Plancherel for C_n(c), unconditional.** The conclusion includes the twist clause, which pins s = log₄g²; review fix, since without it s was pinned only up to sign.
+  - Replay PASSED.
+  - Prior-art grep: found EJ `orderOf_two_ternary` (ord 2 = 2·3^q mod 3^{q+1}), which implies `order_four`; our proof is independent, with no import. The discrete-log bijection, the twist conjugation and the Plancherel step are not in EJ.
+  - Audit:
+    - e346: ord 4 = 3^n for n ≤ 11 (exact); the wrong variant (10 = 1 + 9, order 3^{n−1}) fails;
+    - e344: the hypotheses hold for the real discrete log.
+  - Fresh agent: **HOLDS**. κ is pinned (ι is concrete and onto); s is forced by the twist clause (c = 1, y = 0); conventions match; n = 0 is trivial. g % 3 = 2 is stronger than needed (3 ∤ g suffices).
+  - **Next lemma:** assemble the Lean Fourier form of the finite-letter Poisson identity: `Q_twist_expansion` + `C_plancherel_dlog` gives Q_{n+1} = 3^{n+1}N⁻¹Σ_{a,b}[a≡b(2)]P_aP_b Σ_k|𝓕κ(k)|²e(k·lag·s/N). Then the geometric-letter limit (BetKinf pattern), which gives W_θ.

@@ -2929,3 +2929,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Bourgain–Chang (CRAS 2004) needs a bounded exponent and large primes; our 3^n is the excluded fixed-p case (the subrings 3^jℤ are the obstruction).
   - Orponen–de Saxcé–Shmerkin (2309.03068) is real-line multiplicative-convolution Fourier decay, with no p-adic analogue.
   - SOURCED negative: no off-the-shelf bound for the L⁴ factor at modulus 3^n.
+- 2026-12-22, **BetDlog: LEAN.**
+  - ord(4 mod 3^{n+1}) = 3^n, plus the discrete-log bijection ι(y) = log₄(1+3y) with ι∘T_c = ι + c·log₄g².
+  - `C_plancherel_dlog` gives the per-lag Plancherel step of the Poisson identity unconditionally.
+  - Replay PASSED. Audits e346, e344. Fresh agent: HOLDS (s pinned after a review fix).
+  - Prior art: EJ's ord 2 = 2·3^q implies our order lemma.

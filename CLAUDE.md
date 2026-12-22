@@ -87,7 +87,7 @@ Full text in `paper/QUEUE.md`, "Standard of truth".
 | `paper/bet2prime_note_draft.md` | fallback paper-note draft (internal; not to be circulated without OK) |
 | `paper/l2_geometry.md` | **current frontier**: Poisson identity, layer product law, LE conjecture, cascade picture |
 | `paper/handoff_compute_box.md` | machine sizing for a future compute box |
-| `experiments/eNNN_*.py` | numbered experiments (latest ≈ e345); each docstring states claim, check and usage |
+| `experiments/eNNN_*.py` | numbered experiments (latest ≈ e346); each docstring states claim, check and usage |
 | `experiments/run_capped.sh` | capped runner on the Linux box (mandatory); `run_capped.ps1` on the old PC |
 | `experiments/lean/` | Lake project `CollatzLean` (Mathlib pinned by git rev in `lakefile.toml`; toolchain `leanprover/lean4:v4.35.0`) |
 | `experiments/lean_replay.sh` (`.ps1` on the old PC) | standard-of-truth replay: compile → axioms → sorry scan → leanchecker |
@@ -146,8 +146,8 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
   - Regrowth (§7.8o + review): mostly a restatement of 7.8h. The root-class prediction is withdrawn (stable root-ball excess; E1's class 0.38–0.39). The k = 13 LE₂-H max is a generic class, not E1's.
   - Numerical θ_c(E1) ≈ 0.564; certified ≥ 0.534; Lean ≤ 0.511 (`BetOverlapFam`; the family method's limit is 0.512).
 - **Lean.**
-  - Done 2026-12-22: `BetOverlapFam` and `BetPlancherel` (the per-lag Plancherel, conditional on a discrete-log bijection ι).
-  - **Next lemma:** existence of ι: 4 has order 3^n mod 3^{n+1} (Mathlib LTE `padicValNat.pow_sub_pow`), giving the discrete-log bijection with ι∘T_c = ι + c·log₄g². Then the Lean Fourier form of the finite-letter Poisson identity.
+  - Done 2026-12-22: `BetOverlapFam`, `BetPlancherel` and `BetDlog`. With `C_plancherel_dlog`, the per-lag Plancherel step is unconditional.
+  - **Next lemma:** assemble the Fourier form of the finite-letter Poisson identity (`Q_twist_expansion` + `C_plancherel_dlog`), then the geometric-letter limit giving W_θ.
   - Lean builds need `run_capped.sh --mem=0 --nodata --rss=16`.
 - **Before framing a programme-level consequence, grep §7.8e/f/h.** Three 2026-12-22 readings were restatements or overreach (7.8l, 7.8m, 7.8o).
 - Z-track (Collatz zeta, collatz_zeta.md): Z1 PROVED (paper), Z2 edge ≈ 0, Z3 parked.
