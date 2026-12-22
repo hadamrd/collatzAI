@@ -467,6 +467,7 @@ Reading:
 
 - The empirical rate is ≈ max(λ(θ), ρ₀), with λ from the renewal below.
 - At θ = 0.501, φ₉ = 0.002606 < 1 − A₂ = 0.002665, so **the −1 coset closes at depth 9**. Depth 7 is certified-fail, as found before.
+- **2026-12-22 (e348 at θ = 0.501, depth 9): the whole minus half closes.** It is partitioned into 27 certified-closing cosets (depths 4–9; min margin 5.4e−5; independent recomputations agree to ≤ 3e−14). So at θ = 0.501, given Theorem A_r, a.e. g ≡ 2 mod 3 has an L² density: PROVED (paper), computer-assisted (float64), single θ, not LEAN. This replaces CONJ M at depth 9 by computation (LOG 2026-12-22).
 
 *Exact first-order overlaps at −1 (PROVED, by direct check), and the renewal.*
 - Example: u = (1, 10, x, w), v = (7, 2, x+2, w). The parities agree, D = (6, −2, 0, 0, …), Σ3^iε_iD_i = −6 + 6 = 0, and T(1) ≡ T(7) (mod 3). So the pair is charged on B_r(−1) for **every** r, and its identical tails contribute 3^r(Σp²)^{r−3} ∝ A₂^r.
@@ -628,7 +629,7 @@ The unlocalized averages grow, as L3 says they must.
 | Z | minus-half non-colliding types | PROVED; VERIFIED |
 | CS | R^{T3} ≤ 9w₃Q_{m−2} | PROVED; VERIFIED |
 | **Thm A** | ρ₋(θ) < 1 (θ > 0.50397) ⇒ a.e. g ≡ 2 (3) has an L² density, E‖f_g‖² ≤ B(θ) | **PROVED (paper)**; fresh adversarial audit 2026-12-19 found no error (independent script, T1/T2/Z brute force at m = 6, recursion checked m = 2..6). The threshold is a numerical root; monotonicity of ρ₋ only on a grid |
-| DQ_r | depth-r classification on cosets mod 3^{r−1} (similarity / never / charged) | DRAFT sketch; VERIFIED (e223: r = 3, 4; 0 BAD; wrong variant fails 426×) |
+| DQ_r | depth-r classification on cosets mod 3^{r−1} (similarity / never / charged) | PROVED (paper, 2026-12-20, see the status update after the proof; this row said "DRAFT sketch" until 2026-12-22); VERIFIED (e223: r = 3, 4; 0 BAD; wrong variant fails 426×; 2026-12-22 audit extension r = 5: 0 BAD of 6384 pairs, r = 6: 0 BAD of 2357, case (iii) untested at r ≥ 6) |
 | Thm A_r | per coset: E_B Q_m ≤ A₂E_BQ_{m−1} + f_r(B)E_BQ_{m−r} + c_B; A₂ + f_r(B) < 1 ⇒ L² a.e. on B | PROVED (paper, given DQ_r) |
 | Reduction | Lemma D ⇒ for a.e. g ≡ 2 (3), L² density for every θ > ½ | PROVED (given A_r) |
 | **Lemma D** | coset average E_B f_r → 0 for θ > ½ | **CONJ**; VERIFIED r ≤ 5 (ratio ≈ 0.47/level at θ = ½); the uniform one-step bound gives θ > 0.51365 only |
