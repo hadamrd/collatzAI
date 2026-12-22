@@ -2855,3 +2855,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Numerical θ_c: E1 ≈ 0.564, D2 ≈ 0.542, R1b ≈ 0.532 (greedy continuation matches each root mod 3^17).
   - The true order D2 > R1b reverses the L = 7 certificate order; the certificates stop short of the true θ_c. INFERENCE.
 - 2026-12-22, **Overlap-root census (e336, depth 16, forced roots).** Numerical θ_c: E1 0.564, D2 0.542, R1b 0.532, shell-2 root 0.530, L5 0.521, D4 0.515, R5 0.512. All are persistent (λ stable ±3e−4 over k = 12–16) and all lie above their certified values. Larger Φ at the root goes with larger θ_c. INFERENCE.
+- 2026-12-22, **Root excision (e338).**
+  - At w = 6–7 the top LE₂ classes are not near overlap roots (1–3 matching digits, chance level), and excising root classes changes nothing (max 0.601 / 0.460).
+  - At w = 8 (k = 12) E1's class is the max. At w = 4, E1's regrowing sibling lineages appear (1.41).
+  - CORRECTION: "LE₂-H max = E1 tree" holds only at c = +2.

@@ -1,0 +1,56 @@
+[run_capped] mem=8G rss<=12G cores=4 (252,253,254,255) timeout=900s nice=10 :: /home/criteo/venvs/collatz/bin/python e338_root_excision.py data/e324_th0.5_K13.npz
+
+ w=6 k=12 #cls=486 max 0.601  median 0.363
+   class    608 ratio 0.601  closest root L5 (3/6 digits)
+   class    494 ratio 0.553  closest root D4 (2/6 digits)
+   class    277 ratio 0.502  closest root R5 (2/6 digits)
+   class    550 ratio 0.497  closest root D2 (1/6 digits)
+   class    691 ratio 0.488  closest root R5 (2/6 digits)
+   class    236 ratio 0.484  closest root E1 (2/6 digits)
+   after excising the 7 root classes: max 0.601   (excised 6)
+
+ w=6 k=11 #cls=162 max 0.488  median 0.363
+   class     83 ratio 0.488  closest root E1 (4/5 digits)
+   class     88 ratio 0.453  closest root R5 (2/5 digits)
+   class    134 ratio 0.448  closest root D4 (2/5 digits)
+   class     14 ratio 0.436  closest root L5 (4/5 digits)
+   class    128 ratio 0.434  closest root E1 (2/5 digits)
+   class     71 ratio 0.433  closest root D4 (3/5 digits)
+   after excising the 7 root classes: max 0.488   (excised 6)
+
+ w=7 k=12 #cls=162 max 0.460  median 0.362
+   class     34 ratio 0.460  closest root R5 (2/5 digits)
+   class    212 ratio 0.413  closest root R1b (3/5 digits)
+   class    206 ratio 0.412  closest root D4 (3/5 digits)
+   class    197 ratio 0.412  closest root D4 (2/5 digits)
+   class    230 ratio 0.408  closest root L5 (3/5 digits)
+   class     53 ratio 0.407  closest root D4 (2/5 digits)
+   after excising the 7 root classes: max 0.460   (excised 6)
+
+ w=8 k=12 #cls=54 max 0.394  median 0.363
+   class      2 ratio 0.394  closest root E1 (4/4 digits)
+   class     41 ratio 0.393  closest root L5 (3/4 digits)
+   class     68 ratio 0.390  closest root L5 (3/4 digits)
+   class     11 ratio 0.389  closest root E1 (2/4 digits)
+   class     29 ratio 0.384  closest root E1 (3/4 digits)
+   class     50 ratio 0.383  closest root R1b (3/4 digits)
+   after excising the 7 root classes: max 0.393   (excised 6)
+
+ w=5 k=12 #cls=1458 max 0.848  median 0.364
+   class   1859 ratio 0.848  closest root R1b (3/7 digits)
+   class   1337 ratio 0.836  closest root L5 (3/7 digits)
+   class    494 ratio 0.798  closest root D4 (2/7 digits)
+   class    104 ratio 0.705  closest root R1b (6/7 digits)
+   class   1421 ratio 0.648  closest root D4 (3/7 digits)
+   class   2152 ratio 0.643  closest root D2 (1/7 digits)
+   after excising the 7 root classes: max 0.848   (excised 6)
+
+ w=4 k=12 #cls=4374 max 1.580  median 0.370
+   class   2681 ratio 1.580  closest root D4 (2/8 digits)
+   class   6535 ratio 1.513  closest root D2 (1/8 digits)
+   class   5510 ratio 1.413  closest root E1 (7/8 digits)
+   class   1136 ratio 1.410  closest root E1 (7/8 digits)
+   class   1052 ratio 1.394  closest root D4 (2/8 digits)
+   class    584 ratio 1.354  closest root D4 (4/8 digits)
+   after excising the 7 root classes: max 1.580   (excised 6)
+[run_capped] exit=0 wall=2s
