@@ -887,3 +887,22 @@ Reading (INFERENCE):
   - **w = 8, k = 12 (c = +2).** The top class *is* E1's class (4/4 digits, 0.394). The next ones are near L5 (3/4: 0.393, 0.390).
   - **w = 4, k = 12.** Two of the top-6 classes (5510, 1136, ratio ≈ 1.41) agree with E1 on 7/8 digits: they are E1's **regrowing sibling lineages** (ratio > 1, cf. e337). The rest are generic.
   - **CORRECTION (scope of the §7.8h-review bullet "the LE₂-H maximum is set by the E1 sibling tree").** This holds only for the widest window (c = +2 at k = 12). At w ≤ 7 the class maxima are **generic phase events** (e.g. class 608 at w = 6, k = 12; §7.8g review) unrelated to the known roots. So the overlap roots set the c = +2 max and part of the small-w tail, but not the w ≈ 6–7 outliers.
+
+### 7.8i Depth K = 14 (e267 K = 14 on GPU, 20 918 s, all 4 782 969 g mod 3^15, θ = ½; e329, e333, e334 --rot, e335; 2026-12-22)
+- **LE at a new level (VERIFIED).** E\|λ₁₄ − M̄\| = 2.526e−4, ratio 0.587 (k = 13: 4.302e−4, ratio 0.592). Still geometric, ≈ 0.58–0.59 per level.
+- **(P) keeps tightening.** Class max (median) of π̄_k/π̄_{k−1} at k = 13 is 0.3471 (0.3351) for w = 3, 0.3416 for w = 6 and 0.3368 for w = 8. The shell-1 E π\|P\| is 2.0606 and 2.0701 at k = 13, 14 (ratios 1.0051, 1.0046).
+- **Half-window LE₂-H at k = 13.** Class max of V_{w,k}/V_{w−1,k−1}:
+  - c = 0 (w = 7): 0.465;
+  - c = +1 (w = 8): 0.404;
+  - c = +2 (w = 9): 0.382, after 0.36, 0.39, 0.41, 0.40, 0.40, 0.39 for k = 7…12. It stays flat.
+  - The mean ratio is 0.363.
+- **Fixed windows.**
+  - w = 6 at k = 13: 0.542. The k = 12 value of 0.601 was a one-level excursion.
+  - w = 4 at k = 13: **2.07**. Under the rotation null it is 2.20 [1.82–2.81], so the fixed-window failure is confirmed at both the data and null level.
+- **Rotation null (fair), k = 13.**
+  - w = 6: data 0.542 against null 0.532 [0.503–0.555], i.e. inside the range.
+  - Half windows: data 0.465 / 0.404 / 0.382 against null 0.421 / 0.376 / 0.355, i.e. data/null = 1.07–1.10.
+  - Medians: data 0.357–0.360 against null 0.335–0.336, the same ≈ 7 % bulk excess (phase-factor growth).
+  - So at depth 13 the class-max statistics are those of the rotation null with the true participation, inflated by the bulk excess. No class anomaly beyond that is visible at this depth (contrast §7.8g review at k = 12, w = 6).
+- **Local-ratio law at k = 13 (e335).** Σy/Σz = 0.3625. The two heaviest residues (z-share 0.099) have ρ = 0.496 (the E1 / D2 branches), and the next 33 residues have ρ split between ½ and 0 (0.50 / 0.48 shares). Stationary.
+- **Status.** LE₂-H (c = +2) is VERIFIED at k ≤ 13 with max ≤ 0.41. It implies LE₂ (§7.8g review), so its proof is still LE₂'s. Data/null ≈ 1.08 at the max.

@@ -2860,3 +2860,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - At w = 8 (k = 12) E1's class is the max. At w = 4, E1's regrowing sibling lineages appear (1.41).
   - CORRECTION: "LE₂-H max = E1 tree" holds only at c = +2.
 - 2026-12-22, e334 gains `--rot`, the fair rotation null (complex A₊ per residue mod 3^{k−1}). It reproduces the §7.8g review: at k = 12 the data are below the null at w = 4 (1.58 vs 1.97) and above its range at w = 6 (0.601 vs 0.48–0.57). Ready for the K = 14 rerun.
+- 2026-12-22, **K = 14 (e267 GPU 20 918 s; §7.8i).**
+  - LE at k = 14: 2.526e−4 (ratio 0.587).
+  - (P) class max 0.347 → still falling.
+  - LE₂-H at c = +2, k = 13: 0.382 (flat).
+  - Fixed w = 6: 0.542 (the k = 12 outlier receded); fixed w = 4: 2.07 (null 2.20, dead).
+  - Rotation null: data/null = 1.07–1.10 at the half window, the same as the bulk excess.
+  - VERIFIED.
