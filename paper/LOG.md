@@ -3121,3 +3121,15 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - The Lean sources are absent from the checkout, so axioms cannot be audited here.
   - Transfer to Lemma D: none. ATG's divisibility sits on tensor values rather than our index map, gives lower (wrong-direction) L² bounds, and has no parameter averaging. The self-similar preprints have no a.e.-parameter or exceptional-set control. No preprint mentions Collatz/Syracuse/3-adic measures.
   - Prior-art grep: none applicable.
+
+## 2026-12-22: e374, archimedean structure of the layer spectrum (ATG / Weyl-sum question)
+- Question: could a mixed archimedean/3-adic Diophantine input (ATG's two-error principle; Baker/Yu-type bounds) act
+  on the Poisson phase map ξ ↦ ξℓ? It could only if, on each layer, |κ̂_g|² sat at archimedean-small u.
+- e374 (n = 11, θ = 0.6 and 0.51, g ∈ {2, 5, 2^{-1}, −1+3⁴, 6 random}), layers k = 4..11:
+  - the small-|u| mass share is the uniform share times 0.1–2.3, with no trend;
+  - the smooth control gives ×1.6 → 4218;
+  - g = 2 (ℓ = 1) has the layer quotient of a random g (±0.005 for k ≥ 7).
+  VERIFIED (numerics, with control).
+- Consequence (INFERENCE): the phase map sees only 3-adic structure of ℓ (the −1 pole), not small-height rational
+  approximations, so transcendence-type input has nothing to act on. Details in openai_atg_review.md, addendum.
+- Next: back to the Lean next lemma (layer form of the Poisson identity), per CLAUDE.md.

@@ -66,3 +66,44 @@ git-ignored): sources/openai_math/repo, openai/math @ 25d68c07 (sparse: preprint
 - Possible minor use: dimension of μ_g at the exceptional points (−1, E1, D2) via a 3-adic entropy-rate formula. Not
   needed for Lemma D; not pursued.
 - Prior-art grep for Lemma D-type statements in openai/math: none.
+
+## Addendum (2026-12-22): the novel ideas, and the Weyl-sum-over-powers-of-2 question
+
+**What is new in the theory (read directly in the sources, no verdict on correctness).**
+1. *Price of a tensor in the plane.* Put the legs of a tensor at points of ℝ². A shared index of size d on a point
+   set I costs Δ(I)·log d, with Δ = half the perimeter of the convex hull (ATG Thm 1.1; OGeometry). Copying one bit
+   to the three vertices of a unit triangle costs 3/2, not 1 and not 3. Cut ranks cannot see this: the little
+   Coppersmith–Winograd tensor U has the same cut ranks as GHZ (checked exactly, d = 2..5), but its price is
+   ≈ log(d−1) + 2.4 against 1.5·log d.
+2. *Exact on group-code tensors.* For T_C = Σ_{c∈C} ⊗ e_{c_j}, with C a subgroup of a product of finite abelian groups,
+   every spectral system gives the same value: the Gaussian average of log cut ranks, r(S) = |π_S C||π_{S^c} C|/|C|
+   (ATG App. C). Character tables become code tensors after a Fourier change of basis.
+3. *Price sees Fourier-ness.* On a width-1, height-L rectangle the character table of a group of order N costs
+   (L + √(1+L²))·log N, and a permutation matrix costs (L+1)·log N. Both have full rank. This gives the Ω(N√log N)
+   lower bound for the FFT ("logarithmic exponent of finite Fourier transforms").
+4. *Two errors at once.* If Y = Z + G + L with Z dyadic (b bits), G ≡ 0 mod 2^q and L small in norm, the price
+   cannot drop by more than (α+β)·diam·log D + Δ·log 3 (Thm 1.1). Scalar shadow: a nonzero integer divisible
+   by 2^q has size ≥ 2^q. The core lemma is a minor that is at least 2^{q(s−R)−bR} by divisibility and at most
+   (1+ε√(r/s))^s by singular values.
+5. *Auxiliary tensor instead of an auxiliary polynomial.* Inside a field-trace argument (the
+   Thue–Siegel–Schneider–Baker pattern) the Liouville step "nonzero integer ⇒ ≥ 1" is replaced by item 4. The
+   conjugates may have huge entries as long as their price is small. This is the engine behind the Schanuel,
+   p-adic Schanuel and abc manuscripts.
+
+**Where it could meet Weyl sums over powers of 2 in our problem.** By the Poisson identity,
+Q_n(g) = Σ_ξ W_θ(e(ξℓ/N))·|κ̂_g(ξ)|², ℓ = log₄ g². Here κ̂_g(ξ) = E χ_ξ(1+3Y) is a sum over discrete logs base 4
+(a Weyl-type sum over powers of 2 mod 3^n). The only place a mixed archimedean/3-adic Diophantine input of ATG type
+could act is the phase map. Write ξ = 3^{n−k}u on layer k. Then resonance means u·ℓ ≡ m mod 3^k with m small: the
+scalar "small + divisible" decomposition. That input would matter only if the layer mass of |κ̂|² sat at
+archimedean-small u.
+- **e374 (VERIFIED, n = 11, θ ∈ {0.6, 0.51}, 10 values of g):** it does not.
+  - Within each layer k = 4..11, the share of |κ̂|² at |u| ≤ 3^{k/4} is the uniform share times 0.1–2.3, with no
+    growth in k. A synthetic archimedean-smooth control gives ×1.6, 3.2, 21, 98, 4218 at k = 7..11.
+  - g = 2 has ℓ = 1, a height-1 approximation at every level, yet its layer quotients equal those of random g to
+    ±0.005 for k ≥ 7 (θ = 0.6: 0.718–0.732 against 0.714–0.756).
+  - Only the 3-adic structure of ℓ shows (ℓ ≡ 0 mod 3^j: the −1 pole, visible at g = −1+3⁴).
+- **Consequence (INFERENCE):** small-height rational approximation of ℓ, the quantity transcendence methods
+  (Baker/Yu, and ATG's p-adic Schanuel) control, is invisible to Q_n. The cancellation we need is inside κ̂_g itself:
+  a short-sum, multiplicative-character problem mod 3^n with g-dependent weights. It is not a phase-alignment
+  problem. ATG offers no upper bound on such sums: its outputs are lower bounds on prices and Diophantine
+  separation.
