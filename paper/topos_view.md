@@ -142,3 +142,10 @@ Take the sentence S(g): "there is M with Q_n(g) ≤ M for all n".
     only bad directions at fixed θ, the fiber's bad set at that θ is sparse, as upstairs.
   - None of this puts any g ≠ −1 into B. The spatial truth value upstairs is unaffected; what fails is the uniform shape
     of the pole.
+- Bracketing (e373, 10⁵ paths, j ≤ 40). Increments of R_j(4) per 8 levels: θ = 0.64: 0.46, 0.52, 0.61, 0.73
+  (exponential); θ = 0.68: 0.197, 0.200, 0.209, 0.224; θ = 0.72: 0.084, 0.078, 0.077, 0.076; θ = 0.75: ≈ 0.035 (flat).
+  For u = 7: θ = 0.64: 0.041, 0.024, 0.016, 0.014 (decelerating); θ = 0.68: ≈ 0.005 per 8; θ = 0.72: at the noise level.
+  Reading: an exponential regime below θ_e(u) (θ_e(4) ≈ 0.70; θ_e(7) < 0.64), then a slow regime that j ≤ 40 cannot
+  classify as linear or convergent. Candidate mechanism for the slow regime (INFERENCE): for rational u the collision
+  event is a divisibility event for integer sums whose digits grow (random-walk coefficients). This is archimedean
+  structure entering the 3-adic fiber, as in the adelic picture (I34).
