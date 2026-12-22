@@ -3090,3 +3090,19 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Also: `root_sep_eq` (H) is a parameter-space statement (distance from 2 to overlap roots), which a fixed-parameter entropy method never uses.
   - Repairable side items, not pursued: an effective 3-adic inverse theorem near full entropy (Fourier coefficients multiply); block-total conditional independence of the block offsets (exact, Lean-small, would repair one item-13 gap).
   - The pointwise question at g = 2 stays on CONJ-R / OL and on the e367 reading (θ_c(2) = ½ ⇐ subexponential growth of Q_n(2) at θ = ½ plus a perturbation lemma in θ).
+- 2026-12-22, **R7 follow-up: the two pieces of the g = 2 route, made precise (e367 data; lq_3adic.md prior work).**
+  - Pratiher citation (for the record): S. Pratiher, *Residue Automata Modulo 3^k, Syracuse Random Variables, and Terminal-Branch Bias in Collatz Trajectories*, arXiv:1608.03600 (v9, 17 Dec 2026). His c_k = our Q_k at θ = ½, and his Thm 5.6(i) is our recursion. Conj 5.7 is the growth c_k ≈ 0.47k (QUEUE 52–53, lq_3adic §11.5, §14). A separate external DP (level 13, units) gives 0.469 for the increment, which agrees.
+  - **Piece (i)** = dim₂ μ_{2,½} = 1, i.e. Q_n(2) grows subexponentially at θ = ½. This is the q = 2 case of the existing L^q conjecture (lq_3adic.md, "Shmerkin track").
+    - Exponential separation there is already handled for typical words: B17, 1a LEAN + Chernoff truncation, which is the "close pairs are improbable" point.
+    - The live gaps: A4 (Bourgain multiscale; 3-adic bypass sketched in §4–5), and for q = 2 at g = 2, the spectral radius of the relation-state operator on the feed-closure (§11.5 GAP; item 46: no certified bound on ρ_off).
+    - Best certified bound dim₂ ≥ 0.9355 (QUEUE 55).
+    - Shmerkin's route is not killed by the close-letters problem; it stalls at those two gaps (INFERENCE, from the existing table).
+  - **Piece (ii), sanity check at E1/D2 (VERIFIED, K = 16).** Write λ_k(g, θ) = A₂·λ_k(g, ½)·(1 + ε_k). The normalized deviation c_k(g) = −ε_k/(1−A₂) is θ-independent to 1e−2 on [0.5002, 0.51] and clearly depends on g:
+    - E1: −0.30, stable in k; D2: −0.20, stable (raising θ removes only 70–80 % of the A₂ factor);
+    - random units and B: |c| ≤ 0.01;
+    - g = 2: +0.032 → +0.008 (k = 10..15), decaying.
+    - So "×A₂" is not g-uniform. It fails exactly at the overlap roots and holds asymptotically at 2. This is the free sanity check, and it passes.
+  - **Correct form of the route (INFERENCE):** Q_∞(2, θ) < ∞ for all θ > ½ follows from (i) δ_k(2, ½) subexponential and (ii′) ε_k(2, θ) = o(1−A₂) uniformly near ½. Both are statements that the off-diagonal (relation-state) excess dies out at g = 2.
+    - At overlap roots, lq_3adic Lemma B (no exact return of a feed state to the diagonal; free semigroup) fails, since φ_w(g) = φ_{w′}(g). The exact returns feed a renewal, giving λ(½) > 1 and c ≠ 0.
+    - At g = 2, Lemma B holds and H (`root_sep_eq`) bounds near-returns. That is where separation should enter both (i) and (ii′). Unproved.
+  - Next candidate unit: the item-46 off-diagonal certificate (upper bound on ρ_off for the relation-state operator at g = 2, θ = ½), the common core of (i) and (ii′).
