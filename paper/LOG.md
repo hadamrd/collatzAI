@@ -2993,3 +2993,14 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Collision Newton-polygon theorem (PROVED paper via Weierstrass preparation, SOURCED; VERIFIED; fresh agent: no false statement, wording fixed). It covers the parity law v₃(D(−1)) = J, the shell valuation law φ(s) = min_k v₃(T_k) + ks, the Strassmann count N ≤ m ≤ J, and the near-collision measure ≤ N·3^{−⌈(n−m)/N⌉}. Every factor of a short-word collision polynomial with a lens root is ≡ ±g^j(g+1)(g²+1)^e mod 3 (VERIFIED, ~70 factors).
   - **BetJet: LEAN** (parity law, equal-length words, finite level, integer h, parity of the partial sums): `Dh_sub_Dh_neg_one`, `parity_val_exact`, `parity_law_neg_one`, `parity_law_shell`. Replay PASSED. Audit e359: 0 failures; the wrong variants fail 362 / 2754 / 6326 times. Fresh agent: HOLDS. The scope is narrower than paper claim 1: unequal lengths and 3-adic/infinite words are paper only. Prior-art grep: none (El Jaouhari hard-codes multiplier 2; Pratiher g = 2; BetT1.Z_parity / T1_card_le_one are the J = 0 and N ≤ 1 special cases).
   - Next: claim 2 (shell valuation law) for polynomials in Lean; test the N ∈ {0, 1, 3} regularity; look for an averaged-in-g L¹ mixing route.
+- 2026-12-22, **e361: exact specialization of the family at −1 (sheaf-world session; topos_view.md §6).**
+  - For 1 ≤ j ≤ s: Q_{s+j}(−1+3^s u) = (3π)^s·R_j(u), with R_j(u) = 3^j P[T ≡ uZ mod 3^j] independent of s. π = (1+θ²)/(1+θ)², T is the difference of two copies of Y_{−1}, and Z is the derivative difference of j parity-matched letter pairs.
+  - PROVED (paper; e355 plus the parity law). VERIFIED to 1.2e−14 (θ = 0.5, 0.51, 0.6; j ≤ 4; all u). The wrong variants s = j−1 and unconditioned Z fail by ≥ 1.75 % and ≥ 9.9 %.
+  - Averaged form (PROVED, VERIFIED to 2.4e−14): E_u R_j = (3/2)(1−π)Σ_{b<j}(r_b − r_{b+1}/(3π)) + r_j, with r_b the energy ratio of ν. So the shell mean at level 2s is exact in terms of ν's energy.
+  - The next window (2s < N ≤ 3s) is not s-constant (VERIFIED, s ≤ 4).
+  - Fresh agent: HOLDS (own code; θ = 0.7 and a non-geometric letter law; 3e−15). Its caveat: the law describes the approach to −1 (Q of order (3π)^s there) and gives nothing toward Lemma D or D′. The thresholds are e358's; the new part is the closed shell-mean formula (modest).
+- 2026-12-22, **spatial truth value (topos_view.md §6.2).**
+  - PROVED (Baire, elementary): the spatial truth value of "Q bounded" is empty ⟺ B is dense ⟺ B is comeagre.
+  - VERIFIED (e267 tables, depth 12): at θ = 0.6 the coset maxima away from −1 have geometrically shrinking increments (consistent with saturation); at θ = 0.5 and 0.51 they still grow 13–15 % per level.
+  - Root catalogue: the share of depth-m cosets with a root certified above 0.51 is 0.5, 0.125, 0.038, 0.013, 0.004 (m = 2…6).
+  - INFERENCE: a topological threshold θ_top above ½ may exist (non-empty open truth value) while Lemma D holds a.e. Not computed. θ = 0.75 and 0.9 runs are under way.

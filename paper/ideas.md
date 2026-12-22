@@ -381,3 +381,8 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - Every collision function D_{w,w'} reduces mod 3 to h^{a₁}(1 − h^Δ); lens roots come only from the (1+h) factor (Δ even). Every bad lens is a 3-adic deformation of the barrier −1.
 - The Taylor jets T_k at −1 decide the shell valuation law, the Strassmann count and the near-collision measure. The parity class J caps all of them. PROVED (paper); parity law LEAN (`BetJet`).
 - Use: it locates the dangerous pairs exactly (long parity prefix, or 3 | Δ). A possible handle on CONJ C½ (geometric decay of the charge at θ = ½) and on an a.e.-lens L^q theorem at θ = ½ (CONJ).
+
+## I40 (2026-12-22). Sheaf-world view: the specialization at −1 and the two truth values (topos_view.md §6; e361)
+- The family restricted to the annulus v₃(g+1) = s, at levels s < N ≤ 2s, is one function R_{N−s} on ℤ₃^× twisted by (3π)^s (PROVED, VERIFIED). Its unit average is an exact function of ν's energy.
+- The spatial truth value of "Q bounded" is empty iff B is comeagre (PROVED). A topological threshold θ_top > ½ next to the measure threshold ½ is INFERENCE.
+- Limits: the exact specialization covers only the first window, and it bounds no Q_n(g) at a fixed g (review). Kill test for the θ_top line: coset maxima at θ = 0.75 or 0.9 still growing at depth 12, or a mechanism making bad points dense for every θ.
