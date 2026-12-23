@@ -390,3 +390,12 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - The spatial truth value of "Q bounded" is empty iff B is comeagre (PROVED). A topological threshold θ_top > ½ next to the measure threshold ½ is INFERENCE.
 - Limits: the exact specialization covers only the first window, and it bounds no Q_n(g) at a fixed g (review). Kill test for the θ_top line: coset maxima at θ = 0.75 or 0.9 still growing at depth 12, or a mechanism making bad points dense for every θ.
 - 2026-12-22 addendum to I40 (e370–e372): the nearby fiber R(u) at −1 has slow-growing directions at small rationals u (±1, ±2, ±4, ±5, −1/2). At θ = 0.6, u = 4 looks unbounded, so the pole conjecture needs a log factor along rational rays. The specialization reproduces the original problem (a.e. good, special algebraic points bad), the sheaf-world self-similarity of the problem. VERIFIED (j ≤ 8); mechanism INFERENCE.
+
+## I41 (2026-12-23). Pointwise relation-state certificate at g = 2: positive truncation is impossible; split untied ⊕ exact near-tied (e368; LOG 2026-12-23 R10)
+- Idea: certify sup_n Q_n(2) < ∞ for θ > ½ through a sub-invariant vector h for the relation-state operator (ψ = αx + β, K_m(ψ) = 3^m P(Y = ψ(Y′) mod 3^m)), truncated mod 3^J.
+- v1 (a positive upper truncation, max over unknown lifts): **KILLED** (VERIFIED, e368).
+  - At θ = 0.6 the growth is 1.0176, 1.0074, 1.0033, 1.0017 for J = 4..7. It stays > 1 even though Q_n(2) is bounded there.
+  - Cause (INFERENCE): the far-state mode is exactly marginal (Perron root 1), and the lift adversary keeps translation states (α ≡ 1, β ≠ 0) alive, although they truly die after v₃(β) steps.
+- v2 (INFERENCE, the design): untied pairs go through the positive window certificate (e255/e258: 0.940 per level, rigorous tail). Tied and near-tied pairs are tracked exactly, as a renewal with defective returns; H (`root_sep_eq`) caps the tied depth at k + A log₃2.
+  - Closing condition: A₂ + G_def(1) < 1. This is W_D (outline §5d). It is not a bypass; it is the same wall with a named pointwise input.
+- Status: open. Next: compute G_def(1) at g = 2 with the H cap. Controls: E1/D2 must fail, and −1 must give 6.4e−4.
