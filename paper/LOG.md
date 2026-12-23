@@ -3149,3 +3149,15 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The jet part J carries all the growth of the max (R1b branch: +1.9, +2.3, +3.0 at r = 5..7; VERIFIED). Its layers are O(1) with mixed signs, with no mechanism found.
   - Given polynomial Q, CONJ C½ ⟺ J_r ≤ Cγ^r with γ < 3 (INFERENCE).
   - Time-boxed attempt parked. Next: the Lean line (Lemma CE, per workstream0).
+- 2026-12-23, **R10 "design it": pointwise L² certificate at g = 2 via relation states (e368). Design v1 (positive truncation) is structurally impossible; the design splits into untied (certifiable) and near-tied (exact) parts, which lands on W_D.**
+  - Operator: relation states ψ = αx + β, K_m(ψ) = 3^m P(Y = ψ(Y′) mod 3^m), K_m(id) = Q_m(2) (lq_3adic §11.5). Truncated upper operator T_J on (α, β) mod 3^J (α = 2^e), with the unknown top digit of β′ taken as the max over 3 lifts, letters ≤ 20 and a rigorous tail. By positivity, T_J^m 1(id) ≥ Q_m(2).
+    - Validity check: h_m(id) ≥ Q_m exact (m ≤ 14) holds in all runs.
+    - Wrong variant: pair weights ×0.97, violated from m = 1. Note: "one lift instead of the max" is NOT a valid control (it passes, and also grows).
+  - Result (VERIFIED): at θ = 0.6, where Q_n(2) is bounded, the iterates grow at 1.0176, 1.0074, 1.0033, 1.0017 for J = 4, 5, 6, 7. The excess falls about ×0.45 per J but stays > 0. So no bounded sub-invariant h exists on any truncation tried (Collatz–Wielandt).
+    - Controls diverge as they must: θ = ½ at 1.071 (J = 5); E1 at θ = 0.505 at 1.1289, equal to E1's true layer rate (1.1286).
+  - Why (INFERENCE, two mechanisms):
+    - (i) The true operator is marginal on far states (K_m(ψ) → 1 when Y and ψ(Y′) decorrelate), so its Perron root is exactly 1 at every θ. Any upward truncation bias tips it above 1. Theorem A_r escapes this because averaging over g makes the generic pairs cancel exactly. A single point has no such average.
+    - (ii) Truncation manufactures persistent tied states. A translation relation (α ≡ 1, β ≠ 0) truly dies after v₃(β) steps (β′ = g^bβ/3 needs 3 | β), but the lift adversary keeps it alive.
+  - Design v2 (INFERENCE): split by tiedness. (1) Untied pairs (D = B − A ≢ 0): a positive window certificate works. e255/e258 already give a rigorous per-level 0.940 at k = 2 with N₂ forbidden (outline §5d); certifiable like A_r. (2) Tied and near-tied pairs: must be tracked exactly, never truncated. At g = 2, H (`root_sep_eq`) caps the tied depth of a pair of length k and total A at k + A log₃2 digits. So the near-tied part is a renewal with defective returns, and the closing condition at θ is A₂ + G_def(1) < 1.
+    - That is the outline §5d gap W_D (near-tied pairs), now with the specific input that separation at g = 2 should provide. Same wall, reached from the pointwise side; no new bypass.
+  - Next: the near-tied renewal at g = 2 made computable. Enumerate near-tied excursions (pairs tied to depth j), compute G_def(1) at θ = 0.502 and its j-tail using the H depth cap, and compare with 1 − A₂. Controls: E1/D2 (exact returns, G must exceed 1 − A₂) and −1 (G(1) = 6.4e−4, outline §5b).
