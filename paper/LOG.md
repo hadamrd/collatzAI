@@ -3143,3 +3143,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   (wording fixed).
 - Prior-art grep: none (EJ ConductorFrequency is a 3-power frequency factorization only).
 - Next: Lemma CE.
+- 2026-12-23, **e380: Fourier split of the θ = ½ charge, R = 1 + V + J** (half_ae_lq.md §8.7).
+  - The ξ = 0 term is exactly CONJ S1's uniform model (PROVED paper, Parseval).
+  - The value part satisfies −1 ≤ V ≤ Q_{r−1} − 1 (PROVED paper). Observed 0.28–0.73, flat in r.
+  - The jet part J carries all the growth of the max (R1b branch: +1.9, +2.3, +3.0 at r = 5..7; VERIFIED). Its layers are O(1) with mixed signs, with no mechanism found.
+  - Given polynomial Q, CONJ C½ ⟺ J_r ≤ Cγ^r with γ < 3 (INFERENCE).
+  - Time-boxed attempt parked. Next: the Lean line (Lemma CE, per workstream0).

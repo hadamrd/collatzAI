@@ -198,3 +198,16 @@ h-derivative, Y_{xw} = h^x A, Y'_{xw} = x h^{x−1} A + 3h^x Y'_w, A = 1 + 3Y_w.
      - "C½ ⟺ R = o(3^r)" is a tautology, and too weak. The precise form is CONJ C½ ⟺ sup over shell-1 cosets of R_r ≤ Cγ^r for some γ < 3. e372's max data (ratio ≈ 1.19 at r = 6→7) is consistent with γ ≈ 1.2.
    - The shell-1 restriction is essential: over all cosets the max sits at g ≡ −1 mod 3^{r−2} (the barrier).
    - **Net.** The new content of §8 is the exact twisted-correlation form (8.2–8.3 as identities) and the R1b location of the max (8.5). The ⅓ is not explained beyond the S1 random model.
+7. **Fourier split of the charge, R = 1 + V + J (2026-12-23, e380).**
+   - **Identity (PROVED paper; VERIFIED to 2.4e−15).** Φ_Δ is affine with linear part h^Δ[[1, 0], [Δh^{−1}, 1]], so Parseval on G = Z/3^{r−1} × Z/3^{r−2} gives C(Φ) = |G|^{−1}Σ_ξ conj(ν̂(ξ))·(ν∘Φ)^(ξ).
+     - The ξ = 0 term is exactly the uniform model, R = 1. This is CONJ S1's prediction, now an exact first term.
+     - The ξ_D = 0 terms (V) are the 1D lag-Δ twisted correlation of the value law at level r−1: the Poisson-identity quantity (BetPoisson), restricted to 6 | Δ.
+     - The ξ_D ≠ 0 terms (J) are the genuinely new jet part.
+     - Wrong variant (Φ without its Δ/3 term) is off by 2.2e−3.
+   - **Value part (PROVED paper).** −1 ≤ V_r ≤ Q_{r−1} − 1. Proof: each lag term is 3^{r−1}C_Y(T_Δ) − 1 ≤ 3^{r−1}‖μ‖² − 1 by Cauchy–Schwarz, and the off-diagonal weights w(Δ) are ≥ 0.
+     - Numerically V ∈ [0.28, 0.73], flat for r = 5..7, with V/(Q_{r−1}−1) ≤ 0.28 and falling (VERIFIED).
+   - **Jet part (VERIFIED).** J carries all the growth of max R: +1.91, +2.33, +3.04 on the R1b branch at r = 5, 6, 7. It is −1.2 to −1.3 on the lowest classes (g ≡ 14, 68 mod 243).
+     - Split by v₃ of the derivative frequency, the layers are O(1) with mixed signs. There is no single carrier and no visible cancellation mechanism.
+   - **Reduction (INFERENCE).** Given a polynomial bound on Q_{r−1}, CONJ C½ ⟺ sup over shell-1 classes of J_r ≤ Cγ^r with γ < 3. The data fit γ ≈ 1.3.
+     - Whether the bootstrap closes (route (I) needs ε_c at c ≈ log m, which needs Q at level ≈ log m) is unchecked.
+   - **Status: time-boxed attempt parked.** No proof of the ⅓ decay. The open content is now isolated in J, the off-diagonal Fourier mass of the joint (value, derivative) law under the jet shear. The R1b-branch growth of J is the obstruction to a coset-uniform bound.
