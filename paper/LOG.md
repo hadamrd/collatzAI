@@ -3161,3 +3161,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Design v2 (INFERENCE): split by tiedness. (1) Untied pairs (D = B − A ≢ 0): a positive window certificate works. e255/e258 already give a rigorous per-level 0.940 at k = 2 with N₂ forbidden (outline §5d); certifiable like A_r. (2) Tied and near-tied pairs: must be tracked exactly, never truncated. At g = 2, H (`root_sep_eq`) caps the tied depth of a pair of length k and total A at k + A log₃2 digits. So the near-tied part is a renewal with defective returns, and the closing condition at θ is A₂ + G_def(1) < 1.
     - That is the outline §5d gap W_D (near-tied pairs), now with the specific input that separation at g = 2 should provide. Same wall, reached from the pointwise side; no new bypass.
   - Next: the near-tied renewal at g = 2 made computable. Enumerate near-tied excursions (pairs tied to depth j), compute G_def(1) at θ = 0.502 and its j-tail using the H depth cap, and compare with 1 − A₂. Controls: E1/D2 (exact returns, G must exceed 1 − A₂) and −1 (G(1) = 6.4e−4, outline §5b).
+- 2026-12-23, **Fresh-agent review of e380.**
+  - The identity HOLDS (exact Fraction audit).
+  - CORRECTION: "given polynomial Q, C½ ⟺ J bound" is a tautology, since V ≤ (5/3)^{r−1} trivially. The J-form is C½ restated.
+  - CORRECTION: V and J depend on g mod 3^{r−1}; the V range at r = 6 is [0.242, 0.714] (half_ae_lq §8.8).

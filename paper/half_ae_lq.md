@@ -211,3 +211,14 @@ h-derivative, Y_{xw} = h^x A, Y'_{xw} = x h^{x−1} A + 3h^x Y'_w, A = 1 + 3Y_w.
    - **Reduction (INFERENCE).** Given a polynomial bound on Q_{r−1}, CONJ C½ ⟺ sup over shell-1 classes of J_r ≤ Cγ^r with γ < 3. The data fit γ ≈ 1.3.
      - Whether the bootstrap closes (route (I) needs ε_c at c ≈ log m, which needs Q at level ≈ log m) is unchecked.
    - **Status: time-boxed attempt parked.** No proof of the ⅓ decay. The open content is now isolated in J, the off-diagonal Fourier mass of the joint (value, derivative) law under the jet shear. The R1b-branch growth of J is the obstruction to a coset-uniform bound.
+8. **Fresh-agent review of §8.7 (2026-12-23): CORRECTIONS.**
+   - **The identity R = 1 + V + J HOLDS.** The exact `Fraction` audit at r = 4 matches, as does the marginal formula for V (2e−15). The folded Δ ≡ 0 mod L class is correct (Φ_{kL} = id).
+   - **CORRECTION (bookkeeping).** R depends only on g mod 3^{r−2}, but V and J separately depend on g mod 3^{r−1}.
+     - The quoted J values are for particular representatives. The sups over the lifts are 1.924 (r = 5) and 2.356 (r = 6).
+     - Over all 54 classes at r = 6, V ∈ [0.242, 0.714] (not [0.28, 0.73]). Max V/(Q−1) is 0.375, 0.375, 0.328, 0.292 for r = 3..6.
+   - **CORRECTION (the reduction was a tautology, mislabelled).**
+     - J ≤ R needs no hypothesis (V ≥ −1).
+     - V ≤ Q_{r−1} − 1 ≤ (5/3)^{r−1} − 1 by the trivial parity Cauchy–Schwarz bound (QUEUE item 96).
+     - So "C½ ⟺ sup J ≤ Cγ^r (γ < 3)" is PROVED (paper) in two lines, without "polynomial Q". That hypothesis is false as a sup: E1 and D2 are shell-1 points with exponential Q.
+     - The J-form is C½ restated, not a reduction.
+   - **Novelty.** The ξ = 0 term is S1. V is the 6|Δ, a ≠ b slice of the ordinary first-letter collision sum. No earlier Parseval split of the charge was found. Closest relative: Lemma CE (§7.8e), whose derivative frequencies were Fourier-slice relabellings of neighbouring-lens spectra (INFERENCE, unchecked here).
