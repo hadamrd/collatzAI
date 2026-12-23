@@ -93,4 +93,66 @@ theorem ae_504 (N : ℕ) (hN : 1 ≤ N) (T : ℝ) (hT : 0 < T) :
       ≤ 150000 * 3 ^ (N - 1) / T :=
   ae_of_num (by norm_num) (by norm_num) 150000 (by norm_num) rho_num_504 N hN T hT
 
+/-! ## Sharper constants for the same numerical criterion
+
+The neighboring negative checks concern only the sufficient inequality in
+`thmA_of_num`. They give no lower bound on the actual average energy.
+-/
+
+theorem rho_num_504_132635 :
+    3 * ((1 - (63 / 125 : ℝ)) / (1 + 63 / 125))
+      + 9 * ((1 - (63 / 125 : ℝ)) / (1 + 63 / 125)) * (Hm (63 / 125) + Hp (63 / 125))
+      ≤ 1 - 9 / 132635 := by
+  unfold Hm Hp Cinf G rep Pgeo
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, clsN]
+  norm_num
+
+theorem rho_num_504_gt_132634 :
+    1 - 9 / 132634 < 3 * ((1 - (63 / 125 : ℝ)) / (1 + 63 / 125))
+      + 9 * ((1 - (63 / 125 : ℝ)) / (1 + 63 / 125)) * (Hm (63 / 125) + Hp (63 / 125)) := by
+  unfold Hm Hp Cinf G rep Pgeo
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, clsN]
+  norm_num
+
+theorem thmA_504_132635 (K n : ℕ) (hn : 1 ≤ n) : BetThmAg.avgQ (Pgeo (63 / 125)) K n ≤ 132635 :=
+  thmA_of_num (by norm_num) (by norm_num) 132635 (by norm_num) rho_num_504_132635 K n hn
+
+theorem thmA_504_inf_132635 (n : ℕ) (hn : 1 ≤ n) : avgQinf (Pgeo (63 / 125)) n ≤ 132635 :=
+  thmA_of_num_inf (by norm_num) (by norm_num) 132635 (by norm_num) rho_num_504_132635 n hn
+
+open Classical in
+theorem ae_504_132635 (N : ℕ) (hN : 1 ≤ N) (T : ℝ) (hT : 0 < T) :
+    ((((range (3 ^ N)).filter (fun g => g % 3 = 2)).filter
+        (fun g => ∃ n ∈ Finset.Icc 1 N, T < QgInf g (Pgeo (63 / 125)) n)).card : ℝ)
+      ≤ 132635 * 3 ^ (N - 1) / T :=
+  ae_of_num (by norm_num) (by norm_num) 132635 (by norm_num) rho_num_504_132635 N hN T hT
+
+theorem rho_num_505_3470 :
+    3 * ((1 - (101 / 200 : ℝ)) / (1 + 101 / 200))
+      + 9 * ((1 - (101 / 200 : ℝ)) / (1 + 101 / 200)) * (Hm (101 / 200) + Hp (101 / 200))
+      ≤ 1 - 9 / 3470 := by
+  unfold Hm Hp Cinf G rep Pgeo
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, clsN]
+  norm_num
+
+theorem rho_num_505_gt_3469 :
+    1 - 9 / 3469 < 3 * ((1 - (101 / 200 : ℝ)) / (1 + 101 / 200))
+      + 9 * ((1 - (101 / 200 : ℝ)) / (1 + 101 / 200)) * (Hm (101 / 200) + Hp (101 / 200)) := by
+  unfold Hm Hp Cinf G rep Pgeo
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, clsN]
+  norm_num
+
+theorem thmA_505_3470 (K n : ℕ) (hn : 1 ≤ n) : BetThmAg.avgQ (Pgeo (101 / 200)) K n ≤ 3470 :=
+  thmA_of_num (by norm_num) (by norm_num) 3470 (by norm_num) rho_num_505_3470 K n hn
+
+theorem thmA_505_inf_3470 (n : ℕ) (hn : 1 ≤ n) : avgQinf (Pgeo (101 / 200)) n ≤ 3470 :=
+  thmA_of_num_inf (by norm_num) (by norm_num) 3470 (by norm_num) rho_num_505_3470 n hn
+
+open Classical in
+theorem ae_505_3470 (N : ℕ) (hN : 1 ≤ N) (T : ℝ) (hT : 0 < T) :
+    ((((range (3 ^ N)).filter (fun g => g % 3 = 2)).filter
+        (fun g => ∃ n ∈ Finset.Icc 1 N, T < QgInf g (Pgeo (101 / 200)) n)).card : ℝ)
+      ≤ 3470 * 3 ^ (N - 1) / T :=
+  ae_of_num (by norm_num) (by norm_num) 3470 (by norm_num) rho_num_505_3470 N hN T hT
+
 end BetA10c
