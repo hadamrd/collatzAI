@@ -1,0 +1,14 @@
+e387  B=20000 bits, R=8 orbits, window W=400 odd steps, seed=1
+exact model: P(1|1) = 5/6, P(1|0) = 1/6, lam2 = 2/3, carry density 1/2; spectrum of the 4-state (carry, prev bit) chain: [1.0, 0.5, -0.5, 0.0]
+(H) Holte, independent a+b:   lam2 = 0.50016 +- 0.00043 (must be 0.5), carry density 0.50050 (0.5)
+(M) model, iid n, n+(2n+1):   lam2 = 0.66658 +- 0.00026,  carry density 0.49983
+(F) frozen n=2^20000-1, first 400 odd steps: lam2 = 0.83252, P(1|1) = 0.99864, carry density 0.99218  (must look frozen: P(1|1) ~ 1)
+
+  k/B  bits/B carry dens      lam2      +- z vs (M)
+ 0.00   1.000    0.50003   0.66664 0.00009     0.23   (8/8 orbits alive)
+ 0.50   0.897    0.50006   0.66670 0.00010     0.44   (8/8 orbits alive)
+ 1.00   0.792    0.49994   0.66657 0.00011    -0.05   (8/8 orbits alive)
+ 1.50   0.687    0.50001   0.66674 0.00011     0.56   (8/8 orbits alive)
+ 2.00   0.581    0.50015   0.66663 0.00012     0.17   (8/8 orbits alive)
+ 3.00   0.373    0.50014   0.66658 0.00015     0.01   (8/8 orbits alive)
+ 4.00   0.162    0.50022   0.66662 0.00023     0.13   (8/8 orbits alive)
