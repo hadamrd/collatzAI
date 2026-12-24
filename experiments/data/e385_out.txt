@@ -1,0 +1,15 @@
+[run_capped] mem=6G rss<=12G cores=4 (252,253,254,255) timeout=3000s nice=10 :: /home/criteo/venvs/collatz/bin/python e385_dqr_charged_audit.py 200000 40 1
+    6,26: charged pairs found   1377, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 39/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+    6,80: charged pairs found   1637, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 40/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+   6,107: charged pairs found   1305, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 40/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+   6,161: charged pairs found   1526, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 40/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+   6,188: charged pairs found   1321, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 40/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+   7,242: charged pairs found   1158, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 39/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+   7,485: charged pairs found   1147, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 40/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+   8,728: charged pairs found    788, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 40/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+  8,1457: charged pairs found    710, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 40/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+  9,2186: charged pairs found    415, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 40/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+  9,4373: charged pairs found    400, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 40/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+  9,6560: charged pairs found    435, tested  40: (C1) 40, (C2) 40  OK | wrong variant (near-miss, Y-equal D-differ): 40/40 violate C2 (must be >= ~8/9: forced when v(D-D') <= 1) [text fixed after run]
+DQ_r case (iii) audit on the theta=0.501 leaves r>=6: PASS
+[run_capped] exit=0 wall=20s

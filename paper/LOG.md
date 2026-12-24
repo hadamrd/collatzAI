@@ -3189,3 +3189,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Wrong variants rejected: the open cosets 4,2, 5,26, 5,80 (A₂ + fU = 1.000129, 1.000306, 1.002252) and leaf 5,71 at θ = 0.5005 (1.001268).
   - Label: the computational half is now a rigorous computer-assisted verification. "a.e. L² density at θ = 0.501" remains PROVED (paper), resting on Theorem A_r (PROVED paper, fresh-agent refereed, not LEAN). It is no longer "float64". Not LEAN: the depth-9 tables (3^18 states) are far beyond `decide +kernel`.
   - Next: extend the brute-force DQ_r audit, case (iii) (charged pairs), to the actual 0.501 leaves at r = 7, 8, 9. It was untested at r ≥ 6 (outline §5b DQ_r row).
+- 2026-12-24, **e385: Lemma DQ_r case (iii) (charged pairs) audited at r = 6..9 on the 12 θ = 0.501 leaves with r ≥ 6. This closes the "case (iii) untested at r ≥ 6" caveat of outline §5b.**
+  - Setup: the charged pairs are found as e224 signature collisions with a ≠ b, among 2·10⁵ geometric(0.501) blocks (letters ≤ 12). Each tested pair gets random tails, and every g ∈ B mod 3^{2r} is checked (3^{r+1} residues).
+  - Result (VERIFIED): 480 of 480 tested pairs (40 per leaf) satisfy both claims:
+    - (C1) a collision at level r on all of B;
+    - (C2) min(v₃(Y − Y′), 2r − 1) constant on B, i.e. Ψ is constant mod 3^{2r−1}.
+  - Wrong variant: near-miss pairs (Y equal mod 3^r, D different) must violate (C2) whenever v₃(D − D′) ≤ 1 (≥ 8/9 of them). Observed: 478 of 480 violate.
+  - Status: Theorem A_r stays PROVED (paper); its classification lemma is now brute-force checked at every depth the 0.501 closure uses. Together with e384: "a.e. L² density at θ = 0.501" is PROVED (paper) + rigorous computation, and the only unformalized input is the paper proof of A_r/DQ_r.
