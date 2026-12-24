@@ -1,0 +1,11 @@
+[run_capped] mem=4G rss<=12G cores=4 (252,253,254,255) timeout=600s nice=10 :: /home/criteo/venvs/collatz/bin/python experiments/e386_charged_inclusion_probe.py 4 9
+r=4 L=9  f(-1)~0.005692  #pairs 14838
+g0=   2 s=1 f=0.002706 ratio f/f(-1)=0.475  share of B-charged weight also charged at -1: 0.000
+g0=   5 s=1 f=0.001225 ratio f/f(-1)=0.215  share of B-charged weight also charged at -1: 0.000
+g0=   8 s=2 f=0.002779 ratio f/f(-1)=0.488  share of B-charged weight also charged at -1: 0.264
+g0=  11 s=1 f=0.001705 ratio f/f(-1)=0.300  share of B-charged weight also charged at -1: 0.000
+g0=  14 s=1 f=0.000678 ratio f/f(-1)=0.119  share of B-charged weight also charged at -1: 0.000
+g0=  17 s=2 f=0.003557 ratio f/f(-1)=0.625  share of B-charged weight also charged at -1: 0.206
+g0=  20 s=1 f=0.001376 ratio f/f(-1)=0.242  share of B-charged weight also charged at -1: 0.000
+g0=  23 s=1 f=0.000815 ratio f/f(-1)=0.143  share of B-charged weight also charged at -1: 0.000
+[run_capped] exit=0 wall=2s
