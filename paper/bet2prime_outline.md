@@ -330,6 +330,7 @@ Method:
 - It reproduces e222 exactly: 0.009841, 0.004979, 0.002294.
 - Letters ≤ 30, with the rigorous tail bound f ≤ f^T + 3^r E(2M^T + E), where E = 1 − (1−θ^30)^r ≈ 7·10⁻⁹.
 - "Certified" means certified given Theorem A_r (i.e. given DQ_r) and float64 rounding.
+  - *Update 2026-12-24:* for the θ = 0.501 tree the float64 caveat is removed. e384 verifies all 27 leaves in exact rationals (depth ≤ 7) or with proven rounding bounds (depth 8–9); worst margin 5.41e−5; fresh review HOLDS WITH CAVEATS. e385 brute-force audits DQ_r case (iii) at r = 6..9 on those leaves.
 
 Closing depth of each depth-7 coset (g mod 3⁶), tabulated by s = v₃(g+1):
 

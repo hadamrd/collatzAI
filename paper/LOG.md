@@ -3196,3 +3196,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - (C2) min(v₃(Y − Y′), 2r − 1) constant on B, i.e. Ψ is constant mod 3^{2r−1}.
   - Wrong variant: near-miss pairs (Y equal mod 3^r, D different) must violate (C2) whenever v₃(D − D′) ≤ 1 (≥ 8/9 of them). Observed: 478 of 480 violate.
   - Status: Theorem A_r stays PROVED (paper); its classification lemma is now brute-force checked at every depth the 0.501 closure uses. Together with e384: "a.e. L² density at θ = 0.501" is PROVED (paper) + rigorous computation, and the only unformalized input is the paper proof of A_r/DQ_r.
+- 2026-12-24, **Fresh-agent review of e384: HOLDS WITH CAVEATS.** The reviewer's independent code reproduces every checked value (scratch scripts, not committed):
+  - Exact brute force over all r-blocks from the definition (counting pairs with different first letters directly; no recursion, no injectivity claim): margins +5.411199e−5 (5,71) and +6.363405e−5 (5,53), the same digits as e384.
+  - Its own GPU recursion with long-double accumulation: 9,6560 fT = 0.002606044089, identical. The signature agrees with the log-free charged criterion on 1394 pairs with 0 mismatches.
+  - The r-indexing matches Lean: 9w₃(½) = 0.010084. The partition holds residue by residue (2187 residues mod 3^8).
+  - Caveats: (medium) the result feeds a PROVED (paper) theorem, not LEAN; (low) e384's internal float-vs-exact check shares the recursion code, a gap the brute force fills; (low) it assumes IEEE round-to-nearest in the GPU double atomicAdd/dot, with no FP64 emulation. Not an issue: −1 lies in leaf 9,6560, and Theorem A_r gives a.e. g, not every g.
+  - Status line: "a.e. L² density at θ = 0.501" is PROVED (paper), given Theorem A_r, with a rigorous computer-assisted certificate (e384, independently reproduced) and the DQ_r classification audited at every depth used (e385). Not LEAN.

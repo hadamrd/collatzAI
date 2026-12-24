@@ -153,7 +153,7 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
   - **Next lemma:** Lemma CE (finite Fourier-slice identity, l2_geometry §7.8e).
   - Lean builds need `run_capped.sh --mem=0 --nodata --rss=16`.
 - **Before framing a programme-level consequence, grep §7.8e/f/h.** Three 2026-12-22 readings were restatements or overreach (7.8l, 7.8m, 7.8o).
-- **θ = 0.501, whole minus half closes at depth 9** (e348, 27 cosets, margin 5.4e−5; fresh agent HOLDS WITH CAVEATS). Given Theorem A_r, a.e. L² density at θ = 0.501: PROVED (paper), computer-assisted (float64), single θ, not LEAN. The depth-9 limit is θ ≈ 0.50098; θ_c = 0.500242 is the hard limit of any coset method (−1 renewal, outline §5b).
+- **θ = 0.501, whole minus half closes at depth 9** (e348, 27 cosets, margin 5.4e−5; fresh agent HOLDS WITH CAVEATS). Given Theorem A_r, a.e. L² density at θ = 0.501: PROVED (paper), computer-assisted and now rigorous (e384: exact rationals at depth ≤ 7, proven float64 error bounds at depth 8–9, worst margin 5.41e−5; fresh review HOLDS WITH CAVEATS; e385 audits DQ_r case (iii) at r = 6..9), single θ, not LEAN. The depth-9 limit is θ ≈ 0.50098; θ_c = 0.500242 is the hard limit of any coset method (−1 renewal, outline §5b).
 - **Dead (2026-12-22):** I37/I38 blow-up and shell-monotonicity framing. It restates §5b; CONJ Ms is false at 0.5002 (e366 exact window chain); ν's energy is infinite on (½, θ_c]. Before any claim about −1, shells or cosets, **grep outline §5b** (e229, e234–e238).
 - Z-track (Collatz zeta, collatz_zeta.md): Z1 PROVED (paper), Z2 edge ≈ 0, Z3 parked.
 - Other Lean candidates: Lemma CE (finite Fourier-slice identity, l2_geometry §7.8e); the Z1 identity.
