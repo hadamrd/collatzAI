@@ -1,0 +1,22 @@
+[run_capped] mem=4G rss<=12G cores=4 (252,253,254,255) timeout=1500s nice=10 :: /home/criteo/venvs/collatz/bin/python experiments/e388_untied_rate_minus1.py 80 30 300 0.5 0.501 0.55 0.6 0.4
+theta=0.5: kappa0(odd-locked)=0.800000  even-locked=0.200000  rho0=0.555556
+   untied ratio at j = {6: 0.821584, 11: 0.823003, 21: 0.822574, 41: 0.822103, 80: 0.82164}
+   final ratio / kappa0 = 1.02705   final ratio / even-locked = 4.108
+   top states (carry-before-test, D, share): [(2, -8, np.float64(0.146)), (-2, 8, np.float64(0.146)), (-2, 10, np.float64(0.0486)), (2, -10, np.float64(0.0486)), (-4, 16, np.float64(0.0402)), (4, -16, np.float64(0.0402))]
+theta=0.501: kappa0(odd-locked)=0.797230  even-locked=0.200105  rho0=0.555260
+   untied ratio at j = {6: 0.81907, 11: 0.820497, 21: 0.820061, 41: 0.819585, 80: 0.819121}
+   final ratio / kappa0 = 1.02746   final ratio / even-locked = 4.093
+   top states (carry-before-test, D, share): [(2, -8, np.float64(0.1447)), (-2, 8, np.float64(0.1447)), (2, -10, np.float64(0.0484)), (-2, 10, np.float64(0.0484)), (4, -16, np.float64(0.0403)), (-4, 16, np.float64(0.0403))]
+theta=0.55: kappa0(odd-locked)=0.668689  even-locked=0.202278  rho0=0.542144
+   untied ratio at j = {6: 0.706885, 11: 0.708703, 21: 0.70801, 41: 0.707465, 80: 0.70699}
+   final ratio / kappa0 = 1.057277   final ratio / even-locked = 3.495
+   top states (carry-before-test, D, share): [(2, -8, np.float64(0.0842)), (-2, 8, np.float64(0.0842)), (4, -16, np.float64(0.0384)), (-4, 16, np.float64(0.0384)), (2, -10, np.float64(0.0367)), (-2, 10, np.float64(0.0367))]
+theta=0.6: kappa0(odd-locked)=0.551471  even-locked=0.198529  rho0=0.531250
+   untied ratio at j = {6: 0.616484, 11: 0.618903, 21: 0.618726, 41: 0.618669, 80: 0.618116}
+   final ratio / kappa0 = 1.12085   final ratio / even-locked = 3.113
+   top states (carry-before-test, D, share): [(2, -8, np.float64(0.0396)), (-2, 8, np.float64(0.0396)), (4, -16, np.float64(0.0274)), (-4, 16, np.float64(0.0274)), (2, -10, np.float64(0.0224)), (-2, 10, np.float64(0.0224))]
+theta=0.4: kappa0(odd-locked)=1.108374  even-locked=0.177340  rho0=0.591837
+   untied ratio at j = {6: 1.114415, 11: 1.114921, 21: 1.114876, 41: 1.114817, 80: 1.114719}
+   final ratio / kappa0 = 1.005724   final ratio / even-locked = 6.286
+   top states (carry-before-test, D, share): [(2, -8, np.float64(0.2745)), (-2, 8, np.float64(0.2745)), (-2, 10, np.float64(0.0521)), (2, -10, np.float64(0.0521)), (2, -6, np.float64(0.0442)), (-2, 6, np.float64(0.0442))]
+[run_capped] exit=0 wall=4s
