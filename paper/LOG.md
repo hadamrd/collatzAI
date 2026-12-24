@@ -3181,3 +3181,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - ||(3/2)^n|| ≥ 0.8945^n for 20 ≤ n ≤ 20000;
     - longest equal-digit run in 2^n base 3 is 17 for n ≤ 4000.
   - Lemma D: no transfer (unchanged). Next: back to the W_D near-tied renewal at g = 2 (I41 v2).
+- 2026-12-24, **e384: the θ = 0.501 full closure is now rigorously verified, with no float64 caveat.** At θ = 501/1000 exactly, all 27 leaf cosets of the e348 tree satisfy A₂ + fU < 1, with A₂ = 1497/1501 and fU = e224's rigorous truncation bound (letters ≤ 30, tail E = 1 − (1 − θ³⁰)^r).
+  - Depth ≤ 7 (22 leaves): EXACT integer arithmetic (an independent CPU code path); margins are exact Fractions. Worst margin 5.411199e−5 (coset 5,71); next 6.36e−5 (5,53) and 1.39e−4 (6,161).
+  - Depth 8–9 (5 leaves, up to 3^18 states): float64 with a proven a-priori rounding bound (recursive summation γ_n for nonnegative terms in any order, N_p = A·3^{2p} terms per class; every quantity bounded in the unfavourable direction, evaluated in Fractions). Worst rigorous margin 5.77e−5 (9,6560) against a proven slack of 4.3e−7.
+  - Bound validated: at depth ≤ 7 the float path's actual error (≤ 4e−16) is below the proven slack (7e−12 to 5e−9) on every leaf. The values match the e348 dump to ≤ 4e−16.
+  - Partition re-checked exactly: the 27 leaves are pairwise disjoint and have Haar mass 1 in g ≡ 2 mod 3.
+  - Wrong variants rejected: the open cosets 4,2, 5,26, 5,80 (A₂ + fU = 1.000129, 1.000306, 1.002252) and leaf 5,71 at θ = 0.5005 (1.001268).
+  - Label: the computational half is now a rigorous computer-assisted verification. "a.e. L² density at θ = 0.501" remains PROVED (paper), resting on Theorem A_r (PROVED paper, fresh-agent refereed, not LEAN). It is no longer "float64". Not LEAN: the depth-9 tables (3^18 states) are far beyond `decide +kernel`.
+  - Next: extend the brute-force DQ_r audit, case (iii) (charged pairs), to the actual 0.501 leaves at r = 7, 8, 9. It was untested at r ≥ 6 (outline §5b DQ_r row).

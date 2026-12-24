@@ -1,0 +1,37 @@
+[run_capped] mem=0G rss<=12G cores=8 (248,249,250,251,252,253,254,255) timeout=3600s nice=10 :: /home/criteo/venvs/collatz/bin/python e384_rigorous_0501.py
+leaves: 27; Haar mass sum = 1; pairwise disjoint: True; all g0 = 2 mod 3: True
+A2 = 1497/1501 = 0.9973351099;  1 - A2 = 2.664890e-03
+     4,5 EXACT   margin = 1.382366e-03  fT = 0.001282483535  (dump fT diff 2.1e-16)  float err 2.1e-16 <= proven slack 7.1e-12: True
+    4,11 EXACT   margin = 8.743199e-04  fT = 0.001790529556  (dump fT diff 3.8e-16)  float err 3.8e-16 <= proven slack 7.1e-12: True
+    4,14 EXACT   margin = 1.923982e-03  fT = 0.000740867591  (dump fT diff 3.1e-16)  float err 3.1e-16 <= proven slack 7.1e-12: True
+    4,20 EXACT   margin = 1.216811e-03  fT = 0.001448038480  (dump fT diff 1.8e-16)  float err 1.8e-16 <= proven slack 7.1e-12: True
+    4,23 EXACT   margin = 1.771887e-03  fT = 0.000892962553  (dump fT diff 3.8e-16)  float err 3.8e-16 <= proven slack 7.1e-12: True
+     5,2 EXACT   margin = 1.214563e-03  fT = 0.001450250594  (dump fT diff 1.1e-16)  float err 1.1e-16 <= proven slack 6.4e-11: True
+     5,8 EXACT   margin = 7.363101e-04  fT = 0.001928503828  (dump fT diff 3.6e-16)  float err 3.6e-16 <= proven slack 6.4e-11: True
+    5,17 EXACT   margin = 1.076572e-03  fT = 0.001588241383  (dump fT diff 3.9e-16)  float err 3.9e-16 <= proven slack 6.4e-11: True
+    5,29 EXACT   margin = 1.321218e-03  fT = 0.001343595590  (dump fT diff 6.0e-17)  float err 6.0e-17 <= proven slack 6.4e-11: True
+    5,35 EXACT   margin = 1.498166e-03  fT = 0.001166647730  (dump fT diff 2.0e-16)  float err 2.0e-16 <= proven slack 6.4e-11: True
+    5,44 EXACT   margin = 9.655191e-04  fT = 0.001699294747  (dump fT diff 1.3e-16)  float err 1.3e-16 <= proven slack 6.4e-11: True
+    5,53 EXACT   margin = 6.363405e-05  fT = 0.002601179552  (dump fT diff 2.5e-17)  float err 2.5e-17 <= proven slack 6.5e-11: True
+    5,56 EXACT   margin = 1.669993e-03  fT = 0.000994820976  (dump fT diff 3.8e-16)  float err 3.8e-16 <= proven slack 6.4e-11: True
+    5,62 EXACT   margin = 1.158017e-03  fT = 0.001506797013  (dump fT diff 2.7e-16)  float err 2.7e-16 <= proven slack 6.4e-11: True
+    5,71 EXACT   margin = 5.411199e-05  fT = 0.002610701787  (dump fT diff 1.6e-16)  float err 1.6e-16 <= proven slack 6.5e-11: True
+    6,26 EXACT   margin = 6.149659e-04  fT = 0.002049786604  (dump fT diff 1.2e-16)  float err 1.2e-16 <= proven slack 5.8e-10: True
+    6,80 EXACT   margin = 3.969058e-04  fT = 0.002267846404  (dump fT diff 1.7e-16)  float err 1.7e-16 <= proven slack 5.8e-10: True
+   6,107 EXACT   margin = 1.218035e-03  fT = 0.001446718009  (dump fT diff 2.7e-17)  float err 2.7e-17 <= proven slack 5.8e-10: True
+   6,161 EXACT   margin = 1.394522e-04  fT = 0.002525299831  (dump fT diff 3.4e-16)  float err 3.4e-16 <= proven slack 5.8e-10: True
+   6,188 EXACT   margin = 1.384812e-03  fT = 0.001279940587  (dump fT diff 3.2e-16)  float err 3.2e-16 <= proven slack 5.8e-10: True
+   7,242 EXACT   margin = 4.728165e-04  fT = 0.002191831594  (dump fT diff 7.5e-17)  float err 7.5e-17 <= proven slack 5.3e-09: True
+   7,485 EXACT   margin = 7.127233e-04  fT = 0.001951924915  (dump fT diff 1.2e-16)  float err 1.2e-16 <= proven slack 5.3e-09: True
+   8,728 FLOAT+B margin = 9.558290e-04  fT = 0.001708598361  (dump fT diff 0.0e+00)  proven slack 4.7e-08, rho = 1.8e-08
+  8,1457 FLOAT+B margin = 7.634539e-04  fT = 0.001900973192  (dump fT diff 0.0e+00)  proven slack 4.7e-08, rho = 1.8e-08
+  9,2186 FLOAT+B margin = 1.007732e-03  fT = 0.001656029546  (dump fT diff 0.0e+00)  proven slack 4.3e-07, rho = 1.6e-07
+  9,4373 FLOAT+B margin = 1.152979e-03  fT = 0.001510783058  (dump fT diff 0.0e+00)  proven slack 4.3e-07, rho = 1.6e-07
+  9,6560 FLOAT+B margin = 5.771511e-05  fT = 0.002606044089  (dump fT diff 0.0e+00)  proven slack 4.3e-07, rho = 1.6e-07
+ALL LEAVES CERTIFIED: True;  worst rigorous margin = 5.411199e-05
+Wrong variants (must be rejected):
+  open coset 4,2: A2 + fU = 1.000129  rejected: True
+  open coset 5,26: A2 + fU = 1.000306  rejected: True
+  open coset 5,80: A2 + fU = 1.002252  rejected: True
+  leaf 5,71 at theta = 0.5005: A2 + fU = 1.001268  rejected: True
+[run_capped] exit=0 wall=118s
