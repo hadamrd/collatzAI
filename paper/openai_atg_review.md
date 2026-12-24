@@ -107,3 +107,79 @@ archimedean-small u.
   a short-sum, multiplicative-character problem mod 3^n with g-dependent weights. It is not a phase-alignment
   problem. ATG offers no upper bound on such sums: its outputs are lower bounds on prices and Diophantine
   separation.
+
+## Addendum 2 (2026-12-24): can the Collatz cycle equation or "(3/2)^n far from integers" be fed to ATG Thm 1.1 / 16.4 / 16.7?
+
+Question (outside advisor): encode n(2^m − 3^k) = Σ_{i<k} 3^{k−1−i}2^{a_i}, or a lower bound for ||(3/2)^n||, as an
+algebraic tensor T approximating a product of diagonals X so that Theorem 16.7 (transfer through a finite prime)
+applies at p = 2. Sources read: ATG main.tex lines 107–430 (Thm 1.1, Cor 1.2, field trace) and 5560–6447 (§16:
+Def 16.1, Lemmas 16.2–16.3, Thm 16.4 at l. 5931, Thm 16.7 at l. 6207). An independent fresh-agent read, given only the
+question and the source, reached the same verdict (≈ 90 % confidence) and contributed obstruction 5 and the Mahler correction.
+
+**What 16.7 needs (SOURCED, l. 6138–6239).** A sequence (parameter J → ∞) of tensors T over number fields K ⊇ K₀, of size
+H with P ≤ H ≤ P·poly(J), such that (i) at one complex embedding ι(T) is within 2^{−P^{1/5}} of X; (ii) at 2-adic places Σ of
+weight ≥ 1/poly, T is within 2^{−Q} of F_v(θ_v), where θ is a *generic* point of a fixed variety over K₀ (evaluation at θ
+injective on the coordinate ring, l. 6141–6143) and Q/P is superpolynomial; (iii) on half of every sheet, the complex
+specializations of F_v have certified price ≤ w − g, g ≥ 1/poly. Conclusion: no such T. It is a p-adic transcendence
+statement about θ, proved by a field trace whose multiplier is large at Σ and suppresses all other places.
+
+**Verdict (INFERENCE): no direct encoding. Five obstructions; each one alone rules out the natural encodings.**
+1. *K = Q collapse.* Both problems live over Q. With K = Q, Thm 16.4 is void: it needs archimedean places of weight ρ > 0
+   other than ι's (l. 5941), and Q has one. In 16.7 the trace is the identity, and with a 0-dimensional parameter space the
+   hypotheses read X = F + G + L (F of price ≤ w − g, G ≡ 0 mod 2^q, L small): exactly Thm 1.1 / Cor 1.2. The new
+   power of ATG ("conjugates may have huge entries if their price is small", l. 109–113) needs a field with many
+   embeddings; neither problem supplies one. Splitting 2 in a larger field gains nothing either, because the weights d_v of
+   the places above 2 always sum to 1 (l. 5829–5830), and Q already meets "weight ≥ 1/poly".
+2. *No generic 2-adic point.* A positive-dimensional parameter space needs a transcendental 2-adic θ (in the Leopoldt and
+   p-adic Schanuel papers: p-adic logarithms). Every 2-adic quantity in both problems is rational and exactly known
+   (3^n mod 2^n is an integer; 3 has order 2^{n−2} mod 2^n). The difficulty of ||(3/2)^n|| sits at the real place.
+   Even if a 2-adic transcendental (e.g. log₂-adic 9) is inserted, genericity is used only to build the chart
+   (l. 6138–6161); no approximation property of θ enters, and the scalar case collapses as in 1.
+3. *Precision regime.* Cor 1.2 needs b_n/q_n → 0 (denominator bits negligible against congruence bits); 16.7 needs Q/H
+   superpolynomial; 16.4 needs ρQ ≥ H/g⁴. A hypothetical ||(3/2)^n|| < c^n gives an integer 3^n − p·2^n of size (2c)^n:
+   precision ~ n log(1/c) bits against height ~ n log 3: a bounded ratio. A Collatz cycle gives exact identities plus
+   2^m/3^k − 1 ≤ k/(3 n_min): precision log n_min against height k. Classical proofs bridge bounded ratios with
+   auxiliary polynomials (Thue–Siegel–Roth–Ridout; Beukers–Dubickas–Zudilin Padé approximants for (3/2)^n). In ATG's
+   own applications that bridge is the problem-specific part (abc: Witt jets and integral probes; Schanuel: periods and
+   monodromy), not §16.
+4. *One solution is invisible to price.* By ATG's sum rule (eq. A-sum, l. 5635), adding or removing one simple tensor
+   moves the price P of any tensor by at most Δ·log(1 + 2^{−P/Δ}) ≤ Δ ≤ 3 bits (PROVED (paper), from the stated rule). A
+   cycle is a "count = 0?" question over ≈ C(m,k) configurations a. A tensor that sums over the configurations cannot
+   see a single solution. A tensor built from the solution falls under obstruction 3. The 2026-12-22 no-go ("product-formula arguments see sizes,
+   not counts") survives: ATG's price counts the shared bits of one tensor (a dimension), not solutions in a family.
+5. *Certificates hold at every complex assignment* (Def 16.1, l. 5693–5706; found by the fresh agent). A tensor given by one
+   global Z-polynomial formula, such as a transfer-matrix product of the maps x ↦ (3x + 2^{a_i})/2^{e_i} or a character sum
+   Σ_a ζ_D^{jS(a)} over K = Q(ζ_D), D = 2^m − 3^k (which even has the field-trace shape), has the same certificate bound at
+   every embedding, ι included. If that bound is below w, Thm 1.1 / Lemma 16.2 already forbid (i), and nothing is
+   transferred between places. If it is not below w, (iii) fails. ATG needs "close to X at ι, cheap elsewhere", which a
+   Galois-uniform formula cannot be. In addition, a cycle is a divisibility D | S(a) with D odd, its primes moving with (k, m),
+   while ATG's arithmetic is divisibility by 2^q at a fixed prime.
+
+**What ATG would buy through its downstream claims (CONDITIONAL on the unrefereed effective-abc manuscript, Main Thm:
+c ≤ max{tow₆(10^15·N), rad(abc)^{1+ε}}, N = 1 + ⌈1/ε⌉; derivations elementary, INFERENCE):**
+- ||(3/2)^n|| ≥ (1/6)·3^{−εn/(1+ε)} once 3^{n} exceeds the tower (triple r + p·2^n = 3^n after removing the common power of 3).
+  Mahler (1957, via Ridout) already has ||(3/2)^n|| > e^{−εn} for large n, *ineffectively* (SOURCED from memory). So
+  the advisor's "best known c ≈ 0.58" is the best *effective* bound (Zudilin 2007), and the gain would be making Mahler
+  effective. But the threshold is a tower of height 6, so it does not touch the verified range
+  (Kubina–Wunderlich: ||(3/2)^n|| > (3/4)^n for n ≤ 4.7·10^8, SOURCED from memory) and does not finish Waring's g(k) in practice.
+- 2^n in base 3: an inner block of L equal digits 0 (or 2) gives 2^n = A·3^{j+L} + B, B < 3^j; abc gives
+  L ≤ ε·n·log₃2 + log₃6. Ineffectively this is Ridout's o(n); the effective count of nonzero digits is Stewart (1980).
+- Collatz cycles: nothing. abc gives |2^m − 3^k| ≥ 3^{k(1−ε)}, which is *weaker* than Baker–Wüstholz,
+  |2^m − 3^k| ≥ 3^k·k^{−C}. The binding part of the cycle problem is combinatorial (does some admissible a give
+  (2^m − 3^k) | S(a)?), and no Diophantine-approximation input addresses it.
+
+**Checks (e369, VERIFIED, exact integers; data/e369_out.txt):**
+- A. m = ⌈k log₂3⌉, k ≤ 2·10^5: |2^m − 3^k| = 3^k·k^{−c_eff} with c_eff ∈ [0.84, 1.36] at every record. The cycle bound
+  n_min ≤ k/(3 log(2^m/3^k)) peaks at 9.8·10^11 ≈ 2^{39.8} (k = 190537). So Baker-quality separation holds in the data, and
+  the abc form (δ ≤ ε) is far weaker than the truth (δ = 7.9·10^{−5} at k = 190537).
+- B. ||(3/2)^n|| ≥ 0.8945^n for 20 ≤ n ≤ 20000 (worst n = 29); references 0.5803 (Zudilin, proved) and 3/4 (Waring).
+  Control: φ^n (Pisot) gives slope −0.4812 = −log φ exactly, so an exponential approach would have been detected.
+- C. 2^n base 3, n ≤ 4000: longest inner run of 0s or 2s is 17 (n = 3719), ≈ 1.17·log₃(positions), i.e. random-model size.
+  Control: 4^50 in base 2 shows its run of 100 zeros.
+
+**Caveat on obstruction 3 (from the fresh agent).** The abc manuscript itself does reach a problem below the Liouville
+threshold, by building auxiliary integer matrices from one triple. So "sub-Liouville ⇒ inapplicable" is not a theorem
+about auxiliary constructions in general. For these two problems, which are three-term S-unit questions, that machine
+*is* the abc theorem, and the route is to cite abc (above).
+
+**Transfer to Lemma D:** none (unchanged from §4 and addendum 1).

@@ -3165,3 +3165,19 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The identity HOLDS (exact Fraction audit).
   - CORRECTION: "given polynomial Q, C½ ⟺ J bound" is a tautology, since V ≤ (5/3)^{r−1} trivially. The J-form is C½ restated.
   - CORRECTION: V and J depend on g mod 3^{r−1}; the V range at r = 6 is [0.242, 0.714] (half_ae_lq §8.8).
+- 2026-12-24, **ATG encoding question (advisor): can the Collatz cycle equation or ||(3/2)^n|| be fed to ATG Thm 1.1 / 16.4 / 16.7 at p = 2? Answer: no direct encoding (INFERENCE; two independent reads agree, ≈ 90 %).** Details: openai_atg_review.md, addendum 2.
+  - Obstructions:
+    - K = Q collapse: 16.4 void (one archimedean place); 16.7 reduces to Thm 1.1.
+    - No generic 2-adic point in either problem.
+    - Precision regime: ATG needs Q/H superpolynomial; the problems supply a bounded ratio.
+    - The sum rule makes a single solution move the price by ≤ Δ ≤ 3 bits (PROVED (paper), from ATG's stated rule).
+    - Certificates hold at every complex assignment, so a global formula (transfer matrices, character sums over Q(ζ_D)) cannot be cheap off ι while close to X at ι (fresh agent).
+  - Via the unrefereed effective-abc manuscript (CONDITIONAL):
+    - ||(3/2)^n|| ≥ 3^{−εn}/6 beyond a tower-of-height-6 threshold: the effective form of Mahler 1957, which is ineffective; 0.58^n (Zudilin) is the best *effective* bound.
+    - Equal-digit blocks of 2^n in base 3 have length ≤ ε n log₃2 + O(1).
+    - Nothing for Collatz cycles: abc's |2^m − 3^k| ≥ 3^{k(1−ε)} is weaker than Baker–Wüstholz 3^k k^{−C}.
+  - e369 (VERIFIED, exact; controls trip):
+    - c_eff ∈ [0.84, 1.36] for k ≤ 2·10^5; the cycle bound n_min ≤ 2^{39.8};
+    - ||(3/2)^n|| ≥ 0.8945^n for 20 ≤ n ≤ 20000;
+    - longest equal-digit run in 2^n base 3 is 17 for n ≤ 4000.
+  - Lemma D: no transfer (unchanged). Next: back to the W_D near-tied renewal at g = 2 (I41 v2).
