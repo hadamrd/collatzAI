@@ -1,0 +1,10 @@
+e396  theta=0.501, rho=0.9, kappa0=0.79723, kappa0 theta^2/rho=0.2223
+ box RK=600, RD=1800: converged max omega 23.538309 (change over last 50 iters 0.00e+00)
+  odd lock (0,D): by u = v3(D): u=0: mean 11.623 max 14.745 (n=148)  u=1: mean 13.825 max 15.843 (n=48)  u=2: mean 16.595 max 17.979 (n=16)  u=3: mean 18.962 max 20.683 (n=6)  u=4: mean 23.538 max 23.538 (n=2)
+  even lock (D,D): by u = v3(D): u=0: mean 2.434 max 3.479 (n=50)  u=1: mean 3.971 max 4.543 (n=16)  u=2: mean 5.716 max 5.897 (n=6)  u=3: mean 7.504 max 7.504 (n=2)
+  obstruction family (2, -2+8*3^u): u=0: 4.202  u=1: 4.838  u=2: 5.511  u=3: 6.193  u=4: 6.916
+ control box RK=300, RD=1200: max omega 20.682856
+  odd lock (0,D): by u = v3(D): u=0: mean 10.627 max 14.439 (n=148)  u=1: mean 11.792 max 15.843 (n=48)  u=2: mean 12.960 max 17.979 (n=16)  u=3: mean 15.877 max 20.683 (n=6)  u=4: mean 9.584 max 9.584 (n=2)
+  even lock (D,D): by u = v3(D): u=0: mean 2.514 max 3.274 (n=24)  u=1: mean 4.096 max 4.382 (n=8)  u=2: mean 5.887 max 5.897 (n=4)
+  obstruction family (2, -2+8*3^u): u=0: 4.202  u=1: 4.838  u=2: 5.511  u=3: 6.193  u=4: 3.331
+ wrong variant rho=0.8 (< untied rate): max omega after 50/100/200 iters = 1.864e+02 / 7.080e+02 / 9.052e+03 (must keep growing)

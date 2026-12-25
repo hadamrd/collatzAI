@@ -3269,3 +3269,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Wrong variant [0.5003, 0.50032] fails (−2.3e−4), as it must.
   - Consequence: on this range no coset method of the A_r type reaches g = −1 at any depth, not just asymptotically. The 0.500242 hard limit of outline §5b is now a theorem (paper, computer-assisted) up to the last 2e−6.
   - Script: bisection added; data in e394_out_run1.txt and e394_out_run2.txt.
+
+- 2026-12-25, **e396: shape of the optimal potential of the untied −1 chain (VERIFIED, box-dependent; θ = 0.501, ρ = 0.9).** Object: ω = Σ_t ρ^{−t}E_t, computed by value iteration on |k| ≤ 600, |D| ≤ 1800, with the outside set to 0 (so every value is a lower bound); control box 300 × 1200.
+  - Odd locks (0, D): max ω by u = v₃(D) is 14.7, 15.8, 18.0, 20.7, 23.5 (u = 0..4), stable between boxes for u ≤ 3.
+  - Even locks: 3.5, 4.5, 5.9, 7.5.
+  - So the growth is about ×1.1–1.2 per 3-adic level, i.e. polynomial in |D| (exponent ≈ 0.1–0.17). Far below the equal-run worst case u!/(1−κ₀/ρ)^{u+1}: e395's (t+1)^u factor almost never materialises at depth.
+  - Obstruction family (2, −2+8·3^u): ω = 4.20, 4.84, 5.51, 6.19, 6.92. It grows with u at depth m = 0, so the optimal potential itself is not a function of the depth (confirms e390).
+  - Wrong variant ρ = 0.8 < rate 0.8193: max ω reaches 9e3 at 200 iterations and keeps growing.
+  - Caveat: lock means move ~10% between boxes, so these are lower bounds.
+  - INFERENCE: any finite-lookahead closed-form potential fails on a j-step version of the family. A certificate must use the global count of 3-adic near-coincidences of D, consistent with the "W_D in miniature" reading (I42). Untied rate < 1 stays CONJ.
