@@ -3255,3 +3255,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - **PROVED (paper, given the −1 chain formula and the renewal lemma; rigorous computation): φ_r → ∞ for every θ ∈ (½, 0.50024].** So no single-depth coset certificate covers the minus half eventually there, and the coset method's limit θ_c = 0.500242 is now proved to within 2e−6. Wrong variant: the length-3 family alone gives F(0.5002) = −1.35e−4 < 0 (stops at θ₃).
   - Side note: e237's printed renewal root uses one power of λ too few. This shifts λ by O(1e−7); A₂ + G(1) and θ_c are unaffected.
   - Not covered: "never closes at ANY depth" also needs inf_r φ_r ≥ 1 − A₂ at small r (VERIFIED float only, §5b).
+
+- 2026-12-25, **e395: equal-run lemma (PROVED, short; VERIFIED sharp).** With D fixed (equal letter pairs only), a passing state survives t digits with weight ≤ (t+1)^{v₃(D)}·κ₀^t.
+  - Proof: both parities pass only if 3 | D, with m ≤ v₃(D); one branch strictly lowers m, and every branch weighs ≤ κ₀.
+  - Check (θ = ½, t = 12, |D| ≤ 486, |k| ≤ 300, reachable sector): the max ratio is 1.0000, attained at a lock with 3 ∤ D, so the bound is sharp. The wrong variant without (t+1)^c reaches 1.95.
+  - Consequence (reduction, DRAFT): the untied rate can exceed κ₀ only through letter changes and 3-divisibility of D. "Untied rate < 1" reduces to a moment bound on (t+1)^{v₃(D)} along the conditioned D-walk. The open part is exactly how cheaply the walk reaches multiples of high powers of 3 (the pre-tied family of e390).

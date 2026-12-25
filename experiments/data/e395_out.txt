@@ -1,0 +1,2 @@
+e395 theta=0.5, t=12: max E_t/((t+1)^c kappa0^t) = 1.0000 at (k,D,c)=(0, -472, 0) (must be <= 1)
+  wrong variant (no (t+1)^c factor): max E_t/kappa0^t = 1.953 (must exceed 1)
