@@ -1,0 +1,8 @@
+lambda 0.8234913913565908
+1 share(v3(k+D)>=u)=2.600e-01  3^u*share=7.800e-01
+2 share(v3(k+D)>=u)=3.889e-02  3^u*share=3.500e-01
+3 share(v3(k+D)>=u)=6.381e-04  3^u*share=1.723e-02
+4 share(v3(k+D)>=u)=2.265e-07  3^u*share=1.834e-05
+5 share(v3(k+D)>=u)=0.000e+00  3^u*share=0.000e+00
+6 share(v3(k+D)>=u)=0.000e+00  3^u*share=0.000e+00
+exact pre-tied share 1.342e-04

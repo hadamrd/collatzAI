@@ -3234,3 +3234,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - θ = 0.6: e = 2 gives 0.75–0.84; e = 3 gives 0.6–0.67.
   - The e = 2 values continue to depth 9 at θ = 0.501 (e348: 0.55–0.64). So the tree near −1 is "φ_r times a profile F(e)": the closing depth of a shell-s coset is set by φ_r and the excess.
   - **Mechanism refuted (e391b, r = 4, 5, θ = ½):** the neighbour cosets (e = 2) share only 21–26% of their charged weight with the −1 coset, and they carry only 12.8% of φ's own charged pairs. The guess "neighbours inherit −1's locked pairs through v₃(Ψ″(−1)) ≥ e" explains about a quarter. CONJ M stays a coincidence of weights between mostly different pair families.
+
+- 2026-12-25, **e392: the e390 obstruction states carry almost no weight (VERIFIED).**
+  - Real start, θ = 0.501, box 1000, 60 digits: the share of untied mass on states with v₃(k + D) ≥ 1 is 0.3–5% (uniform reference: 33%). At ≥ 2 it is below 1e−3. The rate is 0.8193 at j = 60, and the box loss is 1e−253.
+  - The Perron vector on V (box 240, λ = 0.8235) gives shares 0.26, 3.9e−2, 6.4e−4, 2.3e−7, 0 for v₃(k + D) ≥ 1, …, 5. 3^u × share is 0.78, 0.35, 0.017, 1.8e−5: **superexponential decay** in u, as the depth lemma predicts (|k + D| ≥ 3^u needs |D| ~ 3^u, and every change of D costs a non-equal pair, weight ≤ ≈ 0.34).
+  - CONJ (P1-core, "pre-tied starvation"): the untied −1 chain has rate < 1 for θ ≥ ½. The leading mode is the odd lock (≈ 1.03·κ₀), and pre-tied mass decays superexponentially in v₃(k + D).
+  - Why this is still not a proof (INFERENCE, e390): a pointwise potential must be ≥ (A₂/κ′)^u on deep locks and ≈ 0.2 times that on the states one cheap step away, recursively. So it must anticipate chains of 3-adic coincidences: W_D in miniature. The obstruction is now explicit and one-dimensional.

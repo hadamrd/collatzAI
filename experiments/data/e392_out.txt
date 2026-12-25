@@ -1,0 +1,12 @@
+e392 theta=0.501 box 1000 J=60
+uniform reference: 3^u * share(u): [np.float64(0.994), np.float64(0.982), np.float64(0.947), np.float64(0.842), np.float64(0.528), np.float64(0.0), np.float64(0.0)]
+j=  1 mass=1.020e-02 ratio=0.31837 exact pre-tied share=0.1579  3^u*share(u), u=1..7: [np.float64(0.01), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]  lost(box)=0.0e+00
+j=  2 mass=6.932e-03 ratio=0.67939 exact pre-tied share=0.0597  3^u*share(u), u=1..7: [np.float64(0.016), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]  lost(box)=0.0e+00
+j=  3 mass=5.364e-03 ratio=0.77383 exact pre-tied share=0.0301  3^u*share(u), u=1..7: [np.float64(0.019), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]  lost(box)=0.0e+00
+j=  5 mass=3.565e-03 ratio=0.81877 exact pre-tied share=0.0191  3^u*share(u), u=1..7: [np.float64(0.025), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]  lost(box)=0.0e+00
+j= 10 mass=1.328e-03 ratio=0.82049 exact pre-tied share=0.0178  3^u*share(u), u=1..7: [np.float64(0.034), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]  lost(box)=0.0e+00
+j= 20 mass=1.829e-04 ratio=0.82005 exact pre-tied share=0.0169  3^u*share(u), u=1..7: [np.float64(0.054), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]  lost(box)=0.0e+00
+j= 30 mass=2.511e-05 ratio=0.81978 exact pre-tied share=0.0162  3^u*share(u), u=1..7: [np.float64(0.076), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]  lost(box)=2.8e-288
+j= 40 mass=3.438e-06 ratio=0.81958 exact pre-tied share=0.0156  3^u*share(u), u=1..7: [np.float64(0.099), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]  lost(box)=1.9e-271
+j= 50 mass=4.696e-07 ratio=0.81942 exact pre-tied share=0.0151  3^u*share(u), u=1..7: [np.float64(0.123), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]  lost(box)=3.3e-261
+j= 60 mass=6.403e-08 ratio=0.81929 exact pre-tied share=0.0146  3^u*share(u), u=1..7: [np.float64(0.147), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]  lost(box)=1.5e-253
