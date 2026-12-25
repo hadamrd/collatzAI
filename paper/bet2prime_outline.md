@@ -495,6 +495,14 @@ Reading:
 - Consequence (PROVED part): on (½, θ₃) no single depth can certify the whole minus half eventually, since f_r(B_r(−1)) is unbounded.
 - The full renewal (all g_j, certified lower bound, float standard) pushes this to 0.500242.
 
+*Structure of the −1 chain (2026-12-25; e388–e392; fresh review HOLDS WITH CAVEATS, corrections applied; LOG 2026-12-25).*
+- **Note:** the T-twist is vacuous for r ≥ 2. Digit 0 forces a ≡ b (mod 6), hence T(a) ≡ T(b) (mod 3). So the condition "T(1) ≡ T(7) (mod 3)" in the example above is automatic.
+- **Defect coordinates (PROVED, algebra).** Put n = 4c + D and k = n/3 at passing states. The odd branch is k ↦ (d − k)/3; the even branch is k ↦ (k + 2D + d)/3; and D ↦ D + d. The reachable chain lives on {D even, c even}, an invariant set; the c-odd sector is unreachable and faster.
+- **Locks (PROVED).** k = 0 (c = −D/4) is fixed by equal odd pairs, with rate κ₀ = 3(1−θ)²/(1−θ⁴) (0.8 at ½). k = D (c = D/2) is fixed by equal even pairs, with rate 3Σ_{x even}p_x² (0.2 at ½). At g = −1 the odd lock is a pair whose letter sums differ by D and whose later letters are equal and odd: the alternating tail D·Σ(−3)^i = D/4 is cancelled by the prefix.
+- **Untied rate.** It is 0.821918 at ½ (exact spectral radius on the reachable sector, stable in the box and the letter cap) and 0.618 at 0.6. That is 1.027·κ₀ at ½, so κ₀ is a strict lower bound (VERIFIED; PROVED as a lower bound).
+- **Depth lemmas (PROVED).** Let m = min(v₃k, v₃(k − D)). Equal letters never increase m, and one parity strictly decreases it; m ≥ j forces max(|k|, |D|) ≥ 3^j; and every transition satisfies m(s′) ≤ v₃(k + D).
+- **Obstruction to a certificate (PROVED).** The reachable states (2, −2 + 8·3^u) have depth 0 and reach the depth-u lock with weight κ₀θ². So no potential that is a function of m certifies a rate < 1 on the infinite chain. These states carry superexponentially small Perron weight from v₃(k + D) ≥ 3 on (VERIFIED, e392b). So "untied rate < 1" stays **CONJ** (VERIFIED 0.82): an equidistribution/localization statement, W_D in miniature.
+
 *Consequences.*
 - (Conditional, PROVED given the premises.) **CONJ M + (φ_r → 0) ⇒ for each θ > θ_c, every coset closes at one finite depth, so (given Theorem A_r) a.e. g on the minus half has an L² density.** This would move Theorem A's threshold from 0.503973 to 0.50024.
   - At θ = 0.501 it needs CONJ M only at depth 9.
