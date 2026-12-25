@@ -10,9 +10,11 @@ Any sub-family of excursions gives a valid lower bound (all terms are >= 0).  He
   classes = max summands into one state per digit); we use G_low = Ghat * (1 - 10 gamma_N), then exact Fractions.
   The D-range |D| <= LMAX*(LC-1) is never left, so no mass is dropped except letters > LC and lengths > LMAX.
 Chain: e237's (c, D) chain; tied self-loop A2 = 3(1-theta)/(1+theta) is exact (all letters).
-Certificate: an exact sign test F(theta_t) = A2(theta_t) + G_low(theta_t) - 1 > 0 at a rational theta_t, plus
-monotonicity: F' <= A2' + |G_low'| < 0 on [1/2, theta_t] because A2' <= -6/(1+theta_t)^2 and
-|G_low'| <= G_low_max * max_path |d log w / d theta| (bound printed), so F > 0 on (1/2, theta_t].
+Certificate (CORRECTION 2026-12-25, fresh review: the monotonicity argument first described here is NOT used, it
+fails since |G'| <= 5.5): an adaptive interval grid on [1/2, 0.50024]; on [t, t+h] every letter weight keeps the factor
+(1 - h/(1-t)) and A2 decreases, so F >= A2(t+h) + G_low(t) (1 - h/(1-t))^(2 LMAX) - 1, tested in exact Fractions.
+Float caveats (review): weights are computed at float(theta) with libm pow (<= 3e-13 relative, inside the x10 slack),
+and gradual underflow (absolute ~1e-295) is negligible.
 Checks: (i) the l = 3 term against the closed form g_3 of e238 (truncated <= closed form, close for large LC);
 (ii) float comparison with e237 (J = 120): G(1) = 6.43e-4 at 1/2; (iii) wrong variant: dropping excursions of length
 >= 4 must give a smaller theta (the old theta_3 = 0.50014917).

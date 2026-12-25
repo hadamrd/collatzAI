@@ -3278,3 +3278,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Wrong variant ρ = 0.8 < rate 0.8193: max ω reaches 9e3 at 200 iterations and keeps growing.
   - Caveat: lock means move ~10% between boxes, so these are lower bounds.
   - INFERENCE: any finite-lookahead closed-form potential fails on a j-step version of the family. A certificate must use the global count of 3-adic near-coincidences of D, consistent with the "W_D in miniature" reading (I42). Untied rate < 1 stays CONJ.
+
+- 2026-12-25, **Fresh review of e393 (barrier): HOLDS WITH CAVEATS.**
+  - The reviewer re-derived the renewal: indexing, disjointness via the last tied time, positive start τ₂ ≥ g₃/3, and φ_{r+1} ≥ 3τ_r. A brute force and an independent dict DP match e393 exactly at small size and to 1e−15 at l ≤ 9.
+  - Independent G(½) = 6.4306512616e−4; F(0.500241978) = +8.644e−9 (e393: +8.645e−9). An independent adaptive grid also certifies [½, 0.50024].
+  - **CORRECTION** (LOG 2026-12-25, e393 and e394 entries): "θ_c = 0.500242 is now proved to within 2e−6" and "the 0.500242 hard limit … is now a theorem up to the last 2e−6" are **one-sided**. Only the barrier side is proved: φ_r → ∞ (e393) and A₂ + φ_r ≥ 1 at every depth (e394), for θ ≤ 0.50024.
+    - That the −1 coset closes above θ_c still needs the untied rate < 1, which is CONJ (e392, e396).
+    - Also, the full G > G_low, so the true crossing may lie slightly above 0.5002420.
+  - **CORRECTION** (e393 docstring): it described a monotonicity certificate that the code does not use; it now describes the adaptive grid. The committed output header wrongly said "exact rationals"; annotated.
+  - Float caveats noted: weights computed at float(θ) with libm pow (≤ 3e−13, inside the slack); underflow negligible.

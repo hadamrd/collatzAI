@@ -1,4 +1,4 @@
-e393  letters <= 16, excursion lengths <= 60, exact rationals
+e393  letters <= 16, excursion lengths <= 60   [CORRECTION 2026-12-25: header from an earlier exact-rational version; this run is float64 with the proven gamma_N bound, then exact Fractions for the sign tests]
 theta=1/2: g_3..g_8 = ['3.968e-04', '1.009e-04', '3.861e-05', '2.203e-05', '1.596e-05', '1.261e-05'], g_LMAX = 3.84e-10;  G_low = 6.430651e-04 (rounding gamma_N = 5.3e-13; e237 float, J=120, all letters: 6.43e-4)
   (i) g_3 truncated 3.968230128e-04 vs closed form 3.968239995e-04 (must be <=, close)
   theta=0.500150000: A2+G_low-1 = +2.444e-04
