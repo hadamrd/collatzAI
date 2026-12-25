@@ -3295,3 +3295,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - **CORRECTION** (e395 LOG entry, docstring): "sharp" holds only at c = 0, where the bound is trivial (odd lock). For c ≥ 1 the worst ratio is 0.096 (c = 1, t = 12) down to 1.9e−5 (c = 4, t = 18). The reviewer's exact (c, D)-coordinate recheck found 0 violations.
   - The data suggest E_t ≈ 1.25^c·κ₀^t (CONJ). This is consistent with e396's ×1.1–1.2 per 3-adic level of the optimal potential. The (t+1)^{v₃D} moment reduction is weaker than needed: DRAFT/INFERENCE.
   - Next (CONJ to attack): E_t ≤ C^{v₃D}·κ₀^t with C < 3^{something small}. This would make the needed moment a geometric one, E[C^{v₃D}], finite whenever C < 3.
+
+- 2026-12-25, **e397: exact equal-run law (PROVED (paper); VERIFIED exactly; fresh review HOLDS WITH CAVEATS).** This sharpens e395 and replaces its (t+1)^c bound. Setting: D ≠ 0 fixed, c = v₃D, j = min(t, c).
+  - Statement: E_t(k, D) = 0 or κ₀^t·(1+θ²)^j·θ^{2e} for a single e. Hence **E_t ≤ (1+θ²)^{v₃D}·κ₀^t = (A₂/κ₀)^{v₃D}·κ₀^t**, with equality at the odd lock for t ≥ c. The factor is 1.25^c at ½, and κ₀(1+θ²) = A₂.
+  - Proof: with z = k/D, the backward steps are the 3-adic IFS {z ↦ −3z, z ↦ 3z − 2} on 3^{−c}ℤ₃. Its images coincide for the last c letters (all free) and are disjoint (3ℤ₃ vs 1+3ℤ₃) for the earlier ones (one prefix at most).
+  - Check: exact Fractions, θ = ½ and 3/5, 1.6M (k, D, t) in the reachable sector, 0 violations. The reviewer's brute force, all sectors and θ ∈ {1/3, ½, 2/7, 9/10}, matched the exact predicted e in 1.43M cases.
+  - This explains the reviewer's 1.25^c observation (e395 review) and is consistent with e396's ×1.1–1.2 per level.
+  - INFERENCE (review): chaining run bounds across letter changes forgets k, so a D-walk valuation bound is a lossy sufficient condition for untied rate < 1, not an equivalence.

@@ -422,3 +422,10 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 *I42 status, later on 2026-12-25 (after e394–e396 and two fresh reviews).*
 - P1 barrier side: PROVED (computer-assisted) on (½, 0.50024]. Its scope is finite-depth certificates only.
 - P1 closing side: untied rate < 1 remains CONJ. The best structural handle is the equal-run lemma, plus the observed ≈1.25^{v₃D} growth (CONJ). A proof needs a geometric moment E[C^{v₃D}] along the conditioned D-walk with C < 3.
+
+**I43 (2026-12-25): the −1 pair chain as a 3-adic affine IFS; untied rate = a sup-density exponent.**
+- Backwards, each letter pair is an affine map of slope ±3 on ℤ₃² (odd: (k′, D′) ↦ (d − 3k′, D′ − d); even: (k′, D′) ↦ (3k′ − 2D′ + d, D′ − d)). A word is admissible from (k, D) iff k lies in one residue class mod 3^t. So E_t(k, D) is the weight of the words whose 3-adic "address" is k: a random-affine measure on ℤ₃. The untied rate is its sup-density (L^∞-dimension) exponent, normalised by the total weight (5/3)^t at ½.
+- This is the L^∞ cousin of the Q_n (L²) problem, in miniature. The average rate is (5/9)^t; the locks force ≥ κ₀^t.
+- Banked instance: e397. At fixed D the IFS is {−3z, 3z − 2} with exactly v₃D levels of complete overlap, giving the exact law (A₂/κ₀)^{v₃D}κ₀^t (PROVED).
+- Open (CONJ): the general case. The overlaps come from 3-adic near-coincidences of the D-walk. Finite-anticipation potentials fail on j-step versions of the e390 family (INFERENCE, e396).
+- Possible route (SPECULATION): restrict to paths of 3-adic depth ≤ J and bound the high-depth paths by the depth lemma (they need max(|k|, |D|) ≥ 3^J, hence large Σ|d|, which is exponentially rare). That would need a depth-restricted rate ≤ 1 − c_J with c_J ≫ J·3^{−J}. Not yet tested.
