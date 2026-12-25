@@ -407,3 +407,14 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - INFERENCE (the main point): any argument that is structural, i.e. works at every depth, controls tied pairs under the coset average, which is W_D; it would then prove Lemma D for all θ > θ_c, far more than the single-θ tree. A table-free proof of the 0.501 result is therefore not an easier reformulation: it is essentially the open lemma. Margin does not help the bulk: λ₁ is 1.032 at ½ and 1.029 at 0.501, so the needed tied-killing is ≈ 3% in both cases. Margin matters only at −1 (θ_c).
 - e386: the cheapest structural shortcut (charged(B) ⊂ charged(−1), giving CONJ M by inclusion) is false (0% overlap on shell 1).
 - Plan, structural pieces that are separable and closed-form: (P1) the −1 tower: φ_r ≤ explicit renewal bound from g₃ (PROVED closed form) plus a bound on the remaining excursions; (P2) a two-state (tied/untied) per-coset recursion whose constants are rational functions of θ; (P3) the tied-killing by the coset digit (Lemma G, DRAFT checked) for the first few classes only, with margin replacing the hierarchy. Status: SPECULATION; first target P1.
+- 2026-12-25 status of I42 (e388–e393; fresh reviews 2026-12-25):
+  - **P1, structure of the −1 piece (PROVED pieces):**
+    - defect coordinates n = 4c + D;
+    - reachable sector {D even, c even};
+    - odd lock (rate κ₀ = 3(1−θ)²/(1−θ⁴), a strict lower bound; true rate 0.821918 at ½);
+    - decrement, depth and landing-depth lemmas (m(s′) ≤ v₃(k + D)).
+  - **P1, untied rate < 1:** still CONJ, VERIFIED at 0.8219. Every potential tried fails pointwise on the reachable pre-tied family (2, −2 + 8·3^u). Its weight is superexponentially small from v₃(k + D) ≥ 3 on (e392b), but proving that is an equidistribution statement: W_D in miniature.
+  - **Barrier side, PROVED (e393):** φ_r → ∞ on (½, 0.50024], so θ_c is pinned to [0.50024, 0.500242].
+  - **Near −1:** the excess law f_r(B) ≈ F(r − s)·φ_r is VERIFIED. Its inheritance mechanism is refuted (only 21–26% of the neighbours' charged weight is shared with −1).
+  - Away from −1 there is no lock: a frozen offset pays (1 − g^{−D}) ≠ 0 at every digit, so the slow modes are special to −1.
+  - Next: an equidistribution lemma for k + D mod 3^u along the conditioned chain (a twisted transfer operator), which would close P1 for θ > θ_c.
