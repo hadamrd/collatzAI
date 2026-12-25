@@ -494,6 +494,11 @@ Reading:
 - "The −1 coset never closes at any depth" needs inf_r φ_r ≥ 1 − A₂, not just φ_r → ∞. This part is **VERIFIED (float, r ≤ 300)**: min φ_r ≈ 7.05·10⁻⁴ at θ = 0.5001 (around r = 46), against 1 − A₂ ≤ 4.0·10⁻⁴ on (½, θ₃]. The audit's independent chain gave the same. A certified version would bound φ_r directly for r ≤ R and use the renewal beyond R; not done.
 - Consequence (PROVED part): on (½, θ₃) no single depth can certify the whole minus half eventually, since f_r(B_r(−1)) is unbounded.
 - The full renewal (all g_j, certified lower bound, float standard) pushes this to 0.500242.
+- **Upgrade (2026-12-25; e393, e394; two fresh reviews HOLD WITH CAVEATS; LOG 2026-12-25).**
+  - **φ_r → ∞ for every θ ∈ (½, 0.50024] (PROVED, computer-assisted, given the −1 chain formula).** e393 shows A₂ + G_low > 1 there. G_low uses letters ≤ 16 and excursions ≤ 60, float64 with a proven Higham bound, and an adaptive interval grid in exact Fractions. The crossing is in (0.500241978, 0.500241983).
+  - **A₂ + φ_r ≥ 1 for every r ≥ 2 on the same range (PROVED, computer-assisted).** This is e394: a truncated chain for r ≤ 150, then the renewal-window tail T_r ≥ min_{(R−60, R]} T. So the VERIFIED "never closes" bullet above is now certified, on (½, 0.50024] rather than (½, θ₃].
+  - **Scope (CORRECTION from review).** This rules out only finite, uniform-depth coset certificates on the minus half. Lemma D′ needs only Haar(NC_r) → 0, and one never-closing coset of measure ~3^{−r} does not block it.
+  - The other side, that the −1 coset closes for θ > θ_c, still needs untied rate < 1 (CONJ below). So θ_c is proved **one-sided** only.
 
 *Structure of the −1 chain (2026-12-25; e388–e392; fresh review HOLDS WITH CAVEATS, corrections applied; LOG 2026-12-25).*
 - **Note:** the T-twist is vacuous for r ≥ 2. Digit 0 forces a ≡ b (mod 6), hence T(a) ≡ T(b) (mod 3). So the condition "T(1) ≡ T(7) (mod 3)" in the example above is automatic.
@@ -502,6 +507,8 @@ Reading:
 - **Untied rate.** It is 0.821918 at ½ (exact spectral radius on the reachable sector, stable in the box and the letter cap) and 0.618 at 0.6. That is 1.027·κ₀ at ½, so κ₀ is a strict lower bound (VERIFIED; PROVED as a lower bound).
 - **Depth lemmas (PROVED).** Let m = min(v₃k, v₃(k − D)). Equal letters never increase m, and one parity strictly decreases it; m ≥ j forces max(|k|, |D|) ≥ 3^j; and every transition satisfies m(s′) ≤ v₃(k + D).
 - **Obstruction to a certificate (PROVED).** The reachable states (2, −2 + 8·3^u) have depth 0 and reach the depth-u lock with weight κ₀θ². So no potential that is a function of m certifies a rate < 1 on the infinite chain. These states carry superexponentially small Perron weight from v₃(k + D) ≥ 3 on (VERIFIED, e392b). So "untied rate < 1" stays **CONJ** (VERIFIED 0.82): an equidistribution/localization statement, W_D in miniature.
+- **Equal-run lemma (PROVED, e395; review HOLDS WITH CAVEATS).** With D fixed, E_t ≤ (t+1)^{v₃D}·κ₀^t. This is tight only at v₃D = 0. The data suggest E_t ≈ 1.25^{v₃D}·κ₀^t (CONJ).
+- **Optimal potential (VERIFIED, box lower bounds, e396).** ω = Σρ^{−t}E_t at θ = 0.501, ρ = 0.9. It grows about ×1.1–1.2 per 3-adic level on locks (polynomial in |D|) and grows along the obstruction family at depth 0. So the certificate must count 3-adic near-coincidences of D globally; it cannot be a function of the depth.
 
 *Consequences.*
 - (Conditional, PROVED given the premises.) **CONJ M + (φ_r → 0) ⇒ for each θ > θ_c, every coset closes at one finite depth, so (given Theorem A_r) a.e. g on the minus half has an L² density.** This would move Theorem A's threshold from 0.503973 to 0.50024.
