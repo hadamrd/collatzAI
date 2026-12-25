@@ -418,3 +418,7 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
   - **Near −1:** the excess law f_r(B) ≈ F(r − s)·φ_r is VERIFIED. Its inheritance mechanism is refuted (only 21–26% of the neighbours' charged weight is shared with −1).
   - Away from −1 there is no lock: a frozen offset pays (1 − g^{−D}) ≠ 0 at every digit, so the slow modes are special to −1.
   - Next: an equidistribution lemma for k + D mod 3^u along the conditioned chain (a twisted transfer operator), which would close P1 for θ > θ_c.
+
+*I42 status, later on 2026-12-25 (after e394–e396 and two fresh reviews).*
+- P1 barrier side: PROVED (computer-assisted) on (½, 0.50024]. Its scope is finite-depth certificates only.
+- P1 closing side: untied rate < 1 remains CONJ. The best structural handle is the equal-run lemma, plus the observed ≈1.25^{v₃D} growth (CONJ). A proof needs a geometric moment E[C^{v₃D}] along the conditioned D-walk with C < 3.
