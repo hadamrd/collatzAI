@@ -3312,3 +3312,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Also settles the outline's "untied survival rate < 1" premise on [0.50025, 0.9] (untied ≤ full ≤ R). It does this by a residue potential, which the e390 obstruction (depth potentials) does not cover.
   - Caveats (review): the closing depth is not uniform (bound ~1.1e6 at 0.50025, ~1e4 at 0.501 where the actual depth is 9, ~37 at 0.6). Not an a.e. result on the minus half: that still needs CONJ M and Theorem A_r. The wrong variant is weak (forced by the tied loop); the exact control is the strong check.
   - Untied rate at θ ≤ θ_c (e.g. ½): still CONJ, and this method cannot see it (the residue class of (0,0) contains the tied state).
+
+- 2026-12-25, **e399: the layer operator H_k (external collaborator's merged note; PROVED (paper), short proofs there; VERIFIED here independently).**
+  - Statement: δ_k = ⟨v_{k−1}, H_k v_{k−1}⟩ exactly, with H_k = 3(A*A + B*B) from the parity split of the iterated Fourier identity. Also 0 ≤ H_k ≤ M·I with M = 3(1+θ²)/(1+θ)² (5/3 at ½), H_k = M·I at g = −1, and mean eigenvalue A₂.
+  - Check: θ = ½ and 0.51, g ∈ {2, E1, D2, −1}, k = 4..6. The identity holds to ≤ 2e−15; the spectrum lies in [0.57, 1.66] ≤ M; the mean equals A₂ to 1e−5. Wrong variants (H ≤ A₂·I; mean = M) fail.
+  - λ_k at θ = 0.51, k = 6: 0.9714 (g = 2, below 1), 1.0967 (E1), 1.0845 (D2), 1.6580 = M (−1). This is the clean good/bad separation the note reports.
+  - Meaning: every history-uniform bound stops exactly at the −1 rate M > 1. That turns the e255 numerics and the barrier into one theorem, and gives CONJ LE an exact reference value A₂ as the spectral mean of an explicit operator ("spectral balance", the note's Conjecture B; same content as LE).
+  - CORRECTION of my first reading (chat): I called this a restatement. It is a new exact formulation with a proof. The hard step, proving balance, is unchanged.

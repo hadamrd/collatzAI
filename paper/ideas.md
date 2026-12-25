@@ -430,3 +430,8 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 - Open (CONJ): the general case. The overlaps come from 3-adic near-coincidences of the D-walk. Finite-anticipation potentials fail on j-step versions of the e390 family (INFERENCE, e396).
 - Possible route (SPECULATION): restrict to paths of 3-adic depth ≤ J and bound the high-depth paths by the depth lemma (they need max(|k|, |D|) ≥ 3^J, hence large Σ|d|, which is exponentially rare). That would need a depth-restricted rate ≤ 1 − c_J with c_J ≫ J·3^{−J}. Not yet tested.
 - *Update (e398, same day):* the closing side at −1 does not need the untied rate. A robust residue operator on the FULL chain (max over 3-adic lifts) certifies φ_r → 0 on [0.50025, 0.9] with no loss against the renewal rate. The untied-rate CONJ is now relevant only at θ ≤ θ_c. Possible reuse (SPECULATION): robust residue certificates for other exact-overlap chains, e.g. the Wall W+ chain at g = 1, or the overlap roots E1/D2/R1b.
+
+**I44 (2026-12-25; from an external collaborator's merged note, checked in e399): layer operator and spectral balance.**
+- δ_k = ⟨v_{k−1}, H_k v_{k−1}⟩ with an explicit PSD operator H_k: norm exactly M(θ) = 3(1+θ²)/(1+θ)² (attained only at g = −1, where H_k = M·I), mean eigenvalue exactly A₂ (PROVED (paper) + VERIFIED).
+- Target (CONJ, = LE with an exact reference): λ_k(g) = A₂ + ε_k with Σ|ε_k| < ∞ for a.e. g, which gives the sharp threshold θ > ½. Data (k ≤ 8): g = 2 and random g sit within ~1% of A₂; E1 and D2 sit 0.11–0.13 above.
+- Next proof targets (from the note): the averaged balance, i.e. the Haar average of (λ_k − A₂)δ_{k−1} summable, via the Poisson identity; a constrained-SDP lemma beating M; the lower edge 3(1−θ)²/(1+θ²) (numerical only).

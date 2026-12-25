@@ -1,0 +1,27 @@
+theta=0.5: M=1.66667, A2=1.00000
+  g=2  k=4: |delta_k - <v,Hv>| = 2.8e-16; lambda_k = 1.0057; spec [0.6013, 1.6277]; mean 1.00000; T3 True T4 True; wrong variants fail: True
+  g=2  k=5: |delta_k - <v,Hv>| = 1.1e-16; lambda_k = 1.0028; spec [0.6001, 1.6622]; mean 1.00000; T3 True T4 True; wrong variants fail: True
+  g=2  k=6: |delta_k - <v,Hv>| = 6.1e-16; lambda_k = 1.0014; spec [0.6000, 1.6662]; mean 1.00000; T3 True T4 True; wrong variants fail: True
+  g=E1 k=4: |delta_k - <v,Hv>| = 1.1e-16; lambda_k = 1.0421; spec [0.6013, 1.6277]; mean 1.00000; T3 True T4 True; wrong variants fail: True
+  g=E1 k=5: |delta_k - <v,Hv>| = 1.1e-16; lambda_k = 1.0939; spec [0.6001, 1.6622]; mean 1.00000; T3 True T4 True; wrong variants fail: True
+  g=E1 k=6: |delta_k - <v,Hv>| = 5.6e-16; lambda_k = 1.1179; spec [0.6000, 1.6662]; mean 1.00000; T3 True T4 True; wrong variants fail: True
+  g=D2 k=4: |delta_k - <v,Hv>| = 1.1e-16; lambda_k = 1.1480; spec [0.6013, 1.6277]; mean 1.00000; T3 True T4 True; wrong variants fail: True
+  g=D2 k=5: |delta_k - <v,Hv>| = 0.0e+00; lambda_k = 1.1405; spec [0.6001, 1.6622]; mean 1.00000; T3 True T4 True; wrong variants fail: True
+  g=D2 k=6: |delta_k - <v,Hv>| = 1.1e-16; lambda_k = 1.1094; spec [0.6000, 1.6662]; mean 1.00000; T3 True T4 True; wrong variants fail: True
+  g=-1 k=4: |delta_k - <v,Hv>| = 0.0e+00; lambda_k = 1.6667; spec [1.6667, 1.6667]; mean 1.66667; T3 True T4 True; wrong variants fail: True
+  g=-1 k=5: |delta_k - <v,Hv>| = 0.0e+00; lambda_k = 1.6667; spec [1.6667, 1.6667]; mean 1.66667; T3 True T4 True; wrong variants fail: True
+  g=-1 k=6: |delta_k - <v,Hv>| = 0.0e+00; lambda_k = 1.6667; spec [1.6667, 1.6667]; mean 1.66667; T3 True T4 True; wrong variants fail: True
+theta=0.51: M=1.65795, A2=0.97351
+  g=2  k=4: |delta_k - <v,Hv>| = 5.6e-17; lambda_k = 0.9731; spec [0.5729, 1.6165]; mean 0.97350; T3 True T4 True; wrong variants fail: True
+  g=2  k=5: |delta_k - <v,Hv>| = 5.6e-17; lambda_k = 0.9714; spec [0.5718, 1.6532]; mean 0.97351; T3 True T4 True; wrong variants fail: True
+  g=2  k=6: |delta_k - <v,Hv>| = 5.6e-17; lambda_k = 0.9714; spec [0.5716, 1.6574]; mean 0.97351; T3 True T4 True; wrong variants fail: True
+  g=E1 k=4: |delta_k - <v,Hv>| = 2.2e-16; lambda_k = 1.0171; spec [0.5729, 1.6165]; mean 0.97350; T3 True T4 True; wrong variants fail: True
+  g=E1 k=5: |delta_k - <v,Hv>| = 2.2e-16; lambda_k = 1.0706; spec [0.5718, 1.6532]; mean 0.97351; T3 True T4 True; wrong variants fail: True
+  g=E1 k=6: |delta_k - <v,Hv>| = 5.6e-16; lambda_k = 1.0967; spec [0.5716, 1.6574]; mean 0.97351; T3 True T4 True; wrong variants fail: True
+  g=D2 k=4: |delta_k - <v,Hv>| = 2.2e-16; lambda_k = 1.1256; spec [0.5729, 1.6165]; mean 0.97350; T3 True T4 True; wrong variants fail: True
+  g=D2 k=5: |delta_k - <v,Hv>| = 1.1e-16; lambda_k = 1.1182; spec [0.5718, 1.6532]; mean 0.97351; T3 True T4 True; wrong variants fail: True
+  g=D2 k=6: |delta_k - <v,Hv>| = 8.9e-16; lambda_k = 1.0845; spec [0.5716, 1.6574]; mean 0.97351; T3 True T4 True; wrong variants fail: True
+  g=-1 k=4: |delta_k - <v,Hv>| = 1.8e-15; lambda_k = 1.6580; spec [1.6580, 1.6580]; mean 1.65795; T3 True T4 True; wrong variants fail: True
+  g=-1 k=5: |delta_k - <v,Hv>| = 1.8e-15; lambda_k = 1.6580; spec [1.6580, 1.6580]; mean 1.65795; T3 True T4 True; wrong variants fail: True
+  g=-1 k=6: |delta_k - <v,Hv>| = 1.8e-15; lambda_k = 1.6580; spec [1.6580, 1.6580]; mean 1.65795; T3 True T4 True; wrong variants fail: True
+=> PASS
