@@ -3227,3 +3227,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - **landing depth**: every transition satisfies m(s′) ≤ v₃(k + D).
   - Lyapunov ω = β^m (e390, θ = 0.501): sup row 0.964 (β = 1.4) on the 300-box. **Obstruction (PROVED):** the valid states s_u = (2, −2 + 4·3^u) have depth 0 and v₃(k + D) = u, and the pair d = 2 sends them to the lock (0, 4·3^u) of depth u. So row(s_u) ≥ κ₀θ²β^u, which is unbounded (1.34 at u = 5, 13.4 at u = 12). No potential depending only on depth can certify the rate on the infinite chain.
   - Reading (INFERENCE): these states need |D| ~ 3^u together with the 3-adic coincidence k + D ≡ 0 mod 3^u. Their mass should be superexponentially small, but proving that is an equidistribution statement for D mod 3^u under the conditioned chain: W_D in miniature, now one-dimensional and explicit. The untied rate at −1 stays VERIFIED (0.82), not PROVED.
+
+- 2026-12-25, **e391: excess law near −1 (VERIFIED pattern), and its naive mechanism refuted.**
+  - All depth-r cosets to r = 7 (e224 dumps): f_r(B)/φ_r depends mainly on the excess e = r − v₃(g₀+1), stable in r.
+    - θ = ½: e = 2 gives 0.49–0.63 (alternating with the first digit of (g₀+1)/3^s and the parity of r); e = 3 gives 0.16–0.40; e = 4 gives 0.07–0.24; e = 5 gives 0.02–0.05; e = 6 gives 0.01–0.02.
+    - θ = 0.6: e = 2 gives 0.75–0.84; e = 3 gives 0.6–0.67.
+  - The e = 2 values continue to depth 9 at θ = 0.501 (e348: 0.55–0.64). So the tree near −1 is "φ_r times a profile F(e)": the closing depth of a shell-s coset is set by φ_r and the excess.
+  - **Mechanism refuted (e391b, r = 4, 5, θ = ½):** the neighbour cosets (e = 2) share only 21–26% of their charged weight with the −1 coset, and they carry only 12.8% of φ's own charged pairs. The guess "neighbours inherit −1's locked pairs through v₃(Ψ″(−1)) ≥ e" explains about a quarter. CONJ M stays a coincidence of weights between mostly different pair families.

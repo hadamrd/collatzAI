@@ -1,0 +1,4 @@
+r=4 L=9 g0=8 (shell 2): f/phi=0.486; share of B's charged weight also charged at -1: 0.263; share of phi's weight charged on B: 0.128
+r=4 L=9 g0=17 (shell 2): f/phi=0.623; share of B's charged weight also charged at -1: 0.205; share of phi's weight charged on B: 0.128
+r=5 L=7 g0=26 (shell 3): f/phi=0.586; share of B's charged weight also charged at -1: 0.217; share of phi's weight charged on B: 0.127
+r=5 L=7 g0=53 (shell 3): f/phi=0.513; share of B's charged weight also charged at -1: 0.248; share of phi's weight charged on B: 0.127
