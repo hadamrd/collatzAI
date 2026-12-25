@@ -7,6 +7,10 @@ v3(k-D)) >= 1, and m <= c.  At each step every branch has weight <= kappa0.  Whe
 (decrement lemma, e389), so a path uses at most c "second branches"; there are <= sum_{j<=c} C(t, j) <= (t+1)^c
 branch patterns.  Hence the bound.  Consequence: the untied rate can exceed kappa0 only through letter changes
 (d != 0) and 3-divisibility of D: "untied rate < 1" reduces to a moment bound on (t+1)^(v3 D) along the D-walk.
+CORRECTION 2026-12-25 (fresh review): the bound is attained (ratio 1) only at c = 0 (odd lock, E = kappa0^t), where it
+is trivial; for c >= 1 it is far from sharp (worst ratio 0.096 at c = 1, t = 12; 1.9e-5 at c = 4, t = 18), and the
+data look like E_t ~ C^c kappa0^t with C ~ 1.25 (CONJ), so the "(t+1)^(v3 D) moment" reduction is weaker than needed
+(DRAFT/INFERENCE).  At D = 0 the bound is vacuous; the refined form (t+1)^m(k,D) kappa0^t holds there too.
 Check: exact max over k (|k| <= K) of E_t(k, D) for D in a range, against the bound (ratio must be <= 1), and the
 wrong variant without the (t+1)^c factor (must be violated for some D with 3 | D).
 Usage: python e395_equal_run_lemma.py [theta=0.5] [t=12]

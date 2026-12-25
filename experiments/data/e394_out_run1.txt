@@ -1,3 +1,6 @@
+# NOTE 2026-12-25: produced by the pre-bisection version of e394 (fixed h = 2e-5, start 1/2). Its intervals are OK on
+# [0.5, 0.50022]; the last interval [0.50022, 0.50024] FAILED here and is covered by run2 (h = 5e-6). The fresh review
+# reran the current script from 0.5002 and reproduced these numbers, bisection closing the last interval (+1.66e-6).
 e394  R=150, letters<=30, |D|<=300, grid h=2.0e-05
   [t, t+h] = [0.500000, 0.500020]: min_r<=R (A2+phi_r-1) = +6.559e-04 at r=44; tail (A2 + window-min T - 1) = +6.168e-04  OK
   [t, t+h] = [0.500020, 0.500040]: min_r<=R (A2+phi_r-1) = +6.013e-04 at r=45; tail (A2 + window-min T - 1) = +5.606e-04  OK

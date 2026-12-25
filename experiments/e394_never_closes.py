@@ -12,7 +12,10 @@ Ingredients.
     digits (2r letters) keeps a factor >= (1 - h/(1 - t_i))^(2r) of its weight, so phi_r(theta) >= phi_r(t_i)(...)^(2r),
     and the window values T_s likewise with exponent 2R.  Checked in exact Fractions.
 Claim (PROVED given the -1 chain formula and e393): for every theta in (1/2, 0.50024] and every r >= 2,
-A2(theta) + phi_r(theta) >= 1, i.e. no depth certifies the -1 coset (and hence no coset tree reaches g = -1).
+A2(theta) + phi_r(theta) >= 1, i.e. no depth certifies the -1 coset.
+CORRECTION 2026-12-25 (fresh review): this rules out uniform / finite-depth coset certificates only.  Lemma D' needs
+only Haar(NC_r) -> 0, and B_r(-1) has measure ~ 3^-r, so one never-closing coset does not obstruct an infinite coset
+tree or the per-shell route.  Weights are computed at float(t) (relative error ~1e-12, inside the 1e-9 slack).
 Wrong variant (must fail): the same certificate at theta = 0.5003 (beyond theta_c = 0.500242) must fail.
 Intervals that fail are bisected (down to h/16) before the certificate is declared failed.
 Usage: python e394_never_closes.py [R=150] [L=30] [DM=300] [h=2e-5] [start=1/2]

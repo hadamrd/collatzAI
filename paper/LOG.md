@@ -3287,3 +3287,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Also, the full G > G_low, so the true crossing may lie slightly above 0.5002420.
   - **CORRECTION** (e393 docstring): it described a monotonicity certificate that the code does not use; it now describes the adaptive grid. The committed output header wrongly said "exact rationals"; annotated.
   - Float caveats noted: weights computed at float(θ) with libm pow (≤ 3e−13, inside the slack); underflow negligible.
+
+- 2026-12-25, **Fresh review of e394 and e395: both HOLD WITH CAVEATS.**
+  - e394: lower-bound property, indexing (φ_r and T_r both at 2r letters; g_l links T_r to T_{r−l}), window (R−60, R], θ-factor, rounding and coverage all confirmed. The reviewer's rerun of the current script from 0.5002 reproduces run 1 and closes [0.50022, 0.50024] by bisection (+1.66e−6).
+  - **CORRECTION** (e394 LOG entry, docstring): "no coset method of the A_r type reaches g = −1 at any depth" is overreach. What is proved: −1 is in NC_r at every depth on this range, so no finite (uniform-depth) partition of the minus half into closing cosets exists. Lemma D′ needs only Haar(NC_r) → 0, and B_r(−1) has measure ~3^{−r}, so infinite coset trees and the per-shell route are not obstructed. The CLAUDE.md phrase "hard limit of any coset method" is narrowed accordingly.
+  - Run 1's output is from the pre-bisection script; annotated.
+  - **CORRECTION** (e395 LOG entry, docstring): "sharp" holds only at c = 0, where the bound is trivial (odd lock). For c ≥ 1 the worst ratio is 0.096 (c = 1, t = 12) down to 1.9e−5 (c = 4, t = 18). The reviewer's exact (c, D)-coordinate recheck found 0 violations.
+  - The data suggest E_t ≈ 1.25^c·κ₀^t (CONJ). This is consistent with e396's ×1.1–1.2 per 3-adic level of the optimal potential. The (t+1)^{v₃D} moment reduction is weaker than needed: DRAFT/INFERENCE.
+  - Next (CONJ to attack): E_t ≤ C^{v₃D}·κ₀^t with C < 3^{something small}. This would make the needed moment a geometric one, E[C^{v₃D}], finite whenever C < 3.
