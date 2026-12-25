@@ -1,0 +1,250 @@
+[run_capped] mem=0G cores=8 (182-189) timeout=5400s nice=10 :: bash /home/criteo/tmp/claude-10001/s/302699406224/scratchpad/sample.sh
+theta=0.5 k=2 NS=3000: mean 0.98501844  Mbar 0.98413843  quantiles 5/50/95 %: [0.80863117 1.04840869 1.14481409]
+theta=0.5 k=3 NS=3000: mean 1.00290464  Mbar 0.99999619  quantiles 5/50/95 %: [0.82383367 1.0107678  1.13235047]
+theta=0.5 k=4 NS=3000: mean 1.00172966  Mbar 1.00000000  quantiles 5/50/95 %: [0.9291944  1.00065318 1.09393628]
+theta=0.5 k=5 NS=3000: mean 0.99964833  Mbar 1.00000000  quantiles 5/50/95 %: [0.94794618 1.00063405 1.04951963]
+theta=0.5 k=6 NS=3000: mean 1.00023984  Mbar 1.00000000  quantiles 5/50/95 %: [0.97153338 0.99979502 1.02970911]
+theta=0.5 k=7 NS=3000: mean 1.00017999  Mbar 1.00000000  quantiles 5/50/95 %: [0.98602038 0.99977201 1.01514686]
+theta=0.5 k=8 NS=3000: mean 1.00003874  Mbar 1.00000000  quantiles 5/50/95 %: [0.99148731 0.99995545 1.00884893]
+theta=0.5 k=9 NS=3000: mean 0.99992552  Mbar 1.00000000  quantiles 5/50/95 %: [0.99508481 0.99999037 1.00469826]
+theta=0.5 k=10 NS=3000: mean 0.99997478  Mbar 1.00000000  quantiles 5/50/95 %: [0.99699933 0.99998886 1.00282409]
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 40, in Q_batch
+    nu_p = xp.fft.ifft(Khat*((1-th)*th*z*z/den), axis=1).real
+                             ~~~~~~~~~~~^~
+  File "cupy/_core/core.pyx", line 1582, in cupy._core.core._ndarray_base.__mul__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 3,199,983,616 bytes (allocated so far: 19,023,616,000 bytes).
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 40, in Q_batch
+    nu_p = xp.fft.ifft(Khat*((1-th)*th*z*z/den), axis=1).real
+                             ~~~~~~~~~~~^~
+  File "cupy/_core/core.pyx", line 1582, in cupy._core.core._ndarray_base.__mul__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 3,197,149,184 bytes (allocated so far: 19,128,081,408 bytes).
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 40, in Q_batch
+    nu_p = xp.fft.ifft(Khat*((1-th)*th*z*z/den), axis=1).real
+                             ~~~~~~~~~~~^~
+  File "cupy/_core/core.pyx", line 1582, in cupy._core.core._ndarray_base.__mul__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 3,188,646,400 bytes (allocated so far: 19,125,320,704 bytes).
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 40, in Q_batch
+    nu_p = xp.fft.ifft(Khat*((1-th)*th*z*z/den), axis=1).real
+                             ~~~~~~~~~~~^~
+  File "cupy/_core/core.pyx", line 1582, in cupy._core.core._ndarray_base.__mul__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 3,137,628,160 bytes (allocated so far: 18,858,051,584 bytes).
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 41, in Q_batch
+    nu_m = xp.fft.ifft(Khat*((1-th)*z/den), axis=1).real
+                             ~~~~~~~~^~~~
+  File "cupy/_core/core.pyx", line 1606, in cupy._core.core._ndarray_base.__truediv__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 2,984,572,928 bytes (allocated so far: 19,674,028,544 bytes).
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 41, in Q_batch
+    nu_m = xp.fft.ifft(Khat*((1-th)*z/den), axis=1).real
+                             ~~~~~~~~^~~~
+  File "cupy/_core/core.pyx", line 1606, in cupy._core.core._ndarray_base.__truediv__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 2,754,990,592 bytes (allocated so far: 20,969,800,704 bytes).
+theta=0.5 k=17 NS=40: mean 1.00000290  Mbar 1.00000000  quantiles 5/50/95 %: [0.99991213 0.99999772 1.00007042]
+theta=0.51 k=2 NS=3000: mean 0.95701549  Mbar 0.95608886  quantiles 5/50/95 %: [0.77669749 1.02474077 1.12319069]
+theta=0.51 k=3 NS=3000: mean 0.97677919  Mbar 0.97350463  quantiles 5/50/95 %: [0.79200945 0.98682689 1.11288985]
+theta=0.51 k=4 NS=3000: mean 0.97531942  Mbar 0.97350993  quantiles 5/50/95 %: [0.89946608 0.9713516  1.07061281]
+theta=0.51 k=5 NS=3000: mean 0.97314326  Mbar 0.97350993  quantiles 5/50/95 %: [0.92043557 0.97438747 1.02250848]
+theta=0.51 k=6 NS=3000: mean 0.97376079  Mbar 0.97350993  quantiles 5/50/95 %: [0.94452574 0.97291165 1.00447288]
+theta=0.51 k=7 NS=3000: mean 0.97369919  Mbar 0.97350993  quantiles 5/50/95 %: [0.9594709  0.97321643 0.98896808]
+theta=0.51 k=8 NS=3000: mean 0.97355499  Mbar 0.97350993  quantiles 5/50/95 %: [0.96472627 0.97347281 0.98282387]
+theta=0.51 k=9 NS=3000: mean 0.97343678  Mbar 0.97350993  quantiles 5/50/95 %: [0.96833855 0.97350099 0.97838531]
+theta=0.51 k=10 NS=3000: mean 0.97348231  Mbar 0.97350993  quantiles 5/50/95 %: [0.97037795 0.97348904 0.97642197]
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 40, in Q_batch
+    nu_p = xp.fft.ifft(Khat*((1-th)*th*z*z/den), axis=1).real
+                             ~~~~~~~~~~~^~
+  File "cupy/_core/core.pyx", line 1582, in cupy._core.core._ndarray_base.__mul__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 3,199,983,616 bytes (allocated so far: 19,023,616,000 bytes).
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 40, in Q_batch
+    nu_p = xp.fft.ifft(Khat*((1-th)*th*z*z/den), axis=1).real
+                             ~~~~~~~~~~~^~
+  File "cupy/_core/core.pyx", line 1582, in cupy._core.core._ndarray_base.__mul__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 3,197,149,184 bytes (allocated so far: 19,128,081,408 bytes).
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 40, in Q_batch
+    nu_p = xp.fft.ifft(Khat*((1-th)*th*z*z/den), axis=1).real
+                             ~~~~~~~~~~~^~
+  File "cupy/_core/core.pyx", line 1582, in cupy._core.core._ndarray_base.__mul__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 3,188,646,400 bytes (allocated so far: 19,125,320,704 bytes).
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 40, in Q_batch
+    nu_p = xp.fft.ifft(Khat*((1-th)*th*z*z/den), axis=1).real
+                             ~~~~~~~~~~~^~
+  File "cupy/_core/core.pyx", line 1582, in cupy._core.core._ndarray_base.__mul__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 3,137,628,160 bytes (allocated so far: 18,858,051,584 bytes).
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 41, in Q_batch
+    nu_m = xp.fft.ifft(Khat*((1-th)*z/den), axis=1).real
+                             ~~~~~~~~^~~~
+  File "cupy/_core/core.pyx", line 1606, in cupy._core.core._ndarray_base.__truediv__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 2,984,572,928 bytes (allocated so far: 19,674,028,544 bytes).
+Traceback (most recent call last):
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 111, in <module>
+    out.extend(lams(Q_batch(gs, th, K, pw, dl))[:, k-1].tolist())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/criteo/work/collatzAI/experiments/e283_g2_layers.py", line 41, in Q_batch
+    nu_m = xp.fft.ifft(Khat*((1-th)*z/den), axis=1).real
+                             ~~~~~~~~^~~~
+  File "cupy/_core/core.pyx", line 1606, in cupy._core.core._ndarray_base.__truediv__
+  File "cupy/_core/_kernel.pyx", line 1374, in cupy._core._kernel.ufunc.__call__
+  File "cupy/_core/_kernel.pyx", line 657, in cupy._core._kernel._get_out_args_from_optionals
+  File "cupy/_core/core.pyx", line 3342, in cupy._core.core._ndarray_init
+  File "cupy/_core/core.pyx", line 300, in cupy._core.core._ndarray_base._init_fast
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "cupy/cuda/memory.pyx", line 1614, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1635, in cupy.cuda.memory.MemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1350, in cupy.cuda.memory.SingleDeviceMemoryPool.malloc
+  File "cupy/cuda/memory.pyx", line 1376, in cupy.cuda.memory.SingleDeviceMemoryPool._malloc
+  File "cupy/cuda/memory.pyx", line 1560, in cupy.cuda.memory.SingleDeviceMemoryPool._try_malloc
+cupy.cuda.memory.OutOfMemoryError: Out of memory allocating 2,754,990,592 bytes (allocated so far: 20,969,800,704 bytes).
+theta=0.51 k=17 NS=40: mean 0.97351310  Mbar 0.97350993  quantiles 5/50/95 %: [0.97341853 0.97350671 0.97358462]
+[run_capped] exit=0 wall=314s

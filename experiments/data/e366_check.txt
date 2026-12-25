@@ -1,0 +1,39 @@
+[run_capped] mem=6G rss<=12G cores=8 (248,249,250,251,252,253,254,255) timeout=3000s nice=10 :: /home/criteo/venvs/collatz/bin/python e366_window_chain.py 0.5002 --check data/e348_th0.5002_r9_A40.json 3
+r=4 g0=8 s=2 j=2: window 2.882369741505e-03 dump fT 2.882369741505e-03 rel 2.2e-14 | no-twist rel 1.0e+00
+r=4 g0=17 s=2 j=2: window 3.665788564108e-03 dump fT 3.665788564108e-03 rel 1.8e-14 | no-twist rel 6.0e-01
+r=5 g0=26 s=3 j=2: window 2.952480225909e-03 dump fT 2.952480225909e-03 rel 1.3e-14 | no-twist rel 6.6e-01
+r=5 g0=53 s=3 j=2: window 2.582341879964e-03 dump fT 2.582341879963e-03 rel 1.8e-13 | no-twist rel 9.0e-01
+r=6 g0=26 s=3 j=3: window 2.041531495479e-03 dump fT 2.041531495479e-03 rel 1.1e-13 | no-twist rel 1.0e+00
+r=6 g0=107 s=3 j=3: window 1.436515852575e-03 dump fT 1.436515852575e-03 rel 1.4e-14 | no-twist rel 1.9e+00
+r=6 g0=188 s=3 j=3: window 1.269975103886e-03 dump fT 1.269975103886e-03 rel 2.3e-13 | no-twist rel 2.3e+00
+r=6 g0=53 s=3 j=3: window 1.341415684258e-03 dump fT 1.341415684258e-03 rel 3.8e-14 | no-twist rel 2.1e+00
+r=6 g0=134 s=3 j=3: window 1.161603640551e-03 dump fT 1.161603640552e-03 rel 2.1e-13 | no-twist rel 2.6e+00
+r=6 g0=215 s=3 j=3: window 1.632271846362e-03 dump fT 1.632271846362e-03 rel 2.6e-13 | no-twist rel 1.5e+00
+r=6 g0=80 s=4 j=2: window 2.256399487728e-03 dump fT 2.256399487729e-03 rel 1.5e-13 | no-twist rel 8.4e-01
+r=6 g0=161 s=4 j=2: window 2.515069913905e-03 dump fT 2.515069913905e-03 rel 1.3e-13 | no-twist rel 6.5e-01
+r=7 g0=80 s=4 j=3: window 1.495465084506e-03 dump fT 1.495465084506e-03 rel 4.2e-13 | no-twist rel 1.4e+00
+r=7 g0=323 s=4 j=3: window 9.706109604065e-04 dump fT 9.706109604069e-04 rel 4.4e-13 | no-twist rel 2.6e+00
+r=7 g0=566 s=4 j=3: window 1.141507042771e-03 dump fT 1.141507042772e-03 rel 5.0e-13 | no-twist rel 2.1e+00
+r=7 g0=161 s=4 j=3: window 1.116810443659e-03 dump fT 1.116810443660e-03 rel 4.0e-13 | no-twist rel 2.2e+00
+r=7 g0=404 s=4 j=3: window 1.206298917516e-03 dump fT 1.206298917516e-03 rel 3.8e-13 | no-twist rel 1.9e+00
+r=7 g0=647 s=4 j=3: window 1.709037145574e-03 dump fT 1.709037145575e-03 rel 1.7e-13 | no-twist rel 1.1e+00
+r=7 g0=242 s=5 j=2: window 2.187683846943e-03 dump fT 2.187683846943e-03 rel 2.0e-13 | no-twist rel 6.2e-01
+r=7 g0=485 s=5 j=2: window 1.946258460470e-03 dump fT 1.946258460470e-03 rel 1.0e-13 | no-twist rel 8.2e-01
+r=8 g0=242 s=5 j=3: window 1.454505961297e-03 dump fT 1.454505961297e-03 rel 3.9e-13 | no-twist rel 1.1e+00
+r=8 g0=971 s=5 j=3: window 1.057990114384e-03 dump fT 1.057990114385e-03 rel 9.9e-13 | no-twist rel 1.9e+00
+r=8 g0=1700 s=5 j=3: window 9.788352727162e-04 dump fT 9.788352727171e-04 rel 9.6e-13 | no-twist rel 2.1e+00
+r=8 g0=485 s=5 j=3: window 9.794039498767e-04 dump fT 9.794039498780e-04 rel 1.4e-12 | no-twist rel 2.1e+00
+r=8 g0=1214 s=5 j=3: window 8.517267985055e-04 dump fT 8.517267985064e-04 rel 1.0e-12 | no-twist rel 2.6e+00
+r=8 g0=1943 s=5 j=3: window 1.263921714771e-03 dump fT 1.263921714772e-03 rel 7.2e-13 | no-twist rel 1.4e+00
+r=8 g0=728 s=6 j=2: window 1.707289198954e-03 dump fT 1.707289198955e-03 rel 5.0e-13 | no-twist rel 7.8e-01
+r=8 g0=1457 s=6 j=2: window 1.901407074756e-03 dump fT 1.901407074757e-03 rel 4.8e-13 | no-twist rel 6.0e-01
+r=9 g0=728 s=6 j=3: window 1.090807190812e-03 dump fT 1.090807190813e-03 rel 1.3e-12 | no-twist rel 1.4e+00
+r=9 g0=2915 s=6 j=3: window 7.485482883546e-04 dump fT 7.485482883561e-04 rel 2.1e-12 | no-twist rel 2.5e+00
+r=9 g0=5102 s=6 j=3: window 8.572824663416e-04 dump fT 8.572824663433e-04 rel 1.9e-12 | no-twist rel 2.1e+00
+r=9 g0=1457 s=6 j=3: window 8.508983470105e-04 dump fT 8.508983470122e-04 rel 2.0e-12 | no-twist rel 2.1e+00
+r=9 g0=3644 s=6 j=3: window 9.082038559018e-04 dump fT 9.082038559029e-04 rel 1.3e-12 | no-twist rel 1.9e+00
+r=9 g0=5831 s=6 j=3: window 1.256819400505e-03 dump fT 1.256819400506e-03 rel 9.7e-13 | no-twist rel 1.1e+00
+r=9 g0=2186 s=7 j=2: window 1.659856636537e-03 dump fT 1.659856636538e-03 rel 1.0e-12 | no-twist rel 5.8e-01
+r=9 g0=4373 s=7 j=2: window 1.512807829811e-03 dump fT 1.512807829812e-03 rel 8.7e-13 | no-twist rel 7.3e-01
+CHECK: 36 cosets, worst rel 2.1e-12 (OK); wrong variant (no twist) min rel 5.8e-01 (must be large)
+[run_capped] exit=0 wall=2569s
