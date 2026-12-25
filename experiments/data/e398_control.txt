@@ -1,0 +1,17 @@
+e398 control  N=3, |d|<=120, letters<=600
+  control theta=0.6: t=1: max E_t / (T^t 1) = 1.000000 (must be <= 1)
+  control theta=0.6: t=2: max E_t / (T^t 1) = 1.000000 (must be <= 1)
+  control theta=0.6: t=3: max E_t / (T^t 1) = 1.000000 (must be <= 1)
+  control theta=0.6: t=4: max E_t / (T^t 1) = 1.000000 (must be <= 1)
+  control theta=0.6: t=5: max E_t / (T^t 1) = 1.000000 (must be <= 1)
+  control theta=0.50025: t=1: max E_t / (T^t 1) = 1.000000 (must be <= 1)
+  control theta=0.50025: t=2: max E_t / (T^t 1) = 1.000000 (must be <= 1)
+  control theta=0.50025: t=3: max E_t / (T^t 1) = 1.000000 (must be <= 1)
+  control theta=0.50025: t=4: max E_t / (T^t 1) = 1.000000 (must be <= 1)
+  control theta=0.50025: t=5: max E_t / (T^t 1) = 1.000000 (must be <= 1)
+  control theta=0.9: t=1: max E_t / (T^t 1) = 0.999970 (must be <= 1)
+  control theta=0.9: t=2: max E_t / (T^t 1) = 0.999938 (must be <= 1)
+  control theta=0.9: t=3: max E_t / (T^t 1) = 0.999905 (must be <= 1)
+  control theta=0.9: t=4: max E_t / (T^t 1) = 0.999873 (must be <= 1)
+  control theta=0.9: t=5: max E_t / (T^t 1) = 0.999835 (must be <= 1)
+=> control PASS

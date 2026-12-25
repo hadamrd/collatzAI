@@ -3302,3 +3302,13 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Check: exact Fractions, θ = ½ and 3/5, 1.6M (k, D, t) in the reachable sector, 0 violations. The reviewer's brute force, all sectors and θ ∈ {1/3, ½, 2/7, 9/10}, matched the exact predicted e in 1.43M cases.
   - This explains the reviewer's 1.25^c observation (e395 review) and is consistent with e396's ×1.1–1.2 per level.
   - INFERENCE (review): chaining run bounds across letter changes forgets k, so a D-walk valuation bound is a lossy sufficient condition for untied rate < 1, not an equivalence.
+
+- 2026-12-25, **e398: the −1 coset closes for every θ ∈ [0.50025, 0.9] (PROVED, computer-assisted, float64 with inflation, given the −1 chain formula; not LEAN; fresh review HOLDS WITH CAVEATS).**
+  - Idea: drop the untied/tied split and certify the FULL −1 chain (tied state included) by a **robust residue operator** at resolution 3³. For each residue, T ω takes the max over its 9 lifts of the one-step sum with θ-interval envelope weights, plus a closed-form tail.
+  - T is monotone and homogeneous with E_t(s) ≤ (T^t 1)(s mod 27) for every integer state, so T ω ≤ Rω with R < 1 gives sup_s E_t ≤ (max ω/min ω)·R^t, hence φ_r → 0 geometrically.
+  - Result: 34 adaptive intervals cover [0.50025, 0.9]; worst R = 0.99998146 at the left end. Wrong variant [0.50020, 0.50021]: R = 1.000125 > 1. Control (exact true sup of E_t over all integer states, t ≤ 5, θ ∈ {0.6, 0.50025, 0.9}): never exceeded, tight (ratio 1).
+  - The robust rate (h → 0) equals the renewal's Perron rate λ to 9 digits (reviewer: crosses 1 between 0.500241 and 0.500242). So the residue chain at N = 3 loses nothing.
+  - **With e393/e394: the −1 coset's closing threshold on θ ≤ 0.9 is two-sided, in (0.50024, 0.50025).** It closes at a finite depth for θ ≥ 0.50025 and never closes for θ ≤ 0.50024.
+  - Also settles the outline's "untied survival rate < 1" premise on [0.50025, 0.9] (untied ≤ full ≤ R). It does this by a residue potential, which the e390 obstruction (depth potentials) does not cover.
+  - Caveats (review): the closing depth is not uniform (bound ~1.1e6 at 0.50025, ~1e4 at 0.501 where the actual depth is 9, ~37 at 0.6). Not an a.e. result on the minus half: that still needs CONJ M and Theorem A_r. The wrong variant is weak (forced by the tied loop); the exact control is the strong check.
+  - Untied rate at θ ≤ θ_c (e.g. ½): still CONJ, and this method cannot see it (the residue class of (0,0) contains the tied state).

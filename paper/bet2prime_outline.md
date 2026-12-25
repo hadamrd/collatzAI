@@ -499,6 +499,10 @@ Reading:
   - **A₂ + φ_r ≥ 1 for every r ≥ 2 on the same range (PROVED, computer-assisted).** This is e394: a truncated chain for r ≤ 150, then the renewal-window tail T_r ≥ min_{(R−60, R]} T. So the VERIFIED "never closes" bullet above is now certified, on (½, 0.50024] rather than (½, θ₃].
   - **Scope (CORRECTION from review).** This rules out only finite, uniform-depth coset certificates on the minus half. Lemma D′ needs only Haar(NC_r) → 0, and one never-closing coset of measure ~3^{−r} does not block it.
   - The other side, that the −1 coset closes for θ > θ_c, still needs untied rate < 1 (CONJ below). So θ_c is proved **one-sided** only.
+  - **Closing side (2026-12-25, e398; fresh review HOLDS WITH CAVEATS): for every θ ∈ [0.50025, 0.9], φ_r → 0 geometrically (PROVED, computer-assisted, given the −1 chain formula).**
+    - Method: a robust residue certificate for the full chain, tied state included: max over lifts mod 3⁴ of the one-step sum on residues mod 3³, with θ-interval envelope weights and a closed-form tail. The robust rate equals the renewal Perron rate λ to 9 digits.
+    - So the −1 coset closes at a finite (non-uniform) depth for θ ≥ 0.50025 and never closes for θ ≤ 0.50024: **the −1 threshold is two-sided in (0.50024, 0.50025)** on θ ≤ 0.9. This supersedes the one-sided line above (CORRECTION of status, not of content).
+    - It also proves the "untied survival rate < 1" premise of the renewal bullet on [0.50025, 0.9]. At θ ≤ θ_c that rate remains CONJ.
 
 *Structure of the −1 chain (2026-12-25; e388–e392; fresh review HOLDS WITH CAVEATS, corrections applied; LOG 2026-12-25).*
 - **Note:** the T-twist is vacuous for r ≥ 2. Digit 0 forces a ≡ b (mod 6), hence T(a) ≡ T(b) (mod 3). So the condition "T(1) ≡ T(7) (mod 3)" in the example above is automatic.
