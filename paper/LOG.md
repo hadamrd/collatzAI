@@ -3260,3 +3260,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Proof: both parities pass only if 3 | D, with m ≤ v₃(D); one branch strictly lowers m, and every branch weighs ≤ κ₀.
   - Check (θ = ½, t = 12, |D| ≤ 486, |k| ≤ 300, reachable sector): the max ratio is 1.0000, attained at a lock with 3 ∤ D, so the bound is sharp. The wrong variant without (t+1)^c reaches 1.95.
   - Consequence (reduction, DRAFT): the untied rate can exceed κ₀ only through letter changes and 3-divisibility of D. "Untied rate < 1" reduces to a moment bound on (t+1)^{v₃(D)} along the conditioned D-walk. The open part is exactly how cheaply the walk reaches multiples of high powers of 3 (the pre-tied family of e390).
+
+- 2026-12-25, **e394: the −1 coset never closes at any depth on (½, 0.50024] (PROVED, computer-assisted; fresh review pending).** The claim: A₂ + φ_r ≥ 1 for every r ≥ 2 and every θ in (½, 0.50024].
+  - r ≤ 150: truncated-chain lower bounds (letters ≤ 30, |D| ≤ 300). They are float sums of nonnegative terms, with rounding factor 1 − 1e−9 against γ_N ≈ 1e−11.
+  - r > 150: φ_r ≥ T_r (tied mass, since the T-twist is vacuous). The e393 renewal inequality with A₂ + Σg > 1 gives T_r ≥ min over (90, 150] of T.
+  - θ-intervals use the factor (1 − h/(1−t))^{2r} and are checked in Fractions.
+  - Run 1 (h = 2e−5) is OK on [½, 0.50022]. The last interval failed its tail by −8e−7, a width loss. Run 2 (h = 5e−6) is OK on [0.50022, 0.50024]; the worst tail margin is +2.9e−6.
+  - Wrong variant [0.5003, 0.50032] fails (−2.3e−4), as it must.
+  - Consequence: on this range no coset method of the A_r type reaches g = −1 at any depth, not just asymptotically. The 0.500242 hard limit of outline §5b is now a theorem (paper, computer-assisted) up to the last 2e−6.
+  - Script: bisection added; data in e394_out_run1.txt and e394_out_run2.txt.

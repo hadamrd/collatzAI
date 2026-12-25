@@ -1,0 +1,8 @@
+e394  R=150, letters<=30, |D|<=300, grid h=5.0e-06
+  [t, t+h] = [0.500220, 0.500225]: min_r<=R (A2+phi_r-1) = +9.570e-05 at r=58; tail (A2 + window-min T - 1) = +4.497e-05  OK
+  [t, t+h] = [0.500225, 0.500230]: min_r<=R (A2+phi_r-1) = +8.192e-05 at r=60; tail (A2 + window-min T - 1) = +3.094e-05  OK
+  [t, t+h] = [0.500230, 0.500235]: min_r<=R (A2+phi_r-1) = +6.811e-05 at r=64; tail (A2 + window-min T - 1) = +1.692e-05  OK
+  [t, t+h] = [0.500235, 0.500240]: min_r<=R (A2+phi_r-1) = +5.416e-05 at r=150; tail (A2 + window-min T - 1) = +2.893e-06  OK
+=> PROVED on [0.500220, 0.50024] (given the -1 chain formula and e393): A2 + phi_r >= 1 for all r >= 2
+wrong variant: theta in [0.5003, 0.50032] (beyond theta_c) must FAIL:
+  [t, t+h] = [0.500300, 0.500320]: min_r<=R (A2+phi_r-1) = -1.817e-04 at r=150; tail (A2 + window-min T - 1) = -2.307e-04  FAIL
