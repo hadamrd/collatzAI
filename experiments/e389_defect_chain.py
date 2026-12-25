@@ -13,6 +13,10 @@ Weight 3 * p_x p_y per digit; tied = (0, 0).
     branches (odd: -k = 3k mod 4; even: k + D = 4k = 0 mod 4).  D is a sum of even differences, so the real chain lives on
     V = {D even, 3k = D mod 4}.  Box states outside V (e.g. (k, D) = (0, +-1)) carry a faster spurious mode
     (0.854 at theta = 1/2 on a box without the constraint), so any bound must be stated on V.
+    CORRECTION (fresh review 2026-12-25): c' = +-(c + D)/3 has the parity of c (D even), and the start has c = 0, so the
+    reachable chain lives on {c even} = {3k - D = 0 mod 8}.  Exact rates at theta = 1/2 (review, R up to 2000):
+    0.821918 on the reachable c-even sector, 0.826425 on the c-odd sector.  The box values printed in (B) below were
+    not converged (300 power iterations).
 (C) Depth m(k, D) := min(v3(k), v3(k - D)) (finite for untied states; v3(D) >= m).
     Decrement lemma (PROVED, ultrametric argument; checked here exhaustively on a box):
       an equal odd pair passes iff v3(k) >= 1 and gives m' <= m; m' <= m - 1 if v3(k) = m;
@@ -168,7 +172,7 @@ def main():
                 bad += 1
     print(f"    depth lemma (m >= j => max(|k|,|D|) >= 3^j) on the same box: violations {bad} (must be 0)")
     # pre-tied example
-    k = 2; D = -2 + 4 * 3 ** 7          # in V: 3k = 6 = 2 = D (mod 4)
+    k = 2; D = -2 + 8 * 3 ** 7          # reachable: 3k - D = 0 mod 8 (c even)
     m = min(v3(k), v3(k - D)); k2 = (k - k) // 3; D2 = D + k
     print(f"    pre-tied example: (k, D) = ({k}, {D}) has depth {m}, v3(k+D) = {v3(k + D)}; the odd pair with d = k "
           f"(weight 3w(2) = {3 * wo.get(2, 0):.4f}) lands at (k', D') = ({k2}, {D2}), depth {min(v3(k2), v3(k2 - D2))}")

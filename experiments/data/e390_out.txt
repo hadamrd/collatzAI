@@ -3,8 +3,8 @@ e390  theta=0.501, box |k|,|D| <= 300, 45300 valid states
 (P) beta=1.3: sup row on box = 0.9766 at (k,D)=(-288,-300), depth 1, v3(k+D) 1;  landing-depth lemma violations: 0 (must be 0)
 (P) beta=1.4: sup row on box = 0.9640 at (k,D)=(-288,-300), depth 1, v3(k+D) 1;  landing-depth lemma violations: 0 (must be 0)
 (P) beta=1.5: sup row on box = 0.9975 at (k,D)=(-164,-160), depth 0, v3(k+D) 4;  landing-depth lemma violations: 0 (must be 0)
-(O) obstruction family s_u = (2, -2 + 4*3^u), beta = 1.4: kappa0 theta^2 = 0.2001
-    u= 1: row =     0.4033   (lower bound kappa0 theta^2 beta^u =     0.2801)
+(O) obstruction family s_u = (2, -2 + 8*3^u), beta = 1.4: kappa0 theta^2 = 0.2001
+    u= 1: row =     0.3986   (lower bound kappa0 theta^2 beta^u =     0.2801)
     u= 2: row =     0.5304   (lower bound kappa0 theta^2 beta^u =     0.3922)
     u= 3: row =     0.7154   (lower bound kappa0 theta^2 beta^u =     0.5491)
     u= 4: row =     0.9744   (lower bound kappa0 theta^2 beta^u =     0.7687)

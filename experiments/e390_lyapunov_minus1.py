@@ -7,8 +7,9 @@ Chain and coordinates: e389 (passing states (k, D) in V = {D even, 3k = D mod 4}
     first gives 3(k + D) = 0 (mod 3^(t+1)).  Even branch: d = -(k + 2D) and 2d = k - D (mod 3^(t+1)) give the same.
 (P) Potential omega = beta^m.  Claim checked: sup over the box of row(s) = sum_{passing pairs} 3 w(pair)
     beta^(m(s') - m(s)) (tied landings dropped).  If sup row < 1 on ALL states, the untied mass decays at that rate.
-(O) Obstruction (PROVED): the valid states s_u = (2, -2 + 4*3^u) have m = 0, v3(k + D) = u, and the odd pair with
-    d = k = 2 (weight 3 w_odd(2) = kappa0 theta^2) lands on the lock (0, 4*3^u), depth u.  So
+(O) Obstruction (PROVED): the reachable states s_u = (2, -2 + 8*3^u) (c = (3k-D)/4 even; CORRECTION 2026-12-25:
+    the first version used 4*3^u, which has c odd, an unreachable sector) have m = 0, v3(k + D) = u, and the odd pair with
+    d = k = 2 (weight 3 w_odd(2) = kappa0 theta^2) lands on the lock (0, 8*3^u), depth u.  So
     row(s_u) >= kappa0 theta^2 beta^u, unbounded in u for every beta > 1: no potential of the form beta^m (or any
     function of m alone that grows) certifies the rate on the infinite chain.  Such states need |D| ~ 3^u, i.e. a
     3-adic coincidence k + D = 0 mod 3^u at large size: the miniature form of W_D (near-tied pairs).
@@ -72,10 +73,10 @@ def main():
         print(f"(P) beta={beta}: sup row on box = {row.max():.4f} at (k,D)=({K[i]},{D[i]}), depth {depth(K[i], D[i])}, "
               f"v3(k+D) {v3a(K[i] + D[i])};  landing-depth lemma violations: {bad} (must be 0)")
     k0 = 3 * (1 - TH) ** 2 / (1 - TH ** 4)
-    print(f"(O) obstruction family s_u = (2, -2 + 4*3^u), beta = 1.4: kappa0 theta^2 = {k0 * TH ** 2:.4f}")
+    print(f"(O) obstruction family s_u = (2, -2 + 8*3^u), beta = 1.4: kappa0 theta^2 = {k0 * TH ** 2:.4f}")
     for uu in range(1, 13):
-        Ku = np.array([2]); Du = np.array([-2 + 4 * 3 ** uu])
-        assert (3 * Ku - Du) % 4 == 0
+        Ku = np.array([2]); Du = np.array([-2 + 8 * 3 ** uu])
+        assert (3 * Ku - Du) % 8 == 0     # c even: reachable sector
         r, _ = rows(Ku, Du, 1.4)
         print(f"    u={uu:2d}: row = {r[0]:10.4f}   (lower bound kappa0 theta^2 beta^u = {k0 * TH ** 2 * 1.4 ** uu:10.4f})")
 

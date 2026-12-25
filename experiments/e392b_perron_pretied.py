@@ -1,6 +1,7 @@
-"""e392b: Perron vector of the untied -1 chain on V (box |k|,|D| <= B): share of weight on states with v3(k+D) >= u.
+"""e392b: Perron vector of the untied -1 chain on the REACHABLE sector {D even, c = (3k-D)/4 even} (box |k|,|D| <= B): share of weight on states with v3(k+D) >= u.
 Claim checked: the share decays superexponentially in u (pre-tied depth u needs |k + D| >= 3^u).
-Usage: python e392b_perron_pretied.py theta B
+Usage: python e392b_perron_pretied.py theta B [iterations=1500]
+(CORRECTION 2026-12-25: the first version used all of V, whose Perron vector sits in the unreachable c-odd sector.)
 """
 import numpy as np, sys
 sys.argv=[sys.argv[0]]+sys.argv[1:]
@@ -18,8 +19,8 @@ def v3a(x,cap=20):
     s=live&(y%3==0); v+=s; y=np.where(s,y//3,y); live=s
   v[x==0]=99; return v
 ks=np.arange(-B,B+1); K,D=np.meshgrid(ks,ks,indexing='ij'); U=v3a(K+D)
-V=(D%2==0)&((3*K-D)%4==0); W=V.astype(float); W[B,B]=0
-for it in range(600):
+V=(D%2==0)&((3*K-D)%8==0); W=V.astype(float); W[B,B]=0   # reachable sector: c=(3k-D)/4 even (review 2026-12-25)
+for it in range(int(sys.argv[3]) if len(sys.argv)>3 else 1500):
   N=np.zeros_like(W); nz=W!=0
   for dct,odd in ((wo,1),(we,0)):
     for d,w in dct.items():
