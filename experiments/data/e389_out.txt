@@ -1,0 +1,12 @@
+e389  theta=0.5
+(A) (c,D) chain vs (n,D) defect chain, 30 digits: max rel diff 0.00e+00 (must be ~1e-15); ratio at j=30: 0.822331
+(B) box 60x60 rates: real sector V 0.824955; all box states, no constraint (spurious) 0.853844; box 120x120 on V 0.824205
+(C) decrement lemma on k, D even, |k|,|D| <= 300: 60600 equal-pair transitions, violations 0 (must be 0); wrong variant 'even equal pair always decrements': 22588 counterexamples (must be > 0)
+    depth lemma (m >= j => max(|k|,|D|) >= 3^j) on the same box: violations 0 (must be 0)
+    pre-tied example: (k, D) = (2, 8746) has depth 0, v3(k+D) = 7; the odd pair with d = k (weight 3w(2) = 0.2000) lands at (k', D') = (0, 8748), depth 7
+e389  theta=0.501
+(A) (c,D) chain vs (n,D) defect chain, 30 digits: max rel diff 0.00e+00 (must be ~1e-15); ratio at j=30: 0.819815
+(B) box 60x60 rates: real sector V 0.822517; all box states, no constraint (spurious) 0.851386; box 120x120 on V 0.821769
+(C) decrement lemma on k, D even, |k|,|D| <= 300: 60600 equal-pair transitions, violations 0 (must be 0); wrong variant 'even equal pair always decrements': 22588 counterexamples (must be > 0)
+    depth lemma (m >= j => max(|k|,|D|) >= 3^j) on the same box: violations 0 (must be 0)
+    pre-tied example: (k, D) = (2, 8746) has depth 0, v3(k+D) = 7; the odd pair with d = k (weight 3w(2) = 0.2001) lands at (k', D') = (0, 8748), depth 7
