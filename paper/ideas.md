@@ -433,5 +433,6 @@ Source: a synthesis pasted by the user ("parts are unchecked"). Each facet with 
 
 **I44 (2026-12-25; from an external collaborator's merged note, checked in e399): layer operator and spectral balance.**
 - δ_k = ⟨v_{k−1}, H_k v_{k−1}⟩ with an explicit PSD operator H_k: norm exactly M(θ) = 3(1+θ²)/(1+θ)² (attained only at g = −1, where H_k = M·I), mean eigenvalue exactly A₂ (PROVED (paper) + VERIFIED).
+  - CORRECTION (2026-12-25, book review): "exactly" is too strong. The mean eigenvalue is A₂ + O(θ^P), P = multiplicative order of g mod 3^{k−1}, as e399's docstring and test state; at g = −1 (P = 2) the mean is M, not A₂. Likewise "norm exactly M" holds only at g = −1: for g ≠ −1 the top eigenvalue is below M and approaches it numerically (1.6662 vs 1.6667, θ = ½, k = 6, e399). The proofs are in the external note (not held in the repo) and have not been refereed here.
 - Target (CONJ, = LE with an exact reference): λ_k(g) = A₂ + ε_k with Σ|ε_k| < ∞ for a.e. g, which gives the sharp threshold θ > ½. Data (k ≤ 8): g = 2 and random g sit within ~1% of A₂; E1 and D2 sit 0.11–0.13 above.
 - Next proof targets (from the note): the averaged balance, i.e. the Haar average of (λ_k − A₂)δ_{k−1} summable, via the Poisson identity; a constrained-SDP lemma beating M; the lower edge 3(1−θ)²/(1+θ²) (numerical only).

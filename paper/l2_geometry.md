@@ -145,6 +145,7 @@ Only lags ≡ 0 mod 3 survive, and |X_k| ≤ 2A₂θ⁶/(1−θ⁶) (≈ 0.032 a
 
 Consequence: a.s. lim sup (1/n) log Π λ_k ≤ lim sup avg log(M̄_k + X_k).
 - The uniform bound on X_k alone gives only θ > 0.512, worse than Theorem A.
+  - CORRECTION (2026-12-25, book review): arithmetic slip. With |X_k| ≤ 2A₂θ⁶/(1−θ⁶), A₂ + 2A₂θ⁶/(1−θ⁶) = A₂(1+θ⁶)/(1−θ⁶) = λ₁ exactly, so the X_k route gives the same threshold 0.5136486 as the one-step bound. The 0.512 came from freezing X at its θ = ½ value (0.032).
 - The gain must come from the decay of X_k (to be measured, e264).
 
 ### 6.5 Cascade reading (INFERENCE)
@@ -521,6 +522,7 @@ Notation: V_{w,k}(m₀) is the average of Φ_k² over the top w digits (e313); c
 ### 7.10 Resolvent form of the Poisson identity (PROVED, paper, elementary; VERIFIED 8.9e−16, e272)
 - Let f_n be the law of Y mod 3^n, a vector on [0, 3^n).
 - Let T(y) = (g²(3y+1) mod 3^{n+1})/3. It is a permutation of [0, 3^n), with T_c = T^c.
+  - CORRECTION (2026-12-25, book review): typo; T(y) = (g²(3y+1) mod 3^{n+1} − 1)/3 (as in workstream0 and `BetTwistPerm`: 3·T_c(y)+1 = g^{2c}(3y+1)).
 - Let (Uf)(y) = f(Ty), a unitary permutation operator, and R = (I − θ²U)^{−1}.
 - Even letters a = 2i act on the class x ≡ 1 (mod 3) as U^i; odd letters a = 2i+1 act on x ≡ 2 as U^i (`BetParity`, `BetTwist`). Summing the geometric weights:
 

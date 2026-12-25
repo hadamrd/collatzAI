@@ -131,7 +131,7 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
 - **First-moment criterion** (PROVED): Σ_k E|λ_k − M̄_k| < ∞ ⇒ Lemma D's L² content.
 - **CONJ LE (Layer Equidistribution):** E|λ_k − M̄_k| ≤ Cβ^k. Data: β ≈ 0.56 for k ≤ 7, nearly θ-independent.
 - **Caveat:** LE is likely a layer-normalized cousin of Lemma D, not a bypass.
-- **Exceptional set:** a measure-zero supercritical branch tree, dimension ≈ 0.82 at θ = 0.51 (INFERENCE); B = {Q unbounded} is G_δ.
+- **Exceptional set:** a measure-zero supercritical branch tree (INFERENCE); the old "dimension ≈ 0.82 at θ = 0.51" is withdrawn (l2_geometry §7.5, overlap_locus §3/§6); B = {Q unbounded} is G_δ.
 - **Elementary mean bound** (PROVED paper): per-shell boundedness for θ > 0.51365.
 
 **In flight / next (updated 2026-12-22; orders 28 worked through).**

@@ -270,6 +270,7 @@ for some ω with ω(A)/A → ∞. That is: g is exceptional only if it is super-
 - **Consequence.** The number of pairs of total A is at most exponential in A. With ω superlinear, the right side has Hausdorff dimension 0 (standard covering), so OL ⇒ dim B_θ = 0 ⇒ Lemma D. Since it is strictly stronger than Lemma D, it is not a route to Lemma D by itself.
 - **Unproved presuppositions.** Monotonicity of B_θ in θ, needed for θ_c(g) to be well defined as a threshold. The earlier "closure" form (closure of {r : θ_c(r) ≥ θ}) is meaningful only if that set has small closure, which is unknown, so it is dropped.
 - **Exact overlaps.** They are countable. D2 (LEAN) and E1 (certified) are genuinely in B_θ for θ near ½. The barrier −1 is the degenerate point: every pair with equal total has equal centre mod 3^{v₃(g+1)}.
+  - CORRECTION (2026-12-25, book review): false as stated. u = (1,2), v = (2,1) have equal total but centres 5, 7 mod 9 at g ≡ −1 mod 9 (23, 25 mod 27; 77, 79 mod 81). The right condition is equal partial-sum parities on the first s letters (torsion lemma, `BetTorsion.torsion_collide`); e.g. (1,3) ~ (3,1) collide.
 - **Consistency.** OL is consistent with the −1 barrier, with Theorem A (B_θ null where ρ(θ) < 1), and with the K = 12 data. At K = 12 it cannot be contradicted: a random residue already agrees 10.5 digits on average with some L ≤ 5 root.
 - **Tension with l2_geometry §6.6 ("dim ≈ 0.82"): resolved as a mis-reading** (§3). The 0.82 was a decay rate of cumulative-S counts dominated by early levels, not a dimension.
 

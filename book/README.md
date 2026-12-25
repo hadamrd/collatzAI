@@ -26,13 +26,13 @@ The research notes (`paper/`), experiments (`experiments/`) and Lean proofs (`ex
 
 ## Appendices (generated)
 
-Run `python book/tools/build_indexes.py` to regenerate.
+Run `~/venvs/collatz/bin/python book/tools/build_indexes.py` to regenerate.
 
 | Appendix | Contents |
 |---|---|
 | [A. Experiments](appendix_A_experiments.md) | Every `experiments/eNNN_*.py` with the first line of its docstring |
 | [B. Lean modules](appendix_B_lean.md) | Every Lean file with its leading doc comment |
-| [C. Ideas](appendix_C_ideas.md) | The idea ledger I1…I43 by heading |
+| [C. Ideas](appendix_C_ideas.md) | The idea ledger I1…I44 by heading |
 | [D. Notes](appendix_D_notes.md) | Every note in `paper/` with its title |
 
 ## Labels
