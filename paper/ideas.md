@@ -484,3 +484,16 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
   - (B) plausible but unproved (and strictly stronger than Lemma D, not equivalent);
   - (C) plausible; the reviewer's count suggests it may need θ > ½.
 - Repaired target (CONJ B′): E_pairs[Σ_{k-fold clusters in the shell} 3^{(k−2)δ_k}] < ∞. Heuristic cost per k-fold cluster ≈ 3^{−(k−1)δ}, so integrability would survive by one power of 3. This is the near-multiple-root (W_D) content, now as one explicit moment. Prior art: shell-level DCT is outline §5b/§5d; the pair-level envelope is new.
+
+**I53 (2026-12-26): digit counting along root clusters (Chebyshev-type), e409.**
+- Rigorous counting step (PROVED (paper), elementary; to be reviewed):
+  - k roots of D in a ball of radius 3^{−δ} centred at c force v₃d_j(c) ≥ (k−j)δ for j < k (Newton polygon; d_j = Taylor coefficients at c).
+  - Digit i of d_j depends only on letters at positions ≤ i. Sequential conditioning then gives P ≤ Π_levels P^max_{active}.
+  - Hence E#{k-clusters of tightness δ in shell s} ≤ 2·3^{δ−s−1}·Π_{j=1}^{k} P_j^δ, where P_j is the worst case over states and targets of the one-letter-pair digit probability (e409, exact over residues mod 2·3^e).
+- Numbers (VERIFIED, e409):
+  - The worst case is always the tied state with zero target.
+  - θ = ½: P₁ = 0.5556, P₂ = P₃ = 0.3439, P_{j≥4} = 0.33334. θ = 0.6: 0.531, 0.274, 0.250.
+  - ρ_k = 3^{k−1}ΠP_j ≈ 0.59 for every k ≤ 9 at θ = ½ and 0.5002. At θ = 0.6 it decays geometrically (0.064 at k = 9), since 3P_j → A₂.
+- So the multiplicity direction closes: weighted by 3^{(k−2)δ}, each k-cluster family is summable in δ even at θ = ½, and summable in k iff 3P_j → A₂ < 1, i.e. θ > ½ (INFERENCE: weight model from the I52 review).
+- What does not close: the leading-coefficient direction of near-double roots. There α = v(d₂) grows with d₀, d₁, d₂ jointly small (a third root at moderate distance), with plateau weight 3^α. Its per-digit worst case is 3P₃ = 3P(a ≡ b mod 6), > 1 exactly for θ < 0.513649, which is the repo's elementary mean-bound threshold (0.51365). The excess over A₂ comes entirely from a ≠ b with a ≡ b mod 6; for mod 18 the excess is 7.6e−6.
+- Reading: the wall, pinned. Multiplicity (tight clusters) is cheap. What is expensive is a sustained mod-6 tie (D_i ≡ 0 mod 6, D_i ≠ 0) keeping three jet components small. Worst-case-per-level counting cannot get below 0.51365. Average-case control of the mod-6 near-tied state is needed: the repo's N₂/W_D, now reduced to this one state.
