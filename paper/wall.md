@@ -1,0 +1,116 @@
+# The wall: one object, four views (started 2026-12-26)
+
+Purpose: put every route into the gap (½, 0.50024] (and the θ-uniform version above it) in one language, and say once
+what is hard. Most content is cross-referenced, not new. New items carry a label and the date. Nothing here proves
+Lemma D, and nothing here bears on the Collatz conjecture.
+
+## 1. The one object
+
+For two letter words w ≠ w′ (partial sums S_i, S′_i), h = 1/g on the lens h ∈ −1 + 3ℤ₃:
+
+  D(h) = D_{ww′}(h) = Σ_i 3^i (h^{S_i} − h^{S′_i}),   Taylor at the barrier: D(−1 + x) = Σ_k (−1)^k T_k x^k,
+  T_k = Σ_i 3^i [(−1)^{S_i} C(S_i, k) − (−1)^{S′_i} C(S′_i, k)]   (half_ae_lq §7).
+
+Every quantity in the programme is a functional of the law of the random function D under the pair measure:
+- Q_n(g) = 3^n P_pairs(v₃ D(g) ≥ n) (tautology), and for a ball B, by Fubini, E_B Q_n = E_pairs[3^n Haar_B{v₃ D ≥ n}] (exact).
+- A_r charge of a coset B = g₀ + 3^{r−1}ℤ₃: D(g) ≡ D(g₀) + D′(g₀)(g − g₀) mod 3^r on B (since 2(r−1) ≥ r), so a pair is
+  charged iff D vanishes mod 3^r on all of B. f_r(B) = 3^r × weight of such pairs with a₁ ≠ a₁′ (outline §5b).
+- At g = −1: D(−1) = T₀ and v₃(T₀) = J, the parity-tie length (LEAN `BetJet`).
+
+## 2. Four views and the dictionary
+
+| view | object | where the wall shows | refs |
+|---|---|---|---|
+| Fourier | ν̂_g, Q_n = Σ\|ν̂\|², layer operator H_k | ‖H_k‖ ≤ M, = M·I at −1; mean A₂; need balance | l2_geometry, e399, LEAN `BetPoisson` |
+| pairs / chains | pair walk (D_i, carry) under the pair measure | −1 renewal: A₂ + Σg_l vs 1, critical at θ_c | outline §5b, e235, e393, e398 |
+| roots / parameter | zeros of D on the lens, Newton polygon at −1 | clusters near −1; Strassmann count N; overlap roots | half_ae_lq §6–7, overlap_locus, `BetJetShell` |
+| dynamics | coin-flip Collatz chain on ℤ/3^n | resonant eigenvalue M at −1 | draft Lemma 1, e399 |
+
+Dictionary (each line PROVED or LEAN where cited, otherwise labelled):
+- **Diagonal ↔ tied stretches ↔ A₂.** Pairs of equal letters cost 3Σp² = A₂ per letter in every view: the Fourier mean
+  eigenvalue (e399), the a = b part of the charge (R_m = A₂R_{m−1} + f′_m, e400), the tied self-loop of the −1 chain.
+- **Parity ↔ T₀ ↔ M.** Order 0 sees only the parity sequence. It costs 3((1+θ²)/(1+θ)²) = M per letter: the parity split
+  of H_k (Theorem 1 of the external draft), v₃(T₀) = J, the −1 resonance. M > 1 for every θ < 1, so order 0 alone never closes.
+- **Order 1 ↔ the −1 coset chain.** T₁ = Σ_i 3^i ε_i (S_i − S′_i) on a parity tie: the digit-carry condition of e235
+  (states (carry, D)). With orders ≤ 1 only, the −1 coset closes iff θ > θ_c ∈ (0.50024, 0.50025) (PROVED, computer-assisted, e393/e394/e398).
+- **Order 2 ↔ the window twist.** e366's twist Γ = Σ_{i<j} 3^i ε_i (B(S_i) − B(S′_i)) with B(S) = S(S+1)/2 = C(S,2) + S,
+  so Γ is the order-2 Taylor term plus the order-1 term, truncated to i < j (PROVED, one line). INFERENCE (sign and
+  truncation conventions not matched line by line): the window family −1 + 3^s u, depth s + j ≤ 2s, is "orders ≤ 1 plus one
+  order-2 correction". With e401, CONJ M in the window says: switching on the order-2 term never raises the charge.
+- **Shell s, level n.** On v₃(h + 1) = s, v₃ D ≥ φ(s) = min_k (v₃T_k + ks), with equality off ties (`BetJetShell`). So only
+  orders k ≤ n/s matter at level n. The −1 ball (s ≥ n) is orders 0, 1. Shell 1 needs every order up to n.
+
+## 3. The wall, stated once
+
+Write a pair's difference walk D_i = S′_i − S_i. It alternates **tied stretches** (D_i = 0, equal letters: weight A₂ per
+letter) and **excursions** (D_i ≠ 0, ending when the walk returns to 0). Tied stretches contribute nothing to any T_k
+with k ≥ 1: they are invisible to all Taylor orders. Excursions contribute to every order.
+
+- At −1 only T₀, T₁ are tested. An excursion of length l survives with weight g_l, and the charge is a renewal:
+  growth rate λ with 1 = A₂/λ + Σ g_l λ^{−l}. λ > 1 exactly on (½, θ_c] (PROVED, computer-assisted). This is the barrier.
+- On shell s at level n, an excursion must in addition make the orders 2..n/s vanish to precision n − ks. Each fixed
+  excursion does so on a set of g of Haar measure → 0 (Strassmann; book ch. 7). So each shell sees a **twisted renewal**:
+  same tied weight A₂, excursion weights g_l^{(s, n)} ≤ g_l that shrink with n.
+- **Lemma D on shell s ⟺ (INFERENCE, the form used in outline §5d) the twisted renewal is eventually subcritical:**
+  A₂ + Σ_l g_l^{(s,n)} < 1 for large n, **with the sum controlled uniformly in the excursion length l.**
+  As θ ↓ ½, A₂ ↑ 1, so the total twisted excursion weight must go to 0: almost every excursion must be killed by the
+  higher Taylor orders on that shell.
+
+That uniform summability over excursions is the whole wall. It is outline §5d's W_D, book ch. 7 item 3, and P4's
+"W_D in miniature", seen from the parameter side. In every view the same gap remains:
+- Fourier: spectral balance (λ_k → A₂) needs the off-diagonal (excursion) part of H_k to average out.
+- Chains: the −1 renewal must be twisted below criticality by orders ≥ 2.
+- Roots: the expected inverse transversality of the excursion parts must be summable.
+
+**Self-reference.** An excursion's contribution to T_k is Σ_i 3^i ε_i [C(S_i,k) − C(S′_i,k)] over its letters: a 3-adic
+digit expansion driven by a random walk, i.e. a smaller copy of a Syracuse-type variable. So the equidistribution needed
+is a small version of the original problem. This is why every route ends here.
+
+## 4. Root geometry (e402, 2026-12-26)
+
+The Weierstrass degree N of F(t) = D(−1 + 3t) (number of roots in the closed lens disc, with multiplicity) controls
+the near-collision measure: Haar{v₃D ≥ n} ≤ N·3^{−⌈(n−m)/N⌉} (half_ae_lq §7). So pairs with N ≤ 1 cost at most 3^m each,
+and only clusters (N ≥ 2) can give per-pair growth in n.
+- **Prediction (mine, before the run):** 1 − h^{3m} ≡ (1 − h^m)³ mod 3 forces N = 3^{v₃Δ+1}·(…) roots for Δ = a₁′ − a₁ ≡ 0 mod 6.
+  **FALSIFIED.** N ≥ 2 never needs more than 3: N ∈ {0, 1, 3} in 15,000 pairs (random gap words, letters ≤ 30, length ≤ 9,
+  Δ ∈ {2, 4, 6, 8, 12, 18, 36, 54}). There is no N = 9 even when 9 | Δ or 27 | Δ.
+- **What holds (VERIFIED, e402; consistent with the earlier lead N ∈ {0, 1, 3}, half_ae_lq §7):**
+  - Δ odd ⇒ N = 0; Δ ≡ 2, 4 mod 6 ⇒ N = 1 (consistent with the PROVED parity and Strassmann laws).
+  - N = 3 ⇒ 6 | Δ. Given 6 | Δ and a parity tie J ≥ 3: N = 3 in ~35 % of pairs for v₃Δ = 1, ~10 % for v₃Δ = 2,
+    ~2 % for v₃Δ = 3. Otherwise N = 1 (or 0 for short ties).
+  - This matches the mod-6 rule for charged pairs (LEAN `BetA10b.T3b_imp`): the charged pairs are exactly the
+    potential 3-clusters.
+- Open (CONJ): why N ≤ 3. The m-normalisation (N ≤ m ≤ J) and the 3^k t^k scaling of F prevent the mod-3 multiplicity
+  3^{v₃Δ+1} from surviving at scale 3^{−1}. A proof would bound the cluster size once and for all.
+- Consequence if N ≤ 3 holds (INFERENCE): per-pair growth is at most 3^{2n/3 + m/3}, so the divergence of E_B Q_n can only
+  come from (a) E[3^m; N ≤ 1] (inverse transversality of simple roots), or (b) the 3-clusters with their weight. Both are
+  excursion statements in the sense of §3.
+
+## 5. Tools (literature search 2026-12-26, agent; "opened" = page or abstract read, else from memory)
+
+Bottom line (INFERENCE, searches may miss things): no published uniform-in-n bound on the averaged collision integral, and no
+a.e.-parameter absolute continuity theorem for parametrised self-similar or random-series measures over ℚ_p or ℤ_p.
+The 3-adic a.e. question appears to be open as a type of problem, not only for this family.
+
+| tool | statement used | fit here |
+|---|---|---|
+| Wright, arXiv:1202.2686, Prop. 3.1 (opened, PDF text) | for P = a∏(x − ξ_j)^{e_j} over a discretely valued field, {\|P\| ≤ δ} is exactly a union of balls around the roots, radii given by root clusters and their total multiplicities | exact sublevel formula; with Weierstrass preparation it turns E_B Q_n into a statistic of root clusters near −1 with no loss. A reformulation, not a bound. Sharper than half_ae_lq §7(4) for N = 3 clusters |
+| Igusa / Denef (Bourbaki 741) / Cluckers (math/0602438), Cluckers–Mustaţă–Nguyen (1810.11340), Cluckers–Gordon–Halupczok (1111.4405) (abstracts opened) | rationality and uniform bounds for p-adic integrals of definable families; exponents set by log canonical thresholds | breaks: the number of variables grows with n, the weights θ^S are not 3-adically continuous in S (so E_B Q_n is not an Igusa integral), and uniformity is in p and parameters, not degree. For one pair it gives lct = 1/N, the same as Wright |
+| Rogers, p-adic van der Corput, math/0311014; Hickman–Wright, 2203.13644 (abstracts) | oscillatory and sublevel bounds, polynomial phases | no uniformity for analytic families |
+| Strassmann; van der Poorten–Shparlinski 1992 (abstracts) | zero counts and small values of p-adic exponential sums | they count zeros (≤ ~L); the difficulty is multiplicity and clustering at −1, not the count |
+| Peres–Schlag 2000, transversality of degree β (definition via Bárány–Simon–Solomyak–Śpiewak, 2405.06466, opened) | small difference ⇒ derivative ≥ c·d^{1+β} | fails at −1 (every tied pair). The 3-adic substitute is "some derivative of order ≤ N bounded below" plus decay of the mass of high-contact pairs, which leads back to Wright |
+| Saglietti–Shmerkin–Solomyak 1709.05092; Hochman 1212.1873; Shmerkin 1303.3992 | Erdős–Kahane + convolution; inverse theorem, dimension-zero exceptional sets | already WALL in the repo (book ch. 8, 11); dimension, not L² |
+| Hare–Vávra 2307.07375 (abstract) | p-adic self-similar measures | fixed parameters only |
+
+Reading. The literature supplies an exact language for the parameter side (Wright clusters, Newton polygons), not a
+mechanism. The mechanism has to be the excursion statement of §3: a bound on the pair mass with a high-order contact at −1
+and a small leading coefficient. The search agent arrived at the same target independently ("bound the p_w p_w′ weight
+on pairs with high-order contact at −1 and small leading valuation; with Wright this gives sup_n E_n < ∞"): CONJ.
+
+## 6. What this changes
+
+- Nothing is proved here beyond the one-line identities marked PROVED. The note fixes vocabulary: tied stretches,
+  excursions, Taylor orders, twisted renewal.
+- Targets that follow: (i) prove CONJ M in the window as "order 2 never raises the charge" (e401); (ii) bound the
+  Weierstrass cluster size N ≤ 3; (iii) a twisted-renewal statement on one shell, at one θ in (θ_c, 0.501), as a
+  computer-assisted certificate (the e398 method extended by one Taylor order).
