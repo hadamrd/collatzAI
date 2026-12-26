@@ -473,3 +473,14 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
   - Correction: e404b's ψ = φ − s was the wrong normalization; φ(s) itself fits.
 - INFERENCE (reduction, not a proof): the tied part of E_shell f_r is ≤ C Σ_{τ≤r} A₂^{r−τ}3^{τ−r+1}E_τ(s), with E_τ(s) = Σ w·3^{φ(s)} over closed tied pairs (last letters distinct, so each pair is counted once). Finiteness of the per-letter rate λ(s) < 1 would give the tied part of Lemma T on shell s. At g = −1, φ = ∞ (the barrier). Since φ(s) ≤ v₃T₁ + s, λ(s) ≤ the order-1 (e235) rate, which recovers only θ > θ_c. Below θ_c the higher orders must lower λ(s).
 - e407/e407b: E_τ(s) ratios 0.41–0.46 at s = 1 (θ = 0.5002 and 0.6, τ ≤ 5), but the letter caps remove exactly the high-φ excursions (at τ = 5 the energy equals the bare weight). Inconclusive for λ. Needs a transfer-operator (DP) computation of E_τ(s) with all Taylor orders k ≤ cap/s, in the style of e235 and e366.
+
+**I52 (2026-12-26): DCT route to per-shell Lemma D. Step (A) REFUTED.**
+- Route: (0) E_shell f_r = E_pairs X_r; (A) envelope sup_r X_r ≤ max(3^{φ(s)+1}, 3^{s+2}N_s); (B) E[3^{φ(s)}], E[N_s] < ∞; (C) a.s. no exact multiple roots. Then dominated convergence.
+- **CORRECTION (fresh review, reproduced by e406's exact counter):** (A) is false. w = (7,2,5,4,3,1,6,1,1,2,1), w′ = (1,4,7,9,9,2,5,7,4,6,2) has φ(1) = 3 and N₁ = 3 (envelope 81), but X_r = 27, 40.5, 121.5, 121.5, 364.5, 364.5, 1093.5, 1093.5 for r = 3..10: growth ≈ 3^{r/2}. Mechanism: a near-triple cluster D ≈ a·e³; sup X ≈ 3^{δ+φ−2s} for tightness 3^{−δ}, and ≈ 3^{(k−2)δ} for a k-fold cluster. e404c/e406 missed it because random samples rarely contain tight clusters.
+- What survives:
+  - the logic, given an envelope;
+  - root-free shells (X_r = 0 for r > φ);
+  - 2-root plateaus;
+  - (B) plausible but unproved (and strictly stronger than Lemma D, not equivalent);
+  - (C) plausible; the reviewer's count suggests it may need θ > ½.
+- Repaired target (CONJ B′): E_pairs[Σ_{k-fold clusters in the shell} 3^{(k−2)δ_k}] < ∞. Heuristic cost per k-fold cluster ≈ 3^{−(k−1)δ}, so integrability would survive by one power of 3. This is the near-multiple-root (W_D) content, now as one explicit moment. Prior art: shell-level DCT is outline §5b/§5d; the pair-level envelope is new.
