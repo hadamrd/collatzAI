@@ -3365,3 +3365,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e404b: the one-root Newton prediction for an excursion's last charged depth fails 2/18 (multi-root shells). Not claimed.
   - Next: replace the one-root model by the full shell Newton data (all roots with v(z) = s, from the Weierstrass part), then retest e404b at RMAX = 10 on excursions of length 4.
 - 2026-12-26, **e405: resonant multiplicity of the layer spectrum (I50). Negative in the bulk.** Shell 1, θ = 0.51, k ≤ 10: own-rotation alignment M_j equals the independent-g control within noise (≈ 1.00), and the spectrum is flat (|P|π_k ≈ 2). Shell 4: excess alignment 1.6 only in the window k ≈ 2s, fading after. VERIFIED numerics. Consequence: no structured "multiplicity" for a large sieve to exploit; what remains is a generic-fluctuation (sum-product) bound. Next: none on this line; return to the shell Newton data (e404b refinement).
+- 2026-12-26, **e406/e407/e407b: excursion envelope and shell Newton energy (I51).**
+  - e406: last charged depth = φ(s) + {0, 1} for root-free shells; near-double roots give flat plateaus (X = 13.5); simple roots are never charged. VERIFIED on small exhaustive sets (shells 1–2, θ = 0.5002); no 3-root shells seen.
+  - Reduction to the shell Newton energy E_τ(s) = Σ w·3^{φ(s)}: INFERENCE. It recovers θ > θ_c through order 1 alone; below θ_c, higher orders must help.
+  - e407b ratios ≈ 0.4 per letter are letter-cap artefacts (inconclusive).
+  - Next: a DP for E_τ(s) over states (T_k mod 3^c, k ≤ c/s), at θ = 0.5002, s = 1, 2.

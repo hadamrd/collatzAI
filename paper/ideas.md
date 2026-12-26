@@ -462,3 +462,14 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
   - Shell 1 (60 g): self ≈ control ≈ 1 at every k, j (k = 10: 1.001 vs 1.000 at j = 1, 1.003 vs 1.002 at j = 3); fluctuations shrink like a random set. |P|·π_k ≈ 2 = the flat value.
   - Shell 4 (40 g): self-alignment at j = 3 in the window k = 7, 8 (1.67, 1.57 against control 0.86, 0.92), fading by k = 9, 10 (1.08, 1.11).
 - Reading (VERIFIED numerics, INFERENCE for meaning): in the bulk there is no structured multiplicity to sieve. The deviation λ_k − M̄_k is a generic fluctuation (sum-product type, l2_geometry §7.4), and the only alignment is the known shell window k ≲ 2s. A large-sieve amplifier on structured resonance is ruled out in this form.
+
+**I51 (2026-12-26): per-excursion envelope and the shell Newton energy (Lemma T, tied part).**
+- e406 (VERIFIED, exhaustive closed tied excursions τ = 3 letters ≤ 12 and τ = 4 letters ≤ 7, shells 1–2, θ = 0.5002; pruned search equals full enumeration for r ≤ 7, 0 mismatches). For an excursion followed by an identical tail:
+  - shells with 0 roots of D are charged only up to depth φ(s) + 1 (offset ∈ {0, 1} in shell 1; 0 or −2 in shell 2);
+  - shells with 1 root are never charged;
+  - shells with 2 roots give a flat plateau (X_r = 13.5, constant) lasting about the cluster tightness, offsets up to 5.
+  - In high-valuation constructions (e402d-type, scratch only, few cases) X_r = 3^r up to r ≈ φ(s).
+  - So the envelope is X_r ≤ 3^r·1{r ≤ φ(s) + 1} + O(3^{s+2}) on plateaus. No 3-root shell was seen.
+  - Correction: e404b's ψ = φ − s was the wrong normalization; φ(s) itself fits.
+- INFERENCE (reduction, not a proof): the tied part of E_shell f_r is ≤ C Σ_{τ≤r} A₂^{r−τ}3^{τ−r+1}E_τ(s), with E_τ(s) = Σ w·3^{φ(s)} over closed tied pairs (last letters distinct, so each pair is counted once). Finiteness of the per-letter rate λ(s) < 1 would give the tied part of Lemma T on shell s. At g = −1, φ = ∞ (the barrier). Since φ(s) ≤ v₃T₁ + s, λ(s) ≤ the order-1 (e235) rate, which recovers only θ > θ_c. Below θ_c the higher orders must lower λ(s).
+- e407/e407b: E_τ(s) ratios 0.41–0.46 at s = 1 (θ = 0.5002 and 0.6, τ ≤ 5), but the letter caps remove exactly the high-φ excursions (at τ = 5 the energy equals the bare weight). Inconclusive for λ. Needs a transfer-operator (DP) computation of E_τ(s) with all Taylor orders k ≤ cap/s, in the style of e235 and e366.
