@@ -3384,3 +3384,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Bounds 3.8e3 / 81 / 10.4 at θ = 0.5002 / 0.51 / 0.6, s = 1.
   - Root-free and one-root balls contribute ≤ 2·3^r P(φ_B ≥ r) → 0. Two-root balls are dominated by 3^{φ′_B} (needs no exact double roots).
   - Remaining: N_B ≥ 3. Not reviewed (the user asked to skip reviews for now); labels kept at paper level.
+- 2026-12-26, **e404d/e412.**
+  - All observed shell-1 charge (θ = 0.5002) sits in residue balls with ≤ 2 roots: 4.55e−3 / 5.0e−4 / 1.5e−3 for N_B = 0/1/2, nothing at N_B ≥ 3 (60k pairs). VERIFIED.
+  - Worst-case D′ digit costs are larger (c′₁ = 0.61, c′₂ = 0.41 at ½). The worst-case leaf envelope for N_B ≥ 3 closes only for θ > 0.7499. So the ≥ 3-root tail needs average-case control.
+  - Next: a g-averaged transfer operator for the tied state (frozen-excursion carries randomized by coset digits, Lemma G style), computed numerically at θ = 0.5002.

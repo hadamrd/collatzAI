@@ -183,3 +183,8 @@ and E[3^{φ_B}] < ∞.
 - This matches the e406 plateau X = 3^{s+1+α}/2 (α = v₃d₂ = φ′-type quantity).
 
 **What is left (precise).** Balls with N_B ≥ 3 where D′ has ≥ 2 roots, i.e. near-triple and higher clusters. These are the reviewer's growing family, X_r ≈ 3^{r/2} until the cluster resolves. A hierarchical version (recurse to D″, with the cluster tightness σ as an extra weight 3^σ) needs a joint staircase count. The single-quantity worst-case counts all stop at 3c₂ = 3P(a ≡ a′ mod 6) > 1 for θ < 0.51365 whenever a charged point is forced (pointwise D and D′ small). So the joint count must keep the derivative structure, not just pointwise smallness.
+
+**§4c addendum (e404d, e412).**
+- *Sizing (VERIFIED, MC 60k pairs, θ = 0.5002, shell 1).* The summed shell charge Σ_r E X_r splits by residue-ball root count as N_B = 0: 4.55e−3, 1: 5.0e−4, 2: 1.5e−3, ≥ 3: 0. So S1 + S2 cover all observed charge; the N_B ≥ 3 remainder is a rare-event tail.
+- *Derivative costs (e412).* For the D′ jet (components m ≥ 1), the worst-case costs are c′₁ = 0.610, c′₂ = 0.408, c′₃ = 0.396 at θ = ½. They are worse than for D, because x ≡ 0 mod 3^e kills every component and loses the parity. c′_n → Σp² still holds (P(a ≡ 0 mod 3^e)² → 0), so Lemma S for D′ (needed in S2) stays finite, with a larger constant.
+- The leaf envelope for N_B ≥ 3, Σ_leaves 3^{φ′_b−ℓ}, has a worst-case ℓ-direction cost (9c′₁c′₂)^ℓ, which is 1 at θ = 0.7499. So worst-case counting cannot handle the N_B ≥ 3 tail near ½; it needs average-case (g-averaged) control of the tied state, as in I54.
