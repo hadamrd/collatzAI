@@ -3370,3 +3370,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Reduction to the shell Newton energy E_τ(s) = Σ w·3^{φ(s)}: INFERENCE. It recovers θ > θ_c through order 1 alone; below θ_c, higher orders must help.
   - e407b ratios ≈ 0.4 per letter are letter-cap artefacts (inconclusive).
   - Next: a DP for E_τ(s) over states (T_k mod 3^c, k ≤ c/s), at θ = 0.5002, s = 1, 2.
+- 2026-12-26, **e408/e408b/e404c: Newton budget, θ-free shell decay, and a DCT route to per-shell Lemma D (I52; under review).**
+  - e408 (MC, no letter cap, τ ≤ 12, θ = 0.5002): E[3^{φ(s)−s} | closed tied excursion] ≈ 1.1–1.2, flat in τ. The energy tracks the bare weight, about q = (1+θ²)/(1+θ)² per letter.
+  - e408b (pairs of words, distinct first letters, 1e5 samples): 3^j·P(φ(s) ≥ j) decays past j ≈ s + 1 at θ = 0.5002 and at 0.6. No exact-tie A₂^j tail, since a tie after distinct first letters keeps D_i = Δ ≠ 0.
+  - e224 dumps (re-read): E_shell f_r falls ×≈⅓ per level at every θ ∈ {0.3, 0.45, 0.501, 0.55, 0.7, 0.9}, shells 1–2, r ≤ 6. So the per-shell decay is θ-free (VERIFIED small r). θ > ½ enters only through 1 − A₂.
+  - e404c: on 51 charged random pairs, sup_r X_r ≤ max(3^{φ+1}, 3^{s+2}N_s) with 0 violations; shells with 3 roots occur (last charged depth ≤ φ + 2).
+  - Proposed route (CONJ steps, INFERENCE logic): envelope (A) + moments (B) + a.s. simple roots (C) give E_shell f_r → 0 by dominated convergence, with no rate needed. A fresh adversarial review is running.
