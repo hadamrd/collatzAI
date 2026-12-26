@@ -3358,3 +3358,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Prior-art grep: half_ae_lq §7 has N ≤ m (Strassmann) and the parity law; the Kummer floor μ and the E-bound are not there.
   - Next: the joint law of (μ, E) under the geometric pair measure; does E[3^μ] stay finite for θ > ½ off the −1 ball (an explicit excursion statement)?
   - *Follow-up (same day, PROVED (paper), one line):* μ ≤ v₃(D₀) = v₃Δ (the i = 0 term, Δ ≠ 0 for distinct first letters). Pairs with 3^c | Δ have weight ≤ C·θ^{2·3^c}, so E_pairs[3^μ] < ∞ for every θ < 1. The Kummer floor is harmless; all the danger in 3^m = 3^{μ+E} sits in the excess E. Next: the law of E under the pair measure (order-1 part = the e235 chain).
+- 2026-12-26, **e403/e404/e404b: amplifier search (I49). No new result; one verified decomposition.**
+  - e403: per-g Q_n by a dlog-FFT recursion (matches brute force to 1e−6 at θ = 0.25, n = 3, 4). At θ = 0.5002, n ≤ 13, Haar over the minus half (30 g per shell, shells ≤ 12): E Q^q for q = 1, ½, ¼, 0.1 are all about 9–10 and grow linearly. That is the A₂ ≈ 1 transient; it says nothing about q-moments. Inconclusive.
+  - e404: E_shell f_r = E_pairs X_r, VERIFIED. Shell 1, θ = 0.5002: MC 3.75e−3, 1.35e−3, 6.0e−4 against the exact 4.06e−3, 1.48e−3, 4.98e−4 (r = 3, 4, 5), within MC error. The charge sits on rare pairs (P(X_r > 0) ≈ 1e−3·3^{−(r−3)}), each contributing a small integer.
+  - Fractional moments and DCT are already in the outline as Lemma D′ and "D′ ⟸ per-shell D". What would be new is a pair-level envelope, and that is unproved.
+  - e404b: the one-root Newton prediction for an excursion's last charged depth fails 2/18 (multi-root shells). Not claimed.
+  - Next: replace the one-root model by the full shell Newton data (all roots with v(z) = s, from the Weierstrass part), then retest e404b at RMAX = 10 on excursions of length 4.
