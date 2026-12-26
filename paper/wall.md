@@ -97,6 +97,34 @@ and only clusters (N ≥ 2) can give per-pair growth in n.
   come from (a) E[3^m; N ≤ 1] (inverse transversality of simple roots), or (b) the 3-clusters with their weight. Both are
   excursion statements in the sense of §3.
 
+### 4b. Kummer cluster bound (2026-12-26; PROVED (paper), elementary; VERIFIED; fresh review HOLDS)
+
+**CORRECTION (CONJ N ≤ 3 is FALSE).** The Kummer analysis below predicted clusters N ≥ 4 once Δ = a₁′ − a₁ and the next
+D_i are divisible by high powers of 3 (letters > 27), outside every earlier search. e402d constructs them: N = 4 for
+(55, 56, 61, 52) vs (1, 56, 91, 76) and 15 more (both codes agree). All of them have T₁ = 0 exactly.
+
+**Lemma (Kummer cluster bound).** With J the parity-tie length, D_i = S′_i − S_i,
+  μ := min( J, min_{i<J, D_i≠0} (i + v₃D_i) )  (the Kummer floor),  m := Newton minimum of F(t) = D(−1+3t),  E := m − μ,
+the Weierstrass degree satisfies **N − ⌊log₃N⌋ ≤ E**. So E ≤ 1 ⇒ N ≤ 1, E = 2 ⇒ N ≤ 3, E = 3 ⇒ N ≤ 4, E = 4 ⇒ N ≤ 5.
+Corollary: with κ := v₃(T₁) − μ (cancellation excess of the order-1 sum), m ≤ v₃T₁ + 1 gives N ≤ max{k : k − ⌊log₃k⌋ ≤ κ+1}.
+
+*Proof.* s = −h = 1 + y, y = −3t. For i < J the term is 3^iε_i s^{S_i}(1 − s^{D_i}); its y^k coefficient is
+−3^iε_i Σ_{l=1}^{k} C(D_i,l)C(S_i,k−l). From C(D,l) = (D/l)C(D−1,l−1) (any integer D), v₃C(D,l) ≥ v₃D − v₃l ≥ v₃D − ⌊log₃k⌋.
+Terms i ≥ J (the parity break, unmatched letters) have every coefficient divisible by 3^i, i ≥ J ≥ μ. Hence
+v₃ f_k ≥ μ + k − ⌊log₃k⌋ (k ≥ 1), v₃ f₀ ≥ μ, and N attains m. ∎ (Needs F ≢ 0, i.e. w ≠ w′.)
+
+*Checks.* e402e: 48,901 random/constructed pairs plus all 7,240 closed length-3 excursions with T₁ = 0 and the five N = 4
+constructions: 0 violations. Wrong variants N ≤ E and N ≤ κ + 1 (no log term) fail 2,128 and 1,280 times. Fresh agent
+(own exact code, ~148k pairs incl. unequal lengths, negative D_i, high-valuation perturbations): HOLDS, 0 violations, also of
+the per-coefficient bound. Equality attained: N = 1 (1) vs (3); N = 2 (3,5) vs (21,11); N = 3, E = 2: (1,1) vs (7,3).
+Reviewer: a routine coefficient bound fed into the Weierstrass degree; the one content is that 1 − s^{D_i} upgrades 3^i to
+3^{i+v₃D_i} with only a logarithmic Kummer loss.
+
+*Meaning (INFERENCE).* Multiplicity is paid in excess divisibility: a cluster of size N costs E ≳ N − log₃N extra powers of 3
+beyond the Kummer floor, i.e. all low Taylor coefficients must cancel beyond what their leading excursion terms force.
+This is the Stepanov-shaped "(multiplicity) ≤ (degree budget)" in our setting. It moves the averaged-energy question to the
+joint law of (μ, E) under the pair measure: per pair, 3^n·Haar{v₃D ≥ n} ≤ N·3^{n−⌈(n−m)/N⌉} with m = μ + E.
+
 ## 5. Tools (literature search 2026-12-26, agent; "opened" = page or abstract read, else from memory)
 
 Bottom line (INFERENCE, searches may miss things): no published uniform-in-n bound on the averaged collision integral, and no
@@ -122,6 +150,5 @@ on pairs with high-order contact at −1 and small leading valuation; with Wrigh
 
 - Nothing is proved here beyond the one-line identities marked PROVED. The note fixes vocabulary: tied stretches,
   excursions, Taylor orders, twisted renewal.
-- Targets that follow: (i) prove CONJ M in the window as "order 2 never raises the charge" (e401); (ii) bound the
-  Weierstrass cluster size N ≤ 3; (iii) a twisted-renewal statement on one shell, at one θ in (θ_c, 0.501), as a
+- Targets that follow: (i) prove CONJ M in the window as "order 2 never raises the charge" (e401); (ii) DONE in corrected form (§4b: N ≤ 3 is false; N − ⌊log₃N⌋ ≤ E is PROVED); (iii) a twisted-renewal statement on one shell, at one θ in (θ_c, 0.501), as a
   computer-assisted certificate (the e398 method extended by one Taylor order).
