@@ -152,3 +152,34 @@ on pairs with high-order contact at −1 and small leading valuation; with Wrigh
   excursions, Taylor orders, twisted renewal.
 - Targets that follow: (i) prove CONJ M in the window as "order 2 never raises the charge" (e401); (ii) DONE in corrected form (§4b: N ≤ 3 is false; N − ⌊log₃N⌋ ≤ E is PROVED); (iii) a twisted-renewal statement on one shell, at one θ in (θ_c, 0.501), as a
   computer-assisted certificate (the e398 method extended by one Taylor order).
+
+### 4c. Sup-norm shell energy and the low-multiplicity part of per-shell Lemma D (2026-12-26)
+
+**Lemma S (sup-norm shell energy; PROVED (paper), elementary; e411).** Let θ ∈ (½, 1), s ≥ 1, and let B be a residue ball of shell s (radius 3^{−(s+1)}, centre c). Let φ_B = min_k (v₃d_k(c) + k(s+1)) be the Gauss valuation of D on B, where D = Y_ω − Y_ω′ is the pair difference (distinct first letters) and d_k are its Taylor coefficients at c. Then
+  P(φ_B ≥ j) ≤ Π_{i<j} c_{⌈(j−i)/(s+1)⌉},  c₁ = P(a ≡ a′ mod 2),  c_n = P(a ≡ a′ mod 2·3^{e(n)}),  e(n) = ⌊log₃(n−1)⌋ + 1,
+and E[3^{φ_B}] < ∞.
+*Proof.*
+- φ_B ≥ j ⟺ v₃d_k(c) ≥ j − k(s+1) for every k. At digit i, the active components are k < ⌈(j−i)/(s+1)⌉.
+- Digit i of d_k = Σ_{i′} 3^{i′}[C(S_{i′},k)c^{S_{i′}−k} − (′)] depends only on letters at positions ≤ i. The new pair (a, a′) enters through F(u+a) − F(u′+a′) mod 3, where F(x) = (C(x,m)(−1)^{x−m})_{m<n} (c ≡ −1 mod 3) and u, u′ are the earlier partial sums. Everything else (carries) is fixed by the past.
+- So P(digit-i conditions | past) ≤ max_t P(F(u+a) − F(u′+a′) = t) ≤ max_u P(F(u+a) = F(u+a″)) by Cauchy–Schwarz.
+- By Lucas, the residues C(x, 3^t) mod 3 (3^t ≤ n−1) and the sign recover x mod 2·3^{e(n)}. This gives c_n, and sequential conditioning multiplies the levels.
+- c_n ↓ Σp_a² = A₂/3. Each component value n is repeated s+1 times, so the terms behave like Π_n (3c_n)^{s+1}, and 3c_n → A₂ < 1. ∎
+*Numbers* (e411, the bound on E[3^{φ_B}]):
+- θ = 0.5002: 3.8e3 (s = 1), 6.7e3 (s = 2), 2.1e4 (s = 4);
+- θ = 0.51: 81, 143, 442;
+- θ = 0.6: 10.4, 17.6, 47.9.
+- Valid against the MC tail of e408b (bound 2.78 vs MC 0.08 at j = 2). The constants grow with s like (3c₁·3c₂·3c₃)^{s+1}, consistent with the −1 barrier.
+
+**Corollary S1 (balls with ≤ 1 root; PROVED (paper)).**
+- If D has no root in B, |D| = 3^{−φ_B} on B, so a pair charged on a depth-r coset inside B has φ_B ≥ r.
+- If D has exactly one root in B, D is a 3^{−(φ_B−s−1)}-similarity on B, so the flatness condition D(g₁) − D(g₀) ≡ 0 mod 3^{2r−1} forces φ_B ≥ r + s + 1.
+- Hence the part of E_shell f_r carried by (pair, ball) with N_B ≤ 1 is ≤ 2·3^r P(φ_B ≥ r) → 0 geometrically (rate ≈ A₂ for r ≫ s), for every θ > ½.
+
+**Corollary S2 (balls with 2 roots; DRAFT).**
+- With N_B = 2, D′ has Weierstrass degree 1 on B (3 ∤ 2), with one root ζ. On B, |D′(x)| = 3^{−(φ′_B−s−1)}|x − ζ|.
+- So charged ⇒ v(D′) ≥ r ⇒ x lies within 3^{−(r−φ′_B+s+1)} of ζ, and D(ζ) ≡ 0 mod 3^r. Hence X_r^{(B)} ≤ C·3^{φ′_B}·1{v₃D(ζ) ≥ r}.
+- E[3^{φ′_B}] < ∞ by Lemma S applied to D′ (components shifted by one; the same Lucas bound, up to the v₃(k+1) shifts, to be checked). v₃D(ζ) < ∞ a.s. iff there is no exact double root.
+- So dominated convergence gives this part → 0, given CONJ "no exact double root a.s.".
+- This matches the e406 plateau X = 3^{s+1+α}/2 (α = v₃d₂ = φ′-type quantity).
+
+**What is left (precise).** Balls with N_B ≥ 3 where D′ has ≥ 2 roots, i.e. near-triple and higher clusters. These are the reviewer's growing family, X_r ≈ 3^{r/2} until the cluster resolves. A hierarchical version (recurse to D″, with the cluster tightness σ as an extra weight 3^σ) needs a joint staircase count. The single-quantity worst-case counts all stop at 3c₂ = 3P(a ≡ a′ mod 6) > 1 for θ < 0.51365 whenever a charged point is forced (pointwise D and D′ small). So the joint count must keep the derivative structure, not just pointwise smallness.
