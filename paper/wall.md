@@ -188,3 +188,40 @@ and E[3^{φ_B}] < ∞.
 - *Sizing (VERIFIED, MC 60k pairs, θ = 0.5002, shell 1).* The summed shell charge Σ_r E X_r splits by residue-ball root count as N_B = 0: 4.55e−3, 1: 5.0e−4, 2: 1.5e−3, ≥ 3: 0. So S1 + S2 cover all observed charge; the N_B ≥ 3 remainder is a rare-event tail.
 - *Derivative costs (e412).* For the D′ jet (components m ≥ 1), the worst-case costs are c′₁ = 0.610, c′₂ = 0.408, c′₃ = 0.396 at θ = ½. They are worse than for D, because x ≡ 0 mod 3^e kills every component and loses the parity. c′_n → Σp² still holds (P(a ≡ 0 mod 3^e)² → 0), so Lemma S for D′ (needed in S2) stays finite, with a larger constant.
 - The leaf envelope for N_B ≥ 3, Σ_leaves 3^{φ′_b−ℓ}, has a worst-case ℓ-direction cost (9c′₁c′₂)^ℓ, which is 1 at θ = 0.7499. So worst-case counting cannot handle the N_B ≥ 3 tail near ½; it needs average-case (g-averaged) control of the tied state, as in I54.
+
+## 5. Refactor: the resolution ladder (2026-12-26, I56, e413)
+
+This section steps back from e409–e412 and abstracts the one method they all use.
+
+**5.1 The single method.** Every count in e409/e411/e412 does the same thing.
+- The event is "digits i < j of some Taylor components of D vanish".
+- Peel off one digit at a time. At digit i the new letter pair enters only through a feature F(a) (residues of C(·, m) mod 3), and everything else is fixed by the past.
+- Bound the digit by the worst case over states, then use Cauchy–Schwarz.
+- So the cost per digit is 3·coll(Π) = 3·Σ_blocks P(a ∈ block)², where Π is the fibre partition of F. By Lucas, a jet of order n on a shell ball has Π = residues mod L = 2·3^{e(n)}.
+- **Identification (PROVED paper, Lucas; the order statement is SOURCED in the repo, outline l.594):** L is the multiplicative order of g mod 3^{s+1+e}. *The resolution of a digit condition is the order of ⟨g⟩ at the precision it reads.*
+
+**5.2 Thresholds are a function of resolution alone (VERIFIED, exact series, e413).** The threshold θ_L is where 3·coll_L(θ_L) = 1.
+
+| L | θ_L |
+|---|---|
+| 2 | none: 3·coll₂ = 3q > 1 on (½, 1); at ½ it is **5/3**, the g = −1 barrier factor (Q_n = (5/3)Q_{n−1}, recovered) |
+| 4 | 0.58069 |
+| 6 | 0.51365 (the e409 wall) |
+| 9 | 0.50150 |
+| 12 | 0.50018 |
+| 18 | 0.5000029 |
+| ∞ | ½ (3·Σp² = A₂) |
+
+θ_L − ½ ≈ C·2^{−L}. *Every method whose conditions read letters at bounded resolution L has a threshold θ_L > ½. Reaching ½ requires a resolution that grows with depth.* Lemma S (§4c) works because a Gauss valuation on a fixed ball reads ever more Taylor components; pointwise conditions at a charged point (D and D′ at x) read mod 6, hence 0.51365.
+
+**5.3 Amortization law (VERIFIED numerics, e413).**
+- A family of balls of radius 3^{−ℓ}, each required to reach Gauss depth j = mℓ, costs Λ_m^ℓ with Λ_m = 3·Π_{n≤m} 3c_n.
+- Λ₁…Λ₄ > 1 for every θ < 0.999. θ(m) (where Λ_m = 1) is 0.621, 0.535, 0.510, 0.5033, 0.50099, 0.50033 for m = 10, 30, 100, 300, 1000, 3000. So θ(m) − ½ ≈ 0.99/m.
+- Equivalently, m*(θ) ≈ log Λ_entry/(1 − A₂), with Λ_entry = 3·(3q)·(3c₆)² ≈ 3·(5/3)·1.03² ≈ 5.3: 4952 / 989 / 101 / 12 at θ = 0.5002 / 0.501 / 0.51 / 0.6.
+- *Reading (INFERENCE):* each fresh ball pays an entry cost, which is mostly the −1 parity factor 5/3. This is because at its first digit every shell ball reads the letter mod 2, exactly like g = −1. The ball recovers at rate A₂ per digit of over-resolution. The scale 1/(1−A₂) is the same one as the −1 renewal time (≈ 1900 levels at 0.5002, e403).
+
+**5.4 Consequences for the open tail (INFERENCE; this sets direction).**
+- The N_B ≥ 3 tail (near-triple clusters, X_r ≈ 3^{r/2}) has cluster radius ℓ ≈ r/2 and needs depth j ≈ r, so m = O(1) ≤ 4. Worst-case staircase counting therefore fails at **every** θ < 0.999 there, not just near ½. The tail is purely average-case.
+- This matches the VERIFIED θ-independence of per-shell decay (×⅓ per level for θ = 0.3 … 0.9, e224). The mechanism controlling the tail does not see θ.
+- *Design rule:* the tail lemma should be θ-free. Fix the word pair, average only over g (Haar on the shell), and bound the charged Haar mass by Weierstrass/Newton data of that fixed pair (cluster sizes k, tightness σ, leading valuation α). Only then take the letter-law expectation of those data. The letter-law step is a full-resolution energy (like Lemma S) whose threshold is ½. This is I54's mechanism, now with a reason: low-resolution digits must be averaged over g, because only high-resolution digits can be counted worst-case.
+- Not explained by the ladder (checked, no fit): θ* = 0.503973 (Theorem A) would correspond to m ≈ 250, with no natural meaning. θ_c = 0.500242 is a renewal threshold, not a resolution one. They are left as they are.

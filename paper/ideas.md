@@ -512,3 +512,9 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
   - N_B ≤ 1 balls: PROVED (paper), with a rate.
   - N_B = 2 balls: DRAFT, via D′ having degree 1, plus dominated convergence.
 - Left: N_B ≥ 3 (near-triple clusters). This is the precise residue of W_D. Worst-case pointwise counting provably stalls at 0.51365 (3P(a ≡ a′ mod 6) = 1); the hierarchical count must use derivative structure.
+
+**I56 (2026-12-26): resolution ladder (wall.md §5, e413).**
+- Every digit-peeling count costs 3·coll(letter mod L) per digit, with L = ord of ⟨g⟩ at the precision read (Lucas; order SOURCED outline l.594).
+- θ_L: none / 0.5807 / 0.51365 / 0.50150 / 0.50018 / 0.5000029 for L = 2/4/6/9/12/18. L = 2 recovers the −1 factor 5/3.
+- Fresh balls pay an entry cost ≈ 5.3 (mostly the −1 parity factor) and amortize at A₂ per digit, so m* ≈ 2.6/(1−A₂) and θ(m) − ½ ≈ 0.99/m.
+- Consequence: the ≥ 3-root tail (m = O(1)) is worst-case-hopeless at every θ and must be done θ-free (fixed words, Haar over g, then a full-resolution energy). INFERENCE.

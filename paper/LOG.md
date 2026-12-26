@@ -3388,3 +3388,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - All observed shell-1 charge (θ = 0.5002) sits in residue balls with ≤ 2 roots: 4.55e−3 / 5.0e−4 / 1.5e−3 for N_B = 0/1/2, nothing at N_B ≥ 3 (60k pairs). VERIFIED.
   - Worst-case D′ digit costs are larger (c′₁ = 0.61, c′₂ = 0.41 at ½). The worst-case leaf envelope for N_B ≥ 3 closes only for θ > 0.7499. So the ≥ 3-root tail needs average-case control.
   - Next: a g-averaged transfer operator for the tied state (frozen-excursion carries randomized by coset digits, Lemma G style), computed numerically at θ = 0.5002.
+- 2026-12-26, **refactor, wall.md §5 / I56 / e413: the resolution ladder.**
+  - e409–e412 are one method, with cost 3·coll(a mod ord⟨g⟩) per digit.
+  - Thresholds by resolution: θ_6 = 0.51365, θ_18 = 0.5000029, L = 2 gives 5/3 (barrier recovered). Amortization θ(m) − ½ ≈ 0.99/m, m* ≈ log 5.3/(1−A₂). VERIFIED (exact series).
+  - Consequence (INFERENCE): the ≥ 3-root tail has m = O(1), so worst-case counting fails for all θ. It needs a θ-free fixed-word Haar lemma.
+  - No fit for θ* or θ_c (recorded). Next: state and test the fixed-word Haar lemma (charged Haar mass vs cluster data k, σ, α).
