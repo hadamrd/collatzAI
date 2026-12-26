@@ -74,12 +74,23 @@ and only clusters (N ≥ 2) can give per-pair growth in n.
 - **Prediction (mine, before the run):** 1 − h^{3m} ≡ (1 − h^m)³ mod 3 forces N = 3^{v₃Δ+1}·(…) roots for Δ = a₁′ − a₁ ≡ 0 mod 6.
   **FALSIFIED.** N ≥ 2 never needs more than 3: N ∈ {0, 1, 3} in 15,000 pairs (random gap words, letters ≤ 30, length ≤ 9,
   Δ ∈ {2, 4, 6, 8, 12, 18, 36, 54}). There is no N = 9 even when 9 | Δ or 27 | Δ.
-- **What holds (VERIFIED, e402; consistent with the earlier lead N ∈ {0, 1, 3}, half_ae_lq §7):**
+- **What holds (VERIFIED, e402; random pairs; see the CORRECTION below for N = 2):**
   - Δ odd ⇒ N = 0; Δ ≡ 2, 4 mod 6 ⇒ N = 1 (consistent with the PROVED parity and Strassmann laws).
   - N = 3 ⇒ 6 | Δ. Given 6 | Δ and a parity tie J ≥ 3: N = 3 in ~35 % of pairs for v₃Δ = 1, ~10 % for v₃Δ = 2,
     ~2 % for v₃Δ = 3. Otherwise N = 1 (or 0 for short ties).
   - This matches the mod-6 rule for charged pairs (LEAN `BetA10b.T3b_imp`): the charged pairs are exactly the
     potential 3-clusters.
+- **e402b/e402c (same day): exhaustive closed excursions.** Tied stretches contribute nothing to D, so a pair's
+  collision function is fixed by its excursions. Checked: all closed excursions (equal length E, equal parities, equal
+  totals, distinct first letters) with E = 2 (letters ≤ 60), E = 3 (≤ 22), E = 4 (≤ 9): 462,790 cases. Plus 50,000 random
+  tied pairs with 6 | Δ, length ≤ 10. **No N ≥ 4** (VERIFIED in this range). The closest misses have
+  min_{j≥4} c_j − min_{j≤3} c_j = 1.
+  - **CORRECTION** (the "N ∈ {0, 1, 3}, never 2" lead, half_ae_lq §7, and the first bullet of this section): N = 2 occurs, in
+    496 length-3 excursions. Both methods agree, e.g. (1, 13, 7) vs (19, 1, 1): T₀ = T₁ = 0 exactly (an exact double root at
+    g = −1 itself), Δ = 18. All 496 have Δ ≡ 0 mod 18 and T₀ = T₁ = 0. Random sampling missed them because exact
+    cancellation of T₁ is rare.
+  - Coordinate used (PROVED, one line): u = −log(1 − 3t)/3 = t·(1 + 3(…)) is an automorphism of the closed disc, so N is
+    the largest j minimising v₃(P_j) + j − v₃(j!) with power moments P_j = Σ_i 3^i[(−1)^{S_i}S_i^j − (−1)^{S′_i}S′_i^j].
 - Open (CONJ): why N ≤ 3. The m-normalisation (N ≤ m ≤ J) and the 3^k t^k scaling of F prevent the mod-3 multiplicity
   3^{v₃Δ+1} from surviving at scale 3^{−1}. A proof would bound the cluster size once and for all.
 - Consequence if N ≤ 3 holds (INFERENCE): per-pair growth is at most 3^{2n/3 + m/3}, so the divergence of E_B Q_n can only

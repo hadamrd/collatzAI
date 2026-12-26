@@ -30,22 +30,23 @@ def mN(S, Sp):
     m = min(vals); N = max(k for k in range(K + 1) if vals[k] == m)
     return m, N
 
-n = int(sys.argv[1]) if len(sys.argv) > 1 else 4000; random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
-tab = Counter(); ex = {}
-for _ in range(n):
-    L = random.randint(2, 7)
-    w = [random.randint(1, 13) for _ in range(L)]; wp = [random.randint(1, 13) for _ in range(L)]
-    if w[0] == wp[0]: continue
-    if random.random() < 0.7:                  # bias towards parity-tied pairs (the interesting ones)
-        wp = [wp[0]] + [x + ((y - x) % 2) for x, y in zip(w[1:], wp[1:])]
-    S = [sum(w[:i + 1]) for i in range(L)]; Sp = [sum(wp[:i + 1]) for i in range(L)]
-    m, N = mN(S, Sp); d = (wp[0] - w[0]) % 6
-    tab[(d, N)] += 1; ex.setdefault((d, N), (w, wp, m))
-for d in range(6):
-    row = {N: c for (dd, N), c in sorted(tab.items()) if dd == d}
-    print(f"Delta = {d} mod 6: N counts {row}")
-pred = {0: {3}, 1: {0}, 2: {1}, 3: {0}, 4: {1}, 5: {0}}
-bad = sum(c for (d, N), c in tab.items() if N not in pred[d])
-print("violations of the prediction:", bad)
-for k, v in ex.items():
-    if k[1] not in pred[k[0]]: print("  counterexample", k, v)
+if __name__ == '__main__':
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 4000; random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
+    tab = Counter(); ex = {}
+    for _ in range(n):
+        L = random.randint(2, 7)
+        w = [random.randint(1, 13) for _ in range(L)]; wp = [random.randint(1, 13) for _ in range(L)]
+        if w[0] == wp[0]: continue
+        if random.random() < 0.7:                  # bias towards parity-tied pairs (the interesting ones)
+            wp = [wp[0]] + [x + ((y - x) % 2) for x, y in zip(w[1:], wp[1:])]
+        S = [sum(w[:i + 1]) for i in range(L)]; Sp = [sum(wp[:i + 1]) for i in range(L)]
+        m, N = mN(S, Sp); d = (wp[0] - w[0]) % 6
+        tab[(d, N)] += 1; ex.setdefault((d, N), (w, wp, m))
+    for d in range(6):
+        row = {N: c for (dd, N), c in sorted(tab.items()) if dd == d}
+        print(f"Delta = {d} mod 6: N counts {row}")
+    pred = {0: {3}, 1: {0}, 2: {1}, 3: {0}, 4: {1}, 5: {0}}
+    bad = sum(c for (d, N), c in tab.items() if N not in pred[d])
+    print("violations of the prediction:", bad)
+    for k, v in ex.items():
+        if k[1] not in pred[k[0]]: print("  counterexample", k, v)
