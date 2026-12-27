@@ -798,3 +798,29 @@ A backward DP on the tail law g_m(s), s mod 2·3^m, gives R_A(K) = 3^K Σ_x p(x)
 - Windows help little because the state already holds S_i mod 2·3^{W+1}, so the digit of T(S_i) that enters next is *known*. The genuinely random part sits W + 1 digits up.
 
 **What a certificate for the deep part needs, therefore.** A *carry equidistribution* lemma: given survival and the residue state, the law of the next carry trit pair is close to uniform on (ℤ/3)², averaged over the past. That is weaker than e432's Lucas-digit equidistribution, which was refuted in total variation (0.35–0.75), because only one trit pair is needed, conditionally, and on average. Next: measure that conditional carry law exactly (K ≤ 6, pair DP or MC) and see how far from uniform it is.
+
+### 7.25 Step back (loop it. 40): the E_H line has walked into §5d; what is genuinely different
+**Grep result (outline §5d, updates 3–5, Lemma R/T, Lemma C and the 2026-12-21 hostile review).** Nearly every structural finding of it. 32–39 has a §5d ancestor:
+
+| E_H finding (wall §7.17–7.24) | §5d ancestor |
+|---|---|
+| untied states contract; ties carry the excess (e433) | 5d update 3/5: N₂-avoiding windows ≤ 0.902–0.94 per level at ½ (float + proved tail); unrestricted 1.029–1.042, the excess being tied/near-tied |
+| deep part = near-double roots, needs CONJ Rep | Lemma C / delay classes j = v(Δ″) − 1; FATAL in review: the class cost and the window bound are not independent, because z ≈ z*(L) is pinned by the letters (W_D) |
+| the adversary's max over carries kills [1,2] (codimension) | "crude bounds do not close W_D′: max-target probability ≈ Σp², per-level factor A₂" |
+| carry equidistribution needed (I72) | "averaging over g should charge each cancellation"; Lemma G_j: the coset digit gives the free ⅓ only after a delay |
+
+So **CONJ Rep / I72 is W_D**, in the same form the review called FATAL for Lemma C. It is not a new gap.
+
+**Self-check that matters: e437/e438 measure the wrong thing for the deep part.** They compute, at a *fixed* centre c, the letter probability of a jet collision. The deep event of E_H is a degree-≥ 2 node *somewhere* in the ball, i.e. at the letter-dependent point z*(L). That is exactly the "pinned" sum Σ_L w·1{E(L, z*(L))} that the review says per-z bounds cannot control.
+- *Control confirming it:* at c = 3⁹ − 1 ≡ −1 (mod 3⁹), e438 gives untied [1,2] = 1.16e−2, 3.52e−3, 1.18e−3, 3.37e−4 (K = 3..6; ratios 0.30, 0.34, 0.285). So it still decays at the −1 centre, where the barrier lemma says the honest quantity blows up for θ ≤ 0.50024. Only [1] grows there (1.19 → 1.26 → 1.32).
+- So the fixed-centre rate 1/3 says nothing about the barrier. It is not evidence for CONJ Rep. The honest deep-part data remain e427's (pinned, deepest node over the ball): per-level ratio 0.15–0.17 at ½ against a needed < 1/3.
+- **CORRECTION to §7.22–7.24.** The phrases "the deep part is the L² mass of the jet law at the centre" and "true deep cost ≈ 0.35" are withdrawn. That is the *unpinned* (per-z) quantity. The deep part is its pinned sup over the ball.
+
+**What the E_H line genuinely adds over §5d (unreviewed).**
+1. The root part *with ties included* closes at every fixed θ > ½ (e433/e434: rate A₂ exactly). §5d had only N₂-avoiding windows plus the failed Lemma R → T renewal. The A₂ loop handles ties without any renewal argument, and Theorem R needs no h_m. This is the piece most worth a hostile review.
+2. A clean localization: per-shell Lemma D at fixed θ ⟸ one pinned statement (deepest D′-node of degree ≥ 2 over a shell ball decays faster than 3^{−level}), with data margin ≈ 2.
+3. The intermittency / laminar-band reading of s (§7.11–7.13).
+
+**Decision.** Stop the fixed-centre jet computations. The next units, in order:
+- (a) Re-derive why the root part does not suffer the Lemma R → T fatality (the A₂ loop does contain re-entries, so check that e433's sup over states really covers re-entry from untied states with the pinned centre fixed);
+- (b) an *exact* small-depth enumeration of the pinned deep event (e427 in Fractions), to look for a Lemma-G-type exact constant in its per-level ratio.

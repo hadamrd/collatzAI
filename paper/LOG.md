@@ -3568,3 +3568,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Untied [1,2] ratio 0.33–0.37 at c = 2, 5 and θ = ½, 0.504, 0.6: nearly θ-free.
   - [0] creeps even without re-ties, so folds, not ties, feed it.
   - CORRECTION of the I71 mechanism: the fresh digit is S mod 6, which maps to 5 points of (ℤ/3)², so it is effectively 1-dimensional. The second dimension is the carry, which the adversary sets. The deep part needs carry equidistribution (a conditional, averaged, single-trit statement, weaker than the refuted e432).
+- 2026-12-27, **loop it. 40 (step back): the E_H line meets §5d.**
+  - Root/untied windows ↔ 5d updates 3–5. Deep part / CONJ Rep / I72 ↔ Lemma C + W_D ("ζ pinned", FATAL in the 12-21 review).
+  - Control: at c ≡ −1 (mod 3⁹) the fixed-centre [1,2] rate still decays (0.30/0.34/0.285), so e437/e438 measure the unpinned quantity. CORRECTION: "deep cost ≈ 0.35" is withdrawn.
+  - Genuinely new and unreviewed: the root part with ties closes for every θ > ½ via the A₂ loop, with no Lemma R → T renewal. Next: check (a) that the A₂ loop survives the R → T fatality.
