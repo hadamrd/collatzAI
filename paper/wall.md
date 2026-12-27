@@ -274,3 +274,11 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - **Tail inequality (PROVED paper):** E|E_H − E_H(K)| ≤ E[Σ_{b node, φ′_b(D_K) ≥ K} E_H^{(b)}(D) + E_H^{(b)}(D_K)], where E_H^{(b)} is the leaf sum of the subtree under b.
 - Subtree multiplier (DRAFT): going down one level raises the Gauss value by at most the degree. So below a degree-2 node, leaf weights grow at most like 3^{Δℓ} until the two D′-roots separate, giving E_H^{(b)} ≤ C·3^{φ′_b − ℓ_b + s + 1}·3^{σ_b} (σ_b = separation depth). This is I52's 3^{(k−2)δ} weight for k = 3, now derived from the tree.
 - So the tail needs E[3^{φ′_b(D) + σ_b} ; φ′_b(D_K) ≥ K] → 0: a joint (flatness, tightness) moment. Next unit: measure it, and compute the worst-case staircase bound for the root-ball part (Lemma S for D′, with c′_n from e412).
+
+**§6 root-ball tail, worst case (e417; PROVED (paper) bound, numbers exact series).** P(φ′_B ≥ j) ≤ Π_{i<j} cmax(A(i)), where A(i) = {m : i < j − (m−1)(s+1) − v₃(m)} (the v₃(k+1) shifts of d′_k = (k+1)d_{k+1} included; m ≤ 9 kept, which is valid since dropping components only weakens the condition).
+- Σ_j (4/3)3^j P bound, s = 1: ≤ 37 (θ = 0.6), 115 (0.55), 376 (0.52, truncation tail 0.37). At 0.5002 the terms still grow at j = 80: the m ≤ 9 cap fixes resolution mod 18, with threshold 0.5000029 (§5.2), so convergence is extremely slow.
+- Compared with MC at θ = 0.5002, j = 3: bound 4.1 vs observed 0.065, so it is about 60× loose.
+- **Consequences.**
+  - (a) The root-ball (degree ≤ 1 at the root) part of E[E_H] is finite for every θ > ½. This is S2's missing check, done.
+  - (b) "Prefix enumeration + worst-case tail" cannot give *small* explicit tails: at 0.6, T(K) < 0.1 needs K ≈ 30 letters, far beyond enumeration. Quantitative closure is impractical; only finiteness is in reach.
+  - (c) CONJ H is now exactly the degree ≥ 2 part: E[Σ_{nodes b with deg_b ≥ 2} E_H^{(b)}] < ∞, the near-double roots of D′.

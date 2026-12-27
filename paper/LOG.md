@@ -3410,3 +3410,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - P(F_K) ≈ ×0.3 per letter (2.4e−3 at K = 3, 0 by K = 7, 20k pairs, θ = 0.5002).
   - Tail inequality written. Subtree multiplier ≈ 3^{σ} (DRAFT).
   - Next: the joint (flatness, separation) moment, and the root-ball worst-case bound.
+- 2026-12-27, **loop it. 2, e417: worst-case root-ball tail.**
+  - Finite at θ = 0.6/0.55/0.52 (≤ 37/115/376). It converges at 0.5002 only through resolution mod 18 (very slowly), and is 60× loose versus MC.
+  - Root-ball part of CONJ H: finite for all θ > ½ (paper). The quantitative prefix route is impractical.
+  - CONJ H = the deg ≥ 2 subtree energy (near-double roots of D′).
+  - Next (it. 3, step back): is that exactly W_D / I52's B′ again?
