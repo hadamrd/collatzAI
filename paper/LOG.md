@@ -3576,3 +3576,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - (a) Root part: a direct sup-over-states certificate, so no R → T reduction; it is uniform in the centre, so the −1 barrier must sit in the deep part.
   - (b) The pinned deep event is the critical value of D′; convergence ⟺ local dimension of the CV law > 1/2 at 0.
   - (c) e427b, 2e6 pairs: deep ratio 0.119 (19 events, ≈ 1/9). Deep pairs are mod-6 near-tied (mean 3.6 vs 1.8 hits) and *less* often exactly tied (78.6% vs 54.8% tie-free). Next: CV digit law on the near-tied layer.
+- 2026-12-27, **loop it. 42, e427c (importance sampling, a ≡ b mod 6).**
+  - Pinned deep ratios at θ = ½, s = 1: 0.150, 0.152, then 0.028 (6 events). That is two "forced" levels above 1/9 but far below 1/3, then a sharp drop.
+  - The control matches the plain runs. Next: s = 2, θ = 0.504, and a dump of the depth-2 survivors.

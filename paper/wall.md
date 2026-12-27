@@ -846,3 +846,25 @@ That is W_D in its cleanest single-variable form (INFERENCE that it is equivalen
 - This is ideas.md's "sustained mod-6 tie (D_i ≡ 0 mod 6, D_i ≠ 0) keeping jet components small" (I-entry near line 499), and §5d's N₁ \ N₂ layer.
 - **Reading.** The deep part is the mod-6 near-tied layer of §5d, which update 5 found to be one real intermediate layer (≈ 12% of weight), with everything beyond mod 18 exactly tied. Exact ties, the A₂ channel, are not deep: the root part already absorbs them.
 - **Next.** A pinned-CV computation restricted to the mod-6 near-tied layer: on that layer D′'s low jets are degenerate mod 3, so the CV's first digits are forced. Measure the digit law of CV beyond the forced ones (exact on short prefixes). If the unforced digits are close to uniform, the excess over 1/9 is a bounded number of forced digits, which a finite computation could certify.
+
+### 7.27 The pinned deep event, importance-sampled (loop it. 42, e427c)
+- **Fact used.** At θ = ½, s = 1, *all* deep pairs (d ≥ 0) have first letters a ≡ b (mod 6): 23 of 23 in a plain run of 3e5 pairs. This is the digit-0 condition of §5d. So we importance-sample b | a on {b ≡ a mod 6, b ≠ a}, with weight P(b ≡ a mod 6, b ≠ a) ≈ 0.0106 on average.
+- *Control:* the IS estimate P(d ≥ 0 | untied) = 7.92e−5 (2e4 samples) and 7.53e−5 (2e6) agree with the plain runs (7.95e−5, 7.67e−5).
+
+**θ = ½, s = 1, 2e6 IS samples (≈ 1.3e8 plain-equivalent):**
+
+| k | P(d ≥ k \| untied) | ≈ events | ratio P(d ≥ k+1)/P(d ≥ k) |
+|---|---|---|---|
+| 0 | 7.53e−5 | 9500 | 0.150 |
+| 1 | 1.13e−5 | 1420 | 0.152 |
+| 2 | 1.71e−6 | 215 | **0.028** |
+| 3 | 4.8e−8 | 6 | (0.28, 2 events) |
+| 4 | 1.3e−8 | 2 | |
+
+- **Reading (VERIFIED for k ≤ 2; INFERENCE beyond).**
+  - The per-level ratio is a stable 0.150–0.152 for two levels. That is above the generic 1/9 (forced digits on the mod-6 near-tied layer, as guessed in §7.26) but well below the critical 1/3.
+  - Then it drops sharply at depth 2 → 3 (0.028 from 6 events; a 95% range of about 0.01–0.06).
+  - This fits "a bounded number of forced levels, then generic or better": the near-tie degeneracy buys two levels, and after that the critical value's digits are no longer forced.
+  - Truncation does not explain the drop: depth 3 is l = 5, with precision 42 digits, words of 44 letters and jets to order 10.
+- **What it would mean.** If the shape holds in every shell and for θ near ½, the deep part of CONJ H is a finite-depth phenomenon. A certificate would need (i) an exact enumeration of the first ~3 levels (letters ≡ mod 6 classes, so finite) and (ii) a generic tail bound (ratio ≤ 1/3 for levels past the forced ones). (ii) is still the pinned W_D statement, now only for "generic" pairs whose low jets are not degenerate. Whether (ii) is easier is the real question.
+- **Next.** Repeat at s = 2 and θ = 0.504 (does the forced depth grow with s? The §7.13 plateau says the root part has s forced levels). Then dump the depth-2 survivors to see which letter pattern lets them through and why depth 3 kills most of them.

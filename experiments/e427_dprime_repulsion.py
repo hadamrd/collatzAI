@@ -4,6 +4,8 @@ Repulsion (generic random analytic functions): P(d >= k+1 | d >= k) ~ 1/9; no re
 (wall 6), CONJ H's deep part converges iff the ratio < 1/3.  Control: the same statistic for D itself (e410 saw ~1/8).
 e427b (env PATTERN=1): for deep pairs (d >= 0) vs all pairs, record the fraction of the first 12 partial-sum differences
 Z_i = S_i - S'_i with Z_i = 0 mod 6 (near-tied), the number of exact ties Z_i = 0, and v3 of the first letter difference.
+e427c (env IS=1): importance sampling on first letters a = b mod 6, a != b (all deep pairs have it: 23/23 at theta=1/2,
+s=1); weight w(a) = P(b = a mod 6, b != a); reports P(d >= k | a != b) = E[w 1{d>=k}] / P(a != b) and the ratios.
 Usage: python e427_dprime_repulsion.py THETA S NPAIRS [seed]
 """
 import sys, random
@@ -24,26 +26,39 @@ def deepest(S, Sp, deriv):
             if l < LMAX2: stack += [(c + t * 3 ** l, l + 1) for t in range(3)]
     return best
 import os
-PAT = os.environ.get('PATTERN') == '1'; patA, patD = Counter(), Counter(); tieA, tieD = Counter(), Counter()
+PAT = os.environ.get('PATTERN') == '1'; patA, patD = Counter(), Counter(); first6 = Counter(); tieA, tieD = Counter(), Counter()
 hd, hD = Counter(), Counter(); n = 0
+ISM = os.environ.get('IS') == '1'; thf = float(th); wsum = Counter(); Pab = 1 - (1 - thf) / (1 + thf)
+def pw(b): return (1 - thf) * thf ** (b - 1)
 while n < N:
     w, wp = word(), word()
+    if ISM:
+        a = w[0]; cands = [b for b in range(a % 6 if a % 6 else 6, 400, 6) if b != a]; ws = [pw(b) for b in cands]; tot = sum(ws)
+        wp[0] = random.choices(cands, weights=ws)[0]
+        S, Sp = acc(w), acc(wp); dd = deepest(S, Sp, True); n += 1
+        for k in range(0, 12):
+            if dd >= k: wsum[k] += tot
+        continue
     if w[0] == wp[0]: continue
     n += 1; S, Sp = acc(w), acc(wp); dd = deepest(S, Sp, True); hd[dd] += 1
     if not PAT: hD[deepest(S, Sp, False)] += 1
     else:
         Z = [S[i] - Sp[i] for i in range(12)]; m6 = sum(1 for z in Z if z % 6 == 0); t0 = sum(1 for z in Z if z == 0)
         patA[m6] += 1; tieA[t0] += 1
-        if dd >= 0: patD[m6] += 1; tieD[t0] += 1
+        if dd >= 0: patD[m6] += 1; tieD[t0] += 1; first6[(w[0] - wp[0]) % 6 == 0] += 1
 def report(h, name):
     tail = {k: sum(v for kk, v in h.items() if kk >= k) for k in range(0, 10)}
     print(f" {name}: counts of deepest deg>=2 depth: {dict(sorted(h.items()))}")
     print("   P(d>=k):", {k: f"{tail[k]/N:.2e}" for k in tail if tail[k]}, " ratios:", {k: round(tail[k + 1] / tail[k], 3) for k in tail if tail.get(k + 1)})
 print(f"theta={th} s={s} N={N}")
+if ISM:
+    est = {k: wsum[k] / N / Pab for k in sorted(wsum)}; cnt = None
+    print(" IS: P(d>=k | untied):", {k: f"{v:.3e}" for k, v in est.items()}, " ratios:", {k: round(est[k + 1] / est[k], 4) for k in est if k + 1 in est})
+    sys.exit()
 report(hd, "D'")
 if not PAT: report(hD, "D (control)")
 else:
-    nd = sum(patD.values()); print(f" deep pairs: {nd}")
+    nd = sum(patD.values()); print(f" deep pairs: {nd}; first letters a = b mod 6 among deep: {dict(first6)}")
     print("  #(Z_i = 0 mod 6, i<12): all  ", {k: round(v / n, 4) for k, v in sorted(patA.items())})
     print("                          deep ", {k: round(v / max(nd, 1), 4) for k, v in sorted(patD.items())})
     print("  #(Z_i = 0, i<12):       all  ", {k: round(v / n, 4) for k, v in sorted(tieA.items())})
