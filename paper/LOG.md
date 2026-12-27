@@ -3458,3 +3458,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e421c: conditional on a tie in progress, the frozen excess is 0 in 74/75 survivors (K = 2..6, θ = ½). Ties are strongly sterile, B ≈ 1, λ ≈ 0.81.
   - e418 at θ = 0.45: E[E_H] = 5.89.
   - Next: caveat (1), fold states at L = 6 (mod-6 lingering). Measure their excess and whether they pass digits beyond the low-resolution band.
+- 2026-12-27, **loop it. 14, e421d: fold states.**
+  - Excess ≥ 1 up to 47% (mod-6 fold, K = 4), excess ≥ 2 rare.
+  - Folds are frequent only in an O(√j)-digit low-resolution band, so their factor e^{O(√j)} is absorbed by λ^j.
+  - T2 caveats now: E′ uniformity (conditional on the past) and a fold analogue. Both are letter-side statements about frozen 3-adic sums.
