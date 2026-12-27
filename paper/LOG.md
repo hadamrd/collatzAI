@@ -3508,3 +3508,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - T2′ at s = ∞ is §5b's −1 renewal; its excursion part is lossy (0.2 vs exact ~1e−4).
   - Flag: C_s = O(s) uniformly would give a Haar average below θ_c. Check against §5b before claiming anything.
   - Next: exact near-tie chain for shell s (I41 v2 design).
+- 2026-12-27, **loop it. 25, e418 s = 4, 5.**
+  - E_s[E_H] = 5.5, 7.0, 8.3, 10.0, 11.9 (s = 1..5, θ = ½): a plateau 3^j P ≈ 1.2 for j ≤ s, the same pairs in every shell. So E_H ≈ 3^{min(m, s+1)}, with m a pair statistic critical at ½ (θ = 0.51: plateau ratio 0.95).
+  - Tension with the §5b barrier (φ_r → ∞ on (½, 0.50024]) if the plateau were subcritical for every θ > ½. Three candidate resolutions recorded; settle on paper next.

@@ -552,3 +552,18 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - *Per-shell picture.* In shell s the first ≈ s digits are laminar (η ≈ 1, the −1 identities hold mod 3^{s+1}); after that, sterility applies. The plateau of e418 is that band. Each band level costs a constant, so C_s grows linearly in s for E_H (at θ = ½, for the envelope only; Theorem R's prefix factor 1/(1−A₂) is separate).
 - *Consistency check.* §5b's barrier (φ_r → ∞ on (½, 0.50024], PROVED computer-assisted) concerns the −1 ball at finite depth, i.e. s ≥ r. A linear C_s for E_H does not contradict it: the barrier says finite-depth coset certificates cannot close, not that per-shell envelopes are infinite. But **if** Theorem R + CONJ H held with C_s = O(s) uniformly in θ ↓ ½, the Haar average Σ_s 3^{−s}C_s/(1−A₂) would be finite for every θ > ½. That reaches below θ_c = 0.500242, which means global average boundedness below the coset-certificate limit. Not a contradiction with anything PROVED (Theorem A's limit is method-specific), but it is a sharp, checkable consequence. It should be grepped against outline §5b's "average" statements before anything is claimed.
 - **Decision.** The cheapest way to make T2′ stronger is to replace its sup-bounded excursion part by the exact near-tie chain of §5b (states (c̃, D, sign)) restricted to shell s. That is I41 v2's design (positive untied certificate ⊕ exact near-tied chain), now with the untied part θ-free < 1.
+
+### 7.13 The shell plateau is a capped pair statistic, critical at θ = ½ (loop it. 25, e418 s = 1..5)
+- *Data (MC, the same seeded pairs for every s).* 3^j P(E_H ≥ 3^j) at θ = ½:
+  - s = 4: 1.259, 1.202, 1.152, 1.243 (j = 1..4), then 2.30 at j = 5, then 0.036;
+  - s = 5: identical for j ≤ 4, then 1.300 (j = 5), 2.52 (j = 6).
+  - Means E_s[E_H] = 5.51, 6.98, 8.28, 10.04, 11.89 (s = 1..5): linear, +1.6 per shell.
+  - θ = 0.51, s = 3: plateau 1.222, 1.166, 1.098 (ratio ≈ 0.95 per level; A₂ = 0.9735), bump 2.10, then a tail ≈ 0.11.
+- *Reading (INFERENCE).* For j ≤ s the event {E_H ≥ 3^j} is the same set of pairs in every shell s ≥ j. So E_H ≈ 3^{min(m, s+1)} × O(1) for a letter-intrinsic statistic m of the pair, with P(m ≥ j) ≈ 1.2·3^{−j}·ρ_θ^j, where ρ_{½} = 1 and ρ_{0.51} ≈ 0.95 ≈ A₂-like.
+  - The plateau is the in-pair face of the A₂ neutrality: shell s caps m at s+1, and g = −1 (s = ∞) removes the cap, so E_H = ∞ there.
+  - (Checked: m is *not* v₃ D(−1) = "Z_i even for i < j", whose frequency is (5/9)^j at θ = ½ and would give a (5/3)^j growth, the Q_n(−1) barrier rate. The plateau is flat, not 5/3-growing.)
+- **Tension to resolve (it. 26).** If the plateau decays like ρ_θ^j with ρ_θ < 1 for every θ > ½, then sup_s E_s[E_H] ≤ C/(1−ρ_θ). Theorem R + CONJ H would then bound the conditional average of Q on B_r(−1) uniformly in r. But on (½, 0.50024], φ_r → ∞ (PROVED computer-assisted, e393). Possible resolutions:
+  - (a) ρ_θ ≥ 1 on (½, θ_c), i.e. the plateau is not A₂-governed but carries the −1 excursion weight (A₂ + G(1) ≥ 1 is exactly §5b's condition);
+  - (b) Theorem R's constant depends on s;
+  - (c) φ_r → ∞ does not force ball averages of Q to diverge.
+  - MC cannot separate these at θ − ½ ~ 10⁻⁴ (plateau steps of 4e−4). So this must be settled on paper: compare Theorem R's pair decomposition with the §5b φ_r chain on B_r(−1).
