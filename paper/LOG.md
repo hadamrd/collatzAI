@@ -3415,3 +3415,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Root-ball part of CONJ H: finite for all θ > ½ (paper). The quantitative prefix route is impractical.
   - CONJ H = the deg ≥ 2 subtree energy (near-double roots of D′).
   - Next (it. 3, step back): is that exactly W_D / I52's B′ again?
+- 2026-12-27, **loop it. 3 (step back), wall.md §7.**
+  - CORRECTION: the bar is θ* = 0.503973 (Theorem A ⇒ per-shell D for ρ < 1), not 0.51365. The open window is (½, θ*].
+  - CONJ H = W_D's near-double-root content, decoupled from g by Lemma H (the Lemma C failure mode is gone, the content is not).
+  - New: CONJ HU (θ-uniformity). E[E_H] ≈ 5.6/6.0/6.2/6.9 at θ = 0.5/0.45/0.4/0.35. The ½ threshold sits only in the common-prefix renewal Σ A₂^k.
+  - 300k runs at 0.5 and 0.45 in progress (e418).

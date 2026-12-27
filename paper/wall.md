@@ -282,3 +282,25 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - (a) The root-ball (degree ≤ 1 at the root) part of E[E_H] is finite for every θ > ½. This is S2's missing check, done.
   - (b) "Prefix enumeration + worst-case tail" cannot give *small* explicit tails: at 0.6, T(K) < 0.1 needs K ≈ 30 letters, far beyond enumeration. Quantitative closure is impractical; only finiteness is in reach.
   - (c) CONJ H is now exactly the degree ≥ 2 part: E[Σ_{nodes b with deg_b ≥ 2} E_H^{(b)}] < ∞, the near-double roots of D′.
+
+## 7. Step back (loop it. 3, 2026-12-27): where CONJ H sits, a correction, and θ-uniformity
+
+**CORRECTION (2026-12-27).** In §4c, §5, I55–I58 and the chat reports, I called "beating 0.51365" the bar. That is wrong.
+- Theorem A (LEAN instances, method limit θ* = 0.503973) bounds the global g-average of Q_n. Each shell has positive Haar mass, so per-shell Lemma D already holds wherever ρ(θ) < 1 (outline l.529: "worse than Theorem A").
+- **The open window for per-shell Lemma D is (½, θ*].** Any route that closes only above ≈ 0.504 adds nothing. In particular the worst-case counts of §4c/e417 matter only as finiteness statements, not as thresholds.
+
+**Is CONJ H a restatement of W_D? Mostly yes in substance, but decoupled.**
+- W_D (outline §5d hostile review) is the joint control of the class condition (v(Δ″) large: near-double roots of the derivative) and the charged condition, with the same coset digits pinned by both ("ζ pinned"). Lemma C died on that double use.
+- Lemma H removes g entirely: the coset counting is done exactly inside each leaf. CONJ H is a pure letter-law moment of fixed-word root geometry, the deg ≥ 2 nodes of D′, i.e. W_D's class ≥ 1 pairs.
+- So the coupling that killed Lemma C is gone. The review's objection to e259 ("unconditioned weights are not what Lemma C needs") does not apply to CONJ H, because E_H is an unconditioned expectation by construction.
+- What is *not* gained: the residue is still the near-double-root content, and worst-case counting cannot reach it (§5.4).
+
+**θ-uniformity hypothesis (CONJ HU; VERIFIED-in-progress, e418).**
+- Per-shell f_r = Σ_k A₂^k·X_{r−k}^{untied}, up to the flatness bookkeeping: common prefixes of length k give D = 3^k h^{S_k} D_untied.
+- So the whole ½ threshold sits in the geometric factor Σ A₂^k, and CONJ H need not see ½ at all. Data:
+  - E[E_H] = 5.59 (θ = ½), 6.02 (0.45), 6.24 (0.4), 6.86 (0.35) (20k pairs each);
+  - against 5.46 (0.5002) and 5.03 (0.6) (300k).
+  - This fits the θ-free ×⅓ per-shell decay for θ = 0.3…0.9 (e224).
+- If E_θ[E_H] < ∞ uniformly for θ in a neighbourhood of ½ (including θ = ½, the actual Collatz letter law), per-shell Lemma D holds on (½, ½+ε], which covers the open window.
+- *The deep reading (INFERENCE):* the L² threshold is a renewal phenomenon of common prefixes only. Everything else (excursions, clusters, near-double roots) is θ-regular and lives equally well below ½. This also explains why every worst-case method stalls near ½: worst-case counts cannot tell internal ties (harmless, e415) from common-prefix ties (the renewal).
+- Caveat: at θ = 0.5 and 0.45 the 20k tails rest on single samples. 300k runs are under way (e418).
