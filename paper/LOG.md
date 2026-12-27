@@ -3469,3 +3469,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-27, **loop it. 16, e426: crude discriminant route FAILS.**
   - δ's law is concentrated (top-9 atoms 0.97), so adversarial targets pass almost surely.
   - The near-double-root residue needs non-adversarial (frozen, random) carries: an infinite-state transversality statement (E′ one derivative up). No finite DP closes it.
+- 2026-12-27, **loop it. 17, e427: D′ root repulsion.**
+  - θ = ½, 10⁶ untied pairs: P(deg ≥ 2 at the root ball) = 8.1e−5; per-level ratios 0.17, 0.14 (critical: 1/3; worst-case 0.63).
+  - Controls: the constructions reach d = 3..5; D itself has ratio 0.12.
+  - Near-double roots are repelled like a generic analytic function; their deep-part contribution is ≈ 2e−4.
+  - So the measured deep part (0.01) is degree-1 large-φ′ leaves (the E′ species).
+  - Framing: deep part ≤ an untied 2-jet collision probability (derivative-lifted Q_n). VERIFIED numerics; INFERENCE reading.
