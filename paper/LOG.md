@@ -3555,3 +3555,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - λ[1] at ½ is 1.133–1.137 over the six centres mod 27 (W = 0, 1, 2: 1.384, 1.223, 1.137; the check reproduces W = 1).
   - The single-component rate is ≥ 1 in truth (density at 0), so the closing must come from [1,2].
   - Extrapolated product limit ≈ 0.99 at ½ (INFERENCE). [1,2] at W = 2 is about 6e9 operations per iteration, out of reach here.
+- 2026-12-27, **loop it. 37 (step back), e437: true jet rates.**
+  - Untied [1]: per-digit ratio ≈ 1, R plateau 1.6. Untied [1,2]: ≈ 0.33, against the adversarial 1.007.
+  - The carry relaxation hands the adversary one trit per component, which cancels the codimension. It is useless for the deep part.
+  - By Parseval, the deep part is the L² mass of the jet law (I63); CONJ Rep is a jet version of the layer/Poisson problem with true rate 1/3.
+  - Decision: drop windows, go to a transfer-operator bound on φ_ξ^jet.

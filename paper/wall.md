@@ -734,3 +734,25 @@ e436 generalizes e435 to any W: R mod 3^W is tracked exactly, the adversary comm
   - λ[1,2] went 1.058 → 1.007 from W = 0 to 1. If it keeps the same ratio its limit is about 0.95, and the product limit is ≈ 0.99 at θ = ½. That is a borderline guess, not a bound.
 - **Compute wall here.** [1,2] at W = 2 needs 54²·81 ≈ 2.4e5 states × 9 commitments × 2916 letter pairs ≈ 6e9 operations per iteration. That is out of reach in this 4-core container with numpy. It is the natural job for the compute box (or a C/CuPy rewrite).
 - **Honest reading.** The window method converges toward the averaged answer, but slowly (each digit about halves the excess over the limit). At θ = ½ it is borderline even in the limit. Below θ ≈ 0.53 the window certificate probably needs W ≥ 3–4, and in the limit its closing threshold is unknown. The window method does not, by itself, get past CONJ Rep near ½.
+
+### 7.22 Step back (loop it. 37): carry relaxations versus the true jet rates (e437)
+**The true rates, measured.** e437 gives R_A(K) = 3^K P(d_j ≡ 0 mod 3^K, j ∈ A) for two independent walks at centre c = 2, θ = ½, N = 3e7, K ≤ 7.
+
+| A | adversarial λ (W = 0 / 1 / 2) | true per-digit ratio, untied first letter | R_A(7), untied |
+|---|---|---|---|
+| [1] | 1.384 / 1.223 / 1.137 | 1.0 ± 0.1 (R plateaus at 1.5–1.6) | 1.64 |
+| [1,2] | 1.058 / 1.007 / – | 0.22–0.49, mean ≈ 0.33 | 1.1e−4 |
+| [0] | (root analogue) | ≈ 0.9–1.0 | 0.61 |
+
+With ties included ("all"), every set has ratio ≈ 1.0–1.1: the diagonal carries weight (Σ P(a)²)^K·3^K = 1 at ½, the A₂ = 1 channel.
+
+**Principle 1: why the carry relaxation fails on the deep part.** An event with |A| components has codimension |A| per digit. The adversary chooses |A| carry trits per digit (one per component). For [1,2] the two free trits cancel the two conditions, so λ_adv ≈ 1 at every window size tried, while the truth is ≈ 1/3. For [1] the truth is 1 and the adversary only adds a fixed excess that the window shrinks.
+- *Root part, for contrast.* There the six-component target is a single joint choice t, but the Lucas digit vectors of the letters spread the mass over many targets. That is why λ = A₂ could still come out.
+- *Lesson.* Relaxing carries to adversarial ones is only useful when the event is effectively one-dimensional. The deep part ([1,2]) needs the average.
+
+**Principle 2: what the average is.** S and S′ are independent, so by Parseval
+  3^K P(d_j ≡ 0 mod 3^K) = Σ_{ξ mod 3^K} |φ_ξ|², with φ_ξ = E e(ξ X_j / 3^K) and X_j = Σ_k 3^k C(S_k, j) c^{S_k − j}.
+- X₀ is the Syracuse-type sum at g = 1/c. So R_{[0]} is the normalized L² mass Q_K at that g, and its growth with ties is the familiar Q → ∞ at g = 2 (EHead).
+- X₁ = ∂_c X₀ and (X₁, X₂) is the jet. So the deep part of E_H is exactly the L² mass of the 1- and 2-jet law of Y at the centre, with the tie channel removed. This is I63's "derivative-lifted Q_n", now with numbers: untied [1] is bounded (≈ 1.6), and untied [1,2] decays like 3^{−K}, so it is very far from critical.
+- φ_ξ is a product along a Markov chain on S mod (Lucas period), the same structure as κ̂ in the Poisson identity. So **CONJ Rep is a jet-version of the l2_geometry layer problem (Poisson identity / layer product law / LE)**. By the restatement rule it is not a new wall, but it is a *much easier instance*: the true rate is 1/3, not borderline.
+- **Decision.** Drop the carry-window line (e435/e436) for the deep part: it cannot see the 1/3. Next, write the deep part as Σ_ξ |φ_ξ^{jet}|² and bound it by a transfer-operator norm on the jet characteristic function. That is a pair-free, adversary-free route whose true rate has a factor-3 margin. Ties must be removed first: the diagonal is the A₂ channel, already closed in the root part.
