@@ -3399,3 +3399,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - E[E_H] ≈ 5.46 / 5.03 at θ = 0.5002 / 0.6 (300k pairs), with a decaying tail.
   - Per-shell Lemma D ⟸ CONJ H (E[E_H] < ∞) + a measure-zero no-double-root statement.
   - Next: bound E[E_H] by sequential conditioning on D′'s jets, splitting root-ball (Lemma S type) and deep-leaf terms. Then measure the deep-leaf term's θ-dependence near ½.
+- 2026-12-27, **e415: E_H is local in mean.**
+  - Deep-leaf part 0.010 / 0.026 / 0.059 of E[E_H] ≈ 5.4 at θ = 0.5002 / 0.50005 / 0.6.
+  - Truncation to K = 6 letters (K = 8 at 0.6) is exact in all 40k samples. Near ½ the deep part comes only from pairs with no walk return (not tie-renewal).
+  - VERIFIED with caveat (MC blind below ~2.5e−5).
+  - Next: a tail bound for deep leaves born after letter K, to turn prefix enumeration into a computer-assisted bound on E[E_H].
+  - Also published a private explainer page (physics picture: nucleation-barrier view of the resolution ladder, phase line, cluster wall).

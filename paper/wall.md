@@ -257,3 +257,11 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - Both decay, with nearly θ-independent sizes, consistent with §5.4.
 
 **Where CONJ H sits.** The root-ball part of E_H is Lemma S for D′ (full resolution, threshold ½, §4c/e412). The deep-leaf part (m = O(1) regime) is exactly what §5.4 says cannot be done by worst-case counting at any θ. Note that E_H involves no g-average at all: it is a letter-law moment of fixed-word data. So the averaging I54 wanted is already spent inside Lemma H (counting cosets is the Haar measure), and CONJ H must be proved from the letter law. Its deep-leaf part needs average-case (not worst-case) control of near-double roots of D′. That is the honest residue.
+
+**§6 addendum: locality of E_H (VERIFIED with caveat, e415; 40k untied pairs per θ, s = 1).**
+- E[E_H] = 5.42 / 5.46 / 4.94 at θ = 0.5002 / 0.50005 / 0.6.
+- The root-ball part carries almost all of it (5.41 / 5.44 / 4.88); the deep-leaf part is 0.010 / 0.026 / 0.059.
+- Truncation: E_H computed from the first K letters equals the full E_H in every sample once K ≥ 6 (θ = 0.5002, 0.50005) or K ≥ 8 (θ = 0.6). Control at full length: error 0.
+- At θ near ½ the deep part sits entirely on pairs whose difference walk never returns to 0 in the first 20 letters. So it is *not* tie-renewal.
+- Caveat: 40k samples are blind to events rarer than about 1/40000. Long deep leaves exist (the length-15 constructions of e414). So this supports locality in mean, not a tail bound.
+- *Reading (INFERENCE):* CONJ H splits into the root-ball part (Lemma S for D′: full resolution, worst-case, closes at ½) and a deep-leaf part that is small and local near ½. That makes "finite prefix enumeration plus a proven tail" the plausible route. The missing piece is a tail bound for deep leaves generated after letter K, i.e. P(a deep leaf first appears at letter K) decaying fast enough against its weight.
