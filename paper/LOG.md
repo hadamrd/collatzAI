@@ -3551,3 +3551,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The adversary must commit the old carry digit before the next letters are drawn.
   - Deep product λ[1]·λ[1,2] = 1.231 (½), 1.212 (0.504), 1.015 (0.55), 0.843 (0.6), against 1.46 / 1.24 / 1.07 at W = 0. The control reproduces e433 exactly.
   - Adversarial chain threshold ≈ 0.555 (from 0.62). Next: W = 2.
+- 2026-12-27, **loop it. 36, e436: window W = 2 for [1].**
+  - λ[1] at ½ is 1.133–1.137 over the six centres mod 27 (W = 0, 1, 2: 1.384, 1.223, 1.137; the check reproduces W = 1).
+  - The single-component rate is ≥ 1 in truth (density at 0), so the closing must come from [1,2].
+  - Extrapolated product limit ≈ 0.99 at ½ (INFERENCE). [1,2] at W = 2 is about 6e9 operations per iteration, out of reach here.

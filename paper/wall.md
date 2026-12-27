@@ -718,3 +718,19 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - One window digit moves the adversarial deep threshold from θ ≈ 0.62 to θ ≈ 0.555 (product 1.015 at 0.55).
 - With the root certificate (e434: every θ > ½), the whole E_H chain is then *adversarially* closed for θ ≳ 0.555 (DRAFT; float λ for the deep part; constants not assembled). That is still above the known 0.504 / 0.51365.
 - Reading: each window digit lets one more digit of fresh letter information through (T mod 9 instead of mod 3). If the gain per window digit stayed around ×0.84 at θ = ½ (1.46 → 1.23), W ≈ 2–3 would bring the product below 1 at ½. That is INFERENCE from one step and must be measured (W = 2 needs S mod 54, R mod 9: about 2.6e4 states for [1], 2.4e5 for [1,2]).
+
+### 7.21 Window W = 2 for the single component [1] (loop it. 36, e436)
+e436 generalizes e435 to any W: R mod 3^W is tracked exactly, the adversary commits digit W of R before the next letters, T mod 3^{W+1}, S mod 2·3^{W+1}. *Check:* W = 1 reproduces e435 exactly (1.22264, 1.00708).
+
+λ[1] at θ = ½, over the six shell-1 centres mod 27:
+
+| c mod 27 | 2 | 11 | 20 | 5 | 14 | 23 |
+|---|---|---|---|---|---|---|
+| λ[1], W = 2 | 1.13558 | 1.13576 | 1.13741 | 1.13347 | 1.13299 | 1.13434 |
+
+- The sequence in W is 1.384 (W = 0), 1.223 (W = 1), 1.137 (W = 2, max over centres). Differences 0.161 and 0.086, ratio 0.53.
+- **A floor to remember.** For a single component the true averaged rate cannot go below 1: if d₁(c) has a bounded positive density at 0, then 3^K P(d₁ ≡ 0 mod 3^K) tends to that density. So λ[1] can only tend to some value ≥ 1, and the closing has to come from λ[1,2] < 1.
+  - A geometric extrapolation of the λ[1] sequence gives a limit ≈ 1.04 (INFERENCE, three points).
+  - λ[1,2] went 1.058 → 1.007 from W = 0 to 1. If it keeps the same ratio its limit is about 0.95, and the product limit is ≈ 0.99 at θ = ½. That is a borderline guess, not a bound.
+- **Compute wall here.** [1,2] at W = 2 needs 54²·81 ≈ 2.4e5 states × 9 commitments × 2916 letter pairs ≈ 6e9 operations per iteration. That is out of reach in this 4-core container with numpy. It is the natural job for the compute box (or a C/CuPy rewrite).
+- **Honest reading.** The window method converges toward the averaged answer, but slowly (each digit about halves the excess over the limit). At θ = ½ it is borderline even in the limit. Below θ ≈ 0.53 the window certificate probably needs W ≥ 3–4, and in the limit its closing threshold is unknown. The window method does not, by itself, get past CONJ Rep near ½.
