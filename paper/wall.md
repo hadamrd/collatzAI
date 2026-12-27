@@ -600,3 +600,23 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - (A) Make the θ ≳ 0.56 end-to-end certificate rigorous, including the deep part and the constants. That would be an independent proof route in a range where Lemma D is already known: a validation, not progress on the frontier.
   - (B) Attack E′_unif itself, i.e. why frozen carries at ties look random.
   - Pick (B) for the next unit, with one concrete question: is the frozen carry digit vector at a tie close to uniform *given* the low-resolution letter residues? That would be a measurable "mixing of carries" statement, and a decay rate in K would be the target lemma.
+
+### 7.15 Mixing of frozen carries at ties (loop it. 28, e431; exact, θ = ½, s = 1, letters truncated)
+**What is measured.** For pairs tied at K and flat to K at a root-ball centre c, the frozen next-digit carry vector is w = (digit K − 2m of d′_m(c))_m over all components needed at K+1. Excess ≥ 1 iff w = 0. Its law is given per visible class S_K mod 18. Pairs flat at both centres are split between them.
+- **Control:** P(w = 0 at some flat centre) = 0.4740 / 0.0255 / 0.0102 (K = 3/4/5), against e428's 0.474 / 0.025–0.026 / 0.0095. This agrees (AMAX differs at K = 5).
+
+| K (n comps; uniform 3^{−n}) | heavy classes: P(w = 0 \| class) | other classes | H(w) / uniform (bits) | I(w; class) |
+|---|---|---|---|---|
+| 3 (2; 0.111) | S = 9: **0.333** (mass 0.51), S = 10: 0.167, 11: 0.115 | 0.03–0.10 | 2.95 / 3.17 | 0.30 |
+| 4 (3; 0.037) | S = 10: **0** (0.36), S = 11: **0** (0.30), 12: 0.023 | 0.07–0.12 | 2.70 / 4.75 | 0.24 |
+| 5 (3; 0.037) | S = 11, 12, 13: **0** (mass 0.74 together) | 0.026–0.12 | 4.00 / 4.75 | 0.85 |
+
+**Reading (VERIFIED numbers; INFERENCE reading).**
+- Carries at ties are *not* uniform and *not* independent of the visible class (I = 0.2–0.85 bits). But the dependence runs **toward sterility**:
+  - From K = 4 on, the heaviest tie classes (the smallest letter sums, i.e. the most likely ties) have P(w = 0) = 0 *exactly*: structural sterility.
+  - Elsewhere P(w = 0) ≤ 0.12, i.e. ≤ 3.3× uniform.
+  - The only class above η*-relevant size is K = 3, S = 9 (1/3: the mod-6 fold band).
+- So E′_unif could be proved in two parts:
+  - (i) a *structural-zero lemma* for low-sum ties, which is exact arithmetic (mechanism unknown);
+  - (ii) a crude ≤ C·3^{−n} bound with C ≈ 3 on the rest, enough because η* ≈ 0.68 ≫ 3^{1−n}.
+- **Next (it. 29):** find the mechanism of the structural zeros. Take S_K = 10, K = 4: list the tied flat pairs and the forced nonzero component of w. Then try to prove it.

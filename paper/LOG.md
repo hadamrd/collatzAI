@@ -3519,3 +3519,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - θ-ledger: with no sterility at all, the E_H root part closes for θ ≳ 0.561 (λ = 1.0038 at 0.56, 0.978 at 0.57).
   - CORRECTION: pointwise sterility is a one-time factor (1 − θ²) per excursion, not per digit. That route closes for θ ≳ 0.545 (not 0.524). Both are above the known 0.51365 / 0.504; below them, E′_unif carries everything.
   - Next: mixing of frozen carries given letter residues.
+- 2026-12-27, **loop it. 28, e431: carry mixing at ties (exact).**
+  - Control matches e428.
+  - Carries are not uniform (I(w; class) = 0.2–0.85 bits), but the heaviest tie classes (smallest sums) are exactly sterile from K = 4 on (P(w = 0) = 0). Other classes are ≤ 3.3× uniform.
+  - E′_unif splits into a structural-zero lemma plus a crude bound. Next: the mechanism of the zeros.
