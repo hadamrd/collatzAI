@@ -5,6 +5,8 @@ Fixed-effort splitting: population of NPOP prefix pairs flat to depth K (at >= 1
 pair, survival fraction p_K, resample survivors to NPOP.  P(flat_K) = prod p.  Prints 3^K P(flat_K): flat in K means the
 root part of E[E_H] diverges (CONJ HU fails); geometric decay means it converges.
 Control: K <= 5 against direct MC (e416: 2.4e-3, 6.5e-4, 2.5e-4 at K = 3, 4, 5, theta = 0.5002).
+Also (e421b): frozen excess phi'(D_K) - K of the truncated series among level-K survivors (tie runs pass exactly
+while the excess lasts; CONJ F needs it geometrically small).
 Usage: python e421_flat_splitting.py THETA S NPOP KMAX [seed]
 """
 import sys, random
@@ -27,6 +29,14 @@ def vl(m):
     while m % 3 == 0: m //= 3; k += 1
     return k
 centres = [c for c in range(3 ** (s + 1)) if c % 3 == 2 and vl(c + 1) >= s and (c + 1) % 3 ** (s + 1) != 0]
+def gaussval(S, Sp):
+    best = None
+    for c in centres:
+        g = min(v3((k + 1) * sum(3 ** i * (comb(a, k + 1) * pow(c, a - k - 1, MOD) * (a > k) - comb(b, k + 1) * pow(c, b - k - 1, MOD) * (b > k))
+                             for i, (a, b) in enumerate(zip(S, Sp)))) + k * (s + 1) for k in range(J))
+        best = g if best is None else max(best, g)
+    return best
+from collections import Counter
 def flat(S, Sp, K):
     for c in centres:
         ok = True
@@ -53,5 +63,8 @@ for K in range(2, KMAX + 1):
         a, b = letter(), letter(); S2, Sp2 = S + [S[-1] + a], Sp + [Sp[-1] + b]
         if flat(S2, Sp2, K): new.append((S2, Sp2))
     prob *= len(new) / NPOP; out.append((K, prob)); surv = new
+    if new:
+        ex = Counter(min(gaussval(S, Sp) - K, 12) for S, Sp in random.sample(new, min(len(new), 400)))
+        print(f"  K={K}: excess phi'(D_K)-K among survivors:", dict(sorted(ex.items())))
 print(f"theta={th} s={s} NPOP={NPOP}  root centres {centres}")
 for K, p in out: print(f" K={K:2d}  P(flat_K) = {p:.3e}   3^K P = {3**K*p:.4f}")

@@ -344,3 +344,14 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - If CONJ F holds, the survival probability decays like Π(generic) × (fold weights), with no θ-dependence at ½. Then E_θ[E_H] is finite and continuous through ½ (CONJ HU), and Theorem R gives per-shell Lemma D on the whole open window (½, θ*].
 - **Relation to (T_G) (outline §3).** (T_G) is the D-tree analogue over all of G; it would give θ* = ½ for the *global* average. CONJ H is the D′-tree, per-shell version, which is weaker and suffices for a.e. Both are "folds are the only non-renewal resonance" statements. That makes CONJ F the common core, a candidate for the single structural lemma behind the whole programme.
 - Next unit: try to *prove* CONJ F in its simplest instance. Root survival past the first cliff (K = 3 at s = 1) needs a ≡ b mod 6 or a + b ≡ 3 mod 6 *and* a condition on the second letters; compute the exact conditional survival law by enumeration over residues (exact rationals) and identify the fold structure of the cliff at K = 6.
+
+### 7.4 Sterile ties, quantified (loop it. 7; e421b, θ = ½, NPOP = 8000)
+- The worst-case DP (e255, e409, e417) stores the carry as one residue. The real carry after K digits is the frozen 3-adic number D_past/3^K. During a tie run (Z = 0 terms vanish), flatness continues **exactly while φ′(D_past) − K > 0**, deterministically.
+- Measured frozen excess φ′(D_K) − K among level-K survivors (400-sample subsets):
+  - K = 2: {0: 398, 1: 1, 2: 1};
+  - K = 3: {0: 53, 1: 21};
+  - K = 4: {0: 340, 1: 60};
+  - K = 5: {0: 394, 1: 6};
+  - K = 6: {0: 121}.
+- So a tie run buys at most about one digit; the DP's unlimited Σp²-per-digit passes are an artefact of truncating the carry.
+- **CONJ E (excess ⇒ fold):** excess(D_K) ≥ t forces a fold of order about t (some walk value Z_i ≡ 0 mod 2·3^{t−c}). Then tie runs cost θ^{2·3^{t−c}} beyond the first c digits, and a DP with carry tracked to depth c plus the fold weights would be a rigorous bound with no A₂ ≈ 1 slack. Under test.

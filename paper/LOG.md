@@ -3434,3 +3434,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e418 θ = ½ (300k): E[E_H] = 5.505, tail decaying ×0.5 per 3-adic step.
   - Principle CONJ F: only exact ties renew; they are sterile inside a pair and become the A₂ common-prefix renewal (Theorem R). Folds are superexponential. CONJ F is the common core of CONJ H and (T_G).
   - Next: prove CONJ F in its first instance (the K = 3 and K = 6 cliffs, exact residue enumeration).
+- 2026-12-27, **loop it. 7, e421b: frozen excess among flat survivors is 0 or 1** (one 2 in about 1700, θ = ½). Tie runs extend flatness by at most about one digit; the worst-case DP's free passes come from carry truncation. CONJ E (excess ⇒ fold) formulated. Next: test it on rare excess ≥ 2 cases.
