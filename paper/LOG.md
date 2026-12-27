@@ -3533,3 +3533,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-27, **loop it. 31, e432.**
   - REFUTED the Lucas-digit equidistribution mechanism: S_K mod 3^{e+1} stays far from uniform (TV 0.35–0.75, K ≤ 80), because the modulus ~K exceeds the spread ~√K.
   - The remaining randomness is the arithmetic of h^S on the ball. E′_unif reads as L²-smoothness of the pair structure in the tied state: a reformulation of W_D, which localizes the difficulty but does not lower it.
+- 2026-12-27, **loop it. 32, e433: state-aware Bellman.**
+  - λ([1..6]) = A₂ exactly (θ = 0.5..0.56), so the D′ root part closes for every θ > ½ with no conjecture (DRAFT; residue-model relaxation, float λ). Wrong variant: λ = 3.
+  - CORRECTIONS: the "0.561 unconditional floor" and "adversarial routes can't be new" (crude sups) are withdrawn; tie sterility (T2′/E′) is only for uniformity at ½, not for fixed θ.
+  - The obstacle is the deep part (near-double roots, components [1,2] then [1] at mod 6). State-aware adversarial cost 1.46 (½), 1.07 (0.6), 0.94 (0.65), against an averaged ≈ 0.45 (e427).
+  - Open input: CONJ Rep (averaged D′ repulsion).

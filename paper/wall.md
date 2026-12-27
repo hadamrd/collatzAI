@@ -642,3 +642,30 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - Measured TV distance to uniform: 0.44, 0.35, 0.65, 0.54, 0.75 (K = 8, 12, 20, 40, 80). It does not decrease. The high digits of the partial sums are fixed by their size, not mixed.
   - *What is left as a source of carry randomness* is the 3-adic arithmetic of the exponential polynomial Σ 3^i(h^{S_i} − h^{S′_i}) itself on the shell ball, i.e. the digit structure of powers h^S (the ×2/×3 flavour of "ternary digits of 2^n").
   - Read this way, E′_unif says that the law of the pair difference, as a random function on the ball, has no excess concentration beyond the forced digits, *in the resonant (tied) state*. That is an L²-smoothness statement about the same self-similar pair structure that Lemma D is about. **So E′_unif is a reformulation of W_D, not a reduction of it** (INFERENCE). The E_H route has localized the difficulty (a tie state, a single next-digit vector, θ-free elsewhere) but not lowered it.
+
+### 7.17 State-aware Bellman (loop it. 32, e433): the root part closes for every θ > ½, and the obstacle is the deep part
+**Computation.** Residue model as in e429, but the adversary picks only the carry target t at each digit; states (u, u′ mod L) follow their true transitions. Tied residue states are *not* sterile (fully adversarial). Wrong variant (sum over targets): λ = 3.000 exactly, as it must be.
+
+| component set (mod L) | θ = 0.5 | 0.504 | 0.51 | 0.53 | 0.56 |
+|---|---|---|---|---|---|
+| [1..6] (18) | 1.00001 | 0.98937 | 0.97352 | 0.92159 | 0.84621 |
+| A₂ | 1 | 0.98937 | 0.97352 | 0.92159 | 0.84621 |
+| [1..3], [1..4] (18) | 1.0035 | | 0.9773 | | |
+| [1,2] (6) | 1.058 | | 1.036 | | |
+| [1] (6) | 1.384 | | 1.366 | | |
+
+- **λ([1..6]) = A₂ to five digits at every θ.** The tied loop is the Perron mode: V_tied = 1, V_untied = θ, so untied rows feed the tie and contract on their own. With fewer components (non-injective Lucas map), λ is slightly above A₂.
+- **CORRECTION (§7.14 ledger, §7.16 "unconditional floor").** "Sup carries, no sterility: closes for θ ≳ 0.561" and "no adversarial-carry version of the E_H route can be new" both came from e429/e430's per-digit sup over states, whose sups are not simultaneously attainable. State-aware, the **root part closes for every θ > ½ with no conjecture**:
+  - 3^K P(φ′_B ≥ K) ≤ C·A₂^{K−11}, where the last ≈ 11 digits carry fewer than 6 active components and add a constant ≤ 1.83^{11}.
+  - This is the D′ analogue of Lemma S (the sup-norm energy is finite iff θ > ½). DRAFT: the residue model is a relaxation whose digit conditions must be checked to be necessary (they are, by Lucas, with the v₃(j) shifts handled by dropping conditions), and λ is a float power iteration, not certified.
+- **CORRECTION (scope of T2/T2′/E′).** Tie sterility is needed only for θ-uniformity through ½ (CONJ HU). At a *fixed* θ > ½ the laminar loop has weight A₂ < 1 and needs no sterility. §7.9–§7.15 answer the uniformity question, not per-shell Lemma D at fixed θ.
+- **The deep part is the obstacle.** A node of degree ≥ 2 at depth σ needs v(d′₀(c)) ≥ 2l and v(d′₁(c)) ≥ l at one of 3^σ centres. Only components [1,2] and then [1] are active, at mod-6 resolution. State-aware cost per level λ([1,2])·λ([1]):
+
+| θ | 0.5 | 0.51 | 0.55 | 0.6 | 0.65 | 0.7 | 0.8 |
+|---|---|---|---|---|---|---|---|
+| λ[1]·λ[1,2] | 1.46 | 1.415 | 1.244 | 1.069 | 0.937 | 0.841 | 0.724 |
+
+  - So the fully adversarial chain closes only for θ ≳ 0.62.
+  - The averaged truth (e427 repulsion: 0.15–0.17 per level at θ = ½, i.e. 0.45–0.5 in these units; 0.13 at 0.6) has a margin of about 2–3.
+- **Localization, now sharp.** Per-shell Lemma D at fixed θ ∈ (½, 0.504] ⟸ Lemma H + Theorem R + Lemma L (paper) + root part (e433, all θ > ½) + **CONJ Rep: averaged near-double-root repulsion for D′**, i.e. E Σ_{deep nodes} 3^{σ} < ∞, with the per-level ratio < 1/3 on average.
+  - CONJ Rep is the only θ-sensitive input, and it is where the mod-6 resolution wall (§5.2) lives: single-component digit conditions read letters mod 6 only.
