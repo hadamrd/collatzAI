@@ -567,3 +567,11 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - (b) Theorem R's constant depends on s;
   - (c) φ_r → ∞ does not force ball averages of Q to diverge.
   - MC cannot separate these at θ − ½ ~ 10⁻⁴ (plateau steps of 4e−4). So this must be settled on paper: compare Theorem R's pair decomposition with the §5b φ_r chain on B_r(−1).
+
+**Resolution of the §7.13 tension (loop it. 26, paper).** It is resolution (b), and a CORRECTION to §7.12's consistency paragraph.
+- Theorem R bounds the *charge*, sup_r E_s f_r ≤ C·E_s[E_H]/(1−A₂), and gives E_s f_r → 0 by dominated convergence. Per-shell Lemma D then follows from closing at the first depth r₀(s) with E_s f_{r₀} < 1 − A₂ (the §5b renewal criterion inside the shell).
+- The resulting bound on sup_n E_s Q_n carries the renewal growth up to depth r₀, at most Π_{r < r₀}(A₂ + E_s f_r), and r₀(s) ≥ s + 2, because the plateau and bump of §7.13 sit at depths ≤ s+1 and the cliff comes after.
+- So **the per-shell Q constant is exponential in s even though E_s[E_H] is linear in s.** E_H measures charge, not accumulated Q.
+- *The §5b barrier is diagonal.* φ_r = f_r(B_r(−1)) looks at shells s ≈ r−1, r−2 at their bump depth j ≈ s+1, a non-vanishing constant per shell (§7.13). That is why φ_r does not decay while every fixed shell has f_r → 0. Fixed-s statements (Theorem R, Lemma D) and diagonal statements (finite-depth coset certificates, θ_c) are compatible. The bump level is what feeds φ_r.
+- **CORRECTION (§7.12).** "Theorem R + CONJ H with C_s = O(s) would make Σ_s 3^{−s}C_s/(1−A₂) finite, reaching below θ_c" conflated the charge constant with the Q constant. It is withdrawn. The Haar average is governed by Σ_s 3^{−s}·(per-shell Q constant), which grows like a renewal product over ≈ s depths. Its finiteness near ½ is the global (T_G) question, unchanged by this note.
+- *Testable prediction.* The bump height at j = s+1 (2.5, 2.37, 2.16, 2.30, 2.52 for s = 1..5; θ = ½) is the diagonal charge behind φ_r. Its s → ∞ limit times the normalization should match φ_r ≈ 7e−4 (§5b, θ = ½). Not checked: the normalizations differ (E_H's 3^{φ′} weights vs f_r's 3^r survival).

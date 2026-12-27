@@ -3511,3 +3511,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-27, **loop it. 25, e418 s = 4, 5.**
   - E_s[E_H] = 5.5, 7.0, 8.3, 10.0, 11.9 (s = 1..5, θ = ½): a plateau 3^j P ≈ 1.2 for j ≤ s, the same pairs in every shell. So E_H ≈ 3^{min(m, s+1)}, with m a pair statistic critical at ½ (θ = 0.51: plateau ratio 0.95).
   - Tension with the §5b barrier (φ_r → ∞ on (½, 0.50024]) if the plateau were subcritical for every θ > ½. Three candidate resolutions recorded; settle on paper next.
+- 2026-12-27, **loop it. 26 (paper).** Tension resolved.
+  - Theorem R bounds charge. The per-shell Q constant comes from closing at r₀(s) ≥ s+2, so it is exponential in s although E_s[E_H] is linear.
+  - φ_r is a diagonal (s ≈ r) quantity fed by the bump at j = s+1, so it is compatible with fixed-shell f_r → 0.
+  - CORRECTION: withdrew §7.12's "Haar average below θ_c" consequence (it conflated the charge and Q constants).
