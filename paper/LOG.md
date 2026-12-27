@@ -3523,3 +3523,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Control matches e428.
   - Carries are not uniform (I(w; class) = 0.2–0.85 bits), but the heaviest tie classes (smallest sums) are exactly sterile from K = 4 on (P(w = 0) = 0). Other classes are ≤ 3.3× uniform.
   - E′_unif splits into a structural-zero lemma plus a crude bound. Next: the mechanism of the zeros.
+- 2026-12-27, **loop it. 29, e431b.**
+  - The heavy-class structural zeros are a small-numbers fact: 4 / 24 / 54 entries for S_K = 10 / 11 / 12, mostly ±6/±3 first-letter folds, each with a deterministic nonzero carry. No mechanism to prove.
+  - E′_unif = finite enumeration at low K + the pure large-K mixing question.

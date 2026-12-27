@@ -620,3 +620,8 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - (i) a *structural-zero lemma* for low-sum ties, which is exact arithmetic (mechanism unknown);
   - (ii) a crude ≤ C·3^{−n} bound with C ≈ 3 on the rest, enough because η* ≈ 0.68 ≫ 3^{1−n}.
 - **Next (it. 29):** find the mechanism of the structural zeros. Take S_K = 10, K = 4: list the tied flat pairs and the forced nonzero component of w. Then try to prove it.
+- *Structural zeros dissected (loop it. 29, e431b).* At K = 4 the class S_K = 10 contains only 4 distinct tied flat pairs (8 pair-centre entries), e.g. (1,2,6,1)/(7,1,1,1) with Z = (−6, −5, 0) and (3,4,2,1)/(6,1,1,2) with Z = (−3, 0, 1). In every one w₀ ≠ 0.
+  - S_K = 11: 24 entries, all with w ≠ 0. S_K = 12: 54 entries, 2 with w = 0.
+  - Nearly all heavy configurations start with a first-letter difference of ±6 or ±3 (the mod-6/mod-3 resonance needed to be flat at all with small letters).
+  - **So the zeros are a small-numbers fact, not a mechanism.** The heaviest classes are heavy because they contain the few most likely letter configurations, and each of those has a deterministic, nonzero carry.
+  - Consequence for E′_unif: low K is a finite exact enumeration (done to K = 5). The real content is the large-K regime, where mass spreads over many configurations and the crude ≤ C·3^{−n} bound is the pure mixing question. No structural lemma is available from this data. (INFERENCE.)
