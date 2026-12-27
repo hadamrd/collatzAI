@@ -3490,3 +3490,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Controls: no sterility gives 1.16–1.24; the separate-sup variant gives 1.32–1.68.
   - Needed: E′_unif, an average-over-pasts sterility used through the chain rule.
   - Data: η ≤ 0.47 (worst K = 3), ≤ 0.03 for K ≥ 4. T2′ (DRAFT, conditional).
+- 2026-12-27, **loop it. 21 (step back).**
+  - Intermittency picture: untied digits are "chaotic" (contract at 0.75), tied/folded digits are "laminar" with weight A₂, neutral at θ = ½. Lemma D near ½ means laminar phases are leaky, and s is the distance to −1.
+  - Calibration: pointwise sterility from the entry letter gives η ≤ 1 − θ², which closes T2′ only for θ > 0.524. That is worse than the known 0.51365, so going below needs carry equidistribution (E′_unif). INFERENCE.
