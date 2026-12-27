@@ -3453,3 +3453,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - With sterile ties (excess law, B ≈ 1.31), the renewal rate is λ ≈ 0.875 < 1 at θ = ½.
   - Root part of CONJ H ⟸ CONJ E′, with caveats (fold states at L = 6, conditioning of E′ on the full past).
   - The A₂ ≈ 1 obstruction is gone from this route; what remains is the arithmetic of frozen carries.
+- 2026-12-27, **loop its. 12–13.**
+  - Step back: T2 = outline §5d's "tied state needs a vanishing excursion sum" lemma, on the letter side (not a bypass of W_D).
+  - e421c: conditional on a tie in progress, the frozen excess is 0 in 74/75 survivors (K = 2..6, θ = ½). Ties are strongly sterile, B ≈ 1, λ ≈ 0.81.
+  - e418 at θ = 0.45: E[E_H] = 5.89.
+  - Next: caveat (1), fold states at L = 6 (mod-6 lingering). Measure their excess and whether they pass digits beyond the low-resolution band.

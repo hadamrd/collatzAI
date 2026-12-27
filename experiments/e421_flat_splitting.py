@@ -66,5 +66,8 @@ for K in range(2, KMAX + 1):
     if new:
         ex = Counter(min(gaussval(S, Sp) - K, 12) for S, Sp in random.sample(new, min(len(new), 400)))
         print(f"  K={K}: excess phi'(D_K)-K among survivors:", dict(sorted(ex.items())))
+        z0 = [(S, Sp) for S, Sp in new if S[-1] == Sp[-1]]
+        ex0 = Counter(min(gaussval(S, Sp) - K, 12) for S, Sp in z0[:400])
+        print(f"  K={K}: excess among survivors with Z_K = 0 (tie in progress, n={len(z0)}):", dict(sorted(ex0.items())))
 print(f"theta={th} s={s} NPOP={NPOP}  root centres {centres}")
 for K, p in out: print(f" K={K:2d}  P(flat_K) = {p:.3e}   3^K P = {3**K*p:.4f}")
