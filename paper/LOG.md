@@ -3538,3 +3538,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CORRECTIONS: the "0.561 unconditional floor" and "adversarial routes can't be new" (crude sups) are withdrawn; tie sterility (T2′/E′) is only for uniformity at ½, not for fixed θ.
   - The obstacle is the deep part (near-double roots, components [1,2] then [1] at mod 6). State-aware adversarial cost 1.46 (½), 1.07 (0.6), 0.94 (0.65), against an averaged ≈ 0.45 (e427).
   - Open input: CONJ Rep (averaged D′ repulsion).
+- 2026-12-27, **loop it. 33 (step back).**
+  - CONJ Rep = §5d's transversality lemma (the near-double roots are the near-tied pairs, the union over centres replaces the g-average).
+  - The adversarial deep floor is structural: d′₀'s fresh digit reads S mod 6 at any resolution.
+  - Net product of the E_H route: per-shell Lemma D ⟸ CONJ Rep alone, g-free, data margin 2–3 at ½. Review overdue (user suspended reviews).

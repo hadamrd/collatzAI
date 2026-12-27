@@ -669,3 +669,16 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - The averaged truth (e427 repulsion: 0.15–0.17 per level at θ = ½, i.e. 0.45–0.5 in these units; 0.13 at 0.6) has a margin of about 2–3.
 - **Localization, now sharp.** Per-shell Lemma D at fixed θ ∈ (½, 0.504] ⟸ Lemma H + Theorem R + Lemma L (paper) + root part (e433, all θ > ½) + **CONJ Rep: averaged near-double-root repulsion for D′**, i.e. E Σ_{deep nodes} 3^{σ} < ∞, with the per-level ratio < 1/3 on average.
   - CONJ Rep is the only θ-sensitive input, and it is where the mod-6 resolution wall (§5.2) lives: single-component digit conditions read letters mod 6 only.
+
+### 7.18 Step back (loop it. 33): CONJ Rep is §5d's transversality lemma; what the E_H route has bought
+- **Is CONJ Rep a restatement?** Yes.
+  - A near-double root of D′ in a shell ball is a pair whose difference is tangent to zero to second order *as a function of g*. That is exactly §5d's "excursion sums vanishing to high order", whose control is "a transversality statement about excursion sums as functions of g" (outline l.760).
+  - The g-average is what the union over 3^σ centres throws away. Putting it back turns the deep part into an a.e.-g statement on 2-jet collisions, the derivative-lifted Q_n (I63), which is the same species as Lemma D.
+- **Why no adversarial argument can do the deep part.** The deep event reads one component (d′₀) at most digits, and the fresh digit of each term of d′₀ is S_i·(−1)^{S_i−1} mod 3: it sees S_i mod 6 only, at any resolution. So the per-digit adversarial cost has a hard floor λ[1] ≥ 1.04–1.38 for θ ≤ 0.8. The deep chain then closes only for θ ≳ 0.62, and averaging over carries (or over g) is the only way down.
+- **What the E_H route has bought (net, all unreviewed).**
+  - Lemma H, Theorem R, Lemma L: PROVED (paper).
+  - D′ root part for every θ > ½: DRAFT, computer-assisted in a residue model.
+  - The localization: per-shell Lemma D at fixed θ ⟸ CONJ Rep alone, with a θ-free numeric margin of about 2–3 at θ = ½ (e427), where the adversarial value is 1.46.
+  - Before this, W_D was a statement about pair sums at fixed g. Now it is "the expected number of near-double D′-roots of a random untied pair in a shell ball, weighted 3^σ, is finite". That is a single-pair, g-free, testable statement with a measured margin.
+- **Should be reviewed before any upgrade.** Theorem R + e433 together claim more than Theorem A's method for the root part. A fresh-agent review is overdue under CLAUDE.md, but the user has suspended reviews; labels stay DRAFT/CONJ.
+- **Next (it. 34): s- and θ-dependence of Rep.** e427 at s = 2 (θ = ½) and θ = 0.504 (s = 1), running. Rep must hold in every shell with the per-level ratio < 1/3.
