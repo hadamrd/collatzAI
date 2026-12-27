@@ -3448,3 +3448,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CORRECTION: cyclotomic roots never enter shell balls (Lemma Cy, PROVED), so folds shift valuations, not degrees.
   - Root D′-degree ≤ 1 in all 9000 random pairs (θ = ½, K ≤ 10); pure folds give degree 0.
   - The live core of CONJ H is the flatness decay (e421/e422), not multiplicity.
+- 2026-12-27, **loop it. 11, e424: two-state bound (DRAFT).**
+  - Excluding tied states, per-digit costs at θ = ½ drop below 1 (0.80–0.96 at mod 18, → 0.5 at full resolution, θ-free ≤ 0.515). Tie exits ≈ 0.4–0.5.
+  - With sterile ties (excess law, B ≈ 1.31), the renewal rate is λ ≈ 0.875 < 1 at θ = ½.
+  - Root part of CONJ H ⟸ CONJ E′, with caveats (fold states at L = 6, conditioning of E′ on the full past).
+  - The A₂ ≈ 1 obstruction is gone from this route; what remains is the arithmetic of frozen carries.

@@ -385,3 +385,31 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - random pairs with K = 3, 6, 10 (3000 each): root D′-degree ≤ 1 in every sample, whatever the fold class.
 - *Consequence.* CONJ F′ reduces to "non-cyclotomic Weierstrass degree on shell balls ≤ poly(K)", and the data put it at ≤ 1 except for rare near-triple clusters. The live difficulty of CONJ H is **flatness** (Gauss valuation: e421 cliffs, e422 excess law), not root multiplicity.
 - A p-adic Tijdeman/Vandermonde route (write f on the disc as Σ α_j e^{λ_j z} with λ_j = exponents; then φ ≤ min v(α) + (t−1)(s+1) + v₃(det V(λ))) bounds flatness by exponent near-coincidences mod 3-powers. It is too weak as stated (v₃ det V ≈ K² for random exponents). Recorded, not pursued.
+
+### 7.6 Two-state bound: the root part of CONJ H ⟸ CONJ E′, at every θ including ½ (loop it. 11; DRAFT; e424)
+**Costs at θ = ½ (exact over residues, e424).** For component set A (Lucas period L):
+- all-state max 3c_A (attained at the tie u = u′, t = 0);
+- untied max 3c*_A (u ≢ u′ mod L);
+- tied-state exit 3·max_t P(collision, a ≠ b).
+
+| A | 3c_A | 3c*_A (untied) | tied exit (3×) |
+|---|---|---|---|
+| D: [0,1] (mod 6) | 1.032 | 0.889 | 0.431 |
+| D: [0..3] (mod 18) | 1.000 | 0.803 | 0.375 |
+| D′: [1,2,3] (mod 18) | 1.188 | 0.962 | 0.516 |
+| D′: [1..4] (mod 18) | 1.188 | 0.949 | 0.422 |
+
+- Full-resolution limits: untied → 3·max_{d≠0} P(a−b = d) = 3θ(1−θ)/(1+θ) (= ½ at θ = ½, ≤ 0.515 for all θ); tie entry ≤ the same; tie exit → about the same.
+- Single-component sets cost > 1 (D: 1.33, D′: 1.82). But in the Lemma S staircase at depth j only (s+1) digits per component count n have n components, so these give a constant factor C_N.
+
+**Proposition T2 (DRAFT, conditional).** Assume CONJ E′: given flatness to depth K, the frozen excess satisfies P(excess ≥ t) ≤ η_t, uniformly, with Σ_t η_t A₂^t =: B < ∞ (measured at θ = ½: η = 0.3, 0.007, 5e−6, so B ≈ 1.31).
+- Sequential conditioning with the state split untied / tied gives a renewal: untied digits cost ≤ 3c*, a tie excursion costs ≤ (entry)·B·(exit).
+- Hence 3^j P(φ′_B ≥ j) ≤ C_N·λ^j, where λ solves λ² = (3c*_∞)λ + (3c*_∞)²B. At θ = ½: λ ≈ 0.875 < 1.
+- So the root part of E[E_H] is finite, with no A₂ ≈ 1 slack. The θ-dependence enters only through B(θ) and c*(θ), both regular at ½.
+
+**Caveats (must be closed before any upgrade).**
+- (1) Fold states (Z ≡ 0 mod L, Z ≠ 0) behave like ties for v₃(Z) digits. At L = 6 (≤ 2 components) these are the mod-6 lingering states of §7.2. They need their own excess bookkeeping, plausibly absorbed into C_N because they matter only at low resolution.
+- (2) E′ is used conditionally on the entire past (flatness *and* the untied history). The measured η is conditional on flatness only.
+- (3) The per-digit sup bounds must be taken over the joint (state, carry target); e424 does this for the target t but takes the max over states separately per digit (valid as a sup bound).
+- (4) The deep-leaf part of CONJ H (deg ≥ 2 nodes) is not covered. Lemma Cy plus the data (degree ≤ 1 at the root in 9000 samples) say it is rare, not that it is summable.
+- **Status:** DRAFT conditional reduction. Root part of CONJ H ⟸ E′ + (1)–(3). E′ is a statement about the arithmetic of frozen 3-adic sums of short words, with super-geometric numerics (e422).
