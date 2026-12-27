@@ -3526,3 +3526,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-27, **loop it. 29, e431b.**
   - The heavy-class structural zeros are a small-numbers fact: 4 / 24 / 54 entries for S_K = 10 / 11 / 12, mostly ±6/±3 first-letter folds, each with a deterministic nonzero carry. No mechanism to prove.
   - E′_unif = finite enumeration at low K + the pure large-K mixing question.
+- 2026-12-27, **loop it. 30 (step back).**
+  - Per-shell Lemma D is already known for θ > 0.504 (Theorem A), so the E_H route is new only below that. Adversarial-carry versions are floored by the A₂ tie loop and won't get there.
+  - The one averaging mechanism with a proof shape: equidistribution of the Lucas digits of the partial sums S_i above the low-resolution band, conditioned on flatness (a conditioned local limit theorem).
+  - Next: test it on splitting survivors.

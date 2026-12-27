@@ -625,3 +625,16 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - Nearly all heavy configurations start with a first-letter difference of ±6 or ±3 (the mod-6/mod-3 resonance needed to be flat at all with small letters).
   - **So the zeros are a small-numbers fact, not a mechanism.** The heaviest classes are heavy because they contain the few most likely letter configurations, and each of those has a deterministic, nonzero carry.
   - Consequence for E′_unif: low K is a finite exact enumeration (done to K = 5). The real content is the large-K regime, where mass spreads over many configurations and the crude ≤ C·3^{−n} bound is the pure mixing question. No structural lemma is available from this data. (INFERENCE.)
+
+### 7.16 Step back (loop it. 30): where the E_H route can and cannot be new
+- **What is already known per shell.** Theorem A (LEAN, θ > 0.503973) bounds the Haar average, hence every shell. So per-shell Lemma D is known for θ > 0.504, and only (½, 0.504] is open. The E_H route is new only if it reaches below 0.504.
+- **Unconditional floor.** Any bound that treats frozen carries adversarially keeps the tie loop at weight A₂ (no sterility), so λ ≥ A₂ → 1 as θ ↓ ½. Its threshold is where the tie–untied coupling stops pushing λ over 1.
+  - e429/e430 (sup over states *and* targets per digit): 0.561.
+  - A state-aware Bellman (max over targets only, real (u, u′) transitions: caveat (3), never computed) would lower it, but it is unlikely to beat 0.504. Theorem A is itself an exact spectral computation of the same flavour, and it stops at 0.504.
+  - So **no adversarial-carry version of the E_H route can be new.** (INFERENCE, structural.)
+- **The one concrete averaging mechanism.**
+  - The components m ≥ 3^e of w read Lucas digits of the partial sums S_i at 3-adic positions ≥ e. Partial sums of i.i.d. aperiodic letters equidistribute mod 3^{e+1} at an exponential rate (Fourier: |φ(ξ)| < 1 for ξ ≢ 0).
+  - So *if* flatness did not bias the high digits, the high components of w would be nearly uniform, and P(w = 0) ≲ C·3^{−(#high components)} would give E′_unif at large K.
+  - The open point is exactly whether conditioning on flat_K biases the high digits of S_i: a "conditioned local limit theorem" for partial sums mod 3^e under a nested family of digit constraints.
+  - Is this a restatement? It is the letter-side form of W_D, in the language of e256 (the tied-vs-untied split) and §5d's "transversality of excursion sums". What is new is the identification of *which* digits must equidistribute: the Lucas digits of S_i above the low-resolution band.
+- **Next (it. 31): test the mechanism.** Among flat-and-tied survivors at K = 4..7 (splitting populations), measure the distribution of S_K mod 162 split by its low part (mod 18), and the dependence of P(w = 0) on the high digit. The mechanism predicts: high digits ≈ uniform given the low part, and P(w = 0) ≈ independent of them.
