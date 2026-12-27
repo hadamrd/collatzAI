@@ -700,3 +700,21 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - *Wrong variants (e434a).* The guessed vector V = (1 tied, θ untied) FAILS at the tied state (8,8) (excess 1.7e−3 at θ = 0.51, from non-injectivity of the Lucas map). V ≡ 1 fails. Replacing A₂ by 0.99A₂ fails. So the certificate is not vacuous and the margin is real but thin (ρ − A₂ ≈ 1e−5).
 - **Status.** The root part of CONJ H at θ = 0.501 (below Theorem A's 0.503973) is certified in the residue model. It is not LEAN, not reviewed, float-free only in the final check. The deep part (CONJ Rep) is still open, so **per-shell Lemma D at θ = 0.501 is NOT claimed.** Note that θ = 0.501 itself is already done by e348/e384 (coset certificates, given Theorem A_r); the point here is the method, which has no θ-floor in the root part.
 - *e427 at s = 2 (θ = ½, 400k pairs):* no node of degree ≥ 2 at all (D′ and D). s = 1 had 8.1e−5. Near-double roots are much rarer in deeper shells, which fits a deep part that does not grow with s, unlike the root plateau of §7.13.
+
+### 7.20 Carry-window certificate for the deep part, W = 1 (loop it. 35, e435)
+**Model (exact relaxation).** For d_j(c) = Σ_k 3^k T_k, flatness to digit i gives an integer carry R_i = (Σ_{k<i}3^k T_k)/3^i. Digit i vanishes iff R_i + T_i ≡ 0 (3), and R_{i+1} = (R_i + T_i)/3.
+- The next digit of R_i, δ = ⌊R_i/3⌋ mod 3, depends only on letters ≤ i. So the adversary must choose it *before* a_{i+1}, b_{i+1} are drawn.
+- Then R_{i+1} mod 3 = δ + (T_i div 3) + [R_i + T_i = 3], so the letter's second digit enters the next condition for real.
+- State: (S mod 18, S′ mod 18, R mod 3 per component), with T mod 9 depending on S mod 18 and the centre c mod 9 (2 or 5 in shell 1).
+- *Control:* letting the adversary pick R_{i+1} mod 3 after seeing the new state reproduces e433 exactly (1.38443 for [1], 1.05786 for [1,2]). A first control that let it pick *before* the letters gave 1.25: that is not a valid bound, and it was discarded.
+
+| θ | λ[1] (c = 2 / 5) | λ[1,2] | deep product λ[1]·λ[1,2] (W = 1) | W = 0 (e433) |
+|---|---|---|---|---|
+| 0.5 | 1.2226 / 1.2192 | 1.0071 | 1.231 | 1.46 |
+| 0.504 | 1.2160 / 1.2126 | 0.9968 | 1.212 | |
+| 0.55 | 1.1492 / 1.1473 | 0.8828 | 1.015 | 1.244 |
+| 0.6 | 1.0956 / 1.0943 | 0.7695 | 0.843 | 1.069 |
+
+- One window digit moves the adversarial deep threshold from θ ≈ 0.62 to θ ≈ 0.555 (product 1.015 at 0.55).
+- With the root certificate (e434: every θ > ½), the whole E_H chain is then *adversarially* closed for θ ≳ 0.555 (DRAFT; float λ for the deep part; constants not assembled). That is still above the known 0.504 / 0.51365.
+- Reading: each window digit lets one more digit of fresh letter information through (T mod 9 instead of mod 3). If the gain per window digit stayed around ×0.84 at θ = ½ (1.46 → 1.23), W ≈ 2–3 would bring the product below 1 at ½. That is INFERENCE from one step and must be measured (W = 2 needs S mod 54, R mod 9: about 2.6e4 states for [1], 2.4e5 for [1,2]).

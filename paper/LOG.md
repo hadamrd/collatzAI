@@ -3547,3 +3547,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Wrong variants fail: the guessed (1, θ) vector, V ≡ 1, 0.99A₂.
   - The root part of CONJ H is certified below 0.504 in the residue model (DRAFT). The deep part (CONJ Rep) is open, so per-shell Lemma D is not claimed.
   - e427 s = 2: no degree-≥2 nodes in 400k pairs.
+- 2026-12-27, **loop it. 35, e435: carry-window (W = 1) deep-part Bellman.**
+  - The adversary must commit the old carry digit before the next letters are drawn.
+  - Deep product λ[1]·λ[1,2] = 1.231 (½), 1.212 (0.504), 1.015 (0.55), 0.843 (0.6), against 1.46 / 1.24 / 1.07 at W = 0. The control reproduces e433 exactly.
+  - Adversarial chain threshold ≈ 0.555 (from 0.62). Next: W = 2.
