@@ -355,3 +355,11 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - K = 6: {0: 121}.
 - So a tie run buys at most about one digit; the DP's unlimited Σp²-per-digit passes are an artefact of truncating the carry.
 - **CONJ E (excess ⇒ fold):** excess(D_K) ≥ t forces a fold of order about t (some walk value Z_i ≡ 0 mod 2·3^{t−c}). Then tie runs cost θ^{2·3^{t−c}} beyond the first c digits, and a DP with carry tracked to depth c plus the fold weights would be a rigorous bound with no A₂ ≈ 1 slack. Under test.
+
+**CORRECTION (loop it. 8, e422): CONJ E (excess ⇒ fold) is FALSE.** Exhaustive enumeration (θ = ½, s = 1; K = 2 with letters ≤ 20, K = 3 with letters ≤ 9) finds prefixes flat to depth K with excess 2 and 3 and *no* fold (no even walk value, or v₃ = 0). Example: K = 3, excess 3, with fold class −1 (2 prefixes). Excess can come from fresh cancellation.
+**What holds instead (VERIFIED, exact weights on the enumerated range): the excess law is super-geometric.**
+- Given flatness at K, P(excess ≥ 1) ≈ 0.29 (K = 2), 0.30 (K = 3); P(≥ 2) ≈ 0.0062 / 0.0084; P(≥ 3) ≈ 4e−6 / 5e−6.
+- Ratios 0.3, 0.025, 0.0007, faster than any geometric.
+- **CONJ E′:** P(excess ≥ t | flat_K) ≤ η_t, uniformly in K, with Σ_t η_t·C^t < ∞ for every C.
+- Under E′, tie runs (cost Σp² per letter, gain 3 per digit) contribute Σ_t η_t A₂^t < ∞ at *every* θ, so they are sterile in the strong sense. A carry-tracked DP plus the E′ table would then be a rigorous route to the root part of CONJ H near ½.
+- E′ is about the arithmetic of frozen 3-adic sums of short words, still a statement about random letters, but no longer about A₂ ≈ 1.

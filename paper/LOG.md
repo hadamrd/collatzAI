@@ -3435,3 +3435,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Principle CONJ F: only exact ties renew; they are sterile inside a pair and become the A₂ common-prefix renewal (Theorem R). Folds are superexponential. CONJ F is the common core of CONJ H and (T_G).
   - Next: prove CONJ F in its first instance (the K = 3 and K = 6 cliffs, exact residue enumeration).
 - 2026-12-27, **loop it. 7, e421b: frozen excess among flat survivors is 0 or 1** (one 2 in about 1700, θ = ½). Tie runs extend flatness by at most about one digit; the worst-case DP's free passes come from carry truncation. CONJ E (excess ⇒ fold) formulated. Next: test it on rare excess ≥ 2 cases.
+- 2026-12-27, **loop it. 8, e422: CONJ E refuted (CORRECTION).** Excess 2–3 occurs without folds.
+  - The excess law is super-geometric: P(≥ 1, ≥ 2, ≥ 3 | flat) ≈ 0.3, 0.007, 5e−6 at K = 2, 3 (exact weights, θ = ½).
+  - CONJ E′ (uniform super-geometric excess) ⇒ tie runs sterile at every θ.
+  - Next (it. 9, step back): what proof structure turns E′ + a carry-tracked DP into a bound, and is E′ itself provable from the structure D = Σ 3^i h^{S′_i}(h^{Z_i} − 1)?
