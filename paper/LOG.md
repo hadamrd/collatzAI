@@ -3480,3 +3480,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - B = the defective-return weight. So this is W_D in its cleanest form.
   - New: g-free; θ-free untied part; double roots excluded (I63).
   - Next: exact small-K excess law at ties, by enumeration.
+- 2026-12-27, **loop it. 19, e428: exact tie excess at θ = ½.**
+  - P(excess ≥ 1 | tie_K, flat_K) = 0, 0.47, 0.025, 0.0095 (K = 2..5). K = 3 is mod-6 folds at Z₁ = ±6.
+  - Not super-geometric at K = 5. E′ is weakened to "Σ_{t≥1} η_t small, uniformly".
+  - **CORRECTION:** T2's λ ≈ 0.875/0.81 used an unsupported untied cost of 0.5. With measured mod-18/54 costs (0.753) the separate-sup renewal is marginal (λ ≈ 0.97–1.08).
+  - Next: joint residue-state DP (adversary on the carry target only, ties weighted by η).

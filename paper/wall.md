@@ -459,3 +459,21 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - **The barrier, located.** At g = −1 (s = ∞) frozen sums are integer identities, so η_t = 1 for all t. In shell s the ball misses −1 by 3^{−s}, so η_t can stay large only for t ≲ s, and the per-shell constant blows up with s. This is consistent with the shell structure of Lemma D (a countable union).
 - **Why η should be super-geometric (heuristic, INFERENCE).** Excess t means the frozen 2K-nomial vanishes mod 3^{K+t} *identically on the ball*. Each new digit is a function of a finer grid coordinate, so it imposes many point conditions. A fewnomial has only about 2K free exponents, so these conditions are dependent, but their number grows with t while the frozen data do not. Data: η = 0.3, 0.007, 5e−6.
 - **Decision.** Attack E′ directly as a finite, exact statement for small K: an exact rational excess law at a tie, by enumeration with letter truncation and a rigorous tail bound. Then look for the mechanism that makes excess ≥ 2 cost about ×1/40 (resolution refinement?).
+
+### 7.10 Exact tie excess (loop it. 19, e428) and a CORRECTION to T2's rate
+**e428 (exact rationals, θ = ½, s = 1, letters ≤ AMAX, conditional on the truncated set).** Pairs tied at K (S_K = S′_K) and flat to K on a root ball; excess t = φ′(D_K) − K.
+
+| K (AMAX) | flat & tied mass | P(t ≥ 1) | P(t ≥ 2) |
+|---|---|---|---|
+| 2 (12) | 4.2e−2 | 0 | 0 |
+| 3 (12) | 4.5e−5 | 0.474 | 1.1e−3 |
+| 4 (9 / 12) | 1.6e−5 | 0.0247 / 0.0265 | 2.0e−5 / 2.0e−5 |
+| 5 (8) | 2.2e−6 | 0.0095 | 1.1e−3 |
+
+- K = 3 (the first cliff) is dominated by mod-6 folds at the first letter, Z₁ = ±6 (80 + 80 + 30 + 30 of the top structures). K = 4 has Z = (±3, 0, ±1, 0) and fold mixtures.
+- The tail is *not* super-geometric at K = 5 (P(t ≥ 2)/P(t ≥ 1) = 0.12), with AMAX = 8 truncation. "Super-geometric" in E′ is withdrawn. What T2 needs is only Σ_{t≥1} η_t small uniformly in K; observed ≤ 0.48, and ≤ 0.03 for K ≥ 4.
+
+**CORRECTION (T2's rate, §7.6 and its addenda).** λ ≈ 0.875 and λ ≈ 0.81 used an untied per-digit cost 3c* → 3θ(1−θ)/(1+θ) = 0.5 "at full resolution". That limit is unsupported. e424 printed it as an assumption, and e425 shows 3c* stable near 0.753 at mod 18 and mod 54 (n = 6..12 components): the jet digit difference is not a function of a − b.
+- With realistic costs u = 0.753, entry ≤ 0.5, exit 0.38–0.52, B ≈ 1.01–1.31, the worst-case renewal gives λ ≈ 0.97–1.08: **marginal, does not close as stated**.
+- The true (MC) combined rate within a resolution band is ≈ 0.7 (e421: 3^K P(flat_K) = 0.075, 0.053, 0.036 for K = 3..5), with extra drops at the cliffs (K = 3, 6).
+- So T2's renewal with separate sup bounds loses the margin. The fix is a joint DP on the residue state (u, u′ mod L) with the adversary only on the carry target, and ties weighted by η (caveat (3) of §7.6 is now essential, not cosmetic).
