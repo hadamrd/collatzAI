@@ -3444,3 +3444,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Lenstra's degree-free root bound over Q_p is SOURCED (constants unverified). It fails over C₃ only through roots of unity, which in D are exactly the folds.
   - Three views (resolution ladder, CONJ F, fewnomial obstruction) name the same enemy. CONJ F′ (cyclotomic fewnomial degree bound) formulated.
   - Next: test F′.
+- 2026-12-27, **loop it. 10, e423.**
+  - CORRECTION: cyclotomic roots never enter shell balls (Lemma Cy, PROVED), so folds shift valuations, not degrees.
+  - Root D′-degree ≤ 1 in all 9000 random pairs (θ = ½, K ≤ 10); pure folds give degree 0.
+  - The live core of CONJ H is the flatness decay (e421/e422), not multiplicity.

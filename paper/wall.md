@@ -377,3 +377,11 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - The cyclotomic part costs θ^{2·3^m} per unit of 3^m, superexponentially rare.
   - With Lemma L, Lemma H, Theorem R and the super-geometric excess law (CONJ E′), F′ would leave only the flat-depth decay Σ_K 3^K P(F_K)·poly(K) < ∞. At θ = ½ the data show c_K = 3^K P(F_K) falling 0.062 → 0.0003 by K = 7 (e421).
 - Next unit: test F′ numerically (root-ball D′-degree of D_K for K = 3..12 against the fold profile of Z).
+
+**§7.5 addendum (loop it. 10, e423). CORRECTION to CONJ F′: the cyclotomic part is empty on shells.**
+- *Lemma Cy (PROVED, elementary).* The roots of h^Z − 1 in C₃ are ±ζ (ζ^{3^j} = 1) with v(h+1) ∈ {∞} ∪ {1/φ(3^j)}, all ≤ ½ except h = −1. A shell ball (v(h+1) = s ≥ 1, radius 3^{−(s+1)}) contains none of them. So folds never create root clusters in shells. They only shift valuations uniformly (|h^Z − 1| = 3^{−(s + v₃(Z))} on the shell for even Z), which is flatness, not degree.
+- *e423 (θ = ½, s = 1):*
+  - pure folds (first-letter difference 2, 6, 18, 54, identical tails): root D′-degree 0 in 30/30 each;
+  - random pairs with K = 3, 6, 10 (3000 each): root D′-degree ≤ 1 in every sample, whatever the fold class.
+- *Consequence.* CONJ F′ reduces to "non-cyclotomic Weierstrass degree on shell balls ≤ poly(K)", and the data put it at ≤ 1 except for rare near-triple clusters. The live difficulty of CONJ H is **flatness** (Gauss valuation: e421 cliffs, e422 excess law), not root multiplicity.
+- A p-adic Tijdeman/Vandermonde route (write f on the disc as Σ α_j e^{λ_j z} with λ_j = exponents; then φ ≤ min v(α) + (t−1)(s+1) + v₃(det V(λ))) bounds flatness by exponent near-coincidences mod 3-powers. It is too weak as stated (v₃ det V ≈ K² for random exponents). Recorded, not pursued.
