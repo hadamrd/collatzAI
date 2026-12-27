@@ -3530,3 +3530,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Per-shell Lemma D is already known for θ > 0.504 (Theorem A), so the E_H route is new only below that. Adversarial-carry versions are floored by the A₂ tie loop and won't get there.
   - The one averaging mechanism with a proof shape: equidistribution of the Lucas digits of the partial sums S_i above the low-resolution band, conditioned on flatness (a conditioned local limit theorem).
   - Next: test it on splitting survivors.
+- 2026-12-27, **loop it. 31, e432.**
+  - REFUTED the Lucas-digit equidistribution mechanism: S_K mod 3^{e+1} stays far from uniform (TV 0.35–0.75, K ≤ 80), because the modulus ~K exceeds the spread ~√K.
+  - The remaining randomness is the arithmetic of h^S on the ball. E′_unif reads as L²-smoothness of the pair structure in the tied state: a reformulation of W_D, which localizes the difficulty but does not lower it.
