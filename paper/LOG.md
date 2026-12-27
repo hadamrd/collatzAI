@@ -3493,3 +3493,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-27, **loop it. 21 (step back).**
   - Intermittency picture: untied digits are "chaotic" (contract at 0.75), tied/folded digits are "laminar" with weight A₂, neutral at θ = ½. Lemma D near ½ means laminar phases are leaky, and s is the distance to −1.
   - Calibration: pointwise sterility from the entry letter gives η ≤ 1 − θ², which closes T2′ only for θ > 0.524. That is worse than the known 0.51365, so going below needs carry equidistribution (E′_unif). INFERENCE.
+- 2026-12-27, **loop it. 22.**
+  - e428b: pattern-conditional tie sterility at θ = ½ is ≤ 0.15 for K = 4, 5 in all four patterns. The K = 3 prior-fold pattern reaches 0.637, in the low-resolution band.
+  - A prior tie lowers continuation. E′_unif is consistent for K ≤ 5.
+  - e427 at θ = 0.6: repulsion ratios 0.13, 0.10.
+  - Next: pattern-conditional η at K = 6..9 via splitting.

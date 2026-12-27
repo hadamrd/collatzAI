@@ -505,3 +505,16 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - **Decision.** The line is not a restatement of a *solved* wall, but it is W_D in its sharpest form (I41 v2 → E′_unif). Next units:
   - (a) measure E′ *conditionally on the excursion pattern* (caveat (2)) at K ≤ 6, exactly, with e428 extended to two-tie patterns;
   - (b) look for an algebraic reason the frozen carry at a tie is spread: the entry term's higher digits are fixed by a, but the earlier terms' higher digits come from S_k at resolution beyond its size (Lucas/binomial digits of the partial sums).
+
+**§7.11 addenda (loop it. 22: e428b pattern-conditional sterility; e427 at θ = 0.6).**
+- P(excess ≥ 1 | tie_K, flat_K, pattern), exact, θ = ½ (patterns: prior exact tie at some k < K; prior mod-6 fold):
+
+| K | no tie, no fold | no tie, fold | tie, no fold | tie, fold |
+|---|---|---|---|---|
+| 3 | 0.0037 | **0.637** | | |
+| 4 | 0.144 | 0.041 | 0.044 | 0.0023 |
+| 5 | 0.126 | 0.0026 | 0.018 | 0.0011 |
+
+  - The only large value is the K = 3 fold pattern (Z₁ = ±6), which lies in the low-resolution band where the ≤ 2-component costs already exceed 1 (a constant factor).
+  - From K = 4 on, every pattern is ≤ 0.15 < η* = 0.68. A prior tie *lowers* the continuation, with no sign of tie clustering. E′_unif is consistent at the pattern level checked (K ≤ 5).
+- e427 at θ = 0.6 (10⁶ pairs): D′ near-double-root ratios 0.126, 0.10 (θ = ½: 0.17, 0.14); D control 0.048. Repulsion strengthens mildly with θ and is not critical anywhere.
