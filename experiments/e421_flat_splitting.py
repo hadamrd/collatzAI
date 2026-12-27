@@ -67,8 +67,12 @@ for K in range(2, KMAX + 1):
         ex = Counter(min(gaussval(S, Sp) - K, 12) for S, Sp in random.sample(new, min(len(new), 400)))
         print(f"  K={K}: excess phi'(D_K)-K among survivors:", dict(sorted(ex.items())))
         z0 = [(S, Sp) for S, Sp in new if S[-1] == Sp[-1]]
-        ex0 = Counter(min(gaussval(S, Sp) - K, 12) for S, Sp in z0[:400])
+        ex0 = Counter(min(gaussval(S, Sp) - K, 12) for S, Sp in z0[:1500])
         print(f"  K={K}: excess among survivors with Z_K = 0 (tie in progress, n={len(z0)}):", dict(sorted(ex0.items())))
+        for pk in ("no-prior-tie", "prior-tie"):
+            zz = [(S, Sp) for S, Sp in z0 if (any(a == b for a, b in zip(S[:-1], Sp[:-1])) == (pk == "prior-tie"))]
+            e1 = sum(gaussval(S, Sp) - K >= 1 for S, Sp in zz[:1500])
+            print(f"  K={K}: tie in progress, {pk}: n={len(zz)}  P(excess>=1) ~ {e1}/{min(len(zz),1500)}")
         zf = [(S, Sp) for S, Sp in new if S[-1] != Sp[-1] and (S[-1] - Sp[-1]) % 6 == 0]
         exf = Counter(min(gaussval(S, Sp) - K, 12) for S, Sp in zf[:400])
         print(f"  K={K}: excess among survivors in a mod-6 fold state (Z_K = 0 mod 6, != 0; n={len(zf)} of {len(new)}):", dict(sorted(exf.items())))

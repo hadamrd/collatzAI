@@ -518,3 +518,19 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - The only large value is the K = 3 fold pattern (Z₁ = ±6), which lies in the low-resolution band where the ≤ 2-component costs already exceed 1 (a constant factor).
   - From K = 4 on, every pattern is ≤ 0.15 < η* = 0.68. A prior tie *lowers* the continuation, with no sign of tie clustering. E′_unif is consistent at the pattern level checked (K ≤ 5).
 - e427 at θ = 0.6 (10⁶ pairs): D′ near-double-root ratios 0.126, 0.10 (θ = ½: 0.17, 0.14); D control 0.048. Repulsion strengthens mildly with θ and is not critical anywhere.
+
+**§7.11 addenda (loop it. 23: deeper K by splitting; shell 2 exact).**
+- *e421e (θ = ½, s = 1, NPOP = 25000).* 3^K P(flat_K) = 1.27, 2.53, 0.083, 0.066, 0.029, 0.0031, 0.0002 for K = 1..7. The population died at K = 8 (effort-limited, not a zero).
+  - Tie-in-progress excess ≥ 1: K = 4: 3/68 (no prior tie), 0/147 (prior tie); K = 5: 1/129, 1/28; K = 6: 0/38; K = 7: 0/11.
+  - Sterility tightens with K, as the equidistribution heuristic predicts. The root sum Σ_K 3^K P(flat_K) ≈ 4.0 in data.
+- *e428 at shell s = 2 (exact, θ = ½).* The intermittency picture predicts longer laminar phases closer to −1.
+
+| K (AMAX) | P(t ≥ 1) | P(t ≥ 2) | max over patterns of P(t ≥ 1 \| pattern) |
+|---|---|---|---|
+| 3 (12) | 0.0034 | 2e−6 | 0.475 (prior fold, mass 0.4%) |
+| 4 (10) | 0.163 | 0.041 | 0.339 (prior fold) |
+| 5 (7) | 0.074 | 0.0030 | 0.207 (prior tie + fold) |
+
+  - Compared with s = 1 at K = 4 (P(t ≥ 2) = 2e−5), shell 2 has P(t ≥ 2) = 0.041: laminar phases do last longer as s grows, as predicted.
+  - All pattern values stay < η* = 0.68 (VERIFIED for K ≤ 5, letter truncation AMAX). The prediction to test next: sterility fails at small K once s ≳ K, but recovers for K ≫ s. That would make the per-shell constant ~ exp(O(s)), consistent with Lemma D's countable union.
+- The e427 θ = 0.45 run was lost in a worker restart and not rerun (θ < ½ is not the target).

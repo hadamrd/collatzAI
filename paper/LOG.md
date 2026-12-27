@@ -3498,3 +3498,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - A prior tie lowers continuation. E′_unif is consistent for K ≤ 5.
   - e427 at θ = 0.6: repulsion ratios 0.13, 0.10.
   - Next: pattern-conditional η at K = 6..9 via splitting.
+- 2026-12-27, **loop it. 23.**
+  - e421e: 3^K P(flat_K) to K = 7 (0.0031, 0.0002 at K = 6, 7); tie excess 0/49 at K = 6, 7.
+  - e428 at s = 2: tie excess larger (P(t ≥ 2) = 0.041 at K = 4 vs 2e−5 at s = 1), confirming longer laminar phases near −1. Pattern maxima ≤ 0.48 < η*.
+  - Next (it. 24, step back): the s-dependence of sterility, i.e. what the per-shell constant looks like.
