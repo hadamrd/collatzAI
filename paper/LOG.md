@@ -3466,3 +3466,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Untied amortization m* = 11 at θ = ½ (all-state: never).
   - The residue is exactly the near-double roots of D′: per-σ cost 9c*₁c*₂ ≈ 1.90 > 1 with point features (mod 6) and a union bound over the cluster position.
   - Proposed: a centre-free discriminant route, needing a per-digit discriminant cost < 0.577.
+- 2026-12-27, **loop it. 16, e426: crude discriminant route FAILS.**
+  - δ's law is concentrated (top-9 atoms 0.97), so adversarial targets pass almost surely.
+  - The near-double-root residue needs non-adversarial (frozen, random) carries: an infinite-state transversality statement (E′ one derivative up). No finite DP closes it.
