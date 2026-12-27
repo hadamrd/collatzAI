@@ -6,6 +6,7 @@ e427b (env PATTERN=1): for deep pairs (d >= 0) vs all pairs, record the fraction
 Z_i = S_i - S'_i with Z_i = 0 mod 6 (near-tied), the number of exact ties Z_i = 0, and v3 of the first letter difference.
 e427c (env IS=1): importance sampling on first letters a = b mod 6, a != b (all deep pairs have it: 23/23 at theta=1/2,
 s=1); weight w(a) = P(b = a mod 6, b != a); reports P(d >= k | a != b) = E[w 1{d>=k}] / P(a != b) and the ratios.
+Env DUMP=k (with IS=1): print every pair with d >= k (letters, Z, the deepest centre).
 Usage: python e427_dprime_repulsion.py THETA S NPAIRS [seed]
 """
 import sys, random
@@ -14,6 +15,7 @@ th, s, N = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); seed = int(sys.argv[
 sys.argv = ['x', th, str(s), '0', '10']
 exec(compile(open(__file__.replace('e427_dprime_repulsion.py', 'e414_fixed_word_envelope.py')).read().split('cases = [')[0], 'e414', 'exec'))
 random.seed(seed); LMAX2 = s + 12
+LASTC = [None]
 def deepest(S, Sp, deriv):
     best = -1
     stack = [(c, s + 1) for c in range(3 ** (s + 1)) if c % 3 == 2 and vl(c + 1, s + 1) == s]
@@ -22,13 +24,14 @@ def deepest(S, Sp, deriv):
         vd = [vs[k + 1] + vl(k + 1, 99) for k in range(J)] if deriv else vs
         ph, deg = gauss(vd, l)
         if deg >= 2:
+            if l - (s + 1) > best: LASTC[0] = (c, l)
             best = max(best, l - (s + 1))
             if l < LMAX2: stack += [(c + t * 3 ** l, l + 1) for t in range(3)]
     return best
 import os
 PAT = os.environ.get('PATTERN') == '1'; patA, patD = Counter(), Counter(); first6 = Counter(); tieA, tieD = Counter(), Counter()
 hd, hD = Counter(), Counter(); n = 0
-ISM = os.environ.get('IS') == '1'; thf = float(th); wsum = Counter(); Pab = 1 - (1 - thf) / (1 + thf)
+ISM = os.environ.get('IS') == '1'; DUMPK = int(os.environ['DUMP']) if 'DUMP' in os.environ else None; thf = float(th); wsum = Counter(); Pab = 1 - (1 - thf) / (1 + thf)
 def pw(b): return (1 - thf) * thf ** (b - 1)
 while n < N:
     w, wp = word(), word()
@@ -36,6 +39,9 @@ while n < N:
         a = w[0]; cands = [b for b in range(a % 6 if a % 6 else 6, 400, 6) if b != a]; ws = [pw(b) for b in cands]; tot = sum(ws)
         wp[0] = random.choices(cands, weights=ws)[0]
         S, Sp = acc(w), acc(wp); dd = deepest(S, Sp, True); n += 1
+        if DUMPK is not None and dd >= DUMPK:
+            Z = [S[i] - Sp[i] for i in range(10)]
+            print(f"DUMP d={dd} w={w[:8]} w'={wp[:8]} Z={Z} Zmod18={[z % 18 for z in Z]} centre h={LASTC[0][0]} (mod 3^{LASTC[0][1]})", flush=True)
         for k in range(0, 12):
             if dd >= k: wsum[k] += tot
         continue

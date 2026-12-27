@@ -3579,3 +3579,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-27, **loop it. 42, e427c (importance sampling, a ≡ b mod 6).**
   - Pinned deep ratios at θ = ½, s = 1: 0.150, 0.152, then 0.028 (6 events). That is two "forced" levels above 1/9 but far below 1/3, then a sharp drop.
   - The control matches the plain runs. Next: s = 2, θ = 0.504, and a dump of the depth-2 survivors.
+- 2026-12-27, **loop it. 43 (step back).**
+  - s = 2 IS: P(d ≥ 0) = 9.4e−7 (80× below s = 1), ratio 0.064 (few events; a ≡ b mod 6 restriction not verified at s = 2, so this is a lower bound).
+  - Verdict: every bound route meets W_D. Next: the survivor DUMP, then consolidate the conditional theorem for review.
