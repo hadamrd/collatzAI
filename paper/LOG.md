@@ -3420,3 +3420,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CONJ H = W_D's near-double-root content, decoupled from g by Lemma H (the Lemma C failure mode is gone, the content is not).
   - New: CONJ HU (θ-uniformity). E[E_H] ≈ 5.6/6.0/6.2/6.9 at θ = 0.5/0.45/0.4/0.35. The ½ threshold sits only in the common-prefix renewal Σ A₂^k.
   - 300k runs at 0.5 and 0.45 in progress (e418).
+- 2026-12-27, **loop it. 4, e419: Lemma H′ and Theorem R (PROVED paper).**
+  - Common prefixes cost exactly 3^k (max ratio 0.500, wrong variant 13.5×).
+  - Per-shell Lemma D at θ > ½ ⟸ CONJ H at θ + a measure-zero condition, with constant C·E[E_H]/(1−A₂).
+  - Combined with CONJ HU (§7), the open window (½, θ*] reduces to E_θ[E_H] < ∞ near ½.

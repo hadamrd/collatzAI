@@ -304,3 +304,17 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - If E_θ[E_H] < ∞ uniformly for θ in a neighbourhood of ½ (including θ = ½, the actual Collatz letter law), per-shell Lemma D holds on (½, ½+ε], which covers the open window.
 - *The deep reading (INFERENCE):* the L² threshold is a renewal phenomenon of common prefixes only. Everything else (excursions, clusters, near-double roots) is θ-regular and lives equally well below ½. This also explains why every worst-case method stalls near ½: worst-case counts cannot tell internal ties (harmless, e415) from common-prefix ties (the renewal).
 - Caveat: at θ = 0.5 and 0.45 the 20k tails rest on single samples. 300k runs are under way (e418).
+
+### 7.1 Theorem R (reduction with renewal; PROVED (paper), not reviewed; VERIFIED e419)
+**Lemma H′.** For a common prefix of length k (letter sum T) followed by an untied pair, sup_r X_r ≤ C·3^k·E_H(pair).
+*Proof.*
+- D_full = 3^k h^T D_u. In D_full(h₁) − D_full(h₀), the cross term (h₁^T − h₀^T)D_u(h₀) has v ≥ k + (r−1) + (r−k) = 2r−1, so it drops out.
+- For k ≥ 1 the second-order term of D_u has v ≥ 2r−2 ≥ 2r−1−k. So charged at depth r ⟺ D_u(h₀) ≡ 0 (3^{r−k}) and v(D_u′(h₀)) ≥ r−k.
+- The leaf count of Lemma H with r−k in place of r−1 gives the factor 3^k. ∎
+- e419 (θ = 0.5002, 12 charged MC pairs + 2 near-triple constructions, k = 1,2,3, r ≤ 14): max X/(3^k E_H) = 0.500, the same constant as Lemma H. The wrong variant without 3^k reaches 13.5.
+
+**Theorem R.** Fix θ > ½ and a shell s.
+- Prefix weights are (Σp²)^k, so 3^k becomes A₂^k, and every (prefix, pair) is dominated by C·3^k E_H(pair) with total mass ≤ C·E[E_H]/(1−A₂).
+- If CONJ H holds at θ (E[E_H] < ∞ on shell s) and a.s. no pair has an exact common root of D_u and D_u′ (so X_r → 0 pointwise), then E_shell f_r → 0 by dominated convergence, which is per-shell Lemma D.
+- So **per-shell Lemma D ⟸ CONJ H**, with the full θ-dependence of the threshold in the explicit factor 1/(1−A₂).
+- Status: every link is PROVED (paper) except CONJ H itself and the measure-zero statement (INFERENCE: an exact double root is a codimension-2 condition on a nondegenerate random series). Not reviewed.
