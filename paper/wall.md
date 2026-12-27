@@ -477,3 +477,16 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - With realistic costs u = 0.753, entry ≤ 0.5, exit 0.38–0.52, B ≈ 1.01–1.31, the worst-case renewal gives λ ≈ 0.97–1.08: **marginal, does not close as stated**.
 - The true (MC) combined rate within a resolution band is ≈ 0.7 (e421: 3^K P(flat_K) = 0.075, 0.053, 0.036 for K = 3..5), with extra drops at the cliffs (K = 3, 6).
 - So T2's renewal with separate sup bounds loses the margin. The fix is a joint DP on the residue state (u, u′ mod L) with the adversary only on the carry target, and ties weighted by η (caveat (3) of §7.6 is now essential, not cosmetic).
+
+**CORRECTION to the it. 19 correction (loop it. 20, e429).** The "λ ≈ 0.97–1.08, marginal" verdict counted tie entry twice. Entry to a tie is one branch of the untied collision mass, not an extra factor on top of it.
+- *Proper Bellman bound (e429).* Residue model at period L; sup over carry targets at every untied digit. Untied mass splits into U_s(t) (next untied) + E(t) (next tied); tied states exit with x* or stay with weight A₂·η.
+  - Fixed point: λ = max_t [U_s + E·x*/(λ − A₂η)].
+  - θ = ½: λ(η) = U_tot (0.962 / 0.949 / 0.754 / 0.754 for A = [1..3], [1..4], [1..6], [1..8]) for all η ≤ 0.47.
+  - The threshold η* (λ = 1) = 0.68 / 0.74 / 0.81 / 0.81.
+  - Controls: η = 1 (no sterility) gives λ = 1.16–1.24 > 1, so it fails as it must. The it.19-style separate-sup variant gives 1.32–1.68 (the wrong variant fails).
+- *What the bound needs (made precise).* The decomposition by tie excursions is rigorous by the chain rule if
+  - (E′_unif): for every prior excursion pattern π, P(excess ≥ t+1 | excess ≥ t, tie_i, flat_i, π) ≤ η, with A₂η < η*.
+  - The untied segments use sup bounds, valid because fresh letters are independent of the past and carries are functions of the past.
+  - Inside a tie the pass event is a deterministic function of the past, so η must be an *average* over pasts. It cannot be put inside a sup-over-carries DP, and the chain-rule decomposition is the only way to use it.
+- *Data vs need (θ = ½).* Per-step continuation from e428: 0.47 (K = 3, mod-6 folds), 0.025, 0.0095 (K = 4, 5); 0.002–0.12 for t = 1 → 2. Mod-6 fold states (e421d): ≤ 0.47. All < η* = 0.68, so the margin is a factor ≈ 1.45 at the worst level (K = 3) and ≳ 25 for K ≥ 4. Not uniform in π (caveat (2) stands).
+- **Status:** Proposition T2′ (DRAFT, conditional). Root part of CONJ H at θ = ½ ⟸ E′_unif with η < 0.68 for ties and mod-L folds, plus the O(√j) fold band (it. 14) and the constant from ≤ 2-component digits. This supersedes λ ≈ 0.875/0.81 (wrong ingredient) and the "marginal" verdict (double count).

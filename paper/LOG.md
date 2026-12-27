@@ -3485,3 +3485,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Not super-geometric at K = 5. E′ is weakened to "Σ_{t≥1} η_t small, uniformly".
   - **CORRECTION:** T2's λ ≈ 0.875/0.81 used an unsupported untied cost of 0.5. With measured mod-18/54 costs (0.753) the separate-sup renewal is marginal (λ ≈ 0.97–1.08).
   - Next: joint residue-state DP (adversary on the carry target only, ties weighted by η).
+- 2026-12-27, **loop it. 20, e429: CORRECTION to the it.19 correction.**
+  - The proper Bellman two-state bound gives λ = U_tot (0.75–0.96) at θ = ½ for any tie sterility η ≤ 0.47. Threshold η* = 0.68–0.81.
+  - Controls: no sterility gives 1.16–1.24; the separate-sup variant gives 1.32–1.68.
+  - Needed: E′_unif, an average-over-pasts sterility used through the chain rule.
+  - Data: η ≤ 0.47 (worst K = 3), ≤ 0.03 for K ≥ 4. T2′ (DRAFT, conditional).
