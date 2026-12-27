@@ -3393,3 +3393,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Thresholds by resolution: θ_6 = 0.51365, θ_18 = 0.5000029, L = 2 gives 5/3 (barrier recovered). Amortization θ(m) − ½ ≈ 0.99/m, m* ≈ log 5.3/(1−A₂). VERIFIED (exact series).
   - Consequence (INFERENCE): the ≥ 3-root tail has m = O(1), so worst-case counting fails for all θ. It needs a θ-free fixed-word Haar lemma.
   - No fit for θ* or θ_c (recorded). Next: state and test the fixed-word Haar lemma (charged Haar mass vs cluster data k, σ, α).
+- 2026-12-27, **e414, wall.md §6: Lemma H (PROVED paper, not reviewed).**
+  - sup_r X_r ≤ C·E_H, with E_H = Σ_{D′-tree leaves} 3^{φ′_b−ℓ_b+s+1} (θ-free).
+  - Charged MC ratio max 0.5 (116 + 212 pairs). Near-triple constructions: ratio ≤ 0.38 while the wrong variant grows to 39×.
+  - E[E_H] ≈ 5.46 / 5.03 at θ = 0.5002 / 0.6 (300k pairs), with a decaying tail.
+  - Per-shell Lemma D ⟸ CONJ H (E[E_H] < ∞) + a measure-zero no-double-root statement.
+  - Next: bound E[E_H] by sequential conditioning on D′'s jets, splitting root-ball (Lemma S type) and deep-leaf terms. Then measure the deep-leaf term's θ-dependence near ½.

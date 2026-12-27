@@ -518,3 +518,8 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
 - θ_L: none / 0.5807 / 0.51365 / 0.50150 / 0.50018 / 0.5000029 for L = 2/4/6/9/12/18. L = 2 recovers the −1 factor 5/3.
 - Fresh balls pay an entry cost ≈ 5.3 (mostly the −1 parity factor) and amortize at A₂ per digit, so m* ≈ 2.6/(1−A₂) and θ(m) − ½ ≈ 0.99/m.
 - Consequence: the ≥ 3-root tail (m = O(1)) is worst-case-hopeless at every θ and must be done θ-free (fixed words, Haar over g, then a full-resolution energy). INFERENCE.
+
+**I57 (2026-12-27): Lemma H (fixed-word envelope, PROVED paper) ⇒ per-shell Lemma D ⟸ CONJ H: E_pairs[Σ_{D′-tree leaves} 3^{φ′_b−ℓ_b+s+1}] < ∞ (wall.md §6, e414).**
+- Ratio tests ≤ 0.5. The wrong variant fails. MC mean ≈ 5 at θ = 0.5002 and 0.6.
+- The residue is average-case control of near-double roots of D′ in the m = O(1) regime.
+- Chaos angle (user, 2026-12-27): ×g is an isometry, so memory loss comes from the random letters (random dynamical systems, synchronization by noise), with L² Lyapunov rate log A₂. CONJ H is the quantitative "forgets fast enough". SPECULATION as a route.

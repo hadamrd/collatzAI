@@ -225,3 +225,35 @@ This section steps back from e409–e412 and abstracts the one method they all u
 - This matches the VERIFIED θ-independence of per-shell decay (×⅓ per level for θ = 0.3 … 0.9, e224). The mechanism controlling the tail does not see θ.
 - *Design rule:* the tail lemma should be θ-free. Fix the word pair, average only over g (Haar on the shell), and bound the charged Haar mass by Weierstrass/Newton data of that fixed pair (cluster sizes k, tightness σ, leading valuation α). Only then take the letter-law expectation of those data. The letter-law step is a full-resolution energy (like Lemma S) whose threshold is ½. This is I54's mechanism, now with a reason: low-resolution digits must be averaged over g, because only high-resolution digits can be counted worst-case.
 - Not explained by the ladder (checked, no fit): θ* = 0.503973 (Theorem A) would correspond to m ≈ 250, with no natural meaning. θ_c = 0.500242 is a renewal threshold, not a resolution one. They are left as they are.
+
+## 6. Lemma H: θ-free fixed-word envelope (2026-12-27, I57, e414)
+
+**Definition.** For a fixed pair (letters ω, ω′, distinct first letters), let D(h) = Σ3^i(h^{S_i} − h^{S′_i}) with h = 1/g. Build the *D′-tree* of shell s:
+- start from the 2 residue balls (radius 3^{−(s+1)});
+- split a ball into 3 children while D′ has Weierstrass degree ≥ 2 on it;
+- the leaves b (radius 3^{−ℓ_b}, Gauss valuation φ′_b of D′) are the balls where D′ has degree ≤ 1.
+Then E_H := Σ_leaves 3^{φ′_b − ℓ_b + s + 1}. No θ enters.
+
+**Lemma H (PROVED (paper), not reviewed).** sup_r X_r(pair) ≤ C·E_H(pair), with C absolute.
+*Proof sketch.*
+- With Δ = h₁ − h₀ (v(Δ) = r − 1), D(h₁) − D(h₀) = D′Δ + d₂Δ² + …, and the higher terms have v ≥ 2r − 2. So flatness mod 3^{2r−1} forces v(D′(h₀)) ≥ r − 1.
+- On a degree-0 leaf, |D′| = 3^{−φ′_b} is constant. So φ′_b ≥ r − 1, and the leaf's charge is ≤ 3^r·3^{r−1−ℓ}/(2·3^{r−2−s}) ≤ 3^{φ′_b−ℓ+s+O(1)}.
+- On a degree-1 leaf, v(D′(x)) = φ′_b − ℓ + v(x − ζ). So the charged cosets lie within 3^{−(r−1−φ′_b+ℓ)} of ζ: at most 3^{φ′_b−ℓ+O(1)} of them, and none if φ′_b < ℓ.
+- Leaves are disjoint and cover the shell. ∎ (The constants are to be fixed; the data give C ≤ 0.5 in this normalization.)
+
+**Corollary H1 (PROVED (paper), given Lemma H).** Assume:
+- (i) E_pairs[E_H] < ∞;
+- (ii) a.s. D has no root that is also a root of D′, and D′ has no multiple root, so the tree is finite and X_r → 0 per pair.
+Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence. (ii) is a measure-zero statement. So per-shell Lemma D ⟸ **CONJ H: E_pairs[E_H] < ∞**, a single θ-free-defined energy. This is the rigorous form of I52's CONJ B′.
+
+**Tests (VERIFIED, e414).**
+- Reviewer profile reproduced exactly.
+- Charged MC pairs: max sup X/E_H = 0.5 over 116 (θ = 0.5002, 300k pairs) and 212 (θ = 0.6, 200k), r ≤ 9.
+- Forced near-triple constructions of length 11/13/15: sup X = 3280.5 / 9841.5 / 29524.5 (r ≤ 16), against E_H = 17442 / 26190 / 118044 (ratio ≤ 0.38).
+- Wrong variant E_0 = Σ 3^{φ_B} (residue balls only) stays at 756, ratio 4.3 → 13 → 39: it fails, as it must.
+- Energy (MC, 300k pairs, s = 1): mean E_H = 5.46 at θ = 0.5002 and 5.03 at θ = 0.6. Tail 3^j P(E_H ≥ 3^j) for j = 2..6:
+  - θ = 0.5002: 2.46, 0.065, 0.049, 0.019, 0.005;
+  - θ = 0.6: 1.91, 0.17, 0.11, 0.047, 0.007.
+  - Both decay, with nearly θ-independent sizes, consistent with §5.4.
+
+**Where CONJ H sits.** The root-ball part of E_H is Lemma S for D′ (full resolution, threshold ½, §4c/e412). The deep-leaf part (m = O(1) regime) is exactly what §5.4 says cannot be done by worst-case counting at any θ. Note that E_H involves no g-average at all: it is a letter-law moment of fixed-word data. So the averaging I54 wanted is already spent inside Lemma H (counting cosets is the Haar measure), and CONJ H must be proved from the letter law. Its deep-leaf part needs average-case (not worst-case) control of near-double roots of D′. That is the honest residue.
