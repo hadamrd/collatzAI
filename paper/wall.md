@@ -575,3 +575,28 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - *The §5b barrier is diagonal.* φ_r = f_r(B_r(−1)) looks at shells s ≈ r−1, r−2 at their bump depth j ≈ s+1, a non-vanishing constant per shell (§7.13). That is why φ_r does not decay while every fixed shell has f_r → 0. Fixed-s statements (Theorem R, Lemma D) and diagonal statements (finite-depth coset certificates, θ_c) are compatible. The bump level is what feeds φ_r.
 - **CORRECTION (§7.12).** "Theorem R + CONJ H with C_s = O(s) would make Σ_s 3^{−s}C_s/(1−A₂) finite, reaching below θ_c" conflated the charge constant with the Q constant. It is withdrawn. The Haar average is governed by Σ_s 3^{−s}·(per-shell Q constant), which grows like a renewal product over ≈ s depths. Its finiteness near ½ is the global (T_G) question, unchanged by this note.
 - *Testable prediction.* The bump height at j = s+1 (2.5, 2.37, 2.16, 2.30, 2.52 for s = 1..5; θ = ½) is the diagonal charge behind φ_r. Its s → ∞ limit times the normalization should match φ_r ≈ 7e−4 (§5b, θ = ½). Not checked: the normalizations differ (E_H's 3^{φ′} weights vs f_r's 3^r survival).
+
+### 7.14 Step back (loop it. 27): the θ-ledger of the E_H route, and a CORRECTION to §7.11's calibration
+**Unconditional root part (e429 at η = 1: sup over carries everywhere, ties not sterile; components [1..6], mod 18).** λ = 1.030 (θ = 0.55), 1.0038 (0.56), 0.978 (0.57), 0.952 (0.58), 0.901 (0.6). At 0.6 the other component sets give [1,2,3]: 0.999, [1..4]: 0.952.
+- So the root part of CONJ H closes **with no conjecture at all** for θ ≳ 0.561 in this model, given T2′'s bookkeeping (folds via the O(√j) band, low-component digits as a constant).
+- Wrong variant (separate sups) at θ = 0.6, [1..6]: 1.018 > 1, so it fails there too.
+
+**CORRECTION (§7.11 calibration "θ > 0.524").** That figure used the entry-letter atom 1 − θ² as a *per-digit* sterility. But the same entry letter a feeds every digit of the excursion, so an adversarial past aligned with its atom passes *all* tie digits at once. The correct pointwise statement is a one-time factor (1 − θ²) per excursion, with the per-digit stay weight A₂ unchanged.
+- Recomputed: λ = 0.987 (0.55), 0.959 (0.56), 0.932 (0.57), 0.905 (0.58), so the pointwise-sterility route closes for θ ≳ 0.545, not 0.524.
+- The conclusion of §7.11 stands and is stronger: fresh-letter arguments stop well above the known bounds 0.51365 (elementary mean bound) and 0.503973 (Theorem A).
+
+**Ledger (per-shell Lemma D, s = 1).**
+
+| route | closes for | status |
+|---|---|---|
+| Theorem A (global average) | θ > 0.503973 | LEAN |
+| elementary mean bound | θ > 0.51365 | PROVED (paper) |
+| E_H route, sup carries, no sterility | θ ≳ 0.561 | DRAFT (root part only; deep part by union bound not yet costed) |
+| E_H route + pointwise excursion sterility | θ ≳ 0.545 | DRAFT, same caveats |
+| E_H route + E′_unif (η < 0.68) | θ > ½ (root part) | conditional (CONJ) |
+
+- **Abstract lesson.** The E_H route is a θ-free machine whose only θ-sensitive input is how laminar (tied/folded) phases end. Any input that treats the frozen past adversarially lands at θ ≈ 0.55. Everything below that is carried by equidistribution of frozen carries. This is the same lesson as I41 (positive truncation impossible, e368) and §5d (W_D), now with the exact ledger.
+- **Decision.** Two honest options:
+  - (A) Make the θ ≳ 0.56 end-to-end certificate rigorous, including the deep part and the constants. That would be an independent proof route in a range where Lemma D is already known: a validation, not progress on the frontier.
+  - (B) Attack E′_unif itself, i.e. why frozen carries at ties look random.
+  - Pick (B) for the next unit, with one concrete question: is the frozen carry digit vector at a tie close to uniform *given* the low-resolution letter residues? That would be a measurable "mixing of carries" statement, and a decay rate in K would be the target lemma.
