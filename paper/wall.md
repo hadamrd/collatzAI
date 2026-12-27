@@ -363,3 +363,17 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - **CONJ E′:** P(excess ≥ t | flat_K) ≤ η_t, uniformly in K, with Σ_t η_t·C^t < ∞ for every C.
 - Under E′, tie runs (cost Σp² per letter, gain 3 per digit) contribute Σ_t η_t A₂^t < ∞ at *every* θ, so they are sterile in the strong sense. A carry-tracked DP plus the E′ table would then be a rigorous route to the root part of CONJ H near ½.
 - E′ is about the arithmetic of frozen 3-adic sums of short words, still a statement about random letters, but no longer about A₂ ≈ 1.
+
+### 7.5 Step back (loop it. 9): the fewnomial view, and why folds are the only enemy
+- **Structure.** D_K = Σ_{i<K} 3^i h^{S′_i}(h^{Z_i} − 1) is a 2K-term exponential polynomial. By Lemma L the whole D′-tree of D equals that of D_K, where K is the depth of the first flat node. So the cluster complexity of a pair is the root geometry of a *fewnomial* with 2K terms, whatever the exponents.
+- **Tool (SOURCED).** Lenstra (1999, Prop. 7.2, as quoted in arXiv:1008.4808): a polynomial with t+1 terms over a finite extension of Q_p has at most c·t²(p^f − 1)(1 + e·log(et/log p)/log p) roots in that field, *independent of the degree*. Poonen (arXiv:math/9806070) proves the q^k bound only in characteristic p. Constants not verified from the original.
+- **Why it does not apply directly.** The Weierstrass degrees in the D′-tree count roots in C₃ (the closure), and over C₃ no degree-free bound exists: x^{3^m} − 1 has 3^m roots in one small disc. In D these are exactly the factors h^{Z_i} − 1 with Z_i ≡ 0 mod 2·3^m: **folds**.
+- **Synthesis (INFERENCE).** Three independent views now name the same single enemy:
+  - (a) the resolution ladder: thresholds are set by the orders of ⟨g⟩;
+  - (b) CONJ F: only exact ties renew, and folds are the remaining resonance;
+  - (c) the fewnomial obstruction over C₃: cyclotomic clustering.
+- **CONJ F′ (cyclotomic fewnomial).** For D_K of our shape, the D′-Weierstrass degree of any ball in the shell is ≤ P(K) + Σ_{i<K} 3^{max(0, v₃(Z_i) − c)}·1{Z_i even}, with P a polynomial.
+  - The non-cyclotomic complexity is Lenstra-type, poly(K).
+  - The cyclotomic part costs θ^{2·3^m} per unit of 3^m, superexponentially rare.
+  - With Lemma L, Lemma H, Theorem R and the super-geometric excess law (CONJ E′), F′ would leave only the flat-depth decay Σ_K 3^K P(F_K)·poly(K) < ∞. At θ = ½ the data show c_K = 3^K P(F_K) falling 0.062 → 0.0003 by K = 7 (e421).
+- Next unit: test F′ numerically (root-ball D′-degree of D_K for K = 3..12 against the fold profile of Z).

@@ -3439,3 +3439,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The excess law is super-geometric: P(≥ 1, ≥ 2, ≥ 3 | flat) ≈ 0.3, 0.007, 5e−6 at K = 2, 3 (exact weights, θ = ½).
   - CONJ E′ (uniform super-geometric excess) ⇒ tie runs sterile at every θ.
   - Next (it. 9, step back): what proof structure turns E′ + a carry-tracked DP into a bound, and is E′ itself provable from the structure D = Σ 3^i h^{S′_i}(h^{Z_i} − 1)?
+- 2026-12-27, **loop it. 9 (step back): fewnomial view.**
+  - D_K is a 2K-nomial; Lemma L makes the cluster tree a fewnomial object.
+  - Lenstra's degree-free root bound over Q_p is SOURCED (constants unverified). It fails over C₃ only through roots of unity, which in D are exactly the folds.
+  - Three views (resolution ladder, CONJ F, fewnomial obstruction) name the same enemy. CONJ F′ (cyclotomic fewnomial degree bound) formulated.
+  - Next: test F′.
