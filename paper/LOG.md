@@ -3542,3 +3542,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CONJ Rep = §5d's transversality lemma (the near-double roots are the near-tied pairs, the union over centres replaces the g-average).
   - The adversarial deep floor is structural: d′₀'s fresh digit reads S mod 6 at any resolution.
   - Net product of the E_H route: per-shell Lemma D ⟸ CONJ Rep alone, g-free, data margin 2–3 at ½. Review overdue (user suspended reviews).
+- 2026-12-27, **loop it. 34, e434: exact Collatz–Wielandt certificate for the D′ root part.**
+  - λ ≤ 0.99734475 at θ = 0.501, 0.9735229 at 0.51, 0.7501862 at 0.6 (A₂ + ~1e−5).
+  - Wrong variants fail: the guessed (1, θ) vector, V ≡ 1, 0.99A₂.
+  - The root part of CONJ H is certified below 0.504 in the residue model (DRAFT). The deep part (CONJ Rep) is open, so per-shell Lemma D is not claimed.
+  - e427 s = 2: no degree-≥2 nodes in 400k pairs.

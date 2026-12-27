@@ -682,3 +682,21 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - Before this, W_D was a statement about pair sums at fixed g. Now it is "the expected number of near-double D′-roots of a random untied pair in a shell ball, weighted 3^σ, is finite". That is a single-pair, g-free, testable statement with a measured margin.
 - **Should be reviewed before any upgrade.** Theorem R + e433 together claim more than Theorem A's method for the root part. A fresh-agent review is overdue under CLAUDE.md, but the user has suspended reviews; labels stay DRAFT/CONJ.
 - **Next (it. 34): s- and θ-dependence of Rep.** e427 at s = 2 (θ = ½) and θ = 0.504 (s = 1), running. Rep must hold in every shell with the per-level ratio < 1/3.
+
+### 7.19 Exact certificate for the D′ root part (loop it. 34, e434; DRAFT, computer-assisted)
+**Lemma RootCert (DRAFT).** Take D′-jet components [1..6] (Lucas period 18), residue masses q(r) = (1−θ)θ^{r−1}/(1−θ^{18}), and the max-linear operator (M V)(u,u′) = max_t Σ_{F(u+a)−F(u′+b)=t} 3q(a)q(b)V(u+a, u′+b) of e433. The Collatz–Wielandt bound λ(M) ≤ max_s (MV)_s/V_s, checked in exact rationals with V the numerical eigenvector rounded to 10⁻¹²:
+
+| θ | certified λ ≤ | A₂ | min V |
+|---|---|---|---|
+| 51/100 | 0.97352290 | 0.97350993 | 0.0047 |
+| 501/1000 | 0.99734475 | 0.99733511 | 0.0040 |
+| 3/5 | 0.75018621 | 0.75000000 | 0.0202 |
+
+- *Proof of the consequence (paper).*
+  - For monotone, positively homogeneous M, MV ≤ ρV with V > 0 gives M^k 𝟙 ≤ ρ^k V/min V.
+  - The digit conditions of φ′_B ≥ K are necessary conditions of this model on the digits i < K − 11 (Lucas: C(S, j) mod 3 depends on S mod 3^e, 3^e > j, and is 0 when S < j; c^{S−j} ≡ (−1)^{S−j} mod 3; the carry into digit i is a function of letters ≤ i).
+  - The last 11 digits cost at most Π (operator norms) ≤ 1.83^{11}.
+  - Hence 3^K P(φ′_B ≥ K) ≤ 2·1.83^{11}·ρ^{K−11}/min V, which is summable.
+- *Wrong variants (e434a).* The guessed vector V = (1 tied, θ untied) FAILS at the tied state (8,8) (excess 1.7e−3 at θ = 0.51, from non-injectivity of the Lucas map). V ≡ 1 fails. Replacing A₂ by 0.99A₂ fails. So the certificate is not vacuous and the margin is real but thin (ρ − A₂ ≈ 1e−5).
+- **Status.** The root part of CONJ H at θ = 0.501 (below Theorem A's 0.503973) is certified in the residue model. It is not LEAN, not reviewed, float-free only in the final check. The deep part (CONJ Rep) is still open, so **per-shell Lemma D at θ = 0.501 is NOT claimed.** Note that θ = 0.501 itself is already done by e348/e384 (coset certificates, given Theorem A_r); the point here is the method, which has no θ-floor in the root part.
+- *e427 at s = 2 (θ = ½, 400k pairs):* no node of degree ≥ 2 at all (D′ and D). s = 1 had 8.1e−5. Near-double roots are much rarer in deeper shells, which fits a deep part that does not grow with s, unlike the root plateau of §7.13.
