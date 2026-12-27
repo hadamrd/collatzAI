@@ -534,3 +534,21 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - Compared with s = 1 at K = 4 (P(t ≥ 2) = 2e−5), shell 2 has P(t ≥ 2) = 0.041: laminar phases do last longer as s grows, as predicted.
   - All pattern values stay < η* = 0.68 (VERIFIED for K ≤ 5, letter truncation AMAX). The prediction to test next: sterility fails at small K once s ≳ K, but recovers for K ≫ s. That would make the per-shell constant ~ exp(O(s)), consistent with Lemma D's countable union.
 - The e427 θ = 0.45 run was lost in a worker restart and not rerun (θ < ½ is not the target).
+
+### 7.12 Step back (loop it. 24): the shell index, and T2′ as a softened −1 renewal
+**Data.**
+- *e428 at s = 3 (exact, θ = ½).*
+  - K = 3: P(excess ≥ 1 | tie, flat) = 0.646 and P(≥ 2) = 0.221, both patterns ≈ 0.63–0.66.
+  - K = 4: overall 0.0065, but the prior-tie-and-fold pattern is 0.754 (mass 0.6%).
+  - K = 5: overall 0.250, with the prior-tie pattern at 0.603.
+  - So once s ≳ K, the sterility η approaches or exceeds η* = 0.68 (at s = 1, 2 it stays below 0.48). This is the predicted laminar band of length ≈ s. Recovery at K ≫ s is not reachable exactly here (K ≤ 5).
+- *e418 per shell (θ = ½, MC).* E_s[E_H] = 5.51 (s = 1, 300k), 6.98 (s = 2, 60k), 8.28 (s = 3, 30k).
+  - The tail profile 3^j P(E_H ≥ 3^j) is a plateau ≈ 1.2 for 1 ≤ j ≤ s, then a bump (2.5 / 2.4 / 2.2) at j = s+1, then a cliff (≤ 0.06).
+  - **Each extra shell adds one plateau level: E_s[E_H] ≈ 4.1 + 1.4s, linear, not exponential.**
+**Reading (INFERENCE).**
+- *T2′ at s = ∞ is the outline §5b −1 renewal.* §5b's φ_r chain solves 1 = A₂/λ + Σ_j g_j λ^{−j} (no sterility: frozen sums at −1 are integer identities). T2′ solves λ = U_s + E·x*/(λ − A₂η). With η = 1 both reduce to "A₂ + (excursion weight) < 1".
+  - The difference is in the excursion weight: §5b's exact chain has G(1) ≈ 10⁻⁴-scale, while T2′'s sup bound pays E·x* ≈ 0.2.
+  - So T2′ is very lossy on excursions. Its margin comes entirely from sterility η < 1, which only exists at finite s.
+- *Per-shell picture.* In shell s the first ≈ s digits are laminar (η ≈ 1, the −1 identities hold mod 3^{s+1}); after that, sterility applies. The plateau of e418 is that band. Each band level costs a constant, so C_s grows linearly in s for E_H (at θ = ½, for the envelope only; Theorem R's prefix factor 1/(1−A₂) is separate).
+- *Consistency check.* §5b's barrier (φ_r → ∞ on (½, 0.50024], PROVED computer-assisted) concerns the −1 ball at finite depth, i.e. s ≥ r. A linear C_s for E_H does not contradict it: the barrier says finite-depth coset certificates cannot close, not that per-shell envelopes are infinite. But **if** Theorem R + CONJ H held with C_s = O(s) uniformly in θ ↓ ½, the Haar average Σ_s 3^{−s}C_s/(1−A₂) would be finite for every θ > ½. That reaches below θ_c = 0.500242, which means global average boundedness below the coset-certificate limit. Not a contradiction with anything PROVED (Theorem A's limit is method-specific), but it is a sharp, checkable consequence. It should be grepped against outline §5b's "average" statements before anything is claimed.
+- **Decision.** The cheapest way to make T2′ stronger is to replace its sup-bounded excursion part by the exact near-tie chain of §5b (states (c̃, D, sign)) restricted to shell s. That is I41 v2's design (positive untied certificate ⊕ exact near-tied chain), now with the untied part θ-free < 1.

@@ -3502,3 +3502,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e421e: 3^K P(flat_K) to K = 7 (0.0031, 0.0002 at K = 6, 7); tie excess 0/49 at K = 6, 7.
   - e428 at s = 2: tie excess larger (P(t ≥ 2) = 0.041 at K = 4 vs 2e−5 at s = 1), confirming longer laminar phases near −1. Pattern maxima ≤ 0.48 < η*.
   - Next (it. 24, step back): the s-dependence of sterility, i.e. what the per-shell constant looks like.
+- 2026-12-27, **loop it. 24 (step back).**
+  - e428 at s = 3: sterility reaches 0.65–0.75 at K = 3–5 (the laminar band ≈ s).
+  - e418 per shell at θ = ½: E_s[E_H] = 5.51, 6.98, 8.28 (s = 1, 2, 3). Linear (+1.4 per shell, one plateau level each).
+  - T2′ at s = ∞ is §5b's −1 renewal; its excursion part is lossy (0.2 vs exact ~1e−4).
+  - Flag: C_s = O(s) uniformly would give a Haar average below θ_c. Check against §5b before claiming anything.
+  - Next: exact near-tie chain for shell s (I41 v2 design).
