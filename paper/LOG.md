@@ -3564,3 +3564,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - θ = ½, c = 2: untied [1] plateau 1.61 (K = 8); untied [0] 0.60 and creeping; [0,1] "all" converges to 1.04656.
   - Untied [1,2] ratios 0.49, 0.30, 0.23, 0.34, 0.36 (K ≤ 6).
   - Deep-part true cost ≈ 0.35 per level against the adversarial 1.2–1.46. Next: c = 5, θ = 0.504, re-tie decomposition.
+- 2026-12-27, **loop it. 39, e438/e437.**
+  - Untied [1,2] ratio 0.33–0.37 at c = 2, 5 and θ = ½, 0.504, 0.6: nearly θ-free.
+  - [0] creeps even without re-ties, so folds, not ties, feed it.
+  - CORRECTION of the I71 mechanism: the fresh digit is S mod 6, which maps to 5 points of (ℤ/3)², so it is effectively 1-dimensional. The second dimension is the carry, which the adversary sets. The deep part needs carry equidistribution (a conditional, averaged, single-trit statement, weaker than the refuted e432).

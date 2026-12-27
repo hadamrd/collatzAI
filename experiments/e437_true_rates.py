@@ -3,7 +3,8 @@ For two independent letter sequences, S_k = a_1 + ... + a_{k+1}, d_j(c) = sum_{k
 Measures R_A(K) = 3^K P(d_j = 0 mod 3^K for all j in A), unconditioned and conditioned on a_1 != b_1 (no initial tie), and the
 diagonal (identical-prefix) share.  The successive ratios R_A(K+1)/R_A(K) estimate the true per-digit rate, which the window
 Bellman lambda_A(W) must dominate.  Control: A = [] gives R = 3^K exactly... (we print A=[0] i.e. j=0: d_0 = sum 3^k (c^S - c^S'),
-whose rate is the root-part analogue).  Usage: python e437_true_rates.py THETA C K NMILLIONS [seed]
+whose rate is the root-part analogue).  Env NORETIE=1: 'untied' means S_k != S'_k for every k < K (no tie at any depth).
+Usage: python e437_true_rates.py THETA C K NMILLIONS [seed]
 """
 import sys
 import numpy as np
@@ -21,7 +22,9 @@ for batch in range(NM * 5):
     a = rng.geometric(1 - th, size=(n, K)); b = rng.geometric(1 - th, size=(n, K))
     S = np.cumsum(a, axis=1); Sp = np.cumsum(b, axis=1)
     S = np.minimum(S, EMAX - 1); Sp = np.minimum(Sp, EMAX - 1)
-    unt = a[:, 0] != b[:, 0]; N += n; NU += unt.sum()
+    unt = a[:, 0] != b[:, 0]
+    if __import__('os').environ.get('NORETIE') == '1': unt = np.all(S != Sp, axis=1)   # never re-tied through K
+    N += n; NU += unt.sum()
     for nm, A in sets.items():
         # depth = number of leading digits of all d_j (j in A) that vanish; compute d mod 3^K then v3
         mind = np.full(n, K)

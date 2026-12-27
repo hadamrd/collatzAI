@@ -777,3 +777,24 @@ A backward DP on the tail law g_m(s), s mod 2·3^m, gives R_A(K) = 3^K Σ_x p(x)
 - **Two components.** [0,1] "all" *converges* (1.04656): the joint law of (Y, ∂Y) has bounded L² mass at ½ even with ties, because every tie channel is codimension 2. Untied [1,2] and [0,1] decay at ratio ≈ 0.3–0.36, though the last two [1,2] ratios rise (0.342, 0.364). Whether the limit is 1/3 or higher is open. K = 7 for two components needs 3^14 values, beyond this box.
 - **For E_H.** The deep part's true per-level cost (≈ [1]-rate 1 × [1,2]-rate ≈ 0.35) is near 0.35, where the adversarial bound is 1.23–1.46. The deep part is a codimension-2 L² mass, structurally far from critical at ½. Turning this into a bound for all K needs an operator inequality, not more finite K.
 - **Next (it. 39).** c = 5 and θ = 0.504 (do the centres differ?). Then an operator inequality for the untied two-component mass: split by the first re-tie time, so that a never-re-tied pair contributes a codimension-2 renewal with a computable per-step factor.
+
+### 7.24 Centres, θ, re-ties; the real reason the adversary wins on [1,2] (loop it. 39, e437/e438)
+**Data (exact, e438).**
+
+| setting | untied [1,2] at K = 4, 5, 6 | ratios | untied [1] |
+|---|---|---|---|
+| θ = ½, c = 5 | 2.48e−3, 9.18e−4, 3.11e−4 | 0.370, 0.339 | 0.81 (flat, K = 5..7) |
+| θ = 0.504, c = 2 | 2.34e−3, 7.99e−4, 2.90e−4 | 0.342, 0.363 | 1.52, 1.56, 1.60 |
+| θ = 0.6, c = 2 | 6.19e−3, 2.06e−3, 7.03e−4 | 0.333, 0.340 | |
+
+- The two-component ratio is 0.33–0.37 at both centres and all three θ: nearly θ-free, as the margin of a codimension-2 event should be.
+- *Never re-tied pairs* (e437, NORETIE = 1, θ = ½, 3e7 pairs): [0] still creeps (0.73 → 0.75, ratio 1.026 at K = 7). So the creep of [0] is not from exact re-ties; near-ties (folds) feed it. This is the root part, already closed in the g-average, and it is not pursued here. [1] ≈ 1.5–1.6, [1,2] ratios 0.30–0.53 (noisy).
+
+**CORRECTION to §7.22 Principle 1 / I71 (mechanism).** "One free carry trit per component cancels one condition each" is the wrong picture. In R units the adversarial λ[1,2] ≈ 1 means P decays like 1/3 per digit, so only *one* of the two conditions is cancelled; the truth (ratio 1/3 in R) is P ≈ 1/9 per digit. The actual mechanism:
+- The fresh digit of each component reads only S mod 6. Using c ≡ −1 and Lucas, T₁ = S(−1)^{S−1} and T₂ = C(S,2)(−1)^S mod 3 give the map
+  S mod 6 ↦ (T₁, T₂): 0 ↦ (0,0), 1 ↦ (1,0), 2 ↦ (1,1), 3 ↦ (0,0), 4 ↦ (2,0), 5 ↦ (2,2).
+- So the per-digit fresh vector lives on 5 points of (ℤ/3)², nearly a line. Against a chosen target it is hit with probability ≈ 1/3, not 1/9.
+- The second dimension of real randomness is the carry R_i mod 3. It is built from the *higher* 3-adic digits of earlier T(S_k), which depend on high digits of S_k. The truth gets 1/9 because R_i is roughly equidistributed given the state; the adversary picks the worst R_i.
+- Windows help little because the state already holds S_i mod 2·3^{W+1}, so the digit of T(S_i) that enters next is *known*. The genuinely random part sits W + 1 digits up.
+
+**What a certificate for the deep part needs, therefore.** A *carry equidistribution* lemma: given survival and the residue state, the law of the next carry trit pair is close to uniform on (ℤ/3)², averaged over the past. That is weaker than e432's Lucas-digit equidistribution, which was refuted in total variation (0.35–0.75), because only one trit pair is needed, conditionally, and on average. Next: measure that conditional carry law exactly (K ≤ 6, pair DP or MC) and see how far from uniform it is.
