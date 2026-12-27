@@ -523,3 +523,4 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
 - Ratio tests ≤ 0.5. The wrong variant fails. MC mean ≈ 5 at θ = 0.5002 and 0.6.
 - The residue is average-case control of near-double roots of D′ in the m = O(1) regime.
 - Chaos angle (user, 2026-12-27): ×g is an isometry, so memory loss comes from the random letters (random dynamical systems, synchronization by noise), with L² Lyapunov rate log A₂. CONJ H is the quantitative "forgets fast enough". SPECULATION as a route.
+- I58 (2026-12-27): CONJ H ⇐ exact prefix enumeration + Lemma L (tail stability, PROVED paper) + the joint moment E[3^{φ′_b+σ_b}; φ′_b(D_K) ≥ K] → 0. e415/e416: E_H is local in mean, and the flat-node event decays at about ×0.3 per letter at θ = 0.5002.

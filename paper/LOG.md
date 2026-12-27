@@ -3405,3 +3405,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - VERIFIED with caveat (MC blind below ~2.5e−5).
   - Next: a tail bound for deep leaves born after letter K, to turn prefix enumeration into a computer-assisted bound on E[E_H].
   - Also published a private explainer page (physics picture: nucleation-barrier view of the resolution ladder, phase line, cluster wall).
+- 2026-12-27, **loop it. 1, e416: Lemma L (PROVED paper, VERIFIED).**
+  - D′-tree nodes with φ′_b(D_K) < K are untouched by the tail. 0 violations, the wrong variant fails.
+  - P(F_K) ≈ ×0.3 per letter (2.4e−3 at K = 3, 0 by K = 7, 20k pairs, θ = 0.5002).
+  - Tail inequality written. Subtree multiplier ≈ 3^{σ} (DRAFT).
+  - Next: the joint (flatness, separation) moment, and the root-ball worst-case bound.

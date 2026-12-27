@@ -265,3 +265,12 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - At θ near ½ the deep part sits entirely on pairs whose difference walk never returns to 0 in the first 20 letters. So it is *not* tie-renewal.
 - Caveat: 40k samples are blind to events rarer than about 1/40000. Long deep leaves exist (the length-15 constructions of e414). So this supports locality in mean, not a tail bound.
 - *Reading (INFERENCE):* CONJ H splits into the root-ball part (Lemma S for D′: full resolution, worst-case, closes at ½) and a deep-leaf part that is small and local near ½. That makes "finite prefix enumeration plus a proven tail" the plausible route. The missing piece is a tail bound for deep leaves generated after letter K, i.e. P(a deep leaf first appears at letter K) decaying fast enough against its weight.
+
+**§6 Lemma L (tail stability; PROVED (paper), elementary; VERIFIED e416).**
+- Write D = D_K + 3^K R. Every Taylor coefficient of the tail's derivative has v ≥ K. So at any ball b with φ′_b(D_K) < K, all terms at or near the Gauss minimum are untouched, and the Gauss value and the Weierstrass degree are the same for D and D_K.
+- Hence E_H(K) ≠ E_H ⟹ F_K: some node of D_K's D′-tree has φ′_b(D_K) ≥ K.
+- e416 (θ = 0.5002, 20k pairs, K = 3..10): 0 violations. The wrong variant (threshold K+3) has 10/5/4 violations at K = 3/4/5.
+- P(F_K) = 2.4e−3, 6.5e−4, 2.5e−4, 1.0e−4, 0 for K = 3..7. The root-ball share dominates up to K = 5.
+- **Tail inequality (PROVED paper):** E|E_H − E_H(K)| ≤ E[Σ_{b node, φ′_b(D_K) ≥ K} E_H^{(b)}(D) + E_H^{(b)}(D_K)], where E_H^{(b)} is the leaf sum of the subtree under b.
+- Subtree multiplier (DRAFT): going down one level raises the Gauss value by at most the degree. So below a degree-2 node, leaf weights grow at most like 3^{Δℓ} until the two D′-roots separate, giving E_H^{(b)} ≤ C·3^{φ′_b − ℓ_b + s + 1}·3^{σ_b} (σ_b = separation depth). This is I52's 3^{(k−2)δ} weight for k = 3, now derived from the tree.
+- So the tail needs E[3^{φ′_b(D) + σ_b} ; φ′_b(D_K) ≥ K] → 0: a joint (flatness, tightness) moment. Next unit: measure it, and compute the worst-case staircase bound for the root-ball part (Lemma S for D′, with c′_n from e412).
