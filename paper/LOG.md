@@ -3424,3 +3424,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Common prefixes cost exactly 3^k (max ratio 0.500, wrong variant 13.5×).
   - Per-shell Lemma D at θ > ½ ⟸ CONJ H at θ + a measure-zero condition, with constant C·E[E_H]/(1−A₂).
   - Combined with CONJ HU (§7), the open window (½, θ*] reduces to E_θ[E_H] < ∞ near ½.
+- 2026-12-27, **loop it. 5: E_H tail anatomy.**
+  - The big-E_H pairs at θ = ½ have no high folds. The walk lingers on multiples of 6 (mod-6 resonance, W_D's near-tied direction).
+  - Z = 0 ties are exactly harmless (the terms vanish).
+  - Next: does lingering at Z = 6 renew E_H (×3 per tie letter)? If yes, CONJ HU fails, though CONJ H at each θ > ½ may survive.

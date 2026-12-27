@@ -318,3 +318,11 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - If CONJ H holds at θ (E[E_H] < ∞ on shell s) and a.s. no pair has an exact common root of D_u and D_u′ (so X_r → 0 pointwise), then E_shell f_r → 0 by dominated convergence, which is per-shell Lemma D.
 - So **per-shell Lemma D ⟸ CONJ H**, with the full θ-dependence of the threshold in the explicit factor 1/(1−A₂).
 - Status: every link is PROVED (paper) except CONJ H itself and the measure-zero statement (INFERENCE: an exact double root is a codimension-2 condition on a nondegenerate random series). Not reviewed.
+
+### 7.2 Anatomy of the E_H tail (loop it. 5; VERIFIED, θ = ½, 60k untied pairs)
+- Write D = Σ_{i: Z_i ≠ 0} 3^i h^{S′_i}(h^{Z_i} − 1), with Z_i = S_i − S′_i. Zero-walk positions drop out, so ties at Z = 0 inside an untied pair are exactly harmless (no renewal; this explains e415's "deep part not on walk returns").
+- The 44 pairs with E_H ≥ 81 (out of 60000; top value 918) all have max v₃(Z_i) = 1 over even Z_i: **no high-order folds**. Instead the walk *sits on multiples of 6*, e.g. Z = 6, 5, 6, 6, 6, … and −6, −5, −6, −6, −9, −8, −12, −12.
+- A letter tie at a resonant nonzero Z = z contributes (h^z − 1)·Σ 3^i h^{S′_i}, a single-word series times a factor of valuation s + v₃(z) (z even).
+- So the tail is the **mod-6 resonance**: the order of g at the next precision, the same direction as the 0.51365 worst case (§5.2) and W_D's near-tied pairs. It is present but rare.
+- Implication: CONJ H near ½ is governed by how long the walk lingers on resonant values. The resonant-lingering weight per tied letter is Σp² with factor 3 from... (to be measured: whether lingering at z ≠ 0 multiplies E_H by 3 per letter, which would be an A₂-renewal at nonzero z and would break CONJ HU).
+- Next unit: an exact test. Take a resonant pair, append t letter ties at Z = 6, and measure E_H as a function of t.
