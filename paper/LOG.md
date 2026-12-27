@@ -3475,3 +3475,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Near-double roots are repelled like a generic analytic function; their deep-part contribution is ≈ 2e−4.
   - So the measured deep part (0.01) is degree-1 large-φ′ leaves (the E′ species).
   - Framing: deep part ≤ an untied 2-jet collision probability (derivative-lifted Q_n). VERIFIED numerics; INFERENCE reading.
+- 2026-12-27, **loop it. 18 (step back).**
+  - T2 + E′ = I41 v2 made g-free. A tie in progress is I41's translation state, and E′ is its death law (excess = v₃(β) − K).
+  - B = the defective-return weight. So this is W_D in its cleanest form.
+  - New: g-free; θ-free untied part; double roots excluded (I63).
+  - Next: exact small-K excess law at ties, by enumeration.

@@ -446,3 +446,16 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 
 **Step-back framing (for it. 18).** "deg ≥ 2 at depth d" means that the 2-jets (Y, ∂Y, ∂²Y)(c) of the two branches collide to precisions (≈ 2l, ≈ l, 0), given distinct first letters. So the deep part is bounded by an *untied jet-collision probability*: an L² mass of the jet law of one word, with the tie channel removed. That is the derivative-lifted analogue of Q_n (cf. the (Y, Z) self-similar rule, l2_geometry l.475). The repulsion ratio is its per-level growth rate. Closing it would need an averaged (L²/Rényi-2) statement about the jet digit process. The worst-case digit law is too concentrated (e426), but collision probabilities average over the carries, which is what the data show.
 - SOURCED (pointer only, statements not checked): p-adic Kac–Rice and root repulsion for Haar-random polynomials, Evans [arXiv:math/0602478], Caruso [arXiv:2110.03942]. Their coefficient models are Haar, ours are lacunary with letter-driven exponents, so they give no theorem here.
+
+### 7.9 Step back (loop it. 18): T2 + E′ is I41 v2 made g-free; the translation-state death law is the whole content
+- **Dictionary.**
+  - A "tie in progress" (Z_K = 0 after a divergence, with frozen difference D_K ≠ 0) is exactly I41's *translation state* (α ≡ 1, β = D_K ≠ 0). I41 v1 died because a lift adversary kept these alive, "although they truly die after v₃(β) steps".
+  - E′'s excess t is v₃(β) − K, measured as a Gauss norm on the shell ball. So **CONJ E′ = the death law of translation states**: P(survive t more tied digits | reached) = η_t, super-geometric.
+  - T2's B = Σ_t η_t A₂^t is I41 v2's defective-return weight G_def, written per pair after Lemma H has removed g. At θ = ½, A₂ = 1, so B = Σ η_t ≈ 1.31 (e422), or ≈ 1 when a tie is in progress (e421c).
+- **Is this a restatement?** Yes, of W_D (outline §5d), in its cleanest form so far. Three things are new:
+  - (i) the form is g-free: a statement about one pair of words and the shell ball, not about g;
+  - (ii) the untied part is θ-free and < 1 at every θ, with no lift adversary (e424/e425);
+  - (iii) near-double roots are repelled (e427: ratio 0.15 vs 1/3) and are not the issue.
+- **The barrier, located.** At g = −1 (s = ∞) frozen sums are integer identities, so η_t = 1 for all t. In shell s the ball misses −1 by 3^{−s}, so η_t can stay large only for t ≲ s, and the per-shell constant blows up with s. This is consistent with the shell structure of Lemma D (a countable union).
+- **Why η should be super-geometric (heuristic, INFERENCE).** Excess t means the frozen 2K-nomial vanishes mod 3^{K+t} *identically on the ball*. Each new digit is a function of a finer grid coordinate, so it imposes many point conditions. A fewnomial has only about 2K free exponents, so these conditions are dependent, but their number grows with t while the frozen data do not. Data: η = 0.3, 0.007, 5e−6.
+- **Decision.** Attack E′ directly as a finite, exact statement for small K: an exact rational excess law at a tie, by enumeration with letter truncation and a rigorous tail bound. Then look for the mechanism that makes excess ≥ 2 cost about ×1/40 (resolution refinement?).
