@@ -3582,3 +3582,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-27, **loop it. 43 (step back).**
   - s = 2 IS: P(d ≥ 0) = 9.4e−7 (80× below s = 1), ratio 0.064 (few events; a ≡ b mod 6 restriction not verified at s = 2, so this is a lower bound).
   - Verdict: every bound route meets W_D. Next: the survivor DUMP, then consolidate the conditional theorem for review.
+- 2026-12-27, **loop it. 44, e427 DUMP.** Depth-2 survivors: first-letter difference exactly 6, then mostly a parallel run with constant offset Z = −6 (an offset-tie lock, A₂-type loop). Not mod-18 near ties (REFUTED). Loop paused at the user's request to try a completely different attack.

@@ -874,3 +874,10 @@ That is W_D in its cleanest single-variable form (INFERENCE that it is equivalen
 - Deep pairs are about 80× rarer than in shell 1, and the ratio is no larger (noisy). This fits §7.18's s = 2 plain run (0 events in 4e5).
 - *Caveat:* the IS restricts to a ≡ b (mod 6). That was verified only at s = 1, so at s = 2 this is a lower bound on P(d ≥ k), not an estimate.
 - **Step-back verdict (it. 43).** The deep part shrinks with s and its ratios stay far below 1/3 wherever measured. But every route to a *bound* hits the same pinned/transversality statement (W_D): 5b, 5d Lemma C, the l2_geometry LE, and now the critical-value law. More sampling sharpens the picture but cannot cross it. The productive moves are (i) consolidation: write the conditional theorem "per-shell Lemma D at fixed θ > ½ ⟸ CONJ CV (dimension > 1/2)" with the e434 root certificate, and get it hostile-reviewed; (ii) the cheap decisive test of the survivor mechanism (DUMP of depth-2 pairs: are they near-tied mod 18?).
+
+### 7.29 Who survives to depth 2 (loop it. 44, e427 DUMP; partial run, 37 survivors so far)
+- Every survivor has first letters differing by exactly 6 (b = a + 6). None comes back to 0 mod 18 later, so the "near-tie mod 18" guess of §7.27 is **REFUTED**.
+- The dominant shape is a *parallel run with constant offset −6*: Z = (−6, −5, −6, −6, −6, …). After the first two letters, w′ repeats w with Z frozen at −6 (13 of 37 survivors start with Z = −6, −5, −6, −6, −6).
+- On such a run D = (1 − h^{−6})·(tied-type sum) + short terms, and v(1 − h^{−6}) ≥ 2 because h² ≡ 1 (mod 3). So each parallel level costs only A₂ in letters, like a tie, while staying off the exact diagonal.
+- This is the mod-6 analogue of §5b's −1 locks ("k = 0 fixed by equal pairs"). The deep part's persistent mass is an *offset-tie lock*. INFERENCE from 37 cases. Its loop weight is presumably A₂ times a fixed factor, which would make it close at fixed θ > ½ like the root part. Not checked.
+- Raw dump: experiments/e427d_survivors_theta05_s1.txt.
