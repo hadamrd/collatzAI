@@ -824,3 +824,25 @@ So **CONJ Rep / I72 is W_D**, in the same form the review called FATAL for Lemma
 **Decision.** Stop the fixed-centre jet computations. The next units, in order:
 - (a) Re-derive why the root part does not suffer the Lemma R → T fatality (the A₂ loop does contain re-entries, so check that e433's sup over states really covers re-entry from untied states with the pinned centre fixed);
 - (b) an *exact* small-depth enumeration of the pinned deep event (e427 in Fractions), to look for a Lemma-G-type exact constant in its per-level ratio.
+
+### 7.26 Root part vs the R → T fatality; the deep event as a critical-value law; who the deep pairs are (loop it. 41, e427b)
+**(a) The root part does not inherit the Lemma R → T fatality (DRAFT argument).**
+- Lemma R failed because it *reduced* to h_m, the weight of entries into N₂, and h_m is a fixed fraction of E f_m.
+- e433/e434 reduce nothing. They bound the whole chain, tied and residue-tied states included, by one finite max-linear operator with a certified sub-eigenvector. Re-entries from untied to tied states are ordinary transitions of that operator, so the sup over states covers them.
+- The root part is legitimately a fixed-centre quantity: the root balls are fixed (centres 2, 5), and only the deep part involves pinned points.
+- *Consequence to keep in mind.* The residue model uses c only mod 3, so the root bound is uniform in the centre, including centres ≡ −1 to high order. The barrier blow-up (θ ≤ 0.50024, near −1) must therefore live entirely in the deep part (and in s → ∞). That is a consistency requirement, not a contradiction.
+
+**(b) Pinned deep event = critical-value law.** A ball of radius 3^{−l} on which D′ has Weierstrass degree 2 contains the Hensel-pinned critical point z* (the root of D″, when D‴ is a unit). It needs v(D′(z*)) ≥ v(d₂) + 2l. Each level shrinks the radius by 3 and costs **two** digits of the critical value CV = D′(z*(L)), against a weight gain of 3. So:
+- if CV had a bounded density at 0, the per-level ratio would be 1/9 (e427's "repulsion" value);
+- the deep part of CONJ H converges iff P(v(CV) ≥ m) ≤ C·3^{−m(1/2+ε)}, i.e. the law of CV has local dimension > 1/2 at 0.
+
+That is W_D in its cleanest single-variable form (INFERENCE that it is equivalent, not just sufficient; Hensel needs class 0, and higher classes add the 5d delays).
+
+**(c) Who the deep pairs are (e427b, θ = ½, s = 1, 2e6 untied pairs).**
+- P(d ≥ 0) = 7.95e−5, P(d ≥ 1) = 9.5e−6, ratio **0.119** (159 and 19 events; the 1e6-pair run gave 0.17, so this is 0.12–0.17, consistent with the generic 1/9 within noise).
+- The deep pairs are **mod-6 near-tied but not tied**:
+  - The number of i < 12 with Z_i ≡ 0 (mod 6) has mean ≈ 3.6 on deep pairs against ≈ 1.8 on all pairs. Only 0.6% of deep pairs have none, against 21%.
+  - Exact re-ties are *rarer* on deep pairs: 78.6% have none, against 54.8% of all pairs.
+- This is ideas.md's "sustained mod-6 tie (D_i ≡ 0 mod 6, D_i ≠ 0) keeping jet components small" (I-entry near line 499), and §5d's N₁ \ N₂ layer.
+- **Reading.** The deep part is the mod-6 near-tied layer of §5d, which update 5 found to be one real intermediate layer (≈ 12% of weight), with everything beyond mod 18 exactly tied. Exact ties, the A₂ channel, are not deep: the root part already absorbs them.
+- **Next.** A pinned-CV computation restricted to the mod-6 near-tied layer: on that layer D′'s low jets are degenerate mod 3, so the CV's first digits are forced. Measure the digit law of CV beyond the forced ones (exact on short prefixes). If the unforced digits are close to uniform, the excess over 1/9 is a bounded number of forced digits, which a finite computation could certify.

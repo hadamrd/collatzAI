@@ -3572,3 +3572,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Root/untied windows ↔ 5d updates 3–5. Deep part / CONJ Rep / I72 ↔ Lemma C + W_D ("ζ pinned", FATAL in the 12-21 review).
   - Control: at c ≡ −1 (mod 3⁹) the fixed-centre [1,2] rate still decays (0.30/0.34/0.285), so e437/e438 measure the unpinned quantity. CORRECTION: "deep cost ≈ 0.35" is withdrawn.
   - Genuinely new and unreviewed: the root part with ties closes for every θ > ½ via the A₂ loop, with no Lemma R → T renewal. Next: check (a) that the A₂ loop survives the R → T fatality.
+- 2026-12-27, **loop it. 41.**
+  - (a) Root part: a direct sup-over-states certificate, so no R → T reduction; it is uniform in the centre, so the −1 barrier must sit in the deep part.
+  - (b) The pinned deep event is the critical value of D′; convergence ⟺ local dimension of the CV law > 1/2 at 0.
+  - (c) e427b, 2e6 pairs: deep ratio 0.119 (19 events, ≈ 1/9). Deep pairs are mod-6 near-tied (mean 3.6 vs 1.8 hits) and *less* often exactly tied (78.6% vs 54.8% tie-free). Next: CV digit law on the near-tied layer.

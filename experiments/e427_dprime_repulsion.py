@@ -2,6 +2,8 @@
 Weierstrass degree of D' is >= 2) and record the deepest node with degree >= 2, depth d = l - (s+1) (d = -1: none).
 Repulsion (generic random analytic functions): P(d >= k+1 | d >= k) ~ 1/9; no repulsion ~ 1/3.  With the subtree weight 3^sigma
 (wall 6), CONJ H's deep part converges iff the ratio < 1/3.  Control: the same statistic for D itself (e410 saw ~1/8).
+e427b (env PATTERN=1): for deep pairs (d >= 0) vs all pairs, record the fraction of the first 12 partial-sum differences
+Z_i = S_i - S'_i with Z_i = 0 mod 6 (near-tied), the number of exact ties Z_i = 0, and v3 of the first letter difference.
 Usage: python e427_dprime_repulsion.py THETA S NPAIRS [seed]
 """
 import sys, random
@@ -21,14 +23,28 @@ def deepest(S, Sp, deriv):
             best = max(best, l - (s + 1))
             if l < LMAX2: stack += [(c + t * 3 ** l, l + 1) for t in range(3)]
     return best
+import os
+PAT = os.environ.get('PATTERN') == '1'; patA, patD = Counter(), Counter(); tieA, tieD = Counter(), Counter()
 hd, hD = Counter(), Counter(); n = 0
 while n < N:
     w, wp = word(), word()
     if w[0] == wp[0]: continue
-    n += 1; S, Sp = acc(w), acc(wp); hd[deepest(S, Sp, True)] += 1; hD[deepest(S, Sp, False)] += 1
+    n += 1; S, Sp = acc(w), acc(wp); dd = deepest(S, Sp, True); hd[dd] += 1
+    if not PAT: hD[deepest(S, Sp, False)] += 1
+    else:
+        Z = [S[i] - Sp[i] for i in range(12)]; m6 = sum(1 for z in Z if z % 6 == 0); t0 = sum(1 for z in Z if z == 0)
+        patA[m6] += 1; tieA[t0] += 1
+        if dd >= 0: patD[m6] += 1; tieD[t0] += 1
 def report(h, name):
     tail = {k: sum(v for kk, v in h.items() if kk >= k) for k in range(0, 10)}
     print(f" {name}: counts of deepest deg>=2 depth: {dict(sorted(h.items()))}")
     print("   P(d>=k):", {k: f"{tail[k]/N:.2e}" for k in tail if tail[k]}, " ratios:", {k: round(tail[k + 1] / tail[k], 3) for k in tail if tail.get(k + 1)})
 print(f"theta={th} s={s} N={N}")
-report(hd, "D'"); report(hD, "D (control)")
+report(hd, "D'")
+if not PAT: report(hD, "D (control)")
+else:
+    nd = sum(patD.values()); print(f" deep pairs: {nd}")
+    print("  #(Z_i = 0 mod 6, i<12): all  ", {k: round(v / n, 4) for k, v in sorted(patA.items())})
+    print("                          deep ", {k: round(v / max(nd, 1), 4) for k, v in sorted(patD.items())})
+    print("  #(Z_i = 0, i<12):       all  ", {k: round(v / n, 4) for k, v in sorted(tieA.items())})
+    print("                          deep ", {k: round(v / max(nd, 1), 4) for k, v in sorted(tieD.items())})
