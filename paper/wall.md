@@ -326,3 +326,21 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
 - So the tail is the **mod-6 resonance**: the order of g at the next precision, the same direction as the 0.51365 worst case (§5.2) and W_D's near-tied pairs. It is present but rare.
 - Implication: CONJ H near ½ is governed by how long the walk lingers on resonant values. The resonant-lingering weight per tied letter is Σp² with factor 3 from... (to be measured: whether lingering at z ≠ 0 multiplies E_H by 3 per letter, which would be an A₂-renewal at nonzero z and would break CONJ HU).
 - Next unit: an exact test. Take a resonant pair, append t letter ties at Z = 6, and measure E_H as a function of t.
+
+### 7.3 The cascade structure of E_H and the only renewal (loop it. 6, step back; e418, e420, e421)
+**Facts (VERIFIED).**
+- *Deterministic exits (e420 + first-letter map, θ = ½).* E_H = 2 exactly, for every tail, unless D′(c) ≡ 0 mod 3 at the ball centre. At h ≡ −1 that means a ≡ b (mod 6) for equal parity, or a + b ≡ 3 (mod 6) for unequal parity (40/56 first-letter pairs a, b ≤ 8 are deterministic, with value 2).
+  - After a ≡ b mod 6 with a tie at position 1, E_H = 6 exactly (150/150 MC; 400/400 at Z₀ = 6 for every number t ≥ 1 of ties).
+  - Lingering of the walk at a resonant Z ≠ 0 does **not** renew E_H.
+- *Root survival (e421, multilevel splitting, NPOP = 20000, θ = ½).* 3^K·P(φ′_B ≥ K) = 1.24, 2.45, 0.062, 0.046, 0.026, 0.0019, 0.0003 for K = 1..7, with no survivors at K = 8. It decays in steps with cliffs at K = 3 and K = 6, not flat. The control against direct MC (θ = 0.5002, K = 3..5) agrees within noise. Caveat: at K ≥ 7 the population descends from few ancestors.
+- *e418 (300k, θ = ½):* mean E_H = 5.505, tail 3^j P(E_H ≥ 3^j) = 0.073, 0.057, 0.026, 0.012, 0.007 (j = 3..7), decaying at about ×0.5 per step.
+
+**Principle (CONJ F, "only exact ties renew"; INFERENCE with the evidence above).**
+- E_H is a stopping-time functional: digits peel until a unit appears, which freezes the leaf. Three ways to keep going:
+  - (i) exact ties, Z = 0 terms vanish: free, but they add nothing to D, so they cannot extend flatness except as a *common prefix*, which is the A₂-renewal handled exactly by Theorem R;
+  - (ii) folds, letter differences ≡ 0 mod ord(g mod 3^m) = 2·3^{m−s}: weight θ^{2·3^{m−s}}, superexponentially small (SOURCED in repo: outline §3, (T^pair) counterexample and (T_G));
+  - (iii) fresh cancellation: a generic per-digit cost.
+- Worst-case counts fail near ½ because they cannot tell (i) from a genuine pass: the "tied zero-carry state" of e255/e409 is (i), and it is free *but sterile*.
+- If CONJ F holds, the survival probability decays like Π(generic) × (fold weights), with no θ-dependence at ½. Then E_θ[E_H] is finite and continuous through ½ (CONJ HU), and Theorem R gives per-shell Lemma D on the whole open window (½, θ*].
+- **Relation to (T_G) (outline §3).** (T_G) is the D-tree analogue over all of G; it would give θ* = ½ for the *global* average. CONJ H is the D′-tree, per-shell version, which is weaker and suffices for a.e. Both are "folds are the only non-renewal resonance" statements. That makes CONJ F the common core, a candidate for the single structural lemma behind the whole programme.
+- Next unit: try to *prove* CONJ F in its simplest instance. Root survival past the first cliff (K = 3 at s = 1) needs a ≡ b mod 6 or a + b ≡ 3 mod 6 *and* a condition on the second letters; compute the exact conditional survival law by enumeration over residues (exact rationals) and identify the fold structure of the cliff at K = 6.

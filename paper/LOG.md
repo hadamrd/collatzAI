@@ -3428,3 +3428,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The big-E_H pairs at θ = ½ have no high folds. The walk lingers on multiples of 6 (mod-6 resonance, W_D's near-tied direction).
   - Z = 0 ties are exactly harmless (the terms vanish).
   - Next: does lingering at Z = 6 renew E_H (×3 per tie letter)? If yes, CONJ HU fails, though CONJ H at each θ > ½ may survive.
+- 2026-12-27, **loop it. 6 (step back), e418/e420/e421.**
+  - E_H is a cascade with deterministic exits. E_H = 2 unless D′(c) ≡ 0 mod 3, i.e. (a ≡ b mod 6) or (a + b ≡ 3 mod 6). Lingering at resonant Z ≠ 0 does not renew.
+  - Splitting at θ = ½: 3^K P(root flat to K) = 2.45 → 0.0003 by K = 7, decaying in cliffs.
+  - e418 θ = ½ (300k): E[E_H] = 5.505, tail decaying ×0.5 per 3-adic step.
+  - Principle CONJ F: only exact ties renew; they are sterile inside a pair and become the A₂ common-prefix renewal (Theorem R). Folds are superexponential. CONJ F is the common core of CONJ H and (T_G).
+  - Next: prove CONJ F in its first instance (the K = 3 and K = 6 cliffs, exact residue enumeration).
