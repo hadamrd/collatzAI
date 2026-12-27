@@ -3462,3 +3462,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Excess ≥ 1 up to 47% (mod-6 fold, K = 4), excess ≥ 2 rare.
   - Folds are frequent only in an O(√j)-digit low-resolution band, so their factor e^{O(√j)} is absorbed by λ^j.
   - T2 caveats now: E′ uniformity (conditional on the past) and a fold analogue. Both are letter-side statements about frozen 3-adic sums.
+- 2026-12-27, **loop it. 15 (step back), e425.**
+  - Untied amortization m* = 11 at θ = ½ (all-state: never).
+  - The residue is exactly the near-double roots of D′: per-σ cost 9c*₁c*₂ ≈ 1.90 > 1 with point features (mod 6) and a union bound over the cluster position.
+  - Proposed: a centre-free discriminant route, needing a per-digit discriminant cost < 0.577.

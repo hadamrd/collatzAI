@@ -423,3 +423,10 @@ Then E_shell f_r → 0 (per-shell Lemma D, L² content) by dominated convergence
   - So folds are *less* sterile than ties (P(excess ≥ 1) up to 0.47) but excess ≥ 2 is rare. Fold-block weight B_f ≲ 1.5.
   - Where folds occur (INFERENCE): a fold state at digit i needs Z_i ≡ 0 mod L(n(i)), with L ≈ 2·3^{⌊log₃ n⌋+1} and n(i) = ⌈(j−i)/(s+1)⌉. The walk spread is |Z_i| ~ 2√i (θ = ½). So folds are frequent only where L(n(i)) ≲ √j: O(√j) digits at depth j, giving a factor exp(O(√j)), subexponential.
   - Hence caveat (1) is absorbed: Σ_j e^{O(√j)}λ^j < ∞ for λ < 1. To be made rigorous: a fold-state bound uniform in the past, like E′.
+
+### 7.7 Step back (loop it. 15): untied amortization and the exact residue (e425)
+- Untied per-digit costs for the D′-jet [1..n] at θ = ½ (e425): 3c* = 1.823, 1.040, 0.962, 0.949, 0.949, 0.754, 0.754, 0.754, 0.802, 0.753, 0.753, 0.753 (n = 1..12; mod 6/18/54), against all-state 1.830, 1.225, 1.188, …, 1.003.
+- **Untied amortization m* = 11 at θ = ½**, against all-state "never at ½" (≈ 5000 at 0.5002, §5.3). Once ties are sterile (T2), a fresh ball pays its entry cost back after depth ≈ 11 × radius, essentially θ-free.
+- **The residue (exact).** Near-triple clusters have depth/radius m ≈ 2. With two D′-roots at separation 3^{−(s+1+σ)}, a union bound over the 3^σ cluster positions and point conditions on d′₀, d′₁, the cost per unit σ is 9·c*_{[1,2]}·c*_{[1]} = 9·0.347·0.608 ≈ 1.90 > 1 (all-state: 2.24). Point conditions read letters mod 6 only, which is the resolution wall of §5.2.
+- So, after Lemma H, Theorem R, Lemma L, T2 and sterility, **the whole open content is: near-double roots of D′ in shell balls**, controlled by point-resolution features and a union bound over the cluster position.
+- **Proposed fix:** replace the union bound by the discriminant of the quadratic Weierstrass factor of D′ on the parent ball. It is centre-independent, so there is no 3^σ loss. The needed cost is then 3·(cost of two discriminant digits) < 1, i.e. a per-digit discriminant collision below 1/√3 ≈ 0.577. Data: e410 tightness decays at about ×1/9 per level (generic), which would give 1/3.
