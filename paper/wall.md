@@ -756,3 +756,24 @@ With ties included ("all"), every set has ratio ≈ 1.0–1.1: the diagonal carr
 - X₁ = ∂_c X₀ and (X₁, X₂) is the jet. So the deep part of E_H is exactly the L² mass of the 1- and 2-jet law of Y at the centre, with the tie channel removed. This is I63's "derivative-lifted Q_n", now with numbers: untied [1] is bounded (≈ 1.6), and untied [1,2] decays like 3^{−K}, so it is very far from critical.
 - φ_ξ is a product along a Markov chain on S mod (Lucas period), the same structure as κ̂ in the Poisson identity. So **CONJ Rep is a jet-version of the l2_geometry layer problem (Poisson identity / layer product law / LE)**. By the restatement rule it is not a new wall, but it is a *much easier instance*: the true rate is 1/3, not borderline.
 - **Decision.** Drop the carry-window line (e435/e436) for the deep part: it cannot see the 1/3. Next, write the deep part as Σ_ξ |φ_ξ^{jet}|² and bound it by a transfer-operator norm on the jet characteristic function. That is a pair-free, adversary-free route whose true rate has a factor-3 margin. Ties must be removed first: the diagonal is the A₂ channel, already closed in the root part.
+
+### 7.23 Exact jet L² masses (loop it. 38, e438)
+A backward DP on the tail law g_m(s), s mod 2·3^m, gives R_A(K) = 3^K Σ_x p(x)² exactly (letters cut at 50, mass 1e−15). "Untied" means the first letters differ; later re-ties are allowed. *Control:* it matches the e437 Monte Carlo to 3 digits.
+
+θ = ½, centre c = 2:
+
+| K | [0] all / untied | [1] all / untied | [1,2] untied (ratio) | [0,1] all / untied (ratio) |
+|---|---|---|---|---|
+| 1 | 1.667 / 1.000 | 1.830 / 1.245 | 0.0658 | 1.0318 / 0.0476 |
+| 2 | 2.143 / 0.714 | 2.262 / 1.512 | 0.0319 (0.485) | 1.0418 / 0.0151 (0.318) |
+| 3 | 2.664 / 0.782 | 2.756 / 1.551 | 0.00962 (0.301) | 1.0456 / 0.00561 (0.371) |
+| 4 | 3.094 / 0.645 | 3.322 / 1.696 | 0.00223 (0.231) | 1.0463 / 0.00109 (0.195) |
+| 5 | 3.493 / 0.599 | 3.608 / 1.543 | 0.000761 (0.342) | 1.0465 / 0.000310 (0.284) |
+| 6 | 3.893 / 0.600 | 4.126 / 1.582 | 0.000277 (0.364) | 1.04656 / 9.1e−5 (0.295) |
+| 7 | 4.296 / 0.604 | 4.600 / 1.621 | | |
+| 8 | 4.703 / 0.610 | 5.014 / 1.612 | | |
+
+- **Single components.** The "all" mass grows linearly (≈ +0.4 per digit): codimension-1 events collect one unit from every "re-tie at depth k" configuration, which is the Q_n → ∞ mechanism at ½ (EHead). With the first tie removed, [1] plateaus at ≈ 1.61, while [0] sits at 0.60 and creeps up (+0.006 per digit at K = 8). That creep is probably the re-tie channel; it is not settled.
+- **Two components.** [0,1] "all" *converges* (1.04656): the joint law of (Y, ∂Y) has bounded L² mass at ½ even with ties, because every tie channel is codimension 2. Untied [1,2] and [0,1] decay at ratio ≈ 0.3–0.36, though the last two [1,2] ratios rise (0.342, 0.364). Whether the limit is 1/3 or higher is open. K = 7 for two components needs 3^14 values, beyond this box.
+- **For E_H.** The deep part's true per-level cost (≈ [1]-rate 1 × [1,2]-rate ≈ 0.35) is near 0.35, where the adversarial bound is 1.23–1.46. The deep part is a codimension-2 L² mass, structurally far from critical at ½. Turning this into a bound for all K needs an operator inequality, not more finite K.
+- **Next (it. 39).** c = 5 and θ = 0.504 (do the centres differ?). Then an operator inequality for the untied two-component mass: split by the first re-tie time, so that a never-re-tied pair contributes a codimension-2 renewal with a computable per-step factor.

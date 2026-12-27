@@ -3560,3 +3560,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The carry relaxation hands the adversary one trit per component, which cancels the codimension. It is useless for the deep part.
   - By Parseval, the deep part is the L² mass of the jet law (I63); CONJ Rep is a jet version of the layer/Poisson problem with true rate 1/3.
   - Decision: drop windows, go to a transfer-operator bound on φ_ξ^jet.
+- 2026-12-27, **loop it. 38, e438: exact jet L² masses** (backward DP; matches e437).
+  - θ = ½, c = 2: untied [1] plateau 1.61 (K = 8); untied [0] 0.60 and creeping; [0,1] "all" converges to 1.04656.
+  - Untied [1,2] ratios 0.49, 0.30, 0.23, 0.34, 0.36 (K ≤ 6).
+  - Deep-part true cost ≈ 0.35 per level against the adversarial 1.2–1.46. Next: c = 5, θ = 0.504, re-tie decomposition.
