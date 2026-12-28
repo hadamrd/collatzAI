@@ -45,3 +45,17 @@ T_d(x) = x/2 or (3x + d)/2 on positive integers. Cycle census for odd starts x �
 
 - The rewriting door (I74, e440) with the d = −1 control. Any termination order must fail on the 3n − 1 system, which cycles, so orders blind to the sign of d are excluded a priori.
 - Sum-product / Bourgain-type cancellation for exponential sequences mod p and mod 3^n. These are the only known pointwise tools for exponentials. Untested here, and no known Collatz use.
+
+## 5. Prior art on the rewriting door: Yolcu, Aaronson, Heule (arXiv:2105.14697, v3 2022). SOURCED
+
+Read by a subagent from the arXiv HTML. Some parts came back summarised, not verbatim; the Conclusions section was not seen.
+
+- **The system.** T is a mixed binary/ternary system on ⊲(f|t|0|1|2)*⊳ with 11 rules: dynamic f⊳→⊳, t⊳→2⊳; auxiliary f0→0f, f1→0t, f2→1f, t0→1t, t1→2f, t2→2t; boundary ⊲0→⊲t, ⊲1→⊲ff, ⊲2→⊲ft. Theorem 3.17: T terminates iff Collatz.
+- **Results.**
+  - All 11 one-rule-removed subsystems of T are proved terminating, with natural/arctic matrices of dimension ≤ 4 in under 30 s (Table 5).
+  - Farkas's variant F is proved with 5-dimensional arctic matrices.
+  - For the odd-trajectory system S, two subsystems stay unproved after thousands of CPU hours.
+  - The full T is not proved.
+- **Obstructions.** For Zantema's unary system Z, Theorem 3.8 shows no natural matrix interpretation of any dimension can remove any rule. They note the argument does not transfer to T.
+- **3n − 1.** Not seen discussed in the parts read.
+- **Consequence for us.** Our 13-rule e440 system is a clumsier relative of T, so e442 on it is superseded. We work on T directly (e443). The only new ingredient is the d = −1 control.

@@ -3589,3 +3589,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e441: 3n + d control bench; the cycle census for d = ±1..±17 matches known lists, with the cycle equation and product identity exact.
   - The ±1 cycle asymmetry is classical (Steiner/Eliahou: the approximation side of log₂3), and the size–digit budget is the stopping-time conjecture. Both are restatements.
   - Live: rewriting with the d = −1 control; sum-product.
+- 2026-12-28, **rewriting door, prior art read** (pointwise_plan.md §5): Yolcu–Aaronson–Heule's 11-rule system T supersedes our e440/e442 encoding. They prove every one-rule-removed subsystem; the full system is open. New here: the d = −1 twin T₋₁ (t⊳→1⊳), with exact semantics (strings of length ≤ 6) and a genuine loop from 5 (e443). Necessary condition (PROVED, one line): a matrix proof of full T must have [2⊳] ≱ [1⊳]. The remove-one table for T₊₁/T₋₁ is running.
