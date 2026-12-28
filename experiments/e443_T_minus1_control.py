@@ -11,6 +11,7 @@ Claims checked:
      Proof: if [2>] >= [1>], then [u t> v] > [u 2> v] >= [u 1> v] in every context, so the same interpretation
      orients T_{-1}, contradicting (b). Checked on every proof found in (c) that contains t>->2> as a strict/weak rule.
 Wrong variant (must fail): an interpretation search on T_{-1} itself (it loops) must find no proof.
+Max rule length 3, so with V <= 15 and D <= 4 all intermediate values are < 4^2*15^3*4 < 2^20: no wraparound.
 Usage: python e443_T_minus1_control.py MODE [D] [V]    MODE = sem | table | full
 """
 import sys, itertools, random
@@ -53,28 +54,30 @@ def find_loop(rules, NMAX=80, cap=4000, tries=3, seed=1):
                 seen.add(s)
     return None
 def mat(word, M, v):
-    Mt = [[int(i == j) for j in range(D)] for i in range(D)]; vt = [0] * D
+    Mt = [[int(i == j) for j in range(D)] for i in range(D)]; vt = [0] * D  # python ints or z3 BV, same code
     for a in word:          # left-to-right composition: x -> M_a x + v_a applied in order (consistent; reversal-invariant)
         vt = [sum(M[a][i][k] * vt[k] for k in range(D)) + v[a][i] for i in range(D)]
         Mt = [[sum(M[a][i][k] * Mt[k][j] for k in range(D)) for j in range(D)] for i in range(D)]
     return Mt, vt
 def find(rules, timeout=120000):
     syms = sorted(set(''.join(l + r for l, r in rules)))
-    M = {a: [[z3.Int(f'M{a}{i}{j}') for j in range(D)] for i in range(D)] for a in syms}
-    v = {a: [z3.Int(f'v{a}{i}') for i in range(D)] for a in syms}
-    s = z3.Solver(); s.set('timeout', timeout)
+    # bitvectors (bit-blasted to SAT); BW = 20 bits holds every product of <= 3 matrices with entries <= V (no overflow)
+    BW = 20
+    M = {a: [[z3.BitVec(f'M{a}{i}{j}', BW) for j in range(D)] for i in range(D)] for a in syms}
+    v = {a: [z3.BitVec(f'v{a}{i}', BW) for i in range(D)] for a in syms}
+    s = z3.SolverFor('QF_BV'); s.set('timeout', timeout)
     for a in syms:
-        s.add(M[a][0][0] >= 1)
+        s.add(z3.UGE(M[a][0][0], 1))
         for i in range(D):
-            s.add(v[a][i] >= 0, v[a][i] <= V)
-            for j in range(D): s.add(M[a][i][j] >= 0, M[a][i][j] <= V)
+            s.add(z3.ULE(v[a][i], V))
+            for j in range(D): s.add(z3.ULE(M[a][i][j], V))
     strict = []
     for idx, (l, r) in enumerate(rules):
         Ml, vl = mat(l, M, v); Mr, vr = mat(r, M, v)
         for i in range(D):
-            s.add(vl[i] >= vr[i])
-            for j in range(D): s.add(Ml[i][j] >= Mr[i][j])
-        b = z3.Bool(f's{idx}'); s.add(b == (vl[0] > vr[0])); strict.append(b)
+            s.add(z3.UGE(vl[i], vr[i]))
+            for j in range(D): s.add(z3.UGE(Ml[i][j], Mr[i][j]))
+        b = z3.Bool(f's{idx}'); s.add(b == z3.UGT(vl[0], vr[0])); strict.append(b)
     s.add(z3.Or(strict)); res = s.check()
     if res != z3.sat: return None, str(res)
     m = s.model(); ev = lambda e: m.eval(e).as_long()
