@@ -3585,3 +3585,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-27, **loop it. 44, e427 DUMP.** Depth-2 survivors: first-letter difference exactly 6, then mostly a parallel run with constant offset Z = −6 (an offset-tie lock, A₂-type loop). Not mod-18 near ties (REFUTED). Loop paused at the user's request to try a completely different attack.
 - 2026-12-27, **change of approach (user request): pointwise door I74.** e440: a 13-rule string rewriting system simulating Syracuse (binary + carry head). Verified n ≤ 3000, the wrong variant fails, random strategies terminate (n ≤ 1000). Next: literature (Yolcu–Aaronson–Heule), then SAT interpretations.
 - 2026-12-27, **plain-language overview written** (as a private doc for the user, not in the repo): what the weeks taught about why the problem is hard (critical point A₂ = 1, pointwise obstacles, the five-direction wall W_D, sibling problems, method lessons, open doors). No new mathematical claims.
+- 2026-12-28, **pointwise programme started** (paper/pointwise_plan.md).
+  - e441: 3n + d control bench; the cycle census for d = ±1..±17 matches known lists, with the cycle equation and product identity exact.
+  - The ±1 cycle asymmetry is classical (Steiner/Eliahou: the approximation side of log₂3), and the size–digit budget is the stopping-time conjecture. Both are restatements.
+  - Live: rewriting with the d = −1 control; sum-product.
