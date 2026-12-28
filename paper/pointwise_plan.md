@@ -59,3 +59,28 @@ Read by a subagent from the arXiv HTML. Some parts came back summarised, not ver
 - **Obstructions.** For Zantema's unary system Z, Theorem 3.8 shows no natural matrix interpretation of any dimension can remove any rule. They note the argument does not transfer to T.
 - **3n − 1.** Not seen discussed in the parts read.
 - **Consequence for us.** Our 13-rule e440 system is a clumsier relative of T, so e442 on it is superseded. We work on T directly (e443). The only new ingredient is the d = −1 control.
+
+## 6. The d = −1 control on T (e443). VERIFIED / PROVED (one line) / hypothesis KILLED
+
+**Necessary condition (PROVED, one line).** Let a rule-removal proof of T₊₁ use weakly monotone affine interpretations. Suppose that in every round containing t⊳→2⊳ we have [2⊳] ≥ [1⊳] entrywise. Then [u t⊳ v] ≥ [u 2⊳ v] ≥ [u 1⊳ v], with the first component strict whenever t⊳→2⊳ is strict. So the same rounds prove T₋₁, which loops from 5. Hence some such round has [2⊳] ≱ [1⊳]. The same holds for any subsystem T₊₁∖{r} whose twin T₋₁∖{r} loops. This is a free pruning constraint for SAT searches. It does not make proofs exist.
+
+**Classification of the 11 rules** (D = 3, V ≤ 4, bitvector z3; loop search from canonical n ≤ 80 with random strategies):
+
+| removed rule r | T₋₁∖{r} | YAH natural D for T₊₁∖{r} |
+|---|---|---|
+| f0→0f | loops (5) | 4 |
+| f2→1f | loops (5) | 1 |
+| t0→1t | loops (5) | 4 |
+| t2→2t | loops (5) | 4 |
+| ⊲1→⊲ff | loops (5) | 3 |
+| f⊳→⊳ | terminates (proved) | 3 |
+| t⊳→2⊳ / t⊳→1⊳ | terminates (proved) | 1 |
+| f1→0t | terminates (proved) | 1 |
+| t1→2f | terminates (proved) | 5 |
+| ⊲0→⊲t | terminates (proved) | 2 |
+| ⊲2→⊲ft | unknown (no proof, no loop ≤ 80) | 4 |
+
+- So the 3n − 1 cycles need f⊳→⊳, t⊳→1⊳, f1→0t, t1→2f and ⊲0→⊲t, and survive the loss of any one of the other five.
+- Consistency check: our D = 3 proof of T₊₁∖{f2→1f} (sign-sensitive) contains a blocking round, as the condition requires. So do the proofs of the sign-blind subsystems f⊳, f1, ⊲0, where nothing forces it.
+- **Hypothesis "sign-sensitive subsystems need larger matrices": KILLED** by YAH's own Table 5 (f2→1f has D = 1; t1→2f, sign-blind, has D = 5).
+- **Assessment (INFERENCE).** On T, the d = −1 control yields a classification and a pruning constraint, nothing structural. A real advance on this door would be an obstruction theorem for full T, i.e. YAH Theorem 3.8 transferred from Z to T, which they say does not carry over. Parked.
