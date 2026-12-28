@@ -59,7 +59,7 @@ def mat(word, M, v):
         vt = [sum(M[a][i][k] * vt[k] for k in range(D)) + v[a][i] for i in range(D)]
         Mt = [[sum(M[a][i][k] * Mt[k][j] for k in range(D)) for j in range(D)] for i in range(D)]
     return Mt, vt
-def find(rules, timeout=120000):
+def find(rules, timeout=300000):
     syms = sorted(set(''.join(l + r for l, r in rules)))
     # bitvectors (bit-blasted to SAT); BW = 20 bits holds every product of <= 3 matrices with entries <= V (no overflow)
     BW = 20
@@ -105,8 +105,15 @@ elif mode in ('table', 'full'):
         for r, sub in cases:
             ok, rounds, st = prove(sub); lp = find_loop(sub)
             nec = ''
-            if ok and d == 1 and ('t>', '2>') in sub:
+            if ok and d == 1 and ('t>', '2>') in sub:  # meaningful only where T_{-1} minus the same rule loops
                 # the round in which t>->2> is still present: its interpretation must not have [2>] >= [1>]
-                nec = ' nec(d): ' + ','.join('ok' if not ge('2>', '1>', it) else 'VIOLATED' for _, it, present in rounds if ('t>', '2>') in present)
+                # per round containing t>->2>: 'blk' = [2>] not >= [1>] (this round cannot be transferred to T_{-1});
+                # 'tr' = transferable; 'free' = symbol 1 absent from the round (it can be interpreted to transfer).
+                tags = []
+                for _, it, present in rounds:
+                    if ('t>', '2>') not in present: continue
+                    if '1' not in it[0]: tags.append('free')
+                    else: tags.append('blk' if not ge('2>', '1>', it) else 'tr')
+                nec = ' rounds: ' + ','.join(tags) + (' -> proof is sign-aware' if 'blk' in tags else ' -> transfers to T_{-1}')
             tag = 'full' if r is None else f'drop {r[0]}->{r[1]}'
             print(f"d={d:+d} D={D} V={V} {tag:14s}: proof {ok!s:5s} [{st}, {len(rounds)} rounds]  loop n={lp}{nec}", flush=True)
