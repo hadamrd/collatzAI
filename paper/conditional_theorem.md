@@ -132,3 +132,12 @@ The reviewer reproduced e434 and checked the Lucas feature map exactly (0 mismat
 The rows θ = 3/5, 0.51, 0.501 of §4 add nothing new. The reviewer found no circularity and no conflict with the −1 barrier: φ_r → ∞ lives on B_r(−1), which leaves every fixed shell, and the growth in s allowed by e366 is consistent. CONJ Rep is the same pinned obstacle as W_D and plausibly stronger than needed: E[E_H] ≈ 5.4 against Σ_r E X_r ≈ 6.5e−3.
 
 **Decisive next test.** Measure the loop weight of the offset-6 lock. If one lock level costs A₂·κ with κ > 1 near ½, CONJ Rep fails close to ½ and the restated claim is vacuous there.
+
+### 7.1 The decisive test: the offset-6 lock weight (e446, θ = ½, s = 1). VERIFIED, survives
+- **Shape.** The observed survivor shape is Z = (−6, −5, −6), then frozen at −6 for t letters (b₁ = a₁ + 6, b₂ = a₂ − 1, b₃ = a₃ + 1, then b_i = a_i).
+- **Data** (50k pairs per t). The deep weight is W_t = E[3^{d+1}; d ≥ 0].
+  - W_t = 0.146, 0.259, 0.431, 0.441, 0.584, 0.620, 0.606, 0.687, 0.658 for t = 0..8.
+  - Growth per lock letter: 1.77 and 1.67, then 1.02, 1.33, 1.06, 0.98, 1.13, 0.96.
+  - The deepest depth stays ≤ 5, far below the cap of 12 levels, so the saturation is not truncation.
+- **Wrong shapes.** The odd offset (−7, −6, −7, frozen) gives 0 deep events in 30k per t. Freezing from letter 2 instead gives 0 in 1e5 per t; none of the 37 real survivors has that shape.
+- **Reading.** One lock letter costs Σp² = 1/3 at θ = ½ and multiplies the deep weight by ≈ 1 after two letters. So the lock channel converges at ≈ 1/3 per letter. It is not an A₂κ renewal at the edge, and CORRECTION 3's worry does not materialize for this channel. The margin claim is still not reinstated: this is one channel, at θ = ½, s = 1.

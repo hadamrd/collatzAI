@@ -68,3 +68,16 @@ Graph on ℤ/n with gcd(n, 6) = 1: edges i → 2i always, and i → (i − 1)/3 
 - **What spectral theory and sieves can and cannot buy here (INFERENCE).**
   - Over 𝔽_p, genuinely strong tools apply: Weil bounds, Bourgain's sum-product, Bourgain–Gamburd. That is what the old note sensed.
   - But mod p the map cannot see the sign of d (x ↦ −x conjugates 3n + 1 to 3n − 1), and it cannot see the size of n. So any sieve built from the 𝔽_p graphs gives distributional statements: residues of predecessor trees and of orbits. It fails filters 2 and 3 of pointwise_plan.md and lands back in "almost all".
+
+**C4. What transfers from 𝔽_p to all of ℕ: the cycle sieve (e448). VERIFIED + INFERENCE**
+- **One divisibility for both signs (PROVED, classical).** A word v (length L, k odd steps, first step odd) gives an integer cycle of T_d iff D = 2^L − 3^k divides c_v. It is a cycle of 3n + 1 if D > 0 and of 3n − 1 if D < 0, with n = d·c_v/D.
+  - Exact check for L ≤ 16: the divisibility finds exactly the known cycles. For d = +1 that is {1}; for d = −1 it is 1, 5, 7, 17, 25, 37, 41, 55, 61, 91, the odd points of the cycles {1}, {5, 7}, {17, …}. All are verified periodic.
+  - So on the cycle side the ±1 filter is the *archimedean* side of log₂3 that the shape lies on, i.e. a size condition.
+- **Equidistribution is exact (VERIFIED).** c_v mod p is the endpoint of the mod-p inverse graph walk along the word.
+  - For every shape near the line with L = 20..100 (both sides) and every prime p | D up to 2·10⁵, the count N₀(p) = #{v : p | c_v} satisfies N₀·p/W = 1.0000 once L ≳ 48, where W = C(L−1, k−1). It deviates only when p is comparable to W (for example 3.48 at L = 20, p = 1753).
+  - This is what the mod-p spectral gap predicts. A proof of the gap would make it a theorem.
+- **The sieve bound never gets near zero.** The best single-prime bound min_p N₀(p) on the number of cycle words is 10² at L = 20, 10¹⁰ at L = 54 and 10²⁴ at L = 100. The heuristic expected number W/|D| is 2^{−3} to 2^{−8} (log₂(W/|D|) is −0.3 to −8.4 in the table).
+- **The barrier (INFERENCE, the classical sieve one).** Since W < |D|, the words cannot equidistribute modulo D itself (more bins than words). Combining the small primes of D gives N₀ ≈ W/P only for P ≤ W. Concluding "zero cycles" needs the full D, where the count is a single conspiracy question: is a set of expected size W/|D| < 1 empty?
+  - That is the parity-problem shape of sieve theory: a sieve can bound counts that are large, never prove that a count is exactly zero.
+  - The finite-field lens transfers to ℕ as *upper bounds on numbers of cycle words*, astronomically above 1, and as nothing for divergence.
+  - Near convergents (L = 46, k = 29: log₂(W/|D|) = −0.7; L = 38, k = 24 on the −1 side: −0.3) the expected count approaches 1. Those are the "deep convergent" shapes already known to be the wall.
