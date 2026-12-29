@@ -131,3 +131,33 @@ Grind programme: each iteration is one experiment or proof step, with a step bac
 - Increments: 0.0550, 0.0582, 0.0549, 0.0573, 0.0606, 0.0611, 0.0617, 0.0622, 0.0624.
 - Ratios: 1.0317 → 1.0283, decreasing.
 - A fixed exponential rate would hold the ratio constant, so the data favours linear growth with a slope still converging (≈ 0.063–0.065?). "Linear" stays INFERENCE at k ≤ 14; the earlier "linear" in §2 is downgraded to this wording.
+
+## 6. Hostile review of §1–§2 (fresh agent, 2026-12-29): CORRECTIONS
+
+Verdict: HOLDS WITH CAVEATS for the algebra of §1; WRONG or overclaimed in several data readings of §2; largely KNOWN. Corrections, in the reviewer's order of severity:
+
+- **CORRECTION 1 (§2, the regime table, ideas I78).** "Below μ_c the residues are random throws" is **false for pair collisions**.
+  - Near μ = log₂3, the off-diagonal pair count relative to random admissible throws is 1.14, 2.81, 3.76, 5.68, 6.76 at k = 9, 11, 12, 13, 14. The growth is roughly A₂(μ)^k ≈ 1.38^k.
+  - The colliding pairs are suffix-tied (they differ only in early odd positions). This is the same A₂ tie mechanism as Q_n, and A₂(μ) = 3/(2μ − 1) > 1 for every μ < 2.
+  - So the L² singularity persists through the sparse regime. Only *typical* words (Shannon sense) are near-injective, so Q/Q_null = 1.05 was a diagonal-dominated number. The L²/Shannon split of the four-regime table is withdrawn. The table survives only as a Shannon-count table: words vs residues.
+- **CORRECTION 2 (§2 "linear growth", e450d addendum).** It is not supported. At μ = 2, k = 5..14, an exponential fit is slightly better (rms 0.0028, ratio 1.030) than a linear one (rms 0.0039).
+  - The apparent linearity is two effects cancelling. The diagonal (2/3)·3^k/W decays from 1.29 to 0.16. The off-diagonal part is concave: 0.449 → 2.109, increments ×0.88 per level, best fit a + b·log k.
+  - "Bounded at μ = 2.25, 2.5" is a rounding sawtooth. With L = round(μk) and k ≤ 12, those rows are μ = 2 rows at offsets L − 2k = 1..3, each growing about +0.05 per level.
+  - The comparison 0.057 vs 0.467 per level is meaningless. "Criticality matches at μ = 2" survives only as a heuristic: the reviewer's tie-exponent derivation gives f′(0) = ln A₂(μ) by Legendre duality, so it is first-order in both ensembles. The canonical and microcanonical ensembles differ on global statistics: the canonical diagonal is A₂^n, the microcanonical one is 3^k/W.
+- **CORRECTION 3 (§1, B1 label).** n = c_v/|D| < 3^k is not elementary. It needs |2^L − 3^k| > 2^{L−k}, a linear-forms-in-logarithms bound (Ellison 1971). The reviewer verified it exactly for L ≤ 1200. Relabel B1 (and B4 in §4) **PROVED using a Baker/Ellison bound**.
+  - B1 is also near-tautological: the same proof works for any modulus M > n coprime to D. The checks of e449 are self-referential, and its wrong variant is a sign flip.
+  - B2 is Tao 1909.03562, eq. (1.7): KNOWN.
+- **CORRECTION 4 (prior art; the pre-claim grep was not done).**
+  - μ_c = 1.64179 is the Lagarias–Weiss branching constant: ones-ratio 0.609091 in Kontorovich–Lagarias arXiv:0910.1944. It is already in syracuse_tilt.md (≈ l.297), covering_note.md, ROADMAP.md and LOG.md.
+  - θ_S = 0.3909 is the repo's own θ₁.
+  - η = 1 − H₂(1/log₂3) = 0.05004 is the Terras / Lagarias 1985 stopping-time exponent, so §3's "same deficit at three primes" is a rewording of known facts.
+  - The "wall" paragraph is Lagarias's Overview (arXiv:2111.02635) §7.
+- **CORRECTION 5 (§2, "too few to equidistribute modulo any p | D").** This contradicts our own e448 (exact equidistribution mod p | D). The scarcity is relative to |D|, not to each prime factor. The right expected count is W/|D|, not W/3^k; at convergents these differ by a factor ~k.
+- **CORRECTION 6 (§1, B3 ranges).** At L = 24 the +1 row (24, 15) gives 0.985 and the −1 row (24, 16) gives 1.019 at a = 0.8. The quoted ranges "0–0.2× / 1.3–2.8×" omitted these.
+  - The effect fades with L, as it must: the set of 3n − 1 cycles is fixed and finite.
+  - The shuffled-null claim was backed only by a scratch script. It is now committed as e449b, and its output is the data quoted in §1.
+- **CORRECTION 7.** Q/Q_null ≈ 2 is mostly the trivial ×1.5 from the c_v ≢ 0 (mod 3) admissibility. Against the admissible null the excess at k = 11, L = 28 is about 1.28.
+- **CORRECTION 8 (§2 "no method can exclude cycles in the sparse regime").** Rhetoric. Baker-type and continued-fraction methods exclude infinite families of sparse-regime cycles: Steiner (1-cycles), Simons–de Weger, Hercher 2023 (m ≤ 91). They use the archimedean product formula 2^L/3^k = Π(1 + 1/(3n_i)), which pins shapes to convergents. What survives is a parity-barrier-type heuristic: an argument using only statistics that a random set of W points also satisfies cannot reach zero when W < |D|.
+- **Strengthened (B3′, reviewer; PROVED, elementary).** The converse direction of B3 needs no 2-adic parity condition. Since 2^L m_v ≡ d c_v (mod 3^k), n′ = (2^L m_v − d c_v)/3^k is an integer, and the backward steps y ↦ 2y, (2y − d)/3 keep all intermediate values integral with the right parities. Reviewer check: 0 failures on 2,097,150 words, L ≤ 21. Exactly, then: m_v is the least positive endpoint of a real T_d orbit along v, and #{v : m_v < X} = #{shape-(L, k) ancestor paths of 1, …, X − 1}. So the small-ball statistic is a backward-tree count (Lagarias–Weiss / Applegate–Lagarias territory). This identity is the one piece the reviewer flagged as possibly new in form.
+
+**Net (after review).** §1's bridge is a tautology plus Tao's (1.7). §2's thresholds are known. §2's "random throws" is false in L², and that is the interesting part: the A₂ > 1 tie mechanism is what makes Q_n blow up for θ ≤ ½, and it is also present at the cycle line. That is a real link between the two lenses, and §7 should test it properly.

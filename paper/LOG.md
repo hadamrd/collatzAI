@@ -3638,3 +3638,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Their joint χ²/dof falls from 87 at (2, 1) to 4.3 at (8, 4), with φ ≈ 0.02 from the shape. The wrong variant gives 440–630.
   - Transversality bounds (Shmerkin/Wu) give 0.90 > 0, so the naive two-chart statistic is KILLED. Only full-scale Diophantine tools see the wrap-around.
 - 2026-12-29: e450d extends μ = 2 fixed-shape Q′ to k = 14. Increments rise to 0.0624 while the ratios fall from 1.032 to 1.028. This favours linear over exponential growth; the "linear" claim stays INFERENCE.
+- 2026-12-29, **hostile review of duality.md §1–§2**: HOLDS WITH CAVEATS / WRONG / KNOWN. duality.md §6 has CORRECTIONs 1–8.
+  - "Random throws below μ_c" is false: the suffix-tied pair excess grows like 1.38^k near μ = log₂3.
+  - "Linear at μ = 2" is unsupported (concave off-diagonal), and "bounded at 2.25" is a rounding sawtooth.
+  - B1 needs Ellison/Baker. μ_c, θ_S and η are known (Lagarias–Weiss, θ₁, Terras–Lagarias). The pre-claim grep was not done.
+  - Gain: B3′, the backward-tree identity for #{m_v < X}.
+  - e449b committed (the shuffled null).
