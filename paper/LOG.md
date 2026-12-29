@@ -3617,3 +3617,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-29, **inverse Collatz walk mod p, spectrum** (old_notes_audit.md §C3): |λ₂| = 0.66–0.72 for p ≤ 1499, flat, near the random-digraph value 1/√2. σ₂ = 1 (non-normal). No shift gives no gap. Uniform gap: CONJ. Mod p cannot see the sign of d or the size of n, so this is an averaging tool.
 - 2026-12-29, **e446 lock weight (real shape)**: W_t grows ×1.77, ×1.67, then ≈ ×1 per lock letter (t ≤ 8). The lock channel converges at ≈ 1/3 per letter at θ = ½, so the reviewer's A₂κ worry does not materialize for it. The odd-offset control gives 0 deep events.
 - 2026-12-29, **e448 cycle sieve** (I76): one divisibility D | c_v gives the cycles of both signs (exact for L ≤ 16). c_v equidistributes mod p | D exactly (ratio 1.0000, L ≥ 48). The sieve bounds are 10²–10²⁴ while the truth is 0: the finite field gives the expected number, never zero.
+- 2026-12-29, **duality grind, iteration 1** (paper/duality.md, e449).
+  - Bridge lemma B1: cycle ⟺ Syracuse residue = real value (PROVED; 0 violations on 16.8M words; the wrong variant fails 53/53).
+  - B3: small residues are depleted on 3n + 1 shapes and enriched on 3n − 1 shapes. Explained by B2: they are the actual 3n − 1 cycle elements (1, 5, 7, 10, 17, …, 136), even on shapes with no exact cycle.
+  - The near-cycle count equals the shuffled null.
