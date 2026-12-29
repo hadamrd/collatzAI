@@ -562,3 +562,4 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
   - The box and mod-q eigenspaces agree (cosines 0.998 / 0.991). The sign bias in the box decays from 1.45 to 1.08: a finite-size effect.
   - The exact mirror comes from a character with χ(2) = −1, χ(3) = 1 (45/54; 9 unexplained). The top-pair degeneracy is unexplained (low-height well plus rim copy).
   - Consequence: the finite-field lens reduces to the amenable ℤ[1/6] Collatz graph, which is sign-symmetric. Only the positive cone breaks the symmetry.
+- I86 (2026-12-29): **Cone modes see only short loops** (duality.md §12, e460). The 3n − 1 cycle {5, 7, 10} is enriched 2.8 → 1.4 (decaying with H). The 11-cycle is invisible (fake control 1.2–1.9). This is the local trace-formula effect. Provisional KILL of the spectral cycle detection.

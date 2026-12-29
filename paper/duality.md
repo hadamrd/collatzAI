@@ -350,3 +350,25 @@ This is the meeting point of the lenses. Klawe's non-expansion is exactly this c
 - The natural sign-sensitive spectral object is therefore the graph on ℤ_{>0} itself (or on positive ℤ[1/6]): the number of its components equals the number of cycles, if there is no divergence. That is the conjecture itself, restated spectrally, not a lever.
 
 **Next.** A fresh adversarial review of the box claim. If it holds, the finite-field programme reduces to the ℤ[1/6] graph. Then the right question becomes: which ℤ[1/6]-graph invariants, if any, distinguish d = +1 from d = −1 at all (they are isomorphic under x ↦ −x on ℤ[1/6] too)? Answer, one line: none, unless they refer to the positive cone.
+
+## 12. Cone-restricted modes: does the spectrum see the 3n − 1 cycles? (iteration 11, e460)
+
+**Setup.** The ℤ[1/6] box of §11 for 3n + 1, with Dirichlet boundary outside a cone: C+ = {x > 0} or C− = {x < 0}. Under x ↦ −x, C− is the 3n − 1 positive dynamics. C− contains the cycles {−1}, {−5, −7, −10} and the 11-cycle from −17. C+ contains only {1, 2}.
+
+**Data (VERIFIED, H = 64..512, density of the top-6 eigenspace).**
+- **Top eigenvalue.** C− > C+ at every H: 0.8796 vs 0.8607 at H = 64, 0.9217 vs 0.9128 at H = 512. The difference shrinks: 0.019, 0.014, 0.011, 0.009.
+- **Enrichment at the cycle elements,** relative to the other integers of the same size:
+
+| H | {−1} in C− | {1} in C+ | {−5, −7, −10} (real) | {5, 7, 10} in C+ (fake) | 11-cycle (real) | fake 11-cycle |
+|---|---|---|---|---|---|---|
+| 64 | 2.34 | 1.16 | 2.83 | 0.99 | 0.89 | 1.16 |
+| 128 | 2.41 | 1.12 | 2.13 | 1.07 | 1.80 | 1.76 |
+| 256 | 2.11 | 1.10 | 1.59 | 1.23 | 1.74 | 1.89 |
+| 512 | 1.80 | 0.99 | 1.37 | 1.20 | 1.46 | 1.91 |
+
+**Reading (INFERENCE).**
+- −1 is the real fixed point of (3x + 1)/2, a well of the real dynamics, so its enrichment is not about integer cycles. The positive cycle {1, 2} is not enriched.
+- The 3-cycle is enriched (2.8 → 1.4), but the effect decays with H.
+- The 11-cycle is indistinguishable from the fake control.
+- This is the generic graph-spectral effect of a short closed loop (it raises the local return probability). It is the trace formula of §5 seen locally: a closed walk of length L contributes with weight ~ c^L. So the spectrum detects a cycle exactly to the extent that it already counts its closed walks.
+- No sign of a spectral feature that "knows" about a cycle before the cycle is found. **KILL (provisional)** of "cone spectra detect cycles": only short loops are detected, and only at small H.

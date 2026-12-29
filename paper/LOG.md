@@ -3673,3 +3673,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The ℤ[1/6] box reproduces the mod-q slow modes (cos 0.998) and the eigenvalue. The gap is 0.59/log₂H, which explains the Klawe rate.
   - The sign bias decays with H (1.45 → 1.08).
   - Review pending.
+- 2026-12-29, **duality grind, iteration 11** (duality.md §12, e460).
+  - Cone-restricted ℤ[1/6] boxes: C− (= 3n − 1) has a higher top eigenvalue, by a shrinking difference (0.019 → 0.009).
+  - The 3-cycle is enriched, decaying; the 11-cycle matches the fake control.
+  - Short-loop effect only. Provisional KILL.
