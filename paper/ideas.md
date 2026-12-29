@@ -557,3 +557,8 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
   - It concentrates on denominators 2^i·3^j (ρ 17.3 vs 2.3), i.e. on the invariant ring that contains the integers: the reduction of the solenoid ℝ × ℚ₂ × ℚ₃ dynamics.
   - The sign bias is mild (×1.2). CORRECTION to I83: "sits on negative rationals" was a basis artefact.
   - Residue coverage from 1 holds for both d = ±1 (e457), so it is not the separating property.
+- I85 (2026-12-29): **Mod-q slow modes = Dirichlet modes of a ℤ[1/6] ball** (duality.md §11, e459).
+  - (1 − λ₁)·log₂H ≈ 0.59 for H = 16..512, which accounts for Klawe's 1/log q rate with an embedded ball of height ~√q.
+  - The box and mod-q eigenspaces agree (cosines 0.998 / 0.991). The sign bias in the box decays from 1.45 to 1.08: a finite-size effect.
+  - The exact mirror comes from a character with χ(2) = −1, χ(3) = 1 (45/54; 9 unexplained). The top-pair degeneracy is unexplained (low-height well plus rim copy).
+  - Consequence: the finite-field lens reduces to the amenable ℤ[1/6] Collatz graph, which is sign-symmetric. Only the positive cone breaks the symmetry.

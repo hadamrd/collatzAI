@@ -319,3 +319,34 @@ This is the meeting point of the lenses. Klawe's non-expansion is exactly this c
 - The symmetry behind the exact double eigenvalue.
 - The limit eigenfunction on ℤ[1/6] computed directly (a truncated graph on ℤ[1/6] of bounded height, Dirichlet boundary), compared with the mod-q restriction.
 - Whether its sign bias is a fixed q-independent function, and how it relates to the real attractor of {x/2, (3x + 1)/2}.
+
+## 11. The slow modes are the Dirichlet modes of a ℤ[1/6] ball (iteration 10, e458–e459b)
+
+**Mirror symmetry (PROVED mechanism, one line; VERIFIED 45/54).**
+- In Fourier coordinates, P0 e_ξ = e_{hξ} and P1 e_ξ = e(hξ/q)·e_{3hξ}. If a character χ of (ℤ/q)^* has χ(2) = −1 and χ(3) = +1, then the diagonal unitary e_ξ ↦ χ(ξ)e_ξ multiplies both edge weights by −1, so it conjugates Ŝ to −Ŝ on the nonzero frequencies. The nontrivial spectrum is then exactly symmetric under λ ↦ −λ.
+- Such a χ exists iff the image of 2 in (ℤ/q)^*/⟨3⟩ has even order. This predicts exactness of the mirror for 45 of the 54 primes in [1000, 1400] (e458c).
+- 9 primes (1013, 1049, 1051, 1181, 1193, 1229, 1279, 1289, 1303) have an exact mirror with no such χ: a second mechanism, **unidentified**.
+- Number-theoretic, not Collatz content.
+
+**Top-pair near-degeneracy (VERIFIED, unexplained).**
+- It is not a symmetry. The whole spectrum is not paired (4 exact pairs out of 1600 gaps at q = 1601).
+- The splitting of the top pair ranges from 1e−15 to 1.4e−3 over q ∈ [1000, 1400] and correlates with none of (2/q), (3/q), (−1/q), the index of ⟨2,3⟩, ord₂ or ord₃ (table e458c).
+- Both vectors of the pair live on ℤ[1/6]: mass on minimal denominators 2^i3^j is 0.64 and 0.54, against a uniform 0.26. One sits at low height (the wells at 0 and at −1). The other sits at heights 24–√q, at the rim of the embedded ball.
+- Not the Fourier side: mass on small-height frequencies is 0.04, about uniform.
+
+**The ℤ[1/6] box (VERIFIED, e459).**
+- Box: X_H = {a/b : b = 2^i3^j ≤ H, |a| ≤ H}, the Collatz operator with Dirichlet boundary.
+- (1 − λ₁)·log₂H = 0.564, 0.577, 0.597, 0.594, 0.589, 0.584 for H = 16..512 (|X_H| up to 15,551). **The gap is ≈ 0.59/log₂H**, the Dirichlet gap of a ball of graph-radius ~log H in an amenable (solvable-group) Schreier graph.
+- Mod q, an embedded ball of height H_eff ≈ 2.3√q gives gap ≈ 1.1/log₂q, against the measured 0.98–1.08. The eigenvalue at q = 3203 is 0.91538; the box at H = 128 gives 0.91520.
+- **So Klawe's non-expansion has an explicit form: mod q the graph contains a ball of the ℤ[1/6] Collatz graph of height ~√q, and its Dirichlet gap is the spectral gap of the whole graph (INFERENCE, quantitatively supported).**
+- Eigenvectors: the box's top-2 space against the mod-3203 top-2 space, on the 79 small ℤ[1/6] rationals, has principal cosines 0.923/0.793 (H = 16) → 0.998/0.991 (H = 128) → 0.996/0.987 (H = 512).
+- **The sign bias fades** (CORRECTION-type caveat to §10 item 1). In the box, the density ratio ρ(−r)/ρ(r) is 1.451, 1.284, 1.209, 1.136, 1.120, 1.084 for H = 16..512, decaying (faster than 1/log H). INFERENCE: the bias is a finite-size effect tending to 1. Then the only sign-sensitive eigenvector feature seen so far disappears in the limit.
+
+**Reading (INFERENCE).**
+- The deep structure of the finite graphs mod p^m, the part that is not random, is the infinite Collatz graph on ℤ[1/6], seen through a window of height ~√q.
+- Everything else (the directed edge |λ| → 1/√2, the bulk Brown measure) is random-like.
+- So "what the finite graph knows about Collatz" is "what the Collatz Schreier graph on ℤ[1/6] knows". That graph is amenable, has no spectral gap, and has the fixed points 0 and −1 as wells.
+- The integer question (is the component of 1 inside ℤ_{>0} all of ℤ_{>0}?) is a connectivity question about the subset ℤ_{>0} ⊂ ℤ[1/6]. No reduction mod q can see it, because the reduction does not know which residues are integers.
+- The natural sign-sensitive spectral object is therefore the graph on ℤ_{>0} itself (or on positive ℤ[1/6]): the number of its components equals the number of cycles, if there is no divergence. That is the conjecture itself, restated spectrally, not a lever.
+
+**Next.** A fresh adversarial review of the box claim. If it holds, the finite-field programme reduces to the ℤ[1/6] graph. Then the right question becomes: which ℤ[1/6]-graph invariants, if any, distinguish d = +1 from d = −1 at all (they are isomorphic under x ↦ −x on ℤ[1/6] too)? Answer, one line: none, unless they refer to the positive cone.

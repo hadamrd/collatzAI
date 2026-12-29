@@ -3667,3 +3667,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The directed-edge eigenvectors are delocalized.
   - CORRECTION to §9: the sign localization was a basis artefact; the density bias is ×1.2.
   - Residue coverage from 1 holds for 3n + 1 (175/175 moduli, depth ≤ 31) and also for 3n − 1 (depth ≤ 32), whose tree misses 5, 7, 17. So it is necessary, not separating.
+- 2026-12-29, **duality grind, iteration 10** (duality.md §11, e458–e459b).
+  - Mirror symmetry: Fourier character χ(2) = −1, χ(3) = 1 (PROVED mechanism; 45/54 primes).
+  - The top-pair degeneracy is not a symmetry (low-height well plus rim copy; unexplained).
+  - The ℤ[1/6] box reproduces the mod-q slow modes (cos 0.998) and the eigenvalue. The gap is 0.59/log₂H, which explains the Klawe rate.
+  - The sign bias decays with H (1.45 → 1.08).
+  - Review pending.
