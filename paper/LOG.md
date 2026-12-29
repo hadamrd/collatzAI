@@ -3611,3 +3611,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Full inverse Collatz matrix mod n: det formula via the orders of 6 (PROVED, elementary; VERIFIED n ≤ 160). Singular iff ord_n(6) is even (gcd(n, 30) = 1), so it is invertible for density 1/3 of primes (VERIFIED to 10⁶).
   - Inverse Collatz random walk mod p: t_mix ≈ 1.2·log₂ p, Mersenne primes included. Without the shift it never mixes, and the −1 twin is identical. Probably in the Hildebrand / Breuillard–Varjú family: not claimed new.
   - Next: equidistribution mod p of the true constrained predecessor tree.
+- 2026-12-29, **e446 lock-weight test, first runs.**
+  - The freeze-from-letter-2 shape gives 0 deep events (it is the wrong shape: 0 of the 37 real survivors have Z₂ = −6).
+  - The real shape (Z = −6, −5, −6, then frozen) gives P(deep) = 3.6% at t = 0 and 6.3% at t = 1, so the growth is 1.72 per lock letter. At θ = ½ the lock channel costs about 0.57 per letter. Running to t = 8.
+- 2026-12-29, **inverse Collatz walk mod p, spectrum** (old_notes_audit.md §C3): |λ₂| = 0.66–0.72 for p ≤ 1499, flat, near the random-digraph value 1/√2. σ₂ = 1 (non-normal). No shift gives no gap. Uniform gap: CONJ. Mod p cannot see the sign of d or the size of n, so this is an averaging tool.

@@ -58,3 +58,13 @@ Graph on ℤ/n with gcd(n, 6) = 1: edges i → 2i always, and i → (i − 1)/3 
   - The backward Collatz tree has positive entropy, one bit per level, so pointwise statements are possible there. That is why Krasikov–Lagarias can prove lower bounds on predecessor counts for *every* n.
   - The forward orbit is a single path, so it has zero entropy, and the "+1" mixing has to come from the arithmetic alone.
   - This is the forward/backward asymmetry in one line. The natural next object is equidistribution mod p of the true (constrained) depth-k predecessor set of a fixed n. There the branch (m·2^a − 1)/3 is allowed only for m ≢ 0 mod 3, with a in a parity class fixed by m mod 3. It is a joint chain on ℤ/9 × ℤ/p.
+
+**C3. Spectrum of the inverse Collatz walk mod p (VERIFIED, dense eigvals, 16 primes 7–1499).**
+- **Second eigenvalue.** M = (P₂ + Q)/2 with Q: x ↦ (x − 1)/3. Then |λ₂(M)| = 0.66–0.72, with no trend in p: 0.6769 at 1499, 0.6957 at 1009, 0.6732 at 127.
+  - That is the size of the optimal bound for random 2-regular digraphs, 1/√2 = 0.7071 (SOURCED from memory: random-permutation digraph results, Coste / Bordenave). So spectrally the graph looks like a random digraph.
+- **Second singular value.** σ₂ = 1 always. M is non-normal: f with f(2x) = f((x − 1)/3) is not contracted in one step. So only the eigenvalues and the multi-step mixing (C2) carry the gap.
+- **Control.** Without the shift, |λ₂| = 1 (no mixing).
+- **Status and caveats.** A uniform gap is a CONJ from these data. The group ⟨x ↦ 2x, x ↦ (x − 1)/3⟩ is solvable. Lubotzky–Weiss rules out expander *Cayley* graphs of quotients of an amenable group, but these are *Schreier* graphs on 𝔽_p, where I do not remember the status. To check in the literature before any claim.
+- **What spectral theory and sieves can and cannot buy here (INFERENCE).**
+  - Over 𝔽_p, genuinely strong tools apply: Weil bounds, Bourgain's sum-product, Bourgain–Gamburd. That is what the old note sensed.
+  - But mod p the map cannot see the sign of d (x ↦ −x conjugates 3n + 1 to 3n − 1), and it cannot see the size of n. So any sieve built from the 𝔽_p graphs gives distributional statements: residues of predecessor trees and of orbits. It fails filters 2 and 3 of pointwise_plan.md and lands back in "almost all".
