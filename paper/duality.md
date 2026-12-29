@@ -27,3 +27,37 @@ Grind programme: each iteration is one experiment or proof step, with a step bac
 - So the statistic is sign-sensitive because it sees real integer orbit segments. That is the size–digit link of pointwise_plan.md filter 3, appearing exactly where B1 says it must. It is not new information about 3n + 1: it is "3n − 1 has small cycles" seen through the Syracuse residue.
 
 **Reading (INFERENCE).** The two lenses are not dual in a deep sense; they are the same count read at two primes. The finite field sees c_v mod p for p dividing D; Tao's lens sees c_v·2^{−L} mod 3^k; the cycle condition ties both to the real size. What can differ is which side's equidistribution theory is stronger at which scale.
+
+## 2. The mean-letter axis: one variable, four regimes (iteration 2, e450, e450b, e450c)
+
+**The common variable.** The words of shape (L, k) have mean letter μ = L/k. Their Syracuse residues c_v mod 3^k (equivalently m_v, a unit multiple) are thrown into 3^k bins. The θ-model of the repo is the canonical version: geometric letters, mean μ = 1/(1 − θ). Fixed-shape words are the microcanonical version: the geometric law conditioned on the total, uniform on the shape for any θ.
+
+**Thresholds (exact).**
+- μ = log₂3 = 1.58496: zero drift. Cycles sit exactly here (2^L ≈ 3^k); divergent orbits need μ < log₂3 forever.
+- μ_c = 1.64179, where μ·H₂(1/μ) = log₂3, i.e. W = C(L−1, k−1) ≈ 3^k: the counting (Shannon) threshold. In the canonical model this is θ_S ≈ 0.391, the entropy dimension-1 point of Y_θ.
+- μ = 2, i.e. θ = ½, where A₂(μ) = 3/(2μ − 1) = 1: the L² (Rényi-2) threshold. Collatz's typical orbit sits exactly here.
+
+**Data (VERIFIED, k = 11, exact DP mod 3^k).**
+- *Below μ_c the residues are random throws.* Q/Q_null = 1.05 and coverage 0.0164 against the null 0.0168 at μ = 1.455. Q/Q_null = 1.14 at μ = 1.545. Words land almost injectively.
+- *Above μ_c coverage saturates at exactly 2/3.* c_v ≡ 2^{j_{k−1}} ≢ 0 (mod 3) (PROVED, trivial), so only 2·3^{k−1} residues are admissible. All of them are filled by μ ≈ 2.3.
+- *The excess collision mass rises to Q/Q_null ≈ 2.*
+- *Wrong variant* (c ← 3c + 1, no powers of 2): Q/Q_null = 6·10⁴.
+- *Criticality at μ = 2 matches θ = ½ (VERIFIED).*
+  - The fixed-shape Q′_k (admissible-normalized) at L = 2k grows linearly: 1.735 → 2.143 for k = 5..12, increments 0.055–0.062.
+  - Q_m of the canonical Syracuse variable at θ = ½ also grows linearly: 1.667 → 6.334 for m = 1..11, increment ≈ 0.467. This matches the banked LEAN result that Q_n → ∞ at θ = ½.
+  - At μ = 2.25 and 2.5 Q′_k stays bounded (1.3–1.6), as A₂ < 1 predicts. μ = 1.8 is inconclusive: the rounding L = round(μk) and the diagonal term 3^k/W dominate.
+  - The constants differ between the ensembles (0.057 against 0.467 per level). So the dictionary is criticality-to-criticality, not value-to-value.
+- *Construction bug caught on the way.* Mod 3^k, c ↦ 3c + 2^j is 3-to-1. Fancy-index `+=` drops the duplicates and gave zero mass; np.add.at is required. Mod a prime p ∤ 3 (e448) the step is a bijection, so e448 is unaffected.
+
+**The four regimes (INFERENCE: the picture; the thresholds are exact).**
+
+| regime | mean letter | what happens | who lives there | which methods work |
+|---|---|---|---|---|
+| L²-flat | μ > 2 (θ > ½) | residues equidistribute with bounded collision mass | Lemma D's θ > ½ | Fourier/L², Theorem A, finite-field sieves |
+| L²-singular, Shannon-full | μ_c < μ ≤ 2 | residues cover everything, with growing multiplicity spikes | typical Collatz orbits (μ = 2, critical) | Tao: log-density "almost all", at the critical edge |
+| sparse, contracting | log₂3 < μ < μ_c | fewer words than residues; random-like throws | slowly descending orbits | counting bounds only |
+| sparse, non-contracting | μ ≤ log₂3 | the same, and orbits do not shrink | **cycles (μ = log₂3), divergent orbits (μ < log₂3)** | no equidistribution method can exclude them; only "is this sparse random-like set disjoint from a target" |
+
+- **The wall, unified (INFERENCE).** Both bad objects live strictly below the counting threshold, by Δμ = 0.057, i.e. an entropy deficit of log₂3 − μH₂(1/μ) ≈ 0.08 bits per odd step at μ = log₂3. There the words are too few to equidistribute modulo 3^k, modulo D, or modulo any p | D, so equidistribution theorems give expected counts (2^{−0.08k}), never zero.
+- **All our lenses work at μ ≥ μ_c**: Tao, Theorem A, Lemma D, the finite-field sieve. The hard part of Collatz is a question in the sparse regime: does a set that behaves like random throws avoid specific targets (0 mod D for cycles; the archimedean shrinking set for divergence)? That is a pointwise, "no conspiracy" statement. It is the same shape as "√2 is normal" or Mahler's 3/2 problem.
+- **Likely prior art (to check).** The entropy heuristics of Lagarias–Weiss and Kontorovich–Lagarias (stochastic models) and the classical cycle-counting heuristic W/|D|. The framing as the barrier common to every equidistribution method may be the only new part.

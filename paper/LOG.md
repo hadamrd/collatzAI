@@ -3621,3 +3621,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Bridge lemma B1: cycle ⟺ Syracuse residue = real value (PROVED; 0 violations on 16.8M words; the wrong variant fails 53/53).
   - B3: small residues are depleted on 3n + 1 shapes and enriched on 3n − 1 shapes. Explained by B2: they are the actual 3n − 1 cycle elements (1, 5, 7, 10, 17, …, 136), even on shapes with no exact cycle.
   - The near-cycle count equals the shuffled null.
+- 2026-12-29, **duality grind, iteration 2** (duality.md §2, e450, e450b, e450c).
+  - Mean-letter axis: μ_c = 1.64179 is where #words = 3^k.
+  - Below μ_c the residues are random throws (Q/Q_null = 1.05).
+  - Above μ_c the coverage saturates at 2/3, because of the mod-3 obstruction.
+  - At μ = 2 the fixed-shape Q grows linearly (+0.057 per level), like Q_n at θ = ½ (+0.467 per level).
+  - Four-regime table: cycles and divergence sit below μ_c by 0.057 (0.08 bits per odd step), where no equidistribution method can reach zero.
+  - Caught a bug: c ↦ 3c + 2^j is 3-to-1 mod 3^k, which needs add.at.
