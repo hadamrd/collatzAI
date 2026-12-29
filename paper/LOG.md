@@ -3591,3 +3591,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Live: rewriting with the d = −1 control; sum-product.
 - 2026-12-28, **rewriting door, prior art read** (pointwise_plan.md §5): Yolcu–Aaronson–Heule's 11-rule system T supersedes our e440/e442 encoding. They prove every one-rule-removed subsystem; the full system is open. New here: the d = −1 twin T₋₁ (t⊳→1⊳), with exact semantics (strings of length ≤ 6) and a genuine loop from 5 (e443). Necessary condition (PROVED, one line): a matrix proof of full T must have [2⊳] ≱ [1⊳]. The remove-one table for T₊₁/T₋₁ is running.
 - 2026-12-28, **e443 table**: T₋₁∖{r} loops for r ∈ {f0→0f, f2→1f, t0→1t, t2→2t, ⊲1→⊲ff} and terminates (proved) for the other five except ⊲2→⊲ft (unknown). Necessary condition [2⊳] ≱ [1⊳] in some round (PROVED, one line). The hypothesis that sign-sensitive subsystems need larger matrices is KILLED by YAH Table 5. Rewriting door parked: what is missing is an obstruction theorem for full T. Details in pointwise_plan.md §6.
+- 2026-12-29, **conditional theorem consolidated** (paper/conditional_theorem.md, DRAFT).
+  - Statement: per-shell Lemma D at a certified θ on (½ + 3.5e−6, 0.50024] ⟸ CONJ Rep (deep part = W_D) + Z (no exact critical zero). Chain: Lemma H, Theorem R, root certificate.
+  - e434 run at θ = 0.5002, 0.5001, 0.50005, 0.50001 (all pass) and at 0.5000025, 0.500001 (both fail).
+  - **CORRECTION**: the root part does not close for every θ > ½. λ − A₂ ≈ 9.4e−6 is a constant floor of the mod-18 model (wall §7.30, I69).
+  - Reviews back on: the note goes to a fresh hostile reviewer.

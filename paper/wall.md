@@ -881,3 +881,10 @@ That is W_D in its cleanest single-variable form (INFERENCE that it is equivalen
 - On such a run D = (1 − h^{−6})·(tied-type sum) + short terms, and v(1 − h^{−6}) ≥ 2 because h² ≡ 1 (mod 3). So each parallel level costs only A₂ in letters, like a tie, while staying off the exact diagonal.
 - This is the mod-6 analogue of §5b's −1 locks ("k = 0 fixed by equal pairs"). The deep part's persistent mass is an *offset-tie lock*. INFERENCE from 37 cases. Its loop weight is presumably A₂ times a fixed factor, which would make it close at fixed θ > ½ like the root part. Not checked.
 - Raw dump: experiments/e427d_survivors_theta05_s1.txt.
+
+### 7.30 CORRECTION: the root certificate has a floor (2026-12-29, e434 at θ near ½)
+- "The root part closes for every θ > ½" (§7.17, §7.19, I69) is false in the [1..6], mod-18 model.
+- The exact certified λ exceeds A₂ by a nearly θ-independent ≈ 9.4e−6 (0.50001 → 0.5002), and by 1.3e−5 at 0.51. This matches §7.17's own float λ = 1.00001 at θ = ½.
+- The certificate passes at θ = 0.50001 and fails at 0.5000025 and 0.500001, so the edge is ≈ ½ + 3.5e−6.
+- Larger Lucas periods are untested.
+- Consolidated conditional theorem: paper/conditional_theorem.md (DRAFT, out for hostile review).
