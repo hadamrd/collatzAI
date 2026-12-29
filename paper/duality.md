@@ -61,3 +61,43 @@ Grind programme: each iteration is one experiment or proof step, with a step bac
 - **The wall, unified (INFERENCE).** Both bad objects live strictly below the counting threshold, by Δμ = 0.057, i.e. an entropy deficit of log₂3 − μH₂(1/μ) ≈ 0.08 bits per odd step at μ = log₂3. There the words are too few to equidistribute modulo 3^k, modulo D, or modulo any p | D, so equidistribution theorems give expected counts (2^{−0.08k}), never zero.
 - **All our lenses work at μ ≥ μ_c**: Tao, Theorem A, Lemma D, the finite-field sieve. The hard part of Collatz is a question in the sparse regime: does a set that behaves like random throws avoid specific targets (0 mod D for cycles; the archimedean shrinking set for divergence)? That is a pointwise, "no conspiracy" statement. It is the same shape as "√2 is normal" or Mahler's 3/2 problem.
 - **Likely prior art (to check).** The entropy heuristics of Lagarias–Weiss and Kontorovich–Lagarias (stochastic models) and the classical cycle-counting heuristic W/|D|. The framing as the barrier common to every equidistribution method may be the only new part.
+
+## 3. The 2-adic face, and the step back (iteration 3, e451)
+
+**The 2-adic count (VERIFIED; the exponent is very likely classical, see prior art below).**
+- Terras's map sends n mod 2^L to its parity word of length L, bijectively.
+- A class is *non-descending to depth L* when 3^{j_t} > 2^t for every t ≤ L, where j_t is the number of odd steps among the first t steps. This is the linear criterion; it ignores the additive term.
+- Exact DP up to L = 1280: log₂(#classes)/L = 0.600, 0.737, 0.814, 0.868, 0.901, 0.921, 0.933, 0.9405 at L = 10, 20, 40, …, 1280.
+  - The limit is H₂(1/log₂3) = 0.94996.
+  - The gap closes like (0.5 to 1)·log₂L/L: the ballot correction.
+- So the 2-adic exceptional set K = {x ∈ ℤ₂ : x never descends} has dimension H₂(1/log₂3) (INFERENCE; it is a standard ballot subshift).
+
+**The same exponent on both faces (PROVED, one line).**
+- At the drift line L = k·log₂3, the number of words is W = 2^{L·H₂(k/L)} = 2^{0.94996·L} = 3^{0.94996·k}.
+- So the words of cycle shape fill a fraction 2^{−0.05004·L} of ℤ/2^L (2-adic face, Terras) and a fraction 3^{−0.05004·k} of ℤ/3^k (3-adic face, Tao's residues).
+- The "0.08 bits per odd step" of §2 is this exponent 0.05004 per step, times log₂3.
+- One deficit, η = 1 − H₂(1/log₂3) = 0.05004, measured at both primes. Hence the dictionary: the 2-adic Cantor set K and the 3-adic residue set of the critical-line words are two coordinate charts of one word set, with equal dimension.
+
+**Where the integers sit (VERIFIED, small).**
+- −1, −5 and −17 never descend under 3n + 1 (checked to L = 200). These are the 3n − 1 cycles, seen in ℤ₂ with eventually-1 digits.
+- On the positive side of 3n − 1, the elements 1, 5 and 17 survive.
+- For 3n + 1, no positive n has survived (the conjecture). Positive integers are the points of ℤ₂ with eventually-0 digits; negative ones have eventually-1 digits.
+- Dimension and measure cannot tell these two countable sets apart. K contains points of the second (cycles of 3n − 1). The conjecture says it contains none of the first except via 1.
+- That is filter 2 of pointwise_plan.md, on the 2-adic face: any proof must see the digit tail (0̄ versus 1̄), which is the sign.
+
+### Step back: the dictionary so far (INFERENCE unless labelled)
+
+| | finite-field lens (cycles, e447/e448) | 3-adic lens (Tao, repo) | 2-adic lens (Terras) |
+|---|---|---|---|
+| object | c_v mod p, for p dividing D | m_v = c_v·2^{−L} mod 3^k (the Syracuse residue) | n mod 2^L ↔ the word v |
+| what is known | equidistribution mod p | equidistribution in log density; Q_n | the density of the stopping set |
+| exact link | D divides c_v | B1: m_v = c_v/\|D\| | K ∋ n |
+| threshold | W ≈ \|D\| | W ≈ 3^k (μ_c), plus A₂ = 1 at μ = 2 | the drift line, η = 0.05004 |
+| where cycles and divergence live | W/\|D\| ≈ 2^{−ηL} | W/3^k ≈ 3^{−ηk} | dim K = 1 − η |
+| what is missing | the sign of d (parity barrier) | pointwise (log density only) | the digit tail (0̄ versus 1̄) |
+
+- **Answer to "is there a duality between the approaches" (INFERENCE, to be reviewed).**
+  - Yes, but it is an identity more than a duality. The three lenses are three charts (D-adic, 3-adic, 2-adic) of one finite set: the parity words of a shape.
+  - Each lens can only prove statistical statements about that set, and the set is too small to equidistribute (deficit η) exactly where cycles and divergence live.
+  - The missing input is the same in every chart: the archimedean size, which becomes the sign of d in the D-adic chart and the digit tail in the 2-adic chart. Lemma B1 is the formula that couples the three.
+- **What would be new (target).** A statement that uses two charts at once, for example: the residues m_v of critical-line words cannot be simultaneously small (3-adic) and have 2-adic tail 0̄. One chart alone is blind (B3 shows that the 3-adic small-ball statistic only sees the 3n − 1 cycles). Next iteration: test whether the joint statistic (m_v small) ∧ (the word comes from a positive integer) distinguishes ±1 already at L ≤ 24, and whether it gives anything better than Steiner/Baker-type bounds.

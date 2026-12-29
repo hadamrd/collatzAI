@@ -3628,3 +3628,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - At μ = 2 the fixed-shape Q grows linearly (+0.057 per level), like Q_n at θ = ½ (+0.467 per level).
   - Four-regime table: cycles and divergence sit below μ_c by 0.057 (0.08 bits per odd step), where no equidistribution method can reach zero.
   - Caught a bug: c ↦ 3c + 2^j is 3-to-1 mod 3^k, which needs add.at.
+- 2026-12-29, **duality grind, iteration 3: step back** (duality.md §3, e451).
+  - The 2-adic non-descending classes mod 2^L grow like 2^{0.9405 L} at L = 1280, tending to H₂(1/log₂3) = 0.94996 with a ballot correction.
+  - The same η = 0.05004 appears on the 3-adic and the D-adic faces (PROVED, one line).
+  - Dictionary table of the three lenses: an identity of charts, not a deep duality. The missing input is the sign or tail in every chart.
+  - Next: a joint two-chart statistic. The hostile review of §1–2 is pending.
