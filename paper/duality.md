@@ -161,3 +161,35 @@ Verdict: HOLDS WITH CAVEATS for the algebra of §1; WRONG or overclaimed in seve
 - **Strengthened (B3′, reviewer; PROVED, elementary).** The converse direction of B3 needs no 2-adic parity condition. Since 2^L m_v ≡ d c_v (mod 3^k), n′ = (2^L m_v − d c_v)/3^k is an integer, and the backward steps y ↦ 2y, (2y − d)/3 keep all intermediate values integral with the right parities. Reviewer check: 0 failures on 2,097,150 words, L ≤ 21. Exactly, then: m_v is the least positive endpoint of a real T_d orbit along v, and #{v : m_v < X} = #{shape-(L, k) ancestor paths of 1, …, X − 1}. So the small-ball statistic is a backward-tree count (Lagarias–Weiss / Applegate–Lagarias territory). This identity is the one piece the reviewer flagged as possibly new in form.
 
 **Net (after review).** §1's bridge is a tautology plus Tao's (1.7). §2's thresholds are known. §2's "random throws" is false in L², and that is the interesting part: the A₂ > 1 tie mechanism is what makes Q_n blow up for θ ≤ ½, and it is also present at the cycle line. That is a real link between the two lenses, and §7 should test it properly.
+
+## 5. The spectral (finite-field) lens as a trace formula (iteration 5, e453, e453b)
+
+(Numbered §5, but written after §6; §6 is the review of §1–§2.)
+
+**Lemma S1 (PROVED, elementary; very likely folklore: fixed points of affine maps mod D).**
+- For q coprime to 6, P0: x ↦ x/2 and P1: x ↦ (3x + 1)/2 are permutations of ℤ/q. For a word v of shape (L, k), Tr(P_v) = #{x : D·x ≡ c′_v (mod q)}.
+- Taking q = |D|:
+  N(L, k) = (1/|D|)·[z^k] Tr((P0 + z·P1)^L),
+  where N(L, k) counts the cyclic words of shape (L, k) whose periodic point is an integer, i.e. an integer cycle of 3n + 1 on ℤ. It is positive when D > 0 (a 3n + 1 cycle) and negative when D < 0 (a 3n − 1 cycle).
+- **Check (e453).** The identity holds exactly on 7 shapes: 11 at (11, 7), the 17-cycle of 3n − 1; 3 at (6, 4); 0 elsewhere. Wrong variant q = |D| + 2: non-integer values (1.43, 3.73, 2.34, …).
+- **The trivial eigenvalue** (constant vector, eigenvalue 1 + z) contributes exactly C(L, k)/|D|, the classical heuristic count. It gives 2.37 at (11, 7), where the truth is 11, and 0.79 at (13, 8), where the truth is 0. So the heuristic is the trivial eigenvalue, and "no cycles" means the nontrivial spectrum cancels the trivial one exactly.
+
+**The spectrum is random-like (VERIFIED).**
+- mod 1631 the eigenvalue moduli of P0 + P1 have rms radius 1.106 (nontrivial part). For a random pair of permutations of the same size: 1.108.
+- Angles are uniform.
+- Same at q = 6487: rms 1.108, top nontrivial |λ| = 1.531, 68 % of |λ| > 1.
+- So mod |D| the Collatz pair is spectrally indistinguishable from a random pair at this resolution (Basak–Cook–Zeitouni regime).
+
+**The spectral wall.**
+- The trivial bound Σ_{λ≠triv}|λ|^L/|D| is 19 at L = 13 and 47 at L = 16, growing like ≈ 1.35^L. The actual |Σ λ^L|/|D| is ≈ 0.7–1.2: it has to cancel the main term to within < 1.
+- Proving N = 0 by spectral means therefore needs phase cancellation among |D| eigenvalues to absolute precision O(1). That is as strong as the count itself.
+- No gap or circular-law statement can deliver this: a random pair satisfies all of them and has a Poisson(C(L, k)/|D|) count.
+
+**Exact sign-blindness (PROVED, one line).**
+- Negation x ↦ −x conjugates the 3n + 1 pair mod q to the 3n − 1 pair, since −(3x + 1)/2 = (3(−x) − 1)/2. So every spectral invariant mod q is identical for d = ±1.
+- The sign enters the trace formula only through which q = |2^L − 3^k| is attached to which shape, and through sign(D) deciding the sign of the cycle.
+- So the finite-field spectral lens fails filter 2 (pointwise_plan) identically. Whatever it proves mod q also holds for 3n − 1, which has cycles. This makes e448's "parity-type barrier" exact.
+
+**Reading (INFERENCE).**
+- The "spectral sieve" of the old notes lives here. Its main term is the heuristic, its error term is the whole problem, and its operator cannot see the sign.
+- What could still distinguish ±1 is the arithmetic of the family {|2^L − 3^k|}: which primes divide which D and how D sits relative to C(L, k). That is again the Baker / continued-fraction side (CORRECTION 8), not spectral theory.

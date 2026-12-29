@@ -3644,3 +3644,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - B1 needs Ellison/Baker. μ_c, θ_S and η are known (Lagarias–Weiss, θ₁, Terras–Lagarias). The pre-claim grep was not done.
   - Gain: B3′, the backward-tree identity for #{m_v < X}.
   - e449b committed (the shuffled null).
+- 2026-12-29, **duality grind, iteration 5** (duality.md §5, e453, e453b).
+  - Trace formula N = |D|⁻¹[z^k]Tr((P0 + zP1)^L), exact on 7 shapes (11 for the 17-cycle). The trivial eigenvalue gives the heuristic.
+  - The spectrum mod 1631 and 6487 matches random permutations (rms 1.106 / 1.108). The trivial bound fails by 19×, then 47× (L = 13, 16).
+  - Negation conjugates the d = ±1 pairs, so the lens is exactly sign-blind. The spectral sieve route is KILLED for cycles.
