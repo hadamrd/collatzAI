@@ -101,3 +101,28 @@ Grind programme: each iteration is one experiment or proof step, with a step bac
   - Each lens can only prove statistical statements about that set, and the set is too small to equidistribute (deficit η) exactly where cycles and divergence live.
   - The missing input is the same in every chart: the archimedean size, which becomes the sign of d in the D-adic chart and the digit tail in the 2-adic chart. Lemma B1 is the formula that couples the three.
 - **What would be new (target).** A statement that uses two charts at once, for example: the residues m_v of critical-line words cannot be simultaneously small (3-adic) and have 2-adic tail 0̄. One chart alone is blind (B3 shows that the 3-adic small-ball statistic only sees the 3n − 1 cycles). Next iteration: test whether the joint statistic (m_v small) ∧ (the word comes from a positive integer) distinguishes ±1 already at L ≤ 24, and whether it gives anything better than Steiner/Baker-type bounds.
+
+## 4. Two charts of one periodic point: prefix vs suffix (iteration 4, e452)
+
+**Setting.** x_v = c_v/D is the rational periodic point of the word v, for T(x) = x/2, (3x + 1)/2 with D = 2^L − 3^k. It has two charts:
+- r_v = x_v mod 2^L, the Terras class: it reproduces v under T, 0/3000 failures;
+- m_v = x_v mod 3^k, the Syracuse residue.
+
+**Lemma B4 (PROVED, elementary).** v is a cycle iff r_v = c_v/D iff m_v = c_v/D. On L = 24, k = 15: no word with r_v = m_v other than a cycle, and no cycles. Below the size bounds, then, the cycle condition is the coincidence of the two charts: the same integer read 2-adically and 3-adically.
+
+**Lemma B5 (PROVED, Horner).** r_v mod 2^a is a function of the first a letters of v. m_v mod 3^b is a function of the positions of the last b odd steps (counted from the end).
+- So the 2-adic chart reads the prefix and the 3-adic chart reads the suffix. This is the classical reversal (Tao's Syracuse variable is built from the reversed word).
+- The cycle condition is the wrap-around where the two ends meet.
+
+**Measured dependence (VERIFIED, L = 24, k = 15, W = 817,190).**
+- χ²/dof of (r_v mod 2^a, m_v mod 3^b) against the product of marginals:
+  - (a, b) = (2, 1) → 87; (3, 2) → 101; (5, 3) → 31; (7, 4) → 6.9; (8, 4) → 4.3.
+  - The effect size is small: φ ≈ (χ²·dof/W)^{1/2} ≈ 0.02 at (2, 1), and it decays with scale. INFERENCE: this is the coupling through the fixed total length (exchangeable letters), not arithmetic.
+- Wrong variant (a 3-adic residue built from the prefix, overlapping r_v's window): χ²/dof = 440–630. So the near-independence of the true pair is not an artefact of the test.
+
+**Consequence for a Furstenberg ×2×3 route (INFERENCE; adelic_view §6 left this as "conceivable").**
+- At every partial scale the two charts are nearly independent, so any statement that sees only 2^a·3^b with a + b·log₂3 < L sees no constraint.
+- The constraint lives only at full scale, where each chart reads the whole word.
+- The dimension form of transversality (Shmerkin 2019, Wu 2019: dim(A ∩ B) ≤ max(0, dim A + dim B − 1) for ×2- and ×3-invariant sets in ℝ, which settles Furstenberg's intersection conjecture) would give 0.95 + 0.95 − 1 = 0.90 > 0 here. It forbids nothing.
+- So the two-chart idea of §3 does not escape the deficit η: P(r_v = m_v) ≈ 1/min(2^L, 3^k) gives W·3^{−k} = 3^{−ηk} again.
+- **Kill (of the §3 target in its naive form):** a joint two-chart *statistic* is still a statistic. Only something that sees the full-scale wrap-around exactly (Baker / continued fractions of log₂3, as in Steiner, Simons–de Weger and Eliahou) can exclude cycles. That is a pointwise tool of Diophantine-approximation type, and it says nothing about divergence.

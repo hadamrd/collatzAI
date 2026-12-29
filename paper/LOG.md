@@ -3633,3 +3633,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The same η = 0.05004 appears on the 3-adic and the D-adic faces (PROVED, one line).
   - Dictionary table of the three lenses: an identity of charts, not a deep duality. The missing input is the sign or tail in every chart.
   - Next: a joint two-chart statistic. The hostile review of §1–2 is pending.
+- 2026-12-29, **duality grind, iteration 4** (duality.md §4, e452).
+  - Cycle ⟺ the 2-adic chart r_v equals the 3-adic chart m_v. The 2-adic chart reads the prefix, the 3-adic chart the suffix.
+  - Their joint χ²/dof falls from 87 at (2, 1) to 4.3 at (8, 4), with φ ≈ 0.02 from the shape. The wrong variant gives 440–630.
+  - Transversality bounds (Shmerkin/Wu) give 0.90 > 0, so the naive two-chart statistic is KILLED. Only full-scale Diophantine tools see the wrap-around.
