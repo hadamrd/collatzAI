@@ -278,3 +278,44 @@ Verdict: HOLDS WITH CAVEATS for the algebra of §1; WRONG or overclaimed in seve
 - **Refinement of §5 (INFERENCE).** Eigenvalues are sign-blind. Eigenvectors are not, through their height-localization.
 
 **Reading (INFERENCE).** In the finite-field lens, size enters through height: residues that are reductions of small rationals carry the real dynamics. A statement about low-height eigenvector mass is a statement that sees the sign. This is the first object in the grind with both a finite-field definition and sign-sensitivity. Next: how the slow-mode mass on the height ball scales with q, and whether it sits on the 3n − 1 cycles (rationals 5, 7, 17, … mod q, i.e. positive integers for d = −1, negative for d = +1).
+
+## 10. Anatomy of the slow eigenvectors (iteration 9, e456, e456b, e456c, e457)
+
+**Setup.** Every residue x mod q is the reduction a·b⁻¹ of fractions a/b. Its height is H(x) = min max(|a|, b), computed by Gauss lattice reduction; H ≤ √q always (Thue). S = (A + Aᵀ)/2 with A = (P0 + P1)/2, q prime.
+
+**Data (VERIFIED, q = 809, 1601, 3203).**
+1. **The top nontrivial eigenvalue of S is exactly double** (0.904149 twice at q = 1601; 0.915380 twice at 3203), and so is the next one. No affine or c/x involution commutes with S (tested). The symmetry behind the degeneracy is **unexplained**.
+   - **CORRECTION to §9:** "the mode sits on negative rationals" described one vector of a 2-dim eigenspace, a basis artefact.
+   - The rotation-invariant density ρ (the sum over the eigenspace) is only mildly sign-biased: ρ(−r) > ρ(r) in 75 % of 55 pairs at H ≤ 9 and 62 % of 255 at H ≤ 20, with geometric-mean ratio 1.24 and 1.19. Bias toward negatives for 3n + 1; mirrored for 3n − 1, where the conjugacy is exact (e456 (c): overlap 1.0000).
+2. **Height localization.**
+   - Mass per uniform share: 16× on H ≤ 3, 9.9× on H ≤ 6, 4.8× on H ≤ 12, 2.0× on H ≤ 25.
+   - IPR 3.6–7.
+   - The same holds for the next modes ((1 − λ)·log₂q = 1.32).
+3. **The slow modes are a q-independent function on ℚ.** Restricted to the 111 rationals of height ≤ 9, the 2-dim top eigenspaces at q = 1601 and q = 3203 have principal cosines **0.993 and 0.980** (random control: 0.17, 0.08). The finite graphs carry the same low-height eigenfunction, up to normalization.
+4. **It lives on ℤ[1/6].**
+   - Mean ρ (uniform = 2) on rationals with denominator 2^i·3^j is 17.3 at H ≤ 9 and 10.3 at H ≤ 20. On denominators with a prime ≥ 5 it is 2.3 and 1.1, at or below uniform.
+   - Spearman correlations: v₂(b) +0.42, v₃(b) +0.26, height −0.49; the real value a/b is not significant.
+   - Top entries: −1, 0, −1/2, −1/4, 1/2, 1, −1/3, −2/3, −2, 1/4, 2, −1/6, …; bottom entries: denominators 7 and 5.
+   - The real-value binning test explains little (R² = 0.15–0.34 against a 0.09 control). The mode is not a function of the real position alone.
+5. **The directed spectral edge is different.** The eigenvectors of A for |λ| = 0.690 have mass 0.6–0.7× uniform on H ≤ 6 and IPR 2.2, i.e. delocalized and random-like. Height structure appears only in the expansion (symmetric) modes, i.e. in the Klawe obstruction, not in the long-time decay rate.
+
+**Why ℤ[1/6] (PROVED, one line).** The four maps x/2, 2x, (3x + 1)/2 and (2x − 1)/3 preserve ℤ[1/6], and more generally each class (1/m)·ℤ[1/6] with gcd(m, 6) = 1. So ℚ splits into invariant pieces, and the piece ℤ[1/6] contains the integers and both fixed points 0 and −1. The slow modes of every finite graph mod q are, at low height, the dynamics of the Collatz maps on ℤ[1/6].
+
+**Reading (INFERENCE).** ℤ[1/6] sits diagonally as a lattice in ℝ × ℚ₂ × ℚ₃ (adelic_view §6). So the slow part of the finite-field lens is the reduction of the S-arithmetic (solenoid) dynamics. It contains:
+- the archimedean chart (heights, the sign bias);
+- the 2-adic chart (v₂(b), Terras);
+- the 3-adic chart (v₃(b), Tao).
+
+This is the meeting point of the lenses. Klawe's non-expansion is exactly this copy of ℤ[1/6] inside ℤ/q: a large structured set that the maps barely move off. The rate gap·log₂q ≈ 1 says how its height scale fits inside ℤ/q.
+
+**Residue coverage from 1 (e457; the user's point: reaching every integer requires reaching every residue).**
+- Integer reverse tree of 1 (children 2y and odd (2y − d)/3):
+  - d = +1: covers every residue for all 175 moduli tested (primes 5..997 and 5^m, 7^m, 11², 13²) by depth 31. Examples: q = 997 at depth 29, 3125 at depth 31.
+  - d = −1: also covers all 175 moduli by depth 32, although the tree misses 5, 7, 17 and their basins (28 % of [1, 10⁴] reached at depth 50).
+- So residue coverage is necessary and true, but it cannot be what forces "the tree is all of ℕ": the 3n − 1 tree has it and is not all of ℕ (VERIFIED, control).
+- Which residue-level statements could separate the two trees? By §5 and the conjugacy, none that are invariant under x ↦ −x. The sign-biased density of item 1 is the only candidate seen so far.
+
+**Next.**
+- The symmetry behind the exact double eigenvalue.
+- The limit eigenfunction on ℤ[1/6] computed directly (a truncated graph on ℤ[1/6] of bounded height, Dirichlet boundary), compared with the mod-q restriction.
+- Whether its sign bias is a fixed q-independent function, and how it relates to the real attractor of {x/2, (3x + 1)/2}.

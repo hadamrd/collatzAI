@@ -3662,3 +3662,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Directed spectrum: the free Brown measure (rms 0.554).
   - Symmetric gap ≈ 1/log₂q (Klawe).
   - The slow mode lives on low-height rationals near −1 and 0. It is sign-sensitive in its eigenvectors only.
+- 2026-12-29, **duality grind, iteration 9** (duality.md §10, e456–e457).
+  - The slow expansion eigenspace mod q is exactly double, height-localized and q-independent on small rationals (cosines 0.993 / 0.980). It lives on ℤ[1/6] (density 17.3 vs 2.3).
+  - The directed-edge eigenvectors are delocalized.
+  - CORRECTION to §9: the sign localization was a basis artefact; the density bias is ×1.2.
+  - Residue coverage from 1 holds for 3n + 1 (175/175 moduli, depth ≤ 31) and also for 3n − 1 (depth ≤ 32), whose tree misses 5, 7, 17. So it is necessary, not separating.
