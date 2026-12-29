@@ -3677,3 +3677,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Cone-restricted ℤ[1/6] boxes: C− (= 3n − 1) has a higher top eigenvalue, by a shrinking difference (0.019 → 0.009).
   - The 3-cycle is enriched, decaying; the 11-cycle matches the fake control.
   - Short-loop effect only. Provisional KILL.
+- 2026-12-29, **hostile review of duality.md §9–§11**: the qualitative picture survives; three quantitative laws break. CORRECTIONs 9–15:
+  - The gap is ~1/(log q)^{1+}, not 1/log q (data to q = 2e7, box to H = 2^17).
+  - H_eff ≈ 2.3√q is a one-point fit.
+  - There is no second mirror mechanism (that is local bipartiteness, error 10^{−0.25 L_odd}).
+  - The doublet is explained by −1 ∉ ⟨2,3⟩ (exact) or tunnelling.
+  - The cosine test is generic across affine systems.
+  - The box sign bias is shape-dependent; mod q it decays as ~29/(log₂q)².
+  - Prior art: Cilleruelo / Fiz Pontiveros (Helfgott survey).
+  - The finite-field lens is closed.

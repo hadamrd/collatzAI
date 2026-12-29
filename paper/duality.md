@@ -372,3 +372,33 @@ This is the meeting point of the lenses. Klawe's non-expansion is exactly this c
 - The 11-cycle is indistinguishable from the fake control.
 - This is the generic graph-spectral effect of a short closed loop (it raises the local return probability). It is the trace formula of §5 seen locally: a closed walk of length L contributes with weight ~ c^L. So the spectrum detects a cycle exactly to the extent that it already counts its closed walks.
 - No sign of a spectral feature that "knows" about a cycle before the cycle is found. **KILL (provisional)** of "cone spectra detect cycles": only short loops are detected, and only at small H.
+
+## 13. Hostile review of §9–§11 (fresh agent, 2026-12-29): CORRECTIONS
+
+Verdict: the qualitative picture survives (slow modes height-localized on ℤ[1/6]; Klawe non-expansion). Three quantitative laws break on a wider range. Both "unexplained" phenomena have arithmetic explanations. The scratch evidence is in the session scratchpad (review3/).
+
+- **CORRECTION 9 (§9, §11: "gap ≈ 1/log₂q").**
+  - It holds only on q ≤ ~6000. With sparse eigsh to q = 2·10⁷, gap·log₂q = 1.035 (q = 1069), 0.897 (2·10⁴), 0.769 (3.7·10⁵), 0.683 (4·10⁶), 0.633 (2·10⁷).
+  - c/L is rejected (16 % residual); c/(L + L₀)² fits at 2.9 % (c ≈ 26, L₀ ≈ 6). The local exponent rises from 1.1 to 1.6.
+  - In the box (to H = 2^17, 11M points): (1 − λ₁)·log₂H falls from 0.597 to 0.501. c/(L + L₀)² fits at 0.10 % (c ≈ 17.8, L₀ ≈ 7.6).
+  - The "Dirichlet gap ~ 1/radius" heuristic is not supported. The expected form is ~1/(log H)²: the symmetrized walk is symmetric in log|x| and log b, the Baumslag–Solitar-type profile (reviewer, from memory, unchecked).
+- **CORRECTION 10 (§11: H_eff ≈ 2.3√q).** A one-point fit. Matching the mod-q gap on the box curve gives H_eff/√q = 1.7, 2.5, 6.2, 14, 41 for q = 1069 … 4·10⁶ (roughly H_eff ~ q^0.89). The embedded √q ball gives only an upper bound on the gap, not the gap. "Klawe's rate explained" is withdrawn; "the non-expanding set is an embedded ℤ[1/6] ball" stands qualitatively.
+- **CORRECTION 11 (§11: the "second mirror mechanism").** It does not exist. e458c tested only λ₂ + λ_min. For the 9 primes the full spectrum is not symmetric (error 1.3–2.3e−3); only the extreme pair coincides to below machine precision.
+  - Explanation: let L_odd be the shortest relation 2^{−i}3^j ≡ 1 with i odd, the frustration of the 2-colouring of Cay(⟨2,3⟩, {h, 3h}). Then |λ₂ + λ_min| ≈ 10^{−0.25·L_odd} (Spearman −0.97), and the 9 primes have L_odd ≥ 47.
+  - Wording: the χ-criterion predicts exactness for 16 primes; "45/54" was the number of correct classifications.
+- **CORRECTION 12 (§10, §11: the double eigenvalue).** Explained (PROVED, one line, by the reviewer). S is real, so its Fourier block on the coset −C of ⟨2,3⟩ is the complex conjugate of the block on C. If −1 ∉ ⟨2,3⟩, the whole nontrivial spectrum is exactly double (q = 1031: 515 pairs). If −1 ∈ ⟨2,3⟩, the split correlates with the word length of −1 in ⟨2,3⟩ (Spearman −0.75): tunnelling. "Exactly double" at q = 1601 and 3203 is really split 8e−13 and 5e−14.
+- **CORRECTION 13 (§10, the q-independence cosine test).** Generic. Every rational affine system gives first cosines 0.97–0.996 between q = 1601 and 3203: x/2, (5x+1)/2 0.976; x/3, (2x+1)/3 0.991; 2x, x+1 0.996.
+  - The proper control is a different eigenspace of the same graph, which reaches 0.95–0.96 on the 79-point set. So the box/mod-q match (0.998/0.991) is low-resolution: it matches box modes 1 and 2, whose eigenvalues differ (0.9152, 0.8936).
+  - The test does discriminate between systems (cross-system cosines are low). The e456b random control was too weak.
+- **CORRECTION 14 (§11, box sign-bias decay).** Shape-dependent. In the height box it plateaus near 1.06 at H = 2048–8192; real-window boxes stay at 1.2–1.9. Better evidence comes from mod q (with eigsh k = 6, needed because k = 3 misses degenerate partners): 1.263 → 1.061 for q ≈ 1.6·10³ → 4·10⁶, roughly bias − 1 ≈ 29/(log₂q)². This is consistent with limit 1, so the conclusion "the sign bias is a finite-size effect" stands, on better evidence.
+- **CORRECTION 15 (prior art).**
+  - The non-expanding sets for x ↦ x + 1, λx mod p built from reductions of ℤ[1/λ] rationals appear in the Cilleruelo / Fiz Pontiveros construction quoted in Helfgott's survey (arXiv:1303.0239, §3.3.2). So "slow structure = ℤ[1/s] small rationals" is essentially known, and a ~1/log upper bound follows from it.
+  - Martin–Valette (Experiment. Math. 9 (2000)) study Markov operators on solvable Baumslag–Solitar groups: unchecked.
+  - Nothing found on eigenvectors of the Collatz graph mod p.
+- **Tooling note.** scipy eigsh with small k silently misses degenerate partners. Use dense eigh or k ≥ 6 whenever a degeneracy is possible.
+
+**Net after the review.**
+- The finite-field / prime-power graph has a random bulk (Brown measure, the directed edge at 1/√2) and a structured slow part made of reductions of ℤ[1/6] rationals, with a gap that decays like 1/(log q)^{1+}. Both are known-type phenomena for rational affine maps (Klawe; Cilleruelo / Fiz Pontiveros).
+- The mirror and the doublet are number theory of ⟨2,3⟩ in (ℤ/q)^*.
+- Sign-sensitive features (the density bias, the cone-loop enrichment of §12) fade or reduce to short-loop counting.
+- **Verdict on the lens (INFERENCE):** it is closed as a route to Collatz content. It sees the ℤ[1/6] graph, which is sign-symmetric, and it cannot tell which residues are positive integers.
