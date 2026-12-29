@@ -3600,3 +3600,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - "Theorem XI" (inverse-graph determinant): VERIFIED for n ≤ 300 and PROVED (elementary: Zolotarev plus det(I + partial injection)). But it depends on the residue representative (the wrong variant changes it for 11 of the n < 120), so it has no arithmetic meaning.
   - "Exact spectrum 5/6": the numbers are right but the proof is wrong for r ≥ 2 (m/2 is even). Correct proof: lump to ℤ/2^r, where every column sums to w_e + w_o. So ρ is the sum of the weights, with no Collatz content.
   - Lesson: mod 2^r·3^s the primes decouple.
+- 2026-12-29, **hostile review of conditional_theorem.md: GAP** (fresh agent).
+  - The chain proves the a.e. L² density version (given Theorem A_r), not sup E_shell Q_n.
+  - Z is an independent hypothesis, mis-justified via CV.
+  - "Margin 2" is withdrawn: the offset-6 lock weight is unmeasured.
+  - Lemma H needed a fix for cosets containing leaves (C ≲ 4.5). Theorem R is superfluous.
+  - The root floor is the known θ₁₈.
+  - Six CORRECTIONs are in the note's §7. Next: the offset-6 lock loop weight.

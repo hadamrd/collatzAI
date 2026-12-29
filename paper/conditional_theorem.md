@@ -1,6 +1,6 @@
 # A conditional per-shell Lemma D near θ = ½ (consolidation note, 2026-12-29)
 
-Status: **DRAFT**. Every link is a paper proof, an exact computer check, or a named conjecture. Nothing here is LEAN, and nothing here proves the Collatz conjecture. The note is written to be attacked. Section 6 lists the places I think are weakest.
+Status: **DRAFT; hostile review 2026-12-29: GAP** (see §7, which supersedes the claim in §1). Every link is a paper proof, an exact computer check, or a named conjecture. Nothing here is LEAN, and nothing here proves the Collatz conjecture. The note is written to be attacked. Section 6 lists the places I think are weakest.
 
 Sources inside the repo: wall.md §6 (Lemma H, Corollary H1, Lemma L), §7.1 (Lemma H′, Theorem R), §7.17–7.19 and §7.25–7.29 (root part, deep part), the e414–e419 and e433–e434 experiments, and e427 (the deep-event statistics).
 
@@ -108,3 +108,27 @@ So the note is a reduction: per-shell Lemma D on (½ + 3.5e−6, 0.50024] at cer
 4. **Exhaustiveness of the split.** Is every leaf of the D′-tree either a root ball of degree ≤ 1 (counted in R) or below a degree-≥ 2 root ball (counted in Dp)? Is E[R] really bounded by Σ_K 3^K P(φ′_B ≥ K) with the ℓ_b = s + 1 normalization?
 5. **Statement Z.** Is it needed as stated? Is it implied by CONJ Rep, or is it an extra hypothesis?
 6. **Scope.** Is the window claim right: Theorem A covers θ > θ* per shell, coset certificates cover [0.50025, 0.9] only conditionally (CONJ M) and θ = 0.501 rigorously? If the conditional theorem is weaker than something already in the repo, it is worthless.
+
+## 7. Hostile review (2026-12-29, fresh agent): GAP. Corrections and the restated claim
+
+The reviewer reproduced e434 and checked the Lucas feature map exactly (0 mismatches in 120,000). It also checked the relaxation against Monte Carlo of the true event: valid, but loose by up to ~100× on untied pairs.
+
+**CORRECTION 1 (main, Q vs f).** §1's conclusion "sup_n E_shell Q_n < ∞" and §2's "Q_r's shell mean is Σ X_r" are wrong. X_r is the case-(iii) charge of Theorem A_r: untied pairs, cosets of radius 3^{−(r−1)}. It is not a pair's contribution to Q. The chain gives E_shell f_r → 0, and then **Theorem A_r** (a missing hypothesis) plus in-shell Markov (outline l.441) gives an a.e. L² density on the shell. Whether sup_n E_shell Q_n < ∞ holds per shell for θ ≤ θ_c is open, and E_H cannot see it.
+
+**CORRECTION 2 (Z).** Z is "D has no multiple root in the shell, a.s." The CV law concerns double roots of D′, so "no atom of CV at 0" neither implies Z nor follows from CONJ Rep. Z is an independent hypothesis (INFERENCE: probability 0, codimension 2). The "one g-free statement" of §5 is two.
+
+**CORRECTION 3 (margin).** "Measured margin of about 2" is withdrawn. The data are 2–3 levels at θ = ½ and s ≤ 2 (s = 2 only as an importance-sampling lower bound), with 215 → 6 events. The one persistent mechanism found, the offset-6 locks (wall §7.29), has an unmeasured loop weight. If it is A₂·κ, the deep part is a renewal-type condition A₂κ < 1 with margin O(1 − A₂), the same structure that fails at −1.
+
+**CORRECTION 4 (Lemma H proof).** The written proof skips charged cosets that strictly contain deeper leaves. The reviewer's fix: descend through children that contain a root of D′, where φ′ − ℓ is nondecreasing. This finds a leaf with φ′_b − ℓ_b ≥ −1 in each charged coset, distinct leaves for distinct cosets, with C ≲ 4.5 instead of the data value 0.5. The lemma also needs the D′-tree to be finite, which holds a.s. when E[E_H] < ∞. The "300k + 200k pairs" data are 116 + 212 charged pairs.
+
+**CORRECTION 5 (Theorem R).** The prefix renewal is not needed: Theorem A_r's f_r already counts only untied pairs. The reading "the whole ½ threshold sits in 1/(1 − A₂)" (wall §7.1) is wrong. The threshold enters through A₂ + f_r(B) < 1 in Theorem A_r and through the root certificate.
+
+**CORRECTION 6 (root certificate).** The "11 last digits" constant is for shell 1. For shell s it is 5s + 6 digits, constant 1.83^{5s+6}/min V. The floor of §4 is the repo's own resolution-ladder threshold θ₁₈ = 0.5000029 (wall §5, e417). It was predictable, and I should have grepped it. The A₂ Perron mode comes from the adversarial carry on residue-tied states. The true untied tail collapses much faster.
+
+**Restated claim (DRAFT).** Let θ ∈ {0.50001, 0.50005, 0.5001, 0.5002}, which are below θ_c = 0.500242, where no a.e. result exists and uniform-depth coset certificates provably fail. For each shell s:
+
+  CONJ Rep(θ, s) + Z(θ, s) + Theorem A_r ⟹ a.e. g in the shell has an L² density (the Y_g law at θ).
+
+The rows θ = 3/5, 0.51, 0.501 of §4 add nothing new. The reviewer found no circularity and no conflict with the −1 barrier: φ_r → ∞ lives on B_r(−1), which leaves every fixed shell, and the growth in s allowed by e366 is consistent. CONJ Rep is the same pinned obstacle as W_D and plausibly stronger than needed: E[E_H] ≈ 5.4 against Σ_r E X_r ≈ 6.5e−3.
+
+**Decisive next test.** Measure the loop weight of the offset-6 lock. If one lock level costs A₂·κ with κ > 1 near ½, CONJ Rep fails close to ½ and the restated claim is vacuous there.
