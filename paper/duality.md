@@ -246,3 +246,35 @@ Verdict: HOLDS WITH CAVEATS for the algebra of §1; WRONG or overclaimed in seve
 - It does say that the obstruction at θ ≤ ½ belongs to the 3-adic lens, not to Collatz. A pointwise method in another coordinate would not meet it. But per §5 such a method meets the sign-blindness instead.
 
 **Next (open).** Explain the mod-p deficit. Is it the real-line distribution of c_v, i.e. a repulsion from the archimedean structure? If so it would be the first statistic seen here where the archimedean chart leaks into a finite coordinate. Test against a model of distinct random integers with the same real-line law.
+
+## 9. The graph on ℤ/p^m, p ≥ 5 (iteration 8, e455, e455b, e455c; asked by the user)
+
+**Layer structure (PROVED, one line).** With h = 2⁻¹ mod q, q = p^m: P0 e_ξ = e_{hξ} and P1 e_ξ = e(hξ/q)·e_{3hξ}.
+- So ℓ²(ℤ/p^m) splits into invariant layers, by v_p(ξ). Layer m (ξ a unit) is a twisted Cayley graph on the cyclic group (ℤ/p^m)^*, with generators h and 3h and the phase e(hξ/q).
+- The spectrum mod p^m is the union of the primitive spectra of layers 1..m: checked exactly, p = 5, m = 3 and p = 7, m = 2.
+- <2, 3> has index 1 in the units for all p ≤ 43 except p = 23 (index 2).
+- The reverse graph (x ↦ 2x, (2x − 1)/3) uses the inverse permutations, so it has the same spectrum.
+- For p = 2 and 3 the maps are not bijections on one level, and the graph links levels instead (Tao's 3-adic tower). That is why p ≥ 5 is the "one-level" case.
+
+**Directed spectrum = free probability (VERIFIED).**
+- On the primitive layer of (P0 + P1)/2, the rms radius is 0.553–0.554 for every p = 5..43, m ≤ 5.
+- The Haagerup–Larsen Brown measure of (u + v)/2, with u, v free Haar unitaries, has rms √(1 − ln 2) = 0.5539 and edge 1/√2 = 0.7071. The measured spectral radius is 0.66–0.73, at the edge up to finite size.
+- So every p-adic layer looks spectrally like a random pair of permutations (Basak–Cook–Zeitouni regime, SOURCED-unchecked), with no decay of the radius in m.
+- Untwisted control (phase removed): radius 1, as it must be.
+
+**Undirected expansion dies like 1/log q (VERIFIED; the qualitative fact is SOURCED).**
+- Measured: 1 − λ_max((B + B*)/2) = 0.287, 0.187, 0.151, 0.114, 0.085 for q = 5..3125. gap·log₂q = 0.98–1.08 for every q ≥ 100, prime powers and primes alike.
+- Klawe (FOCS 1981; SIAM J. Comput. 13 (1984)): graphs on ℤ/n defined by finitely many rational affine maps are never expanders. Our rate ≈ 1/log₂q is the measured form.
+- ‖B^t‖^{1/t} at t = log₂q rises 0.77 → 0.85: non-normal transients.
+- So the directed radius stays at the free-probability edge, while the symmetric gap closes.
+
+**What the slow mode is (VERIFIED, q = 3203 and 809).**
+- The top nontrivial eigenvector of the symmetrized operator has inverse participation ratio 6.4 (Gaussian 3).
+- Its largest entries are the reductions of low-height rationals: −1, −1/2, −1/4, −2, −2/3, −3/2, −3/4, 0, −4/3, −5/8, …
+  - Median height is 6 for the top 30 entries, against 41 for random residues (√q = 56).
+  - The masses on |x| ≤ q^{1/4} and |x + 1| ≤ q^{1/4} are 13× the uniform share.
+- So the Klawe obstruction is the global rational structure: near the fixed points 0 and −1, the graph mod q is a faithful copy of the dynamics on low-height rationals in ℚ, and it is the slow part.
+- **This is the archimedean/rational chart leaking into the finite one, and it is sign-sensitive.** For 3n + 1 the mode sits on negative rationals around the fixed point −1 of (3x + 1)/2. For 3n − 1, negation conjugates the operator, so the spectrum is identical (§5), but the mode sits on positive rationals around +1.
+- **Refinement of §5 (INFERENCE).** Eigenvalues are sign-blind. Eigenvectors are not, through their height-localization.
+
+**Reading (INFERENCE).** In the finite-field lens, size enters through height: residues that are reductions of small rationals carry the real dynamics. A statement about low-height eigenvector mass is a statement that sees the sign. This is the first object in the grind with both a finite-field definition and sign-sensitivity. Next: how the slow-mode mass on the height ball scales with q, and whether it sits on the 3n − 1 cycles (rationals 5, 7, 17, … mod q, i.e. positive integers for d = −1, negative for d = +1).

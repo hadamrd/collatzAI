@@ -3657,3 +3657,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Collision excess: mod 3^k 1.14 → 5.68 (it reproduces the reviewer's numbers); mod prime p ≈ 3^k 0.28–0.80, a deficit.
   - The control mod 2·3^k equals mod 3^k (after fixing the odd-c normalization).
   - The tie singularity is 3-adic only (VERIFIED, k ≤ 13). Next: the mod-p deficit.
+- 2026-12-29, **duality grind, iteration 8** (duality.md §9, e455, e455b, e455c). The graph on ℤ/p^m, p ≥ 5.
+  - Layers = twisted Cayley graphs.
+  - Directed spectrum: the free Brown measure (rms 0.554).
+  - Symmetric gap ≈ 1/log₂q (Klawe).
+  - The slow mode lives on low-height rationals near −1 and 0. It is sign-sensitive in its eigenvectors only.
