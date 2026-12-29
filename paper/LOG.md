@@ -3596,3 +3596,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e434 run at θ = 0.5002, 0.5001, 0.50005, 0.50001 (all pass) and at 0.5000025, 0.500001 (both fail).
   - **CORRECTION**: the root part does not close for every θ > ½. λ − A₂ ≈ 9.4e−6 is a constant floor of the mod-18 model (wall §7.30, I69).
   - Reviews back on: the note goes to a fresh hostile reviewer.
+- 2026-12-29, **audit of two old notes** (paper/old_notes_audit.md, e444, e445).
+  - "Theorem XI" (inverse-graph determinant): VERIFIED for n ≤ 300 and PROVED (elementary: Zolotarev plus det(I + partial injection)). But it depends on the residue representative (the wrong variant changes it for 11 of the n < 120), so it has no arithmetic meaning.
+  - "Exact spectrum 5/6": the numbers are right but the proof is wrong for r ≥ 2 (m/2 is even). Correct proof: lump to ℤ/2^r, where every column sums to w_e + w_o. So ρ is the sum of the weights, with no Collatz content.
+  - Lesson: mod 2^r·3^s the primes decouple.
