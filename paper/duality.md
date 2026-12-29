@@ -126,3 +126,8 @@ Grind programme: each iteration is one experiment or proof step, with a step bac
 - The dimension form of transversality (Shmerkin 2019, Wu 2019: dim(A ∩ B) ≤ max(0, dim A + dim B − 1) for ×2- and ×3-invariant sets in ℝ, which settles Furstenberg's intersection conjecture) would give 0.95 + 0.95 − 1 = 0.90 > 0 here. It forbids nothing.
 - So the two-chart idea of §3 does not escape the deficit η: P(r_v = m_v) ≈ 1/min(2^L, 3^k) gives W·3^{−k} = 3^{−ηk} again.
 - **Kill (of the §3 target in its naive form):** a joint two-chart *statistic* is still a statistic. Only something that sees the full-scale wrap-around exactly (Baker / continued fractions of log₂3, as in Steiner, Simons–de Weger and Eliahou) can exclude cycles. That is a pointwise tool of Diophantine-approximation type, and it says nothing about divergence.
+
+**§2 addendum (e450d, k ≤ 14).** At μ = 2 the fixed-shape Q′_k = 1.735, 1.790, …, 2.206, 2.268 for k = 5..14.
+- Increments: 0.0550, 0.0582, 0.0549, 0.0573, 0.0606, 0.0611, 0.0617, 0.0622, 0.0624.
+- Ratios: 1.0317 → 1.0283, decreasing.
+- A fixed exponential rate would hold the ratio constant, so the data favours linear growth with a slope still converging (≈ 0.063–0.065?). "Linear" stays INFERENCE at k ≤ 14; the earlier "linear" in §2 is downgraded to this wording.

@@ -3637,3 +3637,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Cycle ⟺ the 2-adic chart r_v equals the 3-adic chart m_v. The 2-adic chart reads the prefix, the 3-adic chart the suffix.
   - Their joint χ²/dof falls from 87 at (2, 1) to 4.3 at (8, 4), with φ ≈ 0.02 from the shape. The wrong variant gives 440–630.
   - Transversality bounds (Shmerkin/Wu) give 0.90 > 0, so the naive two-chart statistic is KILLED. Only full-scale Diophantine tools see the wrap-around.
+- 2026-12-29: e450d extends μ = 2 fixed-shape Q′ to k = 14. Increments rise to 0.0624 while the ratios fall from 1.032 to 1.028. This favours linear over exponential growth; the "linear" claim stays INFERENCE.
