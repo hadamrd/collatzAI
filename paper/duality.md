@@ -193,3 +193,33 @@ Verdict: HOLDS WITH CAVEATS for the algebra of §1; WRONG or overclaimed in seve
 **Reading (INFERENCE).**
 - The "spectral sieve" of the old notes lives here. Its main term is the heuristic, its error term is the whole problem, and its operator cannot see the sign.
 - What could still distinguish ±1 is the arithmetic of the family {|2^L − 3^k|}: which primes divide which D and how D sits relative to C(L, k). That is again the Baker / continued-fraction side (CORRECTION 8), not spectral theory.
+
+## 7. Step back after six iterations: what the duality is, and where the wall sits in each chart (INFERENCE unless labelled)
+
+**The equivalence chain that actually holds.**
+- (i) Cycle words ⟷ D | c_v (finite field, e448) ⟷ the trivial plus nontrivial spectrum of P0 + zP1 mod |D| (S1, PROVED).
+- (ii) Small Syracuse residues m_v ⟷ backward-tree ancestor counts (B3′, PROVED).
+- (iii) Those ancestor counts, λ-weighted, are exactly Tao's Syracuse law. This is the Krasikov–Lagarias system (syracuse_tilt.md §1, §11; kl_limit_theory.md; already in the repo).
+- So the finite-field/cycle lens and the Tao lens are linked by exact identities, and the link runs through the backward tree. That is the "duality" in the sense the grind could establish.
+- The "three primes, one deficit" picture is just the classical constants: Lagarias–Weiss μ_c, θ₁, and Terras–Lagarias η.
+
+**Where each chart is blind.**
+
+| chart | what it proves well | exact blind spot | evidence |
+|---|---|---|---|
+| 3-adic (Tao, Q_n, Lemma D) | statistics in log density; L² for θ > ½ (Theorem A, CONJ D) | the suffix-tie singularity: A₂(μ) > 1 for every μ < 2, so L² fails throughout the regime where cycles and divergence live; pointwise needs size | review CORRECTION 1 (excess 1.14 → 6.76, k = 9..14) |
+| D-adic / finite field (sieve, spectrum) | exact equidistribution mod p \| D; trace formula | sign-blind (negation conjugates ±1); count-limited (main term C(L,k)/\|D\| < 1, error ≈ 1.35^L before cancellation) | e448, e453 |
+| 2-adic (Terras) | density of the stopping set, 2^{−ηL} | the digit tail 0̄ vs 1̄ (= the sign) is invisible to measure | e451 |
+| archimedean (Baker, continued fractions) | excludes cycle families pointwise and is sign-sensitive | cycles only; divergence untouched; finite families (m ≤ 91) | Steiner, Simons–de Weger, Hercher |
+| backward tree (KL) | pointwise lower bounds for every n (x^{0.84}) | lower bounds only; it cannot see an orbit escaping | ROADMAP, kl_limit_theory |
+
+**What the two lenses share.**
+- The 3-adic lens and the finite-field lens agree on the main term: the trivial eigenvalue, or the Lagarias–Weiss count.
+- They differ in exactly one structural respect. The 3-adic chart carries the suffix-tie singularity (words that agree at the end are 3-adically close), while the D-adic chart does not (e448: mod p | D the residues equidistribute exactly at ratio 1.0000).
+- So the L² obstruction behind Q_n → ∞ at θ = ½ is an artefact of the 3-adic coordinate, and it disappears mod D. But mod D the sign disappears too.
+- No single chart has both the sign and equidistribution. The only sign-sensitive tools are archimedean or Diophantine, and those are pointwise but have no equidistribution.
+
+**Decision (next).**
+- The finite-field lens is now closed as a route to new theorems: the KILLs are I80 and I81, plus the reviewer's points.
+- The one live structural question it produced is the coordinate dependence of the L² singularity: the 3-adic chart has it, the D-adic chart does not. In repo language: Q_n measured in a chart where suffix ties are not close.
+- Proposed next unit: the collision mass of c_v mod p for primes p not dividing D, on fixed shapes, as a function of p, against mod 3^k. Does the A₂ tie singularity appear only for p = 3? If so, the Lemma D obstruction at θ ≤ ½ is "3-adic geometry", and the tie mechanism is the precise thing Tao's method pays for by working 3-adically.

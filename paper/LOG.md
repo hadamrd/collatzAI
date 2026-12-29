@@ -3648,3 +3648,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Trace formula N = |D|⁻¹[z^k]Tr((P0 + zP1)^L), exact on 7 shapes (11 for the 17-cycle). The trivial eigenvalue gives the heuristic.
   - The spectrum mod 1631 and 6487 matches random permutations (rms 1.106 / 1.108). The trivial bound fails by 19×, then 47× (L = 13, 16).
   - Negation conjugates the d = ±1 pairs, so the lens is exactly sign-blind. The spectral sieve route is KILLED for cycles.
+- 2026-12-29, **duality grind, iteration 6: step back** (duality.md §7).
+  - Exact equivalence chain: cycle words ⟷ trace formula mod |D|; small Syracuse residues ⟷ backward tree ⟷ KL ⟷ Tao's law.
+  - Blind-spot table for five charts. No chart has both the sign and equidistribution.
+  - The finite-field lens is closed as a route to new theorems.
+  - Next: does the A₂ tie singularity appear mod p ≠ 3 on fixed shapes?
