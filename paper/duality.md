@@ -223,3 +223,26 @@ Verdict: HOLDS WITH CAVEATS for the algebra of §1; WRONG or overclaimed in seve
 - The finite-field lens is now closed as a route to new theorems: the KILLs are I80 and I81, plus the reviewer's points.
 - The one live structural question it produced is the coordinate dependence of the L² singularity: the 3-adic chart has it, the D-adic chart does not. In repo language: Q_n measured in a chart where suffix ties are not close.
 - Proposed next unit: the collision mass of c_v mod p for primes p not dividing D, on fixed shapes, as a function of p, against mod 3^k. Does the A₂ tie singularity appear only for p = 3? If so, the Lemma D obstruction at θ ≤ ½ is "3-adic geometry", and the tie mechanism is the precise thing Tao's method pays for by working 3-adically.
+
+## 8. The tie singularity is 3-adic only (iteration 7, e454)
+
+**Data (VERIFIED, exact DP).** Fixed shapes near μ = log₂3. Off-diagonal collision pairs of c_v, divided by the expectation for random throws on the admissible residues:
+
+| k | L | W | mod 3^k | mod p (prime ≈ 3^k, p ∤ D) | mod 2·3^k (control) |
+|---|---|---|---|---|---|
+| 9 | 14 | 1,287 | 1.141 | 0.666 (19687) | 1.141 |
+| 11 | 17 | 8,008 | 2.807 | 0.282 (177167) | 2.807 |
+| 12 | 19 | 31,824 | 3.764 | 0.454 (531457) | 3.764 |
+| 13 | 20 | 50,388 | 5.677 | 0.799 (1594331) | 5.677 |
+
+- The mod 3^k column reproduces the reviewer's numbers independently.
+- The control column has the 3-adic part inside it, so it must show the excess, and it reproduces mod 3^k exactly. The script prints twice these values because it normalizes by all residues mod 2. In fact c_v is always odd (the j₀ = 0 term is 3^{k−1}), so the admissible set is the same size as mod 3^k; halving the printed values gives this column.
+- Mod a prime p of the same size there is **no excess**. There is a deficit: the words collide less than random throws (0.28–0.80, erratic in k). Expected pair counts are 1.3e2–1.6e3, so the deficit is significant. Its cause is not identified. The c_v are distinct integers spread over [0, 3^k·2^{L−k}], so mod p collisions come only from wrap-around.
+
+**Reading (INFERENCE).**
+- The A₂ > 1 suffix-tie mechanism, which drives Q_n → ∞ for θ ≤ ½ and was found at the cycle line by the review, is a property of the 3-adic coordinate. It is not a property of the word set: in a prime coordinate of the same size it is absent.
+- Tao's method has to work 3-adically, because the Syracuse map is affine in ℤ₃ with unit multipliers. In the sparse regime it inherits this singularity, which is one concrete form of the price it pays (log density, critical θ = ½).
+- This does not touch Lemma D, which is a statement about the 3-adic measure itself.
+- It does say that the obstruction at θ ≤ ½ belongs to the 3-adic lens, not to Collatz. A pointwise method in another coordinate would not meet it. But per §5 such a method meets the sign-blindness instead.
+
+**Next (open).** Explain the mod-p deficit. Is it the real-line distribution of c_v, i.e. a repulsion from the archimedean structure? If so it would be the first statistic seen here where the archimedean chart leaks into a finite coordinate. Test against a model of distinct random integers with the same real-line law.

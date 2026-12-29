@@ -3653,3 +3653,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Blind-spot table for five charts. No chart has both the sign and equidistribution.
   - The finite-field lens is closed as a route to new theorems.
   - Next: does the A₂ tie singularity appear mod p ≠ 3 on fixed shapes?
+- 2026-12-29, **duality grind, iteration 7** (duality.md §8, e454).
+  - Collision excess: mod 3^k 1.14 → 5.68 (it reproduces the reviewer's numbers); mod prime p ≈ 3^k 0.28–0.80, a deficit.
+  - The control mod 2·3^k equals mod 3^k (after fixing the odd-c normalization).
+  - The tie singularity is 3-adic only (VERIFIED, k ≤ 13). Next: the mod-p deficit.
