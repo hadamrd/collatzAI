@@ -3607,3 +3607,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Lemma H needed a fix for cosets containing leaves (C ≲ 4.5). Theorem R is superfluous.
   - The root floor is the known θ₁₈.
   - Six CORRECTIONs are in the note's §7. Next: the offset-6 lock loop weight.
+- 2026-12-29, **old ideas corrected** (old_notes_audit.md §C, e447).
+  - Full inverse Collatz matrix mod n: det formula via the orders of 6 (PROVED, elementary; VERIFIED n ≤ 160). Singular iff ord_n(6) is even (gcd(n, 30) = 1), so it is invertible for density 1/3 of primes (VERIFIED to 10⁶).
+  - Inverse Collatz random walk mod p: t_mix ≈ 1.2·log₂ p, Mersenne primes included. Without the shift it never mixes, and the −1 twin is identical. Probably in the Hildebrand / Breuillard–Varjú family: not claimed new.
+  - Next: equidistribution mod p of the true constrained predecessor tree.

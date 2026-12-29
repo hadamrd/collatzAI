@@ -28,3 +28,33 @@ Graph on ℤ/n with gcd(n, 6) = 1: edges i → 2i always, and i → (i − 1)/3 
 
 - **Both notes fail for one reason: modulo 2^r·3^s the two primes decouple.** 3 is a unit mod 2^r and 2 is a unit mod 3^s, so a modular operator sees each prime alone and returns trivial data. The interaction lives only where one prime's dynamics is read in the other prime's digits. That is exactly what Q_n does: the 3-adic law of the 2-adic word. A finite model that keeps the coupling has to be built that way, not by reducing mod 2^r·3^s.
 - **The determinant idea, done right, is the cycle side.** A determinant or zeta function that detects periodic points is meaningful mod D = 2^L − 3^k, where integer cycles of shape (L, k) are exactly the solutions of n·D = c_v (cycles_stepanov.md §1). The Z-track (collatz_zeta.md) is the place for it.
+
+## C. The old ideas, corrected and owned (e447, 2026-12-29)
+
+**C1. Full inverse Collatz matrix mod n (PROVED, elementary; VERIFIED n ≤ 160).**
+- Setup: gcd(n, 6) = 1, and A_n has edges i → 2i and i → (i − 1)/3 for every i. 3 is a unit, so no representative condition is needed and both edges are permutations.
+- **The formula.**
+  - det A_n = (2/n)·Π_{cycles of U} (1 − (−1)^{len}), with U(x) = (x − 1)/6 affine.
+  - For 5 ∤ n, U is conjugate to x ↦ x/6 (fixed point −1/5). Hence
+    det A_n = (2/n)·Π_{d | n} (1 − (−1)^{ord_d 6})^{φ(d)/ord_d 6}.
+- **Corollary.** For gcd(n, 30) = 1, A_n is singular iff ord_n(6) is even, because ord_d(6) divides ord_n(6) for d | n. Otherwise det A_n = ±2^{#orbits}.
+- Checks: 0 mismatches for the cycle formula, the order formula and the corollary. The wrong variants "iff ord_n(2) even" and "iff ord_n(3) even" each disagree on 14 values of n.
+- **Density.** The fraction of primes with ord_p(6) odd is 0.3312, 0.3333, 0.3333 at 10⁴, 10⁵, 10⁶. Control: ord_p(2) odd gives 0.2923 at 10⁶, against Hasse's 7/24 = 0.2917.
+  - The value 1/3 is the generic Hasse-type density (SOURCED from memory, not re-checked).
+  - **So A_p is invertible for only a third of primes.** The old note's "information is preserved for most primes" came from the representative artefact.
+
+**C2. The inverse Collatz random walk mod p mixes in about 1.2·log₂ p steps (VERIFIED).**
+- The walk: X → 2X or X → (X − 1)/3, probability ½ each. t_mix is TV < ¼, worst over 12 starts.
+- **Generic primes.** For 26 primes between 11 and 29819, t_mix/log₂ p = 1.15–1.23, flat. The entropy floor is log₂ p, since there is one bit per step.
+- **Mersenne primes.** These are the slow case for x → 2x + b (Chung–Diaconis–Graham, from memory). Here they mix just as fast: 8191, 131071 and 524287 give 1.15, 1.18, 1.16. The ×3 branch rescues them.
+- **Controls.**
+  - Without the shift (X → X/3) the walk never mixes, since 0 is fixed and the walk lives on multiplicative cosets. So the "+1" is what scrambles.
+  - The d = −1 twin X → (X + 1)/3 is conjugate by X → −X, and it gives identical t_mix up to the choice of starts.
+- **Prior art (SOURCED from memory, to be checked before any claim).**
+  - Random affine walks X_{n+1} = a_n X_n + b_n mod p: Hildebrand (1990s).
+  - Cut-off for ax + b walks: Breuillard–Varjú.
+  - An O(log p) bound for this walk may well be known or easy. Not claimed as new.
+- **What it means (INFERENCE).**
+  - The backward Collatz tree has positive entropy, one bit per level, so pointwise statements are possible there. That is why Krasikov–Lagarias can prove lower bounds on predecessor counts for *every* n.
+  - The forward orbit is a single path, so it has zero entropy, and the "+1" mixing has to come from the arithmetic alone.
+  - This is the forward/backward asymmetry in one line. The natural next object is equidistribution mod p of the true (constrained) depth-k predecessor set of a fixed n. There the branch (m·2^a − 1)/3 is allowed only for m ≢ 0 mod 3, with a in a parity class fixed by m mod 3. It is a joint chain on ℤ/9 × ℤ/p.
