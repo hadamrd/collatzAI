@@ -3708,3 +3708,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - It is **KNOWN**: El Jaouhari's Zenodo 24143728 (already in our notes: syracuse_tilt.md line 188, ROADMAP.md line 48) claims positive lower natural density, uniformly in a, and contains P1's harmonic argument. CORRECTION written in counting_rung.md.
   - My own failure: I skipped the ROADMAP / LOG grep before calling it new.
   - The real gap he identifies is the fixed-total (microcanonical) atom floor.
+- 2026-12-30, **e464, least atom to n = 16** (0.0429). It matches the review's exact values to n = 15.
+  - The fits cannot separate a power-law decay from a floor ℓ ∈ [0, 0.036]: the numerics are uninformative for (F) at this depth.
+  - Next: the Lean audit of El Jaouhari's conditioned-residue-laws (Zenodo 24143728 Thm C). User OK'd the elan install (done: elan 4.5.0).

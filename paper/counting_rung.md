@@ -52,3 +52,9 @@ The same holds for the set of n ≥ 1 whose Collatz orbit reaches 1, taking R = 
   - LOG.md around line 1031: Mazur (Sept 2026), positive lower density, Lean (reported).
 - So P1 is the easy half of a known (claimed) result. SOURCED as subsumed.
 - **Kept, as a tension:** our exact least atoms 0.0771, 0.0609, 0.0529, 0.0469, 0.0441 (n = 7, 10, 12, 14, 15) decay like n^−0.79 with no flattening. This is compatible with ℓ > 0 only if ℓ is very small.
+
+## Floor stress test (e464, n ≤ 16; VERIFIED, matches the review's exact values to n = 15)
+- Least normalized unit atom, n = 9..16: 0.0667, 0.0609, 0.0545, 0.0529, 0.0501, 0.0469, 0.0441, **0.0429**. Successive ratios are 0.94–0.97.
+- Three fits on n ≥ 9 are equally good (rms 7–8e−4): power law n^−0.77; ℓ + c·n^−1.47 with ℓ = 0.025; ℓ + c·0.81^n with ℓ = 0.036.
+- **Undecided.** The data neither support nor threaten (F) at n ≤ 16. A meaningful test needs n large enough that a power law and a floor of order 10^−2 separate. Rough guess n ≳ 25 (INFERENCE), out of reach by direct computation.
+- The argmin residue wanders (−164, 2023, …, −17510744). It is not a small rational. The atom at −1 grows like (3/2)^n (resonance, as known).
