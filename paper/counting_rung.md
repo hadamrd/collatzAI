@@ -1,6 +1,6 @@
 # The counting rung: atom floor ⇒ harmonic mass per generation (started 2026-12-30)
 
-Nothing here proves Collatz. Labels as in ROADMAP.md. **Status: DRAFT, under hostile review.** Until the review returns, treat every claim below as unchecked.
+Nothing here proves Collatz. Labels as in ROADMAP.md. **Status after hostile review (2026-12-30):** P1 is PROVED (paper), conditional on (F), and it is **NOT NEW**. See the CORRECTION at the end.
 
 ## Setting
 
@@ -23,7 +23,7 @@ Nothing here proves Collatz. Labels as in ROADMAP.md. **Status: DRAFT, under hos
 Let R be odd with 3 ∤ R, and suppose R is not Syracuse-periodic. Assume (F). Then:
 
 1. For every n: Σ_{y ∈ Pred_n(R)} 1/y ≥ 3^n P(Syrac_n ≡ R)/R ≥ c/R.
-2. Fix μ > μ*, where μ* ≈ 5.35 solves μ(1 − H₂(1/μ)) = log₂3. Then for every n, Σ_{y ∈ Pred_n(R), y ≤ R·2^{(μ − log₂3)n}} 1/y ≥ (c − ε_n)/R with ε_n → 0 exponentially.
+2. Fix μ > μ*, where μ* ≈ 5.28 solves (CORRECTION: first written as ≈ 5.35) μ(1 − H₂(1/μ)) = log₂3. Then for every n, Σ_{y ∈ Pred_n(R), y ≤ R·2^{(μ − log₂3)n}} 1/y ≥ (c − ε_n)/R with ε_n → 0 exponentially.
 3. Consequently Σ_{y ∈ Pred(R), y ≤ x} 1/y ≥ c′ log x − C′ for all x ≥ 2, with c′ = c/(R(μ − log₂3) ln 2). So **Pred(R) has positive lower logarithmic density.**
 4. Hence it has positive upper natural density: if #Pred(R) ∩ [1, t] = o(t), the harmonic sum would be o(log x).
 
@@ -43,3 +43,12 @@ The same holds for the set of n ≥ 1 whose Collatz orbit reaches 1, taking R = 
   - the generation disjointness;
   - the bijection;
   - an existing statement in the literature.
+
+**CORRECTION (2026-12-30, hostile review; scripts in the session scratchpad review4).**
+- **Steps.** Every step checks out exactly. The bijection with Pred_n(R) matched brute force for R ∈ {5, 7, 11, 13, 17}, n ≤ 5. FloorAt is literally (F). The large-deviation constant is μ* = 5.283, not 5.35. Step 1's first formula is garbled; the "precisely" form is right.
+- **"What would be new" is WRONG, and the prior-art rule was skipped.** Our own notes already list stronger claims:
+  - syracuse_tilt.md around line 188, ROADMAP.md line 48 and LOG.md line 903: El Jaouhari, Zenodo 24143728 (11 Nov 2026), Theorem C, π_a(X) ≥ cX/a uniformly in a. That is positive LOWER NATURAL density, unrefereed.
+  - His paper has a section "Harmonic predecessor mass" with exactly P1's ingredients. He explains that the marginal floor alone gives only this, and that linear counts need conditioned (fixed-total) atoms.
+  - LOG.md around line 1031: Mazur (Sept 2026), positive lower density, Lean (reported).
+- So P1 is the easy half of a known (claimed) result. SOURCED as subsumed.
+- **Kept, as a tension:** our exact least atoms 0.0771, 0.0609, 0.0529, 0.0469, 0.0441 (n = 7, 10, 12, 14, 15) decay like n^−0.79 with no flattening. This is compatible with ℓ > 0 only if ℓ is very small.

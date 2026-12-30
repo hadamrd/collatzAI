@@ -3703,3 +3703,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The per-generation inequality Σ_{y ∈ Pred_n(R)} R/y ≥ 3^n P(Syrac_n ≡ R) is VERIFIED for R = 5, n ≤ 12. The atom at 5 is 0.55 → 0.46 for n = 10..12; the least unit atom is 0.053 at n = 12.
   - With El Jaouhari's floor (F), it gives P1: a positive lower logarithmic density for Pred(R), hence a positive upper density. DRAFT; hostile review and prior-art check launched.
   - Prior-art grep of his Lean release: no log-density statement.
+- 2026-12-30, **hostile review of P1 (I88).**
+  - The deduction holds (exact checks; μ* corrected to 5.28).
+  - It is **KNOWN**: El Jaouhari's Zenodo 24143728 (already in our notes: syracuse_tilt.md line 188, ROADMAP.md line 48) claims positive lower natural density, uniformly in a, and contains P1's harmonic argument. CORRECTION written in counting_rung.md.
+  - My own failure: I skipped the ROADMAP / LOG grep before calling it new.
+  - The real gap he identifies is the fixed-total (microcanonical) atom floor.
