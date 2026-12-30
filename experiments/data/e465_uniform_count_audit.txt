@@ -1,0 +1,12 @@
+a=1 X=   10000 untimed*a/X=1.000  clock 0.8xcrit: 0.5169  clock 0.9xcrit: 0.5633  clock 1.0xcrit: 0.6154  clock 1.1xcrit: 0.6596
+a=1 X=  100000 untimed*a/X=1.000  clock 0.8xcrit: 0.4758  clock 0.9xcrit: 0.5524  clock 1.0xcrit: 0.6168  clock 1.1xcrit: 0.6870
+a=1 X= 1000000 untimed*a/X=1.000  clock 0.8xcrit: 0.4276  clock 0.9xcrit: 0.5252  clock 1.0xcrit: 0.6150  clock 1.1xcrit: 0.6975
+a=1 X=10000000 untimed*a/X=1.000  clock 0.8xcrit: 0.3995  clock 0.9xcrit: 0.5021  clock 1.0xcrit: 0.6163  clock 1.1xcrit: 0.7123
+a=5 X=   10000 untimed*a/X=4.700  clock 0.8xcrit: 2.0375  clock 0.9xcrit: 2.2965  clock 1.0xcrit: 2.4935  clock 1.1xcrit: 2.6980
+a=5 X=  100000 untimed*a/X=4.687  clock 0.8xcrit: 1.8602  clock 0.9xcrit: 2.1445  clock 1.0xcrit: 2.4739  clock 1.1xcrit: 2.7319
+a=5 X= 1000000 untimed*a/X=4.689  clock 0.8xcrit: 1.6495  clock 0.9xcrit: 2.0775  clock 1.0xcrit: 2.4373  clock 1.1xcrit: 2.8291
+a=5 X=10000000 untimed*a/X=4.690  clock 0.8xcrit: 1.5496  clock 0.9xcrit: 2.0006  clock 1.0xcrit: 2.4462  clock 1.1xcrit: 2.8693
+a=7 X=   10000 untimed*a/X=1.294  clock 0.8xcrit: 0.9268  clock 0.9xcrit: 1.0171  clock 1.0xcrit: 1.0822  clock 1.1xcrit: 1.1459
+a=7 X=  100000 untimed*a/X=1.340  clock 0.8xcrit: 0.8480  clock 0.9xcrit: 0.9841  clock 1.0xcrit: 1.0890  clock 1.1xcrit: 1.1634
+a=7 X= 1000000 untimed*a/X=1.334  clock 0.8xcrit: 0.7910  clock 0.9xcrit: 0.9415  clock 1.0xcrit: 1.0504  clock 1.1xcrit: 1.1339
+a=7 X=10000000 untimed*a/X=1.337  clock 0.8xcrit: 0.7070  clock 0.9xcrit: 0.8906  clock 1.0xcrit: 1.0196  clock 1.1xcrit: 1.1138

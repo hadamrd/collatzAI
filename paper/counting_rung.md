@@ -58,3 +58,24 @@ The same holds for the set of n ≥ 1 whose Collatz orbit reaches 1, taking R = 
 - Three fits on n ≥ 9 are equally good (rms 7–8e−4): power law n^−0.77; ℓ + c·n^−1.47 with ℓ = 0.025; ℓ + c·0.81^n with ℓ = 0.036.
 - **Undecided.** The data neither support nor threaten (F) at n ≤ 16. A meaningful test needs n large enough that a power law and a floor of order 10^−2 separate. Rough guess n ≳ 25 (INFERENCE), out of reach by direct computation.
 - The argmin residue wanders (−164, 2023, …, −17510744). It is not a small rational. The atom at −1 grows like (3/2)^n (resonance, as known).
+
+## Audit of El Jaouhari's uniform linear count (Zenodo 24143728, Thm C) — in progress
+
+**Statement read (Lean, `conditioned-residue-laws/PaperUniformCountMain.lean`).** `PaperUniformCountMainStatement`:
+- ∃ c > 0 such that for all a > 0 with 3 ∤ a and all X ≥ a, cX/a ≤ #{1 ≤ x ≤ X : ∃ j ≤ (2/log(4/3))·log(X/a), T^j(x) = a}. The same bound holds untimed, and for the ordinary map.
+- For b < 2/log(4/3), the timed count of a = 1 at clock b·log X is o(X).
+- Definitions are faithful: T(m) = m/2 or (3m+1)/2 on ℤ, and the ordinary map is x/2 or 3x+1.
+- The C++ certificate is used only for Thm D, not for B or C (paper TeX, §Formal verification).
+- Code scan: no IO, extern, native_decide or sorry. The run_cmd blocks are axiom checks.
+
+**e465 (VERIFIED, exact, all m ≤ 10^7), timed count · a/X:**
+
+| clock | a = 1 | a = 5 | a = 7 |
+|---|---|---|---|
+| critical | 0.616 (stable) | 2.45 | 1.02 |
+| 0.8× critical | 0.52 → 0.40 (decaying) | 2.04 → 1.55 | 0.79 → 0.71 |
+| 1.1× critical | grows | grows | grows |
+
+Consistent with both clauses. Since c is existential, clause 1 is not numerically falsifiable.
+
+Build and axiom replay: pending.
