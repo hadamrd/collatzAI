@@ -3695,3 +3695,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Audit: e462, exact rationals. C* = 9/(1 − ρ) = 132634.57 and 3469.35, so both new constants are optimal for the criterion.
   - The contributor reports `lake build` plus an axiom audit (standard three axioms).
   - **Our leanchecker replay is pending** (no Lean toolchain in this container). The new theorems stay LEAN-pending until it is run.
+- 2026-12-30: **archived the remaining scratch work for the duality / reverse-graph line.**
+  - Scripts: e449c (small residues, B3), e449d (B3 edges), e458d (mirror criterion), with data/e458c_1000_1400.txt.
+  - Both reviewers' scripts and outputs: experiments/reviews/, behind CORRECTIONs 1–15.
+  - Downloads were excluded.

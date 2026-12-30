@@ -1,0 +1,2 @@
+H= 65536 N= 5024389 lam [0.968039 0.961662 0.952621] gap 0.03196 gap*log2H 0.511 gap*log2H^2 8.18 | BFS from 0: reach 1.000 ecc 34 mean 18.3 gap*ecc 1.087 gap*ecc^2 36.95 (72s)
+H=131072 N=11053805 lam [0.97055  0.964837 0.956868] gap 0.02945 gap*log2H 0.501 gap*log2H^2 8.51 | BFS from 0: reach 1.000 ecc 36 mean 19.4 gap*ecc 1.060 gap*ecc^2 38.17 (163s)

@@ -1,0 +1,11 @@
+q=1607 lam2,3 0.904602,0.904602 sign bias (top-2 density, e459 pair set) 1.263
+q=3209 lam2,3 0.915331,0.915331 sign bias (top-2 density, e459 pair set) 1.219
+q=6421 lam2,3 0.924746,0.924746 sign bias (top-2 density, e459 pair set) 1.200
+q=12809 lam2,3 0.932720,0.932720 sign bias (top-2 density, e459 pair set) 1.157
+q=25601 lam2,3 0.939539,0.939539 sign bias (top-2 density, e459 pair set) 1.142
+q=51203 lam2,3 0.945495,0.945495 sign bias (top-2 density, e459 pair set) 1.141
+q=102407 lam2,3 0.950641,0.950641 sign bias (top-2 density, e459 pair set) 1.119
+q=204803 lam2,3 0.955104,0.955104 sign bias (top-2 density, e459 pair set) 1.106
+q=409609 lam2,3 0.959006,0.959006 sign bias (top-2 density, e459 pair set) 1.086
+q=1000003 lam2,3 0.963357,0.963357 sign bias (top-2 density, e459 pair set) 1.078
+q=4000037 lam2,3 0.968881,0.968881 sign bias (top-2 density, e459 pair set) 1.061
