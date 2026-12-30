@@ -3686,3 +3686,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The box sign bias is shape-dependent; mod q it decays as ~29/(log₂q)².
   - Prior art: Cilleruelo / Fiz Pontiveros (Helfgott survey).
   - The finite-field lens is closed.
+- 2026-12-30, **holomorphic lens, first unit** (holomorphic.md, e461).
+  - Multiplier 3^k/2^L: positive 3n + 1 cycles are attracting, positive 3n − 1 cycles repelling (PROVED, one line).
+  - The real critical point beside each integer m sits at distance ≈ 0.101/m for even m.
+  - It shadows m's orbit for d = +1 (394/400) and never for d = −1 (0/400).
+  - So the Fatou critical-point cost is vacuous: KILL as a lever.
