@@ -3691,3 +3691,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The real critical point beside each integer m sits at distance ≈ 0.101/m for even m.
   - It shadows m's orbit for d = +1 (394/400) and never for d = −1 (0/400).
   - So the Fatou critical-point cost is vacuous: KILL as a lever.
+- 2026-12-30, **external PR #1 merged** (contributor aaddbda, merge commit d4de020 on main). It adds sharper Theorem A constants in BetA10c: C = 132635 at θ = 63/125 (was 150000) and C = 3470 at θ = 101/200 (was 3500), plus the neighbour statements (the criterion fails at 132634 and 3469).
+  - Audit: e462, exact rationals. C* = 9/(1 − ρ) = 132634.57 and 3469.35, so both new constants are optimal for the criterion.
+  - The contributor reports `lake build` plus an axiom audit (standard three axioms).
+  - **Our leanchecker replay is pending** (no Lean toolchain in this container). The new theorems stay LEAN-pending until it is run.
