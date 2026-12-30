@@ -95,4 +95,7 @@ Consistent with both clauses. Since c is existential, clause 1 is not numericall
   - A meta-walk of the closure (54,612 constants, 5,737 of them from the project) finds no sorryAx, ofReduceBool or trustCompiler. Only the three standard axioms appear, and the opaques are Mathlib/core only.
   - The conditioned-atom floor (`full_paper_central_atoms`) and Tao mixing (`taoProp114FineScaleMixing`) are theorems in the closure, not hypotheses. The dependency packages are clean upstream checkouts.
   - The test files are in experiments/audits/eljaouhari_uniform_count/.
-- Still to do: the result of the `--fresh` kernel replay; an independent mathematical reading of the Thm B proof (conditioned floor).
+- **Kernel replay from scratch: PASSED.** `leanchecker --fresh PaperUniformCountMain` (replayFromFresh: the whole closure, Mathlib included, re-added through the kernel) exited 0 after 787 s with no errors.
+- **Overall (2026-12-30):** El Jaouhari's uniform linear count is VERIFIED-by-replay here: build, axioms, our own restatement, closure walk and fresh kernel replay. That gives a positive lower density of positive integers reaching 1 under 3x+1.
+  - It is a third-party result, unrefereed. The constant c is non-effective. It is not a proof that every orbit reaches 1.
+  - Remaining trust gap: an independent mathematical reading of the conditioned floor (Thm B). Trust in the Lean toolchain v4.30.0-rc2 is the usual caveat.

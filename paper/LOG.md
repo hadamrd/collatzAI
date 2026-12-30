@@ -3719,3 +3719,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-30: **statement-weakness review of El Jaouhari's uniform count: FAITHFUL.**
   - Our restatement means what it says. The conditioned floor and the mixing input are proved inside the closure. Only the standard axioms appear (meta-walk of 54,612 constants).
   - `--fresh` leanchecker is still running.
+- 2026-12-30: **`leanchecker --fresh` on PaperUniformCountMain PASSED** (787 s).
+  - El Jaouhari's positive lower density of integers reaching 1 is now VERIFIED-by-replay in our container: build, axioms, our restatement, FAITHFUL statement review, fresh kernel replay.
+  - Third party, unrefereed, c non-effective.
+  - Next: a mathematical reading of his Thm B (the conditioned floor), and what it implies for our θ-programme (Lemma D, the per-shell bounds).
