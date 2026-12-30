@@ -1,0 +1,40 @@
+info: PositiveDensityClosure.lean:117:0: POSITIVE_DENSITY_CLOSURE_CHECKED|SyracuseReport.positive_density_zero_eventual_subset|[propext,
+info: PositiveDensityClosure.lean:117:0: POSITIVE_DENSITY_CLOSURE_CHECKED|SyracuseReport.positive_density_zero_union|[propext, Classical.choice, Quot.sound]
+info: PositiveDensityClosure.lean:117:0: POSITIVE_DENSITY_CLOSURE_CHECKED|SyracuseReport.positive_density_zero_bounded|[propext, Classical.choice, Quot.sound]
+info: PositiveDensityClosure.lean:117:0: POSITIVE_DENSITY_CLOSURE_CHECKED|SyracuseReport.full_positive_density_closure|[propext, Classical.choice, Quot.sound]
+info: PositiveDensityClosure.lean:117:0: FULL_POSITIVE_DENSITY_CLOSURE_CHECKED|SyracuseReport.full_positive_density_closure
+info: FastHitClock.lean:85:0: FAST_HIT_CLOCK_CHECKED|SyracuseReport.shortcut_iterate_size_lower|[propext, Classical.choice, Quot.sound]
+info: FastHitClock.lean:85:0: FAST_HIT_CLOCK_CHECKED|SyracuseReport.genuine_hit_after_log_clock|[propext, Classical.choice, Quot.sound]
+info: FastHitClock.lean:85:0: FAST_HIT_CLOCK_CHECKED|SyracuseReport.dyadic_clock_eventually_lower|[propext, Classical.choice, Quot.sound]
+info: FastHitClock.lean:85:0: FAST_HIT_CLOCK_CHECKED|SyracuseReport.fast_set_zero_density|[propext, Classical.choice, Quot.sound]
+info: FastHitClock.lean:85:0: FAST_HIT_CLOCK_CHECKED|SyracuseReport.fast_set_mono|[propext, Classical.choice, Quot.sound]
+info: FastHitClock.lean:85:0: FAST_HIT_CLOCK_CHECKED|SyracuseReport.full_fast_hit_clock|[propext, Classical.choice, Quot.sound]
+info: FastHitClock.lean:85:0: FULL_FAST_HIT_CLOCK_CHECKED|SyracuseReport.full_fast_hit_clock
+info: FastSetStep.lean:54:0: FAST_SET_STEP_CHECKED|SyracuseReport.fast_set_step_pointwise|[propext, Classical.choice, Quot.sound]
+info: FastSetStep.lean:54:0: FAST_SET_STEP_CHECKED|SyracuseReport.fast_set_step_eventual_subset|[propext, Classical.choice, Quot.sound]
+info: FastSetStep.lean:54:0: FAST_SET_STEP_CHECKED|SyracuseReport.fast_set_density_step|[propext, Classical.choice, Quot.sound]
+info: FastSetStep.lean:54:0: FAST_SET_STEP_CHECKED|SyracuseReport.full_fast_set_step|[propext, Classical.choice, Quot.sound]
+info: FastSetStep.lean:54:0: FULL_FAST_SET_STEP_CHECKED|SyracuseReport.full_fast_set_step
+info: FastBudgetSequence.lean:117:0: FAST_BUDGET_SEQUENCE_CHECKED|SyracuseReport.fastBudgetSeq_nonneg|[propext, Classical.choice, Quot.sound]
+info: FastBudgetSequence.lean:117:0: FAST_BUDGET_SEQUENCE_CHECKED|SyracuseReport.fastBudgetSeq_closed_form|[propext, Classical.choice, Quot.sound]
+info: FastBudgetSequence.lean:117:0: FAST_BUDGET_SEQUENCE_CHECKED|SyracuseReport.fastBudgetSeq_tendsto|[propext, Classical.choice, Quot.sound]
+info: FastBudgetSequence.lean:117:0: FAST_BUDGET_SEQUENCE_CHECKED|SyracuseReport.critical_clock_from_endpoint_beta|[propext, Classical.choice, Quot.sound]
+info: FastBudgetSequence.lean:117:0: FAST_BUDGET_SEQUENCE_CHECKED|SyracuseReport.fast_budget_parameters|[propext, Classical.choice, Quot.sound]
+info: FastBudgetSequence.lean:117:0: FAST_BUDGET_SEQUENCE_CHECKED|SyracuseReport.exists_fast_budget_horizon|[propext, Classical.choice, Quot.sound]
+info: FastBudgetSequence.lean:117:0: FAST_BUDGET_SEQUENCE_CHECKED|SyracuseReport.full_fast_budget_sequence|[propext, Classical.choice, Quot.sound]
+info: FastBudgetSequence.lean:117:0: FULL_FAST_BUDGET_SEQUENCE_CHECKED|SyracuseReport.full_fast_budget_sequence
+info: SubcriticalFastDensity.lean:40:0: SUBCRITICAL_FAST_DENSITY_CHECKED|SyracuseReport.fast_budget_seq_density_zero|[propext, Classical.choice, Quot.sound]
+info: SubcriticalFastDensity.lean:40:0: SUBCRITICAL_FAST_DENSITY_CHECKED|SyracuseReport.subcritical_fast_set_density_zero|[propext,
+info: SubcriticalFastDensity.lean:40:0: SUBCRITICAL_FAST_DENSITY_CHECKED|SyracuseReport.full_subcritical_fast_density|[propext, Classical.choice, Quot.sound]
+info: SubcriticalFastDensity.lean:40:0: FULL_SUBCRITICAL_FAST_DENSITY_CHECKED|SyracuseReport.full_subcritical_fast_density
+info: FixedCutoffFastDensity.lean:105:0: FIXED_CUTOFF_FAST_DENSITY_CHECKED|SyracuseReport.large_source_log_budget|[propext, Classical.choice, Quot.sound]
+info: FixedCutoffFastDensity.lean:105:0: FIXED_CUTOFF_FAST_DENSITY_CHECKED|SyracuseReport.fixed_cutoff_fast_count_bound|[propext, Classical.choice, Quot.sound]
+info: FixedCutoffFastDensity.lean:105:0: FIXED_CUTOFF_FAST_DENSITY_CHECKED|SyracuseReport.sublinear_power_ratio_tendsto|[propext, Classical.choice, Quot.sound]
+info: FixedCutoffFastDensity.lean:105:0: FIXED_CUTOFF_FAST_DENSITY_CHECKED|SyracuseReport.fixed_cutoff_fast_count_density_zero|[propext,
+info: FixedCutoffFastDensity.lean:105:0: FIXED_CUTOFF_FAST_DENSITY_CHECKED|SyracuseReport.integer_fixed_cutoff_fast_density_zero|[propext,
+info: FixedCutoffFastDensity.lean:105:0: FIXED_CUTOFF_FAST_DENSITY_CHECKED|SyracuseReport.full_paper_leading_clock_sharpness|[propext,
+info: FixedCutoffFastDensity.lean:105:0: FULL_FIXED_CUTOFF_FAST_DENSITY_CHECKED|SyracuseReport.full_paper_leading_clock_sharpness
+info: PaperUniformCountMain.lean:34:0: PAPER_UNIFORM_COUNT_MAIN_CHECKED|SyracuseReport.full_paper_uniform_count_main|[propext, Classical.choice, Quot.sound]
+info: PaperUniformCountMain.lean:34:0: FULL_PAPER_UNIFORM_COUNT_MAIN_CHECKED|SyracuseReport.full_paper_uniform_count_main
+Build completed successfully (4112 jobs).
+EXIT 0

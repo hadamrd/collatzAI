@@ -78,4 +78,15 @@ The same holds for the set of n ≥ 1 whose Collatz orbit reaches 1, taking R = 
 
 Consistent with both clauses. Since c is existential, clause 1 is not numerically falsifiable.
 
-Build and axiom replay: pending.
+**Build (2026-12-30, this container, elan 4.5.0, Lean v4.30.0-rc2, Mathlib 5450b53 from cache): PASSED**, 4112 jobs, 0 failures.
+- First pass: 8 modules hit the author's per-file `-M3072` threshold ("excessive memory consumption at 'interpreter'"). That is an environment failure, not a kernel rejection: WindowWordFamilies compiles with `-M8192` at a peak RSS of only 0.8 GB, and its axiom checks pass.
+- Local change, recorded: all 516 `-M3072`/`-M2048` flags in his lakefile were raised to `-M8192`. Nothing else differs (git diff). This is a resource knob only.
+- His check: `full_paper_uniform_count_main` depends only on [propext, Classical.choice, Quot.sound], and its type is defeq to `PaperUniformCountMainStatement`.
+
+**Our own audit** (`experiments/audits/eljaouhari_uniform_count/OurAudit.lean`, compiled against his build):
+- Our own `ourCollatz x = if x % 2 = 0 then x/2 else 3x+1` and our own `ourCount X = #{x ∈ [1, X] : ∃ j, ourCollatz^j x = 1}`.
+- `positive_density_reach_one : ∃ c > 0, ∀ X ≥ 1, c·X ≤ ourCount X` is derived from his theorem. Axioms: [propext, Classical.choice, Quot.sound] (VERIFIED).
+- leanchecker, module-level on PaperUniformCountMain: passed. The full-closure `--fresh` replay is running.
+- **Label:** VERIFIED-by-replay of a third-party, unrefereed Lean proof. It is not our result. The constant c is existential and not evaluated.
+- It says nothing about every orbit reaching 1: a positive proportion is not all.
+- Still to do: the fresh `--fresh` replay; a fresh-agent attempt to show the statement is weaker than it reads; a mathematical reading of Thm B's proof (the conditioned floor).

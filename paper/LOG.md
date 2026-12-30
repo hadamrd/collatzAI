@@ -3711,3 +3711,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-30, **e464, least atom to n = 16** (0.0429). It matches the review's exact values to n = 15.
   - The fits cannot separate a power-law decay from a floor ℓ ∈ [0, 0.036]: the numerics are uninformative for (F) at this depth.
   - Next: the Lean audit of El Jaouhari's conditioned-residue-laws (Zenodo 24143728 Thm C). User OK'd the elan install (done: elan 4.5.0).
+- 2026-12-30, **El Jaouhari's uniform linear count built and audited here.**
+  - Build: 4112 jobs, PASSED. Only the memory threshold was raised (−M3072 → −M8192, environment).
+  - Axioms standard. Our own restatement `OurAudit.positive_density_reach_one` (our own Collatz map, our own count) is derived from it: ∃ c > 0 ∀ X ≥ 1, cX ≤ #{x ≤ X : orbit hits 1}.
+  - Module leanchecker passed; `--fresh` replay running.
+  - Label: VERIFIED-by-replay, third party, unrefereed.
