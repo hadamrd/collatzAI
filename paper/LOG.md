@@ -3716,3 +3716,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Axioms standard. Our own restatement `OurAudit.positive_density_reach_one` (our own Collatz map, our own count) is derived from it: ∃ c > 0 ∀ X ≥ 1, cX ≤ #{x ≤ X : orbit hits 1}.
   - Module leanchecker passed; `--fresh` replay running.
   - Label: VERIFIED-by-replay, third party, unrefereed.
+- 2026-12-30: **statement-weakness review of El Jaouhari's uniform count: FAITHFUL.**
+  - Our restatement means what it says. The conditioned floor and the mixing input are proved inside the closure. Only the standard axioms appear (meta-walk of 54,612 constants).
+  - `--fresh` leanchecker is still running.

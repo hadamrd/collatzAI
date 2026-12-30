@@ -89,4 +89,10 @@ Consistent with both clauses. Since c is existential, clause 1 is not numericall
 - leanchecker, module-level on PaperUniformCountMain: passed. The full-closure `--fresh` replay is running.
 - **Label:** VERIFIED-by-replay of a third-party, unrefereed Lean proof. It is not our result. The constant c is existential and not evaluated.
 - It says nothing about every orbit reaching 1: a positive proportion is not all.
-- Still to do: the fresh `--fresh` replay; a fresh-agent attempt to show the statement is weaker than it reads; a mathematical reading of Thm B's proof (the conditioned floor).
+- **Statement-weakness review (fresh agent, 2026-12-30): FAITHFUL.**
+  - The quantifier order is ∃c ∀a ∀X, and the count is over positive integers. Orbits of positive integers stay positive (`ordinaryCollatz_iterate_pos`). Allowing j = 0 adds exactly 1, and the proof uses it only for bounded X/a.
+  - `decide +kernel` proves ordinaryPositivePredecessorCount 1 100 = 100.
+  - A meta-walk of the closure (54,612 constants, 5,737 of them from the project) finds no sorryAx, ofReduceBool or trustCompiler. Only the three standard axioms appear, and the opaques are Mathlib/core only.
+  - The conditioned-atom floor (`full_paper_central_atoms`) and Tao mixing (`taoProp114FineScaleMixing`) are theorems in the closure, not hypotheses. The dependency packages are clean upstream checkouts.
+  - The test files are in experiments/audits/eljaouhari_uniform_count/.
+- Still to do: the result of the `--fresh` kernel replay; an independent mathematical reading of the Thm B proof (conditioned floor).
