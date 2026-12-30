@@ -3699,3 +3699,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Scripts: e449c (small residues, B3), e449d (B3 edges), e458d (mirror criterion), with data/e458c_1000_1400.txt.
   - Both reviewers' scripts and outputs: experiments/reviews/, behind CORRECTIONs 1–15.
   - Downloads were excluded.
+- 2026-12-30, **counting rung** (counting_rung.md, e463, I88).
+  - The per-generation inequality Σ_{y ∈ Pred_n(R)} R/y ≥ 3^n P(Syrac_n ≡ R) is VERIFIED for R = 5, n ≤ 12. The atom at 5 is 0.55 → 0.46 for n = 10..12; the least unit atom is 0.053 at n = 12.
+  - With El Jaouhari's floor (F), it gives P1: a positive lower logarithmic density for Pred(R), hence a positive upper density. DRAFT; hostile review and prior-art check launched.
+  - Prior-art grep of his Lean release: no log-density statement.

@@ -1,0 +1,45 @@
+# The counting rung: atom floor ⇒ harmonic mass per generation (started 2026-12-30)
+
+Nothing here proves Collatz. Labels as in ROADMAP.md. **Status: DRAFT, under hostile review.** Until the review returns, treat every claim below as unchecked.
+
+## Setting
+
+- Syr is the Syracuse map on odd integers.
+- For odd R with 3 ∤ R, Pred_n(R) = {odd y ≥ 1 : Syr^n(y) = R}.
+- Tao's law: Syrac_n = Σ_{j=1}^n 3^{j−1} 2^{−(a_1+…+a_j)} mod 3^n, with i.i.d. letters P(a) = 2^{−a}.
+- El Jaouhari's syracuseLaw (X_{k+1} = 2^{−a}(3X_k + 1), X_0 = 0) has the same law. The letters are just read in reverse order.
+
+## Inputs
+
+**(F) Atom floor.** El Jaouhari, `MainTheoremA`: there is c > 0 such that P(Syrac_n ≡ r mod 3^n) ≥ c/3^n for every n ≥ 1 and every unit r.
+- Status in our repo: the build passed and the axioms were audited on 2026-12-18 (LOG.md around line 1490). That is VERIFIED-by-replay of a third-party Lean proof, which is unrefereed.
+- e463 shows the least normalized unit atom at 0.0609, 0.0545, 0.0529 for n = 10, 11, 12: decreasing and slowing down.
+
+**(L20) Fibre lemma.** Our Lemma 20, LEAN as `Fibre.key`. Words w ∈ ℕ_{≥1}^n with Syrac_n(w) ≡ R mod 3^n are in bijection with Pred_n(R), via y = (2^{L(w)} R − c_w)/3^n, where c_w = Σ_j 3^{j−1} 2^{L−A_j} > 0.
+- Every backward iterate is a positive odd integer, so positivity is automatic.
+
+## Proposition P1 (DRAFT, paper proof)
+
+Let R be odd with 3 ∤ R, and suppose R is not Syracuse-periodic. Assume (F). Then:
+
+1. For every n: Σ_{y ∈ Pred_n(R)} 1/y ≥ 3^n P(Syrac_n ≡ R)/R ≥ c/R.
+2. Fix μ > μ*, where μ* ≈ 5.35 solves μ(1 − H₂(1/μ)) = log₂3. Then for every n, Σ_{y ∈ Pred_n(R), y ≤ R·2^{(μ − log₂3)n}} 1/y ≥ (c − ε_n)/R with ε_n → 0 exponentially.
+3. Consequently Σ_{y ∈ Pred(R), y ≤ x} 1/y ≥ c′ log x − C′ for all x ≥ 2, with c′ = c/(R(μ − log₂3) ln 2). So **Pred(R) has positive lower logarithmic density.**
+4. Hence it has positive upper natural density: if #Pred(R) ∩ [1, t] = o(t), the harmonic sum would be o(log x).
+
+The same holds for the set of n ≥ 1 whose Collatz orbit reaches 1, taking R = 5 and even multiples.
+
+*Proof.*
+1. By (L20), 2^{−L(w)} = (3^n/R)·(y + c_w/3^n)^{−1}·…; precisely, 3^n 2^{−L} = R/(y + c_w/3^n) ≤ R/y. Summing over the words with Syrac_n(w) ≡ R gives Σ R/y ≥ 3^n P(Syrac_n ≡ R) ≥ c.
+2. The words with L(w) > μn carry 3^n-weighted mass Σ 3^n 2^{−L} ≤ 3^n P(L_n > μn) = 3^n P(Bin(⌊μn⌋, ½) < n) → 0, exponentially when μ > μ*. Every remaining word has y ≤ 2^L R/3^n ≤ R·2^{(μ − log₂3)n}.
+3. Since R is not periodic, each y lies in exactly one generation. Summing (2) over n ≤ N = ⌊log₂(x/R)/(μ − log₂3)⌋ gives the bound.
+4. Write H(x) = Σ_{y ≤ x, y ∈ S} 1/y = π_S(x)/x + ∫_1^x π_S(t) t^{−2} dt. ∎
+
+**Check (e463, VERIFIED).** For R = 5, the per-generation harmonic mass Σ_{y ≤ 3·10^6} 5/y is ≥ 3^n P(Syrac_n ≡ 5) at every n ≤ 12. For example n = 12 gives 0.504 ≥ 0.464, even with the tree truncated.
+
+**What would be new.** As far as we know, no positive-density statement (natural or logarithmic) for the integers reaching 1 is known. Krasikov–Lagarias give x^0.84 and El Jaouhari gives x·exp(−C√(log x·log log x)). P1 would be a corollary of (F) that is not stated in El Jaouhari's Lean release; grep found no "logarithmic density" or "harmonic" there.
+- **This is exactly why it is suspicious and must be reviewed hard.** Candidate failure points:
+  - (F) being weaker than read;
+  - the generation disjointness;
+  - the bijection;
+  - an existing statement in the literature.
