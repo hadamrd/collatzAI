@@ -3948,3 +3948,12 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - K4 ≈ 8 min per coset.
   - Feasible only after a redesign: bucket tables built recursively from the 3-block table (L₄(ψ(x, s)) += pt x · L₃(s)), with a new real-side fibring lemma in BetArCert. Parked; recorded in workstream0.
   - Fallback this session: Lemma CE assembly.
+- 2026-12-31, **BetCEAff: Lemma CE steps 1+2 assembled.** Replay PASSED, standard axioms.
+  - **`ce_log_affine`**: in ZMod 3^n with n ≤ 2h, if 4^{e₀} = W(g) = 1 + 3Y_g, then 4^{e₀ + 3^h·v·y} = W(g(1+3^h t)), where y = −tZW(g)⁻¹ and v·u ≡ 1 with 4^{3^h} = 1 + 3^{h+1}u. So the discrete log moves by a linear amount along the class.
+  - Also `unit_one_add_three` and `W_shift` (W_t = W₀(1 + 3^{h+1}y)).
+  - e481 (exact integers, 300 random cases per (n, h)): 0 failures for n ≤ 2h, n ≤ 8.
+  - Paper boundary n = 2h+1: also 0 failures. Lean is one level short of the sharp 2h ≥ n−1, as the docstring states.
+  - Wrong variant n = 2h+2: fails 64/300 and 70/300.
+  - Prior-art grep: our own BetCEJet/BetCELog/BetCESerg are the steps; nothing in EJ.
+  - Step 3 (Fourier-slice relabelling) is not done. Per the 2026-12-21 review, CE is a relabelling that does not reduce (P), so step 3 is deprioritized.
+  - Fresh-agent audit: skipped (an assembly of audited steps, with an exact check and a failing variant); flagged.
