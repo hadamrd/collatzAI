@@ -203,3 +203,16 @@ Consistent with both clauses. Since c is existential, clause 1 is not numericall
   - Consequently, any Cauchy–Schwarz/L² proof of an off-center floor at slope μ < 2 is blocked by tied prefixes (A₂ > 1), not only by Tao's injectivity cap. The high-stopping direction μ < 2 is exactly the bad side of the same A₂ < 1 ⟺ θ > ½ dichotomy that runs through the whole L² program.
   - Floors are not refuted. Canonical Geom(q < ½) laws have exponentially growing Q but only polynomially decaying minimal atoms (syracuse_tilt.md §4). An off-center floor needs an L¹ or L^{p<2} method.
 - Prior-art grep: ac_tao_route.md (R-b) notes that the *global* L² dimension is < 1 for θ < ½ "from atypical words", so "(R-b) must use the gate". Prop T shows the gate does not help: the obstruction comes from typical words with shared prefixes.
+- **CORRECTION (fresh review, 2026-12-31): Prop T is a REDISCOVERY, and its consequence is WITHDRAWN.**
+  - The inequality is correct; the reviewer brute-forced it independently by both recursions (suffix version for El Jaouhari's order). But it is exactly **gc_attack_A.md Lemma 1.1 (prefix Cauchy–Schwarz, PROVED 2026-12-19)**, with Prop 1.2 there giving Φ′(0) = log A₂. LOG 2026-12-19 "Attack A result" already records "GC(ρ) is FALSE for ρ ∈ (ρ₁, 2)".
+  - The prior-art grep missed LOG, bet1_outline §3 and gc_attack_A. This is the third time a grep-skip has been caught in this file.
+  - **What fails is only the total-only gate.** The repo's repair **GC_G** (gc_attack_A §2) adds a multiscale prefix-likelihood gate. It makes the diagonal sector polynomial, at a cost of only n^{−c} in probability (Ville). The reviewer checked it numerically: P(G) ≈ 0.98 at μ = 1.75, n = 1000, and the gated LB is ≤ 2e3 ≪ n².
+  - The dominant prefixes have letter mean 4/3 at the optimal j/n = 3(2−μ)/2, a macroscopic large deviation. So the line "the gate does not help, the obstruction comes from typical words" was **false**.
+  - The exponent is 2μ(ln 2 − h(1/μ)) nats (0.0359 at μ = 1.75), matching e472.
+  - **Withdrawn:**
+    - "the L² route is dead for every μ < 2";
+    - "(R-b) impossible for every q < ½";
+    - "off-center floors need non-L² methods";
+    - the "correction" of the earlier review. That review's reading, that (R-b) works by counting for q > θ₁, is consistent with GC_G.
+  - **What stands:** the prefix-gated (R-b) = GC_G reduces to the dilation-correlation bound OD, which is open (gc_attack_A §3–§4). e471's exact Q^fix values are VERIFIED data. I90 is marked REDISCOVERY.
+  - Net for the MF(μ) line: off-center floors run into the same open wall as Theorem-A-type L² work (OD). There is no new impossibility.

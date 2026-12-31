@@ -3777,3 +3777,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e472: +0.036/letter at μ = 1.75; 0 at μ = 2. e471: exact Q^fix for n ≤ 11, with LB ≤ Q^fix checked.
   - So repair (R-b) of Tao's route is impossible off ½ on the high-stopping side, even at the gate. CORRECTS the review's "(R-b) works by counting for q > θ₁". Off-center floors need non-L² methods.
   - New idea I90.
+- 2026-12-31, **CORRECTION to the Prop T entry above: REDISCOVERY + consequence withdrawn.**
+  - Prop T = gc_attack_A Lemma 1.1 (2026-12-19).
+  - The prefix-gated repair GC_G evades it (dominant prefixes are large deviations, letter mean 4/3). The obstruction is again the open OD bound.
+  - Withdrawn: "L² route dead for μ < 2" and "(R-b) impossible".
+  - Process failure: I skipped the LOG grep before calling the result new, for the third time today. From now on, grep LOG/ideas for the key objects (here: "prefix Cauchy", "GC(", "gate") **before** writing any claim of newness.
