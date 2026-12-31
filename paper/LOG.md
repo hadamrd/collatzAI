@@ -3876,3 +3876,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - This closes the CLAUDE.md §5 gap "Not in Lean: sup Q_n < ∞ ⇒ L² density", for this coset and θ. It is the first Lean statement of the form "Y_x has an L² density for a.e. x" at some θ > ½. Scope: 1/9 of ℤ₃, single θ = 251/500, input = Theorem A_r's certificate. It says nothing about θ → ½ or about Lemma D in general.
   - Prior-art grep: EJ's HaarDensityLimit proves an L¹ Cauchy density limit for the g = 2 law under his mixing hypothesis. That is a different statement and a different route; nothing is imported.
   - Fresh-agent audit: pending.
+- 2026-12-31, **BetHaar35: θ = 3/5, L² density for Haar-a.e. x on the whole minus half x ≡ 2 mod 3.** Replay PASSED, standard axioms.
+  - `Qt θ n x` = Q_n at a 3-adic parameter; `Qt_succ` gives monotonicity.
+  - `E_law_gen`: E_n(law θ x⁻¹) = Q_n(x) for every θ ∈ [0, 1) and every unit x. This generalizes BetACZ3.E_law.
+  - `haar_ae_35`: for a.e. x ≡ 2 mod 3, sup_n Q_n(x) < ∞. Input: BetAE.ae_finite (Theorem A at 3/5, constant 310).
+  - **`ae_L2_35`**: for haar3-a.e. x ≡ 2 mod 3, the law of Y_x at θ = 3/5 is haar3.withDensity ρ with ρ ∈ L².
+  - Scope: θ = 3/5 is far from the threshold ½ (it is above the elementary bound 0.51365 too). This packages the old Theorem A (2026-12) into its measure-theoretic meaning; it is not new mathematics. The new content in Lean is the chain law → energy → L² density. Nothing on θ → ½.
+  - Fresh-agent audit: not separately run. The chain is a copy of the audited BetHaarZ3/BetACZ3/BetL2Z3 chain with θ generalized; the BetL2Z3 audit is pending and covers the shared lemmas. Label: LEAN, pending that audit.
