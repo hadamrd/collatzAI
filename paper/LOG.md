@@ -3977,3 +3977,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
       - (b) gap (ii) numerically at one deep shell (u-max = 1.08 × mean at s = 20, j = 3);
       - (c) e348 at 0.5002: shells 1–3 close by depth 9; shells 4–7 leave 23 open cosets at depth 9 (offsets 3–5).
     - The proof gap (i) is untouched. Label: VERIFIED data, restatement of §5b's route.
+  - *Update (e482, j = 4, Dm = 30; u ∈ {1, 2, 4} of the 18 units):*
+    - s = 10: 2.263, 1.773, 2.077 (e−4).
+    - s = 20: 0.864, 1.400, 1.202 (e−4).
+    - s = 40 (u = 1 only): 6.35e−5.
+    - All close.
+    - Ratio j = 4 / j = 3: ≈ 0.35 (s = 10, sample mean against full mean), 0.37 (s = 20), and 0.26 for u = 1 at s = 20. That is faster than §5b's ×0.53 regime (which runs to r ≈ 2s+1).
+    - Possible truncation loss at Dm = 30 for j = 4: a Dm = 40 control is in flight. Do not read the faster decay as real until it returns.
