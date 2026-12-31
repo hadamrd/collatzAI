@@ -3823,3 +3823,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Coverage is x ≡ 5 mod 9 only (1/9 of ℤ₃, a third of the minus half) at the single θ = 251/500.
     - CLAUDE.md's EJ path `sources/eljaouhari_audit/repo` is absent on this box; the clone is at `sources/eljaouhari_repo/repo`.
   - **Status change:** CLAUDE.md §5's "Not in Lean: Haar packaging" is now done for Theorem A_r at 251/500 (BetHaarZ3). Still open: sup Q_n < ∞ ⇒ L² density.
+- 2026-12-31, **BetLawZ3: step 1a of the L²-density plan.** Replay PASSED, standard axioms.
+  - Φ_c(ω) = Σ 3^i c^{S_i(ω)} on letter space ℕ^ℕ.
+  - `summable_term`: non-archimedean summability in ℤ₃.
+  - `toZModPow_Phi`: Φ_c mod 3^n is the finite level-n offset.
+  - `measurable_Phi`: product σ-algebra to Borel, as a pointwise limit of finite-coordinate maps.
+  - e474: 0/2000 failures; the wrong variant (partial sums off by one) fails 1756/2000.
+  - Prior-art grep: EJ builds his g = 2 limit law by compactness (SyracuseLimit.lean), not by push-forward. No overlap.
+  - Next, step 1b: geometric product measure on ℕ^ℕ; μ_x := map Φ_{x⁻¹}; cylinder masses = BetKinf.lawInf (via serg with the ZMod inverse).
