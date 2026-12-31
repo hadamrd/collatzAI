@@ -143,3 +143,5 @@ Consistent with both clauses. Since c is existential, clause 1 is not numericall
   4. X_{n+1}/X_n → 2^μ/3, which is bounded, so the bound extends to every X between consecutive X_n. ∎
 - **What it needs.** A floor at one residue along one ray; it does not need uniformity over units, and the floor can even decay like n^{−A} (that costs only o(1) in the exponent).
 - **So the weakest useful hypothesis is "A(n, ⌊μn⌋, 5) ≥ n^{−A}".** That is exactly what e466 measures. It is far weaker than El Jaouhari's uniform floor and than MF.
+- **CORRECTION (2026-12-31, self-review, same day).** P2 is nearly an equivalence, not a reduction. The y's it counts are exactly the predecessors of 5 of shape (n, s_n), so N_Γ(X_n) ≥ X_n^{e−ε} follows from, and essentially implies, A(n, s_n, 5) ≥ e^{−εn}. The hypothesis is as hard as the conclusion.
+  - The real content is the data: A is flat along rays (e466). That is a local-limit-type statement, A(n, ⌊μn⌋, R) → A(μ, R) ∈ (0, ∞) (CONJ LL(μ)), much stronger than what P2 needs. The values seem non-monotone in μ (0.21 at 1.75, 0.45 at 1.85, 0.33 at 2.0); check the dependence on the rounding of s before reading anything into it.
