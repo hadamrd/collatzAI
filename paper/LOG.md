@@ -3810,3 +3810,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - lawInf total mass 1 at θ = 251/500 (proved only at 3/5);
     - sup Q_n < ∞ ⇒ L² density (an L²-bounded martingale).
   - Mathematically, only one third of the minus half is covered at 251/500. The θ = 0.501 whole-minus-half result is not in Lean.
+- 2026-12-31, **BetMassGeo**: `lawInf_mass_geo`, the infinite-letter law has mass 1 mod 3^n for every 0 ≤ θ < 1 and 3 ∤ g. It generalizes `BetKinf.lawInf_mass` (θ = 3/5 only); the instance `lawInf_mass_502` gives non-vacuity for the 251/500 statements. Replay PASSED. A direct port of an audited proof with θ generalized; the statement is the obvious mass identity. LEAN.
