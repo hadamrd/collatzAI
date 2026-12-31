@@ -3735,3 +3735,13 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-31, **PR #1 (BetA10c tightened constants): REPLAY PASSED** (merged into this branch from main).
   - lean_replay with 4 cores: compile 36 s; axioms standard on all 10 theorems; no sorry; leanchecker passed. Theorems: rho_num_504_132635, rho_num_504_gt_132634, thmA_504_132635, thmA_504_inf_132635, ae_504_132635, rho_num_505_3470, rho_num_505_gt_3469, thmA_505_3470, thmA_505_inf_3470, ae_505_3470.
   - Combined with the e462 exact audit (C* = 132634.57, 3469.35), the constants 132635 (θ = 63/125) and 3470 (θ = 101/200) are LEAN.
+- 2026-12-31, **BetCEJet: Lemma CE step 1 (offset jet).** Replay PASSED, axioms ⊆ standard; fresh audit pending, so not yet labelled LEAN.
+  - `off_jet`: in any commutative ring with ε² = 0, off(c(1−ε), w) = off(c, w) − ε·dZ(c, w).
+  - `off_jet_three`: the ZMod 3^m instance with ε = 3^h t, 2h ≥ m, g·c = 1. It also gives c(1 − 3^h t) as the inverse of g(1 + 3^h t).
+  - e468 exact audit: 0/2400 failures. Wrong variants fail: 2h = m − 1 (61–160/300), no a-term (132–294/300), sign + (130–292/300).
+  - Prior-art grep: EJ repo (slice / derivative / DualNumber / ε²): none. Pratiher: not applicable.
+  - Steps 2 (log linearization) and 3 (slice relabelling) are not yet formalized.
+- 2026-12-31, **e466 at Y = 2^27, six targets** (data/e466_rays_Y27.txt, 420 s).
+  - R = 5, μ = 1.72: A ≈ 0.09–0.11, flat over n = 130–175. μ = 1.68: 0.00–0.04 (noisy, near the dynamical edge). μ = 1.6: 0.
+  - R = 23 is much larger (A ≈ 1.0–1.7 at μ = 1.75–1.85). R = 7 is smallest (0.01–0.06).
+  - Same finite-size caveat as the CORRECTION in counting_rung.md: VERIFIED (data), with no limit claim.

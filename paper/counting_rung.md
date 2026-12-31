@@ -172,3 +172,6 @@ Consistent with both clauses. Since c is existential, clause 1 is not numericall
   - sharp RRW high-stopping counts.
   - Thm B lives at the single point μ = 2 where the cap and the entropy balance exactly (2^l = 3^n at H₂ = 1).
   - The MF(μ) line is therefore closed as "a restatement of a known wall", unless the cap can be broken. ac_tao_route lists the two known repair routes: (R-a) exponential Fourier decay, numerically only θ ≳ 0.8; (R-b) L² flattening of the gated head.
+- **Y = 2^27 (data/e466_rays_Y27.txt).**
+  - R = 5: A ≈ 0.10 at μ = 1.72 (n = 130–175), 0.17–0.22 at μ = 1.75 (n = 105–150), 0.41–0.52 at μ = 1.85.
+  - The R-dependence is strong: R = 23 is about 5× R = 5, and R = 7 is about 0.1×. That is consistent with a residue-dependent constant A(μ, R) times a size-dependent factor. No exponential decay in n is visible along any ray with μ ≥ 1.72, which is the regime P2 needs (VERIFIED for the tested ranges only).
