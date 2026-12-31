@@ -56,7 +56,7 @@ theorem Gr_succ_mod {g₀ : ℕ} (hg₀ : g₀ < 27) (N : ℕ) (ω : ℕ → Fin
   simp only [Gr, val_succ]
   have : g₀ + 27 * (val (pre N ω) + (ω N : ℕ) * 3 ^ N) = (g₀ + 27 * val (pre N ω)) + 3 ^ (N + 3) * (ω N : ℕ) := by
     rw [pow_add]; ring
-  rw [this, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hlt]
+  rw [this, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (by simpa [Gr] using hlt)]
 
 theorem coprime_of_mod {g : ℕ} (h : g % 3 = 2) : Nat.Coprime 3 g := by
   rw [Nat.Prime.coprime_iff_not_dvd Nat.prime_three]; omega
@@ -68,7 +68,7 @@ theorem haar_ae_502 (g₀ : ℕ) (hg : g₀ = 5 ∨ g₀ = 14 ∨ g₀ = 23) :
     ∀ᵐ ω ∂μ3, BddAbove (Set.range (fun N => QgInf (Gr g₀ N (pre N ω)) (Pgeo (251 / 500)) (N + 3))) := by
   have hg27 : g₀ < 27 := by rcases hg with rfl | rfl | rfl <;> norm_num
   have hg3 : g₀ % 3 = 2 := by rcases hg with rfl | rfl | rfl <;> norm_num
-  have hδ : 0 < BetArCert.δ := by unfold BetArCert.δ; norm_num
+  have hδ : 0 < BetArCert.δ := BetArCert.δ_pos
   refine ae_bddAbove_of_markov (F g₀) (fun N => N) ?_ ?_ (3 ^ 6 / BetArCert.δ) (by positivity) ?_
   · intro N ω; simp only [F, pre_ext]
   · intro N ω
@@ -86,8 +86,8 @@ theorem haar_ae_502 (g₀ : ℕ) (hg : g₀ = 5 ∨ g₀ = 14 ∨ g₀ = 23) :
           (fun g => ∃ n ∈ Finset.Icc 3 (N + 3), T < QgInf g (Pgeo (251 / 500)) n)).card := by
       apply Finset.card_le_card_of_injOn (Gr g₀ N)
       · intro v hv
-        simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq, F, pre_ext] at hv
-        simp only [Finset.coe_filter, Set.mem_setOf_eq]
+        simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq, F, pre_ext] at hv
+        simp only [Finset.coe_filter, Set.mem_ofPred_eq]
         exact ⟨Gr_mem hg27 N v, N + 3, Finset.mem_Icc.mpr ⟨by omega, le_rfl⟩, hv⟩
       · intro v _ w _ h
         exact val_inj (by simp only [Gr] at h; omega)

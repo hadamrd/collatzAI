@@ -3789,3 +3789,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - 2026-12-31, **Haar packaging, in progress.**
   - `BetDigitAE` compiles (Mathlib only): uniform digit measure μ3 = infinitePi of uniform on Fin 3; cylinder mass 3^{−k}; generic lemma `ae_bddAbove_of_markov` (prefix-dependent, monotone, uniform Markov count ⇒ a.e. bounded).
   - `BetHaar502` (WIP, not yet compiled, not in lakefile roots) instantiates it with BetArInf.ae_502, QgInf_mono and QgInf_mod. Target: for Haar-a.e. g ≡ 5, 14, 23 mod 27, sup_n Q_n(g) < ∞ at θ = 251/500. Waiting on the BetArInf certificate build.
+- 2026-12-31, **BetHaar502: Haar-a.e. packaging of Theorem A_r at θ = 251/500.** Replay PASSED (BetDigitAE and BetHaar502, standard axioms, leanchecker); fresh audit pending.
+  - `haar_ae_502`: for μ3-a.e. digit sequence ω (uniform digit measure = Haar on the coset g ≡ g₀ mod 27, g₀ ∈ {5, 14, 23}), N ↦ Q_{N+3}(g₀ + 27·Σ ω_i 3^i) is bounded. With QgInf_mono, sup_n Q_n(g) < ∞ for Haar-a.e. g in those cosets.
+  - Proof: ae_502 (finite Markov bound) + injective digit parametrization + monotone union + T → ∞.
+  - e473: the parametrization is a bijection onto C(N+3, g₀), and Gr_succ_mod holds exactly; the wrong base-2 variant fails.
+  - Not formalized: ℤ₃ ≅ digit space, and sup Q_n < ∞ ⇒ L² density.
+  - Prior-art grep (EJ repo: infinitePi, Haar, digit measure): to do before labelling.
