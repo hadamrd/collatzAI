@@ -3923,3 +3923,18 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e478 (exact fractions, θ ∈ {251/500, ½}): Q_n = λ^n for g = 8 (n ≤ 2) and g = 26 (n ≤ 3). Wrong variant g = 8, n = 3 = s+1: Q_3 = 3.5557 ≠ λ³ = 4.6149.
   - Prior-art grep: no iterate elsewhere in our Lean; EJ has nothing at −1.
   - Scope: elementary given BetBarrier. Fresh-agent audit: skipped as low risk (an induction on an audited one-step identity, with exact checks); flagged here.
+- 2026-12-31, **Lean scoping at θ = 251/500 beyond g ≡ 5 mod 9 (e479, e480). VERIFIED (float64; e479 matches the GPU dump to 7e−16).**
+  - **Fine charge f_r (e348 statistic, CPU port e479):**
+    - The whole minus half closes by depth 5, with 7 leaves: 2 and 5 mod 9; 8 and 17 mod 27; 26, 53 and 80 mod 81.
+    - Worst margin 3.9e−4, at 80 mod 81 (the −1 class). Consistent with e348 at 0.501 (depth 9).
+  - **Coarse charge f′_r (the one the Lean chain BetArAvg/BetArCertK uses, e349's fprime):** f′ is constant on each triple of children.
+    - 5 mod 9 closes at depth 4 (the existing Lean certificate).
+    - **2 mod 9 closes at depth 5**: three classes mod 27, margins 1.46e−3, 4.03e−3, 4.28e−3.
+    - **8 mod 9 does not close cheaply.**
+      - Leaves at depth 5 (8 mod 27, margin 4.2e−4) and depth 6.
+      - The −1 chain (80, 242, 728, …) stays open: f′ = 0.01233, 0.00986, 0.00822, 0.00692 at r = 4..7, about ×0.84 per level against 0.00533 needed.
+      - It is projected to close at r ≈ 9 (INFERENCE).
+    - So near −1 the coarse charge costs about 4 levels, not 1 (e349's "about one level" holds away from −1 only).
+  - **Consequences for Lean:**
+    - (a) 2 mod 9 at 251/500 is feasible in principle: an A_5 copy of BetArCertK, with K1 over [0,20]^5 ≈ 4.1M kernel evaluations (A_4 had 0.19M and took about 11 min). That would cover 2/9 of ℤ₃.
+    - (b) The −1 chain needs coarse depth ≈ 9 (21^9 blocks), which is infeasible. Covering the whole minus half at θ < θ* in Lean needs the fine charge, i.e. 3-adic log coordinates in Lean (outline §5b's DQ_r). That is a different, bigger project.

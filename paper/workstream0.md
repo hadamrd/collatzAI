@@ -406,3 +406,8 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
      - Fallback: depth 7 with exact rationals (e384 part 1) for a θ between 0.501 and 0.5039.
   2. The other two thirds of the minus half at 251/500 (cosets 2 and 8 mod 9). These need A_r certificates there. The −1 coset (8 mod 9) is the hard one: grep outline §5b.
   3. Lemma CE assembly (low priority).
+- 2026-12-31 (e480): **next candidate, coarse A_5 certificate for g ≡ 2 mod 9 at θ = 251/500** (3 classes mod 27, margins ≥ 1.46e−3).
+  - Plan: copy BetArCertK → BetArCertK5 with 5-blocks: sig = (Y₅ mod 243, Y′₄ mod 81), states of 4-blocks = 81·27 = 2187.
+  - K1 over [0,20]^5, chunked by the first two letters (441 chunks). Then the BetArCert assembly with c = 4.
+  - Estimated kernel time: about 20× the A_4 build, so it may need a smaller letter cut (K = 16) if the tail bound allows.
+  - The −1 coset (8 mod 9) is out of reach for the coarse method (e480).
