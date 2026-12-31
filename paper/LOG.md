@@ -3760,3 +3760,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e468 addendum: 0/2400 failures. The wrong variant a_i in place of S_i fails 118–267/300 for m ≥ 4; it passes for m ≤ 3 because there only i = 0 survives mod 3^m.
   - Label: BetCEJet is **LEAN**. BetCELog and BetCESerg await one fresh audit.
 - 2026-12-31, **e470 control:** exact fixed-total DP = e466 enumeration, 42/42 entries at n = 8. The dynamical edge is 3-adic: a uniform-in-r MF(μ) fails for small r near the edge (counting_rung.md).
+- 2026-12-31, **Review of "MF(μ) = Tao off ½ = sharp counts, one wall": HOLDS WITH CAVEATS.**
+  - CORRECTION: the input is total-retaining joint mixing (his packing (34) and block counting; the Lean release uses a §6-style gate), not Prop 1.14 itself. Every route carries the deficit 3^{n(1−h₂(q))}.
+  - It is a method barrier, not an impossibility. The rates are tiny at the tested slopes. μ_c ↔ q = θ₁ (repair (R-b)).
+  - Line stays closed. Details in counting_rung.md.
