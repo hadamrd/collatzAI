@@ -373,3 +373,9 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
     as a corollary, special cases θ = 0 and ℓ ≡ 0). All fixed.
   - Scope: a formalization of known paper identities. It says nothing new about Lemma D.
   - **Next lemma:** Lemma CE (finite Fourier-slice identity, l2_geometry §7.8e / line 467). Grep EJ first.
+
+- **2026-12-31: Lemma CE steps 1–2 LEAN.** `BetCEJet` (dual-number offset jet), `BetCESerg` (`inv_shift`, `serg_jet` on `BetWords.serg`), `BetCELog` (`four_pow_lin`, `dlog_lin`).
+  - Replays PASSED; audits e468/e469; two fresh audits HOLDS WITH CAVEATS.
+  - Prior-art grep (EJ: slice / derivative / DualNumber / ε²): none.
+  - **Next lemma:** the CE assembly. Lift serg to 1+3Y in ZMod 3^{m+1}; prove dlog additivity via `BetDlog.pow_eq_iff`; define ζ; then L_t ≡ L₀ − 3^h tζ in `iota` coordinates; then the measure-level push-forward and the slice relabelling (step 3).
+  - Reminder: CE restates the unnormalized class energy (review 2026-12-21). It is low priority unless a use for it appears.

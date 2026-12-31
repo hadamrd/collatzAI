@@ -3764,3 +3764,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CORRECTION: the input is total-retaining joint mixing (his packing (34) and block counting; the Lean release uses a §6-style gate), not Prop 1.14 itself. Every route carries the deficit 3^{n(1−h₂(q))}.
   - It is a method barrier, not an impossibility. The rates are tiny at the tested slopes. μ_c ↔ q = θ₁ (repair (R-b)).
   - Line stays closed. Details in counting_rung.md.
+- 2026-12-31, **BetCELog + BetCESerg audit: HOLDS WITH CAVEATS** (fresh agent, own exact checks and Lean `decide` instances).
+  - Wrong variants fail, and both moduli are sharp: m = 2h+1; zerg without S_i; sign +; n = 2h+3; v inverse only mod 3^{n−h−2}.
+  - The chain step 1 + step 2 ⇒ L_t ≡ L₀ − 3^h tζ was re-derived exactly. 0 failures where 2h ≥ n−1, failures where 2h < n−1.
+  - Caveats:
+    - (a) The assembled CE statement (lift to 1+3Y, dlog additivity, ζ, the link to `iota`) and step 3 are not in Lean.
+    - (b) The docstring pointed at off_jet_three; it now points at serg_jet.
+    - (c) Pointwise statements only; the measure-level corollary is not stated.
+  - Labels: **BetCEJet, BetCESerg, BetCELog are LEAN** (steps 1 and 2). Lemma CE as a whole stays PROVED (paper).

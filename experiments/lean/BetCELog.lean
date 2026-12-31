@@ -8,7 +8,7 @@ In ZMod 3^n with n ≤ 2h + 2, write 4^{3^h} = 1 + 3^{h+1}u with u ≡ 1 mod 3 (
 * `four_pow_lin`        : 4^{3^h·j} = 1 + 3^{h+1}·u·j for every j, in ZMod 3^n, n ≤ 2h + 2.
 * `dlog_lin`            : if v·u ≡ 1 mod 3^{n−h−1}, then 4^{3^h·(v·y)} = 1 + 3^{h+1}·y for every y, i.e. the discrete
   log of 1 + 3^{h+1}y is 3^h·(v y), linear in y. (In the paper: log₄(1 + 3^{h+1}y) is linear in y mod 3^{2h+1}.)
-Scope: step 2 of the paper proof of Lemma CE. Combined with `BetCEJet.off_jet_three` (step 1) it gives
+Scope: step 2 of the paper proof of Lemma CE. Combined with `BetCESerg.serg_jet` (step 1, on the law's own offset) it gives
 L_t = L_0 − 3^h t ζ; that assembly and the Fourier-slice relabelling (step 3) are not here.
 -/
 
