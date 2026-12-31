@@ -3897,3 +3897,13 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - So at θ = 0.505 the whole minus half x ≡ 2 mod 3 is LEAN. That is below the elementary 0.51365 and above the method limit θ* = 0.503973; it was PROVED (paper) via monotone convergence before.
   - The θ = 0.501 whole-minus-half result remains PROVED (paper, computer-assisted, e384), not LEAN.
   - Nothing on θ → ½; the −1 barrier stays.
+- 2026-12-31, **Scoping: θ = 0.501 in Lean is out of reach of kernel decide.** e384's certificate needs exact rationals at depth 7 (3^14 states, denominators 1000^30) and depth-9 leaves (3^18 states); BetArCertK at depth 6 already takes 11 min. Stays PROVED (paper, computer-assisted).
+- 2026-12-31, **BetSingM1: the −1 barrier at the level of measures.** Replay PASSED, standard axioms.
+  - **`law_m1_singular`**: for every θ ∈ [0, 1), law θ (−1) ⟂ₘ haar3.
+  - Why: Y_{−1} = Σ 3^i (−1)^{S_i} uses only ±1 digits, so it is carried by K = ⋂_n {y mod 3^n ∈ D_n}, where #D_n ≤ 2^n (`card_D`, `res_Phi_mem`) and haar(K) ≤ (2/3)^n → 0 (`haar_K`). Also `invZ_neg_one`.
+  - So the a.e. qualifier in ae_L2_gen / ae_L2_502 cannot be dropped: x = −1 is an exception at every θ.
+  - e477 (exact):
+    - #D_n = 2^n for n ≤ 10, and supp(Y_{−1} mod 3^n) = D_n for n ≤ 6.
+    - Wrong variant x = 2: the support has 2·3^{n−1} > 2^n classes for n ≥ 2.
+  - Prior-art grep: EJ has only the pure-type dichotomy at g = 2 (PaperStatements); nothing at −1. The paper statement "Q_n(−1) = (5/3)Q_{n−1}" (CLAUDE.md §5 barrier) is about energies; this is the singular-law form, which is stronger than energy blow-up.
+  - Fresh-agent audit: pending.
