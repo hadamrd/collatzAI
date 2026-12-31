@@ -3883,3 +3883,17 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - **`ae_L2_35`**: for haar3-a.e. x ≡ 2 mod 3, the law of Y_x at θ = 3/5 is haar3.withDensity ρ with ρ ∈ L².
   - Scope: θ = 3/5 is far from the threshold ½ (it is above the elementary bound 0.51365 too). This packages the old Theorem A (2026-12) into its measure-theoretic meaning; it is not new mathematics. The new content in Lean is the chain law → energy → L² density. Nothing on θ → ½.
   - Fresh-agent audit: not separately run. The chain is a copy of the audited BetHaarZ3/BetACZ3/BetL2Z3 chain with θ generalized; the BetL2Z3 audit is pending and covers the shared lemmas. Label: LEAN, pending that audit.
+- 2026-12-31, **BetL2Z3 audit: HOLDS WITH CAVEATS. Label: LEAN.**
+  - Checked:
+    - Headline semantics: withDensity(rnDeriv) = law, with no ⊤ loophole (scratch, `rnDeriv_lt_top`). The withDensity conjunct is essential, since MemLp alone holds trivially for δ₀.
+    - F n = σ(x mod 3^n) (⊤ passed explicitly), and condExp is taken under haar3 onto F n.
+    - Non-vacuity: δ₀ has E_n = 3^n. At x = −1 the law is a singular Cantor law with E_n = 1.665^n, exactly. The theorem's hypothesis separates L² from L¹: f = c·3^{k/2} on {v₃ = k} is in L¹ but not L², and has E_n → ∞.
+  - **CORRECTION** (to the BetL2Z3 entry above), three points:
+    - (a) EJ's L¹ density limit (`exists_densityL1_limit`) is unconditional, using his formalized mixing estimate (no axioms). It is not "under his mixing hypothesis".
+    - (b) Omitted prior art: EJ proves, at g = 2, θ = ½, that the density is in L^q iff q < 2 (`unitDensityFunction_memLp_iff`, `model_not_memLp_two`). That is the opposite regime, consistent with our EHead. EJ has no θ-family and no positive L² result.
+    - (c) "First Lean statement … for a.e. x" should read "for a.e. x ≡ 5 mod 9". It holds as checked against this repo and EJ's repo only. Also, `memLp_two_of_E_bdd` is general: every finite μ on ℤ₃ with sup E_n < ∞ has an L² density (its ≪ hypothesis is redundant).
+- 2026-12-31, **BetHaar35 generalized: `haar_ae_gen`, `ae_L2_gen`.** For any θ ∈ [0, 1) at which Theorem A holds (coset average of Q_n ≤ B), for haar3-a.e. x ≡ 2 mod 3 the law of Y_x has an L² density.
+  - Instances: **`ae_L2_35`** (θ = 3/5) and **`ae_L2_101`** (θ = 101/200 = 0.505, input BetA10bInf, constant 3500). Replay PASSED, standard axioms.
+  - So at θ = 0.505 the whole minus half x ≡ 2 mod 3 is LEAN. That is below the elementary 0.51365 and above the method limit θ* = 0.503973; it was PROVED (paper) via monotone convergence before.
+  - The θ = 0.501 whole-minus-half result remains PROVED (paper, computer-assisted, e384), not LEAN.
+  - Nothing on θ → ½; the −1 barrier stays.

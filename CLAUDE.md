@@ -117,7 +117,7 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
 **Banked (LEAN).**
 - Q_n → ∞ for g = 2, θ = ½: no L² density (`EHead`, `ELink`; El Jaouhari's repo has related results).
 - **Theorem A:** if ρ(θ) < 1, the average over g of Q_n is bounded. Unconditional instances at θ = 3/5 and 101/200; the method's limit is θ* = 0.503973 (`BetThmAg`, `BetA10`, `BetA10b`, `BetA10bInf`, `BetAE`).
-- Haar packaging: done for Theorem A_r at θ = 251/500 on x ≡ 5 mod 9 (`BetHaarZ3`, 2026-12-31). Not in Lean: sup Q_n < ∞ ⇒ L² density (needs the law of Y_x as a measure on ℤ₃).
+- Haar packaging and L² density: LEAN (2026-12-31). The law of Y_x is a measure on ℤ₃ (`BetLawMeas`); sup E_n < ∞ ⇒ L² density for any finite μ (`BetL2Z3.memLp_two_of_E_bdd`). Haar-a.e. L² density of Y_x on x ≡ 2 mod 3 at θ = 3/5 and θ = 101/200 (`BetHaar35.ae_L2_35`, `ae_L2_101`, generic `ae_L2_gen`), and on x ≡ 5 mod 9 at θ = 251/500 (`BetL2Z3.ae_L2_502`).
 
 **Main open target, Lemma D (CONJ).** For θ > ½, Q_n(g) is bounded for almost every g: the sharp a.e. theorem.
 - Equivalent per-shell form: sup_n E_shell Q_n < ∞ for every shell s = v₃(g+1). By monotone convergence and a countable union this suffices.
