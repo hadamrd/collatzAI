@@ -175,3 +175,6 @@ Consistent with both clauses. Since c is existential, clause 1 is not numericall
 - **Y = 2^27 (data/e466_rays_Y27.txt).**
   - R = 5: A ≈ 0.10 at μ = 1.72 (n = 130–175), 0.17–0.22 at μ = 1.75 (n = 105–150), 0.41–0.52 at μ = 1.85.
   - The R-dependence is strong: R = 23 is about 5× R = 5, and R = 7 is about 0.1×. That is consistent with a residue-dependent constant A(μ, R) times a size-dependent factor. No exponential decay in n is visible along any ray with μ ≥ 1.72, which is the regime P2 needs (VERIFIED for the tested ranges only).
+- **Control e470 (exact DP over (total, residue), independent of the integer enumeration).** At n = 8, s = 12..18 and six R, the DP matches e466's Y = 2^27 counts in 42/42 entries, exactly. So, where valid, the e466 numbers are exact 3-adic fixed-total atoms (Lemma 20).
+  - Consequence: the "dynamical edge" belongs to the 3-adic law itself. A(n, s, R) = 0 whenever 2^s R < min_w c_w. For instance at n = 8, R = 5, every s ≤ 15 is zero (fair share ≥ 0.1).
+  - So MF(μ) uniform over all units r is false for small residues near the edge. Only single-residue/one-ray versions (all that P2 needs) can hold. PROVED (paper, one line from y ≥ 1), VERIFIED.

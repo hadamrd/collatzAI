@@ -3759,3 +3759,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - `serg_jet`: serg(g(1+3^h t)) = serg g − 3^h t·zerg g, with zerg = Σ 3^i S_i g^{−S_i}, on the law's own offset `BetWords.serg` (the one `lawInf` uses).
   - e468 addendum: 0/2400 failures. The wrong variant a_i in place of S_i fails 118–267/300 for m ≥ 4; it passes for m ≤ 3 because there only i = 0 survives mod 3^m.
   - Label: BetCEJet is **LEAN**. BetCELog and BetCESerg await one fresh audit.
+- 2026-12-31, **e470 control:** exact fixed-total DP = e466 enumeration, 42/42 entries at n = 8. The dynamical edge is 3-adic: a uniform-in-r MF(μ) fails for small r near the edge (counting_rung.md).
