@@ -32,6 +32,8 @@ for lo in range(1, Y + 1, 2 * CH):
             hitR = idx[w == R]; h = hists[R]
             for a, b in zip(n[hitR], s[hitR]): h[(int(a), int(b))] = h.get((int(a), int(b)), 0) + 1
         alive[idx[w == 1]] = False
+import json
+json.dump({str(R): {f"{a},{b}": c for (a, b), c in hists[R].items()} for R in RS}, open(f"data/e466_hist_Y{LY}.json", "w"))
 def A(nn, ss, R):
     if 2 ** ss * R > Y * 3 ** nn: return None
     return hists[R].get((nn, ss), 0) * 2 * 3 ** (nn - 1) / math.comb(ss - 1, nn - 1)
