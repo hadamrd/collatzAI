@@ -3839,3 +3839,23 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Audit e475 (n = 3, g = 5, θ = 251/500): exact mass 1.000000000. Monte Carlo of the 3-adic series vs lawInf: max 6e−4 (noise 2e−3). Wrong variant c = g: 0.17.
   - Fresh-agent audit: pending.
   - Next: step 3, level densities f_n in L²(haar3) with ‖f_m − f_n‖² = Q_m − Q_n.
+- 2026-12-31, **BetLawMeas audit: HOLDS WITH CAVEATS.**
+  - Verified: exponents match Y_g; the product measure is i.i.d. with letters ≥ 1 a.s.; the Fact pattern is not vacuous (instantiated at θ = ½, g = 2); inv3's junk value never enters a claim; the borel instance agrees with BetHaarZ3's.
+  - Caveats:
+    - (a) "Q_n is the energy of an actual measure" was not a stated lemma. It is now `BetACZ3.E_law`, for 3-adic units x.
+    - (b) e475 was floats plus Monte Carlo, not exact. Replaced by e476 (exact `fractions`): mass 1 exactly for g ∈ {2, 5, 8, 11}, n ≤ 3; Q_1 = 3(1+θ²)/(1+θ)² exactly; at g = 8 ≡ −1 mod 9, Q_2 = Q_1² (the −1 barrier).
+    - (c) Stale docstring in BetLawZ3: fixed.
+  - Label: LEAN.
+- 2026-12-31, **BetACZ3: Haar-a.e. absolute continuity of the law of Y_x at θ = 251/500 on x ≡ 5 mod 9.** Replay PASSED, standard axioms.
+  - Definition: E_n(μ) = 3^n Σ_r μ(class r)², for any finite Borel μ on ℤ₃.
+  - `sq_le_of_cyl_union`: μ(U)² ≤ E_n(μ)·haar(U) for a union U of level-n classes (Cauchy–Schwarz).
+  - `sq_le_open`: if sup E_n ≤ C, then μ(O)² ≤ C·haar(O) for every open O (increasing union of the classes inside O).
+  - `ac_of_E_bdd`: sup_n E_n(μ) < ∞ ⇒ μ ≪ haar3 (outer regularity). In fact μ(A)² ≤ C·haar(A) for every A.
+  - `E_law`: E_n(law θ x⁻¹) = Q_n(x) for units x.
+  - **`ae_ac_502`**: for haar3-a.e. x ≡ 5 mod 9, law(251/500, x⁻¹) ≪ haar3. The input is BetHaarZ3.haar_ae_502_mod9, i.e. Theorem A_r's certificate.
+  - e476 (exact): sq_le_of_cyl_union fails 0/3280; the wrong variant without the energy factor fails 492/3280.
+  - Scope:
+    - Absolute continuity, not yet L² of the density. The bound μ(A)² ≤ C·haar(A) is weaker than ‖f‖₂² ≤ C; L² needs the martingale or duality step.
+    - Only x ≡ 5 mod 9 (1/9 of ℤ₃) at one θ.
+    - Nothing here bears on Lemma D's θ → ½ regime.
+  - Fresh-agent audit: pending.

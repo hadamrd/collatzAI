@@ -9,7 +9,7 @@ Letters ω : ℕ → ℕ, partial sums S_i(ω) = ω₀ + … + ω_i, and c ∈ �
 * `summable_term` : the series converges in ℤ₃ (‖3^i c^S‖ ≤ 3^{−i}, non-archimedean completeness).
 * `toZModPow_Phi` : Φ_c(ω) mod 3^n = Σ_{i<n} 3^i (c mod 3^n)^{S_i(ω)}, the finite level-n offset (only ω₀..ω_{n−1}).
 * `measurable_Phi` : Φ_c is measurable (product σ-algebra on ℕ^ℕ, Borel on ℤ₃).
-Next (step 1b): push the product geometric law forward by Φ_c and identify its cylinder masses with `BetKinf.lawInf`.
+Step 1b (push-forward of the geometric product law, cylinder masses = `BetKinf.lawInf`) is in `BetLawMeas`.
 -/
 
 open MeasureTheory Filter Topology Finset
