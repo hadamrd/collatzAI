@@ -3915,3 +3915,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - (b) The energy barrier is LEAN, not only paper: `BetBarrier.QgInf_barrier` gives the one-step identity Q_{n+1} = 3ρ₀·Q_n on g ≡ −1 mod 3^{n+1}, for all θ.
     - (c) Prior art in our own repo: BetBarrier and `BetJet.parity_law_neg_one` (the ±1 parity fact). The new content is the measure-level packaging; the mathematics is elementary.
   - Singular ⇒ unbounded E_n holds on paper via the contrapositive of memLp_two_of_E_bdd.
+- 2026-12-31, **BetBarrierIter: the −1 barrier iterated.** BetBarrier's docstring had this as INFERENCE; it is now LEAN. Replay PASSED, standard axioms.
+  - `Q_zero`: Q_0 = 1.
+  - **`Q_iter`**: if g ≡ 2 mod 3 and g² ≡ 1 mod 3^s, then Q_n(g) = (3ρ₀)^n exactly for every n ≤ s, at every θ ∈ [0, 1).
+  - `three_rho_ge`: 3ρ₀ ≥ 3/2.
+  - `Q_unbounded_in_g`: for every n ≥ 1, g = 3^n − 1 has Q_n(g) ≥ (3/2)^n. So no g-uniform bound on Q_n exists at any θ; this is the formal form of "no argument uniform in g reaches ½" (CLAUDE.md §5).
+  - e478 (exact fractions, θ ∈ {251/500, ½}): Q_n = λ^n for g = 8 (n ≤ 2) and g = 26 (n ≤ 3). Wrong variant g = 8, n = 3 = s+1: Q_3 = 3.5557 ≠ λ³ = 4.6149.
+  - Prior-art grep: no iterate elsewhere in our Lean; EJ has nothing at −1.
+  - Scope: elementary given BetBarrier. Fresh-agent audit: skipped as low risk (an induction on an audited one-step identity, with exact checks); flagged here.
