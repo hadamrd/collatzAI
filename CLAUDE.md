@@ -31,7 +31,7 @@ Full text in `paper/QUEUE.md`, "Standard of truth".
   - **INFERENCE**, **CONJ**, **SPECULATION**.
   - Never upgrade a label without the evidence. When wrong, write a visible **CORRECTION** line; never silently edit history.
 - **Before calling anything new:** grep `paper/ROADMAP.md`, `paper/phase_diagram.md` and `paper/LOG.md`.
-- **Before any Lean target:** grep El Jaouhari's Lean repo (`sources/eljaouhari_audit/repo`, `*.lean`, skip `conditioned-residue-laws`) and Pratiher (arXiv:1608.03600). Log the result: "prior-art grep: none / found X".
+- **Before any Lean target:** grep El Jaouhari's Lean repo (`sources/eljaouhari_audit/repo` on the old PC, `sources/eljaouhari_repo/repo` on the Linux box; `*.lean`, skip `conditioned-residue-laws`) and Pratiher (arXiv:1608.03600). Log the result: "prior-art grep: none / found X".
 - One Lean lemma per session, taken from `paper/workstream0.md`.
 
 ## 3. Compute and safety rules
@@ -117,7 +117,7 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
 **Banked (LEAN).**
 - Q_n → ∞ for g = 2, θ = ½: no L² density (`EHead`, `ELink`; El Jaouhari's repo has related results).
 - **Theorem A:** if ρ(θ) < 1, the average over g of Q_n is bounded. Unconditional instances at θ = 3/5 and 101/200; the method's limit is θ* = 0.503973 (`BetThmAg`, `BetA10`, `BetA10b`, `BetA10bInf`, `BetAE`).
-- Not in Lean: Haar packaging, and sup Q_n < ∞ ⇒ L² density.
+- Haar packaging: done for Theorem A_r at θ = 251/500 on x ≡ 5 mod 9 (`BetHaarZ3`, 2026-12-31). Not in Lean: sup Q_n < ∞ ⇒ L² density (needs the law of Y_x as a measure on ℤ₃).
 
 **Main open target, Lemma D (CONJ).** For θ > ½, Q_n(g) is bounded for almost every g: the sharp a.e. theorem.
 - Equivalent per-shell form: sup_n E_shell Q_n < ∞ for every shell s = v₃(g+1). By monotone convergence and a countable union this suffices.
