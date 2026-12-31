@@ -5,6 +5,10 @@ per coset: A2 + f < 1), the u-max, and ratios across j.  Control: the j = 2, 3 u
 Usage: python e482_offset_decay.py THETA J S1,S2 [U1,U2,...] [--Dm N]  (default 60; smaller drops more paths)"""
 import sys, time, numpy as np
 src = open('e366_window_chain.py').read().split('\nif __name__')[0]
+# FIX (2026-12-31): e366 sets the carry range Cm = Dm, but the twist at digit s shifts the carry by up to 3^j/2,
+# which falls off the array once 3^j/2 > Dm (j >= 4 at Dm <= 40). Decouple: Cm = Dm + 3^j // 2.
+assert 'Cm = Dm;' in src
+src = src.replace('Cm = Dm;', 'Cm = Dm + P3 // 2;')
 ns = {}; exec(compile(src, 'e366', 'exec'), ns); f_win = ns['f_win']
 Dm = 60
 if '--Dm' in sys.argv: i = sys.argv.index('--Dm'); Dm = int(sys.argv[i + 1]); del sys.argv[i:i + 2]
