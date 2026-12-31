@@ -3786,3 +3786,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - E_OD = 0.42–0.54 at n = 12–14: below the random model and rising slowly, like ρ ≥ 1.9. VERIFIED (exact).
   - But N/3^n < 1 at every feasible n, so this is the injective regime, not OD's relevant one. Untestable by exact DP (gc_attack_A addendum).
   - Next: no further numerics on this line. Look for a Lean target among the banked paper results (CLAUDE: Haar packaging, sup Q_n < ∞ ⇒ L² density).
+- 2026-12-31, **Haar packaging, in progress.**
+  - `BetDigitAE` compiles (Mathlib only): uniform digit measure μ3 = infinitePi of uniform on Fin 3; cylinder mass 3^{−k}; generic lemma `ae_bddAbove_of_markov` (prefix-dependent, monotone, uniform Markov count ⇒ a.e. bounded).
+  - `BetHaar502` (WIP, not yet compiled, not in lakefile roots) instantiates it with BetArInf.ae_502, QgInf_mono and QgInf_mod. Target: for Haar-a.e. g ≡ 5, 14, 23 mod 27, sup_n Q_n(g) < ∞ at θ = 251/500. Waiting on the BetArInf certificate build.
