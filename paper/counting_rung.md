@@ -132,3 +132,14 @@ Consistent with both clauses. Since c is existential, clause 1 is not numericall
   - the window of s around μn;
   - distinctness;
   - the fact that floors at small R are needed only at R itself, not uniformly. **A floor at one small R would already suffice, which is much weaker than MF uniform over units.**
+
+**Proposition P2 (PROVED (paper), elementary; replaces the heuristic above).**
+- **Setting.** Fix μ ∈ (μ_c, 2), s_n = ⌊μn⌋, and R = 5. Assume MF(μ) at the single residue R: A(n, s_n, 5) ≥ c > 0 for all large n.
+- **Claim.** For every ε > 0 and all large X, N_{Γ(μ)−ε}(X) ≥ X^{e(μ)−ε}. Here N_Γ counts n ≤ X with τ(n) ≥ Γ log n (shortcut map, finite τ).
+- **Proof.**
+  1. Each shape-(n, s_n) word hitting 5 gives a distinct odd y. Its T-orbit reaches 5 after exactly s_n steps, because each T-step carries exactly one halving. Since 5 → 8 → 4 → 2 → 1, τ(y) = s_n + 4.
+  2. By (L20), y ≤ X_n := 5·2^{s_n}/3^n. So τ(y)/log y ≥ (s_n + 4)/log X_n → Γ(μ).
+  3. The number of such y is ≥ c·C(s_n−1, n−1)/(2·3^{n−1}) = exp(n(μH₂(1/μ) ln 2 − ln 3) + O(log n)) = X_n^{e(μ)+o(1)}.
+  4. X_{n+1}/X_n → 2^μ/3, which is bounded, so the bound extends to every X between consecutive X_n. ∎
+- **What it needs.** A floor at one residue along one ray; it does not need uniformity over units, and the floor can even decay like n^{−A} (that costs only o(1) in the exponent).
+- **So the weakest useful hypothesis is "A(n, ⌊μn⌋, 5) ≥ n^{−A}".** That is exactly what e466 measures. It is far weaker than El Jaouhari's uniform floor and than MF.
