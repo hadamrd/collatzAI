@@ -3968,3 +3968,4 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Two j values do not establish geometric decay; j = 4 is in flight.
     - The window formula needs j ≤ s, so shallow shells need e348 tables.
     - The renewal rate ×1.000111 per shell is an n = 300–400 number. A per-shell offset growth that is truly linear is still a CONJ needing proof: the uniformity of K_j decay in s is exactly W_D-type content (outline §5d). Not a claim.
+  - *Update (e482):* the per-coset values at j = 3, s = 20 are 3.312, 3.062, 2.943, 2.998, 3.068, 3.369 (e−4) for u = 1, 2, 4, 5, 7, 8. The max is 3.369e−4 (1.08 × the mean), so **every coset of shell 20 closes at depth 23**. The truncation check Dm = 60 → 30 changes f by < 1e−4 relative (j = 2, 3). j = 4 (Dm = 30) is in flight.
