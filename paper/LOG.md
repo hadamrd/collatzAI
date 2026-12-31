@@ -3859,3 +3859,20 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Only x ≡ 5 mod 9 (1/9 of ℤ₃) at one θ.
     - Nothing here bears on Lemma D's θ → ½ regime.
   - Fresh-agent audit: pending.
+- 2026-12-31, **BetACZ3 audit: HOLDS WITH CAVEATS. Label: LEAN.**
+  - Checked:
+    - `≪` is Mathlib's AbsolutelyContinuous, with the same borel σ-algebra on both sides. Not trivial: δ₀ is not ≪ haar3, and haar3(cyl 2 5) = 1/9.
+    - c = x⁻¹ is right.
+    - E_law's reindexing is faithful.
+    - The certificate is the only source of the bound.
+    - "For every x" is false. At x = −1 the law is supported on 2^n of the 3^n classes, exactly, for n ≤ 8: a singular Cantor law. At x = 1 it is a Dirac mass, and on the non-units it is a Dirac mass.
+  - **CORRECTION** (to the BetACZ3 entry above): "In fact μ(A)² ≤ C·haar(A) for every A" is a paper remark (same outer-regularity argument), not a Lean lemma. Also, E_law is stated at θ = 251/500 only, because `Qx` fixes θ; the docstring is fixed.
+- 2026-12-31, **BetL2Z3: the L² density theorem. Steps 3–5 of the plan are done; replay PASSED, standard axioms.**
+  - `F n`, `filt`, `iSup_F`: the residue filtration on ℤ₃ generates the Borel σ-algebra.
+  - `avg μ n x = 3^n μ(class of x)`; `condExp_rnDeriv`: avg μ n = E[dμ/dhaar | F n] a.e.
+  - `lintegral_avg_sq`: ∫ avg² = E_n(μ).
+  - `memLp_two_of_E_bdd`: μ ≪ haar3 finite and sup E_n ≤ C ⇒ dμ/dhaar ∈ L² (Mathlib's Lévy upward theorem, then Fatou).
+  - **`ae_L2_502`**: for haar3-a.e. x ≡ 5 mod 9, the law of Y_x at θ = 251/500 equals haar3.withDensity ρ with ρ ∈ L²(haar3).
+  - This closes the CLAUDE.md §5 gap "Not in Lean: sup Q_n < ∞ ⇒ L² density", for this coset and θ. It is the first Lean statement of the form "Y_x has an L² density for a.e. x" at some θ > ½. Scope: 1/9 of ℤ₃, single θ = 251/500, input = Theorem A_r's certificate. It says nothing about θ → ½ or about Lemma D in general.
+  - Prior-art grep: EJ's HaarDensityLimit proves an L¹ Cauchy density limit for the g = 2 law under his mixing hypothesis. That is a different statement and a different route; nothing is imported.
+  - Fresh-agent audit: pending.

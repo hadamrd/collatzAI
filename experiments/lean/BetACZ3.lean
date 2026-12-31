@@ -9,10 +9,10 @@ For a finite Borel measure μ on ℤ₃ let E_n(μ) = 3^n Σ_{r mod 3^n} μ(r + 
 * `sq_le_open` : if E_n(μ) ≤ C for all n, then μ(O)² ≤ C·haar(O) for every open O (O is the increasing union of the
   level-n classes inside it).
 * `ac_of_E_bdd` : if sup_n E_n(μ) < ∞, then μ ≪ haar3 (outer regularity of haar3).
-* `E_law` : E_n(law θ x⁻¹) = Q_n(x) for a unit x (BetLawMeas.law_cyl), so Q_n is the level-n energy of the law of Y_x.
+* `E_law` : E_n(law (251/500) x⁻¹) = Q_n(x) for a unit x (BetLawMeas.law_cyl), at θ = 251/500 (`Qx` fixes θ).
 * **`ae_ac_502`** : for haar3-a.e. x ∈ ℤ₃ with x ≡ 5 (mod 9), the law of Y_x at θ = 251/500 is absolutely continuous
   with respect to Haar measure (input: `BetHaarZ3.haar_ae_502_mod9`, i.e. Theorem A_r's certificate).
-Not formalized here: that the density lies in L² (it does, with ‖f‖² = sup Q_n, by the martingale argument).
+The L² upgrade (density in L², martingale argument) is `BetL2Z3.ae_L2_502`.
 -/
 
 open MeasureTheory Filter Topology Set
