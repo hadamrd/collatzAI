@@ -3795,3 +3795,18 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e473: the parametrization is a bijection onto C(N+3, g₀), and Gr_succ_mod holds exactly; the wrong base-2 variant fails.
   - Not formalized: ℤ₃ ≅ digit space, and sup Q_n < ∞ ⇒ L² density.
   - Prior-art grep (EJ repo: infinitePi, Haar, digit measure): to do before labelling.
+- 2026-12-31, **BetHaar502 audit: HOLDS WITH CAVEATS.**
+  - Faithful and not vacuous.
+  - Caveats: (i) the digit-space ↔ ℤ₃ Haar identification is not formalized; (ii) levels below 3 are not in the statement; (iii) it is stated per coset mod 27.
+- 2026-12-31, **BetHaarZ3: all three caveats removed. Replay PASSED, standard axioms.**
+  - `haar3` = normalized additive Haar on ℤ₃ (Mathlib `addHaarMeasure ⊤`, Borel). `haar3_cyl`: each residue class mod 3^n (a closed ball) has mass 3^{−n}.
+  - `Qx n x := QgInf (x mod 3^n) (Pgeo 251/500) n`; `Qx_succ`: monotone for x ≡ 2 mod 3.
+  - **`haar_ae_502_Z3`**: for haar3-a.e. x ∈ ℤ₃ with x ≡ g₀ mod 27 (g₀ ∈ {5, 14, 23}), n ↦ Q_n(x) is bounded above, at all levels.
+  - **`haar_ae_502_mod9`**: the same for the whole coset x ≡ 5 mod 9.
+  - Label: LEAN once the fresh audit is in.
+  - Prior art: El Jaouhari's repo has the same Haar construction (HaarReference.lean, additiveHaar + cylinders). Ours is written independently on our Mathlib, and his repo has no Theorem A_r analogue.
+  - Remaining for the a.e. L² density statement:
+    - the law of Y_g as a measure on ℤ₃;
+    - lawInf total mass 1 at θ = 251/500 (proved only at 3/5);
+    - sup Q_n < ∞ ⇒ L² density (an L²-bounded martingale).
+  - Mathematically, only one third of the minus half is covered at 251/500. The θ = 0.501 whole-minus-half result is not in Lean.
