@@ -411,3 +411,4 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - K1 over [0,20]^5, chunked by the first two letters (441 chunks). Then the BetArCert assembly with c = 4.
   - Estimated kernel time: about 20× the A_4 build, so it may need a smaller letter cut (K = 16) if the tail bound allows.
   - The −1 coset (8 mod 9) is out of reach for the coarse method (e480).
+- 2026-12-31: the A_5 certificate for 2 mod 9 is parked (LOG timing). Prerequisite: recursive bucket tables plus a real-side recursion lemma, so that K3 costs 21 × 2187 per coset instead of 21⁴ × 2187.

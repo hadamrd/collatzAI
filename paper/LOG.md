@@ -3938,3 +3938,13 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - **Consequences for Lean:**
     - (a) 2 mod 9 at 251/500 is feasible in principle: an A_5 copy of BetArCertK, with K1 over [0,20]^5 ≈ 4.1M kernel evaluations (A_4 had 0.19M and took about 11 min). That would cover 2/9 of ℤ₃.
     - (b) The −1 chain needs coarse depth ≈ 9 (21^9 blocks), which is infeasible. Covering the whole minus half at θ < θ* in Lean needs the fine charge, i.e. 3-adic log coordinates in Lean (outline §5b's DQ_r). That is a different, bigger project.
+- 2026-12-31, **Coarse A_5 kernel certificate for g ≡ 2 mod 9 at 251/500: prohibitive as designed (timing, not attempted).**
+  - Measured on BetArCertK (A_4), net of import: K1 chunk (9261 sig evaluations) ≈ 5 s; K3 chunk (9 states × 21³) ≈ 5 s; K4 (TOTN) ≈ 54 s.
+  - A_5 needs:
+    - 9 cosets mod 81;
+    - ≥ 22 letters (tail 243·10·θ^K ≲ 7e−4 against margin 1.46e−3);
+    - K1 ≈ 5M sig evaluations per coset, about 45 min each, about 7 h total;
+    - K3 naive ≈ 2187 · 22⁴ ≈ 5e8 per coset, which is days;
+    - K4 ≈ 8 min per coset.
+  - Feasible only after a redesign: bucket tables built recursively from the 3-block table (L₄(ψ(x, s)) += pt x · L₃(s)), with a new real-side fibring lemma in BetArCert. Parked; recorded in workstream0.
+  - Fallback this session: Lemma CE assembly.
