@@ -145,3 +145,10 @@ Consistent with both clauses. Since c is existential, clause 1 is not numericall
 - **So the weakest useful hypothesis is "A(n, ⌊μn⌋, 5) ≥ n^{−A}".** That is exactly what e466 measures. It is far weaker than El Jaouhari's uniform floor and than MF.
 - **CORRECTION (2026-12-31, self-review, same day).** P2 is nearly an equivalence, not a reduction. The y's it counts are exactly the predecessors of 5 of shape (n, s_n), so N_Γ(X_n) ≥ X_n^{e−ε} follows from, and essentially implies, A(n, s_n, 5) ≥ e^{−εn}. The hypothesis is as hard as the conclusion.
   - The real content is the data: A is flat along rays (e466). That is a local-limit-type statement, A(n, ⌊μn⌋, R) → A(μ, R) ∈ (0, ∞) (CONJ LL(μ)), much stronger than what P2 needs. The values seem non-monotone in μ (0.21 at 1.75, 0.45 at 1.85, 0.33 at 2.0); check the dependence on the rounding of s before reading anything into it.
+- **Prior art (SOURCED, 2026-12-31 literature agent).**
+  - The exponent function. e(Γ) = 1 − Γg(1/Γ) is Lagarias–Weiss 1992 Thm 2.2, proved for the RRW stochastic model (upper bound in expectation, and the reverse bound), for 2/log(4/3) < Γ < 41.677647. It is restated as Kontorovich–Lagarias arXiv 0910.1944 Thm 4.2. Rozier arXiv 1510.01610 Lemma 4.2 identifies g with our entropy form; the two agree numerically to 1e−15. For 3x+1 itself it is a heuristic prediction only (Applegate–Lagarias math/0103054 §3).
+  - Proved for 3x+1:
+    - infinitely many n with τ ≥ Γ log n: Applegate–Lagarias 2003, Γ = 6.14316; Amano 2021 preprint, Γ = 6.9521;
+    - counts: Applegate–Lagarias Thm 4.2 gives x^{1/59} at Γ ≈ 5.82; El Jaouhari Thm D (unrefereed) gives X^{0.8968} at Γ = 7.65.
+  - Wirsching's conjectures and Tavares's proofs (arXiv 2608.27617) use only the central window.
+  - So: e(Γ) is KNOWN as the model prediction. Our contribution is limited to (i) the exact small-R integer-enumeration test of fixed-total atoms at depth ~100+, and (ii) the observation that they are flat along rays. That is direct evidence that 3x+1 predecessor counts at slopes μ < 2 follow the RRW model, at the specific residue (VERIFIED for the tested n only).
