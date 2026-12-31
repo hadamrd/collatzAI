@@ -159,3 +159,16 @@ Consistent with both clauses. Since c is existential, clause 1 is not numericall
   - R = 7 behaves like R = 5 with smaller A (0.03–0.16). Predecessors of 7 form a sub-tree of those of 5 (7 → 11 → 17 → 13 → 5).
 - **Canonical vs fixed-total (e467).** The canonical density (2/3)3^n P_q(Syrac_n ≡ 5), with q = 1 − 1/μ and n ≤ 15, is 0.29–0.33 at q = ½ (close to A ≈ 0.33). It is 0.18–0.23 at μ = 1.85 against A ≈ 0.45, and 0.12–0.16 at μ = 1.75 against A ≈ 0.21. Equivalence of ensembles is not visible at these sizes (n ≤ 15 against n ≈ 50–125). Not pursued.
 - **Polynomial floor suffices.** syracuse_tilt.md §4: the canonical least atom for q ≈ 0.455 decays like n^−1.08, polynomially. P2 needs only a subexponential floor, so "Thm B at slope μ < 2 with a polynomial floor" is the natural target.
+
+## Why Thm B is central-only: the same wall as Tao off ½ (2026-12-31; INFERENCE, careful)
+
+- His Thm A.1 = Thm B (paper App. A) uses "polynomial selected scales … with Tao's published nonnegative Fourier estimate as its analytic input". The window enters through the local limit of S_n. The conditioned law is θ-free, so slope μ means working with Geom(q), q = 1 − 1/μ, at its own center. The needed input is then Tao's fine-scale mixing (Prop 1.14) at θ = q.
+- **ac_tao_route.md (2026-12-19):** Tao's proof of Prop 1.14 closes only at θ = ½. The obstruction is the §6 gate collision count. The head numerators must stay < 3^n for injectivity, which forces the head total l ≤ n log₂3 (an archimedean cap). On the gate, 3^n Σh² ≈ 3^{n(1 − h₂(θ))}, an exponential deficit for θ ≠ ½ that Tao's polynomial δ cannot absorb.
+- **Fixed-total version, same deficit.** Condition on S_n = μn and use Geom(½) as the reference (head probabilities then depend only on the head total). The head words at slope μ with total l ≤ n log₂3 number ≈ 2^{l H₂(1/μ)}. So 3^n Σh² ≈ 3^{n(1 − H₂(1/μ))}, with H₂(1/μ) = h₂(q). It vanishes at μ = 2 only, on both sides.
+  - Forcing the head to slope 2 instead costs e^{−cn} of the conditioned mass. That gives exponentially decaying floors, hence non-sharp exponents, the regime of El Jaouhari's Thm D (0.8968 < e = 0.998 at Γ = 7.65).
+- **Conclusion (INFERENCE).** Three statements are faces of one wall, the archimedean injectivity cap against head entropy (ac_tao_route.md R4):
+  - MF(μ) for μ ≠ 2;
+  - Tao/El Jaouhari fine-scale mixing for Geom(q ≠ ½);
+  - sharp RRW high-stopping counts.
+  - Thm B lives at the single point μ = 2 where the cap and the entropy balance exactly (2^l = 3^n at H₂ = 1).
+  - The MF(μ) line is therefore closed as "a restatement of a known wall", unless the cap can be broken. ac_tao_route lists the two known repair routes: (R-a) exponential Fourier decay, numerically only θ ≳ 0.8; (R-b) L² flattening of the gated head.

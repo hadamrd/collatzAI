@@ -3727,3 +3727,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Integer enumeration gives exact fixed-total atoms at small R at depth ~100+. R = 5: flat along μ = 1.75, 1.85, 2.0, zero at μ = 1.6 (control).
   - Conditional (DRAFT): MF ⟹ high-stopping exponent e(Γ), with Γ up to the Lagarias–Weiss 41.68.
   - Running: Y = 2^27, six targets, μ down to 1.68.
+- 2026-12-31, **MF(μ) closed as a known wall.**
+  - El Jaouhari's Thm B is central-only because its analytic input is Tao's fine-scale mixing. Off center that becomes Tao at θ = q ≠ ½, which ac_tao_route.md showed fails at the §6 gate collision count. The fixed-total version has the same deficit 3^{n(1 − H₂(1/μ))}.
+  - So off-center floors, Tao off ½ and sharp high-stopping exponents are one wall (INFERENCE).
+  - Data side kept: e466/e467, small-R exact atoms, no exponential decay at the tested sizes, with a dynamical edge.
+  - Next: our own Lean lemma (workstream0: Lemma CE), now that Lean runs in this container.
