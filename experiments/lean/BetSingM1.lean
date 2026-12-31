@@ -10,8 +10,10 @@ Y_{−1} = Φ_{−1}(ω) = Σ_i 3^i (−1)^{S_i(ω)}: every 3-adic digit sum use
 * `haar_K` : K = ⋂_n {y : y mod 3^n ∈ D n} is Haar-null (haar ≤ (2/3)^n for all n).
 * **`law_m1_singular`** : for every θ ∈ [0,1), law θ (−1) ⟂ₘ haar3 (law θ (−1) is a probability measure carried by K).
 * `invZ_neg_one` : invZ (−1) = −1, so this is the law of Y_x at x = −1 in the notation of BetACZ3 / BetL2Z3.
-So the a.e. qualifier in `BetHaar35.ae_L2_gen` / `BetL2Z3.ae_L2_502`-type statements cannot be dropped on
-x ≡ 2 (mod 3): x = −1 is an exception at every θ.
+* `no_density` : law θ (invZ (−1)) is not haar3.withDensity f for any f (no density of any kind at x = −1).
+So the a.e. qualifier in `BetHaar35.ae_L2_gen`, `ae_L2_35`, `ae_L2_101` (domain x ≡ 2 mod 3) cannot be dropped:
+x = −1 is an exception at every θ. (It says nothing about `BetL2Z3.ae_L2_502`, whose domain x ≡ 5 mod 9 excludes −1.)
+Related: `BetBarrier.QgInf_barrier` (one-step energy identity at g ≡ −1), `BetJet.parity_law_neg_one`.
 -/
 
 open MeasureTheory Filter Topology Set
@@ -90,5 +92,16 @@ theorem invZ_neg_one : invZ (-1) = -1 := by
   have hmul : (-1 : ℤ_[3]) * invZ (-1) = 1 := by rw [invZ, dif_pos hu]; exact hu.mul_val_inv
   calc invZ (-1) = (-1) * ((-1) * invZ (-1)) := by ring
     _ = -1 := by rw [hmul, mul_one]
+
+/-- No density of any kind at x = −1. -/
+theorem no_density (θ : ℝ) [Fact (0 ≤ θ ∧ θ < 1)] (f : ℤ_[3] → ℝ≥0∞) :
+    haar3.withDensity f ≠ law θ (invZ (-1)) := by
+  intro h
+  rw [invZ_neg_one] at h
+  have hac : law θ (-1) ≪ haar3 := h ▸ withDensity_absolutelyContinuous haar3 f
+  have h0 : law θ (-1) = 0 := Measure.eq_zero_of_absolutelyContinuous_of_mutuallySingular hac (law_m1_singular θ)
+  have h1 := measure_univ (μ := law θ (-1))
+  rw [h0] at h1
+  simp at h1
 
 end BetSingM1

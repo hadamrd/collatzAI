@@ -3907,3 +3907,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Wrong variant x = 2: the support has 2·3^{n−1} > 2^n classes for n ≥ 2.
   - Prior-art grep: EJ has only the pure-type dichotomy at g = 2 (PaperStatements); nothing at −1. The paper statement "Q_n(−1) = (5/3)Q_{n−1}" (CLAUDE.md §5 barrier) is about energies; this is the singular-law form, which is stronger than energy blow-up.
   - Fresh-agent audit: pending.
+- 2026-12-31, **BetSingM1 audit: HOLDS WITH CAVEATS. Label: LEAN.**
+  - Checked: ⟂ₘ is Mathlib's notion, with matching borel σ-algebras; it is not trivial (both measures are probabilities, so μ ⟂ₘ μ fails); law θ (−1) = law of Y at x = −1 (invZ_neg_one).
+  - Added: **`no_density`**: law θ (invZ (−1)) ≠ haar3.withDensity f for every f. Replay PASSED.
+  - **CORRECTION** (to the BetSingM1 entry above), three points:
+    - (a) "The a.e. qualifier in ae_L2_gen / ae_L2_502 cannot be dropped" holds for ae_L2_gen / ae_L2_35 / ae_L2_101 (domain x ≡ 2 mod 3) only. ae_L2_502's domain x ≡ 5 mod 9 excludes −1 ≡ 8 mod 9. Whether ae_L2_502 has exceptions inside its coset is not established (at most INFERENCE). Docstring fixed.
+    - (b) The energy barrier is LEAN, not only paper: `BetBarrier.QgInf_barrier` gives the one-step identity Q_{n+1} = 3ρ₀·Q_n on g ≡ −1 mod 3^{n+1}, for all θ.
+    - (c) Prior art in our own repo: BetBarrier and `BetJet.parity_law_neg_one` (the ±1 parity fact). The new content is the measure-level packaging; the mathematics is elementary.
+  - Singular ⇒ unbounded E_n holds on paper via the contrapositive of memLp_two_of_E_bdd.
