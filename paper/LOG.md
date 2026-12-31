@@ -3969,3 +3969,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - The window formula needs j ≤ s, so shallow shells need e348 tables.
     - The renewal rate ×1.000111 per shell is an n = 300–400 number. A per-shell offset growth that is truly linear is still a CONJ needing proof: the uniformity of K_j decay in s is exactly W_D-type content (outline §5d). Not a claim.
   - *Update (e482):* the per-coset values at j = 3, s = 20 are 3.312, 3.062, 2.943, 2.998, 3.068, 3.369 (e−4) for u = 1, 2, 4, 5, 7, 8. The max is 3.369e−4 (1.08 × the mean), so **every coset of shell 20 closes at depth 23**. The truncation check Dm = 60 → 30 changes f by < 1e−4 relative (j = 2, 3). j = 4 (Dm = 30) is in flight.
+  - **Prior-art grep (outline §5b, the shell table): the ×½ per digit is the known shell law, not new.**
+    - outline §5b (2026-12-20) states f_r(B ⊂ shell s) ≈ D_s·2^{−(r−s−1)} for s+1 ≤ r ≤ 2s+1 and ×⅓ beyond, plus the consequence "Lemma D′ with closing depth s + C(θ)". Its two named gaps are (i) a proof of the shell decay and (ii) cosets above the mean.
+    - Line 520 already says the a.e. theorem on (½, θ_c] must come from per-shell D′ with growing depth.
+    - So today's content is narrower:
+      - (a) the shell law persists in deep shells below θ_c (s = 20, 40 at θ = 0.5002), where D_s no longer decreases (×0.84 per shell in the §5b table) but turns into the renewal growth ×1.000111. The window 2s+1 leaves s halvings, so this growth costs only C(s) ≈ 1.6e−4·s extra (INFERENCE);
+      - (b) gap (ii) numerically at one deep shell (u-max = 1.08 × mean at s = 20, j = 3);
+      - (c) e348 at 0.5002: shells 1–3 close by depth 9; shells 4–7 leave 23 open cosets at depth 9 (offsets 3–5).
+    - The proof gap (i) is untouched. Label: VERIFIED data, restatement of §5b's route.
