@@ -215,3 +215,12 @@ So, via the tilt inequality (§2.3), GC at ρ ≥ 2 is a per-class form of l2_en
 - Restate A6 as GC_G (prefix gate), and fix the A5 text "an l-window suffices".
 - The L² route to θ ∈ (θ₁, ½) now needs the gated version of an L²-flatness statement whose ungated iid form, at θ > ½, is already the project's open L²-density problem.
 - An L¹/entropy route (attack B), which never squares the diagonal, may be the better vehicle near θ₁.
+
+**Addendum (2026-12-31): OD off-center, ρ ∈ [1.65, 1.85] (e203_gcA_od.py scan, ungated, k = n).**
+- E_OD at n = 6/8/10/12 (rounded l, so neighbouring ρ rows share values):
+  - ρ = 1.85: 0.24 / 0.43 / 0.45 / 0.53;
+  - ρ = 1.75: 0.11 / 0.32 / 0.45 / 0.48;
+  - ρ = 1.65: 0.11 / 0.20 / 0.28 / 0.42.
+- n = 14: E_OD = 0.540 (l = 25, ρ = 1.786) and 0.500 (l = 24, ρ = 1.714).
+- So, below the random model, rising slowly with n, as at ρ ≥ 1.9. VERIFIED (exact DP; the ρ = 1.9 row reproduces the §3 table: 0.244, 0.425, 0.516, 0.569 against 0.24, 0.43, 0.52, 0.57).
+- **Caveat: wrong regime.** At these slopes N/3^n < 1 for every feasible n (0.52 at ρ = 1.786, n = 14). The exponent ρH₂(1/ρ) − log₂3 is ≤ 0.03 per letter for ρ ≤ 1.85, so N ≫ 3^n needs n in the hundreds. Off-center OD in its relevant regime cannot be tested by exact residue DP. That is the same limitation as the gate.

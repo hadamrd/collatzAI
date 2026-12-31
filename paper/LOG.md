@@ -3782,3 +3782,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The prefix-gated repair GC_G evades it (dominant prefixes are large deviations, letter mean 4/3). The obstruction is again the open OD bound.
   - Withdrawn: "L² route dead for μ < 2" and "(R-b) impossible".
   - Process failure: I skipped the LOG grep before calling the result new, for the third time today. From now on, grep LOG/ideas for the key objects (here: "prefix Cauchy", "GC(", "gate") **before** writing any claim of newness.
+- 2026-12-31, **OD at off-center slopes ρ = 1.65–1.85** (needed by the MF(μ) line, which reduces to GC_G/OD).
+  - E_OD = 0.42–0.54 at n = 12–14: below the random model and rising slowly, like ρ ≥ 1.9. VERIFIED (exact).
+  - But N/3^n < 1 at every feasible n, so this is the injective regime, not OD's relevant one. Untestable by exact DP (gc_attack_A addendum).
+  - Next: no further numerics on this line. Look for a Lean target among the banked paper results (CLAUDE: Haar packaging, sup Q_n < ∞ ⇒ L² density).
