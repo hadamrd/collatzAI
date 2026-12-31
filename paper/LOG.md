@@ -3745,3 +3745,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - R = 5, μ = 1.72: A ≈ 0.09–0.11, flat over n = 130–175. μ = 1.68: 0.00–0.04 (noisy, near the dynamical edge). μ = 1.6: 0.
   - R = 23 is much larger (A ≈ 1.0–1.7 at μ = 1.75–1.85). R = 7 is smallest (0.01–0.06).
   - Same finite-size caveat as the CORRECTION in counting_rung.md: VERIFIED (data), with no limit claim.
+- 2026-12-31, **BetCELog: Lemma CE step 2 (discrete-log linearity).** Replay PASSED, axioms ⊆ standard; fresh audit pending.
+  - `four_pow_lin`: 4^{3^h j} = 1 + 3^{h+1}u j in ZMod 3^n for n ≤ 2h + 2.
+  - `dlog_lin`: if v u ≡ 1 mod 3^{n−h−1}, then 4^{3^h v y} = 1 + 3^{h+1}y.
+  - e469: exact for h ≤ 4. n = 2h + 3 fails at every h (the bound is sharp). The v = 1 variant fails whenever u ≢ 1 mod 3^{n−h−1}.
+  - Prior-art grep: none (EJ has no dual-number / log-linearization lemma).
+  - Remaining for full Lemma CE in Lean: the assembly L_t = L_0 − 3^h t ζ through the law (`syrg` / `kap`), and the slice relabelling.
+  - Reminder (review 2026-12-21): CE restates the unnormalized class energy; it does not reduce (P).
