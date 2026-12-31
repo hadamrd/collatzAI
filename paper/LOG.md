@@ -3752,3 +3752,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Prior-art grep: none (EJ has no dual-number / log-linearization lemma).
   - Remaining for full Lemma CE in Lean: the assembly L_t = L_0 − 3^h t ζ through the law (`syrg` / `kap`), and the slice relabelling.
   - Reminder (review 2026-12-21): CE restates the unnormalized class energy; it does not reduce (P).
+- 2026-12-31, **BetCEJet audit: HOLDS WITH CAVEATS** (fresh agent; independent sympy and Lean scratch checks; `decide` instances: a true one, plus failing wrong variants m = 2h+1 and sign +).
+  - Caveats: finite words only; the closed forms were comments; step 1 only, not "Lemma CE".
+  - Addressed by **BetCESerg** (replay PASSED, standard axioms):
+    - `inv_shift`: (g(1+3^h t))⁻¹ = g⁻¹(1 − 3^h t) in ZMod 3^m, m ≤ 2h, 3 ∤ g;
+    - `serg_jet`: serg(g(1+3^h t)) = serg g − 3^h t·zerg g, with zerg = Σ 3^i S_i g^{−S_i}, on the law's own offset `BetWords.serg` (the one `lawInf` uses).
+  - e468 addendum: 0/2400 failures. The wrong variant a_i in place of S_i fails 118–267/300 for m ≥ 4; it passes for m ≤ 3 because there only i = 0 survives mod 3^m.
+  - Label: BetCEJet is **LEAN**. BetCELog and BetCESerg await one fresh audit.

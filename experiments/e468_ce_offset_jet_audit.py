@@ -29,3 +29,17 @@ N = 3 ** 7; c = pow(5, -1, N); w = [2, 1, 3, 1, 4]
 S = 0; acc = 0
 for i, a in enumerate(w): acc += a; S += 3 ** i * pow(c, acc, N)
 print("offset = Syracuse sum:", off(c, w, N) == S % N)
+
+# BetCESerg.serg_jet: closed forms serg = sum 3^i c^{S_i}, zerg = sum 3^i S_i c^{S_i}; wrong variant uses a_i for S_i.
+def serg(g, a, N): c = pow(g, -1, N); return sum(3 ** i * pow(c, sum(a[:i + 1]), N) for i in range(len(a))) % N
+def zerg(g, a, N, wrong=False):
+    c = pow(g, -1, N); return sum(3 ** i * (a[i] if wrong else sum(a[:i + 1])) * pow(c, sum(a[:i + 1]), N) for i in range(len(a))) % N
+for m in range(2, 10):
+    h = (m + 1) // 2; N = 3 ** m; bad = badw = 0
+    for _ in range(300):
+        g = random.choice([x for x in range(2, 300) if x % 3]); t = random.randrange(200)
+        a = [random.randint(0, 9) for _ in range(m)]
+        lhs = serg(g * (1 + 3 ** h * t), a, N)
+        bad += lhs != (serg(g, a, N) - 3 ** h * t * zerg(g, a, N)) % N
+        badw += lhs != (serg(g, a, N) - 3 ** h * t * zerg(g, a, N, True)) % N
+    print(f"serg_jet m={m} h={h}: fails {bad}/300 | wrong (a_i for S_i): {badw}/300")
