@@ -3831,3 +3831,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - e474: 0/2000 failures; the wrong variant (partial sums off by one) fails 1756/2000.
   - Prior-art grep: EJ builds his g = 2 limit law by compactness (SyracuseLimit.lean), not by push-forward. No overlap.
   - Next, step 1b: geometric product measure on ℕ^ℕ; μ_x := map Φ_{x⁻¹}; cylinder masses = BetKinf.lawInf (via serg with the ZMod inverse).
+- 2026-12-31, **BetLawMeas: step 1b of the L²-density plan. The law of Y_g is now a probability measure on ℤ₃.** Replay PASSED, standard axioms.
+  - Construction: ν = geometric letters on ℕ (`nu_univ`: mass 1 for 0 ≤ θ < 1); M = `Measure.infinitePi` (i.i.d.); `law θ c = map Φ_c M` (`law_isProb`).
+  - `law_cyl`: if c ≡ g⁻¹ mod 3^n, then law θ c {y ≡ x mod 3^n} = lawInf g (Pgeo θ) n x.
+  - `inv3`, `toZModPow_inv3`: the 3-adic inverse of g with 3 ∤ g. `law_inv3_cyl`: the same identity for law θ (inv3 g).
+  - So Q_n(g) (`QgInf`) is the level-n L² energy of an actual measure on ℤ₃.
+  - Audit e475 (n = 3, g = 5, θ = 251/500): exact mass 1.000000000. Monte Carlo of the 3-adic series vs lawInf: max 6e−4 (noise 2e−3). Wrong variant c = g: 0.17.
+  - Fresh-agent audit: pending.
+  - Next: step 3, level densities f_n in L²(haar3) with ‖f_m − f_n‖² = Q_m − Q_n.
