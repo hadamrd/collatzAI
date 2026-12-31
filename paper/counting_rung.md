@@ -186,3 +186,20 @@ Consistent with both clauses. Since c is existential, clause 1 is not numericall
   - **The rates are tiny.** 1 − H₂(1/μ) ≈ 0.019, 0.015 and 0.0047 at μ = 1.72, 1.75 and 1.85 (deficit ≈ 8 at n = 125, μ = 1.75), so e466 can neither show nor refute the wall.
   - **Consistency.** q = 1 − 1/μ_c = 0.391 = θ₁, so MF's conjectured range is exactly where repair (R-b), L² flattening beyond injectivity, would work by word counting.
   - **Target.** A constant-c MF(μ) may be false (the canonical least atom decays polynomially); the target is the polynomial floor, which is equally blocked.
+
+## The L² route is dead for every μ < 2, at the gate too (e471, e472; 2026-12-31)
+
+- **Prop T (PROVED paper, elementary; fresh review pending).** Take the uniform law on words of n letters ≥ 1 with total s (Tao's law conditioned on S_n = s, θ-free), reduced mod 3^n. For every 1 ≤ j < n,
+
+  Q^fix(n,s) := 2·3^{n−1}Σ_r p(r)² ≥ 3^j·Σ_t C(t−1, j−1)·[C(s−t−1, n−j−1)/C(s−1, n−1)]².
+
+  - *Proof.* Split each word into a prefix of length j and the rest. p = Σ_prefix w(prefix)·(push-forward of the rest's law by the prefix's affine map, which is injective from Z/3^{n−j} to Z/3^n). All terms are ≥ 0, so drop the cross terms. The rest's collision is ≥ 1/#units mod 3^{n−j}. ∎
+  - The same bound holds for Tao's gated head (k letters, fixed total l, modulus 3^n beyond injectivity), word for word.
+- **Exponent.** The large-n exponent of max_j of the bound has slope ln A₂(q) at j = 0, with q = 1 − 1/μ and A₂ = 3(1−q)/(1+q). That slope is > 0 iff μ < 2 (Legendre duality between the shared-prefix slope and Σ_a P_q(a)²).
+  - (1/n) ln max_j LB at n = 100…2000 (e472): +0.0748 (μ = 1.65), +0.0358 (1.75), +0.0122 (1.85), +0.0013 (1.95), 0 (2.0), → 0⁻ (2.1). VERIFIED (exact log-binomials, stable in n).
+  - LB ≤ Q^fix holds in all six exact e471 checks (n ≤ 11).
+- **e471 (exact Q^fix, n ≤ 11).** At μ = 2, Q^fix grows about 0.06 per level (1.72 → 2.08 for n = 4 → 11), against the canonical θ = ½ growth of about 0.3 per level. Below μ = 2 it grows faster; above μ = 2 it grows slowly (n ≤ 11 cannot decide boundedness).
+- **Consequence (INFERENCE, careful).** Repair (R-b) asks for L² flattening of the gated head beyond injectivity, collision ≤ n^{O(1)}3^{−n}. By Prop T it is **impossible for every q < ½ (μ < 2)**, including the window (θ₁, ½) where word counting alone would allow it. That corrects the reading in the review above that MF's range "is exactly where (R-b) would work by word counting".
+  - Consequently, any Cauchy–Schwarz/L² proof of an off-center floor at slope μ < 2 is blocked by tied prefixes (A₂ > 1), not only by Tao's injectivity cap. The high-stopping direction μ < 2 is exactly the bad side of the same A₂ < 1 ⟺ θ > ½ dichotomy that runs through the whole L² program.
+  - Floors are not refuted. Canonical Geom(q < ½) laws have exponentially growing Q but only polynomially decaying minimal atoms (syracuse_tilt.md §4). An off-center floor needs an L¹ or L^{p<2} method.
+- Prior-art grep: ac_tao_route.md (R-b) notes that the *global* L² dimension is < 1 for θ < ½ "from atypical words", so "(R-b) must use the gate". Prop T shows the gate does not help: the obstruction comes from typical words with shared prefixes.

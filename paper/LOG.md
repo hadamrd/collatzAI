@@ -3772,3 +3772,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - (b) The docstring pointed at off_jet_three; it now points at serg_jet.
     - (c) Pointwise statements only; the measure-level corollary is not stated.
   - Labels: **BetCEJet, BetCESerg, BetCELog are LEAN** (steps 1 and 2). Lemma CE as a whole stays PROVED (paper).
+- 2026-12-31, **Prop T (PROVED paper, review pending): gated/fixed-total L² energy grows exponentially for every μ < 2.**
+  - Shared-prefix tie bound Q^fix ≥ 3^j Σ_prefix w². Exponent slope ln A₂(1 − 1/μ) > 0 iff μ < 2.
+  - e472: +0.036/letter at μ = 1.75; 0 at μ = 2. e471: exact Q^fix for n ≤ 11, with LB ≤ Q^fix checked.
+  - So repair (R-b) of Tao's route is impossible off ½ on the high-stopping side, even at the gate. CORRECTS the review's "(R-b) works by counting for q > θ₁". Off-center floors need non-L² methods.
+  - New idea I90.
