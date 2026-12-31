@@ -3957,3 +3957,14 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Prior-art grep: our own BetCEJet/BetCELog/BetCESerg are the steps; nothing in EJ.
   - Step 3 (Fourier-slice relabelling) is not done. Per the 2026-12-21 review, CE is a relabelling that does not reduce (P), so step 3 is deprioritized.
   - Fresh-agent audit: skipped (an assembly of audited steps, with an exact check and a failing variant); flagged.
+- 2026-12-31, **e366/e482: closing offset per shell below θ_c, first data (θ = 0.5002, 1 − A₂ = 5.333e−4).** This tests the open CONJ of 2026-12-22, f_{s+j} ≤ K_j λ^s with K_j geometric in j, i.e. a closing offset C(s) linear in s. That would give a.e. L² density on the minus half below θ_c, given Theorem A_r, via a countable union of closing cosets (finite depth per shell, unbounded overall).
+  - Method: e366 exact window chain, u-mean over the units u mod 3^{j−1}.
+  - j = 2: f = 1.1366e−3, 6.519e−4, 5.7506e−4 at s = 10, 20, 40. This reproduces LOG 2026-12-22 exactly (control).
+  - j = 3: f = 5.815e−4, 3.125e−4, 2.698e−4. The ratio to j = 2 is 0.512, 0.479, 0.469, falling slowly in s. So the u-mean at j = 3 closes at s = 20 and 40.
+  - The per-shell growth at fixed j is the renewal rate 1.000111 (LOG 2026-12-22). If the ratio per extra digit stays ≈ ½, then C(s) ≈ 3 + 1.6e−4·s (INFERENCE from two j values).
+  - VERIFIED (lower bounds: the truncation only drops paths, so f may be slightly larger).
+  - Caveats:
+    - The closing test is per coset (u-max), not the mean; the per-u run is in flight.
+    - Two j values do not establish geometric decay; j = 4 is in flight.
+    - The window formula needs j ≤ s, so shallow shells need e348 tables.
+    - The renewal rate ×1.000111 per shell is an n = 300–400 number. A per-shell offset growth that is truly linear is still a CONJ needing proof: the uniformity of K_j decay in s is exactly W_D-type content (outline §5d). Not a claim.
