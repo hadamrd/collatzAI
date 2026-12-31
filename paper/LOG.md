@@ -3989,3 +3989,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - All "closes" verdicts in these e482 entries come from LOWER bounds: the truncation drops paths, so f_true ≥ f_computed. A lower bound below 1 − A₂ proves nothing about closing. The verdicts are withdrawn as closure claims, including "every coset of shell 20 closes at depth 23" (j = 3, Dm = 60, where the Dm = 30 → 60 change was < 1e−4 relative, so likely converged there, but no upper bound has been computed).
     - A rigorous verdict needs an upper bound on the dropped mass (|D| or |carry| > Dm), e.g. e348's fU-style tail term.
     - Dm = 60 at j = 4 is in flight to see convergence.
+  - **Root cause and corrected j = 4 (same day).**
+    - e366 sets the carry range Cm = Dm, but the twist at digit s shifts the carry by up to 3^j/2. At j = 4 the shift reaches 40, so with Dm ≤ 40 mass fell off the array. At j ≤ 3 the shift is ≤ 13, so the j ≤ 3 numbers (and e366's banked j ≤ 3 control) are unaffected.
+    - Fix in e482: Cm = Dm + 3^j//2, plus slice-wise FFT for memory. Control: j = 3, s = 20, u = 1 unchanged (3.3118e−4).
+    - Corrected j = 4, s = 10, u = 1: 3.531e−4 (Dm = 20), 3.549e−4 (Dm = 30), converged to 0.5 %. The earlier j = 4 values (all s) were clipped and are withdrawn.
+    - Same coset (s = 10, u = 1) across j: 1.1007e−3, 6.554e−4, 3.549e−4 (j = 2, 3, 4), ratios 0.595 and 0.541. This is §5b's ×0.53 regime exactly; nothing faster.
+    - Shell 10 at j = 3: u = 1, 2, 4 give 6.55, 5.35, 4.91 (e−4). The first two are ≥ 1 − A₂ = 5.333e−4 even as lower bounds, so those cosets provably do not close at depth 13. Lower bounds can certify non-closing.
+    - Net: the data at θ = 0.5002 fits §5b's shell law (D_s·2^{−(r−s−1)}) with D_s turning into renewal growth in deep shells. Closing verdicts still need an upper tail bound. No new mechanism. VERIFIED (lower bounds, converged in Dm).
