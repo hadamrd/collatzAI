@@ -3811,3 +3811,15 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - sup Q_n < ∞ ⇒ L² density (an L²-bounded martingale).
   - Mathematically, only one third of the minus half is covered at 251/500. The θ = 0.501 whole-minus-half result is not in Lean.
 - 2026-12-31, **BetMassGeo**: `lawInf_mass_geo`, the infinite-letter law has mass 1 mod 3^n for every 0 ≤ θ < 1 and 3 ∤ g. It generalizes `BetKinf.lawInf_mass` (θ = 3/5 only); the instance `lawInf_mass_502` gives non-vacuity for the 251/500 statements. Replay PASSED. A direct port of an audited proof with θ generalized; the statement is the obvious mass identity. LEAN.
+- 2026-12-31, **BetHaarZ3 audit: HOLDS WITH CAVEATS (minor). Label: LEAN.**
+  - Checked:
+    - Mathlib has no competing MeasurableSpace instance on ℤ_[3], and a.e. depends only on the measure. Scratch proof: every invariant Borel probability on ℤ₃ equals haar3.
+    - Qx is Q_n at g = x for units, with an exact fractions check.
+    - The coset has mass 1/27 (Lean scratch).
+    - Wrong variant "bounded for every x" is false at x = −1: Q_n(−1) = (3(1+θ²)/(1+θ)²)^n, matched exactly for n ≤ 7. So "a.e." carries content.
+  - Docstring name fixed (Qx_mono → Qx_succ).
+  - Caveats:
+    - The law of Y_x is not constructed as a measure on ℤ₃; Q_n is residue-wise via QgInf.
+    - Coverage is x ≡ 5 mod 9 only (1/9 of ℤ₃, a third of the minus half) at the single θ = 251/500.
+    - CLAUDE.md's EJ path `sources/eljaouhari_audit/repo` is absent on this box; the clone is at `sources/eljaouhari_repo/repo`.
+  - **Status change:** CLAUDE.md §5's "Not in Lean: Haar packaging" is now done for Theorem A_r at 251/500 (BetHaarZ3). Still open: sup Q_n < ∞ ⇒ L² density.

@@ -9,7 +9,7 @@ import BetArInf
 the Syracuse-type law with parameter g = x; it only depends on x mod 3^n, `BetAE.QgInf_mod`).
 
 * `cyl_eq_ball`, `measurableSet_cyl`, `haar3_cyl` : the residue class {x ≡ r mod 3^n} is a closed ball of Haar mass 3^{−n}.
-* `Qx_mono` : n ↦ Q_n(x) is monotone when x ≡ 2 mod 3.
+* `Qx_succ` : Q_n(x) ≤ Q_{n+1}(x) when x ≡ 2 mod 3.
 * `haar_ae_502_Z3` : for haar3-a.e. x ∈ ℤ₃, if x ≡ g₀ mod 27 with g₀ ∈ {5, 14, 23}, then n ↦ Q_n(x) is bounded above.
 * `haar_ae_502_mod9` : the same for the whole coset x ≡ 5 mod 9.
 
