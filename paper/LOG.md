@@ -3732,3 +3732,6 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - So off-center floors, Tao off ½ and sharp high-stopping exponents are one wall (INFERENCE).
   - Data side kept: e466/e467, small-R exact atoms, no exponential decay at the tested sizes, with a dynamical edge.
   - Next: our own Lean lemma (workstream0: Lemma CE), now that Lean runs in this container.
+- 2026-12-31, **PR #1 (BetA10c tightened constants): REPLAY PASSED** (merged into this branch from main).
+  - lean_replay with 4 cores: compile 36 s; axioms standard on all 10 theorems; no sorry; leanchecker passed. Theorems: rho_num_504_132635, rho_num_504_gt_132634, thmA_504_132635, thmA_504_inf_132635, ae_504_132635, rho_num_505_3470, rho_num_505_gt_3469, thmA_505_3470, thmA_505_inf_3470, ae_505_3470.
+  - Combined with the e462 exact audit (C* = 132634.57, 3469.35), the constants 132635 (θ = 63/125) and 3470 (θ = 101/200) are LEAN.
