@@ -9,6 +9,10 @@ src = open('e366_window_chain.py').read().split('\nif __name__')[0]
 # which falls off the array once 3^j/2 > Dm (j >= 4 at Dm <= 40). Decouple: Cm = Dm + 3^j // 2.
 assert 'Cm = Dm;' in src
 src = src.replace('Cm = Dm;', 'Cm = Dm + P3 // 2;')
+# memory: convolve slice by slice over the S mod 2*3^j axis (same result, ~M2 times less FFT scratch)
+_c = "conv = fftconvolve(st, ker[None, None, None, :], mode='full', axes=3)[..., K:K + nD]"
+assert _c in src
+src = src.replace(_c, "conv = np.stack([fftconvolve(st[q], ker[None, None, :], mode='full', axes=2)[..., K:K + nD] for q in range(M2)])")
 ns = {}; exec(compile(src, 'e366', 'exec'), ns); f_win = ns['f_win']
 Dm = 60
 if '--Dm' in sys.argv: i = sys.argv.index('--Dm'); Dm = int(sys.argv[i + 1]); del sys.argv[i:i + 2]
