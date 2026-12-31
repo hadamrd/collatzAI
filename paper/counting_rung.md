@@ -99,3 +99,36 @@ Consistent with both clauses. Since c is existential, clause 1 is not numericall
 - **Overall (2026-12-30):** El Jaouhari's uniform linear count is VERIFIED-by-replay here: build, axioms, our own restatement, closure walk and fresh kernel replay. That gives a positive lower density of positive integers reaching 1 under 3x+1.
   - It is a third-party result, unrefereed. The constant c is non-effective. It is not a proof that every orbit reaches 1.
   - Remaining trust gap: an independent mathematical reading of the conditioned floor (Thm B). Trust in the Lean toolchain v4.30.0-rc2 is the usual caveat.
+
+## MF(μ): the fixed-total floor off the central window (2026-12-31; I89)
+
+**Definition.** A(n, s, r) = #{w of shape (n, s) : Syrac_n(w) ≡ r} · 2·3^{n−1}/C(s−1, n−1) is the fixed-total atom, normalized by the fair share over units.
+- **CONJ MF(μ):** for μ ∈ (μ_c, 2), with μ_c = 1.6418 (the Lagarias–Weiss constant, where words begin to outnumber residues), A(n, ⌊μn⌋, r) ≥ c_μ > 0 for all large n and all units r.
+- **El Jaouhari's Thm B** (LEAN, replayed here) is the window |s − 2n| ≤ δ√n only.
+- His paper (§3.2) notes that the conditioned law is θ-free and that this "does not supply a fixed nonfair all-depth floor". His general-q floors (`full_global_tilt_comparison`) decay like (4q(1−q))^n. So MF(μ) for μ < 2 is not in his release (prior-art grep: none in our notes; his paper: explicitly not supplied).
+
+**Small-R test by integer enumeration (e466, VERIFIED, exact).**
+- Every shape-(n, s) word hitting R gives a predecessor y ≤ 2^s R/3^n. For μ < 2 that is a small integer, so A(n, s, R) is computable exactly at depth n ≈ 100+ by enumerating orbits of all odd y ≤ Y.
+- R = 5, Y = 2^24:
+  - μ = 1.75: A = 0.21, 0.22, 0.22, 0.21, 0.23, 0.22, 0.18, 0.20, 0.20, 0.20 (n = 80..125; fair share 131 → 9,940 words per residue);
+  - μ = 1.85: A ≈ 0.43–0.52 (n = 35..80);
+  - μ = 2.0: A ≈ 0.30–0.36 (n = 20..50);
+  - μ = 1.6 < μ_c: A = 0, as it must be (fair share < 10^−7).
+- **Flat along rays, not decaying.** It is consistent with MF(μ) at this residue. INFERENCE: the limit A(μ, R) depends on μ.
+
+**Conditional consequence (DRAFT, heuristic derivation; not yet a proof).**
+- Shortcut stopping time τ = s and log y ≈ s ln 2 − n ln 3 give Γ(μ) = μ/(μ ln 2 − ln 3) and the count exponent e(μ) = (μH₂(1/μ) ln 2 − ln 3)/(μ ln 2 − ln 3).
+- MF on (μ_c, 2) would give N_Γ(X) ≥ X^{e(Γ) − ε} for every Γ ∈ (2/log(4/3), 41.68).
+
+| μ | 2.0 | 1.953 | 1.9 | 1.8 | 1.75 | 1.7 | 1.65 |
+|---|---|---|---|---|---|---|---|
+| Γ | 6.95 | 7.65 | 8.70 | 12.08 | 15.30 | 21.32 | 36.60 |
+| e | 1 | 0.998 | 0.988 | 0.925 | 0.843 | 0.666 | 0.170 |
+
+- Compare El Jaouhari's Thm D (certificate-based): N_{7.65}(X) ≫ X^{0.8968}, and Γ only up to ≈ 7.66.
+- The endpoint Γ → 41.68 is the Lagarias–Weiss maximal stopping ratio. INFERENCE: e(Γ) is probably the stochastic-model prediction (Lagarias–Weiss 1992); check this before claiming anything.
+- **Open points:**
+  - the derivation must handle the R vs 1 targeting;
+  - the window of s around μn;
+  - distinctness;
+  - the fact that floors at small R are needed only at R itself, not uniformly. **A floor at one small R would already suffice, which is much weaker than MF uniform over units.**

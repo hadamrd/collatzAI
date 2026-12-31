@@ -3723,3 +3723,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - El Jaouhari's positive lower density of integers reaching 1 is now VERIFIED-by-replay in our container: build, axioms, our restatement, FAITHFUL statement review, fresh kernel replay.
   - Third party, unrefereed, c non-effective.
   - Next: a mathematical reading of his Thm B (the conditioned floor), and what it implies for our θ-programme (Lemma D, the per-shell bounds).
+- 2026-12-31: **MF(μ) line opened** (counting_rung.md, e466, I89).
+  - Integer enumeration gives exact fixed-total atoms at small R at depth ~100+. R = 5: flat along μ = 1.75, 1.85, 2.0, zero at μ = 1.6 (control).
+  - Conditional (DRAFT): MF ⟹ high-stopping exponent e(Γ), with Γ up to the Lagarias–Weiss 41.68.
+  - Running: Y = 2^27, six targets, μ down to 1.68.
