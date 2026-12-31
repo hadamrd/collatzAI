@@ -394,3 +394,15 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
 5. **Corollary with BetHaarZ3.** For haar3-a.e. x ≡ 5 mod 9, at θ = 251/500, μ_x has an L² density.
 - Estimated size: 300–500 lines over several sessions. Step 1 is next.
 - Prior-art grep before starting: EJ `UnitDensityLimit.lean` / `DensityGeometry.lean` (L¹ density limits on unitHaar) may contain a model for steps 3–4. Do not import; read for the approach only.
+
+### 2026-12-31 status: L²-density plan, steps 1–5, all LEAN
+- Steps 1–5 are done in BetLawZ3, BetLawMeas, BetACZ3, BetL2Z3 and BetHaar35.
+- Instances:
+  - θ = 3/5 and θ = 101/200: whole minus half;
+  - θ = 251/500: x ≡ 5 mod 9.
+- Next Lean candidates, in order:
+  1. **θ = 0.501 whole minus half** (e384 certificate, depth 9, 27 cosets). This would put the a.e. L² density below the Theorem A limit θ* = 0.503973 on the whole minus half.
+     - Cost: the depth-9 kernel certificate is far larger than BetArCertK (~11 min at depth 6). Scope the table size before starting.
+     - Fallback: depth 7 with exact rationals (e384 part 1) for a θ between 0.501 and 0.5039.
+  2. The other two thirds of the minus half at 251/500 (cosets 2 and 8 mod 9). These need A_r certificates there. The −1 coset (8 mod 9) is the hard one: grep outline §5b.
+  3. Lemma CE assembly (low priority).
