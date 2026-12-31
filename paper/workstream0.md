@@ -379,3 +379,18 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Prior-art grep (EJ: slice / derivative / DualNumber / ε²): none.
   - **Next lemma:** the CE assembly. Lift serg to 1+3Y in ZMod 3^{m+1}; prove dlog additivity via `BetDlog.pow_eq_iff`; define ζ; then L_t ≡ L₀ − 3^h tζ in `iota` coordinates; then the measure-level push-forward and the slice relabelling (step 3).
   - Reminder: CE restates the unnormalized class energy (review 2026-12-21). It is low priority unless a use for it appears.
+
+### Plan: sup Q_n < ∞ ⇒ L² density in Lean (2026-12-31; after BetHaarZ3)
+1. **Law of Y_x as a measure on ℤ₃.**
+   - Letters ω ∈ ℕ^ℕ with `Measure.infinitePi` of the geometric law (PMF on ℕ, mass 1 by `BetMassGeo`).
+   - Φ_x(ω) = Σ_i 3^i x^{−S_i(ω)} in ℤ₃. It converges because ‖3^i·unit‖ = 3^{−i} (non-archimedean summability).
+   - Φ_x is continuous for the product of discrete topologies: the level-n residue depends on ω_0..ω_{n−1}. Hence measurable.
+   - μ_x := map Φ_x.
+2. **Cylinder law.** μ_x{y ≡ r mod 3^n} = lawInf x (Pgeo θ) n r. Compare with the finite-letter `syrg` and the BetKinf limit, or directly with cylinder sets of letters.
+3. **Level densities.** f_n := Σ_r 3^n μ_x(cyl n r)·1_{cyl n r} ∈ L²(haar3), with ‖f_n‖² = Q_n, and ⟨f_m, f_n⟩ = Q_n for m ≥ n (marginal consistency, `lawInf_marg`). Hence ‖f_m − f_n‖² = Q_m − Q_n (Pythagoras).
+4. **Limit.** If sup Q_n < ∞, then Q_n converges (monotone and bounded), (f_n) is Cauchy in L², and its limit is f ∈ L².
+   - ∫_{cyl n r} f = μ_x(cyl n r).
+   - Cylinders form a π-system generating the Borel sets of ℤ₃, so μ_x = f·haar3.
+5. **Corollary with BetHaarZ3.** For haar3-a.e. x ≡ 5 mod 9, at θ = 251/500, μ_x has an L² density.
+- Estimated size: 300–500 lines over several sessions. Step 1 is next.
+- Prior-art grep before starting: EJ `UnitDensityLimit.lean` / `DensityGeometry.lean` (L¹ density limits on unitHaar) may contain a model for steps 3–4. Do not import; read for the approach only.
