@@ -3984,3 +3984,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - All close.
     - Ratio j = 4 / j = 3: ≈ 0.35 (s = 10, sample mean against full mean), 0.37 (s = 20), and 0.26 for u = 1 at s = 20. That is faster than §5b's ×0.53 regime (which runs to r ≈ 2s+1).
     - Possible truncation loss at Dm = 30 for j = 4: a Dm = 40 control is in flight. Do not read the faster decay as real until it returns.
+  - **CORRECTION (truncation control, same day).**
+    - At j = 4, s = 10, u = 1: f = 2.263e−4 at Dm = 30 but **3.418e−4 at Dm = 40** (×1.51). The j = 4 values above are truncation-dominated, and "decay faster than §5b" is WITHDRAWN.
+    - All "closes" verdicts in these e482 entries come from LOWER bounds: the truncation drops paths, so f_true ≥ f_computed. A lower bound below 1 − A₂ proves nothing about closing. The verdicts are withdrawn as closure claims, including "every coset of shell 20 closes at depth 23" (j = 3, Dm = 60, where the Dm = 30 → 60 change was < 1e−4 relative, so likely converged there, but no upper bound has been computed).
+    - A rigorous verdict needs an upper bound on the dropped mass (|D| or |carry| > Dm), e.g. e348's fU-style tail term.
+    - Dm = 60 at j = 4 is in flight to see convergence.
