@@ -283,9 +283,23 @@ Encode a word of length L and total T by its renewal string s ∈ {0,1}^T (s_p =
   Σ_{p : s_p = 1} P_p = ((1 − y)·Π(u) + x^L y^E − 1) / (x − y),  where Π(u) = Σ_{p=1}^{T} P_p.
 
 So for words with the same (L, E): **W(u) = W(v) ⟺ Π(u) = Π(v)**. Here Π(u) is the sum of the monomial x^N y^Z over the T vertices of the monotone lattice path from (0, 0) to (L−1, E) traced by s_1 … s_{T−1}.
-*Proof.* The term of index i in W/g^{T−1} is 3^i g^{−(T_{i+1}−1) + … }. Directly: 3^{N}g^{T−p}/g^{T−1} = 3^N g^{1−p} = x^N y^{p−1−N} = x^N y^Z at p = T_{i+1}, where N = i and Z = p − 1 − N. Next, P_{p+1} equals xP_p if s_p = 1 and yP_p if s_p = 0, so (x − y)P_p·[s_p = 1] = P_{p+1} − yP_p. Sum over p = 1..T, using P_1 = 1 and P_{T+1} = x^L y^E. Finally x − y = 2/g ≠ 0 and 1 − y ≠ 0. ∎
+*Proof.* (CORRECTION: the first version of this sentence was garbled.) Term i of W is 3^i g^{T−T_{i+1}}. Divided by g^{T−1} it is 3^i g^{1−p} with p = T_{i+1}. The ones among s_1..s_{p−1} are at T_1..T_i, so N_p = i and Z_p = p−1−i, and 3^i g^{1−p} = x^{N_p} y^{Z_p} = P_p. Next, P_{p+1} equals xP_p if s_p = 1 and yP_p if s_p = 0, so (x − y)P_p·[s_p = 1] = P_{p+1} − yP_p. Sum over p = 1..T, using P_1 = 1 and P_{T+1} = x^L y^E. Finally x − y = 2/g ≠ 0 and 1 − y ≠ 0. ∎
 
-So an exact merge at g is *two lattice paths with the same weighted vertex sum at (x, y) = (3/g, 1/g)*, and the collision polynomial D_{u,v} is, up to a monomial, the difference of two lattice-path generating polynomials.
+So an exact merge at g is *two lattice paths with the same weighted vertex sum at (x, y) = (3/g, 1/g)*. Exactly, W(u) − W(v) = g^{T−1}(g−1)/2·(Π(u) − Π(v)). (CORRECTION, review: the first version said 'up to a monomial'. The factor is (g−1)g^{T−1}/2, so (g−1) always divides the collision difference.) Only g ∉ {0, 1} is used. Π is W/g^{T−1} reorganized; the useful step is adding the zero-vertices, because Π, not the ones-only sum, is the reflection-symmetric quantity.
+
+**CORRECTION (fresh review of §9.2–9.3).** The identity behind the theorem is *formal*: for every word, Π_{u*}(t) = (3/t)^E t^{1−L} Π_u(3/t) in ℚ[t, 1/t] (checked symbolically on 300 random words). So the real statement is the self-duality
+  **c_{L,E}(g) = c_{E+1,L−1}(3/g) for every g ∉ {0, 1, 3},**
+and the symmetric form c_{L,E}(g) = c_{E+1,L−1}(g) holds whenever the merge sets at g and 3/g agree.
+- That happens when 3/g is a ℚ-conjugate of g (3-reciprocal minimal polynomial, any even degree). "Quadratic of norm 3" is sufficient, not necessary.
+- It holds trivially at g = 2, 5, where W is injective on each grade.
+- It **fails at g = −1**: c_{2,2} = 5 but c_{3,1} = 3. It also fails at the cubic overlap roots t³ + t² ± 3 (e.g. c_{3,3} = 12 vs c_{4,2} = 10).
+- "Galois conjugation acting on words" FAILS as a reading: the word involution is independent of g. It implements t ↦ 3/t on vertex sums, and Galois is only used to identify merges at 3/g with merges at g. Also 3/E1 ≡ 0 mod 3 is not an admissible parameter.
+- The word map is the MacMahon/Stanley conjugate composition (e.g. (1,3) ↦ (1,1,2)).
+- The novelty INFERENCE is withdrawn: this is elementary, was not found in the repo notes, and the literature was not searched.
+- Extra checks by the reviewer:
+  - at E1: 60/60 random words for the identity; symmetric counts for all T ≤ 15 (66 grades with non-diagonal merges); a pair-level check for T ≤ 11 (1108 off-diagonal merge pairs, 0 failures);
+  - the symmetric form also holds at t² − 2t + 3 and t² + 3;
+  - counts obtained through the duality inherit the paper-proof label, not the "computed" one.
 
 ### 9.3 Duality at quadratic points of norm 3 (PROVED; VERIFIED exhaustively for T ≤ 14)
 
@@ -318,6 +332,6 @@ Hence u*, v* merge iff u, v merge, and **c_{L,E} = c_{E+1, L−1}**.
 | §7.1, Lemma 7.1, Cor 7.2, §7.3 identities | PROVED, elementary restatements (reviewer exact checks) |
 | §8: Prop 8.1 (archimedean Plancherel), §8.2 scale coincidence, Lemma 8.2 (height ⇒ level), ratio identity | PROVED (paper); review pending. Prop 8.1 is a reformulation |
 | §9.1 Q_n(E1) → ∞ on [½, 0.5621] (e496) | PROVED (computer-assisted, exact), fresh audit HOLDS; not LEAN |
-| §9.2 path-sum form of the merge condition; §9.3 duality c_{L,E} = c_{E+1,L−1} at norm-3 quadratic points | PROVED (paper); VERIFIED T ≤ 14; review pending |
+| §9.2 path-sum form (exact factor (g−1)g^{T−1}/2); §9.3 formal self-duality c_{L,E}(g) = c_{E+1,L−1}(3/g), symmetric at 3-reciprocal g (E1) | PROVED (paper), fresh review HOLDS WITH CAVEATS (folded in); symmetric form false at −1 and at the cubic roots; novelty claim withdrawn |
 | §8.4 failure of the Cantor-type (indeed any Pisot-type) non-decay construction; Question R | INFERENCE / open; R has no established link to Q_n (review) |
 | §8 reviewed 2027-01-01 | 8.1, the scale facts, Lemma 8.2 and the ratio identity HOLD (exact checks); the §8.2 'blindness' reading and the §8.3 'vanishing fraction' reading are INFERENCE; the R framing FAILS |

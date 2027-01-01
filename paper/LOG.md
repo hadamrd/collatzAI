@@ -4167,3 +4167,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **Path-sum duality (e1_theory §9.2–9.3, I98; the audit spotted c_{L,E} = c_{E+1,L−1}).**
   - Lemma 9.1 (PROVED, any unit g ≠ 1): exact merge ⟺ equal vertex sums Σ x^N y^Z of the two renewal lattice paths, at x = 3/g, y = 1/g (telescoping).
   - Theorem 9.2 (PROVED): at quadratic g of norm 3 (σ(g) = 3/g), reflecting the path maps merges to merges, so c_{L,E} = c_{E+1,L−1}. Exhaustive check T ≤ 14: 0 mismatches for reverse+complement; plain complement fails (20048 mismatches). f is not symmetric.
+- Fresh review of §9.2–9.3: Lemma 9.1 and Theorem 9.2 HOLD (exact checks to T ≤ 15). **CORRECTIONS:**
+  - The identity is formal, giving c_{L,E}(g) = c_{E+1,L−1}(3/g) for all g ∉ {0, 1, 3}. The symmetric form needs 3/g conjugate to g (sufficient, not necessary; any even degree). It fails at −1 (c_{2,2} = 5 ≠ c_{3,1} = 3) and at the cubic roots t³ + t² ± 3.
+  - W(u) − W(v) = g^{T−1}(g−1)/2·(Π(u) − Π(v)), not 'up to a monomial'.
+  - "Galois acting on words" withdrawn. The novelty INFERENCE is withdrawn (elementary; literature not searched). The proof sentence of Lemma 9.1 is fixed.
