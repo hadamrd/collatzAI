@@ -198,6 +198,58 @@ For any letter law supported on {1, 2}, A = 3(p₁² + p₂²) ≥ 3/2. Hence Q_
 
 **Consequence for the E1 gap.** The lower half (finite Perron roots, §3) is a finite computation. The upper half is a pointwise LE at a specific 3-adic number, at least as hard as the main line. So θ_c(E1) = 0.564 is unlikely to be *proved* from above by any method in this note. The realistic E1 targets are lower bounds (§3) and the open-part rate as a numerical quantity.
 
+## 8. The archimedean smoothing question (2027-01-01, later)
+
+Notation: T_n = a_1+…+a_n; Z^{(n)} = Σ_{i<n} 3^i E1^{−T_{i+1}}, the partial shadow (an element of K, read in ℂ via σ: E1 ↦ (−1+i√11)/2); Δ_n = Z_u^{(n)} − Z_v^{(n)}. For t, t′ put k = max(t, t′) − n + 1 and Λ = Λ_{t,t′} = E1^{−k}O_K. Duals are taken for the trace form, (cΛ)^* = c^{−1}Λ^*, and tr(xy) = 2Re(σ(x)σ(y)).
+
+### 8.1 Archimedean Plancherel identity (PROVED)
+
+**Proposition 8.1.** For every θ and n,
+
+  Q_n(E1) = Σ_{t,t′} P(T_n = t) P(T′_n = t′) Σ_{w ∈ β^{−n}Λ^*/Λ^*} φ_{n,t}(w) · conj(φ_{n,t′}(w)),
+
+where φ_{n,t}(w) = E[ e(2Re(σ(w)σ(Z^{(n)}))) | T_n = t ] is the archimedean characteristic function of the partial shadow, and Λ = Λ_{t,t′}.
+
+*Proof.*
+- Given T_n = t, every term 3^iE1^{−T_{i+1}} = β^iE1^{−(T_{i+1}−i)} lies in E1^{−(t−n+1)}O_K ⊂ Λ, because T_{i+1} − i ≤ T_n − (n−1).
+- For x ∈ Λ: x ≡ 0 mod 3^n in ℤ₃ ⟺ x ∈ 𝔭^n ⟺ E1^k x ∈ 𝔭^n = β^nO_K ⟺ x ∈ β^nΛ, since E1 is a 𝔭-unit.
+- Character orthogonality on Λ/β^nΛ (order 3^n, dual group (β^nΛ)^*/Λ^* = β^{−n}Λ^*/Λ^*) gives 3^n·1{x ∈ β^nΛ} = Σ_w e(tr(xw)).
+- Finally, e(tr((x_u − x_v)w)) factors, and u, v are independent given (t, t′). The summand is Λ^*-periodic, because tr(Z^{(n)}λ) ∈ ℤ for λ ∈ Λ^*. ∎
+
+This is a reformulation of Q_n, not a bound: it is the 𝔭-adic Plancherel formula, written with archimedean plane waves, which is possible because E1 is algebraic.
+
+### 8.2 The naive smoothing statement is empty (PROVED)
+
+- **Scales.** Λ has spacing ≍ 3^{−k/2}. The collision lattice β^nΛ has spacing ≍ 3^{(n−k)/2} = 3^{(2n − max(t,t′) − 1)/2}. The tail of the shadow, Z − Z^{(n)} = 3^nE1^{−T_n}Z′ (Z′ an independent copy), has size 3^{n − t/2}|Z′|. For t = max(t, t′) the two scales agree up to a factor √3.
+- **Consequence.** Every point of ℂ lies within the covering radius of β^nΛ, which is of the same order as the tail. So no statement about the law of the *full* shadows Z_u − Z_v at the scale of the tail, or coarser, can detect a depth-n collision.
+- The collision is the exact membership of a lattice point, Δ_n ∈ β^nΛ. The "smoothing" that matters is that of the discrete prefix law on Λ, across the 3^{n/2}-fold window of scales between the spacing of Λ and that of β^nΛ. By Prop 8.1 that is the original problem.
+- So "archimedean smoothing of the survival-weighted law" (§6.4, the previous review) is not a new route as stated. It is the same question in another coordinate. (CORRECTION of the hope expressed after the §7 review.)
+
+### 8.3 Archimedean height versus 𝔭-adic level (PROVED, elementary)
+
+Call the level of a frequency w ∈ β^{−n}Λ^*/Λ^* the least k with w ∈ β^{−k}Λ^*. (These are the layers: Σ over level-k frequencies of the diagonal terms is the layer energy Q_k − Q_{k−1}.) Call the height of w the least |σ(w′)| over w′ ∈ w + Λ^*.
+- **Lemma 8.2.** If w ∉ Λ^* has height < λ₁(β^{−k}Λ^*) ≍ 3^{(k_Λ − k)/2}, then its level is > k. Here k_Λ = k of §8 and λ₁ is the first minimum.
+  *Proof.* Otherwise the minimal representative would be a nonzero vector of β^{−k}Λ^* shorter than λ₁. ∎
+- So **low archimedean height forces deep 𝔭-adic level**. The converse fails badly: of the 2·3^{n−1} level-n classes, all but O(H²·3^{−(k_Λ−n)}) have height > H, since heights of minimal representatives fill a fundamental domain of Λ^*, of diameter ≍ 3^{k_Λ/2}. Level and height are nearly independent filtrations (the finite-level shadow of strong approximation).
+- Reading: an archimedean argument can control only the low-height part of each layer, a vanishing fraction of the frequencies, unless it is combined with something that sees the 𝔭-adic level directly.
+
+### 8.4 The ratio identity and the one genuinely new sub-question
+
+- **Identity (PROVED).** By self-similarity at ∞, φ_{n,t}(w) · ν̂_∞(3^nE1^{−t}w) = ψ_t(w), where ψ_t(w) = E[e(2Re(wZ)) | T_n = t] and ν̂_∞(ζ) = E e(2Re(ζZ)). At frequencies of height ≲ R·3^{t/2−n}, the argument of ν̂_∞ is ≲ R.
+- **Warning.** On its own this is circular: ψ_t contains φ_{n,t}. It becomes useful only with independent information on ν_∞.
+- **Question R (open).** Is the shadow law ν_∞ Rajchman (ν̂_∞(ζ) → 0 as |ζ| → ∞), and with what rate?
+  - This is the Bernoulli-convolution question (Erdős, Salem; Brémont, Varjú–Yu, Li–Sahlsten: SOURCED from memory, not verified) for a complex perpetuity with rotations E1^{−a}.
+  - The base β = 3/E1 is an algebraic integer whose conjugates all have modulus √3 > 1: the complex analogue of an integer base, where Cantor-type non-decay is the default danger.
+  - **The Cantor-type construction fails (INFERENCE).** To make the phases tr(ζ x_i) integral for i < m one needs ζ ∈ E1^{N}𝔇^{−1} with N ≳ (E a − 1)m, since the 𝔭̄-denominators of the terms grow. Then |ζ| ≳ 3^{(E a − 1)m/2}. The terms become negligible at ∞ only for i ≳ m(E a − 1)/(E a − 2). That leaves ≈ m/(E a − 2) terms with uncontrolled phases. The 𝔭̄-valuation and the ∞-size of the terms grow at different rates (E a − 1 versus E a/2 − 1 per index), and that breaks the integer-base resonance.
+  - Whether ν_∞ has power decay is open. Even a positive answer would control only the low-height part (§8.3).
+
+### 8.5 Verdict
+
+- Exact: the archimedean picture at E1 is the 𝔭-adic Plancherel formula in other coordinates (Prop 8.1), with no new inequality.
+- The naive smoothing statement is empty, because the scales coincide (§8.2). The height/level lemma (§8.3) shows the archimedean side can see only a vanishing fraction of each layer.
+- One honest new sub-question remains: Question R, the Rajchman property of the complex shadow law. The obvious integer-base obstruction fails.
+- The upper half of the E1 gap is not opened by this route. Labels: 8.1–8.3 and the ratio identity PROVED; the Cantor-construction failure INFERENCE; Question R open.
+
 ## 5. Status
 
 | statement | label |
@@ -214,3 +266,5 @@ For any letter law supported on {1, 2}, A = 3(p₁² + p₂²) ≥ 3/2. Hence Q_
 | §7.1 toy supercritical; Lemma 7.1, Cor 7.2; §7.3 identities (L, ℓ = 2L/log 4); Borel–Cantelli run bound | PROVED (paper), elementary; review pending |
 | §7.3 verdict: E1-b = pointwise LE at E1, phases of ℓ(E1); normality-type hardness | **FAILS** (fresh review): pointwise LE is false at E1, the statement is type-mismatched, and the linearization is wrong. What survives: E1-b is LE/E′-type for the open part; the archimedean lattice-smoothing route (§6.4) is open |
 | §7.1, Lemma 7.1, Cor 7.2, §7.3 identities | PROVED, elementary restatements (reviewer exact checks) |
+| §8: Prop 8.1 (archimedean Plancherel), §8.2 scale coincidence, Lemma 8.2 (height ⇒ level), ratio identity | PROVED (paper); review pending. Prop 8.1 is a reformulation |
+| §8.4 failure of the Cantor-type non-decay construction; Question R | INFERENCE / open |

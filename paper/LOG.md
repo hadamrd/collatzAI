@@ -4138,3 +4138,9 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - The linearization fails: a sign error for d odd, and digit J of (−E1)^e is not governed by the linear term (exact agreement ≈ chance from J = 2).
     - The "normality of log(−E1)" hardness claim is downgraded to SPECULATION.
   - What survives: E1-b is LE/E′-type for the open part. The §6.4 archimedean lattice-smoothing route is not ruled out: coset equidistribution follows from smoothness of the survival-weighted law at lattice scale.
+- 2027-01-01 (later), **archimedean smoothing at E1 (e1_theory.md §8).**
+  - Prop 8.1 (PROVED): Q_n(E1) = Σ_{t,t′} P_tP_{t′} Σ_{w ∈ β^{−n}Λ^*/Λ^*} φ_{n,t}(w)·conj φ_{n,t′}(w), with φ the archimedean characteristic function of the partial shadow, on the lattice Λ = E1^{−k}O_K. It is a reformulation, not a bound.
+  - §8.2 (PROVED): the collision lattice β^nΛ has spacing ≍ the size of the shadow tail, so no statement about full shadows at the tail scale can see collisions. **CORRECTION:** the "archimedean smoothing route" reopened after the §7 review is the original problem in another coordinate.
+  - Lemma 8.2 (PROVED): low archimedean height ⇒ deep 𝔭-adic level. Most frequencies have large height, so the archimedean side sees a vanishing fraction of each layer.
+  - Open sub-question R: is the complex shadow law ν_∞ Rajchman? INFERENCE: the Cantor/integer-base non-decay construction fails, because the 𝔭̄-valuation and the ∞-size of the terms grow at different rates.
+  - Net: the upper half of the E1 gap is not opened by this route. Fresh review pending.
