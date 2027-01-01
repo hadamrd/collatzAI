@@ -595,3 +595,4 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
 - Rigorous lower bounds known here are linear: first-gap lemma |a₁ − b₁| ≥ 2·3^{⌈log₃(k+1)⌉} (PROVED, paper; LOG 2027-01-01) and a Littlewood-type multiplicity bound (SOURCED, to verify).
 - Kill test: find an order-k tangent pair whose letter total grows polynomially in k (a weighted PTE construction), or prove a span lower bound ~c^k from the 3-adic structure (each digit level mod 3^n constrains the pair, cf. Lucas).
 - θ^{(4)} itself is out of reach by enumeration (none ≥ 1e−82, ~5e13 nodes needed).
+- 2027-01-01 update: pigeonhole gives M_q(k) = O(k³ q^{k+1} log q) (PROVED, paper), so the span is at most exponential with base q; exact M_q(1) = 2q+2 (PROVED), M_q(2) ≤ q²+3q+3 (PROVED family; equality for q ≤ 5). The ×3 law at q = 3 becomes ×q in base q (data q = 2..5). Lower bound Θ(q^k) is the open half; candidate route: carry cascade across levels (LOG 2027-01-01).
