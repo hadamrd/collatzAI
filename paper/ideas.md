@@ -614,3 +614,5 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
 **I95 (2027-01-01): two places, two dominations; Chebyshev at the top, Mahler at the bottom** (paper/tangent_span_theory.md)
 - ν annihilates degree ≤ k; top level dominates at ∞, bottom level at p. Theorem C (Chebyshev, ~3.24k² at q = 3) and Theorem F (first gap via Lucas) are the two single-place theorems; each place only resolves polynomially in k.
 - Splitting Lemma couples the places at a cut (product formula for the carry G_r(P)). Open: iterate it with Lucas digit polynomials to get M(k) ≥ p·M(k − O(1)) (CONJ E). Kill test: a family of global pairs with polynomial span.
+
+**I96 (2027-01-01): E1 via its number field** (paper/e1_theory.md). Carries at E1 live in O_K[1/3], K = ℚ(√−11), with three places 𝔭 (survival), 𝔭̄ (bounded by the gap), ∞ (drift b/2 − 1, neutral at θ = ½). Lower side of θ_c(E1): finite Perron roots on V_{D,R} (finite by Lemma 2.4). Upper side: carry-residue equidistribution for the open part (CONJ E1-a). Q_n = Feynman–Kac functional of F mod 3 with the weight table of Lemma 2.2.
