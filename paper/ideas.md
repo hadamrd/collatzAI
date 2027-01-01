@@ -610,3 +610,7 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
 - In q at fixed k: M_q(2) ≈ 2.8 q^{1.5} (exact, q ≤ 13) vs real relaxation ≈ 2.2 q^{1.5}: integrality costs a constant factor. The ×q-per-order reading (I92) is withdrawn.
 - In k at q = 3: real relaxation ≤ 7.5, 19.6, 39.6, 69.2, 109.8 (polynomial) vs integer 8, 21, 63, ≳ 130: the growth in k is carried by integrality.
 - So an exponential lower bound for M_3(k) (still CONJ, with only three exact values) must combine size bounds with 3-adic carry integrality at every level. Candidate tools: a height/Liouville argument on the carry vector F ∈ Z^{k+1} (integral, |F_j| ≲ N^j, must be cancelled by a 2-parameter final step), or a large-prime ℓ ≫ 3^L Hasse-derivative argument where exactness is one congruence. Kill test: compute M_3(4) exactly (needs a span-bounded search to ~190), and R_3(k) for k ≤ 8 with a global method.
+
+**I95 (2027-01-01): two places, two dominations; Chebyshev at the top, Mahler at the bottom** (paper/tangent_span_theory.md)
+- ν annihilates degree ≤ k; top level dominates at ∞, bottom level at p. Theorem C (Chebyshev, ~3.24k² at q = 3) and Theorem F (first gap via Lucas) are the two single-place theorems; each place only resolves polynomially in k.
+- Splitting Lemma couples the places at a cut (product formula for the carry G_r(P)). Open: iterate it with Lucas digit polynomials to get M(k) ≥ p·M(k − O(1)) (CONJ E). Kill test: a family of global pairs with polynomial span.
