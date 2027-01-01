@@ -59,7 +59,7 @@ Values of Theorem C for q = 3, k = 1..5: M_3(k) ≥ 6, 15, 31, 54, 83. The first
 3. T_1 gives |δ_{t−1}| > q|δ_t| − N/(q − 1).
 4. Letters ≥ 1 give m_t − m_{t−1} ≥ 1 + |δ_t − δ_{t−1}|/2.
 5. |δ_t| ≥ 2. Minimize the resulting convex quadratic in |δ_t|. ∎
-(Exact data: M_q(2)/q^{3/2} ≈ 2.8 for q ≤ 13, so the exponent 3/2 is right.)
+(Fresh review 2027-01-01: HOLDS WITH CAVEATS. Nontrivial only for q ≥ 4: T_1 alone gives N ≥ 2q, which is better for q = 2, 3. The content is the growth order. The lower exponent 3/2 is PROVED; the upper exponent is open. Data M_q(2)/q^{3/2} = 4.6 … 2.79 for q = 2..13, local slope ≈ 1.44 at q = 11..13, consistent with 3/2, but no integer family of span O(q^{3/2}) is proved. The q = 13 value 131 is not certified for words longer than 27, because e489 caps q^i at 2^100.)
 
 ## 2. The p-adic place: Mahler at the bottom
 
