@@ -4,6 +4,14 @@
 
 ---
 
+## How to read this course
+
+Three chapters. **Chapter I** builds the setting from scratch: random words, boxes, collisions, the number ½, the bad point −1 and the tangent pairs that live near it. **Chapter II** asks how long a tangent pair has to be. **Chapter III** visits a different kind of bad point, E1, where pairs collide exactly.
+
+Harder lectures open with a **Before you start** box: that is the intuition, the rest is bookkeeping. Proofs can be skipped on a first reading. After a hard result there is often an **In plain words** box. **Try it by hand** items are short computations: do at least one per lecture with a pencil. (The HTML version, `tangent_pairs_course.html`, has the same text with figures; its Chapter I numbering is shorter than the one here.)
+
+---
+
 ## Lecture 0. Notation
 
 - ℤ₃ = the 3-adic integers, m = Haar probability measure on ℤ₃, v₃ = 3-adic valuation.
@@ -96,6 +104,8 @@ where U_n := 3ⁿ·P(a₁ ≠ a′₁ and Y ≡ Y′ mod 3ⁿ) ≥ 0.
 
 ## Lecture 5. The resolved object near −1
 
+> **Before you start.** This is where the course turns. Stop plugging in a number for h and keep it as a variable. Think of a photograph of a sculpture: two points far apart in space can land on the same pixel. The power series b_ω are the sculpture, the 3-adic numbers are the photo, and every collision we fight is two points of the sculpture landing on one pixel.
+
 Set h = −(1 + z). Then h ≡ 2 mod 3 ⟺ z ∈ 3ℤ₃.
 
 **Definition 5.1.** Define b_ω(z) = Σ_i 3^i (−1)^{S_{i+1}} (1+z)^{S_{i+1}} ∈ ℤ₃[[z]]. Its coefficients are
@@ -117,6 +127,8 @@ with C the binomial coefficient.
 ---
 
 ## Lecture 6. Vanishing order, and a weighted Prouhet–Tarry–Escott problem
+
+> **Before you start.** Which pairs does the shadow glue near −1? Each pair has an honest polynomial, the difference D, and the question is how flatly its graph touches zero at x = −1: crossing is order 1, touching like a parabola is order 2, flatter is order 3. The flatter the touch, the longer the two words stay glued as h moves away from −1.
 
 **Definition 6.1.** Let w, w′ be finite words of equal length L, with equal total S_L = S′_L and distinct first letters. Their **difference polynomial** is
 
@@ -154,6 +166,8 @@ and their **order** is m(w, w′) = ord_{x=−1} D.
 
 ## Lecture 7. Closed excursions and a tower of thresholds
 
+> **Before you start.** A bookkeeping lecture, and the bookkeeping is compound interest. Each tie costs a factor A; each excursion that comes back glued earns its weight. If the total per round exceeds 1, collisions pile up forever. Demanding more contact removes excursions from the budget, and each level of demand has its own break-even point: a rung of a ladder.
+
 **Definition 7.1.** A **closed excursion of order k** is a pair (w, w′) as in Definition 6.1 with ord_{−1} D ≥ k + 1. It must also be irreducible: there is no t < L with S_t = S′_t at which the prefix pair already has order ≥ k + 1.
 - Its weight is W = 3^L · Π_i P(a_i)P(a′_i).
 - g_L^{(k)} is the total weight of those of length L, and G_k(θ) = Σ_L g_L^{(k)}, possibly +∞.
@@ -188,6 +202,8 @@ and their **order** is m(w, w′) = ord_{x=−1} D.
 
 ## Lecture 8. Shells: how a point sees the tower
 
+> **Before you start.** Switch viewpoint: look from one point h near −1. How close it is to −1 decides how many rungs it can see, and when.
+
 **Definition 8.1.** The shell s is {h : v₃(h + 1) = s}, i.e. v₃(z) = s.
 
 **Proposition 8.2.** If v₃(z) = s, then Y_h mod 3ⁿ is determined by the B_j mod 3^{n − js} for j ≤ ⌊(n−1)/s⌋. In particular, at depth n ≤ (k+1)s, μ_h mod 3ⁿ is an image of ν_k.
@@ -199,6 +215,10 @@ and their **order** is m(w, w′) = ord_{x=−1} D.
 - An argument that controls a whole ball around −1 to a bounded depth sees finitely many orders. So it cannot work below the corresponding θ^{(k)}.
 - Only an "almost every h" argument, in which the depth grows with the shell, can reach every θ > ½.
 - This is consistent with a known fact: finite-depth ball certificates around −1 stop working near 0.50024 ≈ θ^{(1)}.
+
+---
+
+> **What to take away from Chapter I.** Q_n counts collisions of two random words, and a density exists exactly when Q_n stays bounded. Ties cost A(θ), and A = 1 exactly at θ = ½, so everything else must fit in the margin 1 − A. At −1 everything collapses; near −1 pairs are glued with a contact order, and demanding contact order k + 1 gives a rung θ^{(k)} of a ladder coming down to ½. Why the rungs come down so fast is Chapter II's question.
 
 ---
 
@@ -226,19 +246,19 @@ and their **order** is m(w, w′) = ord_{x=−1} D.
 ---
 ---
 
-# Chapter II. Spans and exact twins
+# Chapter II. How long must a tangent pair be?
 
-*Lecture notes, 2027-01-01. Chapter I asked two questions it could not answer: why are deep tangencies so rare (the rungs θ^{(k)} rush to ½, open problems 3 and 4), and what happens at algebraic points where pairs of words collide exactly (open problem 8)? Part A attacks the first through the **span** of a tangent pair. Part B studies the simplest exact-collision point, E1. Same labels as Chapter I, plus **Formally checked (Lean)**: a Lean 4 theorem with standard axioms only, replayed by leanchecker. Sources: `tangent_span_theory.md` (Part A), `e1_theory.md` §1, §6, §9 and `e1_renewal_lean_plan.md` (Part B).*
+*Lecture notes, 2027-01-01 (split into Chapters II and III the same day; Chapter III was first written as "Part B" of Chapter II, with lectures II.7 to II.10). Chapter I asked two questions it could not answer: why are deep tangencies so rare (the rungs θ^{(k)} rush to ½, open problems 3 and 4), and what happens at algebraic points where pairs of words collide exactly (open problem 8)? Chapter II attacks the first through the **span** of a tangent pair. Chapter III studies the simplest exact-collision point, E1. Same labels as Chapter I, plus **Formally checked (Lean)**: a Lean 4 theorem with standard axioms only, replayed by leanchecker. Sources: `tangent_span_theory.md` (Part A), `e1_theory.md` §1, §6, §9 and `e1_renewal_lean_plan.md` (Part B).*
 
 **CORRECTION (Chapter I, open problem 8).** The polynomials x² + x + 3 and x³ + x² + 3 there are satisfied by g = 1/h, not by h. In Chapter I's notation the points are h = 1/E1 (a root of 3x² + x + 1) and h = 1/D2. The point h = −1 is unaffected, since it is its own inverse.
 
 ---
 
-## Part A. How far apart must tangent twins be?
+> **Before you start.** The rungs come down as 0.5002, ½ + 10^{−11}, ½ + 10^{−35}: the exponents triple. This chapter argues that this is a question about *length*: deep tangent pairs must be long, and long words are rare. We forget probability and ask how short a pair can be and still kiss zero to order k. We will not answer it (nobody can yet), but we prove two honest lower bounds, one with the ordinary ruler and one with the 3-adic ruler, and see exactly why each gets stuck. What you need: binomial coefficients, divisibility by 3, cos. The picture to keep in mind: a seesaw with weights 1, 3, 9, 27, … hanging on it, pushing up or down. A tangent pair is a seesaw that balances in a very strong sense, and every argument below says "it cannot balance unless it is long".
 
-### Lecture II.1. The problem, stripped down
+### Lecture II.1. The problem, done by hand
 
-**Why spans.** At θ = ½ a closed pair of length L and total T weighs 3^L·4^{−T}. The three known rungs come from pairs of totals about 9, 22 and 64, and indeed (Chapter I, Facts 7.7 to 7.9 and open problem 3)
+**Why spans.** Take Chapter I's pair (1, 5, 3) | (7, 1, 1): 3 letters each, total 9. At θ = ½ a letter a has probability 2^{−a}, so the pair has probability 4^{−9} and weight 3³·4^{−9} = 27/262144 ≈ 1.0·10^{−4}. In general a closed pair of length L and total T weighs 3^L·4^{−T}: each unit of length costs a factor 4. The three known rungs come from pairs of totals about 9, 22 and 64, and indeed (Chapter I, Facts 7.7 to 7.9 and open problem 3)
 
   θ^{(k)} − ½ ≈ (3/8)·G_k(½), with G_1 ≈ 6.4·10^{−4} (at θ ≈ 0.500242, conditional on Problem 2), G_2 ≈ 2.2·10^{−11}, G_3 ≈ 3.75·10^{−35}.
 
@@ -252,8 +272,22 @@ The **span** is N = max(x_t, y_t). M_q(k) is the least span.
 
 This is Chapter I's closed excursion of order k with its free equalizing last letter removed. By Proposition 6.3 of Chapter I, (T_0) to (T_k) say (x+1)^{k+1} divides D(x), i.e. contact order k+1 at −1. The conditions x_0 ≠ y_0 (the pair is not a tie) and x_t ≠ y_t (the last level is really used) are normalizations.
 
+**Try it by hand.** (1, 5) | (7, 1): sums x = (1, 6), y = (7, 8), base 3, one row per level:
+
+| level i | weight | x, y | j = 0 | j = 1 | j = 2 |
+|---|---|---|---|---|---|
+| 0 | 1 | 1, 7 | −1 − (−1) = 0 | −1 + 7 = 6 | 0 + 21 = 21 |
+| 1 | 3 | 6, 8 | 3(1 − 1) = 0 | 3(6 − 8) = −6 | 3(15 − 28) = −39 |
+| total T_j | | | 0 | 0 | −18 |
+
+So it is a tangent pair of order exactly 1, span 8. The j = 0 column vanishes row by row because x_i, y_i have the same parity; the next lemma says this always happens.
+
 **Lemma II.1.2 (parity coupling). Proof.** (T_0) forces x_i ≡ y_i mod 2 at every level.
 *Proof.* T_0 = Σ q^i c_i with c_i ∈ {0, ±2}. If some c_i ≠ 0, let s be the top one. Then |T_0| ≥ 2q^s − 2(q^s − 1)/(q − 1) > 0. ∎
+
+> **In plain words.** With coins worth 1, 3, 9, 27 you cannot pay for a 27 using at most one of each smaller coin, even doubled: the top coin always wins. This "top coin wins" trick is one of the two engines of the chapter.
+
+**The seesaw picture.** Put a weight q^i at each x_i, pushing down or up according to (−1)^{x_i}, and the opposite weight at y_i. T_0 = 0 says the total weight is zero, T_1 = 0 says the torque is zero (C(x, 1) = x is the lever arm), T_2 = 0 the next moment, and so on.
 
 Write ε_i = (−1)^{x_i} = (−1)^{y_i} and δ_i = x_i − y_i ∈ 2ℤ. The binomials C(x, j), j ≤ k, are a basis of polynomials of degree ≤ k, so the conditions say exactly:
 
@@ -267,7 +301,9 @@ This is a Prouhet–Tarry–Escott problem with a twist: each point carries the 
 - k = 3: (1, 15, 2, 13, 21, 9) | (19, 3, 32, 1, 7, 1), span 63; T_4 = 206712.
 (The first nonzero T_{k+1} was recomputed exactly for this chapter.) Ratios 21/8 ≈ 2.6 and 63/21 = 3.
 
-### Lecture II.2. Two places, two dominations
+### Lecture II.2. Two rulers
+
+> **Before you start.** You know one way to measure a number: its distance from 0. The second way: count how many times 3 divides it; the more factors of 3, the *smaller* it is. So 81 is tiny, 1 and 2 are as big as it gets. This is the 3-adic size |x|_3 = 3^{−v_3(x)}, the ruler that "mod 3, mod 9, mod 27" has used all along. The two rulers disagree about which level of the seesaw is heavy, and each disagreement gives a theorem.
 
 Fix a polynomial P of degree ≤ k and put d_i(P) = ε_i (P(x_i) − P(y_i)). Reformulation II.1.3 says
 
@@ -281,7 +317,11 @@ A sum of weighted terms can vanish only if no term outweighs the rest. There are
 
 That is the triangle inequality. The content is in choosing P: at each place we want a polynomial that is small on all the points but jumps at the dominant level. That is a classical extremal problem at each place.
 
+> **The strategy for the rest of the chapter.** Find a test polynomial that is small on every point but jumps at the heavy level. Then the heavy level cannot be balanced, and the pair cannot exist.
+
 ### Lecture II.3. Chebyshev at the top
+
+> **Before you start.** T_k is defined by T_k(cos x) = cos(kx): T_1 = u, T_2 = 2u² − 1, T_3 = 4u³ − 3u. On [−1, 1] it wiggles between −1 and 1, and its last wiggle climbs from 0 to 1 over a stretch of length only about 1.2/k². Stretch it over all the points of the pair: it is at most 1 everywhere but jumps by a lot between the last two points, if they are close. That is the whole proof.
 
 **Theorem II.3.1 (Theorem C). Proof.** Let φ_q = arccos(1 − 2/(q − 1)), so φ_3 = π/2. Every tangent pair of order k ≥ 1 in base q has
 
@@ -292,15 +332,21 @@ For q = 3 this is M_3(k) > 1 + 4/(1 − cos(π/2k)) ~ (32/π²)k² ≈ 3.24k².
   q^t · 2/(q − 1) ≤ Σ_{i<t} q^i · 2 = 2(q^t − 1)/(q − 1),
 which is false. So A > 1, which is the claim; then use |δ_t| ≥ 2 (Lemma II.1.2). ∎
 
+> **In plain words.** If the pair were short, the stretched Chebyshev polynomial would fit over all of it, and its steep last wiggle would kick the top level harder than all the other levels can push back. The shortness is measured against k², because that is how steep the last wiggle is.
+
 **Corollary II.3.2 (the last gap is tiny). Proof.** |δ_t| < (N − 1)(1 − cos(φ_q/k))/2 < π²(N − 1)/(16k²) for q = 3. ∎ A deep tangent pair must end with its two last partial sums almost touching, relative to the span.
 
 For q = 3 and k = 1 to 5 the theorem gives M_3(k) ≥ 6, 15, 31, 54, 83, against the true 8, 21, 63, ≥ 141.
 
 **Proposition II.3.3 (Markov ceiling). Proof.** If |P| ≤ 1 on [1, N] and deg P ≤ k, Markov's inequality |P′| ≤ 2k²/(N − 1) gives |P(x_t) − P(y_t)| ≤ 2k²|δ_t|/(N − 1). The contradiction needs 2/(q − 1) at the top. So no argument of this shape (one polynomial, top level against the rest, at ∞) proves more than N > 1 + (q − 1)k²|δ_t| (exactly: times q^t/(q^t − 1), since the contradiction needs |d_t| > 2(1 − q^{−t})/(q − 1)). ∎ At q = 3 Theorem C is within a factor 32/π² ÷ 4 ≈ 0.81 of the ceiling.
 
+> **In plain words.** Polynomials cannot be steep enough: any top-level argument of this kind tops out at k², and the truth looks exponential.
+
 **Remark (Heuristic, from numerics).** Allow real letters ≥ 1, keep (T_0..T_k) and |δ_t| ≥ 2, but forget integrality and level-wise parity. Numerical feasible points then have spans 7.5, 19.6, 39.6, 69.2, 109.8 for k = 1..5, about 4.4k². Every argument that only uses "ν kills polynomials, letters ≥ 1, last gap ≥ 2" is capped by these numbers. The real truth, 8, 21, 63, ≥ 141, already leaves them behind at k = 3.
 
 ### Lecture II.4. Lucas at the bottom
+
+> **Before you start.** Lucas's theorem: C(a, 3^i) mod 3 is the i-th base-3 digit of a. Check: 7 = 21₃ has second digit 2, and C(7, 3) = 35 ≡ 2 mod 3. So a binomial is a little machine that reads one base-3 digit, and the binomials are to the 3-adic ruler what Chebyshev is to the ordinary one.
 
 Now the p-adic place. The analogue of "|P| ≤ 1 on [1, N]" is "|P(x)|_p ≤ 1 for all x ∈ ℤ_p". **Known (literature; Pólya, Mahler):** the polynomials of degree ≤ k with this property are exactly the ℤ_p-combinations of C(x, 0), …, C(x, k). So binomials play at p the part that Chebyshev polynomials play at ∞.
 
@@ -308,6 +354,8 @@ Now the p-adic place. The analogue of "|P| ≤ 1 on [1, N]" is "|P(x)|_p ≤ 1 f
 *Proof.* Use the bottom domination. For every integer-valued P of degree ≤ k, the levels i ≥ 1 of (★) are divisible by p, so d_0(P) ≡ 0 mod p. Take P = C(x, p^i) for p^i ≤ k, i.e. i ≤ s − 1. By Lucas's theorem (Known, literature), C(a, p^i) mod p is the i-th base-p digit of a. So x_0 and y_0 share their lowest s digits: p^s divides δ_0. For odd p, parity adds the factor 2. ∎
 
 For q = 3 this gives |δ_0| ≥ 6, 6, 18, 18, 18 for k = 1..5. The minimal pairs have |δ_0| = 6, 6, 18: the first gap is sharp at k = 1, 2, 3.
+
+> **In plain words.** The two words of a deep pair must start with first letters that agree in their last few base-3 digits: first gap a multiple of 6, 6, 18, 18, 18 for k = 1..5. The shortest pairs have first gaps 6, 6, 18, so the bound is exact whenever we can check.
 
 **The duality table.**
 
@@ -323,7 +371,9 @@ At each place degree k buys polynomial resolution: k² from Markov at ∞, about
 
 **Theorem II.4.3 (growth in the base, k = 2). Proof in the notes.** M_q(2) > q(√(8q − 7) − 1)/2 ~ √2·q^{3/2}. (Nontrivial for q ≥ 6; for q ≤ 5 the bound M_q(2) ≥ M_q(1) = 2q + 2 is at least as good. **CORRECTION (review):** the source note says q ≥ 4. Data for q ≤ 13 fits exponent 3/2; the upper exponent is open.)
 
-### Lecture II.5. Three kinds of points, and a height gap
+### Lecture II.5. Why both rulers get stuck
+
+> **Before you start.** An analogy, only an analogy: x² − 61y² = 1 has real solutions, solutions mod anything, and integer solutions with y ≠ 0, but the smallest has x = 1766319049. Nothing in the real or modular pictures warns you how far away the integers are. Existence is cheap, smallness is expensive. Tangent pairs look like that.
 
 Think of (T_0..T_k) as equations in the letters and of the span as a height.
 - **Real points** (real letters ≥ 1): least span Ω(k²) (Proof: Theorem C), and O(k²) for k ≤ 5 (numerical).
@@ -343,6 +393,8 @@ If true, and if the relaxations stay polynomial (numerically so for real points 
 
 ### Lecture II.6. The splitting lemma
 
+> **Before you start.** Column addition with carries. Add up (★) level by level from the bottom and stop at a level r: that running total is the carry. Because the whole sum is zero, the carry is also minus the sum of the upper levels. One integer, computed from two sides, each side giving it a different kind of smallness.
+
 Let q = p be prime and P integer-valued of degree ≤ k. For a cut r < t define the **carry**
 
   G_r(P) = Σ_{i≤r} p^i d_i(P) = −Σ_{i>r} p^i d_i(P) ∈ ℤ.
@@ -355,27 +407,47 @@ Then G_r(P) = 0.
 
 In words: **a test function that is small at ∞ below the cut and small at p above it cannot see the cut.** This is the first statement here that uses both places at once.
 
+> **In plain words.** A test function that is small in the ordinary sense below the cut and small in the 3-adic sense above it cannot see the cut. This is the first tool that uses both rulers at once.
+
 **Corollary II.6.2. Proof.** A pair of minimal span cannot split at a cut r for every integer-valued P of degree ≤ k.
 *Proof.* Otherwise the prefix satisfies (T_0..T_k). Trim it to r′ = max{i ≤ r : δ_i ≠ 0}, which exists because δ_0 ≠ 0; levels with δ_i = 0 contribute nothing. The result is a tangent pair of smaller span. ∎
 
 **Program (Speculation).** Use the Lucas digit polynomials C(x, p^s). Either the pair splits for enough of them (contradicting minimality), or a digit of some gap δ_i is forced to be nonzero, which should cost a factor p in span. A recursion M(k) ≥ p·M(k − O(1)) would prove Conjecture E. The obstacle is already visible: (∞) wants C(x, p^s) small on the prefix, but it is huge there as soon as x ≫ p^s. That tension is the height gap itself.
 
+> **What to take away from Chapter II.** The ladder of Chapter I is a question about how short a tangent pair can be. Tangent pairs are weighted seesaws balancing every moment up to degree k. The ordinary ruler makes the top level heavy (Chebyshev: span ≳ 3.24k²); the 3-adic ruler makes the bottom level heavy (Lucas pins the first gap). Each ruler alone is stuck at polynomial bounds, and we know why; the truth looks exponential, so a proof would need both rulers at once, through the carries.
+
+## Homework II (open problems)
+
+1. **Conjecture E.** Prove M_3(k) ≥ c^k for some c > 1. Even M_3(k)/k² → ∞ would be new.
+2. Compute M_3(4) exactly. The searches give ≥ 141 among words of length ≤ 40; is it 141?
+3. Theorem C uses only "ν kills polynomials". Use the level-wise parity (Lemma II.1.2) to beat the real relaxation, about 4.4k².
+4. Make one step of the splitting program (Lecture II.6) work: find a digit polynomial and a cut where both hypotheses hold on a minimal pair.
+5. Is M_q(2) ≍ q^{3/2}? Construct pairs of that span.
+6. **Lean.** Formalize Theorem C (Mathlib knows T_k(cos x) = cos(kx)) and the splitting lemma (pure integer arithmetic).
+
+---
 ---
 
-## Part B. Exact twins at a number-field point
+# Chapter III. Exact twins at E1
 
-### Lecture II.7. The point E1
+> **Before you start.** So far every collision came from −1: at −1 itself whole families of pairs collide (same parity pattern), and nearby points feel them as tangencies. Now a different kind: special points where a few particular pairs give *exactly* the same number because of an algebraic identity. The simplest is E1, a root of x² + x + 3. What you need: complex numbers and arithmetic with a + b√−11. The picture to keep in mind: a word is a staircase, a staircase is a path on a grid, and two words collide at E1 exactly when their paths have the same weighted footprint. Plan: III.1 meets E1 and finds the first collision by hand; III.2 turns collisions into lattice paths and finds a mirror; III.3 adds up collisions and gets the Lean theorem; III.4 asks what E1 teaches.
+
+### Lecture III.1. Meet E1
 
 From here on write g = 1/h, the convention of Tao's paper (Tao's case is g = 2) and of the Lean files:
 
   Y_g = Σ_{i≥0} 3^i g^{−S_{i+1}}.
 
-**Definition II.7.1.** E1 is the root ≡ 2 mod 3 of x² + x + 3 in ℤ₃. (Hensel: x² + x + 3 ≡ x(x + 1) mod 3, a simple root at 2.) Under a complex embedding E1 = (−1 + √−11)/2.
+**Definition III.1.1.** E1 is the root ≡ 2 mod 3 of x² + x + 3 in ℤ₃. (Hensel: x² + x + 3 ≡ x(x + 1) mod 3, a simple root at 2.) Under a complex embedding E1 = (−1 + √−11)/2.
 
-**Proposition II.7.2 (the first exact merge). Proof.** For every c ≥ 1 the words (1, 2, c+1) and (3, 1, c) have the same prefix of Y_{E1} mod every power of 3, i.e. they merge exactly.
+**Try it by hand.** Find E1 digit by digit: x² + x + 3 ≡ x(x + 1) mod 3 gives 2; mod 9, 4 + 2 + 3 = 9, still 2; mod 27, x = 2 + 9t gives 9 + 45t ≡ 0, so t = 1 and E1 ≡ 11 (check: 121 + 11 + 3 = 135 = 5·27); then 65 mod 81, 227 mod 243. Now (1, 2, 2) and (3, 1, 1) (length 3, total 5): W = g⁴ + 3g² + 9 and g² + 3g + 9. At g ≡ 11 mod 27, g² ≡ 13, g⁴ ≡ 7, and both are 55 ≡ 1 mod 27. Mod 81 (g = 65) both are 55; mod 243 both are 217. They agree forever, and here is why.
+
+**Proposition III.1.2 (the first exact merge). Proof.** For every c ≥ 1 the words (1, 2, c+1) and (3, 1, c) have the same prefix of Y_{E1} mod every power of 3, i.e. they merge exactly.
 *Proof.* Both have length 3 and total T = c + 4. Put W(u) = g^T·Y_L(u) = Σ_{i<L} 3^i g^{T − S_{i+1}}. Then
   W(1, 2, c+1) − W(3, 1, c) = (g^{c+3} + 3g^{c+1} + 9) − (g^{c+1} + 3g^c + 9) = g^c (g − 1)(g² + g + 3),
 which vanishes at E1. ∎
+
+> **In plain words.** At E1 these words collide because a polynomial identity says so. At −1 a deep pair's difference lies flat against zero, so a point at distance 3^{−s} from −1 keeps the pair together for about (order)·s digits. At E1 the difference has a simple root, so a point at distance 3^{−s} keeps it together for only about s digits: E1 is special as a point, not as a neighbourhood.
 
 Compare with −1. At −1 itself all pairs with the same parity pattern merge, and "tangency" measures how long pairs stay merged at the *neighbours* of −1. At E1 the merge is an identity in the field K = ℚ(√−11), valid at E1 to all 3-adic digits, but only at E1: among units g ≡ 2 mod 3 the polynomial g^c(g − 1)(g² + g + 3) has no other root (the others are 0, 1 and the conjugate 3/E1 ≡ 0 mod 3, none admissible). It is an infinite-order coincidence at a single point, not a tangency.
 
@@ -385,11 +457,13 @@ Compare with −1. At −1 itself all pairs with the same parity pattern merge, 
 - At ∞, |E1| = √3.
 Every finite prefix of Y lies in O_K[1/E1], so only these three places ever see a collision.
 
-### Lecture II.8. Lattice paths and the mirror
+### Lecture III.2. Lattice paths and the mirror
+
+> **Before you start.** Write a word as a 0/1 string with a 1 at each partial sum: (1, 2, 2) ↦ 10101, (3, 1, 1) ↦ 00111. Drop the final 1 and read the rest as directions: 1 = step right, 0 = step up. So (1, 2, 2) walks right, up, right, up to (2, 2). A word of length L and excess E = T − L walks from (0, 0) to (L − 1, E). Give each grid point a weight; the footprint of a path is the total weight of the points it visits.
 
 **Encoding.** A word of length L and total T = L + E is the same as its renewal string s ∈ {0, 1}^T, with s_p = 1 iff p is a partial sum (so s_T = 1). Read s_1 … s_{T−1} as a monotone lattice path from (0, 0) to (L − 1, E): a 1 is a step right, a 0 a step up. If the vertex before step p is (N_p, Z_p), put P_p = x^{N_p} y^{Z_p} with x = 3/g, y = 1/g, and Π(u) = Σ_{p=1}^{T} P_p, the weighted vertex sum of the path.
 
-**Lemma II.8.1 (path-sum form). Proof.** For words with the same (L, E),
+**Lemma III.2.1 (path-sum form). Proof.** For words with the same (L, E),
   W(u) − W(v) = g^{T−1}(g − 1)/2 · (Π(u) − Π(v)).
 So u, v merge at g ∉ {0, 1} iff their paths have the same vertex sum.
 *Proof.* Term i of W divided by g^{T−1} is 3^i g^{1−p} with p = S_{i+1}. The ones among s_1..s_{p−1} are the earlier partial sums, so N_p = i, Z_p = p − 1 − i, and the term is P_p. So W/g^{T−1} sums P_p over the p with s_p = 1. Since P_{p+1} = x P_p or y P_p according as s_p = 1 or 0, we get (x − y) P_p 𝟙[s_p = 1] = P_{p+1} − y P_p. Sum over p = 1..T, with P_1 = 1 and P_{T+1} = x^L y^E:
@@ -398,7 +472,9 @@ Both sides of the merge have the same x^L y^E, and x − y = 2/g, 1 − y = (g �
 
 Example: (1, 2, 2) has s = 10101, vertex sum 1 + 3y + 3y² + 9y³ + 9y⁴. (3, 1, 1) has s = 00111, vertex sum 1 + y + y² + 3y³ + 9y⁴. The difference is 2y(1 + y + 3y²) = 2(g² + g + 3)/g³. Zero at E1.
 
-**Theorem II.8.2 (the mirror). Proof.** Let u* be the word whose path is u's path turned by a half-turn with the axes swapped: reverse s_1 … s_{T−1}, swap 0 and 1, append a final 1. Then u* has length E + 1 and excess L − 1, and, as Laurent polynomials in g,
+> **Try it by hand.** The path of (1, 2, 2) visits (0,0), (1,0), (1,1), (2,1), (2,2): footprint 1 + x + xy + x²y + x²y², i.e. 1 + 3y + 3y² + 9y³ + 9y⁴ with x = 3y. This is the example below.
+
+**Theorem III.2.2 (the mirror). Proof.** Let u* be the word whose path is u's path turned by a half-turn with the axes swapped: reverse s_1 … s_{T−1}, swap 0 and 1, append a final 1. Then u* has length E + 1 and excess L − 1, and, as Laurent polynomials in g,
   Π_{u*}(g) = (3/g)^E g^{1−L} Π_u(3/g).
 Hence, with c_{L,E}(g) the number of ordered merging pairs (diagonal included) in grade (L, E),
   c_{L,E}(g) = c_{E+1, L−1}(3/g)  for every g ∉ {0, 1, 3}.
@@ -406,25 +482,31 @@ At E1, 3/E1 is the Galois conjugate of E1, and conjugation preserves equalities 
 *Proof.* The half-turn sends the vertex (N, Z) to (E − Z, L − 1 − N), so Π_{u*} = Σ x^{E−Z} y^{L−1−N}; substitute x = 3/g, y = 1/g. For the last sentence: σ(E1) = 3/E1 = Ē1, and σ maps the merge set at E1 onto the merge set at Ē1. ∎
 (Checked for this chapter: the Laurent identity on 300 random words at three rational g, 0 failures. The reviewer of `e1_theory.md` §9.3 checked the symmetric counts at E1 for all T ≤ 15.)
 
+> **In plain words.** The mirror swaps "number of letters" with "excess" and swaps E1 with its algebraic twin 3/E1. The twin satisfies the same equation, so the collision counts come out symmetric.
+
 The word map u ↦ u* is the MacMahon conjugate composition (complement the break set, then reverse; Known, literature), e.g. (1, 3) ↦ (1, 1, 2). For example (2, 2, 2) | (4, 1, 1), grade (3, 3), is sent to (1, 2, 2, 1) | (3, 1, 1, 1), grade (4, 2).
 
 **What the mirror does not do.**
 - It fails at −1, which is not 3-reciprocal: c_{2,2}(−1) = 5 but c_{3,1}(−1) = 3.
 - It does not preserve first returns. (2, 2, 2) | (4, 1, 1) merges for the first time at its end, but its mirror (1, 2, 2, 1) | (3, 1, 1, 1) already merged after three letters, at (1, 2, 2) | (3, 1, 1). In counts: f_{3,3} = 4 but f_{4,2} = 0. The mirror turns prefix merges into suffix merges, and renewal only sees prefixes.
 
-### Lecture II.9. Renewal at E1, formally checked
+### Lecture III.3. Renewal at E1, checked by computer
+
+> **Before you start.** Chapter I, Lecture 7 again: chop a pair's history at every exact collision of prefixes. The pieces are first collisions, and the history is a string of them. If the pieces weigh more than 1 in total, Q_n blows up. Compound interest: if every period pays back more than you put in, the account grows without bound.
 
 Cut a merging pair at every time its prefixes merge. The pieces are **first-return pairs**, and the cut is unique. With Z = Σ c_{L,E} X^L Y^E the generating function of merging pairs, the first returns are F = 1 − 1/Z, computed exactly in the (L, E)-graded ring (both gradings add under concatenation). A pair in grade (L, E) has weight 3^L P(u)P(v) = X^L Y^E with X = 3(1 − θ)², Y = θ².
 
-**Lemma II.9.1 (renewal with a window minimum). Formally checked (Lean), `BetRenew.renewal_tendsto`.** Let q_n > 0 and let B be a finite set of blocks with lengths 1 ≤ ℓ_b ≤ m and weights w_b ≥ 0 such that q_n ≥ Σ_b w_b q_{n−ℓ_b} for all n ≥ m. If Σ_b w_b > 1, then q_n → ∞.
+**Lemma III.3.1 (renewal with a window minimum). Formally checked (Lean), `BetRenew.renewal_tendsto`.** Let q_n > 0 and let B be a finite set of blocks with lengths 1 ≤ ℓ_b ≤ m and weights w_b ≥ 0 such that q_n ≥ Σ_b w_b q_{n−ℓ_b} for all n ≥ m. If Σ_b w_b > 1, then q_n → ∞.
 *Proof.* Let s = Σ w_b and μ_n = min(q_{n−m}, …, q_{n−1}) for n ≥ m. Then q_n ≥ s·μ_n ≥ μ_n, so μ is nondecreasing, and every entry of the window ending at n + m − 1 is ≥ s·μ_n, so μ_{n+m} ≥ s·μ_n. Since μ_m > 0, μ grows geometrically, and q_n ≥ s·μ_n → ∞. ∎
 
-**Proposition II.9.2 (the renewal inequality). Formally checked (Lean), `BetRenewIneq.renewal_ineq` / `renewal_Qgm` (finite letter cutoff) and `BetRenewE1Inf.step_inf` (cutoff → ∞).** For a prefix-free set of merging blocks at E1 and n ≥ max ℓ_b, Q_n(E1) ≥ Σ_b 3^{ℓ_b} P(u_b)P(v_b) Q_{n−ℓ_b}(E1). (Merged prefix followed by colliding tails gives a colliding pair; prefix-freeness stops double counting.)
+**Proposition III.3.1′ (the renewal inequality). Formally checked (Lean), `BetRenewIneq.renewal_ineq` / `renewal_Qgm` (finite letter cutoff) and `BetRenewE1Inf.step_inf` (cutoff → ∞).** For a prefix-free set of merging blocks at E1 and n ≥ max ℓ_b, Q_n(E1) ≥ Σ_b 3^{ℓ_b} P(u_b)P(v_b) Q_{n−ℓ_b}(E1). (Merged prefix followed by colliding tails gives a colliding pair; prefix-freeness stops double counting.)
 
-**Theorem II.9.3. Formally checked (Lean), `BetRenewE1Inf.E1_exceptional_renew`.** There is z ∈ ℤ₃ with z² + z + 3 = 0 and z ≡ 2 mod 3 such that for every θ ∈ (½, 11/20], Q_n(z) → ∞. In particular μ_{E1} has no L² density on that range (via Theorem 2.3 of Chapter I, Known; this consequence is not formally checked).
+**Theorem III.3.2. Formally checked (Lean), `BetRenewE1Inf.E1_exceptional_renew`.** There is z ∈ ℤ₃ with z² + z + 3 = 0 and z ≡ 2 mod 3 such that for every θ ∈ (½, 11/20], Q_n(z) → ∞. In particular μ_{E1} has no L² density on that range (via Theorem 2.3 of Chapter I, Known; this consequence is not formally checked).
 *How.* The block set: 40 diagonal blocks (single letters a ≤ 40) and the 368 first-return pairs with L ≤ 7, E ≤ 6, all generated by a script and checked inside the Lean kernel (merging in ℤ[E1], prefix-freeness by chunked Boolean checks, no native code). The total weight is S(11/20) = 1.00625 > 1, and on eight subintervals of [½, 11/20] a lower bound by monotonicity stays above 1 (smallest margin 2.4·10^{−3}). Statement audit: the kernel also proves that the wrong variants fail (the block sum is < 1 at θ = 0.553, so these blocks cannot go much further; `top_cell_tight` shows the top cell has margin < 0.003). The diagonal alone failing at 0.51 is the trivial control A < 1.
 
-**Fact II.9.4 (computer-assisted, exact arithmetic in ℤ[E1]; not Lean).** Larger windows push the certified range:
+> **What "formally checked" means.** Lean is a language in which a proof is a program, checked step by step by a small trusted kernel. Here the kernel checked the renewal inequality, the list of 40 + 368 pieces (each colliding in ℤ[E1], none a prefix of another), and that their weights exceed 1 on eight subintervals of [½, 11/20], without native code.
+
+**Fact III.3.3 (computer-assisted, exact arithmetic in ℤ[E1]; not Lean).** Larger windows push the certified range:
 
 | window (L ≤, E ≤) | 7, 6 | 12, 10 | 15, 12 | 17, 14 |
 |---|---|---|---|---|
@@ -432,13 +514,17 @@ Cut a merging pair at every time its prefixes merge. The pieces are **first-retu
 
 Numerically θ_c(E1) ≈ 0.564. On the other side nothing is proved: no θ < 1 is known where Q_n(E1) stays bounded.
 
-### Lecture II.10. What E1 teaches
+### Lecture III.4. What E1 teaches
 
-**Theorem II.10.1 (the complex shadow). Proof in `e1_theory.md` §6.3; (i) and (ii) are standard perpetuity results.** Under the complex embedding, Z = Σ 3^i E1^{−S_{i+1}} (terms of size 3^{i − S_{i+1}/2}) (i) converges a.s. iff θ > ½, and (ii) for θ > ½ its law has no atoms. So two independent words almost surely have different shadows, and their carries escape to ∞.
+> **Before you start.** Use the complex ruler instead of the 3-adic one. The same series, with E1 a complex number, is Z = Σ 3^i E1^{−S_{i+1}}; each term has size 3^{i − S_{i+1}/2}, growing by 3 from 3^i and shrinking by √3 per unit of letter.
+
+**Theorem III.4.1 (the complex shadow). Proof in `e1_theory.md` §6.3; (i) and (ii) are standard perpetuity results.** Under the complex embedding, Z = Σ 3^i E1^{−S_{i+1}} (terms of size 3^{i − S_{i+1}/2}) (i) converges a.s. iff θ > ½, and (ii) for θ > ½ its law has no atoms. So two independent words almost surely have different shadows, and their carries escape to ∞.
+
+> **In plain words.** The mean letter is 1/(1 − θ), and the terms shrink exactly when it exceeds 2, i.e. θ > ½. The same ½ as in Chapter I, for a different reason; for other letter laws the two conditions come apart (e1_theory §6.3), so do not read much into it.
 
 That does not settle anything, because the survival-weighted pairs are not independent pairs. But it locates the problem: the open (non-merging) part of the pair process at E1 is a random walk on the lattice O_K ⊂ ℂ, and L² boundedness would follow from equidistribution of its next 3-adic digit under the survival weights (**Conjecture E1-b**, stated precisely in `e1_theory.md` §6.4; an implication is not proved).
 
-**Proposition II.10.2 (Garsia's separation is exactly critical at E1). Proof.** A nonzero prefix difference Δ_n that vanishes mod 3^n has |Δ_n|_∞ ≥ 3^{(2n − 1 − S*_n)/2}, where S*_n = max(S_n, S′_n) with S_i = a_1 + … + a_i as in this chapter. (**CORRECTION (review):** the first version wrote S*_{n−1}, the source's 0-indexed symbol; written that way the inequality is false.) This is "nonzero elements of O_K have norm ≥ 1", and the bound is √3 times the size of the last term: separation cannot beat a single term. In Garsia's real theorem the Mahler measure equals the number of maps (2), and that balance is what spreads the separated sums evenly. Here the Mahler measure of x² + x + 3 is 3, equal to the 3-adic contraction, but there are infinitely many letters, so there is no room (Inference).
+**Proposition III.4.2 (Garsia's separation is exactly critical at E1). Proof.** A nonzero prefix difference Δ_n that vanishes mod 3^n has |Δ_n|_∞ ≥ 3^{(2n − 1 − S*_n)/2}, where S*_n = max(S_n, S′_n) with S_i = a_1 + … + a_i as in this chapter. (**CORRECTION (review):** the first version wrote S*_{n−1}, the source's 0-indexed symbol; written that way the inequality is false.) This is "nonzero elements of O_K have norm ≥ 1", and the bound is √3 times the size of the last term: separation cannot beat a single term. In Garsia's real theorem the Mahler measure equals the number of maps (2), and that balance is what spreads the separated sums evenly. Here the Mahler measure of x² + x + 3 is 3, equal to the 3-adic contraction, but there are infinitely many letters, so there is no room (Inference).
 
 **The three collapse points side by side.**
 
@@ -452,15 +538,11 @@ That does not settle anything, because the survival-weighted pairs are not indep
 
 ---
 
-## Homework II (open problems)
+> **What to take away from Chapter III.** At E1 some pairs collide exactly, by polynomial identities, and nearby points do not inherit that. Collisions are lattice paths with equal footprints, and at a point of norm 3 a mirror makes the counts symmetric. Adding up first collisions proves, in Lean, that Q_n(E1) blows up for θ ≤ 0.55; nothing is proved on the other side.
 
-1. **Conjecture E.** Prove M_3(k) ≥ c^k for some c > 1. Even M_3(k)/k² → ∞ would be new.
-2. Compute M_3(4) exactly. The searches give ≥ 141 among words of length ≤ 40; is it 141?
-3. Theorem C uses only "ν kills polynomials". Use the level-wise parity (Lemma II.1.2) to beat the real relaxation, about 4.4k².
-4. Make one step of the splitting program (Lecture II.6) work: find a digit polynomial and a cut where both hypotheses hold on a minimal pair.
-5. Is M_q(2) ≍ q^{3/2}? Construct pairs of that span.
-6. **The upper side at E1.** Prove sup_n Q_n(E1) < ∞ for some θ < 1. Even θ = 0.9 is open.
-7. Prove Conjecture E1-a, or find θ where non-merging pairs alone make Q_n(E1) grow.
-8. Find a renewal structure that respects the mirror. The first-return counts are not symmetric (f_{3,3} = 4, f_{4,2} = 0), but the merge counts are.
-9. Other norm-3 points: roots ≡ 2 mod 3 of g² + bg + 3 with b ≡ 1 mod 3 and irreducible (b = 1, −2, 7, …). The mirror holds at each of them (the proof only uses 3/g = ḡ). How does θ_c depend on b?
-10. **Lean.** Formalize Theorem C (Mathlib knows T_k(cos x) = cos(kx)) and the splitting lemma (pure integer arithmetic).
+## Homework III (open problems)
+
+1. **The upper side at E1.** Prove sup_n Q_n(E1) < ∞ for some θ < 1. Even θ = 0.9 is open.
+2. Prove Conjecture E1-a, or find θ where non-merging pairs alone make Q_n(E1) grow.
+3. Find a renewal structure that respects the mirror. The first-return counts are not symmetric (f_{3,3} = 4, f_{4,2} = 0), but the merge counts are.
+4. Other norm-3 points: roots ≡ 2 mod 3 of g² + bg + 3 with b ≡ 1 mod 3 and irreducible (b = 1, −2, 7, …). The mirror holds at each of them (the proof only uses 3/g = ḡ). How does θ_c depend on b?
