@@ -22,9 +22,9 @@ Prior-art grep (2027-01-01):
 
 | step | content | file | status |
 |---|---|---|---|
-| R1 | `serg_append`: affine decomposition serg_{ℓ+n}(u ++ t) = A_u + 3^ℓ h^{T_u}·↑serg_n(t) in ZMod 3^{ℓ+n}, with injectivity of the tail part (generalises `serg_cons`, `serg_cons_eq_iff`) | BetRenewSerg | todo |
-| R2 | renewal inequality for a finite prefix-free merging block list, finite letters (Qgm), via an injection on word pairs (collision-sum form of `syrg_eq_lawKg`) | BetRenewIneq | todo |
-| R3 | computable `wE : List ℕ → ℤ × ℤ` (W in the basis 1, E1) and: wE u = wE v ∧ ΣU = ΣV ⇒ A_u = A_v in any comm ring where G² + G + 3 = 0 and G is a unit | BetRenewE1 | todo |
+| R1 | `serg_split` + **`serg_cat_eq`** (merged prefix + colliding tails ⇒ collision; forward direction only, all R2 needs), `serg_cat_eq_n`, `wext_append` | BetRenewSerg | **LEAN** (replay passed; audit BetRenewSergAudit + e498; review HOLDS WITH CAVEATS) |
+| R2 | `Cs_eq` (collision-sum form), `block_le`, **`renewal_ineq`**, **`renewal_Qgm`** | BetRenewIneq | **LEAN** (replay passed; audit e499; review pending) |
+| R3 | `powE`, `wE` (computable), `preL_eq_of_wE` (any comm ring, G²+G+3=0, Gh=1), **`pre_eq_of_wE`** | BetRenewE1 | **LEAN** (replay passed; audit BetRenewE1Audit; review HOLDS WITH CAVEATS) |
 | R4 | renewal growth lemma (window minimum, no characteristic root) | **BetRenew** | **LEAN** (2027-01-01; replay passed; audit BetRenewAudit; review HOLDS WITH CAVEATS) |
 | R5 | block table (e497 window 7, 6: 368 ordered first-return pairs, VERIFIED = 2·f of the graded inversion) as a kernel-checked list: `decide` on wE equalities, equal totals and prefix-freeness; a Mathlib-free kernel file | BetRenewCertK | todo |
 | R6 | assembly: Qgm → QgInf limit (as in `QgInf_E1fam`), z.appr compatibility (as in `E1_exceptional_fam`), interval certificate (lbI style, norm_num) on (½, 0.55] | BetRenewE1Inf | todo |
@@ -53,3 +53,11 @@ Prior-art grep (2027-01-01):
   - lbI-style cover of [½, 0.55]: 8 rational cells, min margin 2.45e−3.
   - Wrong variant x² + x + 5: 0 blocks, cover fails at ½.
 - Next session: R1 (`serg_append`), then R3, R2.
+
+## Status 2027-01-01 (later)
+- R1, R2 and R3 are LEAN.
+- Review caveats carried to R6:
+  - `BetOverlap.appr_relE` is the cubic g³+2g−3; R6 needs the quadratic `appr_relQ` (g²+g+3 = 0 mod 3^N). The R3 reviewer proved it in scratch (factor a²+a+3 = (a−z)(a+z+1)).
+  - Block letters must be < K; fine as K → ∞.
+  - The Lean audit of R3's relation variant changes the recursion (x²+x+5), not a hypothesis.
+- Remaining: R5 (block table as lists + `decide` on wE, sums, lengths, prefix-freeness) and R6 (assembly).

@@ -4185,3 +4185,23 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - lbI-style lower weights cover [½, 0.55] with 8 rational cells, min margin 2.45e−3.
   - Wrong variant (x² + x + 5): 0 blocks, fails at ½.
 - Next: R1 `serg_append` (affine split of serg over a prefix word), then R3 (W-equality ⇒ ZMod equality under G² + G + 3 = 0) and R2 (the injection on word pairs).
+
+## 2027-01-01 (d): E1 renewal port, R1 to R3 LEAN
+- **R1 LEAN** (`BetRenewSerg`): `serg_split`, and `serg_cat_eq`: a prefix pair with equal totals and equal prefix parts, followed by tails colliding at level r, collides at level ℓ + r. Also `serg_cat_eq_n` and `wext_append`, the bridges found by the review.
+  - Audit: `BetRenewSergAudit` (dropping hA fails, g = 2, mod 27) and e498.
+    - e498: split identity 0 violations. At the Hensel root of x²+x+3, 120 e497 blocks × r ≤ 6 give hA always and 0 collision failures in 7976 cases.
+    - Dropping hA fails 2176/2176; dropping hT fails 1285/2511.
+  - Review: HOLDS WITH CAVEATS (R2 engineering only).
+- **R3 LEAN** (`BetRenewE1`): computable `wE` (W in the basis 1, E1) and `pre_eq_of_wE`, which turns an exact merge in ℤ[E1] into hA in ZMod 3^N whenever g² + g + 3 = 0 there.
+  - Audit: `BetRenewE1Audit`: (1,2,2)~(3,1,1) passes by decide; the near miss (2,1,2) fails; a g = 11 instance mod 27; the x²+x+5 recursion does not merge.
+  - Review: HOLDS WITH CAVEATS. Lean's wE equals e497's W on 40 random words. **Gap found:** `appr_relE` is the cubic, so R6 needs `appr_relQ` (the quadratic); proved in scratch by the reviewer.
+- **R2 LEAN** (`BetRenewIneq`):
+  - `Cs_eq`: the collision-sum form of Σ syrg².
+  - `block_le`: injection (t, t') ↦ (U·t, V·t').
+  - `renewal_ineq` / `renewal_Qgm`: Σ_b 3^{ℓ_b} P(U_b)P(V_b) Q_{n−ℓ_b} ≤ Q_n for a finite prefix-free list of merging blocks.
+  - Audit e499 (exact Fractions):
+    - Cs_eq holds at n = 3.
+    - The inequality holds for n ≤ 6 with 34 blocks.
+    - The non-prefix-free variant violates at 5/5 levels; the non-merging pair violates at 4/5.
+  - Fresh review running.
+- Next: R5 table plus R6 assembly ⇒ `E1_exceptional_renew` on (½, 0.55].
