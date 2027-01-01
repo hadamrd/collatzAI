@@ -4115,3 +4115,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - (§6.3) Theorem 6.3: the complex shadow Z = Σ 3^i E1^{−S_{i+1}} ∈ ℂ converges a.s. iff θ > ½; its law is atomless (barycenter argument); |F_l|_∞ = 3^{S′/2−l}|ΔZ^{(l)}| exactly; under the product measure, carries escape to ∞ at ∞ exponentially a.s. Caveat: says nothing about the survival-weighted measure.
   - **CORRECTION (self-break):** the "∞ neutral exactly at the L² threshold" SPECULATION is withdrawn as an explanation: the shadow threshold E a = 2 and the diagonal threshold 3Σp² = 1 differ for general letter laws (uniform on {1,3}); they coincide only in the geometric family.
   - CONJ E1-b: lattice-residue equidistribution of escaping carries mod 𝔭 (E1 form of LE/E′). Fresh review pending.
+- Fresh review of e1_theory.md §6: every PROVED identity and inequality HOLDS. **CORRECTIONS folded in:**
+  - Indexing clash (S_i vs S_{i+1}): §6 now uses T_l = a_1+…+a_l. 6.3(iii) needs it.
+  - 'Garsia empty' relabelled INFERENCE. Its basic reason is exact collisions at E1.
+  - 6.3(i)–(ii) are restatements of standard perpetuity results (Vervaat, Goldie–Maller, Grincevičius). (iv)'s return clause is a tautology.
+  - The threshold-differ example was replaced by two-sided ones ({2,3}; (0.4+ε, 0.3, 0.2, 0.1−ε)), plus the decisive point: E1's own threshold ≈ 0.564 ≠ ½ = its shadow threshold.
+  - CONJ E1-b: measure pinned down (horizon-n survival weights, uniform in n, mass floor η). 'Carries grow exponentially' is restricted to the product measure.
+  - The sharpened 𝔭̄ bound is tight (reviewer exact check, min slack 0).
+  - Net: §6 is mostly a clean reformulation (base β, shadow). The new content is the sharpened bound and the precise form of CONJ E1-b. No progress on θ_c(E1) itself.

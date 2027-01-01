@@ -85,21 +85,23 @@ The question: which of the classical proofs for Bernoulli convolutions ν_λ = l
 | Garsia (Mahler measure 2 ⇒ bounded density) | product formula separates distinct sums | empty at E1: exactly critical, §6.2 | new |
 | Pisot β-expansions, Rauzy fractals | the other places of the number field carry the geometry | E1 as a numeration base, the complex shadow, §6.1 and §6.3 | new |
 
+**Indexing (CORRECTION, fresh review of §6).** §2 writes S_i for a_1+…+a_{i+1} (0-indexed), while §6.1 and §6.3 wrote S_{i+1} for the same sum. Throughout §6 read **T_l = a_1+…+a_l**. Then Δ_l = Σ_{i<l} 3^i(g^{−T_{i+1}} − g^{−T′_{i+1}}), F_l = Δ_l g^{T′_l}/3^l, Y_n = Σ_{i<n} 3^i g^{−T_{i+1}}, and 'S′_{l−1}' in the §6 formulas means T′_l. With the other reading, 6.3(iii) is off by a factor 3^{b_l/2}.
+
 ### 6.1 E1 as a numeration base (PROVED, elementary)
 
 Put β = Ē1 = 3/E1 = −1 − E1. It has the same minimal polynomial x² + x + 3.
 - In our embedding K → ℚ₃, v₃(β) = 1, so β is a uniformizer of ℤ₃ and β^nℤ₃ = 3^nℤ₃. Collision mod 3^n is collision mod β^n.
 - 3^i = β^i E1^i, so the prefix sums are
   **Y_n(E1) = Σ_{i<n} β^i · E1^{−(S_{i+1} − i)}**, where S_{i+1} − i ≥ 1.
-- Hence Y_n ∈ O_K[1/E1], whose only denominators are at 𝔭̄. This sharpens §1, where the ring was O_K[1/3].
+- Hence Y_n and Δ_n lie in O_K[1/E1], whose only denominators are at 𝔭̄. This sharpens §1, where the ring was O_K[1/3] (trivially, since (E1) = 𝔭̄). A carry F_l carries 3^{−l}, so it lies in O_K[1/E1] only when it survives.
 - SOURCED (from memory, not re-verified): for x² + Ax + B the pair (β, {0, …, B−1}) is a canonical number system iff B ≥ 2 and −1 ≤ A ≤ B (Kátai–Kovács; Gilbert). Here A = 1, B = 3, so every element of ℤ[β] is a finite base-β expansion with digits 0, 1, 2.
 - *Reading.* At E1, the collision question compares two expansions in the complex base β. The "digits" E1^{−(S−i)} are not in {0, 1, 2}. Each is a unit at 𝔭, and at ∞ it has size 3^{−(S−i)/2}.
 
 **Sharpening of Lemma 2.3 (PROVED; visible change, the old bound stays valid).** The 𝔭̄ bound holds with the current pre-step gap instead of the running maximum: |F_l|_𝔭̄ ≤ 3^{1 + δ_{l−1}^+}.
 *Proof.* Term i of F_l has 𝔭̄-size 3^{(l−i) + max(S_i, S′_i) − S′_{l−1}}. Here S_i = a_1 + … + a_{i+1}, and S_i − i is nondecreasing in i because letters are ≥ 1. So the S-branch is ≤ (S_{l−1} − (l−1)) + l − S′_{l−1} = 1 + δ_{l−1}, and the S′-branch is ≤ 1. ∎
-So V_{D,R} of Lemma 2.4 constrains exactly the state variable δ, with no path memory.
+So V_{D,R} of Lemma 2.4 constrains exactly the state variable δ, with no path memory. The bound is attained: the reviewer's exact 𝔭̄-adic check (3854 random pairs, l ≤ 10) found minimum slack 0.
 
-### 6.2 Garsia's separation lemma at E1 is exactly critical (PROVED)
+### 6.2 Garsia's separation lemma at E1 is exactly critical (inequality PROVED, a restatement of 'nonzero elements of O_K have norm ≥ 1'; 'empty' is INFERENCE)
 
 Garsia's argument: nonzero algebraic differences cannot be small at every place at once. Here, if Δ_n ≠ 0 and Δ_n ≡ 0 mod 3^n, the product formula in O_K[1/E1] together with the sharpened 𝔭̄ bound gives
 
@@ -110,7 +112,9 @@ that is, **|Δ_n|_∞ ≥ 3^{(2n − 1 − S*_{n−1})/2}**. In carry form: ever
 Why it is empty:
 - The right side 3^{(2n−1−S*)/2} is, up to √3, the ∞-size of the single last term 3^{n−1}g^{−S*_{n−1}}. The product formula is an equality on one term, so separation can never beat the size of the leading term.
 - For θ > ½ we have S* ≈ n/(1−θ) > 2n, and the bound only excludes shadows that agree to within 3^{−cn}.
-- For θ < ½ the shadows are unbounded (§6.3), and the bound excludes nothing.
+- For θ < ½ the shadows are unbounded (§6.3). The bound still excludes nonzero Δ far below their typical size, which is a real but useless exclusion (CORRECTION: the first version said 'nothing').
+- Both readings use the free letter law (S* ≈ n/(1−θ)); survival tilts the letters.
+- The more basic reason, missed in the first version: separation bounds count distinct values, but at E1 distinct words collide *exactly*, and Q_n(E1) is unbounded on (½, θ_c(E1)) anyway (LEAN on (½, 0.511]). Whether a counting version (distinct Δ values times multiplicity) helps beyond θ_c is open.
 
 In Garsia's real theorem the gain comes from Mahler measure 2 equalling the number of maps. Here the Mahler measure of x² + x + 3 is 3, equal to the 3-adic contraction, and the letters are infinitely many. So there is no room.
 
@@ -120,7 +124,7 @@ Under the complex embedding E1 ↦ (−1 + i√11)/2, where |E1| = √3, the sam
 
   **Z = Σ_{i≥0} 3^i E1^{−S_{i+1}} ∈ ℂ**, with terms of size 3^{i − S_{i+1}/2}.
 
-**Theorem 6.3.**
+**Theorem 6.3.** ((i) and (ii) are restatements of standard perpetuity results: the convergence criterion E log|A| < 0 (Vervaat 1979, Goldie–Maller 2000), and purity, i.e. the law is continuous unless degenerate (Grincevičius 1974, Alsmeyer–Iksanov–Rösler). Citations from the reviewer's memory, not re-verified. The multiplier is A = 3E1^{−a}, with E log|A| = (1 − E a/2) log 3.)
 - (i) Z converges absolutely a.s. iff θ > ½. For θ ≤ ½ it diverges a.s.
 - (ii) For θ > ½ the law ν_∞ of Z has no atoms.
 - (iii) For a pair of words with partial shadows Z^{(l)} = Σ_{i<l} 3^i E1^{−S_{i+1}}, the carry satisfies exactly
@@ -131,18 +135,19 @@ Under the complex embedding E1 ↦ (−1 + i√11)/2, where |E1| = √3, the sam
 - (i) S_{i+1}/(i+1) → E a = 1/(1−θ) a.s., so the log-size of the terms is (1 − E a/2)·i·log 3 + o(i). That is summable iff E a > 2 ⟺ θ > ½. At θ = ½, S_{i+1} − 2(i+1) is a mean-zero random walk with finite variance, hence recurrent. So S_{i+1} − 2i ≤ 2 infinitely often, the term is then ≥ 3^{−1}, and the terms do not tend to 0. For θ < ½ the terms grow.
 - (ii) Z = f_{a₁}(Z′) with f_a(x) = E1^{−a}(1 + 3x) and Z′ an independent copy, so ν_∞ = Σ_a p(a)(f_a)_*ν_∞. Suppose ν_∞ has atoms. Let m be the largest atom mass and M the (finite) set of atoms of mass m. For z ∈ M, m = Σ_a p(a) ν_∞{f_a^{−1}z}, so f_a^{−1}z ∈ M for every a. Each f_a is injective and M is finite, so each f_a permutes M. An affine map that permutes a finite set fixes its barycenter c. Then f_1(c) = f_2(c) = c gives (1 + 3c)(E1^{−1} − E1^{−2}) = 0, so c = −1/3, and then f_1(c) = 0 ≠ c. This is a contradiction. ∎
 - (iii) F_l = Δ_l g^{S′_{l−1}}/3^l, with Δ_l = Z_u^{(l)} − Z_v^{(l)} at ∞ and |g|_∞ = √3. ∎
-- (iv) By (ii), P(Z_u = Z_v) = ∫ ν_∞{z} dν_∞(z) = 0. Δ_l → Z_u − Z_v ≠ 0 and S′_{l−1}/2 − l grows linearly with slope 1/(2(1−θ)) − 1 > 0. F_l = 0 iff Δ_l = 0 in K, iff the partial shadows agree (the complex embedding is injective on K). ∎
+- (iv) By (ii), P(Z_u = Z_v) = ∫ ν_∞{z} dν_∞(z) = 0. Δ_l → Z_u − Z_v ≠ 0 and S′_{l−1}/2 − l grows linearly with slope 1/(2(1−θ)) − 1 > 0. F_l = 0 iff Δ_l = 0 in K, iff the partial shadows agree (the complex embedding is injective on K). ∎ The last clause is a tautology; the content of (iv) is 'finitely many returns, a.s. under the product measure'.
 
 **What (iv) does not give.** It holds under the product measure of two free words. Q_n weights paths by survival, an event of probability Q_n/3^n → 0. So (iv) says nothing yet about the survival-weighted open part, which is the object of CONJ E1-a.
 
-**Breaking the ∞-neutrality remark of §2 (CORRECTION of a SPECULATION).** §2 observed that the ∞-drift is neutral exactly at θ = ½, the L² threshold. Theorem 6.3(i) makes this precise: the shadow threshold is E a = 2. But the L² diagonal threshold is A = 3Σp(a)² = 1. These are different conditions on the letter law. For letters uniform on {1, 3}, E a = 2 but 3Σp² = 3/2. So they agree for the geometric family only, and the coincidence is **not** an explanation of the L² threshold. The SPECULATION is withdrawn as an explanation; it stays as a fact about the geometric family.
+**Breaking the ∞-neutrality remark of §2 (CORRECTION of a SPECULATION).** §2 observed that the ∞-drift is neutral exactly at θ = ½, the L² threshold. Theorem 6.3(i) makes this precise: the shadow threshold is E a = 2. But the L² diagonal threshold is A = 3Σp(a)² = 1. These are different conditions on the letter law. Examples separating them in both directions: letters uniform on {2, 3} have a convergent shadow but 3Σp² = 3/2; p = (0.4+ε, 0.3, 0.2, 0.1−ε) has E a = 2 − 3ε < 2 but 3Σp² ≈ 0.9 < 1. (The first version used uniform on {1, 3}, where both fail together; that example only showed the two sets differ.) Note 3Σp² = 1 is only the diagonal necessary condition for general laws. The decisive argument works inside the geometric family: the ∞-place belongs to E1, yet E1's own L² threshold is ≈ 0.564 (numerical; ≥ 0.534 certified), while the shadow threshold is exactly ½. So the coincidence is **not** an explanation of the L² threshold. The SPECULATION is withdrawn as an explanation; it stays as a fact about the geometric family.
 
 ### 6.4 What the Pisot/Rauzy picture suggests (INFERENCE / CONJ)
 
 - **Two-place IFS.** The maps f_a(x) = E1^{−a}(1 + 3x) act diagonally on ℚ₃ × ℂ = K_𝔭 × K_∞. At 𝔭 they contract by 1/3. At ∞ they scale by 3^{1 − a/2}: expanding for a = 1, isometric for a = 2, contracting for a ≥ 3. For θ > ½ there is a joint law ω of (Y, Z), and μ_{E1} is its 𝔭-projection. This is the analogue of viewing a Pisot Bernoulli convolution through its Rauzy/cut-and-project geometry (INFERENCE: analogy only).
-- **Open part = carries escaping at ∞.** By Theorem 6.3(iii)–(iv), away from exact merges the carry is a point of the lattice E1^{−(1+D)}O_K ⊂ ℂ whose size grows exponentially. Survival at each step is a condition on F mod 𝔭, i.e. on the coset of the index-3 sublattice 𝔭·E1^{−(1+D)}O_K. The natural form of the upper half of the E1 gap is then:
-  **CONJ E1-b (lattice-residue equidistribution).** For θ > ½, along survival-weighted pair paths, the residue F_l mod 𝔭 of carries with |F_l|_∞ ≥ R is within ε(R) → 0 of uniform on F₃, conditionally on δ_{l−1} mod 2.
-  - By Lemma 2.2 (columns average to 1) this would make the escaping part at most neutral per step. An actual implication E1-b ⇒ E1-a needs a Feynman–Kac version (products of weights along paths, not one-step marginals). That is not shown.
+- **Open part = carries escaping at ∞.** By Theorem 6.3(iii)–(iv), away from exact merges the carry is a point of the lattice E1^{−(1+D)}O_K ⊂ ℂ, and *under the product measure* its size grows exponentially (not shown along survival-weighted paths). Survival at each step is a condition on F mod 𝔭, i.e. on the coset of the index-3 sublattice 𝔭·E1^{−(1+D)}O_K. The natural form of the upper half of the E1 gap is then:
+  **CONJ E1-b (lattice-residue equidistribution).** Let P_{l,n} (n ≥ l) be the law of the pair state at time l under the horizon-n survival weights, normalized by Q_n. For θ > ½: uniformly in n ≥ l, the P_{l,n}-law of F_l mod 𝔭, conditioned on {|F_l|_∞ ≥ R} and on δ_{l−1} mod 2, is within ε(R) → 0 of uniform on F₃, whenever that event has P_{l,n}-mass ≥ η (ε may depend on η). (Sharpened after review: the first version left the measure unspecified. The horizon-n and horizon-l measures differ by future-survival tilting, which is large where Q_n grows exponentially.)
+  - It is not trivial: F_l mod 𝔭 = (−1)^b·d + c(F̄_{l−1}, a, b, δ) mod 3, where d is the next 3-adic digit of F_{l−1}. So E1-b is equidistribution of the next carry digit under the weighted path measure, an LE / E′-type statement.
+  - By Lemma 2.2 (columns average to 1) this would make the escaping part at most neutral per step. An actual implication E1-b ⇒ E1-a needs a Feynman–Kac version (products of weights along paths, not one-step marginals). That is not shown. E1-b also says nothing about states with |F|_∞ < R and large |δ|, which by Lemma 2.4 are finite only for bounded D.
   - E1-b is the E1 form of the LE / CONJ E′ family (l2_geometry §7.8, wall.md l.349–436). Its new feature is that the "frozen carry" of wall.md is here an explicit lattice point, and the target is a digit statement for the complex base β.
 - **Where a proof could come from (SPECULATION).** In canonical number systems the digit process of lattice points is well understood. The first ≈ log_{√3}|F| base-β digits of a lattice point F of large norm are determined by F's position in ℂ modulo β^k O_K (the numeration tiles). The pair chain is a *randomized* CNS division, F ↦ (E1^b F + c)/3, so E1-b asks whether the random rotations E1^b spread F across the β-tiles. This is the point where a Rauzy-fractal or tiling argument might enter.
 
@@ -155,6 +160,7 @@ Under the complex embedding E1 ↦ (−1 + i√11)/2, where |E1| = √3, the sam
 | renewal certificate ≥ block certificate | PROVED (reviewer) |
 | "0.546 is a truncation artefact"; CONJ E1-a | INFERENCE / CONJ |
 | ∞-neutrality at θ = ½ as an explanation | WITHDRAWN (§6.3: thresholds E a = 2 and 3Σp² = 1 differ for general letter laws) |
-| §6.1 base β, sharpened Lemma 2.3; §6.2 Garsia is critical; Theorem 6.3 (shadow converges iff θ > ½, atomless, carry identity, escape under the product measure) | PROVED (paper); review pending |
+| §6.1 base β, sharpened Lemma 2.3 (tight); §6.2 inequality and its tightness on S-units; Theorem 6.3 (with T-indexing) | PROVED (paper); fresh review 2027-01-01 HOLDS WITH CAVEATS (folded in). 6.3(i)–(ii) restate standard perpetuity results; 6.2 restates the norm bound in O_K |
+| 'Garsia is empty at E1' | INFERENCE |
 | CNS property of (β, {0,1,2}) | SOURCED from memory (Kátai–Kovács), not re-verified |
 | two-place IFS reading; CONJ E1-b; tiling route | INFERENCE / CONJ / SPECULATION |
