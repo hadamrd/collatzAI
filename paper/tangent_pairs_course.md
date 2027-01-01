@@ -23,6 +23,8 @@ Harder lectures open with a **Before you start** box: that is the intuition, the
 
 ## Lecture 1. The objects
 
+> **Before you start.** The 3-adic integers ℤ₃: write numbers in base 3 with digits going on forever to the *left*. "Mod 3ⁿ" means "the last n digits", and two 3-adic numbers are close when they share many last digits, so 3ⁿ is tiny. Fractions with no 3 in the denominator fit in: 1 + 3 + 9 + … = …1111₃ behaves like 1/(1 − 3) = −½, so ½ = …1112₃ (check: 112₃ = 14 and 2·14 = 28 ≡ 1 mod 27). A unit is a number whose last digit is not 0. The picture to keep: a nest of boxes, 3 mod 3, each splitting into 3 mod 9, and so on; each word throws one ball down this tree.
+
 **Definition 1.1.** For a unit h ∈ ℤ₃^× put
 
   Y_h(ω) = Σ_{i≥0} 3^i · h^{S_{i+1}} ∈ ℤ₃,
@@ -37,11 +39,15 @@ and let μ_h = μ_{θ,h} be its law, a probability measure on ℤ₃.
 
 *Proof.* The terms with i ≥ n are divisible by 3ⁿ. ∎
 
+> **Try it by hand.** At h = ½ ≡ 5 mod 9 only two letters matter: Y ≡ h^{S₁} + 3h^{S₂}. Words starting (1, 2): 5 + 3·125 = 380 ≡ 2. Words starting (3, 1): 125 + 3·625 = 2000 ≡ 2. Same box mod 9; the third letters decide whether they stay together mod 27. That is a collision.
+
 **Exercise 1.4.** Show that μ₁ = δ_{−1/2}.
 
 ---
 
 ## Lecture 2. Energy, and why everything is about pairs
+
+> **Before you start.** Roll a fair die twice: the rolls agree with probability 6·(1/6)² = 1/6. Load it so six comes up half the time and the chance rises to (1/2)² + 5·(1/10)² = 0.3. Multiply by the number of faces: the fair die scores 1, the loaded one 1.8. "How often do two independent throws agree, times the number of boxes" measures unevenness, and it is the whole lecture.
 
 **Definition 2.1.**
 
@@ -59,7 +65,13 @@ The second equality holds because the collision probability of two independent s
 
 ---
 
+> **In plain words.** Haar measure is the fair share, 3^{−n} per box. An L² density means the zoomed-in histogram does not grow taller and taller spikes; bounded Q_n says exactly that, in the squared sense.
+
+> **Try it by hand.** For h ≡ 2 mod 3, Y ≡ (−1)^{a₁} mod 3: odd first letter → box 2, even → box 1, box 0 never used. P(a₁ odd) = 1/(1 + θ), so at θ = ½, Q₁ = 3(4/9 + 1/9) = 5/3.
+
 ## Lecture 3. The diagonal and the number ½
+
+> **Before you start.** Two words can collide for two reasons. Either they start with the same letter, and by self-similarity they play the same game one level down, or they start differently and collide anyway. The first kind is completely predictable and this lecture computes its cost exactly. The second kind is where everything hard lives.
 
 **Definition 3.1.** A(θ) = 3·Σ_a P(a)² = 3(1−θ)/(1+θ). Note that A = 1 exactly when θ = ½.
 
@@ -70,6 +82,8 @@ The second equality holds because the collision probability of two independent s
 where U_n := 3ⁿ·P(a₁ ≠ a′₁ and Y ≡ Y′ mod 3ⁿ) ≥ 0.
 
 *Proof.* If a₁ = a′₁ = a, then h^a(1+3T) ≡ h^a(1+3T′) mod 3ⁿ ⟺ T ≡ T′ mod 3ⁿ⁻¹, where T, T′ are the tails. Multiply by 3ⁿ and sum over a. ∎
+
+> **In plain words.** Q_n is an account renewed each level. Ties pay back the fraction A of the last balance: more than 100% below ½, so it explodes whatever else happens; a bit less than 100% above ½, and the question is whether untied pairs refill the thin gap 1 − A at every level. Check A by hand: Σ P(a)² = (1 − θ)²/(1 − θ²) = (1 − θ)/(1 + θ), which is ¼ + 1/16 + … = ⅓ at θ = ½.
 
 **Corollary 3.3.**
 - Q_n = Σ_{m≤n} A^{n−m} U_m, with U₀ := 1.
@@ -84,6 +98,8 @@ where U_n := 3ⁿ·P(a₁ ≠ a′₁ and Y ≡ Y′ mod 3ⁿ) ≥ 0.
 
 ## Lecture 4. Degenerate points: roots of unity
 
+> **Before you start.** Ties are harmless above ½. Can anything else pile the balls up? The extreme case: at h = −1, h^S is ±1 and nothing else, so Y forgets almost everything about the word and many words share few boxes.
+
 **Proposition 4.1.** Y_h ≡ h^{a₁} mod 3. For h ≡ 2 mod 3, a collision mod 3 forces a₁ ≡ a′₁ mod 2.
 
 **Theorem 4.2 (the point h = −1).** Write ε_i = (−1)^{S_{i+1}}, so that Y_{−1} = Σ 3^i ε_i.
@@ -96,7 +112,11 @@ where U_n := 3ⁿ·P(a₁ ≠ a′₁ and Y ≡ Y′ mod 3ⁿ) ≥ 0.
 - (b) (ε_i) is a Markov chain that flips exactly when a letter is even, with P(a odd) = 1/(1+θ). Two independent chains agree at each step with probability (1/(1+θ))² + (θ/(1+θ))² = ρ.
 - (c) ρ decreases from 1 to ½ on [0, 1], so ρ > ½ and 3ρ > 3/2. ∎
 
+> **Try it by hand.** Mod 9 at h = −1, Y ≡ ε₀ + 3ε₁ ∈ {4, 2, −2, −4}, i.e. boxes 4, 2, 7, 5: four of nine. The words (1, 2) and (3, 4) have running sums 1, 3 and 3, 7, all odd, so both land in box 5 with no letter in common.
+
 **Corollary 4.3 (no uniform bound).** If h ≡ −1 mod 3^s, then Q_n(h) = (3ρ)ⁿ for every n ≤ s. Hence sup_h Q_n(h) ≥ (3/2)ⁿ for every θ. No argument that is uniform in h can prove boundedness, at any θ. *(Known; formally checked.)*
+
+> **In plain words.** A point agreeing with −1 in its last s digits cannot tell it is not −1 until level s, so arbitrarily close to any point there are points that look collapsed as long as you like. No bound holds for all h at once; the main question (open problem 1) is about almost every h.
 
 **Exercise 4.4 (general p).** Let p be an odd prime and ζ ∈ ℤ_p a root of unity of order d, with d | p − 1. Put q_r = P(a ≡ r mod d). Show that Q_n(ζ) = (p·Σ_r q_r²)ⁿ ≥ (p/d)ⁿ, so every root of unity is a degenerate parameter with a singular measure. (Hint: distinct roots of unity stay distinct mod p.) For p = 3 the roots of unity are h = ±1.
 

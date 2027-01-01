@@ -131,6 +131,10 @@ ol.hw{padding-left:1.3em}ol.hw li{margin:.55em 0}
 </div></div></section>
 <section class="band" id="l1"><div class="wrap"><div class="text">
 <h2>1. Throwing words into boxes</h2>
+<div class="prep"><p class="ph">Before you start</p>
+<p>You'll meet the 3-adic integers \(\mathbb Z_3\) in a minute, so here's all you need. Write numbers in base 3, and allow the digits to go on forever to the <em>left</em>. "Mod \(3^n\)" just means "the last \(n\) digits". Two 3-adic numbers are close when they share many last digits, so \(3^n\) is a tiny number: it ends in \(n\) zeros.</p>
+<p>Fractions with no 3 in the denominator fit in. \(1+3+9+27+\dots=\dots1111_3\) behaves like \(1/(1-3)=-\tfrac12\), and then \(\tfrac12=1-\tfrac12=\dots1112_3\). Check the last three digits: \(112_3=14\), and \(2\cdot14=28\equiv1\pmod{27}\). A <em>unit</em> is a number whose last digit isn't 0, like \(\tfrac12\) or \(-1=\dots2222_3\).</p>
+<p><strong>The one picture to keep in your head.</strong> A nest of boxes. Mod 3 there are 3 boxes, mod 9 each splits into 3, and so on. Each word throws one ball down this tree.</p></div>
 <p>Let me tell you about a game. I have a bag of positive integers, and I pull them out one at a time, independently. The number \(a\) comes out with probability</p>
 $$P(a)=(1-\theta)\,\theta^{a-1},\qquad a=1,2,3,\dots$$
 <p>so small letters are common and big ones rare. The knob \(\theta\) between 0 and 1 says how fat the tail is. An infinite sequence of draws \(\omega=(a_1,a_2,\dots)\) I'll call a <em>word</em>, and I'll keep track of the running sums \(S_i=a_1+\dots+a_i\).</p>
@@ -145,11 +149,13 @@ $$Y_h(\omega)=\sum_{i\ge 0}3^i\,h^{S_{i+1}} = h^{S_1}+3h^{S_2}+9h^{S_3}+\cdots$$
 \(Y_h \bmod 3^n\) depends only on \(a_1,\dots,a_n\) and on \(h \bmod 3^n\).</div>
 <p class="proof">Every term with \(i\ge n\) is divisible by \(3^n\). ∎</p>
 <p>So looking at \(Y\) mod \(3^n\) is like throwing a ball into one of \(3^n\) boxes. Look again mod \(3^{n+1}\) and each box splits into three smaller boxes. That nest of boxes is the tree you're zooming into when you look at the histogram up top.</p>
+<details class="try"><summary>Try it by hand: two words landing in the same box mod 9, at h = 1/2</summary><p>Mod 9, \(h=\tfrac12\equiv5\) and only the first two letters matter: \(Y\equiv h^{S_1}+3h^{S_2}\). For the word starting \((1,2)\): \(S_1=1,\ S_2=3\), so \(Y\equiv5+3\cdot125=380\equiv2\pmod9\). For the word starting \((3,1)\): \(S_1=3,\ S_2=4\), so \(Y\equiv125+3\cdot625=2000\equiv2\pmod 9\). Same box. Go one level deeper (mod 27) and the third letters decide whether they stay together. That's what a collision is: two different words that share a box for a while.</p></details>
 <p class="aside">Exercise 1.3: take h = 1. Show Y is always −1/2, so every ball lands in the same box at every level.</p>
 </div></div></section>
 
 <section class="band" id="l2" style="border-top:1px solid var(--rule)"><div class="wrap"><div class="text">
 <h2>2. Counting collisions</h2>
+<div class="prep"><p class="ph">Before you start</p><p>Roll a fair die twice. The chance the two rolls agree is \(6\times(1/6)^2=1/6\). Load the die so that six comes up half the time, and the chance goes up: \((1/2)^2+5\times(1/10)^2=0.3\). So "how often do two independent throws agree?" measures how uneven a distribution is. Multiply by the number of faces and a fair die scores exactly 1, the loaded die scores 1.8. That number is the whole lecture.</p></div>
 <p>How do we measure whether the balls spread evenly? Here's a nice trick. Define the lumpiness at level \(n\):</p>
 $$Q_n(h)=3^n\sum_{x \bmod 3^n}\mu_h(x)^2,$$
 <p>where \(\mu_h(x)\) is the probability of box \(x\). If all \(3^n\) boxes get exactly their fair share, \(Q_n=1\). If everything falls into one box, \(Q_n=3^n\). Now the trick: a sum of squared probabilities is the chance that <em>two</em> independent throws land in the same box. It's like two dice showing the same face. So</p>
@@ -159,15 +165,19 @@ $$Q_n(h)=3^n\;P\bigl(Y_h(\omega)\equiv Y_h(\omega')\bmod 3^n\bigr),$$
 <p class="proof">Each box splits into three. By Cauchy–Schwarz the squares of the three children add up to at least a third of the parent's square. ∎</p>
 <div class="thm"><span class="tag">Theorem 2.2 (L² criterion)</span><span class="lab k">known, standard</span><br>\(\mu_h\) has a square-integrable density with respect to Haar measure if and only if \(\sup_n Q_n(h)<\infty\).</div>
 <p>So the grown-up question ("does the distribution have a nice density?") is exactly the kid's question ("do two random words collide only about as often as chance?").</p>
+<div class="plain"><p class="ph">In plain words</p><p>"Haar measure" is just the fair share: each box mod \(3^n\) gets mass \(3^{-n}\). A square-integrable density means that when you zoom in, the histogram doesn't grow taller and taller spikes. Bounded \(Q_n\) says exactly that, averaged in the squared sense. If \(Q_n\) keeps growing, the balls are piling into a shrinking set of boxes.</p></div>
+<details class="try"><summary>Try it by hand: Q₁ for every h ≡ 2 mod 3</summary><p>Mod 3, \(Y\equiv h^{a_1}\equiv(-1)^{a_1}\). So an odd first letter sends the ball to box 2, an even one to box 1, and box 0 is never used. The first letter is odd with probability \(1/(1+\theta)\) and even with probability \(\theta/(1+\theta)\). At \(\theta=\tfrac12\) that's \(\tfrac23\) and \(\tfrac13\), so \(Q_1=3\bigl(\tfrac49+\tfrac19\bigr)=\tfrac53\). Already a bit lumpy, at every such \(h\), just because 0 is never a last digit.</p></details>
 </div></div></section>
 
 <section class="band board" id="l3"><div class="wrap">
 <div class="text">
 <h2>3. The ties eat almost everything</h2>
+<div class="prep"><p class="ph">Before you start</p><p>Two random words can collide for two very different reasons. Either they start with the same letter, and then by self-similarity they're really playing the same game one level down. Or they start with different letters and collide "by accident" anyway. The first kind is completely predictable, and this lecture computes exactly what it costs. The second kind is where everything hard lives, for the rest of the course.</p></div>
 <p>Split the pairs into two kinds. Either the first letters are the same (a <em>tie</em>) or they're different. Look what the self-similarity does to a tie. If \(a_1=a_1'=a\), then</p>
 $$h^{a}(1+3T)\equiv h^{a}(1+3T')\pmod{3^n}\iff T\equiv T'\pmod{3^{n-1}},$$
 <p>where \(T,T'\) are the tails. A tied pair at level \(n\) is just the same game one level down. What does the tie cost? The chance of a tie is \(\sum_a P(a)^2\), and with the factor 3 from the normalisation you get</p>
 $$A(\theta)=3\sum_a P(a)^2=\frac{3(1-\theta)}{1+\theta}.$$
+<details class="try"><summary>Try it by hand: where the formula for A comes from</summary><p>\(\sum_a P(a)^2=(1-\theta)^2\bigl(1+\theta^2+\theta^4+\dots\bigr)=\dfrac{(1-\theta)^2}{1-\theta^2}=\dfrac{1-\theta}{1+\theta}\). At \(\theta=\tfrac12\): \(\tfrac14+\tfrac1{16}+\tfrac1{64}+\dots=\tfrac13\). The factor 3 is there because \(Q_n\) carries \(3^n\) and the game one level down carries only \(3^{n-1}\).</p></details>
 </div>
 <div class="tiles" style="margin:18px 0" aria-label="Two words with the same first letter">
 <span class="hi">4</span><span>1</span><span>2</span><span>7</span><span>1</span><span>…</span><span style="background:none;border:0;width:auto;padding:0 8px" class="chalk">two words, same first letter: strip it and start over, one level deeper, at cost A</span>
@@ -183,6 +193,7 @@ $$A(\theta)=3\sum_a P(a)^2=\frac{3(1-\theta)}{1+\theta}.$$
 <li>If \(\theta<\tfrac12\), then \(A>1\), and the ties alone make \(Q_n\ge A^n\to\infty\), for every \(h\). No density, ever.</li>
 <li>If \(\theta>\tfrac12\), then \(A<1\), and the ties shrink. What's left over, the margin \(1-A\approx\tfrac83(\theta-\tfrac12)\), is all the room the untied pairs get.</li>
 </ul>
+<div class="plain"><p class="ph">In plain words</p><p>Think of \(Q_n\) as a bank account that is renewed each level. The ties pay back the fraction \(A\) of last level's balance. Below ½ they pay back more than 100%, so the account explodes no matter what else happens. Above ½ they pay back a bit less than 100%, and the question becomes whether the untied pairs can refill the small gap every single level. Every hard question in this course is a fight over that thin margin.</p></div>
 </div>
 <div class="bars" id="budget"></div>
 <p class="soft" style="max-width:68ch">The budget at one level: grey is what the ties take, red is what's left for everyone else. Near ½ the red sliver is about five parts in ten thousand, and the untied pairs have to fit inside it at every level, forever.</p>
@@ -194,6 +205,7 @@ $$A(\theta)=3\sum_a P(a)^2=\frac{3(1-\theta)}{1+\theta}.$$
 
 <section class="band" id="l4"><div class="wrap"><div class="text">
 <h2>4. The point where everything collapses</h2>
+<div class="prep"><p class="ph">Before you start</p><p>We now know the ties alone are harmless above ½. So can anything else make the balls pile up? Here's the most extreme case. Take \(h=-1\). Then \(h^S\) is \(+1\) or \(-1\) and nothing else, so the number \(Y\) forgets almost everything about the word. Lots of different words get squeezed into the same few boxes. Let's watch that happen.</p></div>
 <p>Go back to the histogram and pick \(h=-1\). You'll see it go bald: two thirds of the boxes empty, at every level, like a comb that keeps losing teeth. Here's why. At \(h=-1\),</p>
 $$Y_{-1}=\sum_i 3^i\varepsilon_i,\qquad \varepsilon_i=(-1)^{S_{i+1}}\in\{+1,-1\}.$$
 <p>All the information in the letters has been thrown away except their parity. The number only knows whether each running sum is odd or even.</p>
@@ -202,9 +214,12 @@ $$Y_{-1}=\sum_i 3^i\varepsilon_i,\qquad \varepsilon_i=(-1)^{S_{i+1}}\in\{+1,-1\}
 (b) \(Q_n(-1)=(3\rho)^n\) with \(\rho=\dfrac{1+\theta^2}{(1+\theta)^2}\).<br>
 (c) \(3\rho>\tfrac32\) for every \(\theta\), so \(\mu_{-1}\) has no density at any \(\theta\). It lives on \(2^n\) of the \(3^n\) boxes.</div>
 <p class="proof">(a) The digit differences lie in \(\{0,\pm2\}\), and the lowest nonzero one survives mod the next power of 3. (b) The signs form a Markov chain that flips when a letter is even. Two independent chains agree at each step with probability \(\rho\). (c) \(\rho\) falls from 1 to ½ on \([0,1]\). ∎</p>
+<details class="try"><summary>Try it by hand: the boxes mod 9 at h = −1</summary><p>Mod 9, \(Y\equiv\varepsilon_0+3\varepsilon_1\) with signs \(\pm1\), so the only possible values are \(\pm1\pm3\): that's \(4,2,-2,-4\), i.e. the boxes 4, 2, 7, 5. Four boxes out of nine, \(2^2\) out of \(3^2\). The words \((1,2)\) and \((3,4)\) have running sums \(1,3\) and \(3,7\), all odd, so both give \(-1-3=-4\): the same box, even though they share no letter.</p></details>
+<div class="plain"><p class="ph">In plain words</p><p>At \(-1\) a word is reduced to a string of coin flips (is the running sum odd or even?), so there are only \(2^n\) possible outcomes for \(3^n\) boxes. The balls can't spread out, whatever \(\theta\) is. \(Q_n\) grows like \((3\rho)^n\), and \(3\rho\) is always at least 1.5.</p></div>
 <div class="thm"><span class="tag">Corollary 4.2 (no uniform bound)</span><span class="lab k">known, formally checked</span><br>
 If \(h\equiv-1\pmod{3^s}\) then \(Q_n(h)=(3\rho)^n\) for all \(n\le s\). So \(\sup_h Q_n(h)\ge(3/2)^n\) at every \(\theta\).</div>
 <p>Try it: pick "−1 + 81". The first four Q's are exactly those of −1, and only then does the point start to feel that it isn't −1. Any argument that tries to control all \(h\) at once is doomed, whatever \(\theta\) is. We'll have to be cleverer and talk about <em>almost every</em> \(h\).</p>
+<div class="plain"><p class="ph">In plain words</p><p>A point that agrees with \(-1\) in its last \(s\) digits can't tell it isn't \(-1\) until level \(s\). So arbitrarily close to any point there are points that look collapsed for as long as you like. That's why no bound can hold for <em>all</em> \(h\) at once, and why the main question of the course (homework 1) is about <em>almost every</em> \(h\). The rest of Chapter I is about what "near \(-1\)" does to the collisions.</p></div>
 <p class="aside">Exercise 4.3 (any odd prime p): at a root of unity ζ of order d in ℤ_p, show Q_n(ζ) = (p Σ_r q_r²)ⁿ ≥ (p/d)ⁿ, where q_r = P(a ≡ r mod d). Roots of unity are always collapse points. For p = 3 they're just ±1.</p>
 </div></div></section>
 
