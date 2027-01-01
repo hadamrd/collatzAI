@@ -4130,3 +4130,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - §7.3: E1^m = (−1)^m exp(mL), with L = log(−E1), v(L) = 1, and ℓ(E1) = 2L/log 4.
   - Verdict (INFERENCE, a restatement of l2_geometry §2): E1-b = LE at the single point E1, i.e. equidistribution of the phases built from ℓ(E1). A.e. g avoids long digit runs by Borel–Cantelli; at E1 this is a normality-type problem (SPECULATION).
   - Net: the upper half of the E1 gap is not easier than the main line. The realistic E1 targets are lower bounds (§3 Perron) and the open-part rate. Fresh review pending.
+- Fresh review of e1_theory.md §7. 7.1, Lemma 7.1, Cor 7.2 and the 7.3 identities HOLD (elementary restatements; Cor 7.2 exact-checked).
+  - **CORRECTION:** the §7.3 verdict FAILS.
+    - Pointwise LE at E1 is false on (½, θ_c(E1)); it would contradict `BetOverlapFam`.
+    - E1-b is open-part only, so "E1-b = LE at E1" is type-mismatched.
+    - ℓ is a unit, so its phases carry no Diophantine content by themselves.
+    - The linearization fails: a sign error for d odd, and digit J of (−E1)^e is not governed by the linear term (exact agreement ≈ chance from J = 2).
+    - The "normality of log(−E1)" hardness claim is downgraded to SPECULATION.
+  - What survives: E1-b is LE/E′-type for the open part. The §6.4 archimedean lattice-smoothing route is not ruled out: coset equidistribution follows from smoothness of the survival-weighted law at lattice scale.

@@ -176,7 +176,15 @@ For any letter law supported on {1, 2}, A = 3(p₁² + p₂²) ≥ 3/2. Hence Q_
 
 **Reading.** F_0 = 0, and the residue chain has no randomness of its own: every residue is a deep digit of an explicit algebraic number evaluated at the visited (e, d). E1-b asks that, under the survival weights, these deep digits equidistribute. Lemma 7.1 says no information is lost on the way: the randomness of the late residues is exactly the randomness of the deep digits of the early terms.
 
-### 7.3 Linearization: the deep digits are phases of ℓ(E1) (PROVED identities; reading INFERENCE)
+**CORRECTION (fresh review of §7, 2027-01-01).** The linearization bullet and the verdict of §7.3 FAIL; they are kept below, struck in the status table, for the record.
+- *Pointwise LE at E1 is false on (½, θ_c(E1)).* Σ_k|λ_k − M̄_k| < ∞ would bound Q_n(E1) for every θ > ½, contradicting `BetOverlapFam` (LEAN on (½, 0.511]). Above θ_c(E1), λ_k(E1) plausibly tends to the renewal rate 1/R(θ), not to A₂.
+- *Category mismatch.* E1-b is an open-part statement (it conditions on |F|_∞ ≥ R and excludes exact returns). LE includes the closed part, where E1's exceptionality actually lives (pure algebraic coincidence, CONJ E1-a). So "E1-b = LE at E1" is not type-correct.
+- *Resonance misattributed.* ℓ(E1) is a unit, so {ξℓ/N} is a permutation of {ξ/N}. The phases carry no Diophantine content on their own; it is all in where κ̂ puts its mass (l2_geometry §2). Runs of digit 1 in ℓ give phases near ½ (harmless); small-denominator phases come from periodic runs, not constant runs.
+- *Linearization is wrong as stated.* For d odd, E1^e(E1^{−d} − 1) = −(−1)^e(exp(eL) + exp((e−d)L)), a sum. Over archimedean windows W ≪ 3^J the linear term does not govern digit J: every term L^k/k! with k ≲ 2J reaches digit J. In the reviewer's exact test, digit J of (−E1)^e and of 1 + eL agree at chance rate (≈ 1/3) from J = 2 on. Linearization holds only for 3-adically small increments e = e₀ + 3^m t. The step "runs in ℓ ⇒ L/3^{J+1} near-rational" is a non sequitur (L = ℓ·log4/2, and the unit log4/3 scrambles digits). The correct bridge is the log-4 Fourier form: digit J of 4^x is Σ_ξ c_ξ e(ξx/3^J), with weights over all ξ.
+- *What survives.* E1-b is an LE/E′-type equidistribution statement for the open part (already said in §6.4). The §6.4 archimedean route is not ruled out: F is a lattice point of E1^{−(1+D)}O_K, and survival is a coset of an index-3 sublattice. For any law smooth at lattice scale, coset equidistribution is automatic. The open question is archimedean smoothing of the survival-weighted law, possibly helped by the irrational rotation E1²/3 and the continuity of ν_∞, and it does not pass through the digits of ℓ. "θ_c(E1) will not be proved from above" stays an opinion (SPECULATION), not an inference.
+- *Restatements.* Lemma 7.1 is the digit-shift fact of §6.4. Cor 7.2 is a checked expansion (reviewer: 200 exact random cases). The run bound is the Erdős–Rényi longest-run law (needs dyadic blocking). log(−E1) is transcendental by Mahler's p-adic Hermite–Lindemann theorem (reviewer, from memory).
+
+### 7.3 Linearization (identities PROVED; bullet 3 and the verdict FAIL, see the CORRECTION above)
 
 - −E1 ≡ 1 mod 3 (E1 ≡ 2 mod 9), so L := log(−E1) ∈ 3ℤ₃ with v₃(L) = 1, and E1^m = (−1)^m exp(mL) for all m ∈ ℤ. (PROVED: exp and log are inverse on 3ℤ₃ ↔ 1 + 3ℤ₃ for p = 3.)
 - The Poisson-identity phase is ℓ(E1) = log₄(E1²) = 2L/log 4, a 3-adic unit (v(L) = v(log 4) = 1). This is consistent with E1 lying in shell 1. (PROVED: discrete log base 4 on 1 + 3ℤ₃ is log(·)/log 4.)
@@ -204,4 +212,5 @@ For any letter law supported on {1, 2}, A = 3(p₁² + p₂²) ≥ 3/2. Hence Q_
 | CNS property of (β, {0,1,2}) | SOURCED from memory (Kátai–Kovács), not re-verified |
 | two-place IFS reading; CONJ E1-b; tiling route | INFERENCE / CONJ / SPECULATION |
 | §7.1 toy supercritical; Lemma 7.1, Cor 7.2; §7.3 identities (L, ℓ = 2L/log 4); Borel–Cantelli run bound | PROVED (paper), elementary; review pending |
-| §7.3 verdict: E1-b = pointwise LE at E1, phases of ℓ(E1); normality-type hardness | INFERENCE (restatement of l2_geometry §2) / SPECULATION |
+| §7.3 verdict: E1-b = pointwise LE at E1, phases of ℓ(E1); normality-type hardness | **FAILS** (fresh review): pointwise LE is false at E1, the statement is type-mismatched, and the linearization is wrong. What survives: E1-b is LE/E′-type for the open part; the archimedean lattice-smoothing route (§6.4) is open |
+| §7.1, Lemma 7.1, Cor 7.2, §7.3 identities | PROVED, elementary restatements (reviewer exact checks) |
