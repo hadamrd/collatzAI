@@ -571,3 +571,18 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
   - CONJ / DRAFT; prior-art check on Lagarias–Weiss 1992 and Wirsching pending.
 
 - I90 (2026-12-31) [REDISCOVERY of gc_attack_A Lemma 1.1; consequence WITHDRAWN, GC_G evades it]: **Gated L² obstruction (Prop T).** Fixed-total/gated collision energy ≥ 3^j Σ_prefix w², growing like exp(c(μ)n) for every μ < 2 (slope ln A₂(q) at j = 0). So Tao-type L² head flattening (repair R-b) is impossible for every q < ½, even beyond the counting threshold θ₁. Off-center floors (MF(μ), sharp high-stopping counts) need L¹/L^{p<2} methods. PROVED (paper) + VERIFIED (e471/e472); review pending. counting_rung.md.
+
+**I91 (2027-01-01, user request "isolate the zoo and teach it"): the zoo as a weighted Prouhet–Tarry–Escott problem at −1; a tower of thresholds (paper/zoo_course.md).**
+- Binomial coordinate h = −(1+z). The resolved object b_ω ∈ ℤ₃[[z]] has self-similarity b = (−1)^a(1+z)^a(1+3b′), with no 1/k! (fixes I37's 3-adic caveat).
+  - Its coding is injective mod 3ⁿ (PROVED, one line: (1+z)^a mod 3 has degree a). So the resolved energy is exactly Aⁿ.
+  - Every overlap of μ_h comes from evaluation at z.
+- Closed excursions of order k ⟺ (x+1)^{k+1} | D_{ww′}(x) over ℤ: a 3-adically weighted PTE system on running sums.
+- PROVED (paper):
+  - renewal lower bound for the order-k energy (A + G_k > 1 ⇒ growth);
+  - G_k ↓ 0 if some G_{k₀} < ∞;
+  - fewnomial bound ord ≤ 2L − 3.
+- CONJ / Open: θ^{(k)} ↓ ½ with θ^{(1)} ≈ θ_c = 0.500242 (if the lower bound is sharp at k = 1); tower-of-shells conjecture (closing depth ≤ (k+1)s + C).
+- Prior-art grep:
+  - I37 (moment curve), I46 (Taylor filtration) and the wall.md synthesis have the order filtration.
+  - New here: the PTE / exact-divisibility formulation, the injectivity of the resolved IFS, and the threshold tower with ½ as its limit.
+- Kill test: enumerate G₁ at θ_c. It should equal 1 − A(θ_c) ≈ 6.45e−4 if closed excursions alone set θ_c. Enumeration in progress (scratch zoo.py).

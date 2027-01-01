@@ -3996,3 +3996,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
     - Same coset (s = 10, u = 1) across j: 1.1007e−3, 6.554e−4, 3.549e−4 (j = 2, 3, 4), ratios 0.595 and 0.541. This is §5b's ×0.53 regime exactly; nothing faster.
     - Shell 10 at j = 3: u = 1, 2, 4 give 6.55, 5.35, 4.91 (e−4). The first two are ≥ 1 − A₂ = 5.333e−4 even as lower bounds, so those cosets provably do not close at depth 13. Lower bounds can certify non-closing.
     - Net: the data at θ = 0.5002 fits §5b's shell law (D_s·2^{−(r−s−1)}) with D_s turning into renewal growth in deep shells. Closing verdicts still need an upper tail bound. No new mechanism. VERIFIED (lower bounds, converged in Dm).
+- 2027-01-01, **zoo course (paper/zoo_course.md, I91).** A self-contained course on unit-twisted self-similar measures on ℤ₃ and their degenerate points, written without reference to the application.
+  - Content:
+    - the resolved measure ν on ℤ₃[[z]] is non-overlapping (PROVED, one line);
+    - the zoo is a weighted PTE problem: order-k contact ⟺ (x+1)^{k+1} | D over ℤ;
+    - renewal lower bound and the tower θ^{(k)} ↓ ½ (lower bound PROVED paper; tower values CONJ).
+  - Nine open problems.
+  - Example (1,5,3)/(7,1,1): order exactly 2 (moment sums 0, 0, −18; checked).
+  - Kill test in flight: enumerate G₁ at θ_c.
