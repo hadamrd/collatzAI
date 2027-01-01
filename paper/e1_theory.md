@@ -270,6 +270,7 @@ The renewal certificate of §3, computed exactly in ℤ[E1]. Letters are words, 
 | Q_n(E1) → ∞ certified on | [½, 0.5519] | [½, 0.5599] | [½, 0.5613] | [½, 0.5621] |
 
 - Previous best: 0.5344 (block certificate F_7, overlap_locus §2). LEAN: 0.511.
+- **Update 2027-01-01 (LEAN):** the window-(7, 6) renewal certificate is now a Lean theorem, `BetRenewE1Inf.E1_exceptional_renew`: Q_n(E1) → ∞ on (½, 11/20]. The LEAN range is 0.55; computer-assisted 0.5621.
 - Numerical θ_c(E1) ≈ 0.564 (e336). The certified values approach it from below, consistent with CONJ E1-a (the closed part alone sets θ_c).
 - Fresh hostile audit: HOLDS WITH CAVEATS (hygiene only). Its brute force was independent of the recursion, done exactly in ℚ(√−11) and cross-checked mod 3^60. It reproduced every first-return count for L ≤ 10, E ≤ 9 and all three thresholds up to (15, 12). f ≥ 0 is now asserted.
 - Not LEAN. The Lean route would be the BetOverlapFam method with the e496 table as a kernel certificate.

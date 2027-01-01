@@ -23,11 +23,11 @@ Prior-art grep (2027-01-01):
 | step | content | file | status |
 |---|---|---|---|
 | R1 | `serg_split` + **`serg_cat_eq`** (merged prefix + colliding tails ⇒ collision; forward direction only, all R2 needs), `serg_cat_eq_n`, `wext_append` | BetRenewSerg | **LEAN** (replay passed; audit BetRenewSergAudit + e498; review HOLDS WITH CAVEATS) |
-| R2 | `Cs_eq` (collision-sum form), `block_le`, **`renewal_ineq`**, **`renewal_Qgm`** | BetRenewIneq | **LEAN** (replay passed; audit e499; review pending) |
+| R2 | `Cs_eq` (collision-sum form), `block_le`, **`renewal_ineq`**, **`renewal_Qgm`** | BetRenewIneq | **LEAN** (replay passed; audit e499; review HOLDS WITH CAVEATS) |
 | R3 | `powE`, `wE` (computable), `preL_eq_of_wE` (any comm ring, G²+G+3=0, Gh=1), **`pre_eq_of_wE`** | BetRenewE1 | **LEAN** (replay passed; audit BetRenewE1Audit; review HOLDS WITH CAVEATS) |
 | R4 | renewal growth lemma (window minimum, no characteristic root) | **BetRenew** | **LEAN** (2027-01-01; replay passed; audit BetRenewAudit; review HOLDS WITH CAVEATS) |
-| R5 | block table (e497 window 7, 6: 368 ordered first-return pairs, VERIFIED = 2·f of the graded inversion) as a kernel-checked list: `decide` on wE equalities, equal totals and prefix-freeness; a Mathlib-free kernel file | BetRenewCertK | todo |
-| R6 | assembly: Qgm → QgInf limit (as in `QgInf_E1fam`), z.appr compatibility (as in `E1_exceptional_fam`), interval certificate (lbI style, norm_num) on (½, 0.55] | BetRenewE1Inf | todo |
+| R5 (**LEAN**, BetRenewTab, chunked pairwise check) | block table (e497 window 7, 6: 368 ordered first-return pairs, VERIFIED = 2·f of the graded inversion) as a kernel-checked list: `decide` on wE equalities, equal totals and prefix-freeness; a Mathlib-free kernel file | BetRenewCertK | todo |
+| R6 | assembly: Qgm → QgInf limit (as in `QgInf_E1fam`), z.appr compatibility (as in `E1_exceptional_fam`), interval certificate (lbI style, norm_num) on (½, 0.55] | BetRenewE1Inf | **LEAN** `E1_exceptional_renew` (review HOLDS) |
 
 ## Notes
 - R2 replaces the Cauchy–Schwarz pairing `sq_sum_ge`. It keeps only the pair terms of the collision sum, with no squares of sums.
@@ -61,3 +61,8 @@ Prior-art grep (2027-01-01):
   - Block letters must be < K; fine as K → ∞.
   - The Lean audit of R3's relation variant changes the recursion (x²+x+5), not a hypothesis.
 - Remaining: R5 (block table as lists + `decide` on wE, sums, lengths, prefix-freeness) and R6 (assembly).
+
+## Done 2027-01-01
+`BetRenewE1Inf.E1_exceptional_renew`: Q_n(E1) → ∞ on (½, 11/20] is LEAN. All of R1 to R6 are done.
+- The final review HOLDS.
+- Lesson: large `decide` checks over pairs must be chunked into separate declarations, and `List.Nodup` should come from a Bool pairwise check.

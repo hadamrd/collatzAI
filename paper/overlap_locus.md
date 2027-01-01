@@ -56,6 +56,8 @@ An **overlap point** (overlap root) is a g ≡ 2 mod 3 with at least one overlap
 ### 1b. E1 in Lean: LEAN
 
 `BetOverlap.E1_exceptional`: ∃ z ∈ Z₃ with z² + z + 3 = 0, ‖z − 2‖ < 1, and Q_n(z) → ∞ for every θ ∈ (½, 101/200].
+**Update 2027-01-01 (LEAN):** `BetRenewE1Inf.E1_exceptional_renew` extends the range to θ ∈ (½, 11/20]. It uses the renewal inequality over 368 first-return pairs (e497) plus the diagonal. Computer-assisted (e496): 0.5621.
+
 **Update 2026-12-22 (LEAN):** `BetOverlapFam.E1_exceptional_fam` extends this to θ ∈ (½, 511/1000]. It uses the shifted pair family (1+j, 2, c+1) ~ (3+j, 1, c) with j < 6, c < 9, plus three interval certificates; audit e339; fresh-agent HOLDS. The method's limit is 0.51197.
 
 - **The point.** E1 = (−1+√−11)/2 ≡ 424491824 mod 3^19.

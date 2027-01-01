@@ -144,7 +144,7 @@ New modules must be added to `roots` in `lakefile.toml`. Finite-level files must
     - The 3-adic arrangement lowers the max compared with a random arrangement (§7.8n).
 - **Persistent branches = overlap roots** (E1, D2, R1b; overlap_locus.md).
   - Regrowth (§7.8o + review): mostly a restatement of 7.8h. The root-class prediction is withdrawn (stable root-ball excess; E1's class 0.38–0.39). The k = 13 LE₂-H max is a generic class, not E1's.
-  - Numerical θ_c(E1) ≈ 0.564; certified ≥ 0.534; Lean ≤ 0.511 (`BetOverlapFam`; the family method's limit is 0.512).
+  - Numerical θ_c(E1) ≈ 0.564; computer-assisted ≥ 0.5621 (e496 renewal); **Lean ≥ 0.55** (`BetRenewE1Inf.E1_exceptional_renew`, 2027-01-01; was 0.511 via `BetOverlapFam`).
 - **Lean.**
   - Done 2026-12-22: `BetOverlapFam`, `BetPlancherel`, `BetDlog` and `BetPoisson` (the full Poisson identity, `QgInf_poisson`). With `C_plancherel_dlog`, the per-lag Plancherel step is unconditional.
   - Done 2026-12-22 (coarse Theorem A_r, I36, plan `paper/bet2prime_Ar_lean_plan.md` R1–R7 all LEAN): `BetArPoly`, `BetArBlock`, `BetArAvg.thmAr_finite`, `BetArTrunc`, `BetArCertK` (kernel tables, ~11 min build), `BetArCert.thmAr_502`, `BetArInf.thmAr_502_inf` / `ae_502`: at θ = 251/500 < θ*, the coset average of Q_m on g ≡ 5 mod 9 is bounded (constant 3^6/δ ≈ 4.2e5). Only a third of the minus half; Haar-a.e. packaging not in Lean.
