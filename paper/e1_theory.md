@@ -256,6 +256,50 @@ Call the level of a frequency w ∈ β^{−n}Λ^*/Λ^* the least k with w ∈ β
 - ~~One honest new sub-question remains: Question R.~~ CORRECTION: R is a natural question about ν_∞, but nothing links it to Q_n (see correction 1).
 - The upper half of the E1 gap is not opened by this route. Labels: 8.1–8.3 and the ratio identity PROVED; the Cantor-construction failure INFERENCE; Question R open.
 
+## 9. The certified lower bound, and a path-sum duality (2027-01-01, later)
+
+### 9.1 Certified exceptional range (PROVED, computer-assisted; e496)
+
+The renewal certificate of §3, computed exactly in ℤ[E1]. Letters are words, T is the total, E = T − L the excess, and W(u) = E1^T·Y_L(u).
+- c_{L,E} = #ordered pairs of words with equal (L, E) and W(u) = W(v): exact merges in K, the diagonal included.
+- f = 1 − 1/Z in the (L, E)-graded algebra counts the first-return pairs.
+- S(θ) = A(θ) + Σ_{L≥2} f_{L,E}(3(1−θ)²)^L θ^{2E} > 1 implies Q_n(E1) → ∞.
+
+| window (L ≤, E ≤) | 7, 6 | 12, 10 | 15, 12 | 17, 14 |
+|---|---|---|---|---|
+| Q_n(E1) → ∞ certified on | [½, 0.5519] | [½, 0.5599] | [½, 0.5613] | [½, 0.5621] |
+
+- Previous best: 0.5344 (block certificate F_7, overlap_locus §2). LEAN: 0.511.
+- Numerical θ_c(E1) ≈ 0.564 (e336). The certified values approach it from below, consistent with CONJ E1-a (the closed part alone sets θ_c).
+- Fresh hostile audit: HOLDS WITH CAVEATS (hygiene only). Its brute force was independent of the recursion, done exactly in ℚ(√−11) and cross-checked mod 3^60. It reproduced every first-return count for L ≤ 10, E ≤ 9 and all three thresholds up to (15, 12). f ≥ 0 is now asserted.
+- Not LEAN. The Lean route would be the BetOverlapFam method with the e496 table as a kernel certificate.
+
+### 9.2 The merge condition as a lattice-path identity (PROVED, any unit g ≠ 1)
+
+Encode a word of length L and total T by its renewal string s ∈ {0,1}^T (s_p = 1 iff p is a partial sum, so s_T = 1). Let (N_p, Z_p) be the numbers of ones and zeros among s_1, …, s_{p−1}. Put x = 3/g, y = 1/g, and P_p = x^{N_p}y^{Z_p}.
+
+**Lemma 9.1.** W(u)/g^{T−1} = Σ_{p : s_p = 1} P_p, and
+
+  Σ_{p : s_p = 1} P_p = ((1 − y)·Π(u) + x^L y^E − 1) / (x − y),  where Π(u) = Σ_{p=1}^{T} P_p.
+
+So for words with the same (L, E): **W(u) = W(v) ⟺ Π(u) = Π(v)**. Here Π(u) is the sum of the monomial x^N y^Z over the T vertices of the monotone lattice path from (0, 0) to (L−1, E) traced by s_1 … s_{T−1}.
+*Proof.* The term of index i in W/g^{T−1} is 3^i g^{−(T_{i+1}−1) + … }. Directly: 3^{N}g^{T−p}/g^{T−1} = 3^N g^{1−p} = x^N y^{p−1−N} = x^N y^Z at p = T_{i+1}, where N = i and Z = p − 1 − N. Next, P_{p+1} equals xP_p if s_p = 1 and yP_p if s_p = 0, so (x − y)P_p·[s_p = 1] = P_{p+1} − yP_p. Sum over p = 1..T, using P_1 = 1 and P_{T+1} = x^L y^E. Finally x − y = 2/g ≠ 0 and 1 − y ≠ 0. ∎
+
+So an exact merge at g is *two lattice paths with the same weighted vertex sum at (x, y) = (3/g, 1/g)*, and the collision polynomial D_{u,v} is, up to a monomial, the difference of two lattice-path generating polynomials.
+
+### 9.3 Duality at quadratic points of norm 3 (PROVED; VERIFIED exhaustively for T ≤ 14)
+
+**Theorem 9.2.** Suppose K = ℚ(g) has an automorphism σ with σ(g) = 3/g, i.e. g is a root of x² + bx + 3 with b ∈ ℤ and irreducible. For E1, b = 1. Let u* be the word whose path is the reflection of u's path (reverse the steps and swap ones and zeros, i.e. complement the break set and reverse it, then append the final 1). Then
+
+  Π(u*) = x^E y^{L−1} · σ(Π(u)).
+
+Hence u*, v* merge iff u, v merge, and **c_{L,E} = c_{E+1, L−1}**.
+*Proof.* Reflection sends the vertex (N, Z) of the path to (L−1, E) to the vertex (E − Z, L−1 − N) of the path to (E, L−1). Also σ(x) = 3/σ(g) = g = 1/y and σ(y) = 1/σ(g) = g/3 = 1/x. So Σ x^{E−Z} y^{L−1−N} = x^E y^{L−1} Σ σ(x)^N σ(y)^Z. The word u* has E ones before its final 1, so it has L* = E + 1 letters and excess T − L* = L − 1. ∎
+- The first-return counts f are *not* symmetric (audit: f_{5,3} = 2, f_{4,4} = 6). Reflection turns prefix merges into suffix merges, which the first-return structure does not see.
+- The duality is the Galois conjugation E1 ↔ β = 3/E1 of §6.1, acting on words. The two 3-adic roots of x² + x + 3 are exchanged, and at the combinatorial level this is conjugation of compositions plus reversal.
+- Use: c is known on the down-closed region {L ≤ 17, E ≤ 14} ∪ {L ≤ 15, E ≤ 16} from the L ≤ 17 run alone. That is a cheap way to enlarge the window.
+- Prior art: not found in the repo notes (grep "lattice path", "conjugate composition"). Conjugation of compositions is classical; its use for exact merges at norm-3 points appears to be new here (INFERENCE).
+
 ## 5. Status
 
 | statement | label |
@@ -273,5 +317,7 @@ Call the level of a frequency w ∈ β^{−n}Λ^*/Λ^* the least k with w ∈ β
 | §7.3 verdict: E1-b = pointwise LE at E1, phases of ℓ(E1); normality-type hardness | **FAILS** (fresh review): pointwise LE is false at E1, the statement is type-mismatched, and the linearization is wrong. What survives: E1-b is LE/E′-type for the open part; the archimedean lattice-smoothing route (§6.4) is open |
 | §7.1, Lemma 7.1, Cor 7.2, §7.3 identities | PROVED, elementary restatements (reviewer exact checks) |
 | §8: Prop 8.1 (archimedean Plancherel), §8.2 scale coincidence, Lemma 8.2 (height ⇒ level), ratio identity | PROVED (paper); review pending. Prop 8.1 is a reformulation |
+| §9.1 Q_n(E1) → ∞ on [½, 0.5621] (e496) | PROVED (computer-assisted, exact), fresh audit HOLDS; not LEAN |
+| §9.2 path-sum form of the merge condition; §9.3 duality c_{L,E} = c_{E+1,L−1} at norm-3 quadratic points | PROVED (paper); VERIFIED T ≤ 14; review pending |
 | §8.4 failure of the Cantor-type (indeed any Pisot-type) non-decay construction; Question R | INFERENCE / open; R has no established link to Q_n (review) |
 | §8 reviewed 2027-01-01 | 8.1, the scale facts, Lemma 8.2 and the ratio identity HOLD (exact checks); the §8.2 'blindness' reading and the §8.3 'vanishing fraction' reading are INFERENCE; the R framing FAILS |

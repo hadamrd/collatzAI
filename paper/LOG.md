@@ -4163,3 +4163,7 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 
     Previous best: 0.5344 (block F_7, overlap_locus §2); LEAN 0.511. The numerical θ_c(E1) ≈ 0.564 (e336) is consistent.
   - This supports the reviewer's reading that the 0.546 "saturation" was the single-coefficient block certificate. Fresh review pending.
+- e496 audit (fresh agent): HOLDS WITH CAVEATS (hygiene). Its independent brute force (exact in ℚ(√−11), cross-checked mod 3^60) reproduced f for L ≤ 10, E ≤ 9 and all thresholds. f ≥ 0 is now asserted. New window L ≤ 17, E ≤ 14: **Q_n(E1) → ∞ certified on [½, 0.5621]** (36 s). (L ≤ 19, E ≤ 15 hit the RSS watchdog at L = 19; capped as designed.) Label upgraded to PROVED (computer-assisted), per the audit; not LEAN.
+- **Path-sum duality (e1_theory §9.2–9.3, I98; the audit spotted c_{L,E} = c_{E+1,L−1}).**
+  - Lemma 9.1 (PROVED, any unit g ≠ 1): exact merge ⟺ equal vertex sums Σ x^N y^Z of the two renewal lattice paths, at x = 3/g, y = 1/g (telescoping).
+  - Theorem 9.2 (PROVED): at quadratic g of norm 3 (σ(g) = 3/g), reflecting the path maps merges to merges, so c_{L,E} = c_{E+1,L−1}. Exhaustive check T ≤ 14: 0 mismatches for reverse+complement; plain complement fails (20048 mismatches). f is not symmetric.

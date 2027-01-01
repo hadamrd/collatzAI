@@ -65,7 +65,7 @@ for L in range(1, LMAX + 1):
                 v -= f[(k, e1)] * c.get((L - k, e - e1), 0)
         f[(L, e)] = v
 neg = [(k, v) for k, v in f.items() if v < 0]
-print("negative f:", neg[:5])
+print("negative f:", neg[:5]); assert not neg, "f must be >= 0"
 print("f_1,E:", [f[(1, e)] for e in range(EMAX + 1)])
 print("f_2,E:", [f[(2, e)] for e in range(EMAX + 1)])
 for L in range(3, LMAX + 1):
