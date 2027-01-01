@@ -19,10 +19,10 @@ static int res[20000][18], nres[20000]; /* residues mod 18 with given c-vector m
 static double bucket[64]; static long long ncore[64], nodes = 0, maxS = 0, maxL = 0;
 static double eqf(long d){ if(d<0) d=-d; return 3*(1-th)*pow(th,(double)d)/(1+th); }
 static int vecidx(int *v){ int s=0,m=1; for(int j=0;j<=K;j++){ s+=((v[j]%3+3)%3)*m; m*=3;} return s; }
-static i128 P3[64]; static int pa[64], pb[64]; static double PRINTW = 1e300;
+static i128 P3[64]; static int LMAX = 40; static long long hitL = 0; static int pa[64], pb[64]; static double PRINTW = 1e300;
 static void dfs(int L, long S, long Sp, i128 *T, double w){
   nodes++;
-  if (L+1 > 60) return;
+  if (L+1 > LMAX){ hitL++; return; }
   i128 m = P3[L+1], pw = P3[L];
   int t[9]; for(int j=0;j<=K;j++){ i128 q = T[j]/pw; t[j] = (int)(((q%3)+3)%3); }
   for(int a=1; a<=AMAX; a++){
@@ -39,7 +39,7 @@ static void dfs(int L, long S, long Sp, i128 *T, double w){
         double w2 = wA*p[b]; if (w2 < eps) break;
         long Sp2 = Sp + b; if (Sp2 >= 3999) break;
         i128 T2[9]; int zero = 1, ok = 1;
-        for(int j=0;j<=K;j++){ T2[j] = T[j] + pw*(cj[S2][j]-cj[Sp2][j]); if (T2[j]%m) { ok=0; break; } if (T2[j]) zero=0; }
+        for(int j=0;j<=K;j++){ i128 dc = cj[S2][j]-cj[Sp2][j]; i128 lim = ((i128)1<<120)/ (pw>0?pw:1); if (dc > lim || -dc > lim){ fprintf(stderr,"overflow risk\n"); exit(2);} T2[j] = T[j] + pw*dc; if (T2[j]%m) { ok=0; break; } if (T2[j]) zero=0; }
         if(!ok){ fprintf(stderr,"residue logic error\n"); exit(1); }
         if (zero && S2==Sp2) continue;               /* closure: counted via its core */
         if (zero){ int dec = (int)floor(-log10(w2)); if(dec<0)dec=0; if(dec>63)dec=63;
@@ -63,7 +63,7 @@ int main(int argc, char**argv){
   for(int r=0;r<18;r++){ int v[9]; for(int j=0;j<=K;j++) v[j]=cm3[r][j]; int id=vecidx(v); res[id][nres[id]++]=r; }
   i128 T[9]={0}; dfs(0,0,0,T,1.0);
   double A = 3*(1-th)/(1+th), cum=0; long long cc=0;
-  printf("k=%d theta=%.9g eps=%g AMAX=%d nodes=%lld maxS=%lld maxLcore=%lld 1-A=%.6e\n",K,th,eps,AMAX,nodes,maxS,maxL,1-A);
+  printf("k=%d theta=%.9g eps=%g AMAX=%d nodes=%lld maxS=%lld maxLcore=%lld hitLMAX=%lld 1-A=%.6e\n",K,th,eps,AMAX,nodes,maxS,maxL,hitL,1-A);
   for(int d=0; d<63 && pow(10,-(d+1)) >= eps*0.999; d++){ cum += bucket[d]; cc += ncore[d];
     if (cc) printf("  core cut 1e-%02d: G_%d = %.6e (%lld cores)\n", d+1, K, cum, cc); }
   if (cum>0) printf("  theta^(%d) approx 1/2 + (1+theta)G/4 = 1/2 + %.4e\n", K, 1.5*cum/4);

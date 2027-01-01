@@ -589,3 +589,9 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
 - 2027-01-01 update (e483): kill test passed within extrapolation: G₁(0.500242) partial sums 6.316e−4 at eps 1e−10, extrapolated 6.42–6.46e−4 vs 1 − A = 6.452e−4 (INFERENCE).
 - 2027-01-01 update (e484): θ^{(2)} = ½ + 8.26e−12 (G₂(½) = 2.2033e−11, independently recomputed; limit INFERENCE). Lightest order-2 animal (7,13,1,1)/(1,11,7,3).
 - 2027-01-01 update (e485): θ^{(3)} = ½ + 1.41e−35 (core formula, C). log₁₀ gaps −3.62, −11.08, −34.85: exponent ×~3 per order (SPECULATION). k = 1 kill test sharpened to 6.452e−4 ± 1e−7 vs 6.4523e−4.
+
+**I92 (2027-01-01): information cost of order-k contact: linear or exponential in k?**
+- Lightest order-k animal at θ = ½ costs 10.8, 35.2, 114.5 bits (k = 1, 2, 3), the letter total triples (7, 20, 62); θ^{(k)} − ½ ≈ (3/8)G_k tracks it.
+- Rigorous lower bounds known here are linear: first-gap lemma |a₁ − b₁| ≥ 2·3^{⌈log₃(k+1)⌉} (PROVED, paper; LOG 2027-01-01) and a Littlewood-type multiplicity bound (SOURCED, to verify).
+- Kill test: find an order-k animal whose letter total grows polynomially in k (a weighted PTE construction), or prove a span lower bound ~c^k from the 3-adic structure (each digit level mod 3^n constrains the pair, cf. Lucas).
+- θ^{(4)} itself is out of reach by enumeration (none ≥ 1e−82, ~5e13 nodes needed).
