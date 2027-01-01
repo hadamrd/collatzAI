@@ -4149,3 +4149,17 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - §8.2 sharpened: blindness already at the Λ spacing. The §8.2 and §8.3 readings are relabelled INFERENCE; "strong approximation" → coset equidistribution.
   - The Pisot mechanism is absent altogether (one complex place).
   - Net for the E1 line: the upper half is a restatement of the main-line equidistribution problem in every coordinate tried (𝔭-adic digits, ℓ-phases, archimedean lattice). The lower half (finite Perron, §3) is the only route that moves a number.
+- 2027-01-01 (later), **e496: renewal certificate for θ_c(E1), exact in ℤ[E1]** (numerics pause lifted by the user for this computation).
+  - Method: W(u) = E1^T·Y_L(u) satisfies W(a·u′) = E1^{T(u′)} + 3W(u′). A DP over (L, excess E, W) counts closed pairs c_{L,E} (exact merges in K). The first-return series F = 1 − 1/Z is exact in the (L, E) grading.
+  - Certificate: A + Σ_{L≥2} f_{L,E}(3(1−θ)²)^L θ^{2E} > 1 ⇒ Q_n(E1) → ∞. Interval cover with monotone bounds, exact rationals.
+  - Checks: f ≥ 0 integral; f_1 = 1; f_2 = 0; f_{3,E} = 2(E−1) = exactly the known family (1+j,2,c+1)~(3+j,1,c); the wrong variant (base 2) gives no overlaps.
+  - **Results (VERIFIED, computer-assisted, exact):**
+
+    | window | certified exceptional range |
+    |---|---|
+    | L ≤ 7, E ≤ 6 | [½, 0.5519] |
+    | L ≤ 12, E ≤ 10 | [½, 0.5599] |
+    | L ≤ 15, E ≤ 12 | [½, 0.5613] |
+
+    Previous best: 0.5344 (block F_7, overlap_locus §2); LEAN 0.511. The numerical θ_c(E1) ≈ 0.564 (e336) is consistent.
+  - This supports the reviewer's reading that the 0.546 "saturation" was the single-coefficient block certificate. Fresh review pending.
