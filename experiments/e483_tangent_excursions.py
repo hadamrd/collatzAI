@@ -1,4 +1,4 @@
-"""e483: closed excursions of order k at h = -1 (the "zoo", paper/zoo_course.md, ideas I91).
+"""e483: closed excursions of order k at h = -1 (tangent pairs, paper/tangent_pairs_course.md, ideas I91).
 
 Claim checked: G_1(theta_c) = 1 - A(theta_c) at theta_c = 0.500242, i.e. the renewal threshold
 A + G_1 = 1 sits where the -1 renewal crosses (e393/e398 put it in (0.50024, 0.50025)).
@@ -7,7 +7,7 @@ partial moment sums T_j = sum_i 3^i((-1)^S_i C(S_i,j) - (-1)^S'_i C(S'_i,j)), j 
 record a closed excursion at the first step where S = S' and all T_j = 0 exactly.
 Weight 3^L prod P(a_i)P(a'_i). Branches with weight < eps are cut, so each output is a LOWER bound
 for G_k; convergence in eps is read off by running a decreasing sequence of eps. Letters <= 30.
-Usage: python3 e483_zoo_excursions.py K[,K2] THETA[,THETA2] EPS
+Usage: python3 e483_tangent_excursions.py K[,K2] THETA[,THETA2] EPS
 """
 from math import comb
 sys.setrecursionlimit(10000)

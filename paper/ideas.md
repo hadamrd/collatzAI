@@ -572,7 +572,7 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
 
 - I90 (2026-12-31) [REDISCOVERY of gc_attack_A Lemma 1.1; consequence WITHDRAWN, GC_G evades it]: **Gated L² obstruction (Prop T).** Fixed-total/gated collision energy ≥ 3^j Σ_prefix w², growing like exp(c(μ)n) for every μ < 2 (slope ln A₂(q) at j = 0). So Tao-type L² head flattening (repair R-b) is impossible for every q < ½, even beyond the counting threshold θ₁. Off-center floors (MF(μ), sharp high-stopping counts) need L¹/L^{p<2} methods. PROVED (paper) + VERIFIED (e471/e472); review pending. counting_rung.md.
 
-**I91 (2027-01-01, user request "isolate the zoo and teach it"): the zoo as a weighted Prouhet–Tarry–Escott problem at −1; a tower of thresholds (paper/zoo_course.md).**
+**I91 (2027-01-01, user request "isolate this object and teach it"): tangent pairs at −1 as a weighted Prouhet–Tarry–Escott problem at −1; a tower of thresholds (paper/tangent_pairs_course.md).**
 - Binomial coordinate h = −(1+z). The resolved object b_ω ∈ ℤ₃[[z]] has self-similarity b = (−1)^a(1+z)^a(1+3b′), with no 1/k! (fixes I37's 3-adic caveat).
   - Its coding is injective mod 3ⁿ (PROVED, one line: (1+z)^a mod 3 has degree a). So the resolved energy is exactly Aⁿ.
   - Every overlap of μ_h comes from evaluation at z.
@@ -585,13 +585,13 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
 - Prior-art grep:
   - I37 (moment curve), I46 (Taylor filtration) and the wall.md synthesis have the order filtration.
   - New here: the PTE / exact-divisibility formulation, the injectivity of the resolved IFS, and the threshold tower with ½ as its limit.
-- Kill test: enumerate G₁ at θ_c. It should equal 1 − A(θ_c) ≈ 6.45e−4 if closed excursions alone set θ_c. Enumeration in progress (scratch zoo.py).
+- Kill test: enumerate G₁ at θ_c. It should equal 1 − A(θ_c) ≈ 6.45e−4 if closed excursions alone set θ_c. Enumeration in progress (now e483_tangent_excursions.py).
 - 2027-01-01 update (e483): kill test passed within extrapolation: G₁(0.500242) partial sums 6.316e−4 at eps 1e−10, extrapolated 6.42–6.46e−4 vs 1 − A = 6.452e−4 (INFERENCE).
-- 2027-01-01 update (e484): θ^{(2)} = ½ + 8.26e−12 (G₂(½) = 2.2033e−11, independently recomputed; limit INFERENCE). Lightest order-2 animal (7,13,1,1)/(1,11,7,3).
+- 2027-01-01 update (e484): θ^{(2)} = ½ + 8.26e−12 (G₂(½) = 2.2033e−11, independently recomputed; limit INFERENCE). Lightest order-2 tangent pair (7,13,1,1)/(1,11,7,3).
 - 2027-01-01 update (e485): θ^{(3)} = ½ + 1.41e−35 (core formula, C). log₁₀ gaps −3.62, −11.08, −34.85: exponent ×~3 per order (SPECULATION). k = 1 kill test sharpened to 6.452e−4 ± 1e−7 vs 6.4523e−4.
 
 **I92 (2027-01-01): information cost of order-k contact: linear or exponential in k?**
-- Lightest order-k animal at θ = ½ costs 10.8, 35.2, 114.5 bits (k = 1, 2, 3), the letter total triples (7, 20, 62); θ^{(k)} − ½ ≈ (3/8)G_k tracks it.
+- Lightest order-k tangent pair at θ = ½ costs 10.8, 35.2, 114.5 bits (k = 1, 2, 3), the letter total triples (7, 20, 62); θ^{(k)} − ½ ≈ (3/8)G_k tracks it.
 - Rigorous lower bounds known here are linear: first-gap lemma |a₁ − b₁| ≥ 2·3^{⌈log₃(k+1)⌉} (PROVED, paper; LOG 2027-01-01) and a Littlewood-type multiplicity bound (SOURCED, to verify).
-- Kill test: find an order-k animal whose letter total grows polynomially in k (a weighted PTE construction), or prove a span lower bound ~c^k from the 3-adic structure (each digit level mod 3^n constrains the pair, cf. Lucas).
+- Kill test: find an order-k tangent pair whose letter total grows polynomially in k (a weighted PTE construction), or prove a span lower bound ~c^k from the 3-adic structure (each digit level mod 3^n constrains the pair, cf. Lucas).
 - θ^{(4)} itself is out of reach by enumeration (none ≥ 1e−82, ~5e13 nodes needed).

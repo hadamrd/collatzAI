@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The zoo at minus one</title>
-<meta name="claude:search" content="A short illustrated course, in a relaxed lecture style, on random 3-adic numbers built from random words, how their distribution piles up, and the single degenerate point h = -1 where colliding pairs of words form a zoo. It has rendered formulas, a live histogram you can tune, hand-drawn diagrams of shadows, contact orders, a renewal strip, a ladder of thresholds and shells, plus theorems, exercises and open problems. Also called lecture notes or a chalkboard course on self-similar measures.">
+<title>Tangent pairs at minus one</title>
+<meta name="claude:search" content="A short illustrated course, in a relaxed lecture style, on random 3-adic numbers built from random words, how their distribution piles up, and the single degenerate point h = -1 where pairs of words become tangent to each other. It has rendered formulas, a live histogram you can tune, hand-drawn diagrams of shadows, contact orders, a renewal strip, a ladder of thresholds and shells, plus theorems, exercises and open problems. Also called lecture notes or a chalkboard course on self-similar measures.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Caveat:wght@500;700&display=swap">
@@ -79,7 +79,7 @@ ol.hw{padding-left:1.3em}ol.hw li{margin:.55em 0}
 <header class="band board">
 <div class="wrap hero">
 <div>
-<h1>The zoo at minus one</h1>
+<h1>Tangent pairs at minus one</h1>
 <p class="lede">A short course on random 3-adic numbers, how they pile up in boxes, and the single point where everything piles up at once.</p>
 <p class="soft">Lectures 1 to 8, with exercises and a homework sheet of open problems. No background needed beyond "numbers mod 3, mod 9, mod 27".</p>
 <p class="hand">Play with the histogram first. Everything in the course is about why it looks the way it does.</p>
@@ -212,14 +212,14 @@ $$b_\omega(z)=\sum_i 3^i(-1)^{S_{i+1}}(1+z)^{S_{i+1}}\in\mathbb Z_3[[z]].$$
 <text x="20" y="336" fill="#f1f4ee" font-family="Caveat" font-size="23">downstairs: plug in one z</text>
 <text x="268" y="336" fill="#ff7b86" font-family="Caveat" font-size="21">two shadows, one spot</text>
 </svg>
-<figcaption>Evaluating at a point z is casting a shadow. Distinct points of the sculpture can land on the same spot of the floor. Those glued pairs are the zoo.</figcaption>
+<figcaption>Evaluating at a point z is casting a shadow. Distinct points of the sculpture can land on the same spot of the floor. Those glued pairs are the tangent pairs.</figcaption>
 </figure>
 </div>
 <div class="text">
 <div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Theorem 5.1 (upstairs there are no overlaps)</span><span class="lab p" style="color:var(--redc)">proved</span><br>
 \(b_\omega\equiv b_{\omega'}\pmod{3^n}\), coefficient by coefficient, if and only if the first \(n\) letters agree. So \(3^n P(b_\omega\equiv b_{\omega'} \bmod 3^n)=A^n\) exactly.</div>
 <p class="proof" style="color:var(--chalk2)">Mod 3, \(b_\omega\equiv\pm(1+z)^{a_1}\), a polynomial of degree \(a_1\), so you can read off \(a_1\). Cancel it and repeat. ∎</p>
-<p>Think about what that says. Upstairs, in the space of power series, the balls never collide except by exact ties, and the threshold is exactly ½. Every single coincidence we ever had to fight was created when we cast the shadow, when we plugged in a particular \(z\). The sculpture is clean. The zoo lives in the shadow.</p>
+<p>Think about what that says. Upstairs, in the space of power series, the balls never collide except by exact ties, and the threshold is exactly ½. Every single coincidence we ever had to fight was created when we cast the shadow, when we plugged in a particular \(z\). The sculpture is clean. The tangent pairs live in the shadow.</p>
 </div>
 </div></section>
 
@@ -244,13 +244,13 @@ The following say the same thing:
 <div class="thm"><span class="tag">Proposition 6.2 (order 0 is parity)</span><span class="lab p">proved</span><br>Contact order ≥ 1 if and only if the two words have the same parity pattern.</div>
 <div class="thm"><span class="tag">Proposition 6.3 (few terms, shallow kisses)</span><span class="lab p">proved</span><br>A nonzero polynomial with \(m\) terms vanishes to order at most \(m-1\) at any point \(c\ne0\). So contact order \(k+1\) needs length \(L\ge(k+4)/2\).</div>
 <p class="proof">Divide by the lowest power of \(x\) and differentiate: one term dies and the order at \(c\) drops by exactly one. Repeat. ∎</p>
-<p><strong>An animal from the zoo.</strong> Take \(w=(1,5,3)\) and \(w'=(7,1,1)\). Running sums \(1,6,9\) and \(7,8,9\), so</p>
+<p><strong>A tangent pair.</strong> Take \(w=(1,5,3)\) and \(w'=(7,1,1)\). Running sums \(1,6,9\) and \(7,8,9\), so</p>
 $$D(x)=x+3x^6-x^7-3x^8,$$
 <p>and the moment sums for \(j=0,1,2\) come out \(0,\ 0,\ -18\). Contact order exactly 2: a kiss, not a crossing. It's rare (weight about \(10^{-4}\) at \(\theta=\tfrac12\)), but there are infinitely many of its relatives.</p>
-<p><strong>A rarer animal.</strong> The lightest pair with contact order 3 is \(w=(7,13,1,1)\), \(w'=(1,11,7,3)\):</p>
+<p><strong>A deeper tangency.</strong> The lightest pair with contact order 3 is \(w=(7,13,1,1)\), \(w'=(1,11,7,3)\):</p>
 $$D(x)=-x+x^7-3x^{12}-9x^{19}+3x^{20}+9x^{21}=x(x-1)(x+1)^3R(x),\qquad R(-1)=524.$$
-<p>Weight \(81\cdot2^{-44}\approx4.6\cdot10^{-12}\). Going from a kiss to a flat kiss costs a factor of about ten million. Notice also that the last letters do nothing: the final terms cancel because the totals agree. Every closed animal ends with a free "equalizing" step.</p>
-<p><strong>The rarest one we know.</strong> Order 4 first appears around weight \(10^{-35}\). The dominant animal starts \((1,15,2,13,21,9)\) against \((19,3,32,1,7,1)\), and its difference polynomial has twelve terms, all of them needed to hold \((x+1)^4\):</p>
+<p>Weight \(81\cdot2^{-44}\approx4.6\cdot10^{-12}\). Going from a kiss to a flat kiss costs a factor of about ten million. Notice also that the last letters do nothing: the final terms cancel because the totals agree. Every closed tangent pair ends with a free "equalizing" step.</p>
+<p><strong>The rarest one we know.</strong> Order 4 first appears around weight \(10^{-35}\). The dominant pair starts \((1,15,2,13,21,9)\) against \((19,3,32,1,7,1)\), and its difference polynomial has twelve terms, all of them needed to hold \((x+1)^4\):</p>
 $$D(x)=x+3x^{16}+9x^{18}-x^{19}-3x^{22}+27x^{31}+81x^{52}-9x^{54}-27x^{55}+243x^{61}-81x^{62}-243x^{63}.$$
 </div>
 </div></section>
@@ -268,7 +268,7 @@ $$D(x)=x+3x^{16}+9x^{18}-x^{19}-3x^{22}+27x^{31}+81x^{52}-9x^{54}-27x^{55}+243x^
 <div>
 <div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Theorem 7.1 (renewal lower bound)</span><span class="lab p" style="color:var(--redc)">proved</span><br>
 If \(A(\theta)+G_k(\theta)>1\), the order-\(k\) energy \(3^nP(b\equiv b' \bmod (3^n,z^{k+1}))\) grows exponentially.</div>
-<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Theorem 7.2 (the zoo thins out)</span><span class="lab p" style="color:var(--redc)">proved</span><br>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Theorem 7.2 (tangencies thin out)</span><span class="lab p" style="color:var(--redc)">proved</span><br>
 If some \(G_{k_0}(\theta)<\infty\), then \(G_k(\theta)\downarrow0\) as \(k\to\infty\). So for every \(\theta>\tfrac12\), some finite order \(k\) has \(A+G_k<1\).</div>
 <p class="proof" style="color:var(--chalk2)">Every excursion has a finite contact order (Propositions 6.2, 6.3), so each one eventually drops out. Dominated convergence does the rest. ∎</p>
 <p>Define \(\theta^{(k)}\) as the last knob setting where \(A+G_k\ge1\). Then</p>

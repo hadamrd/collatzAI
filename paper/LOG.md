@@ -4045,3 +4045,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - First-moment entropy-vs-constraint models: the random-integer model (I = L log 2 + Σ_j log(3^L C(N,j))) predicts −2.7, −15.8, −65.6 (too pessimistic); the "nearby words" variant is far too optimistic. Both fail; structure matters. Not pursued further (3 points, overfitting risk).
   - Rigorous lower bounds are only linear in k: the first-gap lemma (bits ≥ 2·3^{⌈log₃(k+1)⌉} + O(1)), and a Borwein–Erdélyi–Kós-type multiplicity bound (m ≤ c√(n(1 + log M)) for |a₀| = 1, |a_j| ≤ M; here M = 3^{L−1}; SOURCED from memory, citation to verify) giving span ≳ k²/L.
   - Open question (I92): is the minimal information cost of order-k contact polynomial in k (as the classical PTE problem suggests, ideal spans ~k²) or exponential (a Prouhet-type product ∏_{m≤k}(1 − x^{2·3^m}) has multiplicity k+1 at −1 and span ~3^{k+1})?
+
+## 2027-01-01 — terminology: "tangent pairs"
+- At the user's request the informal names used earlier today are retired. The objects are now **tangent pairs of order k at −1**: pairs of words whose difference polynomial D vanishes to order k+1 at x = −1 (equivalently, whose resolved series agree mod z^{k+1}). "Lightest tangent pair" replaces the old informal name for the minimal-weight example.
+- Files renamed (earlier LOG entries keep the old paths): paper/zoo_course.{md,html} → paper/tangent_pairs_course.{md,html}; e483/e484/e487 *_zoo_* → *_tangent_*; c/e485_zoo_core.c, e486_zoo_core_omp.c, e488_zoo_dp.cpp → *_tangent_*.
+- Course title is now "Tangent pairs at minus one" (artifact renamed too).

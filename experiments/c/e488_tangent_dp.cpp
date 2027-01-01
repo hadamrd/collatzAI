@@ -1,4 +1,4 @@
-// e488: mass-pushing DP over normalized states (delta, F) for G_k at h = -1 (paper/zoo_course.md, I91).
+// e488: mass-pushing DP over normalized states (delta, F) for G_k at h = -1 (paper/tangent_pairs_course.md, I91).
 // Future of a node depends only on (delta = S - S', F = exact vector the future must produce, in coordinates
 // shifted so S' = 0). Forward step (a,b) from (delta,F): need F = Dc (mod 3), Dc = c(delta+a) - c(b);
 // F' = (-1)^b V(-b) (F - Dc)/3, delta' = delta + a - b. F' = 0, delta' != 0: core end (mass * eqf); continue.

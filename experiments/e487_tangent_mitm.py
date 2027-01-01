@@ -1,4 +1,4 @@
-"""e487: meet-in-the-middle for order-k cores at h = -1 (paper/zoo_course.md, I91).
+"""e487: meet-in-the-middle for order-k cores at h = -1 (paper/tangent_pairs_course.md, I91).
 
 State after a step, in normalized coordinates (shift so that S' = 0): (delta = S - S', G), where
 G = sum_{m>=0} 3^m (c(sigma_m) - c(sigma'_m)) is the exact vector the future must produce (c_j(s) = (-1)^s C(s,j),
@@ -10,7 +10,7 @@ Forward search to weight eps_f (frontier = first node below eps_f), backward sea
 HEURISTIC filter max|G_j| <= B and |delta| <= D, states merged (DP). Match on (delta, G).
 G_k ~ [direct cores + sum_frontier Wf * Wb] / (1 - theta^2). Partial sums are lower bounds; the filter
 B is not proven safe (check: k = 3 must reproduce e485's 3.752830e-35).
-Usage: python3 e487_zoo_mitm.py K THETA EPS_F EPS_B B D [MAXLEV]
+Usage: python3 e487_tangent_mitm.py K THETA EPS_F EPS_B B D [MAXLEV]
 """
 import sys
 from collections import defaultdict

@@ -1,5 +1,5 @@
 /* e485k: e485 variant that dumps the normalized state (delta, F) of every node to a file (6th arg), used for the state-repeat measurement (2.13M nodes -> 783k distinct states at k=3, eps 1e-34; LOG 2027-01-01). */
-/* e485: G_k(theta) for closed excursions of order k at h = -1 via the core formula (paper/zoo_course.md, I91).
+/* e485: G_k(theta) for closed excursions of order k at h = -1 via the core formula (paper/tangent_pairs_course.md, I91).
  * An excursion = core + free equalizing step, up to a common shift of the first letters.
  * core: letter pairs (a_i,b_i), i = 1..Lc, min(a_1,b_1) = 1, a_1 != b_1, with
  *   T_j(l) = sum_{i<=l} 3^{i-1}(c_j(S_i) - c_j(S'_i)) = 0 mod 3^l for all l, j <= k, c_j(S) = (-1)^S C(S,j),

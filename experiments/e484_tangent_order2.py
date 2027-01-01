@@ -1,4 +1,4 @@
-"""e484: closed excursions of order k at h = -1, faster DFS, for theta^(2) (paper/zoo_course.md, I91).
+"""e484: closed excursions of order k at h = -1, faster DFS, for theta^(2) (paper/tangent_pairs_course.md, I91).
 
 Same object as e483: pairs of words, first letters different, kept while the partial moment sums
 T_j = sum_i 3^i((-1)^S_i C(S_i,j) - (-1)^S'_i C(S'_i,j)), j <= k, vanish mod 3^{L+1}; a closed excursion
@@ -6,7 +6,7 @@ is the first step with S = S' and all T_j = 0. Weight 3^L prod P(a_i)P(a'_i) (L 
 Changes vs e483: letter loops break at the weight cut (p is decreasing), (-1)^S C(S,j) cached, and
 one run at the smallest cut reports partial sums for every larger cut (each excursion's weight is
 stored). Control: k = 1 must reproduce e483 (e.g. 6.026364e-04 at cut 1e-8, theta = 0.500242).
-Usage: python3 e484_zoo_order2.py K THETA EPS_MIN [AMAX]
+Usage: python3 e484_tangent_order2.py K THETA EPS_MIN [AMAX]
 """
 import sys
 from math import comb
