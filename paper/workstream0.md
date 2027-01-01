@@ -412,3 +412,8 @@ The files written before 2026-12-19 have NOT had leanchecker replay or a stateme
   - Estimated kernel time: about 20× the A_4 build, so it may need a smaller letter cut (K = 16) if the tail bound allows.
   - The −1 coset (8 mod 9) is out of reach for the coarse method (e480).
 - 2026-12-31: the A_5 certificate for 2 mod 9 is parked (LOG timing). Prerequisite: recursive bucket tables plus a real-side recursion lemma, so that K3 costs 21 × 2187 per coset instead of 21⁴ × 2187.
+
+### 2027-01-01: E1 renewal port (plan `paper/e1_renewal_lean_plan.md`)
+- R4 LEAN: `BetRenew.renewal_tendsto` (replay passed; audit `BetRenewAudit`; review HOLDS WITH CAVEATS).
+- **Next lemma:** R1 `serg_append`: serg_{ℓ+n}(u ++ t) = A_u + 3^ℓ h^{T_u}·↑serg_n(t), plus tail injectivity.
+  - Generalises `BetWords.serg_cons` and `serg_cons_eq_iff`.

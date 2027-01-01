@@ -4171,3 +4171,17 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - The identity is formal, giving c_{L,E}(g) = c_{E+1,L−1}(3/g) for all g ∉ {0, 1, 3}. The symmetric form needs 3/g conjugate to g (sufficient, not necessary; any even degree). It fails at −1 (c_{2,2} = 5 ≠ c_{3,1} = 3) and at the cubic roots t³ + t² ± 3.
   - W(u) − W(v) = g^{T−1}(g−1)/2·(Π(u) − Π(v)), not 'up to a monomial'.
   - "Galois acting on words" withdrawn. The novelty INFERENCE is withdrawn (elementary; literature not searched). The proof sentence of Lemma 9.1 is fixed.
+
+## 2027-01-01 (c): E1 renewal Lean port, step R4 LEAN; R5 block list VERIFIED
+- Plan in `paper/e1_renewal_lean_plan.md` (R1 to R6). Target: Q_n(E1) → ∞ on (½, 0.55] in Lean, up from 0.511.
+  - Prior-art grep (El Jaouhari's repo, Pratiher): none. EJ's renewal files are Tao §7 mixing.
+- **LEAN:** `BetRenew.renewal_tendsto`. A finite list of nonnegative weights with lengths in [1, m], Σw > 1, q > 0 and q_n ≥ Σ w_b q_{n−ℓ_b} for n ≥ m gives q → ∞.
+  - Proof: window minimum; no characteristic root needed.
+  - Replay passed: standard axioms, leanchecker.
+  - Audit `BetRenewAudit`: the Σw = 1 and no-positivity variants fail; a non-vacuous instance is given. Fractions check of the internal inequalities: 0 violations for Σw > 1, and the Σw = 2/3 control breaks monotonicity.
+  - Fresh review: HOLDS WITH CAVEATS. All caveats bind later steps: same-g tail, q > 0 from n = 0, rate not exported.
+- **VERIFIED** (e497, exact in ℤ[E1]):
+  - 368 ordered first-return blocks at window (7, 6). The counts equal the graded-inversion f, and every block has distinct first letters.
+  - lbI-style lower weights cover [½, 0.55] with 8 rational cells, min margin 2.45e−3.
+  - Wrong variant (x² + x + 5): 0 blocks, fails at ½.
+- Next: R1 `serg_append` (affine split of serg over a prefix word), then R3 (W-equality ⇒ ZMod equality under G² + G + 3 = 0) and R2 (the injection on word pairs).
