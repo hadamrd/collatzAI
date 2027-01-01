@@ -8,7 +8,8 @@ Claims / checks:
   (ii) cycles (nontrivial SCCs) = eventually periodic INFINITE tangent pairs; report them and the weighted spectral
        radius at theta (edge weight 3 p(a) p(b), the per-level factor of the G_k core formula).
 Bounds AMAX (letters), DMAX (|delta|), FMAX (|F_j|) truncate the graph; results are relative to them.
-Usage: python e492_state_graph.py K AMAX DMAX FMAX [THETA]
+Usage: python e492_state_graph.py K AMAX DMAX FMAX [THETA] [dij]   (dij: stop after the Dijkstra part;
+  with AMAX = DMAX = NMAX and FMAX huge, the Dijkstra part is an exhaustive minimal-span search up to span NMAX)
 """
 import sys, heapq
 from math import comb
@@ -51,6 +52,7 @@ while pq:
     s, _, st = heapq.heappop(pq)
     if s > dist.get(st, 1 << 60): continue
     if best is not None and s >= best[0]: break
+    if s > AMAX: break  # span cap: S' <= span <= AMAX
     cnt += 1
     for a, b, nx in succ(st, first=(st == start)):
         edges[st].append((a, b, nx))
@@ -61,7 +63,10 @@ while pq:
             continue
         if s2 < dist.get(nx, 1 << 60):
             dist[nx] = s2; heapq.heappush(pq, (s2, cnt, nx))
-print(f"k={K} AMAX={AMAX} DMAX={DMAX} FMAX={FMAX}: min core span {best[0] if best else None} (states settled {cnt})")
+print(f"k={K} AMAX={AMAX} DMAX={DMAX} FMAX={FMAX}: min core span {best[0] if best else None} (states settled {cnt})", flush=True)
+if len(sys.argv) > 6 and sys.argv[6] == 'dij':
+    if best: print("  last state", best[1], "step", best[2:]); 
+    sys.exit(0)
 
 # (ii) full reachable graph (BFS), excluding expansions from F = 0 states (they restart a core), then SCCs
 seen = {start}; stack = [start]; E = {}

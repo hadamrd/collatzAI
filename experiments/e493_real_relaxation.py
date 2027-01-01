@@ -7,7 +7,8 @@ Question: does the REAL minimal span R_q(k) grow like q^k (exponential cost is a
 polynomially (integrality is essential)? Exact integer values: M_q(1) = 2q+2, M_q(2) = q^2+3q+3 (q <= 5 exact).
 Check: k = 1 must give 2q+2 (hand proof). Multistart SLSQP; reports the best feasible value (an upper bound on R_q(k)
 up to solver failure; a local method cannot certify the minimum).
-Usage: python e493_real_relaxation.py K Q LMAX STARTS
+Optional 5th arg FG=1: impose the first-gap lemma b_0 >= 1 + 2 q^{ceil(log_q(k+1))} (valid for prime q).
+Usage: python e493_real_relaxation.py K Q LMAX STARTS [FG]
 """
 import sys, itertools
 import numpy as np
@@ -15,6 +16,10 @@ from scipy.optimize import minimize
 
 K, Q, LMAX, STARTS = int(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 rng = np.random.default_rng(1)
+FG = len(sys.argv) > 5 and sys.argv[5] == '1'
+v = 0
+while Q ** v < K + 1: v += 1
+B0 = 1 + 2 * Q ** v if FG else 3
 
 def binom(x, j):
     r = np.ones_like(x)
@@ -35,7 +40,7 @@ def solve(L, eps, sgn, x0):
             {'type': 'ineq', 'fun': lambda x: sgn * (unpack(x)[0][-1] - unpack(x)[1][-1]) - 2},
             {'type': 'ineq', 'fun': lambda x: x[-1] - unpack(x)[0][-1]},
             {'type': 'ineq', 'fun': lambda x: x[-1] - unpack(x)[1][-1]}]
-    bnds = [(3, None)] + [(1, None)] * (2 * L - 2) + [(0, None)]
+    bnds = [(B0, None)] + [(1, None)] * (2 * L - 2) + [(0, None)]
     r = minimize(lambda x: x[-1], x0, method='SLSQP', constraints=cons, bounds=bnds, options={'maxiter': 500, 'ftol': 1e-12})
     if not r.success: return None
     if np.max(np.abs(eqs(r.x))) > 1e-9: return None
@@ -50,7 +55,7 @@ for L in range(max(2, (K + 2) // 2), LMAX + 1):
         for sgn in (1, -1):
             for s in range(STARTS):
                 scale = Q ** rng.uniform(0.5, K + 1)
-                x0 = np.concatenate([[3 + scale * rng.random()], 1 + scale * rng.random(2 * L - 2), [scale * (L + 1)]])
+                x0 = np.concatenate([[B0 + scale * rng.random()], 1 + scale * rng.random(2 * L - 2), [scale * (L + 1)]])
                 x0[-1] = max(np.cumsum(np.concatenate([[1], x0[1:L]]))[-1], np.cumsum(np.concatenate([[x0[0]], x0[L:2*L-1]]))[-1])
                 out = solve(L, np.array(eps, float), sgn, x0)
                 if out and out[0] < best[0]: best = (out[0], L, (eps, sgn, np.round(out[1], 3)))
