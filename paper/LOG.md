@@ -4014,3 +4014,14 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - Reading: consistent with θ^{(1)} = the −1 crossing (Problem 2 of the course at k = 1). The kill test would have fired if the extrapolated limit were far from 6.45e−4; it didn't. Not a proof, and not independent of the assumption that unfinished excursions don't shift the threshold.
 - Order k = 2: no closed excursion of weight ≥ 1e−8 (consistent with the fewnomial bound; the (1,5,3)/(7,1,1) animal has contact order 2 = excursion order k = 1).
 - Next (parked, grind stopped): a rigorous tail bound for the excursion sum; compute θ^{(2)}.
+
+## 2027-01-01 — e484: θ^{(2)} computed: θ^{(2)} − ½ ≈ 8.26e−12
+- e484_zoo_order2.py (faster DFS; control reproduces e483's G₁ = 6.026364e−4 at cut 1e−8, θ = 0.500242, exactly).
+- G₂(½) partial sums by weight cut: 1e−14: 2.146133e−11 (102); 1e−16: 2.199413e−11 (656); 1e−18: 2.203069e−11 (3670); 1e−20: 2.203266e−11 (18298; 10.7M nodes, letters ≤ 80). Per-decade increments shrink ×0.2–0.4.
+- Independent recomputation (fresh agent, own code from the definition, brute-force cross-check for L ≤ 4): identical partial sums and counts at 1e−16..1e−19; a family-summed route gives 2.20327e−11 at core cut 1e−19; extrapolated G₂(½) = 2.20328e−11 ± ~1e−16.
+- θ-sensitivity: G₂(0.49) = 1.206e−11, G₂(0.51) = 3.957e−11 (cut 1e−18), d log G₂/dθ ≈ 59, negligible over a 1e−11 window.
+- Threshold: A + G₂ = 1 ⇔ θ − ½ = (1+θ)G₂/4 ⇒ **θ^{(2)} = ½ + 8.262e−12** (VERIFIED partial sums; limit INFERENCE, tail ~1e−16 extrapolated, no proof).
+- Lightest order-2 animal: (7,13,1,1) vs (1,11,7,3), D = −x + x⁷ − 3x¹² − 9x¹⁹ + 3x²⁰ + 9x²¹ = x(x−1)(x+1)³R(x), R(−1) = 524: contact order exactly 3; weight 81·2⁻⁴⁴ ≈ 4.60e−12 (pair + mirror ≈ 42% of G₂). Wrong variant (1,5,3)/(7,1,1) fails (x+1)³ (order 2).
+- Structure (from the audit): the last step of every closed excursion is a free equalizer (S_L = S′_L adds 0 to D), and a common shift of all S is harmless; so G_k = Σ over cores with min(a₁,b₁) = 1 of (4/3)·3^{L−1}·2^{−S−S′}·2^{−|d|} at θ = ½. Faster route for θ^{(3)}.
+- Ladder so far: θ^{(1)} − ½ ≈ 2.42e−4, θ^{(2)} − ½ ≈ 8.26e−12. Consistent with the super-exponential guess (course Problem 3), but two points fix no rate.
+- Reading for the program: finite-order truncations stop being distinguishable from ½ already at k = 2; the −1 barrier at 0.50024 is order 1 only.

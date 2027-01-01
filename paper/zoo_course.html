@@ -247,6 +247,9 @@ The following say the same thing:
 <p><strong>An animal from the zoo.</strong> Take \(w=(1,5,3)\) and \(w'=(7,1,1)\). Running sums \(1,6,9\) and \(7,8,9\), so</p>
 $$D(x)=x+3x^6-x^7-3x^8,$$
 <p>and the moment sums for \(j=0,1,2\) come out \(0,\ 0,\ -18\). Contact order exactly 2: a kiss, not a crossing. It's rare (weight about \(10^{-4}\) at \(\theta=\tfrac12\)), but there are infinitely many of its relatives.</p>
+<p><strong>A rarer animal.</strong> The lightest pair with contact order 3 is \(w=(7,13,1,1)\), \(w'=(1,11,7,3)\):</p>
+$$D(x)=-x+x^7-3x^{12}-9x^{19}+3x^{20}+9x^{21}=x(x-1)(x+1)^3R(x),\qquad R(-1)=524.$$
+<p>Weight \(81\cdot2^{-44}\approx4.6\cdot10^{-12}\). Going from a kiss to a flat kiss costs a factor of about ten million. Notice also that the last letters do nothing: the final terms cancel because the totals agree. Every closed animal ends with a free "equalizing" step.</p>
 </div>
 </div></section>
 
@@ -272,7 +275,7 @@ $$1=\theta^{(0)}\ \ge\ \theta^{(1)}\ \ge\ \theta^{(2)}\ \ge\cdots\ \longrightarr
 </div>
 <figure style="margin-top:0">
 <svg id="ladder" viewBox="0 0 360 420" role="img" aria-label="A ladder whose rungs are the thresholds, getting closer together and approaching one half at the bottom"></svg>
-<figcaption>½ is not the threshold of any finite truncation. It is the floor that a descending ladder of thresholds approaches, one rung per order of contact. Only the first rung has been measured; the rest are drawn as guesses.</figcaption>
+<figcaption>½ is not the threshold of any finite truncation. It is the floor that a descending ladder of thresholds approaches, one rung per order of contact. Two rungs have been computed: the first at 0.500242, the second only about 8·10<sup>−12</sup> above ½. The rest are drawn as guesses.</figcaption>
 </figure>
 </div>
 </div></section>
@@ -307,7 +310,7 @@ $$1=\theta^{(0)}\ \ge\ \theta^{(1)}\ \ge\ \theta^{(2)}\ \ge\cdots\ \longrightarr
 <ol class="hw">
 <li><strong>The main one.</strong> For \(\theta>\tfrac12\), is \(\sup_n Q_n(h)<\infty\) for almost every \(h\equiv2\bmod3\)?</li>
 <li>Is \(\theta^{(k)}\) the true threshold of the order-\(k\) energy? That is, do the unfinished excursions never dominate the finished ones?</li>
-<li>Compute \(\theta^{(2)}\) and \(\theta^{(3)}\). How fast do the rungs approach ½? My guess: super-exponentially fast, because a deep kiss needs many terms and large exponents. <span class="lab c" style="color:#c9a6ff">guess</span></li>
+<li>Compute \(\theta^{(3)}\). How fast do the rungs approach ½? The second rung is already in: \(G_2(\tfrac12)\approx2.2033\cdot10^{-11}\), so \(\theta^{(2)}\approx\tfrac12+8.26\cdot10^{-12}\) <span class="lab n" style="color:#e6c770">numerical</span>, against \(\theta^{(1)}-\tfrac12\approx2.4\cdot10^{-4}\). That fits a super-exponential fall, but two points don't fix a rate. <span class="lab c" style="color:#c9a6ff">guess</span></li>
 <li><strong>Extremal weighted Prouhet–Tarry–Escott.</strong> What is the smallest total of a closed excursion of order \(k\)? Prove lower bounds of the classical kind.</li>
 <li><strong>Tower of shells.</strong> If \(A+G_k(\theta)<1\), with control of the unfinished excursions, show that almost every \(h\) in shell \(s\) has bounded \(Q_n\), at depth at most \((k+1)s+C(\theta)\).</li>
 <li><strong>Shadows, 3-adically.</strong> The sculpture upstairs has no overlaps. Prove that almost every shadow has an L² density whenever a suitable projected energy is finite. (Real-number cousins exist for projections along curves; whether they transfer is open.)</li>
@@ -401,17 +404,17 @@ document.getElementById("budget").innerHTML=rows.map(r=>`<div class="bar"><span>
 
 // ---- ladder ----
 {const s=document.getElementById("ladder"),W=360,H=420;
- const floorY=380,rungs=[{y:40,l:"θ⁽⁰⁾ = 1",c:"#b9cbc2"},{y:170,l:"θ⁽¹⁾ ≈ 0.500242",c:"#ff7b86"},{y:262,l:"θ⁽²⁾ ?",c:"#f1f4ee"},{y:318,l:"θ⁽³⁾ ?",c:"#f1f4ee"},{y:349,l:"",c:"#f1f4ee"},{y:365,l:"",c:"#f1f4ee"}];
+ const floorY=380,rungs=[{y:40,l:"θ⁽⁰⁾ = 1",c:"#b9cbc2"},{y:170,l:"θ⁽¹⁾ ≈ 0.500242",c:"#ff7b86"},{y:262,l:"θ⁽²⁾ ≈ ½ + 8·10⁻¹²",c:"#ff7b86"},{y:318,l:"θ⁽³⁾ ?",c:"#f1f4ee"},{y:349,l:"",c:"#f1f4ee"},{y:365,l:"",c:"#f1f4ee"}];
  el("line",{x1:70,y1:20,x2:70,y2:floorY,stroke:"#f1f4ee","stroke-width":4},s);
  el("line",{x1:170,y1:20,x2:170,y2:floorY,stroke:"#f1f4ee","stroke-width":4},s);
  el("path",{d:"M60 100 l20 -8 M160 100 l20 -8 M60 108 l20 -8 M160 108 l20 -8",stroke:"#b9cbc2","stroke-width":2},s);
- for(const r of rungs){el("line",{x1:70,y1:r.y,x2:170,y2:r.y,stroke:r.c,"stroke-width":r.c==="#ff7b86"?5:3,"stroke-dasharray":r.l.includes("?")||!r.l?"7 5":""},s);
+ for(const r of rungs){el("line",{x1:70,y1:r.y,x2:170,y2:r.y,stroke:r.c,"stroke-dasharray":r.l.includes("?")||!r.l?"7 5":"","stroke-width":r.c==="#ff7b86"?5:3},s);
   if(r.l){const t=el("text",{x:184,y:r.y+7,fill:r.c,"font-family":"Caveat","font-size":24},s);const m=r.l.match(/^θ⁽(.)⁾(.*)$/);
    if(m){t.appendChild(document.createTextNode("θ"));const sp=el("tspan",{dy:-9,"font-size":17},t);sp.textContent="("+({"⁰":"0","¹":"1","²":"2","³":"3"}[m[1]]||m[1])+")";const rest=el("tspan",{dy:9},t);rest.textContent=m[2]}else t.textContent=r.l}}
  el("rect",{x:20,y:floorY,width:320,height:14,fill:"#6f8d83"},s);
  const f=el("text",{x:184,y:floorY-6,fill:"#f1f4ee","font-family":"Caveat","font-size":22},s);f.textContent="floor: ½";
  const br=el("text",{x:184,y:108,fill:"#b9cbc2","font-family":"Caveat","font-size":18},s);br.textContent="(axis broken)";
- const g=el("text",{x:20,y:410,fill:"#b9cbc2","font-family":"Caveat","font-size":18},s);g.textContent="dashed rungs: not yet measured";
+ const g=el("text",{x:20,y:410,fill:"#b9cbc2","font-family":"Caveat","font-size":18},s);g.textContent="dashed rungs: not yet computed";
 }
 
 // ---- shells ----
