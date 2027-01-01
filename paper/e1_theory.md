@@ -151,6 +151,45 @@ Under the complex embedding E1 ↦ (−1 + i√11)/2, where |E1| = √3, the sam
   - E1-b is the E1 form of the LE / CONJ E′ family (l2_geometry §7.8, wall.md l.349–436). Its new feature is that the "frozen carry" of wall.md is here an explicit lattice point, and the target is a digit statement for the complex base β.
 - **Where a proof could come from (SPECULATION).** In canonical number systems the digit process of lattice points is well understood. The first ≈ log_{√3}|F| base-β digits of a lattice point F of large norm are determined by F's position in ℂ modulo β^k O_K (the numeration tiles). The pair chain is a *randomized* CNS division, F ↦ (E1^b F + c)/3, so E1-b asks whether the random rotations E1^b spread F across the β-tiles. This is the point where a Rauzy-fractal or tiling argument might enter.
 
+## 7. The toy case: letters in {1, 2} (2027-01-01, later)
+
+Notation as in §6: T_l = a_1+…+a_l, δ_l = T_l − T′_l, F_l = Δ_l g^{T′_l}/3^l, and F_{l+1} = (g^b F_l + g^{−δ_{l+1}} − 1)/3, with b = b_{l+1}.
+
+### 7.1 The toy is supercritical (PROVED, trivial; self-break of the proposal)
+
+For any letter law supported on {1, 2}, A = 3(p₁² + p₂²) ≥ 3/2. Hence Q_n(g) ≥ A^n ≥ (3/2)^n at every g, and dim₂ μ ≤ log₃ 2 < 1.
+- So the toy sits deep in the regime where the diagonal alone blows up, unlike θ > ½ in the geometric family (A < 1).
+- The η-floor in CONJ E1-b may then be vacuous: the horizon-n measure can put exponentially small mass on {|F_l|_∞ ≥ R}.
+- The only meaningful toy question is the *open part* in isolation: the weight of surviving paths that never return to state 0.
+- At ∞ the toy is non-expanding in F (ratio 3^{b/2−1} ∈ {3^{−1/2}, 1}). But |F| still grows through the additive term when δ < 0, and through the isometric b = 2 steps, which rotate by the non-torsion factor E1²/3 = (−5 − √−11)/6.
+
+**CORRECTION (of my own suggestion in chat).** The {1, 2} toy was proposed as "the simplest lattice picture". It is a poor model of θ > ½. What follows uses it only to see how the residues are generated, and §7.2–7.3 hold for all letter laws.
+
+### 7.2 Digit propagation (PROVED, elementary, any letter law)
+
+**Lemma 7.1.** Fix the letters of step l+1 and δ_l. The map φ(F) = (g^b F + g^{−δ_{l+1}} − 1)/3 is a 3-adic similarity of ratio 3. It maps the surviving coset {F : g^b F + g^{−δ_{l+1}} − 1 ≡ 0 mod 3} onto ℤ₃, and F + 3^{j+1}ℤ₃ onto φ(F) + 3^jℤ₃. So digit j of F_{l+1} is a function of digits 0..j+1 of F_l, and, with digits 0..j of F_l fixed, a *bijective* function of digit j+1.
+*Proof.* g^b is a unit, so F ↦ g^bF + c is an isometry of ℤ₃, and division by 3 shifts digits by one place. ∎
+
+**Corollary 7.2 (closed form of the residue).**
+  F_l = Σ_{m=1}^{l} 3^{m−1−l} · g^{T′_l − T′_m} · (g^{−δ_m} − 1)
+(PROVED: expand Δ_l). So F_l mod 3 is a carry-sum, over the past steps m, of the 3-adic digit at depth l − m + 1 of the numbers g^{e}(g^{−d} − 1), with e = T′_l − T′_m ≥ l − m and d = δ_m.
+
+**Reading.** F_0 = 0, and the residue chain has no randomness of its own: every residue is a deep digit of an explicit algebraic number evaluated at the visited (e, d). E1-b asks that, under the survival weights, these deep digits equidistribute. Lemma 7.1 says no information is lost on the way: the randomness of the late residues is exactly the randomness of the deep digits of the early terms.
+
+### 7.3 Linearization: the deep digits are phases of ℓ(E1) (PROVED identities; reading INFERENCE)
+
+- −E1 ≡ 1 mod 3 (E1 ≡ 2 mod 9), so L := log(−E1) ∈ 3ℤ₃ with v₃(L) = 1, and E1^m = (−1)^m exp(mL) for all m ∈ ℤ. (PROVED: exp and log are inverse on 3ℤ₃ ↔ 1 + 3ℤ₃ for p = 3.)
+- The Poisson-identity phase is ℓ(E1) = log₄(E1²) = 2L/log 4, a 3-adic unit (v(L) = v(log 4) = 1). This is consistent with E1 lying in shell 1. (PROVED: discrete log base 4 on 1 + 3ℤ₃ is log(·)/log 4.)
+- So digit J of E1^{e}(E1^{−d} − 1), as e and d vary over windows of size W ≪ 3^J, is digit J of (±)(exp(eL) − exp((e−d)L)): a polynomial phase in (e, d) whose linear part is a rotation by L/3^{J+1} read as a real number. The higher Taylor terms have valuation ≥ 2 + 2v(·) and enter at digits ≥ 2. (INFERENCE: carries and the weighting are not controlled.)
+
+**Verdict (INFERENCE; a restatement).** The toy does not simplify E1-b. It shows what E1-b is: equidistribution, under survival weights, of the digit phases built from ℓ(E1), the same phases ξℓ/N through which the Poisson identity expresses Q_n (l2_geometry §2: "where the difficulty sits"). So the upper half of the E1 gap is LE evaluated at the single point E1.
+- At −1, ℓ = 0 and every phase is resonant (the barrier).
+- At E1, resonance would come from long runs of constant digits in ℓ(E1), which make the rotation numbers L/3^{J+1} (mod 1) nearly rational with small denominator.
+- For Haar-a.e. g, the longest constant-digit run in the first J digits of ℓ(g) is ≤ (1+ε)log₃ J eventually (PROVED, Borel–Cantelli). That is the heuristic reason the a.e. statement (Lemma D / LE) is believable.
+- At the specific point E1 one would need a digit-Diophantine property of the transcendental-looking 3-adic number log(−E1). That is a normality-type problem, and no current tool reaches it (SPECULATION).
+
+**Consequence for the E1 gap.** The lower half (finite Perron roots, §3) is a finite computation. The upper half is a pointwise LE at a specific 3-adic number, at least as hard as the main line. So θ_c(E1) = 0.564 is unlikely to be *proved* from above by any method in this note. The realistic E1 targets are lower bounds (§3) and the open-part rate as a numerical quantity.
+
 ## 5. Status
 
 | statement | label |
@@ -164,3 +203,5 @@ Under the complex embedding E1 ↦ (−1 + i√11)/2, where |E1| = √3, the sam
 | 'Garsia is empty at E1' | INFERENCE |
 | CNS property of (β, {0,1,2}) | SOURCED from memory (Kátai–Kovács), not re-verified |
 | two-place IFS reading; CONJ E1-b; tiling route | INFERENCE / CONJ / SPECULATION |
+| §7.1 toy supercritical; Lemma 7.1, Cor 7.2; §7.3 identities (L, ℓ = 2L/log 4); Borel–Cantelli run bound | PROVED (paper), elementary; review pending |
+| §7.3 verdict: E1-b = pointwise LE at E1, phases of ℓ(E1); normality-type hardness | INFERENCE (restatement of l2_geometry §2) / SPECULATION |

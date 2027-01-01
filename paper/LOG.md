@@ -4123,3 +4123,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - CONJ E1-b: measure pinned down (horizon-n survival weights, uniform in n, mass floor η). 'Carries grow exponentially' is restricted to the product measure.
   - The sharpened 𝔭̄ bound is tight (reviewer exact check, min slack 0).
   - Net: §6 is mostly a clean reformulation (base β, shadow). The new content is the sharpened bound and the precise form of CONJ E1-b. No progress on θ_c(E1) itself.
+- 2027-01-01 (later), **{1,2} toy case of CONJ E1-b (e1_theory.md §7).**
+  - Self-break: the toy is supercritical, A = 3(p₁² + p₂²) ≥ 3/2, so Q_n ≥ (3/2)^n at every g. Only the open part is a meaningful toy question. CORRECTION of my own proposal.
+  - Lemma 7.1 (PROVED, any letters): one step is a 3-adic similarity of ratio 3, so digit j of F_{l+1} is a bijective function of digit j+1 of F_l, with the lower digits fixed.
+  - Cor 7.2 (closed form): F_l = Σ_m 3^{m−1−l} g^{T′_l−T′_m}(g^{−δ_m} − 1). Residues are deep digits of explicit algebraic numbers.
+  - §7.3: E1^m = (−1)^m exp(mL), with L = log(−E1), v(L) = 1, and ℓ(E1) = 2L/log 4.
+  - Verdict (INFERENCE, a restatement of l2_geometry §2): E1-b = LE at the single point E1, i.e. equidistribution of the phases built from ℓ(E1). A.e. g avoids long digit runs by Borel–Cantelli; at E1 this is a normality-type problem (SPECULATION).
+  - Net: the upper half of the E1 gap is not easier than the main line. The realistic E1 targets are lower bounds (§3 Perron) and the open-part rate. Fresh review pending.
