@@ -588,3 +588,4 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
 - Kill test: enumerate G₁ at θ_c. It should equal 1 − A(θ_c) ≈ 6.45e−4 if closed excursions alone set θ_c. Enumeration in progress (scratch zoo.py).
 - 2027-01-01 update (e483): kill test passed within extrapolation: G₁(0.500242) partial sums 6.316e−4 at eps 1e−10, extrapolated 6.42–6.46e−4 vs 1 − A = 6.452e−4 (INFERENCE).
 - 2027-01-01 update (e484): θ^{(2)} = ½ + 8.26e−12 (G₂(½) = 2.2033e−11, independently recomputed; limit INFERENCE). Lightest order-2 animal (7,13,1,1)/(1,11,7,3).
+- 2027-01-01 update (e485): θ^{(3)} = ½ + 1.41e−35 (core formula, C). log₁₀ gaps −3.62, −11.08, −34.85: exponent ×~3 per order (SPECULATION). k = 1 kill test sharpened to 6.452e−4 ± 1e−7 vs 6.4523e−4.

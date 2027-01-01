@@ -180,6 +180,8 @@ and their **order** is m(w, w′) = ord_{x=−1} D.
 
 **Fact 7.8 (numerical).** G₂(½) = 2.2033·10⁻¹¹ (two independent enumerations, 18 298 excursions down to weight 10⁻²⁰), so θ^{(2)} = ½ + (1+θ)G₂/4 ≈ ½ + 8.26·10⁻¹². The lightest order-2 animal is (7,13,1,1) vs (1,11,7,3), with D = x(x−1)(x+1)³R(x), R(−1) = 524, weight 81·2⁻⁴⁴.
 
+**Fact 7.9 (numerical).** Using the core formula (every closed excursion is a core with exact cancellation, followed by a free equalizing step, up to a common shift of the first letters), G₃(½) = 3.75283·10⁻³⁵ and θ^{(3)} ≈ ½ + 1.41·10⁻³⁵. The dominant order-3 animal has core (1,15,2,13,21,9) vs (19,3,32,1,7,1); its D has 12 terms and vanishes to order exactly 4 at −1. So log₁₀(θ^{(k)} − ½) ≈ −3.6, −11.1, −34.9 for k = 1, 2, 3.
+
 **Moral.** ½ is not a threshold of any finite truncation. It is the limit of a descending tower of thresholds, one per order of contact at −1.
 
 ---

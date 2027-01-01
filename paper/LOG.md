@@ -4025,3 +4025,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - Structure (from the audit): the last step of every closed excursion is a free equalizer (S_L = S′_L adds 0 to D), and a common shift of all S is harmless; so G_k = Σ over cores with min(a₁,b₁) = 1 of (4/3)·3^{L−1}·2^{−S−S′}·2^{−|d|} at θ = ½. Faster route for θ^{(3)}.
 - Ladder so far: θ^{(1)} − ½ ≈ 2.42e−4, θ^{(2)} − ½ ≈ 8.26e−12. Consistent with the super-exponential guess (course Problem 3), but two points fix no rate.
 - Reading for the program: finite-order truncations stop being distinguishable from ½ already at k = 2; the −1 barrier at 0.50024 is order 1 only.
+
+## 2027-01-01 — e485: θ^{(3)} via the core formula: θ^{(3)} − ½ ≈ 1.41e−35
+- experiments/c/e485_zoo_core.c (C, __int128): G_k = 1/(1−θ²) Σ_cores 3^{Lc} Π p(a)p(b) · 3(1−θ)θ^{|S−S′|}/(1+θ); cores have min(a₁,b₁) = 1, exact T = 0, S ≠ S′; step condition mod 3 depends on S mod 18 (Lucas; periodicity checked in code), so b runs over admissible residues only.
+- Controls vs the independent audit code (e484 review): G₁(½) = 6.393658e−4 at core cut 1e−11 (audit 6.39366e−4); G₂(½) = 2.203185 / 2.203259 / 2.203274 e−11 at core cuts 1e−17/18/19 (audit 2.20319 / 2.20326 / 2.20327).
+- **G₃(½)**: first cores at weight ~1e−35; partial sums 3.752782e−35 (1e−40), 3.752828e−35 (1e−42), 3.752830e−35 (1e−43 … 1e−46, 1242 cores, 104 s). **θ^{(3)} = ½ + (1+θ)G₃/4 = ½ + 1.407e−35** (partial sums VERIFIED; limit INFERENCE, converged to 7 digits at the cut; G₃ not recomputed by independent code, the C code is controlled by k = 1, 2).
+- Dominant order-3 animal (91% of G₃): core (1,15,2,13,21,9) | (19,3,32,1,7,1), equalizer e.g. (3,1). D has 12 terms, exact order at −1 = 4 (cofactor value 206712); two one-letter wrong variants have order 0.
+- Sharper k = 1 kill test: G₁(0.500242) core partial sums 6.3869 / 6.4149 / 6.4311 / 6.4402 e−4 at 1e−10..1e−13 (13.2M cores), increments ratio 0.56–0.58 per decade, extrapolated 6.451–6.453e−4 vs 1 − A = 6.4523e−4 (INFERENCE). θ^{(1)} = 0.500242 to about ±4e−8, inside the two-sided (0.50024, 0.50025) window of e393/e398.
+- Ladder: log₁₀(θ^{(k)} − ½) = −3.62, −11.08, −34.85 for k = 1, 2, 3; ratios 3.06, 3.15. SPECULATION (three points): the exponent roughly triples per order.
