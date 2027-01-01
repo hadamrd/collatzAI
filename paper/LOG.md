@@ -4144,3 +4144,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Lemma 8.2 (PROVED): low archimedean height ⇒ deep 𝔭-adic level. Most frequencies have large height, so the archimedean side sees a vanishing fraction of each layer.
   - Open sub-question R: is the complex shadow law ν_∞ Rajchman? INFERENCE: the Cantor/integer-base non-decay construction fails, because the 𝔭̄-valuation and the ∞-size of the terms grow at different rates.
   - Net: the upper half of the E1 gap is not opened by this route. Fresh review pending.
+- Fresh review of e1_theory.md §8: Prop 8.1 HOLDS (exact check, n ≤ 4, letters {1,2,3}, error ≤ 5e−15; sharp in k; it is the additive product formula). Lemma 8.2 and the ratio identity HOLD. **CORRECTIONS:**
+  - Question R (Rajchman property of ν_∞) has no established link to Q_n: the ratio identity divides by ν̂_∞, so decay points the wrong way.
+  - §8.2 sharpened: blindness already at the Λ spacing. The §8.2 and §8.3 readings are relabelled INFERENCE; "strong approximation" → coset equidistribution.
+  - The Pisot mechanism is absent altogether (one complex place).
+  - Net for the E1 line: the upper half is a restatement of the main-line equidistribution problem in every coordinate tried (𝔭-adic digits, ℓ-phases, archimedean lattice). The lower half (finite Perron, §3) is the only route that moves a number.
