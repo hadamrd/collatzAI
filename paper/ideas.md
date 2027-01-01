@@ -586,3 +586,4 @@ Common limit (INFERENCE): each yields log-weighted (first-moment, dimension-leve
   - I37 (moment curve), I46 (Taylor filtration) and the wall.md synthesis have the order filtration.
   - New here: the PTE / exact-divisibility formulation, the injectivity of the resolved IFS, and the threshold tower with ½ as its limit.
 - Kill test: enumerate G₁ at θ_c. It should equal 1 − A(θ_c) ≈ 6.45e−4 if closed excursions alone set θ_c. Enumeration in progress (scratch zoo.py).
+- 2027-01-01 update (e483): kill test passed within extrapolation: G₁(0.500242) partial sums 6.316e−4 at eps 1e−10, extrapolated 6.42–6.46e−4 vs 1 − A = 6.452e−4 (INFERENCE).

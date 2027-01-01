@@ -176,7 +176,7 @@ and their **order** is m(w, w′) = ord_{x=−1} D.
 
   θ^{(0)} = 1 (order 0 is never subcritical) ≥ θ^{(1)} ≥ θ^{(2)} ≥ … → θ^{(∞)} = ½.
 
-**Fact 7.7 (numerical; a computer-assisted proof exists for a closely related statistic).** The order-1 growth rate λ₁ crosses 1 between θ = 0.50024 and θ = 0.50025. If Problem 2 below holds at k = 1, then θ^{(1)} ≈ 0.500242 and G₁ ≈ 1 − A ≈ 6.5·10⁻⁴ there. A direct enumeration of G₁ is the first exercise of the open-problem session.
+**Fact 7.7 (numerical; a computer-assisted proof exists for a closely related statistic).** The order-1 growth rate λ₁ crosses 1 between θ = 0.50024 and θ = 0.50025. If Problem 2 below holds at k = 1, then θ^{(1)} ≈ 0.500242 and G₁ ≈ 1 − A ≈ 6.5·10⁻⁴ there. A direct enumeration of G₁ at θ = 0.500242 (excursions of weight ≥ 10⁻¹⁰, 45 218 of them) gives 6.32·10⁻⁴, and extrapolating in the weight cut gives 6.42 to 6.46·10⁻⁴, against 1 − A = 6.45·10⁻⁴. That is consistent with Problem 2 at k = 1, but the extrapolation has no proven tail bound.
 
 **Moral.** ½ is not a threshold of any finite truncation. It is the limit of a descending tower of thresholds, one per order of contact at −1.
 

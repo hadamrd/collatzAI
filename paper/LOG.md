@@ -4004,3 +4004,13 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Nine open problems.
   - Example (1,5,3)/(7,1,1): order exactly 2 (moment sums 0, 0, −18; checked).
   - Kill test in flight: enumerate G₁ at θ_c.
+
+## 2027-01-01 — e483: the I91 kill test (G₁ at θ_c) passes, within extrapolation
+- e483_zoo_excursions.py: partial sums of G₁(θ = 0.500242), weight cut eps:
+  - eps 1e-6: 4.986e-4 (62 excursions); 1e-7: 5.646e-4 (294); 1e-8: 6.026e-4 (1678); 1e-9: 6.211e-4 (8506); 1e-10: 6.316e-4 (45218, 141 s).
+  - increments per decade 6.60, 3.80, 1.85, 1.05 (e−5), ratios 0.58, 0.49, 0.57.
+  - Geometric tail with ratio 0.49–0.58: G₁ ≈ 6.42e−4 to 6.46e−4. Target 1 − A = 6.452e−4.
+- Label: partial sums VERIFIED (floats, lower bounds); the limit is INFERENCE (extrapolation of five points, no tail bound).
+- Reading: consistent with θ^{(1)} = the −1 crossing (Problem 2 of the course at k = 1). The kill test would have fired if the extrapolated limit were far from 6.45e−4; it didn't. Not a proof, and not independent of the assumption that unfinished excursions don't shift the threshold.
+- Order k = 2: no closed excursion of weight ≥ 1e−8 (consistent with the fewnomial bound; the (1,5,3)/(7,1,1) animal has contact order 2 = excursion order k = 1).
+- Next (parked, grind stopped): a rigorous tail bound for the excursion sum; compute θ^{(2)}.
