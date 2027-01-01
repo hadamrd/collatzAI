@@ -4230,3 +4230,8 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - **CORRECTION (Chapter I, open problem 8):** x² + x + 3 and x³ + x² + 3 are satisfied by g = 1/h, not by h (Chapter I writes Y_h = Σ 3^i h^{S_{i+1}}). Marked visibly in both chapters.
 - HEURISTIC made explicit: θ^{(k)} − ½ ≈ (3/8)G_k(½), so the ladder question is a least-total question (spans 8, 21, 63 ≈ ×3).
 - Fresh hostile review of the chapter: running.
+- 2027-01-01 (later): fresh hostile review of Chapter II: **HOLDS WITH CAVEATS**. It independently recomputed every example (minimal pairs and T_{k+1}, E1 merges, vertex sums, mirror, c and f counts, S(11/20) = 1.0062526, threshold 0.552040, cell margins 2.45e−3) and confirmed the Chapter I CORRECTION. Fixed in md and HTML (artifact updated):
+  - **CORRECTION:** Prop II.10.2 (Garsia bound) had the source's 0-indexed S*_{n−1}; with the chapter's indexing it must be S*_n (reviewer counterexample u = (3,2,5,5,3), v = (5,1,4,5,5), n = 5), and the bound is √3 times the last term.
+  - **CORRECTION:** Prop II.4.2 proof said (T_0), should be (T_1). P2 is nontrivial only from q = 6 (also corrected in tangent_span_theory.md).
+  - **CORRECTION (Chapter I, Fact 7.8):** R(−1) = 262, not 524 (524 = |T_3| = 2|R(−1)|).
+  - Labels narrowed: barrier (B3) (O_k(3^m) proved for all k, O_k(m) only for k ≤ 3); CONJ E's height-gap reading made conditional on the relaxations staying polynomial; (Bint) conclusion is heuristic; "no L² density at E1" uses the Known L² criterion, not Lean; literature results labelled as such; M_3(4) ≥ 141 only for words of length ≤ 40; cross-references to Chapter I md numbering fixed.
