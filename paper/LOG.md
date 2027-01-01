@@ -4223,3 +4223,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
   - Computer-assisted (e496, exact) ≥ 0.5621.
   - Numerical ≈ 0.564.
 - Next candidates: a bigger window in Lean (e.g. (12, 10) gives 0.5599; the table grows, so chunk it further), or back to the math.
+
+## 2027-01-01 — tangent pairs course, Chapter II (spans and exact twins)
+- `paper/tangent_pairs_course.md` (appended Chapter II, lectures II.1 to II.10 plus Homework II) and `paper/tangent_pairs_course.html` (same content, chalkboard style; artifact updated, private). Part A: span of tangent pairs (parity coupling, Theorem C with a live "Chebyshev squeeze", Theorem F, M_q(1) = 2q+2, pigeonhole, CONJ E, barriers, splitting lemma). Part B: E1 (first exact merge (1,2,c+1)|(3,1,c) with difference g^c(g−1)(g²+g+3), path-sum lemma, mirror theorem, first-return asymmetry f_{3,3} = 4 vs f_{4,2} = 0 on the pair (2,2,2)|(4,1,1) ↔ (1,2,2,1)|(3,1,1,1), LEAN renewal theorem on (½, 11/20] with a live renewal-budget plot from the e496 f-table).
+- Exposition only; labels copied from the source notes. New small checks (exact, scratch scripts): first nonzero T_{k+1} of the minimal pairs (−18, 524, 206712); the mirror Laurent identity on 300 random words (0 failures); truncations of (1,4,2,2,…)|(7,2,2,…): T_1, T_2 ≡ 0 mod 3^m, span 2m+5 (m = 4..10).
+- **CORRECTION (Chapter I, open problem 8):** x² + x + 3 and x³ + x² + 3 are satisfied by g = 1/h, not by h (Chapter I writes Y_h = Σ 3^i h^{S_{i+1}}). Marked visibly in both chapters.
+- HEURISTIC made explicit: θ^{(k)} − ½ ≈ (3/8)G_k(½), so the ladder question is a least-total question (spans 8, 21, 63 ≈ ×3).
+- Fresh hostile review of the chapter: running.

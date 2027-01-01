@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tangent pairs at minus one</title>
-<meta name="claude:search" content="A short illustrated course, in a relaxed lecture style, on random 3-adic numbers built from random words, how their distribution piles up, and the single degenerate point h = -1 where pairs of words become tangent to each other. It has rendered formulas, a live histogram you can tune, hand-drawn diagrams of shadows, contact orders, a renewal strip, a ladder of thresholds and shells, plus theorems, exercises and open problems. Also called lecture notes or a chalkboard course on self-similar measures.">
+<meta name="claude:search" content="A two-chapter illustrated course, in a relaxed chalkboard lecture style, on random 3-adic numbers built from random words and the pairs of words that collide. Chapter I covers the degenerate point -1, tangent pairs and a ladder of thresholds, with a live histogram; Chapter II covers the least span of tangent pairs with a live Chebyshev squeeze, and exact merges at an algebraic point, with mirrored lattice paths and a live renewal budget. Lecture notes with theorems, proofs, exercises and open problems.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Caveat:wght@500;700&display=swap">
@@ -53,12 +53,15 @@ nav.scroll a:hover{border-color:var(--red)}
 .lab.p{color:var(--red)}.lab.k{color:#2f7f6b}.lab.n{color:#8a6d1d}.lab.c{color:#7a4fa0}
 .lab.k{color:light-dark(#2f7f6b,#6fd1b5)}
 .lab.n{color:light-dark(#8a6d1d,#e6c770)}.lab.c{color:light-dark(#7a4fa0,#c9a6ff)}
+.lab.f{color:var(--blu)}
+:root{--blu:light-dark(#1f5fa8,#8ec5ff)}
+.track .tick{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--ink);opacity:.55}
 .proof{font-size:16px;color:var(--soft);margin:.4em 0 1em}
 .proof::before{content:"Proof. ";font-style:italic;color:var(--ink)}
 .board .proof::before{color:var(--chalk)}
 .aside{font-family:"Caveat",cursive;font-size:23px;color:var(--red);line-height:1.25;margin:1em 0}
 .bars{display:grid;gap:10px;margin:1em 0;max-width:760px}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
 .track{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--box)}
 .track i{display:block;height:100%}
 .tie{background:#6f8d83}.mar{background:var(--red)}
@@ -81,7 +84,7 @@ ol.hw{padding-left:1.3em}ol.hw li{margin:.55em 0}
 <div>
 <h1>Tangent pairs at minus one</h1>
 <p class="lede">A short course on random 3-adic numbers, how they pile up in boxes, and the single point where everything piles up at once.</p>
-<p class="soft">Lectures 1 to 8, with exercises and a homework sheet of open problems. No background needed beyond "numbers mod 3, mod 9, mod 27".</p>
+<p class="soft">Chapter I: lectures 1 to 8, with exercises and a homework sheet of open problems. No background needed beyond "numbers mod 3, mod 9, mod 27". <a href="#ch2" style="color:inherit">Chapter II</a>: how long a tangent pair must be, and the point E₁ where pairs of words merge exactly.</p>
 <p class="hand">Play with the histogram first. Everything in the course is about why it looks the way it does.</p>
 </div>
 <figure style="margin:0">
@@ -103,7 +106,7 @@ ol.hw{padding-left:1.3em}ol.hw li{margin:.55em 0}
 </header>
 
 <nav class="scroll band" style="padding-block:10px" aria-label="Sections">
-<a href="#l1">1. Words into boxes</a><a href="#l2">2. Counting collisions</a><a href="#l3">3. Ties eat almost everything</a><a href="#l4">4. The collapse at −1</a><a href="#l5">5. Sculpture and shadow</a><a href="#l6">6. Kissing zero</a><a href="#l7">7. A ladder of thresholds</a><a href="#l8">8. Shells</a><a href="#hw">Homework</a>
+<a href="#l1">1. Words into boxes</a><a href="#l2">2. Counting collisions</a><a href="#l3">3. Ties eat almost everything</a><a href="#l4">4. The collapse at −1</a><a href="#l5">5. Sculpture and shadow</a><a href="#l6">6. Kissing zero</a><a href="#l7">7. A ladder of thresholds</a><a href="#l8">8. Shells</a><a href="#hw">Homework</a><a href="#ch2"><strong>Chapter II →</strong></a>
 </nav>
 
 <main>
@@ -317,11 +320,262 @@ $$1=\theta^{(0)}\ \ge\ \theta^{(1)}\ \ge\ \theta^{(2)}\ \ge\cdots\ \longrightarr
 <li><strong>Tower of shells.</strong> If \(A+G_k(\theta)<1\), with control of the unfinished excursions, show that almost every \(h\) in shell \(s\) has bounded \(Q_n\), at depth at most \((k+1)s+C(\theta)\).</li>
 <li><strong>Shadows, 3-adically.</strong> The sculpture upstairs has no overlaps. Prove that almost every shadow has an L² density whenever a suitable projected energy is finite. (Real-number cousins exist for projections along curves; whether they transfer is open.)</li>
 <li><strong>The knife edge \(\theta=\tfrac12\).</strong> For almost every \(h\), does \(Q_n(h)\) grow linearly in \(n\)? The computer says the steps look constant, about 0.47.</li>
-<li><strong>Other collapse points.</strong> Some algebraic \(h\) carry exact coincidences, such as roots in \(\mathbb Z_3\) of \(x^2+x+3\) and \(x^3+x^2+3\). Is the set of \(h\) where \(Q_n\) grows exponentially of dimension 0, explained by roots of unity and points like these?</li>
+<li><strong>Other collapse points.</strong> Some algebraic \(h\) carry exact coincidences, such as roots in \(\mathbb Z_3\) of \(x^2+x+3\) and \(x^3+x^2+3\) <span class="soft">(correction: these are the values of \(g=1/h\); see Chapter II)</span>. Is the set of \(h\) where \(Q_n\) grows exponentially of dimension 0, explained by roots of unity and points like these?</li>
 <li>Redo the whole course over \(\mathbb Z_p\). The collapse points are the \((p-1)\)-th roots of unity.</li>
 </ol>
 <p class="foot soft" style="margin-top:2em">Labels: <span class="lab p" style="color:var(--redc)">proved</span> a short proof is given here, at paper level; <span class="lab k" style="color:#6fd1b5">known</span> proved elsewhere; <span class="lab n" style="color:#e6c770">numerical</span> computed, not proved; <span class="lab c" style="color:#c9a6ff">heuristic</span> or <span class="lab c" style="color:#c9a6ff">guess</span> as it says. Nothing on this page is formally verified unless it says so.</p>
 </div></div></section>
+
+<section class="band board" id="ch2"><div class="wrap">
+<div class="two">
+<div class="text">
+<p class="hand">Chapter II</p>
+<h2 style="font-size:clamp(34px,5vw,50px)">Spans and exact twins</h2>
+<p>Chapter I left two loose threads. The rungs of the ladder rush down to ½ absurdly fast, and nobody could say why (homework 3 and 4). And some algebraic points have words that collide <em>exactly</em>, forever, which is a different animal from a kiss (homework 8).</p>
+<p>This chapter pulls on both. Part A asks how long a tangent pair has to be. It's a clean problem about integer polynomials, and it turns out each place of the rational numbers, the real one and the 3-adic one, gives you exactly one good inequality. Part B goes to the point \(E_1\), a root of \(x^2+x+3\), where pairs merge by honest algebraic identities. There the collisions turn into lattice paths with a mirror symmetry, and a formally checked theorem says the energy blows up for every \(\theta\) up to \(0.55\).</p>
+<p class="soft">New label in this chapter: <span class="lab f" style="color:#8ec5ff">formally checked</span> means a Lean 4 theorem, standard axioms only, replayed by the Lean checker.</p>
+</div>
+<figure style="margin-top:6px">
+<svg id="twins" viewBox="0 0 460 340" role="img" aria-label="Two staircases of partial sums that end almost together, next to two lattice paths that reflect into each other"></svg>
+<figcaption>Left: two words as staircases of partial sums, drawn against their level. A deep tangent pair has to end with its last two steps almost touching (Lecture II.3). Right: at \(E_1\), a merging pair is two lattice paths with the same weighted vertex sum, and a half-turn sends merges to merges (Lecture II.8).</figcaption>
+</figure>
+</div>
+<p class="soft" style="margin-top:1em"><strong>Correction to Chapter I, homework 8.</strong> The polynomials \(x^2+x+3\) and \(x^3+x^2+3\) there are satisfied by \(g=1/h\), not by \(h\). In Chapter I's notation the points are \(h=1/E_1\) and \(h=1/D_2\). The point \(-1\) is its own inverse, so nothing else changes.</p>
+</div></section>
+
+<nav class="scroll band" style="padding-block:10px" aria-label="Chapter II sections">
+<a href="#c1">II.1 The stripped problem</a><a href="#c2">II.2 Two dominations</a><a href="#c3">II.3 Chebyshev at the top</a><a href="#c4">II.4 Lucas at the bottom</a><a href="#c5">II.5 A height gap</a><a href="#c6">II.6 Splitting</a><a href="#c7">II.7 The point E₁</a><a href="#c8">II.8 Paths and a mirror</a><a href="#c9">II.9 Renewal, checked</a><a href="#c10">II.10 What E₁ teaches</a><a href="#hw2">Homework II</a>
+</nav>
+
+<section class="band" id="c1"><div class="wrap"><div class="text">
+<h2>II.1 The problem, stripped down</h2>
+<p>Start with a bit of bookkeeping that makes the question worth asking. At \(\theta=\tfrac12\) a closed pair of words of length \(L\) and total \(T\) weighs \(3^L\cdot4^{-T}\). The three rungs we know came from pairs with totals about 9, 22 and 64. And the rung sits where the ties' budget runs out: \(1-A(\theta)\approx\tfrac83(\theta-\tfrac12)\), so</p>
+$$\theta^{(k)}-\tfrac12\;\approx\;\tfrac38\,G_k(\tfrac12):\qquad 2.4\cdot10^{-4},\quad 8.3\cdot10^{-12},\quad 1.4\cdot10^{-35}.$$
+<p>So the whole ladder is run by one integer per rung: how short can an order-\(k\) pair be? <span class="lab c">heuristic</span> It ignores how many pairs share the shortest length. But it turns "why do the exponents triple?" into "why does the length triple?", and that is a question you can attack with pencil and paper.</p>
+<p>Throw away the probability and keep the algebra. Fix a base \(q\ge2\) (ours is 3).</p>
+<div class="thm"><span class="tag">Definition II.1.1 (tangent pair in base q)</span><br>
+Two increasing lists of positive integers \(x_0&lt;\dots&lt;x_t\) and \(y_0&lt;\dots&lt;y_t\) (partial sums of two words of the same length), with \(x_0\ne y_0\), \(x_t\ne y_t\), and
+$$\sum_{i\le t}q^i\Bigl((-1)^{x_i}\tbinom{x_i}{j}-(-1)^{y_i}\tbinom{y_i}{j}\Bigr)=0\qquad(0\le j\le k).$$
+The <em>span</em> is \(N=\max(x_t,y_t)\), and \(M_q(k)\) is the least span.</div>
+<p>This is Chapter I's closed excursion of order \(k\) with the free equalizing letter chopped off the end. The equations are Proposition 6.1 again: \((x+1)^{k+1}\) divides the difference polynomial.</p>
+<div class="thm"><span class="tag">Lemma II.1.2 (parity coupling)</span><span class="lab p">proved</span><br>The equation for \(j=0\) forces \(x_i\equiv y_i \pmod 2\) at every level.</div>
+<p class="proof">The \(j=0\) sum is \(\sum q^ic_i\) with \(c_i\in\{0,\pm2\}\). If some \(c_i\ne0\), the top one weighs \(2q^s\), more than \(2(q^s-1)/(q-1)\), everything below it put together. ∎</p>
+<p>So write \(\varepsilon_i=(-1)^{x_i}=(-1)^{y_i}\) and \(\delta_i=x_i-y_i\), an even number. The binomials \(\binom xj\), \(j\le k\), are a basis of the polynomials of degree at most \(k\). That gives the sentence the whole of Part A is about:</p>
+<div class="thm"><span class="tag">Reformulation II.1.3</span><span class="lab p">proved</span><br>The signed measure \(\nu=\sum_i q^i\varepsilon_i(\mathbb 1_{x_i}-\mathbb 1_{y_i})\) kills every polynomial of degree \(\le k\).</div>
+<p>That's a Prouhet–Tarry–Escott problem with a twist: each point is weighted by \(q^i\), where \(i\) is its <em>rank</em>, on both sides at once.</p>
+<div class="thm"><span class="tag">Fact II.1.4 (shortest pairs, base 3)</span><span class="lab n">numerical, exhaustive search</span><br>
+\(M_3(1)=8,\ M_3(2)=21,\ M_3(3)=63\), and \(M_3(4)\ge141\) among words of length at most 40.
+<ul style="margin:.4em 0">
+<li>\(k=1\): \((1,5)\mid(7,1)\), sums \(\{1,6\}\mid\{7,8\}\)</li>
+<li>\(k=2\): \((1,11,7)\mid(7,13,1)\), sums \(\{1,12,19\}\mid\{7,20,21\}\)</li>
+<li>\(k=3\): \((1,15,2,13,21,9)\mid(19,3,32,1,7,1)\), span 63</li></ul></div>
+<div class="bars" id="spans" aria-label="Shortest span by order"></div>
+<p class="soft">The bars: least span for \(k=1\) to 4 (the last is a lower bound). Each step multiplies by about 2.6, then 3. The dark ticks are what Lecture II.3 can prove.</p>
+</div></div></section>
+
+<section class="band board" id="c2"><div class="wrap">
+<div class="two">
+<div class="text">
+<h2>II.2 Two places, two dominations</h2>
+<p>Fix a polynomial \(P\) of degree \(\le k\) and write \(d_i(P)=\varepsilon_i\bigl(P(x_i)-P(y_i)\bigr)\). Reformulation II.1.3 is a single line:</p>
+$$\sum_{i\le t}q^i\,d_i(P)=0.\qquad(\star)$$
+<p>A sum like that can only vanish if no term outweighs all the others. The fun is that there are two honest ways to weigh a number, and they disagree about which term is heavy.</p>
+<ul>
+<li><strong>At ∞ (ordinary size) the top level is heavy.</strong> \(q^t\) beats \(1+q+\dots+q^{t-1}=(q^t-1)/(q-1)\).</li>
+<li><strong>At 3 (3-adic size) the bottom level is heavy.</strong> \(q^0=1\) is the only weight that isn't divisible by 3.</li>
+</ul>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Domination lemma II.2.1</span><span class="lab p" style="color:var(--redc)">proved</span><br>If the levels split into a set \(I\) and the rest, then \(\bigl|\sum_{i\in I}q^id_i\bigr|_v\le\sum_{i\notin I}|q^i|_v|d_i|_v\) at the real place, and the same with a max at a 3-adic place.</div>
+<p>That's the triangle inequality, nothing more. All the content is in choosing \(P\): at each place we want a polynomial that is <em>small on every point</em> but <em>jumps at the heavy level</em>. Each place has its own champion for that job.</p>
+</div>
+<figure>
+<svg id="dom" viewBox="0 0 440 380" role="img" aria-label="Level weights measured two ways: by ordinary size the top level outweighs all the others, by 3-adic size only the bottom level is a unit"></svg>
+<figcaption>The weights \(1,3,9,27,81,243\) of six levels, weighed twice. Ordinary size: the top bar is longer than all the others laid end to end. 3-adic size (\(|3^i|_3=3^{-i}\)): only the bottom bar is full length.</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section class="band" id="c3"><div class="wrap">
+<div class="text">
+<h2>II.3 Chebyshev at the top</h2>
+<p>At ∞, the champion is the Chebyshev polynomial \(T_k\). Of all polynomials of degree \(k\) bounded by 1 on an interval, it's the one that climbs fastest right at the end. That's exactly what we need: small on all the points, a jump between the last two.</p>
+<div class="thm"><span class="tag">Theorem II.3.1 (Theorem C)</span><span class="lab p">proved</span><br>
+Let \(\varphi_q=\arccos\bigl(1-\tfrac2{q-1}\bigr)\), so \(\varphi_3=\pi/2\). Every tangent pair of order \(k\ge1\) in base \(q\) has
+$$N\;>\;1+\frac{2|\delta_t|}{1-\cos(\varphi_q/k)},$$ so in base 3, $$M_3(k)>1+\frac{4}{1-\cos(\pi/2k)}\sim\frac{32}{\pi^2}k^2\approx3.24\,k^2.$$</div>
+<p class="proof">Say \(x_t=N\), \(y_t=N-|\delta_t|\). Put \(c=\cos(\varphi_q/k)\) and \(A=N-2|\delta_t|/(1-c)\), and suppose \(A\le1\). Stretch \(T_k\) over \([A,N]\): \(P(x)=T_k\bigl(-1+2\tfrac{x-A}{N-A}\bigr)\). Then \(|P|\le1\) on \([A,N]\), which holds every point. \(P(N)=T_k(1)=1\), and \(N-|\delta_t|\) lands on \(c\), where \(T_k(c)=\cos\varphi_q=1-\tfrac2{q-1}\). So the top level jumps by \(2/(q-1)\), and \((\star)\) says \(q^t\cdot\tfrac{2}{q-1}\le\sum_{i&lt;t}q^i\cdot2=\tfrac{2(q^t-1)}{q-1}\). False. So \(A>1\); and \(|\delta_t|\ge2\) by parity. ∎</p>
+</div>
+<figure>
+<svg id="cheb" viewBox="0 0 760 330" role="img" aria-label="A stretched Chebyshev polynomial over the interval from 1 to N, with the band where it is at most one in size"></svg>
+<div class="ctrl">
+<label for="ck">order k <select id="ck"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label for="cn">span N <input id="cn" type="range" min="3" max="150" step="1" value="12"> <span id="cnv" class="chalk" style="font-size:22px;color:var(--red)">12</span></label>
+</div>
+<p id="chebmsg" class="soft" style="max-width:68ch;min-height:3.2em"></p>
+<figcaption>The argument, live, with last gap 2. While the stretched polynomial stays inside the band on all of [1, N], it is a valid test function and no pair of that span can exist. Slide N up: at the bound the left end of the curve bursts out of the band and the argument goes silent. The red tick is the true shortest span.</figcaption>
+</figure>
+<div class="text">
+<div class="thm"><span class="tag">Corollary II.3.2 (the last gap is tiny)</span><span class="lab p">proved</span><br>\(|\delta_t|&lt;\tfrac{\pi^2}{16k^2}(N-1)\) in base 3. A deep tangent pair has to end with its two last partial sums almost touching, compared with its span.</div>
+<p>How good is it? For \(k=1,\dots,5\) it gives \(M_3(k)\ge6,15,31,54,83\), against the truth \(8,21,63,\ge141\). Fine at the start, hopeless later. And that's not laziness, it's a ceiling:</p>
+<div class="thm"><span class="tag">Proposition II.3.3 (Markov ceiling)</span><span class="lab p">proved</span><br>No argument of this shape (one polynomial, top level against the rest, at ∞) can prove more than \(N>1+(q-1)k^2|\delta_t|\).</div>
+<p class="proof">Markov: if \(|P|\le1\) on \([1,N]\) then \(|P'|\le2k^2/(N-1)\) there, so the top jump is at most \(2k^2|\delta_t|/(N-1)\). It has to reach \(2/(q-1)\). ∎</p>
+<p>At \(q=3\) Theorem C gets \(0.81\) of the ceiling. There's a harder wall behind it, too. <span class="lab c">heuristic, from numerics</span> Let the letters be real numbers \(\ge1\) and keep only "ν kills polynomials" and "last gap \(\ge2\)". Then a computer finds pairs of span \(7.5,\ 19.6,\ 39.6,\ 69.2,\ 109.8\) for \(k=1,\dots,5\), about \(4.4k^2\). Any argument that doesn't use integrality can't beat those. The true spans leave them behind from \(k=3\) on. Whatever makes the integers expensive, it isn't size alone.</p>
+</div>
+</div></section>
+
+<section class="band board" id="c4"><div class="wrap"><div class="text">
+<h2>II.4 Lucas at the bottom</h2>
+<p>Now weigh things 3-adically. The analogue of "\(|P|\le1\) on \([1,N]\)" is "\(|P(x)|_3\le1\) for every 3-adic integer \(x\)". The polynomials that do that are exactly the combinations of \(\binom x0,\dots,\binom xk\) with 3-adic integer coefficients <span class="lab k" style="color:#6fd1b5">known: Pólya, Mahler</span>. So the binomials play at 3 the part that Chebyshev plays at ∞.</p>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Theorem II.4.1 (Theorem F, the first gap)</span><span class="lab p" style="color:var(--redc)">proved</span><br>Let \(s=\lceil\log_p(k+1)\rceil\). Every tangent pair in a prime base \(p\) has \(\delta_0\equiv0\pmod{\operatorname{lcm}(2,p^s)}\).</div>
+<p class="proof" style="color:var(--chalk2)">Bottom domination: for an integer-valued \(P\), every level \(i\ge1\) of \((\star)\) is divisible by \(p\), so \(d_0(P)\equiv0\bmod p\). Take \(P=\binom{x}{p^i}\) with \(p^i\le k\). Lucas's theorem says \(\binom a{p^i}\bmod p\) is the \(i\)-th base-\(p\) digit of \(a\). So \(x_0\) and \(y_0\) share their lowest \(s\) digits. For odd \(p\), parity gives the factor 2. ∎</p>
+<p>In base 3 this says \(|\delta_0|\ge6,6,18,18,18\) for \(k=1,\dots,5\). The shortest pairs have first gaps \(6,6,18\). Sharp, every time we can check.</p>
+<div style="overflow-x:auto;margin:1em 0;position:relative">
+<table style="border-collapse:collapse;min-width:560px;font-size:16px">
+<thead><tr style="text-align:left;border-bottom:1px solid #6f8d83"><th style="padding:6px 10px">place</th><th style="padding:6px 10px">test polynomials</th><th style="padding:6px 10px">champion</th><th style="padding:6px 10px">what the heavy level feels</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #35574d"><td style="padding:6px 10px">∞</td><td style="padding:6px 10px">\(|P|\le1\) on \([1,N]\)</td><td style="padding:6px 10px">Chebyshev \(T_k\)</td><td style="padding:6px 10px">top gap \(\lesssim N/k^2\)</td></tr>
+<tr><td style="padding:6px 10px">3</td><td style="padding:6px 10px">\(|P|_3\le1\) on \(\mathbb Z_3\)</td><td style="padding:6px 10px">binomials \(\binom xj\)</td><td style="padding:6px 10px">bottom gap \(\equiv0\bmod 3^{\lceil\log_3(k+1)\rceil}\)</td></tr>
+</tbody></table></div>
+<p>Look at the last column. Degree \(k\) buys <em>polynomial</em> resolution at each place: \(k^2\) from Markov at ∞, about \(k\) digits' worth from Lucas at 3. Neither place alone will ever see an exponential.</p>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Proposition II.4.2 (order 1, in every base)</span><span class="lab p" style="color:var(--redc)">proved</span><br>\(M_q(1)=2q+2\), attained by \((1,\,2q-1)\mid(2q+1,\,1)\).</div>
+<p class="proof" style="color:var(--chalk2)">Halve the \(j=0\) equation: \(\sum q^i\varepsilon_i\delta_i/2=0\), so \(q\mid\delta_0/2\) and \(|\delta_0|\ge2q\). One level can't work (the \(j=1\) equation would force \(\delta_0=0\)), so the word that starts at \(\ge2q+1\) has a second partial sum \(\ge2q+2\). The pair given has \(j=0,1\) sums equal to 0 and \(j=2\) sum \(-2q^2\). ∎</p>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Theorem II.4.3 (order 2, growth in the base)</span><span class="lab p" style="color:var(--redc)">proved in the notes</span><br>\(M_q(2)>q\bigl(\sqrt{8q-7}-1\bigr)/2\sim\sqrt2\,q^{3/2}\). Data for \(q\le13\) fits the exponent \(3/2\); the matching upper bound is open.</div>
+</div></div></section>
+
+<section class="band" id="c5"><div class="wrap"><div class="text">
+<h2>II.5 Three kinds of points, and a height gap</h2>
+<p>Think of the equations as a variety in the letters, and of the span as a height. Then there are three kinds of solutions, and they behave completely differently.</p>
+<ul>
+<li><strong>Real points</strong> (real letters \(\ge1\)): least span at least \(3.24k^2\) <span class="lab p">proved</span> and at most about \(4.4k^2\) for \(k\le5\) <span class="lab n">numerical</span>. Polynomial.</li>
+<li><strong>3-adic points</strong> (infinite words): \((1,4,2,2,2,\dots)\mid(7,2,2,2,\dots)\) is an infinite tangent pair of order 2; the tails are geometric series that converge 3-adically <span class="lab p">proved</span>. Cut it after \(m\) letters and the \(j=1,2\) sums are divisible by \(3^m\) while the span is only \(2m+5\). Linear.</li>
+<li><strong>Integer points</strong> (finite words): \(8,\,21,\,63,\,\ge141\).</li>
+</ul>
+<div class="thm"><span class="tag">Proposition II.5.1 (pigeonhole)</span><span class="lab p">proved in the notes</span><br>\(M_q(k)=O(k^3q^{k+1}\log q)\). Integer points always exist, at most exponentially high.</div>
+<p class="proof">There are \(\binom NL\) words of length \(L\) and total \(\le N\); their "jets" \(\bigl(\sum_iq^i\varepsilon_i\binom{S_i}{j}\bigr)_{j\le k}\) take at most \(\prod_j(2q^L\binom Nj+1)\) values. Equal jets are exactly the tangency equations, and common first letters strip off by self-similarity. With \(L\asymp k^3\log q\) and \(N=eLq^{k+1}\) the words outnumber the jets. ∎</p>
+<div class="thm"><span class="tag">Conjecture E (exponential span)</span><span class="lab c">conjecture</span><br>\(M_3(k)\ge c^k\) for some \(c>1\).</div>
+<p>If that's true, both relaxations have polynomial height and the integer problem has exponential height. A <strong>height gap</strong>, not an obstruction, because integer points exist. Here's the intuition. <span class="lab c">heuristic</span> A 3-adic point only closes in the limit: its geometric tail converges in \(\mathbb Z_3\) and diverges in \(\mathbb R\). A real point closes exactly but has fractional letters. An integer point has to close exactly <em>and</em> keep every carry integral. The top level is squeezed at ∞ (Corollary II.3.2), the bottom at 3 (Theorem II.4.1), and every level in between feels both squeezes.</p>
+<h3>Three walls</h3>
+<p>Each single-place method hits a wall, and the walls are proved. <strong>(B∞)</strong> Top-against-rest at ∞ stops at \(1+2(q-1)k^2\) (Markov). <strong>(B3)</strong> A congruence argument at fixed 3-adic precision \(m\) stops at span \(O_k(m)\): the truncated 3-adic points pass it, and so does even the one-letter pair \((1)\mid(1+2\cdot3^{m+\lfloor\log_3k\rfloor})\) (Kummer). <strong>(Bint)</strong> A test polynomial that is integer-valued and small on the support only takes the values \(-1,0,1\) there, so it sees nothing more than (B∞).</p>
+<div class="bars" id="walls" aria-label="What each argument reaches at order 3"></div>
+<p class="soft">At order \(k=3\), in base 3: what each kind of argument can reach, against the truth. Integrality has to enter through the <em>carries</em>, the running partial sums of \((\star)\), not through the test functions. That's where Lecture II.6 goes.</p>
+</div></div></section>
+
+<section class="band board" id="c6"><div class="wrap"><div class="text">
+<h2>II.6 The splitting lemma</h2>
+<p>Here's the first tool that uses both places at the same time. Take \(q=p\) prime and \(P\) integer-valued of degree \(\le k\), and cut the levels at some \(r&lt;t\). The <em>carry</em> at the cut is an integer you can compute from either side:</p>
+$$G_r(P)=\sum_{i\le r}p^i d_i(P)=-\sum_{i>r}p^i d_i(P).$$
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Lemma II.6.1 (splitting)</span><span class="lab p" style="color:var(--redc)">proved</span><br>Suppose for some \(m\ge0\): <strong>(∞)</strong> \(|d_i(P)|\le(p-1)p^m\) for \(i\le r\), and <strong>(p)</strong> \(p^m\mid d_i(P)\) for \(i>r\). Then \(G_r(P)=0\): the prefix and the suffix are separately balanced.</div>
+<p class="proof" style="color:var(--chalk2)">From the right-hand sum and (p), \(p^{r+1+m}\) divides \(G_r\). From the left-hand sum and (∞), \(|G_r|\le(p^{r+1}-1)p^m&lt;p^{r+1+m}\). An integer divisible by \(M\) and smaller than \(M\) is zero. ∎</p>
+<p class="aside" style="color:var(--redc)">A test function that is small at ∞ below the cut and small at p above it cannot see the cut.</p>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Corollary II.6.2</span><span class="lab p" style="color:var(--redc)">proved</span><br>A shortest pair cannot split at a cut \(r\) for every integer-valued \(P\) of degree \(\le k\).</div>
+<p class="proof" style="color:var(--chalk2)">Otherwise the prefix satisfies all the equations. Trim it to the last level \(r'\le r\) with \(\delta_{r'}\ne0\) (there is one, since \(\delta_0\ne0\)). That's a tangent pair with smaller span. ∎</p>
+<p><strong>The plan</strong> <span class="lab c" style="color:#c9a6ff">speculation</span>. Feed in the Lucas digit polynomials \(\binom{x}{p^s}\). Either the pair splits for enough of them, which minimality forbids, or some digit of some gap gets forced to be nonzero, which should cost a factor \(p\) in span. A recursion \(M(k)\ge p\,M(k-O(1))\) would prove Conjecture E. The obstacle is in plain sight: hypothesis (∞) wants \(\binom x{p^s}\) small on the prefix, and it's enormous there as soon as \(x\gg p^s\). That tension <em>is</em> the height gap.</p>
+</div></div></section>
+
+<section class="band" id="c7"><div class="wrap"><div class="text">
+<p class="hand">Part B</p>
+<h2>II.7 The point E₁</h2>
+<p>Time to switch to the convention of Tao's paper and of the Lean files: \(g=1/h\), so</p>
+$$Y_g=\sum_{i\ge0}3^i\,g^{-S_{i+1}},\qquad\text{Tao's case is }g=2.$$
+<div class="thm"><span class="tag">Definition II.7.1</span><br>\(E_1\) is the root \(\equiv2\bmod3\) of \(x^2+x+3\) in \(\mathbb Z_3\). (Mod 3 the polynomial is \(x(x+1)\), a simple root at 2, so Hensel lifts it.) In the complex numbers, \(E_1=(-1+\sqrt{-11})/2\).</div>
+<p>Now watch two short words.</p>
+<div class="thm"><span class="tag">Proposition II.7.2 (the first exact merge)</span><span class="lab p">proved</span><br>For every \(c\ge1\), the words \((1,2,c+1)\) and \((3,1,c)\) give the same prefix of \(Y_{E_1}\) modulo every power of 3.</div>
+<p class="proof">Both have length 3 and total \(T=c+4\). Multiply the prefix by \(g^T\): \(W(u)=\sum_{i&lt;L}3^ig^{T-S_{i+1}}\). Then
+$$W(1,2,c{+}1)-W(3,1,c)=(g^{c+3}+3g^{c+1}+9)-(g^{c+1}+3g^c+9)=g^c\,(g-1)\,(g^2+g+3),$$
+which is zero at \(E_1\). ∎</p>
+<p>Compare that with \(-1\). At \(-1\) every pair with the same parity pattern merges, and "tangency" was about how long pairs stay merged at the <em>neighbours</em> of \(-1\). At \(E_1\) the merge is an identity in the field \(K=\mathbb Q(\sqrt{-11})\): it holds to every 3-adic digit, but only at \(E_1\) and its Galois twin. It's an infinitely tight coincidence at a single point. Not a kiss. A weld.</p>
+<h3>Three places see everything</h3>
+<p>The ring of integers is \(\mathbb Z[E_1]\), \(E_1\) has norm 3, and 3 splits into two primes \(\mathfrak p\bar{\mathfrak p}\) <span class="lab k">standard</span>. At \(\mathfrak p\), our 3-adic embedding, \(E_1\equiv2\) is a unit. At \(\bar{\mathfrak p}\), \(E_1\) is the uniformizer and its conjugate \(\beta=3/E_1\) is the unit. At ∞, \(|E_1|=\sqrt3\). Every finite prefix of \(Y\) lives in \(\mathbb Z[E_1][1/E_1]\), so these three places are the only ones that ever see a collision.</p>
+</div></div></section>
+
+<section class="band board" id="c8"><div class="wrap">
+<div class="text">
+<h2>II.8 Lattice paths and the mirror</h2>
+<p>A word of length \(L\) and total \(T=L+E\) (\(E\) is the <em>excess</em>) is the same as a string \(s\in\{0,1\}^T\) with \(s_p=1\) exactly when \(p\) is a partial sum. Read \(s_1\dots s_{T-1}\) as a path in the grid: 1 is a step right, 0 a step up. It runs from \((0,0)\) to \((L-1,E)\). Give the vertex \((N,Z)\) the weight \(x^Ny^Z\) with \(x=3/g\), \(y=1/g\), and let \(\Pi(u)\) be the sum of the weights of the \(T\) vertices the path visits.</p>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Lemma II.8.1 (path sums)</span><span class="lab p" style="color:var(--redc)">proved</span><br>For two words with the same \(L\) and \(E\),
+$$W(u)-W(v)=\tfrac{g-1}{2}\,g^{T-1}\bigl(\Pi(u)-\Pi(v)\bigr).$$
+So two words merge at \(g\ne0,1\) exactly when their paths have the same vertex sum.</div>
+<p class="proof" style="color:var(--chalk2)">Term \(i\) of \(W\), divided by \(g^{T-1}\), is \(3^ig^{1-p}\) with \(p=S_{i+1}\), and that is the weight of the vertex before step \(p\). So \(W/g^{T-1}\) sums the weights at the 1-steps. Each step multiplies the weight by \(x\) (a 1) or \(y\) (a 0), hence \((x-y)\cdot[\text{weight at 1-steps}]=(1-y)\Pi+x^Ly^E-1\). Two words in the same grade share \(x^Ly^E\). ∎</p>
+<p>Check it on \((1,2,2)\) and \((3,1,1)\): the strings are 10101 and 00111, the vertex sums \(1+3y+3y^2+9y^3+9y^4\) and \(1+y+y^2+3y^3+9y^4\), and the difference is \(2y(1+y+3y^2)=2(g^2+g+3)/g^3\). Zero at \(E_1\).</p>
+</div>
+<figure>
+<svg id="mirror" viewBox="0 50 760 270" role="img" aria-label="Two merging lattice paths on the left and their half-turned images on the right"></svg>
+<figcaption>Left: the merging pair \((2,2,2)\mid(4,1,1)\), grade \((L,E)=(3,3)\). Right: their mirrors \((1,2,2,1)\mid(3,1,1,1)\), grade \((4,2)\). The mirror is a half-turn with the axes swapped. On the right the two paths already merged after three letters, at the marked vertex, so the mirror of a first merge need not be a first merge.</figcaption>
+</figure>
+<div class="text">
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Theorem II.8.2 (the mirror)</span><span class="lab p" style="color:var(--redc)">proved</span><br>Let \(u^*\) be the word whose path is \(u\)'s path turned half a turn with the axes swapped (reverse \(s_1\dots s_{T-1}\), swap 0 and 1, append a 1). Then \(u^*\) has grade \((E+1,\,L-1)\) and
+$$\Pi_{u^*}(g)=(3/g)^E\,g^{1-L}\,\Pi_u(3/g).$$
+So the number \(c_{L,E}(g)\) of merging ordered pairs in a grade satisfies \(c_{L,E}(g)=c_{E+1,L-1}(3/g)\). At \(E_1\), \(3/E_1\) is the Galois conjugate, so \(c_{L,E}(E_1)=c_{E+1,L-1}(E_1)\).</div>
+<p class="proof" style="color:var(--chalk2)">The half-turn sends vertex \((N,Z)\) to \((E-Z,\,L-1-N)\); substitute \(x=3/g\), \(y=1/g\). Galois conjugation \(\sigma(E_1)=3/E_1\) maps the merges at \(E_1\) onto the merges at \(3/E_1\). ∎</p>
+<p>The word map is conjugation of compositions followed by reversal, a classical combinatorial move <span class="lab k" style="color:#6fd1b5">MacMahon</span>. What's new is that at a point of norm 3 it becomes a symmetry of the collisions. Two honest limits:</p>
+<ul>
+<li>It fails at \(-1\), which isn't its own "3-reciprocal": \(c_{2,2}(-1)=5\) but \(c_{3,1}(-1)=3\).</li>
+<li>It doesn't respect <em>first</em> merges. In the picture, \((2,2,2)\mid(4,1,1)\) merges for the first time at the very end, but its mirror merged after three letters. In counts, the first-return numbers are \(f_{3,3}=4\) but \(f_{4,2}=0\). The mirror turns prefix merges into suffix merges, and renewal only sees prefixes.</li>
+</ul>
+<p class="soft">Checked for this chapter: the Laurent identity on 300 random words at three rational values of \(g\), no failures.</p>
+</div>
+</div></section>
+
+<section class="band" id="c9"><div class="wrap">
+<div class="text">
+<h2>II.9 Renewal at E₁, formally checked</h2>
+<p>Cut a merging pair at every moment its prefixes merge. The pieces are <em>first-return pairs</em>, and the cut is unique. If \(Z=\sum c_{L,E}X^LY^E\) counts merging pairs, then \(F=1-1/Z\) counts first returns. A pair in grade \((L,E)\) weighs \(3^LP(u)P(v)=X^LY^E\) with \(X=3(1-\theta)^2\), \(Y=\theta^2\). The ties are the \(L=1\) part, and they weigh \(A(\theta)\). So the budget is</p>
+$$S(\theta)=A(\theta)+\sum_{L\ge2}f_{L,E}\,X^LY^E.$$
+<div class="thm"><span class="tag">Lemma II.9.1 (renewal with a window minimum)</span><span class="lab f">formally checked</span><br>If \(q_n>0\), \(q_n\ge\sum_bw_b\,q_{n-\ell_b}\) for \(n\ge m\) over finitely many blocks with \(1\le\ell_b\le m\) and \(w_b\ge0\), and \(\sum_bw_b>1\), then \(q_n\to\infty\).</div>
+<p class="proof">Put \(s=\sum w_b\) and \(\mu_n=\min(q_{n-m},\dots,q_{n-1})\). Then \(q_n\ge s\mu_n\ge\mu_n\), so \(\mu\) never decreases, and after \(m\) more steps every entry of the window is \(\ge s\mu_n\): \(\mu_{n+m}\ge s\mu_n\). ∎</p>
+<div class="thm"><span class="tag">Theorem II.9.2 (E₁ is exceptional up to 0.55)</span><span class="lab f">formally checked</span><br>There is \(z\in\mathbb Z_3\) with \(z^2+z+3=0\) and \(z\equiv2\bmod3\) such that \(Q_n(z)\to\infty\) for every \(\theta\in(\tfrac12,\tfrac{11}{20}]\). So \(\mu_{E_1}\) has no square-integrable density anywhere in that range.</div>
+<p>How it's checked. The inequality \(Q_n\ge\sum_b3^{\ell_b}P(u_b)P(v_b)Q_{n-\ell_b}\) for a prefix-free set of merging blocks is a Lean lemma (merged prefix plus colliding tails gives a colliding pair). The blocks are 40 ties and the 368 first-return pairs with \(L\le7\), \(E\le6\). A script writes them out, and the Lean kernel itself checks that each one merges in \(\mathbb Z[E_1]\), that the set is prefix-free, and that the weights add to more than 1 on eight pieces of \([\tfrac12,\tfrac{11}{20}]\) (smallest margin \(2.4\cdot10^{-3}\)). At \(\theta=11/20\) the sum is \(1.00625\). No native code. As non-vacuity checks, the kernel also confirms the same blocks sum to less than 1 at \(\theta=0.553\), and the ties alone to less than 1 at \(0.51\).</p>
+</div>
+<figure>
+<svg id="renew" viewBox="0 0 760 360" role="img" aria-label="The renewal budget S of theta at E1, falling through the line 1 near 0.55 to 0.56 depending on the window"></svg>
+<div class="ctrl">
+<label for="rl">length ≤ <input id="rl" type="range" min="2" max="17" step="1" value="7"> <span id="rlv" class="chalk" style="font-size:22px;color:var(--red)">7</span></label>
+<label for="re">excess ≤ <input id="re" type="range" min="0" max="14" step="1" value="6"> <span id="rev" class="chalk" style="font-size:22px;color:var(--red)">6</span></label>
+</div>
+<p id="renewmsg" class="soft" style="max-width:68ch"></p>
+<figcaption>The budget at \(E_1\), computed in your browser from the exact first-return counts \(f_{L,E}\) (\(L\le17\), \(E\le14\)). Grey dashed: the ties alone, which drop under 1 the moment \(\theta>\tfrac12\). Red: ties plus first returns in the window. Where the red curve is above 1, \(Q_n(E_1)\to\infty\). The window (7, 6) is the one the Lean proof uses.</figcaption>
+</figure>
+<div class="text">
+<div class="thm"><span class="tag">Fact II.9.3 (bigger windows)</span><span class="lab k">computer-assisted</span><br>Exact arithmetic in \(\mathbb Z[E_1]\), reviewed, not formally checked. Windows \((12,10)\), \((15,12)\), \((17,14)\) certify \(Q_n(E_1)\to\infty\) on \([\tfrac12,0.5599]\), \([\tfrac12,0.5613]\), \([\tfrac12,0.5621]\). Numerically the true threshold is about \(0.564\).</div>
+<p>And on the other side? Nothing. No \(\theta&lt;1\) is known where \(Q_n(E_1)\) stays bounded.</p>
+</div>
+</div></section>
+
+<section class="band board" id="c10"><div class="wrap"><div class="text">
+<h2>II.10 What E₁ teaches</h2>
+<p>Push \(Y\) through the complex embedding instead. The same series becomes \(Z=\sum3^iE_1^{-S_{i+1}}\in\mathbb C\), with terms of size \(3^{\,i-S_{i+1}/2}\).</p>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Theorem II.10.1 (the complex shadow)</span><span class="lab p" style="color:var(--redc)">proved; standard perpetuity facts</span><br>(i) \(Z\) converges almost surely exactly when \(\theta>\tfrac12\). (ii) For \(\theta>\tfrac12\) its law has no atoms. So two independent words almost surely have different shadows, and their carries run off to infinity.</div>
+<p>That doesn't settle anything, because the pairs that survive to level \(n\) are far from independent. But it puts the problem in a picture. Away from exact merges, the pair process at \(E_1\) is a walk on the lattice \(\mathbb Z[E_1]\subset\mathbb C\), and boundedness would follow from the next 3-adic digit of the carry being evenly spread under the survival weights. <span class="lab c" style="color:#c9a6ff">Conjecture E1-b</span> (the implication itself isn't proved either).</p>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Proposition II.10.2 (Garsia's trick is exactly critical)</span><span class="lab p" style="color:var(--redc)">proved</span><br>A nonzero prefix difference that vanishes mod \(3^n\) has complex size at least \(3^{(2n-1-S^*_{n-1})/2}\), with \(S^*=\max(S,S')\). That's "nonzero algebraic integers have norm \(\ge1\)", and it equals the size of one single term.</div>
+<p>For Bernoulli convolutions Garsia won because the Mahler measure matched the number of maps. Here the Mahler measure of \(x^2+x+3\) is 3, it matches the 3-adic contraction, and there are infinitely many letters. No room left. <span class="lab c" style="color:#c9a6ff">inference</span></p>
+<h3>Three collapse points</h3>
+<div style="overflow-x:auto;margin:1em 0;position:relative">
+<table style="border-collapse:collapse;min-width:600px;font-size:16px">
+<thead><tr style="text-align:left;border-bottom:1px solid #6f8d83"><th style="padding:6px 10px">point</th><th style="padding:6px 10px">what merges</th><th style="padding:6px 10px">threshold</th><th style="padding:6px 10px">what is proved</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #35574d"><td style="padding:6px 10px">\(-1\)</td><td style="padding:6px 10px">every pair with the same parity pattern</td><td style="padding:6px 10px">none: \(Q_n=(3\rho)^n\) for every \(\theta\)</td><td style="padding:6px 10px">proved (Chapter I)</td></tr>
+<tr style="border-bottom:1px solid #35574d"><td style="padding:6px 10px">\(D_2\), root of \(g^3+g^2+3\)</td><td style="padding:6px 10px">identities in a cubic field</td><td style="padding:6px 10px">about 0.53 to 0.54</td><td style="padding:6px 10px">formally checked on \((\tfrac12,0.501]\)</td></tr>
+<tr><td style="padding:6px 10px">\(E_1\), root of \(g^2+g+3\)</td><td style="padding:6px 10px">identities in \(\mathbb Q(\sqrt{-11})\): paths with a mirror</td><td style="padding:6px 10px">about 0.564</td><td style="padding:6px 10px">formally checked on \((\tfrac12,0.55]\)</td></tr>
+</tbody></table></div>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Conjecture E1-a</span><span class="lab c" style="color:#c9a6ff">conjecture</span><br>The threshold at \(E_1\) is exactly where the full first-return budget \(S(\theta)\) crosses 1: the exact merges alone decide it. The certified values \(0.5519\to0.5599\to0.5613\to0.5621\) climbing toward \(0.564\) are what you'd expect if it's true.</div>
+</div></div></section>
+
+<section class="band" id="hw2"><div class="wrap"><div class="text">
+<h2>Homework II: open problems</h2>
+<p class="soft">Same rules as before: nobody knows these.</p>
+<ol class="hw">
+<li><strong>Conjecture E.</strong> Prove \(M_3(k)\ge c^k\). Even \(M_3(k)/k^2\to\infty\) would be new.</li>
+<li>Is \(M_3(4)=141\), or bigger?</li>
+<li>Theorem C only uses "ν kills polynomials". Use the level-by-level parity to beat the real relaxation (about \(4.4k^2\)).</li>
+<li>Make one step of the splitting plan work: find a digit polynomial and a cut on a shortest pair where both hypotheses hold.</li>
+<li>Is \(M_q(2)\asymp q^{3/2}\)? Build pairs that short.</li>
+<li><strong>The other side at E₁.</strong> Prove \(\sup_nQ_n(E_1)&lt;\infty\) for some \(\theta&lt;1\). Even \(\theta=0.9\) is open.</li>
+<li>Prove Conjecture E1-a, or find a \(\theta\) where pairs that never merge make \(Q_n(E_1)\) grow on their own.</li>
+<li>Find a renewal structure that respects the mirror. Merge counts are symmetric, first returns aren't (\(f_{3,3}=4\), \(f_{4,2}=0\)).</li>
+<li>Other points of norm 3: roots \(\equiv2\bmod3\) of \(g^2+bg+3\) with \(b\equiv1\bmod3\), irreducible (\(b=1,-2,7,\dots\)). The mirror holds at each. How does the threshold depend on \(b\)?</li>
+<li><strong>Lean.</strong> Formalize Theorem C (Mathlib knows \(T_k(\cos x)=\cos kx\)) and the splitting lemma (pure integer arithmetic).</li>
+</ol>
+<p class="foot soft" style="margin-top:2em">Labels as in Chapter I, plus <span class="lab f">formally checked</span>: a Lean 4 theorem with standard axioms only, replayed by the Lean checker. Sources in the repository: the span theory note and the E1 note, and the Lean modules for the renewal proof.</p>
+</div></div></section>
+
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -427,6 +681,143 @@ document.getElementById("budget").innerHTML=rows.map(r=>`<div class="bar"><span>
   if(i<5){const t=el("text",{x:cx,y:cy-r+((R[i]-R[i+1])/2)+7,"text-anchor":"middle",fill:"currentColor","font-family":"Caveat","font-size":i<3?21:17},s);t.textContent=`shell ${i+1}`}});
  el("circle",{cx,cy,r:6,fill:"var(--red)"},s);
  const t=el("text",{x:cx+12,y:cy+6,fill:"var(--red)","font-family":"Caveat","font-size":22},s);t.textContent="−1";
+}
+
+
+// ================= Chapter II =================
+// ---- hero: staircases and mirrored paths ----
+{const s=document.getElementById("twins");
+ const xs=[1,16,18,31,52,61],ys=[19,22,54,55,62,63];
+ const X=i=>30+i*36,Y=v=>300-v*4.1;
+ el("line",{x1:22,y1:300,x2:222,y2:300,stroke:"#b9cbc2","stroke-width":1.5},s);
+ el("line",{x1:22,y1:300,x2:22,y2:28,stroke:"#b9cbc2","stroke-width":1.5},s);
+ const pl=(a,c)=>{el("polyline",{points:a.map((v,i)=>X(i)+","+Y(v)).join(" "),fill:"none",stroke:c,"stroke-width":3},s);a.forEach((v,i)=>el("circle",{cx:X(i),cy:Y(v),r:4.5,fill:c},s))};
+ pl(xs,"#f1f4ee");pl(ys,"#ff7b86");
+ el("ellipse",{cx:X(5),cy:Y(62),rx:14,ry:12,fill:"none",stroke:"#e6c770","stroke-width":2},s);
+ const t1=el("text",{x:30,y:24,fill:"#f1f4ee","font-family":"Caveat","font-size":21},s);t1.textContent="partial sums, level by level";
+ el("line",{x1:X(5)-6,y1:Y(62)+14,x2:178,y2:236,stroke:"#e6c770","stroke-width":1.5},s);
+ const t2=el("text",{x:124,y:254,fill:"#e6c770","font-family":"Caveat","font-size":20},s);t2.textContent="61 and 63:";
+ const t2b=el("text",{x:124,y:276,fill:"#e6c770","font-family":"Caveat","font-size":20},s);t2b.textContent="almost touching";
+ const t3=el("text",{x:30,y:322,fill:"#b9cbc2","font-family":"Caveat","font-size":19},s);t3.textContent="order 3, span 63";
+ // right: paths
+ const U=38,ox=262,oy=250;
+ const path=(str,o,c,dx,dy)=>{let n=0,z=0,p=[[n,z]];for(const b of str){if(b==="1")n++;else z++;p.push([n,z])}
+   el("polyline",{points:p.map(([a,b])=>(o[0]+a*U+dx)+","+(o[1]-b*U+dy)).join(" "),fill:"none",stroke:c,"stroke-width":3,"stroke-linejoin":"round"},s)};
+ for(let a=0;a<=4;a++)for(let b=0;b<=3;b++)el("circle",{cx:ox+a*U,cy:oy-b*U,r:2,fill:"#6f8d83"},s);
+ path("01010",[ox,oy],"#f1f4ee",-2,-2);path("00011",[ox,oy],"#ff7b86",2,2);
+ path("10101",[ox,oy],"#f1f4ee",-2,-2);
+ s.lastChild.setAttribute("stroke-dasharray","5 5");s.lastChild.setAttribute("opacity",".6");
+ path("00111",[ox,oy],"#ff7b86",2,2);
+ s.lastChild.setAttribute("stroke-dasharray","5 5");s.lastChild.setAttribute("opacity",".6");
+ const t4=el("text",{x:262,y:24,fill:"#f1f4ee","font-family":"Caveat","font-size":21},s);t4.textContent="two paths, one vertex sum";
+ const t5=el("text",{x:262,y:284,fill:"#b9cbc2","font-family":"Caveat","font-size":19},s);t5.textContent="solid: a merge at E₁";
+ const t6=el("text",{x:262,y:306,fill:"#b9cbc2","font-family":"Caveat","font-size":19},s);t6.textContent="dashed: its mirror,";
+ const t7=el("text",{x:262,y:328,fill:"#b9cbc2","font-family":"Caveat","font-size":19},s);t7.textContent="also a merge";
+}
+
+// ---- span bars ----
+{const d=[[1,8,6,""],[2,21,15,""],[3,63,31,""],[4,141,54,"≥ "]],mx=150;
+ document.getElementById("spans").innerHTML=d.map(([k,m,c,g])=>`<div class="bar"><span>k = ${k}: ${g}${m}</span><div class="track" style="position:relative"><i class="mar" style="width:${(m/mx*100).toFixed(2)}%${g?";opacity:.55":""}"></i><span class="tick" style="left:${(c/mx*100).toFixed(2)}%" title="Theorem C: ${c}"></span></div></div>`).join("");
+}
+
+// ---- walls at k = 3 ----
+{const d=[["Theorem C",31,"tie"],["Markov ceiling",37,"tie"],["real letters",39.6,"tie"],["the truth",63,"mar"]];
+ document.getElementById("walls").innerHTML=d.map(([n,v,c])=>`<div class="bar"><span>${n}: ${v}</span><div class="track"><i class="${c}" style="width:${(v/66*100).toFixed(2)}%"></i></div></div>`).join("");
+}
+
+// ---- two dominations ----
+{const s=document.getElementById("dom"),W=400,x0=20,w=[1,3,9,27,81,243],sc=W/243;
+ const lab=(x,y,t,c,f)=>{const e=el("text",{x,y,fill:c||"#f1f4ee","font-family":"Caveat","font-size":f||21},s);e.textContent=t};
+ lab(x0,26,"ordinary size");
+ el("rect",{x:x0,y:38,width:243*sc,height:22,rx:4,fill:"#ff7b86"},s);lab(x0+6,55,"top level: 243","#1f3c34",19);
+ let x=x0;w.slice(0,5).forEach((v,i)=>{el("rect",{x,y:68,width:Math.max(v*sc-1,1.2),height:22,rx:2,fill:["#6f8d83","#7f9c92","#8fb7a6","#a6c6b8","#bcd4c9"][i]},s);x+=v*sc});
+ lab(x+8,85,"all the rest: 121","#b9cbc2",19);
+ lab(x0,150,"3-adic size");
+ const sup=["","⁻¹","⁻²","⁻³","⁻⁴","⁻⁵"];
+ w.forEach((v,i)=>{const L=W/v,y=162+i*32;el("rect",{x:x0,y,width:Math.max(L,1.5),height:22,rx:3,fill:i?"#6f8d83":"#ff7b86"},s);if(i)lab(x0+Math.max(L,1.5)+8,y+17,`level ${i}: 3${sup[i]}`,"#b9cbc2",19);else lab(x0+6,y+17,"bottom level: the only unit","#1f3c34",19)});
+}
+
+// ---- Chebyshev squeeze ----
+{const s=document.getElementById("cheb"),ck=document.getElementById("ck"),cn=document.getElementById("cn"),cnv=document.getElementById("cnv"),msg=document.getElementById("chebmsg");
+ const truth={1:8,2:21,3:63,4:141,5:null};
+ const Tk=(k,u)=>{let a=1,b=u;if(k===0)return 1;for(let n=1;n<k;n++){const c=2*u*b-a;a=b;b=c}return b};
+ function draw(){
+  const k=+ck.value,N=+cn.value;cnv.textContent=N;
+  const c=Math.cos(Math.PI/(2*k)),B=1+4/(1-c),A=N-4/(1-c);
+  const M=truth[k],xmax=Math.max(N,M&&M<=160?M:0,B<=160?B:0)*1.08+2;
+  s.innerHTML="";
+  const X=x=>50+(x/xmax)*690,Y=v=>165-v*95,cl=v=>Math.max(-1.6,Math.min(1.6,v));
+  el("rect",{x:X(0),y:Y(1),width:690,height:Y(-1)-Y(1),fill:"currentColor",opacity:.07},s);
+  [1,-1].forEach(v=>el("line",{x1:X(0),y1:Y(v),x2:740,y2:Y(v),stroke:"currentColor","stroke-dasharray":"4 5",opacity:.4},s));
+  el("line",{x1:X(0),y1:Y(0),x2:740,y2:Y(0),stroke:"currentColor",opacity:.35},s);
+  let d="";for(let j=0;j<=400;j++){const x=1+(N-1)*j/400,u=-1+2*(x-A)/(N-A);d+=(j?"L":"M")+X(x).toFixed(1)+" "+Y(cl(Tk(k,u))).toFixed(1)}
+  el("path",{d,fill:"none",stroke:"var(--red)","stroke-width":3.2},s);
+  const ok=N<=B;
+  el("circle",{cx:X(N),cy:Y(1),r:6,fill:"var(--red)"},s);el("circle",{cx:X(N-2),cy:Y(0),r:6,fill:"currentColor"},s);
+  const t=(x,y,str,o)=>{const e=el("text",Object.assign({x,y,fill:"currentColor","font-family":"Caveat","font-size":20},o||{}),s);e.textContent=str;return e};
+  t(X(N)+8,Y(1)-8,"P = 1 at N",{"text-anchor":X(N)>620?"end":"start"});
+  t(X(N-2)-12,Y(0)-14,"P = 0 at N − 2",{"text-anchor":"end",style:"paint-order:stroke;stroke:var(--bg);stroke-width:5px"});
+  el("line",{x1:X(1),y1:300,x2:X(1),y2:292,stroke:"currentColor"},s);t(X(1),318,"1",{"text-anchor":"middle"});
+  el("line",{x1:X(0),y1:300,x2:740,y2:300,stroke:"currentColor",opacity:.5},s);
+  if(B<xmax){el("line",{x1:X(B),y1:296,x2:X(B),y2:304,stroke:"currentColor","stroke-width":2},s);t(X(B),322,"bound "+B.toFixed(1),{"text-anchor":"middle","font-size":18})}
+  if(M&&M<xmax){el("line",{x1:X(M),y1:288,x2:X(M),y2:306,stroke:"var(--red)","stroke-width":3},s);t(X(M),282,(k===4?"≥ ":"")+"true "+M,{"text-anchor":"middle",fill:"var(--red)"})}
+  if(!ok&&A>1){el("line",{x1:X(A),y1:40,x2:X(A),y2:292,stroke:"currentColor","stroke-dasharray":"3 5",opacity:.6},s);t(X(A)+6,48,"A",{})}
+  t(56,30,ok?"inside the band on all of [1, N]: a valid test function":"bursts out of the band on [1, A): the argument goes silent",{fill:ok?"currentColor":"var(--red)","font-size":21});
+  msg.textContent=ok?`N = ${N} ≤ ${B.toFixed(2)}: the top level jumps by exactly 1 while every lower level moves by at most 2, so the levels below can pay at most 3ᵗ − 1 < 3ᵗ. No tangent pair of order ${k} has span ${N}.`
+   :`N = ${N} > ${B.toFixed(2)}: the stretched polynomial is no longer bounded by 1 on [1, N], so Theorem C says nothing here.${M?` The true shortest span is ${k===4?"at least ":""}${M}.`:""}`;
+ }
+ ck.addEventListener("change",draw);cn.addEventListener("input",draw);draw();
+}
+
+// ---- mirror paths ----
+{const s=document.getElementById("mirror"),U=66;
+ const t=(x,y,str,o)=>{const e=el("text",Object.assign({x,y,fill:"#f1f4ee","font-family":"Caveat","font-size":21},o||{}),s);e.textContent=str;return e};
+ function panel(ox,oy,nx,nz,ps,title,mark){
+  for(let a=0;a<=nx;a++)el("line",{x1:ox+a*U,y1:oy,x2:ox+a*U,y2:oy-nz*U,stroke:"#35574d"},s);
+  for(let b=0;b<=nz;b++)el("line",{x1:ox,y1:oy-b*U,x2:ox+nx*U,y2:oy-b*U,stroke:"#35574d"},s);
+  ps.forEach(([str,c,dd,name],j)=>{let n=0,z=0;const p=[[n,z]];for(const b of str){if(b==="1")n++;else z++;p.push([n,z])}
+   el("polyline",{points:p.map(([a,b])=>(ox+a*U+dd)+","+(oy-b*U+dd)).join(" "),fill:"none",stroke:c,"stroke-width":4,"stroke-linejoin":"round","stroke-linecap":"round"},s);
+   p.forEach(([a,b])=>el("circle",{cx:ox+a*U+dd,cy:oy-b*U+dd,r:4,fill:c},s));
+   t(ox+nx*U+14,oy-nz*U+14+j*26,name,{fill:c,"font-size":20})});
+  el("circle",{cx:ox+nx*U,cy:oy-nz*U,r:9,fill:"none",stroke:"#e6c770","stroke-width":2},s);
+  if(mark){el("circle",{cx:ox+mark[0]*U,cy:oy-mark[1]*U,r:11,fill:"none",stroke:"#e6c770","stroke-width":2.5,"stroke-dasharray":"4 3"},s);t(ox+mark[0]*U-12,oy-mark[1]*U-16,"merged already",{fill:"#e6c770","font-size":19,"text-anchor":"end"})}
+  t(ox,oy+30,title,{fill:"#b9cbc2","font-size":19});
+ }
+ panel(50,270,2,3,[["01010","#f1f4ee",-3,"(2,2,2)"],["00011","#ff7b86",3,"(4,1,1)"]],"grade (3, 3): right = a letter ends, up = excess");
+ panel(440,270,3,2,[["10101","#f1f4ee",-3,"(1,2,2,1)"],["00111","#ff7b86",3,"(3,1,1,1)"]],"grade (4, 2)",[2,2]);
+ el("path",{d:"M300 150 C 340 110, 380 110, 420 150",fill:"none",stroke:"#b9cbc2","stroke-width":2,"marker-end":"url(#ah2)"},s);
+ t(360,86,"half-turn,",{"text-anchor":"middle","fill":"#b9cbc2","font-size":20});t(360,106,"swap the axes",{"text-anchor":"middle","fill":"#b9cbc2","font-size":20});
+ // arrow marker defined in the sculpture svg; define locally too
+ const df=el("defs",{},s),mk=el("marker",{id:"ah2",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto"},df);el("path",{d:"M0 0L10 5L0 10z",fill:"#b9cbc2"},mk);
+}
+
+// ---- renewal budget at E1 ----
+{const F=[[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,2,4,6,8,10,12,14,16,18,20,22,24,26],[0,0,0,2,6,10,14,18,22,26,30,34,38,42,46],[0,0,0,2,10,26,48,74,104,138,176,218,264,314,368],[0,0,0,0,4,30,80,162,262,378,510,658,822,1002,1198],[0,0,0,0,2,20,84,246,518,906,1392,1982,2684,3506,4456],[0,0,0,0,0,16,94,392,1024,2136,3786,5960,8696,12020,15960],[0,0,0,0,0,2,46,292,1290,3496,7522,13710,22330,33490,47520],[0,0,0,0,0,0,28,264,1348,5216,14176,30528,56742,94206,144480],[0,0,0,0,0,0,2,134,1078,5466,19870,55480,121068,227340,383412],[0,0,0,0,0,0,0,52,674,4720,24296,81682,221578,490138,934126],[0,0,0,0,0,0,0,42,428,3784,21838,100366,340934,914904,2039510],[0,0,0,0,0,0,0,20,160,2054,17068,98954,429594,1487026,3901046],[0,0,0,0,0,0,0,0,122,1374,12430,84650,457770,1860650,6417802],[0,0,0,0,0,0,0,0,40,672,7340,61494,397094,2062600,8304302],[0,0,0,0,0,0,0,0,0,422,4828,44484,327446,1946872,9381050]];
+ const s=document.getElementById("renew"),rl=document.getElementById("rl"),re=document.getElementById("re"),msg=document.getElementById("renewmsg");
+ const Ad=t=>3*(1-t)/(1+t);
+ const S=(t,Lm,Em)=>{const X=3*(1-t)**2,Y=t*t;let v=Ad(t);for(let L=2;L<=Lm;L++)for(let E=0;E<=Em;E++)if(F[L-1][E])v+=F[L-1][E]*X**L*Y**E;return v};
+ const t0=0.5,t1=0.58,X=t=>60+(t-t0)/(t1-t0)*680,Yv=v=>320-(v-0.8)/0.42*300;
+ function draw(){
+  const Lm=+rl.value,Em=+re.value;document.getElementById("rlv").textContent=Lm;document.getElementById("rev").textContent=Em;
+  s.innerHTML="";
+  const t=(x,y,str,o)=>{const e=el("text",Object.assign({x,y,fill:"currentColor","font-family":"Caveat","font-size":19},o||{}),s);e.textContent=str;return e};
+  [0.9,1.1,1.2].forEach(v=>{el("line",{x1:60,y1:Yv(v),x2:740,y2:Yv(v),stroke:"currentColor",opacity:.12},s);t(52,Yv(v)+6,v.toFixed(1),{"text-anchor":"end","font-size":17})});
+  el("line",{x1:60,y1:Yv(1),x2:740,y2:Yv(1),stroke:"currentColor","stroke-width":1.6},s);t(52,Yv(1)+6,"1",{"text-anchor":"end"});
+  [0.5,0.52,0.54,0.56,0.58].forEach(v=>{el("line",{x1:X(v),y1:320,x2:X(v),y2:326,stroke:"currentColor"},s);t(X(v),344,v.toFixed(2),{"text-anchor":"middle","font-size":17})});
+  el("line",{x1:60,y1:320,x2:740,y2:320,stroke:"currentColor",opacity:.5},s);
+  const mk=[[0.55,"Lean: 0.55","var(--blu)"],[0.5621,"certified 0.5621","currentColor"],[0.564,"numerical ≈ 0.564","currentColor"]];
+  mk.forEach(([v,l,c],i)=>{el("line",{x1:X(v),y1:26,x2:X(v),y2:320,stroke:c,"stroke-dasharray":i?"3 5":"",opacity:i?.55:.9,"stroke-width":i?1.2:2},s);t(X(v)+(i===2?6:-6),40+i*24,l,{fill:c,"text-anchor":i===2?"start":"end","font-size":18,style:"paint-order:stroke;stroke:var(--bg);stroke-width:6px"})});
+  let da="",ds="";for(let j=0;j<=160;j++){const th=t0+(t1-t0)*j/160;da+=(j?"L":"M")+X(th).toFixed(1)+" "+Yv(Ad(th)).toFixed(1);ds+=(j?"L":"M")+X(th).toFixed(1)+" "+Yv(S(th,Lm,Em)).toFixed(1)}
+  el("path",{d:da,fill:"none",stroke:"currentColor","stroke-dasharray":"6 6",opacity:.55,"stroke-width":2},s);
+  el("path",{d:ds,fill:"none",stroke:"var(--red)","stroke-width":3.4},s);
+  t(X(0.57),Yv(Ad(0.57))-12,"ties alone",{"text-anchor":"middle","font-size":18});
+  let lo=t0,hi=t1;if(S(t0,Lm,Em)<=1+1e-12)hi=t0;else{for(let i=0;i<60;i++){const m=(lo+hi)/2;if(S(m,Lm,Em)>1)lo=m;else hi=m}}
+  el("circle",{cx:X(hi),cy:Yv(1),r:6.5,fill:"var(--red)"},s);
+  const s55=S(0.55,Lm,Em);
+  msg.textContent=hi<=t0+1e-9?`Window (${Lm}, ${Em}) has no first returns: the ties alone, and no room above ½.`
+   :`Window (${Lm}, ${Em}): S crosses 1 at θ ≈ ${hi.toFixed(4)}; S(0.55) = ${s55.toFixed(5)}.`+(Lm===7&&Em===6?" This is the Lean window: 368 first returns, proved up to 0.55 with margin.":"")+(Lm===17&&Em===14?" This is the largest certified window (0.5621).":"");
+ }
+ rl.addEventListener("input",draw);re.addEventListener("input",draw);draw();
 }
 }
 </script>
