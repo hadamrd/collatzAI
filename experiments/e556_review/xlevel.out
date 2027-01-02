@@ -1,0 +1,18 @@
+[run_capped] mem=4G rss<=4G cores=4 (0,1,2,3) timeout=1800s nice=10 :: python3 r2.py x 2,4,6,10 12
+[x] m=2 k=12 len=20 T=56 degD=54 factors(deg,mult)=[(1, 1), (1, 1), (1, 2), (50, 1)]
+   target factor deg 50 even=True irreducible-cert(mod p)=True primes=[5, 7, 11]
+   roots on target: ['0.8684299085477039868505361', '0.8684299085477039868505361']; |s|-sqrt3/2 = ['0.00240450476327', '0.00240450476327']; min |root| of factor = 0.868429908548
+   Hensel: v3(f(a))=400, v3(f'(a))=2, certified=True; b mod 3 = 2  (1.9s)
+[x] m=4 k=12 len=22 T=64 degD=62 factors(deg,mult)=[(1, 1), (1, 1), (1, 2), (58, 1)]
+   target factor deg 58 even=True irreducible-cert(mod p)=True primes=[5, 11, 13, 17]
+   roots on target: ['0.8661070981735663954711211', '0.8661070981735663954711211']; |s|-sqrt3/2 = ['8.16943891277e-5', '8.16943891277e-5']; min |root| of factor = 0.866107098174
+   Hensel: v3(f(a))=401, v3(f'(a))=2, certified=True; b mod 3 = 2  (3.3s)
+[x] m=6 k=12 len=24 T=72 degD=70 factors(deg,mult)=[(1, 1), (1, 1), (1, 2), (66, 1)]
+   target factor deg 66 even=True irreducible-cert(mod p)=True primes=[5, 7, 11, 13]
+   roots on target: ['0.8660282704343349742421029', '0.8660282704343349742421029']; |s|-sqrt3/2 = ['2.86664989633e-6', '2.86664989633e-6']; min |root| of factor = 0.866028270434
+   Hensel: v3(f(a))=400, v3(f'(a))=2, certified=True; b mod 3 = 2  (5.5s)
+[x] m=10 k=12 len=28 T=88 degD=86 factors(deg,mult)=[(1, 1), (1, 1), (1, 2), (82, 1)]
+   target factor deg 82 even=True irreducible-cert(mod p)=True primes=[5, 11, 13, 17, 19, 23, 29, 31, 37]
+   roots on target: ['0.8660254073271688463270399', '0.8660254073271688463270399']; |s|-sqrt3/2 = ['3.54273019956e-9', '3.54273019956e-9']; min |root| of factor = 0.866025407327
+   Hensel: v3(f(a))=400, v3(f'(a))=2, certified=True; b mod 3 = 2  (12.0s)
+[run_capped] exit=0 wall=24s

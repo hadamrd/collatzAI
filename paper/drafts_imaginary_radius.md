@@ -65,7 +65,7 @@ D_{u,v}(−3/4) < 0 (exact Fractions, e546), so D_{u,v} has a root σ ∈ (−0.
 of modulus in (√3/2, √0.7501] = (0.866025, 0.866083]. Along the family (3, 2^m, 1, 1) | (1, 1, 2^m, 3) the negative roots
 tend to −3/4 (e1_theory §10.3, infinite-word limit), so the imaginary roots tend to ±i√3/2. Hence √3/2 is sharp for the
 statement "no merges at any algebraic g ≠ 0 with a purely imaginary conjugate of modulus ≤ R".
-*Caveat (sharpened by the review).* Sharpness is for algebraic g in general. Whether it is sharp for **admissible** g (a root ≡ 2 mod 3 in ℤ₃) is
+*Caveat (sharpened by the review).* Sharpness is for algebraic g in general. (Forward pointer: §6 settles admissible sharpness up to 8.4e−37, and fully under a CONJ.) Whether it is sharp for **admissible** g (a root ≡ 2 mod 3 in ℤ₃) is
 not settled here: square roots of units ≡ 2 mod 3 do not exist in ℤ₃, so admissible factors of D_{2u,2v} must come from
 roots ≡ 1 mod 3 of the factors of D_{u,v}. The referee checked m = 1..7: the family-B factor carrying the root near −3/4 has roots mod 3 only at 0 (singular) and 2 (simple), never at 1, and f(x²) is irreducible. So the doubled family B gives **no admissible point** (VERIFIED, m ≤ 7), and sharpness for admissible g is open.
 *Non-vacuity at admissible points (review):* x⁴ + 5x² + 3 is irreducible, has conjugates ±0.835i (and moduli 2.074), and a simple root ≡ 2 mod 3, so a Hensel root g ≡ 2 mod 3 exists; Prop A excludes merges there, and Theorem 10.7 does not reach it. Likewise 7x² + 5 (conjugates ±0.845i).
@@ -106,7 +106,7 @@ for d = 1, 2, 3, 4, and ℓ − (2/25)S′ − 3R⁵/(3 − R) = +0.241 for d �
   with threshold (4t + 3)(t − 1) > 0; letter doubling is the word-level version.
 - Prop B is conservative (INFERENCE, review DP): the true real-part gap grows off the axis (at R = 0.85: +0.077 at α = 0,
   +0.130 at α = 0.08, +0.179 at α = 0.15). The method's own limits: α_max(4/5) = 0.08221, R_max(0.08) = 0.80142.
-- Not addressed: the least non-real radius (data 0.863 near arg 2.15), admissible sharpness, twisted coincidences
+- Not addressed: the least non-real radius (data 0.863 near arg 2.15), admissible sharpness (later: §6), twisted coincidences
   (unequal totals).
 
 ## Review (fresh referee, 2027-01-02): no claim FAILS
@@ -139,9 +139,9 @@ admissible; the naive "f(2) ≡ 0 mod 3" test disagrees with the Hensel test on 
 Pattern: the near-extremal factors have h(y) ≡ y^j(y − 1)² mod 3 (a double root at y ≡ 1), and the lift fails.
 
 **Reading.** Admissible imaginary-axis merges are rare (2 of 203), but the least admissible modulus is falling
-(1.180 → 0.947), so the data do **not** support a gap above √3/2 for admissible g. Open (CONJ neither way).
+(1.180 → 0.947), so the data do **not** support a gap above √3/2 for admissible g. Open (CONJ neither way). **CORRECTION (later the same day):** superseded by §6, which gives admissible imaginary roots within 8.4e−37 of √3/2; the rarity at T ≤ 14 was a small-T effect.
 
-## 6. Admissible sharpness by splicing (2027-01-02, e556, e556b; DRAFT, not yet reviewed)
+## 6. Admissible sharpness by splicing (2027-01-02, e556, e556b, e556_review; reviewed, no substantive claim fails)
 
 **Concatenation identity** (PROVED, one line from the definition W_u(x) = Σ_i 3^i x^{T−S_{i+1}}):
 W_{uu'}(x) = x^{T'}·W_u(x) + 3^{L}·W_{u'}(x), with L = len u and T' = total of u'. Hence for pairs (u₁, v₁), (u₂, v₂) of
@@ -153,19 +153,19 @@ equal (L, T) and a common middle w, D_{u₁wu₂, v₁wv₂} = x^{T_w + T₂}·D
 **Construction.** Ingredient (u₁, v₁) = (4, 1, 2) | (1, 5, 1): D₁ = −y(y − 1)²(y³ + 2y² + 3y + 3), and the cubic has a
 simple root α ≡ 1 mod 3 in ℤ₃ (Hensel). Family B (u₂, v₂) = (3, 2^m, 1, 1) | (1, 1, 2^m, 3), real roots σ_m → −3/4 from
 below (e1_theory §10.3). Splice with w = 1^k:
-  P_m(y) = y^{k + 2m + 7}·D₁(y) + 3^{3 + k}·D_B(y),
+  P_m(y) = y^{k + 2m + 5}·D₁(y) + 3^{3 + k}·D_B(y),
 and double every letter: f_m(x) = P_m(x²) = D_{U,V}(x), U = 2·(u₁ 1^k u₂), V = 2·(v₁ 1^k v₂) (equal length and total; first
 letters 8 ≠ 2, last letters 2 ≠ 6).
 
-**(a) Complex side** (PROVED (paper), sketch): near −3/4 the first term is y^{2m+k+7}·O(1) while D_B, normalised as in the
+**(a) Complex side** (PROVED (paper) after review; the referee wrote out the normalisation: 3^{−(m+2)}D_B → F(y) = −y(4y + 3)(y − 1)/(3(3 − y²)) uniformly on compacts of |y| < √3, simple zero at −3/4; the splice term over 3^{m+5+k} is O((|y|/3)^k (y²/3)^m), the same order as the family-B tail error; IVT then gives σ′_m → −3/4, and Prop A gives σ′_m < −3/4; observed rate 3/16 per step of m; CORRECTION (review): the exponent is k + 2m + 5, since T(u₂) = 2m + 5, not k + 2m + 7 as first written): near −3/4 the first term is y^{2m+k+7}·O(1) while D_B, normalised as in the
 family-B limit, converges to a function with a simple zero at −3/4; the extra term is smaller by |y|^{2m}/3^m → 0. So P_m
 has a real root σ′_m → −3/4, and f_m has the roots ±i√|σ′_m|, of modulus → √3/2 (and > √3/2 by Prop A).
 
-**(b) 3-adic side** (PROVED (paper)): P_m(α) = 3^{3+k}·D_B(α) and P′_m(α) = α^{k+2m+7}·D₁′(α) + O(3^{3+k}), with
+**(b) 3-adic side** (PROVED (paper)): P_m(α) = 3^{3+k}·D_B(α) and P′_m(α) = α^{k+2m+5}·D₁′(α) + O(3^{3+k}), with
 c = v₃(D₁′(α)) finite and independent of m. So for 3 + k > 2c, Hensel gives a root α′_m ≡ α ≡ 1 mod 3 of P_m, uniformly in
-m; then ±√α′_m are roots of f_m in ℤ₃, one ≡ 2 mod 3.
+m (review: α ≡ 19 mod 27, c = 4, so k ≥ 6 suffices; v₃(α′_m − α) ≥ 3 + k − c ≥ 11 > 2 = v₃(α − 1), so α′_m ≠ 1, 0 and α′_m is a root of P_m/(y(y − 1)); observed v₃(α′ − α) = 13); then ±√α′_m are roots of f_m in ℤ₃, one ≡ 2 mod 3.
 
-**(c) Same factor** (VERIFIED, exact, m = 2..10, k = 12; minimal k = 2 at m = 3): the irreducible factor of P_m carrying σ′_m
+**(c) Same factor** (computer-assisted, exact; CORRECTION (review): the committed e556 ran m = 2..8 at the P level and e556b m = 2, 4, 6, 8, 10 at the x level, not "m = 2..10" at both; the referee's e556_review/r4.py certifies h_m = P_m/(y(y − 1)) irreducible by mod-p factor-degree sets for every m = 2..48 at k = 12, j = 1 always, independently of sympy's factor_list; h(x²) is irreducible because h has a negative real root; minimal k = 2 at m = 3, and the k = 0, 1 failures are rigorous by a complete residue-tree search, r3.py): the irreducible factor of P_m carrying σ′_m
 is P_m/(y(y − 1)^j), degree deg P_m − 2, and it carries a Hensel root ≡ 1 mod 3. On the doubled words directly (e556b, no
 reduction used): the factor of f_m with the imaginary root is even and has a Hensel root ≡ 2 mod 3:
 
@@ -180,7 +180,9 @@ reduction used): the factor of f_m with the imaginary root is even and has a Hen
 (|s| from exact bisection of h(y) = f_m(√y) on rationals, 110 halvings.) Wrong variant: without padding (k = 0, and k = 1 at
 m = 3) the factor is NOT admissible.
 
-**Consequence.** The admissible imaginary-axis radius lies in [√3/2, √3/2 + 3.6·10⁻⁹] (Prop A + m = 10; computer-assisted,
-exact). It equals √3/2 if (c) holds for infinitely many m (CONJ: P_m/(y(y − 1)^j) is irreducible for all m ≥ 2). Reading:
-admissibility is not an obstruction to sharpness; the e553 rarity (2 of 203) was a small-T effect, since admissible
-factors with small imaginary roots need long words (length ≥ 20 here).
+**Definition.** The admissible imaginary-axis radius is inf |s| over purely imaginary conjugates s of admissible g (a root
+≡ 2 mod 3 in ℤ₃) at which two distinct equal-(L, T) words merge.
+
+**Consequence.** The admissible imaginary-axis radius lies in [√3/2, √3/2 + 8.4·10⁻³⁷] (Prop A + m = 48, e556_review/r4.py;
+computer-assisted, exact; the m = 10 value 3.6·10⁻⁹ from e556b was the first version). It equals √3/2 if (c) holds for infinitely many m (CONJ: h_m is irreducible for infinitely many m; only "σ′_m and α′_m in the same ℚ-factor" is needed. Review: mod 2, 5, 7 degree patterns look random, mod 5 always has a linear factor for m ≤ 40, and no 3-adic Newton-polygon argument can work since h has a root in ℚ₃). Reading:
+admissibility is not an obstruction to sharpness; the e553 rarity (2 of 203) was a small-T effect, (INFERENCE; review: not shown that long words are needed, since m = 3, k = 2 already works at length 11, T = 40 after doubling).
