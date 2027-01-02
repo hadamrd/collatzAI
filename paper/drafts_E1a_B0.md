@@ -1,3 +1,9 @@
+> **CORRECTION (2027-01-02, fresh review; see the review section at the end).** The headline below overstates the evidence. Corrected headline: **E1-a stays CONJ. The data are consistent at the ~1e−3 level in θ (INFERENCE), and depths k ≤ 17 cannot test below that.** Specifically:
+> - "λ_k < Λ_k with shrinking gap" is not evidence for E1-a. The two numbers are on different footings: even the pure closed part (ζ_k = z_{k+1}/z_k) sits above Λ_k at every tested (θ, k).
+> - The support cone a+1 ≤ 2b, b+1 ≤ 2a is **false** (irreducible E1 pair of content (20,10), rechecked exactly). Shells 19–25 are therefore "known cells only", not complete.
+> - The claimed agreement "to ~5e−4" fails: the direct extrapolation is still rising.
+> - θ_B ∈ [0.5633, 0.5643] is INFERENCE, with 0.5634 its low end. The rigorous bound stays θ_B ≥ 0.562955.
+
 # CONJ E1-a tested with the symmetric object B₀ (draft, e538; 2027-01-02)
 
 Context: drafts_mirror_renewal.md (B = {RR, UU} ∪ B₀, K = 1/(1 − x − y − B₀), Prop 4.1, Cor 4.2), e1_theory §3
@@ -232,3 +238,38 @@ $R python e538_B0_asymptotics.py direct -2 15 0.5,0.51,0.5125,0.515,0.5175,0.52
 $R python e538_B0_asymptotics.py analyze               # ~2 s
 ```
 (--cores=2 so that the single-threaded job is not pinned to the same core as another agent's job.)
+
+
+---
+
+## Review (2027-01-02, fresh referee): rigorous chain HOLDS; interpretation FAILS; support cone FALSE
+
+| claim | verdict | label |
+|---|---|---|
+| θ_c ≥ θ_B and λ ≥ Λ ≥ Λ_k | HOLDS | PROVED (paper) |
+| λ_k < Λ_k as evidence for E1-a | FAILS as interpretation | VERIFIED as a number only |
+| root strictly inside B₀'s domain | HOLDS WITH CAVEATS | INFERENCE, weakly supported |
+| support cone | FAILS | false (explicit counterexample) |
+| agreement to ~5e−4 | FAILS | — |
+
+**(1) Rigorous side.** Q_n ≥ z_n, with Σ z_n s^n = 1 + sX·K(sX, Y); Cauchy–Hadamard and Pringsheim finish it. The referee rebuilt Q_n from the cached λ_k and matched an independent exact Q_n(E1) for n ≤ 6, so the indexing is correct. Wording fixes:
+- Λ is 1/radius. ("Least root" presumes the root lies inside the domain.)
+- Λ_k is the n → ∞ rate of merges whose irreducible factors have R-length ≤ k, not the rate of "merges of length ≤ k+1".
+
+**(1′) Why the rate test is uninformative.** The same-footing closed quantity is ζ_k = z_{k+1}/z_k. It exceeds Λ_k at every tested (θ, k) (by 1.3–3.7e−4 at k = 15), because a renewal ratio approaches its asymptote from above. And λ_k < ζ_k as well. Near θ_c the increments of Q_n are almost entirely non-merged pairs: at θ = 0.5625, z_n ≈ 0.63 is flat while Q_16 = 5.77. Row 15 is cut at b ≤ 14, which biases Λ_15 low by ≈ 1.2e−4. Under an E1-a failure with θ_c − θ_B ≈ 5e−4, the open excess rate would only be ≈ 1e−3 and would first show up beyond depth 17. So the data cannot separate the two cases.
+
+**A better same-footing test (suggested).** The open-excursion weights o_j = [x^j](Q/Z) are positive and decreasing for j ≤ 16 at all six θ. Their ratio rises toward 1 (0.9906 at ½, 0.9973 at 0.5625) and seems to converge to a positive constant. That describes a *neutral*, non-growing open part: consistent with E1-a to depth 16, but unable to resolve a ~1e−3 excess.
+
+**(2) Support cone: FALSE.**
+- Counterexample u = (3,1,4,2,1,2,1,2,1,1,1,1,1,2,2,1,1,1,1,1,1), v = (1,2,1,1,1,1,2,2,1,1,1,2,2,1,1,1,2,4,1,1,2). It is merged at E1 with no non-trivial merged prefix, content (20,10), so a+1 = 21 > 2b. Its mirror has content (10,20). I rechecked it with e537's exact ℤ[E1] arithmetic: W equal, only the trivial shared start state.
+- A pumpable irreducible family with slope 1/3 also exists (entry, cycle [(1,1)³(2,1)(1,2)(2,2)]^m, exit; checked for m = 0..5; a permuted-cycle wrong variant fails to merge).
+- The right question is the **minimum cycle mean of the interior state graph** on states (δ, F), with δ' = δ + a − b and F' = (g^b F + g^{−δ'} − 1)/3. Interior cycles of mean letter 4/3 exist, so no "U ≥ R/2" proof can work.
+- The violations sit at shells N ≥ 30, so the window data are unaffected. Numerically, missing edge cells move θ_25 by ~4e−6. Every θ_N is in any case a rigorous lower bound for θ_B.
+
+**Diagnostics.**
+- Domb–Sykes is inconclusive: 2 of 4 values exceed 1.
+- K's ratio → 1 does not distinguish a pole from a branch point.
+- The x = y slice is a different point of the critical curve, and log-convexity does not transfer "inside".
+- The geometric extrapolation is biased low in every synthetic case.
+
+**(3) Extrapolation.** The direct crossing rises 0.56244 → 0.56283 → 0.56343 → 0.56402 (k_end 12..15). The k_end = 14 triple uses the anomalous λ₈ (λ₈ > λ₉ at every θ). "0.56343 = 0.56343" is a rising sequence crossing a stable one, not agreement. With the latest data the direct value is 5–7e−4 above the closed one, which is the direction an E1-a failure would point, though it is within the uncertainty.
