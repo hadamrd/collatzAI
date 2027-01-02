@@ -4243,3 +4243,11 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 
 ## 2027-01-01 — tangent pairs course, pedagogy pass on Chapter I lectures 1 to 4
 - Same format as the previous pass, in HTML and md: "Before you start" boxes (3-adic digits from scratch with ½ = …1112₃; the loaded-die picture of collision energy; ties vs accidental collisions; why −1 is the extreme case), "In plain words" boxes (what an L² density means; Q_n as an account with payback A; why no bound holds for all h), by-hand items (a mod-9 collision at h = ½: (1,2,…) and (3,1,…) both ≡ 2; Q₁ = 5/3 for h ≡ 2 mod 3 at θ = ½; Σ P(a)² = (1−θ)/(1+θ); the four boxes mod 9 at h = −1). All numbers checked exactly. No claim changed. Artifact updated.
+
+## 2027-01-02 — norm-3 family g² + bg + 3 (course Homework III.4); small-conjugate no-merge lemma (e501, e502; e1_theory §10)
+- Prior-art grep: x² − 2x + 3 in the e302 collision class (θ_c^(4) ≥ 0.5017); no no-merge criterion in the notes.
+- **Lemma 10.1** (PROVED, paper): for algebraic g ≠ 0 with a conjugate s, |s| < 3/5 or 0 < s < 3/4 ⇒ no exact merges (equal L, T). Domination read from the end of the word. **Cor 10.2:** the real norm-3 points (b = 7, −5, 10, −8, …) have no exact merges at all; the only imaginary members are b = 1 (E1) and b = −2, so those are the family's only renewal points.
+- e501 (generalizes e496, hash mod two primes, exact cross-check now asserted): b = 1 reproduces 0.562259 at (17,14); b = −2 pointwise renewal thresholds 0.51017 / 0.51307 / 0.51396 at (8,6) / (12,10) / (15,12) (VERIFIED; up from 0.5017). Its first merge family (1+j, 3, 1, c+1) | (3+j, 2, 1, c), D = x^c(x−1)(x²−2x+3)(x²+3x+3) (exact).
+- e502 sharpness test: no violation for T ≤ 11 (floors 0.7508, 0.812 among Hensel-admissible factors).
+- Fresh review: HOLDS WITH CAVEATS. **CORRECTIONS:** g ≠ 0 needed (g = 0 counterexample); bound (ii) is sharp (family → 3/4, exact sign change); bound (i) cannot exceed 3/4 (family → −3/4); the e502 floors are truncation artefacts; table values had been rounded up; mirror control trivial at real b. The reviewer also sketched that twisted (unequal-total) coincidences are excluded under the same hypotheses (DRAFT). New **CONJ 10.3**: |s| < 3/4 suffices (sharp).
+- Course: Homework III.4 partly answered (which b have merges; threshold at b = −2). Next: attack CONJ 10.3.

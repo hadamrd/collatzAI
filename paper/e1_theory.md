@@ -315,6 +315,51 @@ Hence u*, v* merge iff u, v merge, and **c_{L,E} = c_{E+1, L−1}**.
 - Use: c is known on the down-closed region {L ≤ 17, E ≤ 14} ∪ {L ≤ 15, E ≤ 16} from the L ≤ 17 run alone. That is a cheap way to enlarge the window.
 - Prior art: not found in the repo notes (grep "lattice path", "conjugate composition"). Conjugation of compositions is classical; its use for exact merges at norm-3 points appears to be new here (INFERENCE).
 
+## 10. The norm-3 family g² + bg + 3, and a small-conjugate no-merge lemma (2027-01-02)
+
+Question (tangent pairs course, Homework III.4): at the roots ≡ 2 mod 3 of g² + bg + 3, b ≡ 1 mod 3, how does the exceptional threshold depend on b? Prior-art grep (overlap_locus, e1_theory, ideas, l2_geometry, wall: "real root", "conjugate", "Mahler", "norm 3"): x² − 2x + 3 is in the e302 collision class with certified θ_c^(4) ≥ 0.5017 (overlap_locus §, table of C); no no-merge criterion found.
+
+Setting. The polynomial is reducible only for b = 4 ((x+1)(x+3), the relevant root is −1). Otherwise it is irreducible; the roots are complex for b ∈ {1, −2} (|g|_∞ = √3) and real for every other b ≡ 1 mod 3 (b = 7, −5, 10, −8, …). An exact merge of u, v means equal L, equal T and W(u) = W(v) in ℤ[g] (equivalently at any embedding, the polynomial being irreducible), as in e496.
+
+### 10.1 Lemma (small conjugate ⇒ no exact merges) (PROVED, paper, elementary)
+
+**Lemma 10.1.** Let g ≠ 0 be algebraic (g ∈ ℤ₃ is not needed) and let s ∈ ℂ be a conjugate of g (the image under some embedding of ℚ(g)). If |s| < 3/5, or 0 < s < 3/4, then no two distinct words with equal length and equal total merge exactly at g.
+
+*Proof.* Evaluate at s: W(u)(s) = Σ_{i<L} 3^i s^{T − T_{i+1}}. Index the terms from the end, k = L − 1 − i: the k = 0 term is 3^{L−1} (exponent T − T_L = 0), and the exponents n_k = T − T_{L−k} are strictly increasing, with n_1 = a_L and n_k ≥ a_L + (k − 1). So W(u)(s) = 3^{L−1}[1 + Σ_{k≥1} 3^{−k} s^{n_k}].
+Let u ≠ v with equal L, T and W(u) = W(v). The k = 0 terms cancel. If a_L = b_L, then W(u) − 3^{L−1} = s^{a_L}·W(u′)(s) with u′ = u minus its last letter (T′ = T − a_L), and s ≠ 0, so u′, v′ merge (equal L − 1, equal T′); induct on L (L = 1 with equal T means u = v). So assume a_L < b_L. Divide by 3^{L−2}: 0 = s^{a_L} + R_u − R_v with |R_u| ≤ Σ_{k≥2} 3^{−(k−1)}|s|^{a_L+k−1} and |R_v| ≤ Σ_{k≥1} 3^{−(k−1)}|s|^{a_L+k} (v's exponents are ≥ b_L + k − 1 ≥ a_L + k).
+(Both bounds below use |s| ≤ 1; the case a_L > b_L is the same with u, v swapped.) (i) General s: |R_u| + |R_v| ≤ |s|^{a_L}·(|s|/3 + |s|)/(1 − |s|/3) = |s|^{a_L}·4|s|/(3 − |s|) < |s|^{a_L} iff |s| < 3/5. Contradiction.
+(ii) 0 < s: R_u ≥ 0 and R_v ≤ s^{a_L+1}/(1 − s/3) < s^{a_L} iff s < 3/4. Contradiction. ∎
+**CORRECTION (review 2027-01-02):** the first version said "g ∈ ℤ₃ algebraic"; g = 0 is a counterexample (every W equals 3^{L−1}), so g ≠ 0 is needed. Equivalently, the lemma says: every nonzero root of every D = W_u − W_v (u ≠ v, equal L and T) has modulus ≥ 3/5 and is not in (0, 3/4). The reviewer checked all roots of all 1,826,175 such D with T ≤ 13 (no Hensel filter): min nonzero modulus 0.7501, min positive real root 0.7784.
+- *Twisted coincidences* (equal L, unequal totals; Y_L(u) = Y_L(v) but g^{−T} ≠ g^{−T′}, which is not a renewal but adds to Q_n) are excluded by the same inequalities under the same hypotheses (reviewer's paper argument, with 1 + G_v = s^d(1 + G_u), d ≥ 1; DRAFT, not re-checked by me; numerically 0 such coincidences at b = −5, 7). At E1 and b = −2 they are common (1036 and 187 for L ≤ 6, T ≤ 12).
+
+**Corollary 10.2.** At every real norm-3 point (b ≡ 1 mod 3, b² > 12, b ≠ 4) there are no exact merges: c_{L,E} is diagonal and the first-return series is F = A only. *Proof.* The conjugate 3/g of smaller modulus is s = (−b ± √(b² − 12))/2 with |s| = (|b| − √(b² − 12))/2, decreasing in |b|: b = −5 gives s = 0.697 ∈ (0, 3/4) (case ii; b < 0 ⇒ both roots positive); b = 7 gives s = −0.459, |s| < 3/5 (case i); all larger |b| are smaller. ∎
+
+So on the norm-3 family the renewal method has content only at b = 1 (E1) and b = −2. Whether Q_n is bounded at the real points for some θ is open (they may still carry near-merges; no claim).
+
+### 10.2 The two complex points (VERIFIED, e501; exact counts)
+
+e501 generalizes e496 to any b (W in the basis (1, g), hashed mod two primes, cross-checked against the exact int64 path: equal in every run). Controls: b = 1 reproduces e496 (window (17, 14): pointwise renewal threshold 0.562259; e496's interval certificate is [½, 0.5621]); wrong variant (base 2): no merges at b = 1 or −2; the mirror c_{L,E} = c_{E+1,L−1} (Theorem 9.2) has 0 mismatches at every b tested.
+
+| b | point | shortest merge L | pointwise renewal threshold, windows (8,6) / (12,10) / (15,12) / (17,14) |
+|---|---|---|---|
+| 1 | E1 | 3 | 0.55269 / — / — / 0.56225 |
+| −2 | root of x² − 2x + 3 | 4 | 0.51017 / 0.51307 / 0.51396 / (memory cap) |
+| 7, −5, 10, −8, 13, −11 | real | none (Cor 10.2; e501 agrees: f = 0 for L ≥ 2 in window (8,6)) | — |
+
+- First merge family at b = −2 (exact, sympy): (1 + j, 3, 1, c + 1) | (3 + j, 2, 1, c), with difference x^c (x − 1)(x² − 2x + 3)(x² + 3x + 3). (Compare E1's (1 + j, 2, c + 1) | (3 + j, 1, c) with x^c (x − 1)(x² + x + 3).) It gives f_{4,E} = 2, 4, 6, 8, … as E1's family gives f_{3,E}.
+- Values are truncated pointwise bisection points (S > 1 there, exact Fractions), not interval certificates. **CORRECTION:** the first table rounded them up (0.5527, 0.5102, 0.5131, 0.5140, 0.5623). The mirror control has content only at b = 1, −2 (it is trivial when c is diagonal).
+- So θ_c(g_{−2}) ≥ 0.51396 pointwise (S > 1; an interval certificate as in e496 is routine but not run), up from the order-4 value 0.5017. INFERENCE: θ_c depends on b through the shortest merge (L = 3 vs 4), as the span heuristic of the course would predict; two data points only.
+
+### 10.3 Sharpness test (VERIFIED, e502)
+
+All 8533 equal-(L, T) pairs with T ≤ 9, D = W_u − W_v factored over ℤ: 448 distinct irreducible factors have a Hensel root ≡ 2 mod 3. The smallest conjugate modulus among them is 0.770 (x⁶ + x⁵ + x⁴ + 4x³ + 3x² + 12x + 9, from (5,2,1,1) | (1,3,2,3)); the smallest positive real conjugate is 0.854. Both above the lemma's 3/5 and 3/4, so the lemma is not contradicted. Control x² + x + 3 present. At T ≤ 11 the floors drop to 0.7508 (min modulus) and 0.812 (min positive real): still above 3/5 and 3/4, but drifting down slowly.
+**CORRECTION (review):** the floors are truncation artefacts and "probably not sharp" was half wrong.
+- **Bound (ii) is sharp.** The family (N, 1^{L−2}, 2) | (1^{L−2}, N+1, 1) has positive real conjugates decreasing to 3/4, on Hensel-admissible factors. Exact: u = (23, 1⁸, 2), v = (1⁸, 24, 1) gives an irreducible degree-30 factor with a Hensel root ≡ 2 mod 3 that changes sign on [3/4, 0.7503] (reviewer; re-checked by me with sympy).
+- **Bound (i) cannot exceed 3/4.** The family (3, 2^m, 1, 1) | (1, 1, 2^m, 3) has negative real conjugates tending to −3/4 (infinite-word limit −3s(s − 1)(4s + 3)). Exact: m = 5 gives a degree-12 Hensel-admissible factor that changes sign on [−0.7501, −3/4] (re-checked).
+- e502's Hensel filter tests less than the lemma states (the lemma is about all roots).
+
+**CONJ 10.3 (sharp no-merge radius).** |s| < 3/4 alone excludes exact merges at g; 3/4 would then be sharp on both sides of the real line. Known: 3/5 in general (Lemma 10.1(i)), 3/4 on the positive axis (10.1(ii)).
+
 ## 5. Status
 
 | statement | label |
@@ -335,4 +380,6 @@ Hence u*, v* merge iff u, v merge, and **c_{L,E} = c_{E+1, L−1}**.
 | §9.1 Q_n(E1) → ∞ on [½, 0.5621] (e496) | PROVED (computer-assisted, exact), fresh audit HOLDS; not LEAN |
 | §9.2 path-sum form (exact factor (g−1)g^{T−1}/2); §9.3 formal self-duality c_{L,E}(g) = c_{E+1,L−1}(3/g), symmetric at 3-reciprocal g (E1) | PROVED (paper), fresh review HOLDS WITH CAVEATS (folded in); symmetric form false at −1 and at the cubic roots; novelty claim withdrawn |
 | §8.4 failure of the Cantor-type (indeed any Pisot-type) non-decay construction; Question R | INFERENCE / open; R has no established link to Q_n (review) |
+| §10 Lemma 10.1 (with g ≠ 0), Cor 10.2 (no exact merges at real norm-3 points) | PROVED (paper), elementary; fresh review 2027-01-02 HOLDS WITH CAVEATS (folded in); (ii) sharp; CONJ 10.3 |
+| §10.2 b = −2 pointwise renewal threshold ≥ 0.51396 | VERIFIED (e501) |
 | §8 reviewed 2027-01-01 | 8.1, the scale facts, Lemma 8.2 and the ratio identity HOLD (exact checks); the §8.2 'blindness' reading and the §8.3 'vanishing fraction' reading are INFERENCE; the R framing FAILS |
