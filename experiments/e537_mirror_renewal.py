@@ -433,6 +433,8 @@ def series(LMAX, EMAX, bs):
             print(f"   theta={float(th):.6f}: X/(1-Y-B0^W) > 1: {lhs}; X+Y+B0^W > 1: {X + Y + b0 > 1}; "
                   f"Y/(1-X-B0^W) > 1: {(X + b0 < 1) and Y / (1 - X - b0) > 1}")
         if os.environ.get("CERT") and out.get("S_B(W)") is not None:
+            if how != "exact int64":   # review 2027-01-02: hash collisions overcount merges (not conservative)
+                raise SystemExit("CERT refused: counts came from the hash fallback, not exact arithmetic")
             D = B0sym if sym_ok else B0
             th = out["S_B(W u tauW)" if sym_ok else "S_B(W)"]
             tstar = Fr(int(th * 10**5) - 1, 10**5)

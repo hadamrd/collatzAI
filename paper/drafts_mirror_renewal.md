@@ -30,7 +30,7 @@ self-contained proof is given below. Not reviewed yet. **Nothing here bears on t
   *worse* than e496's certificate, but the symmetric form X + Y + B₀^W > 1 is *better* (it dominates e496's sum
   coefficientwise, PROVED (paper)) and the mirror extends B₀ to W ∪ τW for free.
 - **New numbers (computer-assisted, exact rationals, VERIFIED; review pending, not LEAN):** Q_n(E1) → ∞ on
-  [½, 0.56294] (window (17, 14); was 0.5621 from the same enumeration), and Q_n(g_{−2}) → ∞ on [½, 0.51458]
+  (½, 0.56294] (window (17, 14); was 0.5621 from the same enumeration), and Q_n(g_{−2}) → ∞ on (½, 0.51458]
   (window (16, 13); was 0.51395 at (15, 12)).
 
 ## 1. Paths and the affine cocycle
@@ -161,7 +161,7 @@ b = −2: b_{3,3} = 2, b_{4,4} = 4, b_{5,5} = 6, b_{5,6} = b_{6,5} = 4, b_{5,7} 
 ## 4. Thresholds: one symmetric curve, and a better truncated certificate
 
 With X = 3(1 − θ)², Y = θ² (pair weight X^L Y^E), e496's sum is S_F = A + Σ_{L≥2} f X^L Y^E = F(X, Y) (A = X/(1 − Y)
-is the L = 1 part). Put B(X, Y) = X + Y + B₀(X, Y) and F*(X, Y) = Y·H*(X, Y) = Y/(1 − X − B₀) (the glue renewal:
+is the L = 1 part). Put B(X, Y) = X + Y + B₀(X, Y) and F*(X, Y) = Y·H*(X, Y) = Y/(1 − X − B₀) (the glue series; NOT itself a Q_n renewal, valid as a criterion only via Prop 4.1:
 C − 1 = XK = G/(1 − (Y/X)G) with G = XH*, so (Y/X)G = F* is the glue analogue of F).
 
 **Proposition 4.1 (same threshold; PROVED (paper)).** For X, Y > 0 (series in [0, ∞]):
@@ -238,3 +238,29 @@ route would be a Lean renewal lemma stated for the rational form directly (weigh
   ranges at E1 (0.56294) and b = −2 (0.51458). These need a fresh adversarial review before being relied on, and
   they are not LEAN.
 - Does **not** touch the upper side (boundedness of Q_n at E1 for any θ < 1), CONJ E1-a, or Lemma D.
+
+
+---
+
+## Review (2027-01-02, fresh referee): HOLDS WITH CAVEATS
+
+The referee derived the chain independently:
+- weights are X^L Y^E = X·X^{#R}·Y^{#U}, multiplicative over the B-factorization;
+- a word pair is a first return iff its B-word has no RR letter, so F = X/(1 − Y − B₀);
+- the truncated family (B-words over {UU} ∪ B₀^W) consists of genuine merges, is prefix-free and has distinct members, which is exactly the input `BetRenewQuadInf.tendsto_of_table` needs;
+- domination over e496 holds term by term, checked on every grade of every box.
+
+They also found the mirror **proved in all degrees**, not only verified. Reflection gives Π_{τp}(g) = (3/g)^b g^{−a} Π_p(3/g), so τ(M_g) = M_{3/g}. The Galois automorphism of an irreducible x² + bx + 3 gives M_{3/g} = M_g, and an anti-automorphism of a biunitary monoid permutes its irreducibles.
+
+Independent code (Fraction brute force T ≤ 13, own series enumeration, own bisection certificate) reproduces B₀, every threshold in §4 and both endpoints:
+- E1 (17,14): (½, 0.56294], min margin 2.8e−6; without the mirror, 0.5629.
+- b = −2 (16,13): (½, 0.51458], min margin 1.46e−5; without the mirror, 0.51454.
+
+Caveats:
+- (a) The ranges are computer-assisted plus elementary paper lemmas; not LEAN.
+- (b) The block family is infinite. A Lean port needs an explicit finite list, which grows near the endpoint.
+- (c) F* is not a Q_n renewal; wording fixed in §4.
+- (d) **Fixed:** e537 CERT now refuses counts from the hash fallback.
+- (e) Endpoint notation unified to (½, …].
+
+**Label:** Q_n(E1) → ∞ on (½, 0.56294] and Q_n(g_{−2}) → ∞ on (½, 0.51458]: PROVED (computer-assisted, exact rationals; paper lemmas reviewed), not LEAN. The symmetric structure B₀ (free monoid on a bifix code of irreducible merged pairs, B₀(x,y) = B₀(y,x) at 3-reciprocal points) answers Homework III.3: PROVED (paper), reviewed.

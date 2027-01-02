@@ -423,12 +423,12 @@ Label: computer-assisted (float64 with explicit Lipschitz and tail budgets; no d
 | §7.3 verdict: E1-b = pointwise LE at E1, phases of ℓ(E1); normality-type hardness | **FAILS** (fresh review): pointwise LE is false at E1, the statement is type-mismatched, and the linearization is wrong. What survives: E1-b is LE/E′-type for the open part; the archimedean lattice-smoothing route (§6.4) is open |
 | §7.1, Lemma 7.1, Cor 7.2, §7.3 identities | PROVED, elementary restatements (reviewer exact checks) |
 | §8: Prop 8.1 (archimedean Plancherel), §8.2 scale coincidence, Lemma 8.2 (height ⇒ level), ratio identity | PROVED (paper); review pending. Prop 8.1 is a reformulation |
-| §9.1 Q_n(E1) → ∞ on [½, 0.5621] (e496) | PROVED (computer-assisted, exact), fresh audit HOLDS; not LEAN |
+| §9.1 Q_n(E1) → ∞ on [½, 0.5621] (e496) | PROVED (computer-assisted, exact), fresh audit HOLDS; not LEAN. **Update 2027-01-02:** improved to (½, 0.56294] by the irreducible-pair certificate X + Y + B₀^W > 1 (drafts_mirror_renewal.md, e537; review HOLDS WITH CAVEATS) |
 | §9.2 path-sum form (exact factor (g−1)g^{T−1}/2); §9.3 formal self-duality c_{L,E}(g) = c_{E+1,L−1}(3/g), symmetric at 3-reciprocal g (E1) | PROVED (paper), fresh review HOLDS WITH CAVEATS (folded in); symmetric form false at −1 and at the cubic roots; novelty claim withdrawn |
 | §8.4 failure of the Cantor-type (indeed any Pisot-type) non-decay construction; Question R | INFERENCE / open; R has no established link to Q_n (review) |
 | §10 Lemma 10.1 (with g ≠ 0), Cor 10.2 (no exact merges at real norm-3 points) | PROVED (paper), elementary; fresh review 2027-01-02 HOLDS WITH CAVEATS (folded in); (ii) sharp; CONJ 10.3 |
 | §10.2 b = −2 pointwise renewal threshold ≥ 0.51396 | VERIFIED (e501) |
-| §10.2 b = −2: Q_n → ∞ on (½, 0.51395] | PROVED (computer-assisted, exact rationals, e501 CERT; review HOLDS WITH CAVEATS); LEAN on (½, 0.5119] (BetRenewM2Inf, audit HOLDS) |
+| §10.2 b = −2: Q_n → ∞ on (½, 0.51395] | PROVED (computer-assisted, exact rationals, e501 CERT; review HOLDS WITH CAVEATS); LEAN on (½, 0.5119] (BetRenewM2Inf, audit HOLDS) | **Update 2027-01-02:** (½, 0.51458] via the irreducible-pair certificate (drafts_mirror_renewal.md).
 | §10.4 Prop 10.4: real conjugate with |s| ≤ 3/4 ⇒ no merges (sharp) | PROVED (paper); fresh review HOLDS |
 | §10.5 no merges for any conjugate with |s| ≤ 0.7499 | computer-assisted (floats, e503); review HOLDS WITH CAVEATS (floats; interval arithmetic would pass: INFERENCE) |
 | §10.6 Lemma 10.6 (corners); Theorem 10.7 (radius 3/4, sharp) | PROVED (paper) + computer-assisted (floats); reviews HOLD WITH CAVEATS (2027-01-02). **Upgraded (same day): rigorous computer-assisted** via e535 (proven float64 error budget + exact-rational tests; paper/drafts_e503_rigorous.md; review HOLDS WITH CAVEATS, fixes folded in and covers rerun) |
