@@ -140,3 +140,47 @@ Pattern: the near-extremal factors have h(y) ≡ y^j(y − 1)² mod 3 (a double 
 
 **Reading.** Admissible imaginary-axis merges are rare (2 of 203), but the least admissible modulus is falling
 (1.180 → 0.947), so the data do **not** support a gap above √3/2 for admissible g. Open (CONJ neither way).
+
+## 6. Admissible sharpness by splicing (2027-01-02, e556, e556b; DRAFT, not yet reviewed)
+
+**Concatenation identity** (PROVED, one line from the definition W_u(x) = Σ_i 3^i x^{T−S_{i+1}}):
+W_{uu'}(x) = x^{T'}·W_u(x) + 3^{L}·W_{u'}(x), with L = len u and T' = total of u'. Hence for pairs (u₁, v₁), (u₂, v₂) of
+equal (L, T) and a common middle w, D_{u₁wu₂, v₁wv₂} = x^{T_w + T₂}·D₁ + 3^{L₁ + L_w}·D₂.
+
+**Trap (recorded because the first search fell into it).** y = 1 is a root of every equal-length pair polynomial
+(W_u(1) = Σ 3^i), in its own factor y − 1, so it must be stripped before testing for roots ≡ 1 mod 3.
+
+**Construction.** Ingredient (u₁, v₁) = (4, 1, 2) | (1, 5, 1): D₁ = −y(y − 1)²(y³ + 2y² + 3y + 3), and the cubic has a
+simple root α ≡ 1 mod 3 in ℤ₃ (Hensel). Family B (u₂, v₂) = (3, 2^m, 1, 1) | (1, 1, 2^m, 3), real roots σ_m → −3/4 from
+below (e1_theory §10.3). Splice with w = 1^k:
+  P_m(y) = y^{k + 2m + 7}·D₁(y) + 3^{3 + k}·D_B(y),
+and double every letter: f_m(x) = P_m(x²) = D_{U,V}(x), U = 2·(u₁ 1^k u₂), V = 2·(v₁ 1^k v₂) (equal length and total; first
+letters 8 ≠ 2, last letters 2 ≠ 6).
+
+**(a) Complex side** (PROVED (paper), sketch): near −3/4 the first term is y^{2m+k+7}·O(1) while D_B, normalised as in the
+family-B limit, converges to a function with a simple zero at −3/4; the extra term is smaller by |y|^{2m}/3^m → 0. So P_m
+has a real root σ′_m → −3/4, and f_m has the roots ±i√|σ′_m|, of modulus → √3/2 (and > √3/2 by Prop A).
+
+**(b) 3-adic side** (PROVED (paper)): P_m(α) = 3^{3+k}·D_B(α) and P′_m(α) = α^{k+2m+7}·D₁′(α) + O(3^{3+k}), with
+c = v₃(D₁′(α)) finite and independent of m. So for 3 + k > 2c, Hensel gives a root α′_m ≡ α ≡ 1 mod 3 of P_m, uniformly in
+m; then ±√α′_m are roots of f_m in ℤ₃, one ≡ 2 mod 3.
+
+**(c) Same factor** (VERIFIED, exact, m = 2..10, k = 12; minimal k = 2 at m = 3): the irreducible factor of P_m carrying σ′_m
+is P_m/(y(y − 1)^j), degree deg P_m − 2, and it carries a Hensel root ≡ 1 mod 3. On the doubled words directly (e556b, no
+reduction used): the factor of f_m with the imaginary root is even and has a Hensel root ≡ 2 mod 3:
+
+| m | len, T of U | factor degree | \|s\| − √3/2 |
+|---|---|---|---|
+| 2 | 20, 56 | 50 | 2.405e−3 |
+| 4 | 22, 64 | 58 | 8.169e−5 |
+| 6 | 24, 72 | 66 | 2.867e−6 |
+| 8 | 26, 80 | 74 | 1.008e−7 |
+| 10 | 28, 88 | 82 | 3.543e−9 |
+
+(|s| from exact bisection of h(y) = f_m(√y) on rationals, 110 halvings.) Wrong variant: without padding (k = 0, and k = 1 at
+m = 3) the factor is NOT admissible.
+
+**Consequence.** The admissible imaginary-axis radius lies in [√3/2, √3/2 + 3.6·10⁻⁹] (Prop A + m = 10; computer-assisted,
+exact). It equals √3/2 if (c) holds for infinitely many m (CONJ: P_m/(y(y − 1)^j) is irreducible for all m ≥ 2). Reading:
+admissibility is not an obstruction to sharpness; the e553 rarity (2 of 203) was a small-T effect, since admissible
+factors with small imaginary roots need long words (length ≥ 20 here).
