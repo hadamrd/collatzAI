@@ -444,6 +444,7 @@ In words: **a test function that is small at ∞ below the cut and small at p ab
 4. Make one step of the splitting program (Lecture II.6) work: find a digit polynomial and a cut where both hypotheses hold on a minimal pair.
 5. Is M_q(2) ≍ q^{3/2}? Construct pairs of that span.
 6. **Lean.** Formalize Theorem C (Mathlib knows T_k(cos x) = cos(kx)) and the splitting lemma (pure integer arithmetic).
+   - **Update, solved in abstract form (2027-01-02).** LEAN: `TangentSplit.splitting` (Lemma II.6.1 for any p ≥ 2, r ≤ t; the bound (p − 1)p^m is sharp: (p − 1)p^m + 1 fails), `TangentCheb.thmC` (Theorem C in any real base q ≥ 2, for any real points in [1, N] and signs ±1 killing all real polynomials of degree ≤ k), `thmC3_two` (base 3, δ ≥ 2), `TangentChebCor.corC` (Corollary II.3.2). Fresh statement audits: HOLDS WITH CAVEATS. Still paper: the bridge from Definition II.1.1 (binomial conditions + parity coupling) to the annihilation hypothesis (being formalized), and Corollary II.6.2's minimal-span step.
 
 ---
 ---

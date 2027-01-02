@@ -582,7 +582,8 @@ $$G_r(P)=\sum_{i\le r}p^i d_i(P)=-\sum_{i>r}p^i d_i(P).$$
 <li>Theorem C only uses the seesaw equations. Use the level-by-level parity to beat the real-letter pairs (about \(4.4k^2\)).</li>
 <li>Make one step of the splitting plan work: find a digit polynomial and a cut on a shortest pair where both hypotheses hold.</li>
 <li>Is \(M_q(2)\asymp q^{3/2}\)? Build pairs that short.</li>
-<li><strong>Lean.</strong> Formalize Theorem C (Mathlib knows \(T_k(\cos x)=\cos kx\)) and the splitting lemma (pure integer arithmetic).</li>
+<li><strong>Lean.</strong> Formalize Theorem C (Mathlib knows \(T_k(\cos x)=\cos kx\)) and the splitting lemma (pure integer arithmetic).
+<div class="plain" style="margin-top:.6em"><p class="ph">Update, solved in abstract form (2027-01-02)</p><p><span class="lab f">formally checked</span> The splitting lemma, for any base \(p\ge2\). Its bound \((p-1)p^m\) is sharp: \((p-1)p^m+1\) already fails. Theorem C, in any real base \(q\ge2\), for real points and signs that kill every polynomial of degree \(\le k\); this is more general than the lecture needs. And Corollary II.3.2, the tiny last gap. Two steps are still on paper: the bridge from the binomial definition to "kills every polynomial", which is being formalized now, and the minimal-span step of Corollary II.6.2.</p></div></li>
 </ol>
 </div></div></section>
 
