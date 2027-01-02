@@ -61,7 +61,7 @@ def margin(s):
 
 def pert(R):
     Mk = [max(r * R ** (r - 1) for r in range(k, 400)) for k in range(1, KC + 1)]
-    S = sum(3.0 ** -(k) * Mk[k - 1] for k in range(1, KC + 1)) + (R / 3) ** KC * 10
+    S = sum(3.0 ** -(k) * Mk[k - 1] for k in range(1, KC + 1)) + (R / 3) ** KC * 25
     rho = R / (3 - R)
     return max(S + d * R ** (d - 1) * (1 + rho) + R ** d * S for d in (1, 2))
 
