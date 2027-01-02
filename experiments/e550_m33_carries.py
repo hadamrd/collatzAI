@@ -1,4 +1,4 @@
-"""check_m33.py -- exact checks for draft.md ("no order-3 base-3 tangent pair has span 39 or 40").
+"""e550 (was check_m33.py) -- exact checks for paper/drafts_m33_carries.md ("no order-3 base-3 tangent pair has span 39 or 40").
 
 Every finite claim of the draft is recomputed here in exact integer/Fraction arithmetic.
 Sections:
@@ -10,7 +10,7 @@ Sections:
   [X]  independent cross-check (NOT the proof): a top-down tree that applies only the generic rules of
        Section 1 of the draft, with exact closure at the bottom; must find nothing at N = 39, 40.
   [W]  wrong variants that must fail.
-Usage: python3 check_m33.py        (prints PASS lines; any failure raises AssertionError)
+Usage: python3 e550_m33_carries.py [N ...]        (prints PASS lines; any failure raises AssertionError)
 """
 from fractions import Fraction as F
 from math import comb

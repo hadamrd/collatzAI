@@ -1,0 +1,24 @@
+[run_capped] mem=1G rss<=1G cores=1 (3) timeout=3500s nice=10 :: /tmp/claude-0/s/775821608553/scratchpad/review_m33/search 43 63
+N=43 pairs=0 nodes=4925314
+N=44 pairs=0 nodes=6671119
+N=45 pairs=0 nodes=9009260
+N=46 pairs=0 nodes=12193630
+N=47 pairs=0 nodes=16521899
+N=48 pairs=0 nodes=22453715
+N=49 pairs=0 nodes=30577485
+N=50 pairs=0 nodes=41528005
+N=51 pairs=0 nodes=56248111
+N=52 pairs=0 nodes=75844356
+N=53 pairs=0 nodes=102099705
+N=54 pairs=0 nodes=136930324
+N=55 pairs=0 nodes=183108257
+N=56 pairs=0 nodes=244262140
+N=57 pairs=0 nodes=325308211
+N=58 pairs=0 nodes=431889948
+N=59 pairs=0 nodes=571979823
+N=60 pairs=0 nodes=755535314
+N=61 pairs=0 nodes=997062863
+N=62 pairs=0 nodes=1312251797
+  FOUND N=63 t=5 x=(19,22,54,55,62,63) y=(1,16,18,31,52,61)
+N=63 pairs=1 nodes=1726789735
+[run_capped] exit=0 wall=127s

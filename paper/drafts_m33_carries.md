@@ -18,7 +18,7 @@ all PASS; every finite claim below is recomputed there). Nothing here bears on t
   - **Theorem F** (the level-0 carry congruence 18 | δ_0). It is used as "one whole side lies in [19, N]" and, at
     N = 40, as 9 | d_0.
   - The higher carry congruences (Lemma IV.6.3 at L ≥ 1, j ≥ 2) are **not** used.
-- **Mechanism, in one line.** The budget pins the top three levels near the Chebyshev extrema. Near-extremal levels
+- **Mechanism, in one line (heuristic, not a lemma; review).** The budget pins the top three levels near the Chebyshev extrema. Near-extremal levels
   all push the linear carry in the same direction (orientation lemma). So the carry grows like g ↦ 3g + c, and it
   exits the window |g_L| < (M_L − 1)/4 within two levels.
 - **Honest comparison with the relaxations (INFERENCE from labelled numbers).**
@@ -57,7 +57,7 @@ Write d_i := ε_i(x_i − y_i)/2. This is an integer by (L1), and |d_i| = |x_i �
 
   Σ_{i<t} 3^{i−t} φ_i = κ − 3^{−t},  κ := 1 − J,  J := 36/(N − 2) + 64/(N − 2)³.
 
-In particular 3^t > 1/κ, and for each i < t, φ_i < 3^{t−i}(κ − Σ_{t>j>i} 3^{j−t}φ_j).
+In particular 3^t ≥ 1/κ (equality is impossible here, κ ≠ 3^{−t}), and for each i < t, φ_i < 3^{t−i}(κ − Σ_{t>j>i} 3^{j−t}φ_j).
 
 *Proof.*
 1. The points of the levels i < t lie in [1, N − 1], because x_i ≤ N − 1 and y_i ≤ N − 3. The affine map
@@ -108,7 +108,7 @@ The values of p needed (all from the one formula; full table in the script):
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | p(x) | 40175 | 45793 | 49203 | 50597 | 50167 | 48105 | 44603 | 39853 | 4103 | −12213 | −20035 | −39853 | −44603 | −48105 | −50167 | −50597 | −49203 | −45793 | −40175 | 50653 |
 
-**Step 0 (t ≥ 4).** 27·1305 = 35235 < 50653, so κ < 1/27. Lemma B then forces 3^t > 1/κ > 27, so t ≥ 4. By (I),
+**Step 0 (t ≥ 4).** 27·1305 = 35235 < 50653, so κ < 1/27. Lemma B then forces 3^t ≥ 1/κ > 27, so t ≥ 4. By (I),
 levels t − 1, t − 2 and t − 3 have index ≥ 3, 2 and 1, so their points are ≥ 4, ≥ 3 and ≥ 2.
 
 **Step 1 (level t − 1 is (38, 28) or (38, 30)).** Lemma B gives φ_{t−1} < 3κ, so P(h) > 1 − 3κ = 46738/50653 and
@@ -244,7 +244,7 @@ Every bound below is in the script.
    - N = 40 node (29; (26, 14)): b = 25 fails by 4915 against 4930;
    - N = 40 node (27; (28, 12)): a = 8 is killed by equality in (★).
 
-   All are checked in exact rationals (`check_m33.py`). A reader checking by hand must use the integer numerators.
+   All are checked in exact rationals (`e550_m33_carries.py`). A reader checking by hand must use the integer numerators.
 2. **Case count.** Theorem 1 is four short steps. Theorem 2 has about 15 cases; every one is a finite statement
    recomputed in the script. It is human-checkable, but tedious. Nothing in it is a search over pairs: each case is a
    statement about ≤ 40 × 40 explicit candidates at one level.
@@ -272,7 +272,7 @@ Every bound below is in the script.
 
 ## 5. What fails next (N = 41)
 
-Exact data (script `numbers41.py`, same formulas):
+Exact data (script `e550_numbers41.py`, same formulas):
 - **Level t − 1 (as before).** κ = 4499/59319 ≈ 0.0758, three times the N = 39 budget. Step 1 goes through
   unchanged: level t − 1 ∈ {(40, 28), (40, 30), (40, 32)}, with g_{t−2} = −3, −2, −1. Every other admissible dipole has
   g_{t−2} ≥ 10 > 9.5.
@@ -286,7 +286,7 @@ Exact data (script `numbers41.py`, same formulas):
 - **Outlook.** The tree grows quickly with N: the [X] tree has 21, 62, 180, 942 and 10 935 nodes at N = 39..43.
   So the method is a finite-N device, not a route to an asymptotic bound (INFERENCE).
 
-## 6. Checks (`check_m33.py`; run with the system python through `run_capped.sh`; 125 PASS)
+## 6. Checks (`e550_m33_carries.py`; run with the system python through `run_capped.sh`; 125 PASS)
 
 - **[G]** On the four genuine pairs:
   - T_0..T_3 = 0 and top gap 2;
@@ -299,7 +299,35 @@ Exact data (script `numbers41.py`, same formulas):
 - **[40]** Every number, set and inequality of §3, including the full candidate lists at levels t − 1, t − 2, t − 3, the
   eight-node analysis, the chain, and the t = 3 case.
 - **[X]** An independent top-down tree that uses only Lemmas B, K, U, (I), parity, ordering and exact closure. It finds
-  nothing at N = 39, 40 and 41, and accepts the genuine pairs. This is a CHECK (and a computer-assisted M_3(3) ≥ 42),
+  nothing at N = 39, 40 and 41, and accepts the genuine pairs. This is a CHECK (computer-assisted, with the extra runs below: M_3(3) ≥ 44),
   not the proof. Extra runs (`check_m33.py 42 43`): nothing at N = 42 (942 nodes) or N = 43 (10 935 nodes). So
   M_3(3) ≥ 44 computer-assisted. The node count grows about ×5–10 per unit of N.
 - **[W]** The wrong variants listed in §4.7 all behave as required.
+
+## Level t − 2 table at N = 40 (added after review, so the proof stands without the script)
+
+Level t − 1 survivors: (39, 27), (39, 29), (39, 31) with g_{t−2} = 3, 2, 1. At level t − 2 every candidate has
+h ∈ [24, 34], l ∈ [6, 16] and g_{t−3} ≤ 1. The nodes with g_{t−3} ∈ {0, 1}, written (y_{t−1}; level t − 2 pair), are
+
+  (27; 28, 10), (27; 28, 12), (27; 30, 12), (29; 13, 25), (29; 15, 27), (29; 24, 12), (29; 26, 14), (29; 28, 16),
+
+and only (27; 28, 12) has g_{t−3} = 1. Seven of the eight admit no level t − 3 point; (27; 28, 12) forces (26, 10) with
+g_{t−4} = −5, level t − 4 ∈ {(23, 3), (25, 3), (25, 5)}, then only (23, 3) under (25, 5), and every bottom fails
+Theorem F (3 ∤ g_0). (e550 prints each line as a PASS.)
+
+## Review (fresh referee, 2027-01-02): the proof HOLDS
+
+Lemma B, Lemma K, Lemma U / 9 | d_0 (exactly Theorem F, LEAN `thmF`, no strengthening), Theorem 1, Corollary: HOLD;
+Theorem 2 HOLDS WITH CAVEATS (presentation: the table above was added); Lemma O is a sign identity; the §0 "mechanism"
+line is heuristic and false as a general claim (relabelled). (L4) "top gap 2 for N ≤ 60" is PROVED (paper) from LEAN
+ingredients (`TangentCheb.thmC3_max`, `annihilate`, `in_box`, `top_gap_cases`, plus 0.866² < 3/4), not one Lean theorem.
+The t = 3 case closes even without Theorem F. Every admissible set recomputed independently (ties checked with ≤).
+Sub-claims weaker than the truth (harmless): for y_{t−1} = 31 the minimum of h − l is 14, not 10; at t = 3 with
+y_2 = 29, g_0 ∈ [−5, −2].
+**Independent confirmation:** the referee's exhaustive C search (`experiments/e550b_m33_exhaustive.c`, no parity, top-gap,
+Theorem F or budget assumptions) finds 0 pairs at every N ≤ 62 and exactly one pair (up to swap) at N = 63,
+x = (19,22,54,55,62,63), y = (1,16,18,31,52,61); controls M_3(1) = 8, M_3(2) = 21. Rerun by me at N = 39, 40: 0 pairs
+(1,444,589 and 1,964,033 nodes). A lemma-only tree (`e550c_m33_lemtree.py`) dies at N = 39..42 and accepts the genuine
+pairs. Label: **PROVED (paper); finite case tables verified in exact integers (e550 and an independent recomputation).**
+Context: Homework IV.3 literally asked for M_3(3) > 39.57, which Theorem 1 with C⁺ already gives; Theorem 2 beats the
+rounded real relaxation and only matches the parity and Theorem F relaxations (≈ 40.3, 40.8).
