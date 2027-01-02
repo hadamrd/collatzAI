@@ -15,8 +15,9 @@ Main results:
 * `vsum_tau_t` : the course form, with `x = 3/t`, `y = 1/t`:
   `Π_{τp}(t) = (3/t)^b t^{−a} Π_p(3/t)`.
 * `merge_iff_tau` : for paths of equal content, equal vertex sums at `t` iff the mirrored
-  paths have equal vertex sums at `3/t` (the grade-swapping bijection behind
-  `c_{L,E}(g) = c_{E+1,L−1}(3/g)`).
+  paths have equal vertex sums at `3/t`. With `tau_tau` and `countR_tau`/`countU_tau` this is the
+  path-level part of `c_{L,E}(g) = c_{E+1,L−1}(3/g)`; the word↔path encoding, Lemma IV.1.2
+  (W-merges ⇔ vertex-sum merges) and the counting step are NOT formalized here (audit 2027-01-02).
 * `tau_tau`, `countR_tau`, `tau_append_R` (τ is an involutive anti-automorphism that swaps
   the two ways of joining: concatenation `p R q` and gluing `p U q`).
 -/

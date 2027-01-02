@@ -27,4 +27,12 @@ theorem merge_nontrivial :
     vsum (3 / 2 : ℚ) (1 / 2) [true, false, true, false] ≠ vsum (3 / 2) (1 / 2) [false, false, true, true] := by
   norm_num [vsum, w]
 
+/-- Positive instance (audit suggestion): at t = −1, RUU and UUR (words (1,3) and (3,1)) have equal
+vertex sums, and their mirrors RRU and URR have equal vertex sums at 3/t = −3. -/
+theorem merge_positive :
+    vsum (3 / (-1) : ℚ) (1 / (-1)) [true, false, false] = vsum (3 / (-1)) (1 / (-1)) [false, false, true] ∧
+    vsum (3 / (3 / (-1)) : ℚ) (1 / (3 / (-1))) (tau [true, false, false])
+      = vsum (3 / (3 / (-1))) (1 / (3 / (-1))) (tau [false, false, true]) := by
+  norm_num [vsum, w, tau]
+
 end TangentMirror
