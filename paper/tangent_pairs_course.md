@@ -260,6 +260,11 @@ and their **order** is m(w, w′) = ord_{x=−1} D.
 5. **Tower-of-shells conjecture.** If A + G_k(θ) < 1 (with control of the open excursions), then for m-a.e. h in shell s, Q_n(h) stays bounded, and the needed depth is at most (k+1)s + C(θ).
 6. **Restricted projections over ℤ₃.** ν is a non-overlapping self-similar measure on ℤ₃[[z]], and μ_h is its evaluation at a point. Prove an "a.e. evaluation is L²" theorem from a finite projected energy. Real analogues exist for projections along nondegenerate curves; their transfer is to be checked.
 7. **The critical line θ = ½.** For a.e. h, does Q_n(h) grow linearly in n? (Numerically the increments look constant, ≈ 0.47.)
+   - **Update, partly answered (2027-01-02; drafts_critical_line, reviewed).** Linear growth, yes numerically, but the slope depends on h: there is no universal constant. Shells are s = v₃(h + 1).
+     - The random-phase model's slope in shell 1 is c₁ = ½∏_{j≥0}(1 − 16^{−3^j}) = 0.468636…, and (5/3)^{s−1}c₁ in shell s (PROVED (paper), checked in exact rationals).
+     - The exact shell-1 mean of the increment, over all h mod 3¹², is 0.470046 (VERIFIED; an independent exact recomputation agrees). That is 0.3 % above the model, mostly from a first-moment bias of the layer quotients λ_k.
+     - Per h, the increments settle, but to different slopes σ(h): in shell 1 the spread is sd 0.082, quantiles 1 %/99 % = 0.366/0.688, and h mod 3⁶ explains 97 % of the variance at n = 12 (VERIFIED, numerically consistent for n ≤ 16). The "≈ 0.47" was the shell-1 mean, or σ at the classical point (≈ 0.475, a typical value).
+     - Conditionally: if Σ_k E_s|λ_k − 1| < ∞ (a form of CONJ LE at θ = ½), then for a.e. h, Q_n(h)/n → σ(h) ∈ (0, ∞) (PROVED (paper)). The referee notes this carries little content beyond the hypothesis. Mean convergence per shell is CONJ.
 8. **Other degenerate points.** Some algebraic h carry exact overlaps (e.g. roots of x² + x + 3 and x³ + x² + 3 in ℤ₃; **CORRECTION:** these are the values of g = 1/h, see the top of Chapter II) and have exponentially growing Q_n at θ = ½. Is the set where Q_n(h) grows exponentially of dimension 0? Is it explained by roots of unity and such algebraic points?
 9. Redo the whole course over ℤ_p, where the degenerate points are the (p−1)-th roots of unity (Exercise 4.4).
 
