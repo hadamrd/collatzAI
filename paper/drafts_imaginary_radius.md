@@ -8,7 +8,7 @@ This note does not bear on the Collatz conjecture.
 **Summary.**
 - **Prop A (PROVED, paper).** If g ≠ 0 is algebraic and has a purely imaginary conjugate s with |s| ≤ √3/2, then no two
   distinct words with equal length and equal total merge exactly at g.
-- **Sharpness (PROVED, paper + one exact sign change).** Letter scaling W_{mu}(x) = W_u(x^m) carries the negative-real
+- **Sharpness (PROVED, paper + one exact sign change; conditional on the family-B limit −3/4 of e1_theory §10.3, PROVED (paper), reviewed).** Letter scaling W_{mu}(x) = W_u(x^m) carries the negative-real
   family of e1_theory §10.3 to roots ±iy with y ↓ √3/2. So the radius on the imaginary axis is exactly √3/2 = 0.86603.
 - **Prop B (PROVED, paper + explicit constants checked in exact rationals).** If |arg s ∓ π/2| ≤ 0.08 and |s| ≤ 0.8,
   no merge. So r(φ) ≥ 0.8 > 3/4 on a fixed sector, as the homework asks.
@@ -22,7 +22,7 @@ letters (this uses s ≠ 0) and assume a_L < b_L. A merge W(u) = W(v) then reads
 
   1 + G_u = s^d (1 + G_v),  d = b_L − a_L ≥ 1,  G = Σ_{k≥1} 3^{−k} s^{r_k},  r_1 < r_2 < … (finite sums).   (★)
 
-Only "finite sum with strictly increasing exponents" is used below (not r_k ≥ k, not the equal number of terms).
+Used below: r_k ≥ k, i.e. positive and strictly increasing (r_1 = a_{L−1} ≥ 1 matters for the class c = 4 and for Prop B); the equal number of terms is not used. **CORRECTION (review):** the first version said r_k ≥ k was not used; it is.
 
 **Class bound.** Fix a residue class c + 4ℤ with c ∈ {1, 2, 3, 4}, and 0 < R < 1. For any finite set of terms of G whose
 exponents lie in that class, Σ 3^{−k}R^{r_k} < Σ_{j≥1} 3^{−j}R^{c+4(j−1)} = R^c/(3 − R⁴) =: S_c.
@@ -65,14 +65,15 @@ D_{u,v}(−3/4) < 0 (exact Fractions, e546), so D_{u,v} has a root σ ∈ (−0.
 of modulus in (√3/2, √0.7501] = (0.866025, 0.866083]. Along the family (3, 2^m, 1, 1) | (1, 1, 2^m, 3) the negative roots
 tend to −3/4 (e1_theory §10.3, infinite-word limit), so the imaginary roots tend to ±i√3/2. Hence √3/2 is sharp for the
 statement "no merges at any algebraic g ≠ 0 with a purely imaginary conjugate of modulus ≤ R".
-*Caveat.* Sharpness is for algebraic g in general. Whether it is sharp for **admissible** g (a root ≡ 2 mod 3 in ℤ₃) is
+*Caveat (sharpened by the review).* Sharpness is for algebraic g in general. Whether it is sharp for **admissible** g (a root ≡ 2 mod 3 in ℤ₃) is
 not settled here: square roots of units ≡ 2 mod 3 do not exist in ℤ₃, so admissible factors of D_{2u,2v} must come from
-roots ≡ 1 mod 3 of the factors of D_{u,v}.
+roots ≡ 1 mod 3 of the factors of D_{u,v}. The referee checked m = 1..7: the family-B factor carrying the root near −3/4 has roots mod 3 only at 0 (singular) and 2 (simple), never at 1, and f(x²) is irreducible. So the doubled family B gives **no admissible point** (VERIFIED, m ≤ 7), and sharpness for admissible g is open.
+*Non-vacuity at admissible points (review):* x⁴ + 5x² + 3 is irreducible, has conjugates ±0.835i (and moduli 2.074), and a simple root ≡ 2 mod 3, so a Hensel root g ≡ 2 mod 3 exists; Prop A excludes merges there, and Theorem 10.7 does not reach it. Likewise 7x² + 5 (conjugates ±0.845i).
 
 **Corollary C (upper bounds on the radius function).** Let r(φ) be the largest R such that no algebraic g ≠ 0 with a
-conjugate Re^{iφ}, |s| < R, has merges. Scaling the positive family (conjugates ↓ 3/4, §10.3) and the negative family
+conjugate s, arg s = φ and |s| < R, has merges. **CORRECTION (review):** the first wording was garbled. Scaling the positive family (conjugates ↓ 3/4, §10.3) and the negative family
 (↑ −3/4) by m gives r(2πj/m) ≤ (3/4)^{1/m} and r(π(2j + 1)/m) ≤ (3/4)^{1/m}. On the imaginary axis (m = 2) this matches
-Prop A. Elsewhere it is only an upper bound; the data (T ≤ 15) put the least non-real root modulus near 0.863 at
+Prop A. Elsewhere it is only an upper bound. (VERIFIED, floats, not part of the corollary:) the data (T ≤ 15) put the least non-real root modulus near 0.863 at
 arg ≈ 2.15, below √3/2, so r is not constant off the axes.
 
 ## 3. Prop B: a sector
@@ -97,9 +98,24 @@ for d = 1, 2, 3, 4, and ℓ − (2/25)S′ − 3R⁵/(3 − R) = +0.241 for d �
 ## 4. What this does and does not give
 
 - The no-merge radius is **not** 3/4 in every direction: it is ≥ √3/2 on the imaginary axis (sharp) and ≥ 0.8 on an
-  explicit sector. Together with Theorem 10.7 (radius 3/4 everywhere, sharp only on the real axis) this is the first
-  direction-dependent result.
-- Mechanism (INFERENCE): the extremal configurations for d ≡ 0 (mod 4) use only even exponents, i.e. they are the real
-  negative-axis extremals of Prop 10.4 for u = s², which is exactly what letter doubling produces.
+  explicit sector. This is the first radius > 3/4 in a non-real direction (Lemma 10.1(ii) was already
+  direction-dependent, on the positive axis). That Theorem 10.7's 3/4 is sharp only on the real axis is CONJ off the
+  imaginary axis and the sector. **CORRECTION (review):** the first version said "first direction-dependent result" and
+  stated the real-axis-only sharpness as fact.
+- Mechanism (PROVED, review): the d ≡ 0 (mod 4) bounds of Prop A are exactly Prop 10.4's d-even bounds at t = s² = −R²,
+  with threshold (4t + 3)(t − 1) > 0; letter doubling is the word-level version.
+- Prop B is conservative (INFERENCE, review DP): the true real-part gap grows off the axis (at R = 0.85: +0.077 at α = 0,
+  +0.130 at α = 0.08, +0.179 at α = 0.15). The method's own limits: α_max(4/5) = 0.08221, R_max(0.08) = 0.80142.
 - Not addressed: the least non-real radius (data 0.863 near arg 2.15), admissible sharpness, twisted coincidences
   (unequal totals).
+
+## Review (fresh referee, 2027-01-02): no claim FAILS
+
+(★) and the class bound HOLD (after the r_k ≥ k wording fix); Prop A HOLDS (independent exact exhaustive check on
+exponent subsets of {1..14}, d ≤ 8; d = 4 binding: +0.00124 at t = 3/4, −0.00162 at t = 0.751); letter scaling HOLDS
+(200 random exact cases); sharpness HOLDS WITH CAVEATS (σ = −0.7500264904, √|σ| = 0.8660407; conditional on the
+family-B limit; not admissible for m ≤ 7); Prop B HOLDS (S′(4/5) = 0.818949250077 with a rigorous tail; margins
+reproduced; monotonicity checked on R = 0.01..0.80); Corollary C HOLDS WITH CAVEATS (wording, non-constancy is
+VERIFIED only). Independent root search T ≤ 13 (764,934 pairs): sector min 0.87154, axis min 0.88037. Novelty: no
+earlier statement in the repo (only CONJ mentions in drafts_collision_locus §2.3, course IV.4/IV.6); literature not
+checked. Labels: Prop A, letter scaling, Prop B PROVED (paper); sharpness PROVED (paper) given family B; none LEAN.

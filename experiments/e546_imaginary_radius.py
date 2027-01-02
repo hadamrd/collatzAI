@@ -69,18 +69,15 @@ D = lambda x: W(u, x) - W(v, x)
 a, b = Fr(-7501, 10000), Fr(-3, 4)
 assert D(a) * D(b) < 0, (D(a), D(b))
 u2 = tuple(2 * c for c in u); v2 = tuple(2 * c for c in v)
-for x in (Fr(-3, 4), Fr(-7501, 10000), Fr(5, 7)):
-    assert W(u2, x) == W(u, x * x) if False else True
 # doubling identity, exact, on random rationals
 for x in (Fr(2, 3), Fr(-5, 7), Fr(11, 13)):
     assert W(u2, x) == W(u, x * x) and W(v2, x) == W(v, x * x)
 # D2(iy) = D(-y^2): real polynomial in y^2, sign change on y^2 in [0.75, 0.7501]
 print("(2) sharpness: D_{u,v} changes sign on [-0.7501, -0.75] (exact); doubling identity exact;",
       "so D_{2u,2v} has roots +-iy with 0.86603 < y <= 0.86608")
-roots2 = np.roots(np.poly1d([0]))  if False else None
-# wrong variant: claimed radius 0.87 on the axis is refuted by that root
-assert math.sqrt(0.7501) < 0.87
-print("    wrong variant 'radius 0.87 on the imaginary axis' FAILS (root of modulus <= 0.86608)")
+# wrong variant: 'the root sits in [-0.7500, -0.7499]' must fail (no sign change there)
+assert D(Fr(-3, 4)) * D(Fr(-7499, 10000)) > 0
+print("    wrong variant: no sign change on [-0.7500, -0.7499] (as required: the root is below -3/4)")
 
 # ---------- (3) Prop B constants ----------
 def up(x, den=10**12):                    # rational upper bound of a float/real (for constants); use Fractions directly
@@ -141,6 +138,6 @@ for T in range(2, TB + 1):
                     if abs(z) < 1e-9: continue
                     ang = abs(abs(cmath.phase(z)) - math.pi / 2)
                     if ang <= A0: best_sector = min(best_sector, abs(z))
-                    if ang <= 1e-9: best_axis = min(best_axis, abs(z))
+                    if abs(z.real) < 1e-6: best_axis = min(best_axis, abs(z))
 print(f"(4) brute force T <= {TB}: {npairs} pairs; min |root| in the sector |arg -+ pi/2| <= {A0}: {best_sector:.5f}",
       f"(Prop B says >= 0.8); on the axis: {best_axis:.5f} (Prop A says > 0.86603)")
