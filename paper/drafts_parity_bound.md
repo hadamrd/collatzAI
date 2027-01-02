@@ -292,3 +292,19 @@ not located in any fixed window of levels. This agrees with drafts_m34.md §5: t
   real-point version of C⁺ in the gap window (2, 4) (INFERENCE only); P at k = 4 and P/PS at k = 5 (not run).
 - Open: is M_3(k)/k² → ∞? C⁺ shows the archimedean method now sits at 4k², 10 % below the relaxation. Any further
   progress has to be arithmetic.
+
+---
+
+## Review (2027-01-02, fresh referee): HOLDS WITH CAVEATS throughout
+
+- **Theorem C⁺: HOLDS WITH CAVEATS.** Every step is checked. The budget is 2(1 − q^{−t})/(q − 1). All lower points lie in [1, N − 1]. T_k^{(j)}(1) = Π_{i<j}(k² − i²)/(2i + 1) ≥ 0, with equality in 4k²/(N − 2) for k = 1, 2. Strictness comes from 1 − q^{−t} < 1, so N ≥ 4k² + 3 follows as an integer bound. The |δ_t| ≥ 4 case works for q ≥ 3 (it fails at q = 2, hence the hypothesis). No known M_q value violates it, including all 308 values of e506's M_q(2).
+  - **CORRECTION (citation):** `TangentPair.span_bound_q` is the |δ_t| ≥ 2 form only. The |δ_t| ≥ 4 case uses `TangentCheb.thmC` + `annihilate`, or paper Theorem II.3.1.
+  - **CORRECTION (wording):** "uses no parity" is loose, since evenness of δ_t (Lemma II.1.2) gives the split {2} ∪ [4, ∞). "Holds for the real relaxation" covers real δ_t ∈ (2, 4) as INFERENCE only.
+  - The wrong variant 4k² + 5 fails only at k = 1; the data cannot separate +3 from +4. Only the LP certificates show the method stops at +3.
+  - Prior art: this is the standard BEK / Erdélyi stretched-T_k device, so novelty is low; the exact constant is probably not in print.
+- **Proposition II.3.3:** mis-scoped, not false. It holds for P bounded on [1, N]; the gloss "no argument of this shape" and (B∞) are false as worded. The course now carries a CORRECTION line.
+- **LP ceiling: HOLDS WITH CAVEATS.** The k = 2 and 3 certificates were rechecked exactly (moments vanish, the next moment is nonzero, side totals 23/48 and 47/96). By duality, feasibility is exactly the limit of one polynomial plus the budget and box constraints.
+  - **CORRECTION (summary item 2):** "letter gaps kept" should read *top gap only*. The LP also drops level pairing (weights exactly 3^{i−t}, each used once) and the nested gaps; the k = 2 certificate is not level-realizable.
+  - The "second exact level gives nothing" claim is float-only (VERIFIED).
+- **Proposition 4.2: HOLDS.** The witness and the logic were checked. An independent re-implementation (prefix divisibility, no carry variables) finds nothing below 20 (22,994 nodes), and its minimum is exactly 20 at the same witness. Proposition 2.2 (k = 1) also HOLDS.
+- **M_3(5): HOLDS, improved.** The independent exact-carry C DFS (tp.c) finds 0 pairs at S = 100, 111, 135, 170, **200**. Node counts at 111 and 135 equal the draft's. The residue key is valid for k ≤ 8 (it first fails at k = 9). **M_3(5) ≥ 201 (VERIFIED).** An S = 230 run was stopped unfinished.
