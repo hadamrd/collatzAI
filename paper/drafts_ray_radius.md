@@ -33,7 +33,7 @@ Labels for the table:
 
 The headline:
 - **All six new directions give a proved r(φ) > 3/4, in fact ≥ 0.9025 > √3/2.**
-- Only at π/3 does a linear functional reach the scaling bound.
+- Only at π/3 does a linear functional reach the scaling bound (PROVED at 2π/3 by Lemma O; VERIFIED on an angle grid at π/4, 3π/4, π/6, 5π/6; review).
 - At 2π/3 no linear functional can reach it (Lemma O, PROVED), but a finite case split gets within 0.0036.
 
 ---
@@ -113,7 +113,7 @@ d₀ ∈ {1, …, 6} be the representative of d:
 *Sharpness (PROVED, exact sign change).* Apply letter scaling with m = 3 (draft §2) to the negative family.
 u = (3, 2⁵, 1, 1) and v = (1, 1, 2⁵, 3) give D_{u,v}(−0.7501)·D_{u,v}(−3/4) < 0 in exact Fractions, and
 D_{3u,3v}(y e^{iπ/3}) = D_{u,v}(−y³). So D_{3u,3v} has a root on the ray π/3 with modulus in
-(ρ₃, 0.7501^{1/3}] = (0.908560, 0.908600]. Along the family the roots tend to ρ₃ from above (e1_theory §10.3). The
+(ρ₃, 0.7501^{1/3}] = (0.908560, 0.908600]. Along the family the roots tend to ρ₃ from above (conditional on the family-B limit of e1_theory §10.3, PROVED (paper); sharpness is for algebraic g, admissibility not examined; review). The
 draft's caveat applies: this is sharp for algebraic g; admissibility (a root ≡ 2 mod 3 in ℤ₃) is not examined.
 
 *Wrong variants (check.py; they must fail, and they do):*
@@ -293,7 +293,7 @@ The scan covers all D = W_u − W_v with u ≠ v, equal length L ≥ 2, equal to
   the draft.
 - *A claim this note corrects in the draft.* The draft (§2) says "Elsewhere it [Cor C] is only an upper bound" and
   gives 0.863 near arg 2.15. That is consistent with this note. But the natural guess that Cor C is sharp at every
-  roots-of-unity ray is **false in the robust sense** at π/4, π/6 and 5π/6 (§5). The π/4 case is the surprising one:
+  roots-of-unity ray is **false in the robust sense** (INFERENCE: it needs the closures to meet, and the lower side of the robust interval is an unwritten perturbation sketch, DRAFT; review) at π/4, π/6 and 5π/6 (§5). The π/4 case is the surprising one:
   it misses by only 3e−4, through a non-scaled family.
 - *Weak points for a reviewer:*
   - (i) the exact trigonometric values in `trig.py` (tested against floats for q = 2, 3, 4, 6);
@@ -309,10 +309,25 @@ The scan covers all D = W_u − W_v with u ≠ v, equal length L ≥ 2, equal to
 |---|---|
 | Lemmas 1–4, Lemma O | PROVED (paper) |
 | Prop A₃ (π/3, radius (3/4)^{1/3}, sharp) | PROVED (paper; every inequality can be checked by hand; the exact check passes); not reviewed |
-| Prop C (exact linear certificates at 2π/3, π/4, 3π/4, π/6, 5π/6) | PROVED (paper + exact finite computation); not reviewed |
+| Prop C (exact linear certificates at 2π/3, π/4, 3π/4, π/6, 5π/6) | computer-assisted, exact arithmetic; reviewed HOLDS |
 | Prop D (branch and bound up to 0.905, 0.9302, 0.9305, 0.917, 0.9025) | computer-assisted, exact arithmetic; not reviewed |
 | method radii (Re only; best functional) | VERIFIED (floats) |
 | near-merge roots (π/4 at 0.9303, π/6 at 0.919, 5π/6 at 0.903) | VERIFIED (mpmath) |
 | r̲ < (3/4)^{1/q} at π/4, π/6, 5π/6 (closures meet) | INFERENCE |
 | Cor C sharp at 2π/3 and 3π/4 | CONJ |
 | r(φ) on the exact rays π/4, π/6, 5π/6 | open |
+
+## Review (fresh referee, 2027-01-02): no claim FAILS
+
+Lemmas 1–4 HOLD (Lemma 2 valid for every d, including d > 2q; supersolution check is exact; qfield's sign test agrees
+with an independent squares-based field on 6000 random and near-cancelling elements; trig.py checked for q ∈ {1,2,3,4,6}).
+Prop A₃ HOLDS (hand proof redone: V[e⁻] = 4/13; single-class condition 63,700,992 ≥ 60,742,656; d = 6 gap exactly 0 is
+allowed because both inequalities of Lemma 1 are strict); sharpness HOLDS WITH CAVEATS (m = 5 root σ = −0.7500264904 →
+modulus 0.9085710 on the ray; conditional on family B; algebraic g only). Prop A₃ is the m = 3 analogue of Prop A's
+d ≡ 0 case. Lemma O HOLDS (add: compactness of the unit circle and joint continuity in (w, R) give "best margin < 0").
+Prop C HOLDS (all five rows recomputed independently; tightest gaps 3.6e−3, 1.6e−3, 4.1e−3, 1.0e−3, 8.7e−4).
+Prop D HOLDS WITH CAVEATS: pruning rule sound, node cap and depth return FAIL (never silent), cells closed and consecutive;
+an independent branch and bound CLOSES the cells it ran and the wrong variants do not close; the top 2π/3 cell
+[0.904, 0.905] (99,733 of 10⁵ nodes) was not independently rerun, so the headline "r(φ) ≥ 0.9025 > √3/2 on every ray"
+is computer-assisted and rests on that cell at 2π/3 (Prop C alone gives 0.862 < √3/2 there). Near-merges HOLD (120
+digits, residuals < 1e−114). The robust-radius statements are INFERENCE throughout.
