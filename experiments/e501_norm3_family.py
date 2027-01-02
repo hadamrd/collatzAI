@@ -125,3 +125,34 @@ for b in BS:
           f"mirror mismatches={len(mir)} [{agree}] threshold={th} t={time.time()-t0:.0f}s", flush=True)
     rows = [(L, [f[(L, e)] for e in range(EMAX + 1)]) for L in range(2, min(LMAX, 6) + 1)]
     for L, row in rows: print(f"   f_{L},E: {row}")
+
+
+# ---- optional interval certificate (as in e496): set CERT=1 in the environment ----
+import os
+if os.environ.get("CERT"):
+    def Sint(f, a, b):
+        """lower bound of S on [a, b]: X, A decreasing in theta (use b), Y increasing (use a)"""
+        Xv = 3 * (1 - b) ** 2; Yw = a ** 2; A = 3 * (1 - b) / (1 + b)
+        return A + sum(v * Xv ** L * Yw ** e for (L, e), v in f.items() if L >= 2 and v)
+    for b in BS:
+        disc = b * b - 12
+        if disc >= 0 and math.isqrt(disc) ** 2 == disc: continue
+        c = counts(b, "exact") or counts(b, "hash"); f = first_returns(c)
+        neg = [(k, v) for k, v in f.items() if v < 0]
+        assert not neg, f"negative first returns break the monotone lower bound: {neg[:5]}"
+        th, _ = threshold(f)
+        if th is None: print(f"b={b}: no certificate"); continue
+        tstar = Fr(int(th * 10**5) - 1, 10**5)
+        a = Fr(1, 2); n = 0; ok = True; worst = None
+        while a < tstar:
+            step = Fr(1, 10**4)
+            while True:
+                bb = min(a + step, tstar); m = Sint(f, a, bb) - 1
+                if m > 0: break
+                step /= 2
+                if step < Fr(1, 10**9): ok = False; break
+            if not ok: break
+            worst = m if worst is None or m < worst else worst
+            a = bb; n += 1
+        print(f"b={b}: interval certificate on [1/2, {float(tstar)}]: {'OK' if ok else 'FAILED at ' + str(float(a))}, "
+              f"{n} intervals, min margin {float(worst) if worst is not None else None:.3e}", flush=True)
