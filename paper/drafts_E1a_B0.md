@@ -1,6 +1,6 @@
 > **CORRECTION (2027-01-02, fresh review; see the review section at the end).** The headline below overstates the evidence. Corrected headline: **E1-a stays CONJ. The data are consistent at the ~1e−3 level in θ (INFERENCE), and depths k ≤ 17 cannot test below that.** Specifically:
 > - "λ_k < Λ_k with shrinking gap" is not evidence for E1-a. The two numbers are on different footings: even the pure closed part (ζ_k = z_{k+1}/z_k) sits above Λ_k at every tested (θ, k).
-> - The support cone a+1 ≤ 2b, b+1 ≤ 2a is **false** (irreducible E1 pair of content (20,10), rechecked exactly). Shells 19–25 are therefore "known cells only", not complete.
+> - The support cone a+1 ≤ 2b, b+1 ≤ 2a is **false** (irreducible E1 pair of content (20,10), rechecked exactly). Shells 19–25 are therefore "known cells only", not complete. **CORRECTION (2027-01-02, referee of drafts_merge_slopes, computer-assisted exhaustive):** every content outside the strict cone with a + b ≤ 25 was checked directly (248 contents, 8.2M paths, 43.5M merged ordered pairs): 0 atoms. So shells ≤ 25 ARE complete (computer-assisted); the extrapolations stay INFERENCE. The first cone violation is at N = 27: 160 atoms of content (18, 9) (and 160 at (9, 18)), e.g. u = (5,2,1,2,1,2,1,1,1,1,3,1,1,1,1,1,1,1,1), v = (1,1,1,1,2,2,1,1,1,2,2,1,1,1,2,2,2,2,2). Script experiments/e552_merge_slopes/review_cone_check.py.
 > - The claimed agreement "to ~5e−4" fails: the direct extrapolation is still rising.
 > - θ_B ∈ [0.5633, 0.5643] is INFERENCE, with 0.5634 its low end. The rigorous bound stays θ_B ≥ 0.562955.
 

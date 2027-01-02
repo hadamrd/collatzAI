@@ -51,6 +51,7 @@ found. Not reviewed yet. **Nothing here bears on the Collatz conjecture.**
   𝔭̄ residue condition, and the UU fixed point the 𝔭 one. This is why "no pure (1,1) loops" was found (I102).
 - **Extreme cycle means (VERIFIED on boxes; CONJ for the infinite graph).** Interior cycles have R-fraction in
   exactly [1/4, 3/4], i.e. support slopes b/a ∈ [1/3, 3] (the referee's slope-1/3 cycle and its mirror are extreme).
+  **CORRECTION (2027-01-02, drafts_merge_slopes, reviewed):** false for the infinite graph. Pumpable interior cycles at gaps −9, 14, −83, 73 give slopes → 1/4, 1/5, 1/6, 1/8 (and mirrors → 4 … 8); explicit atoms (499, 166) and (3672, 873). The box facts on |d| ≤ 4 stand.
 
 ## 1. The time-synchronous state
 
@@ -261,6 +262,7 @@ e540 `transfer` with CERT=1 implements this.
   So the support slopes of B₀ (#U/#R = b/a) are **1/3 and 3** on every box tested. CONJ: these are the exact
   extreme slopes of the support of B₀ (the infinite graph). Far-out cycles only approach 1/2 (above), so the
   extremes are attained near the origin.
+  **CORRECTION (2027-01-02, drafts_merge_slopes, reviewed):** the CONJ and the 'near the origin' INFERENCE are refuted: the steeper cycles sit at gaps far outside |d| ≤ 4 (admissible gaps lie on arithmetic progressions such as −3 + 11ℤ, −9 + 44ℤ). New CONJ C1 there: extreme slopes 0 and ∞. Rigorous bound (PROVED (paper)): a ≤ 4b² − b − 3 and its mirror.
   - With (0,0) included, the trivial loops RR, UU give 0 and 1.
   - The guessed cone a + 1 ≤ 2b (slope ≥ 1/2) is false, as the review found; the observed cone is a ≤ 3b + O(1),
     b ≤ 3a + O(1).

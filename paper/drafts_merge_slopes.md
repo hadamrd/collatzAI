@@ -63,7 +63,7 @@ up to that length are UR(sUR)^j. CONJ: this holds for all lengths. Not used abov
 ## 2. Part (b), upper side: the slopes 1/3 and 3 are not extreme (REFUTATION, computer-assisted)
 
 **The mechanism (PROVED (paper) for the algebra; INFERENCE for "why the boxes missed it").** A cycle word C at base gap
-d₀ with p-content (r, u) and all gaps < 0 acts by G ↦ μG + ν, μ = (g/3)^r g^u. Its fixed point is
+d₀ with p-content (r, u) and all gaps of one sign (negative here; two families sit at positive gaps +14, +73, the analogous statement holds; review) acts by G ↦ μG + ν, μ = (g/3)^r g^u. Its fixed point is
 G* = ν/(1 − μ) = ḡ^r ν / (ḡ^r − g^u), and M := ḡ^r − g^u is prime to 3. ν is affine in 3^{|d₀|}, so "G* ∈ lattice" is a
 congruence on 3^{|d₀|} modulo M: it holds on an arithmetic progression of d₀ (period ord(3) mod N(M)) or never.
 Examples: C = RR·RR·RU·UR: M = 4 − ḡ, N(M) = 23, ord₂₃(3) = 11, and the admissible base gaps are −3 + 11ℤ (VERIFIED on
@@ -180,10 +180,10 @@ formed (Lemma IV.1.2), and every ordered pair tested for a proper prefix merge (
   (H = 0), consistent with CONJ A there. The mechanism is the identity g² + g + 3 = 0 applied once per block.
 - *Not claimed:* CONJ A for |d| ≥ 2; exact extreme slopes; anything about θ_c, Lemma D or Collatz.
 
-## 5. Reproduce (system python; run from experiments/ through run_capped)
+## 5. Reproduce (system python on this machine; run from experiments/e552_merge_slopes through ../run_capped.sh)
 
 ```
-R="./run_capped.sh --mem=3 --rss=3 --cores=1 --timeout=1500 python3 /tmp/claude-0/s/775821608553/scratchpad/phd_B"
+R="./run_capped.sh --mem=3 --rss=3 --cores=1 --timeout=1500 python3"
 $R/check_all.py                 # ladder + the five steep families + wrong variants, independent arithmetic (2 s)
 $R/check_families.py            # ladder, generalized ladder, slope-1/3 family + mirror, wrong variants (2 s)
 $R/check_bound.py 14            # Theorem 2 on all 342 atoms with T <= 15 (4 s)
@@ -196,3 +196,18 @@ $R/nullwords.py 22              # null words
 ```
 Helper modules: sm.py (integer step machine), cyc.py (ℚ(g) arithmetic). Exploration scripts: search1.py, maxcyc.py,
 potential.py, bandcyc.py, rrcyc.py (the scan that first found the gap −9 cycles), connect.py.
+
+## Review (fresh referee, 2027-01-02): every main claim HOLDS
+
+T1 ladder HOLDS (identity re-derived; A₂ checked at the word level in ℚ(√−11); A_k, k ≤ 30, and all 128 generalized
+ladder words with a + b ≤ 16 are atoms; wrong variant RR·UU gives 0). Fix: state Lemma 1.1 for all d including d = 0
+(Theorem 1 uses it for s₁). T1′ HOLDS (threshold 0.545443089 at 50 digits; weaker than 0.56361, no new consequence).
+R HOLDS (all five families checked at the word level, mod 2⁶¹−1 too, k up to 50; cycle closure re-verified with an
+independent (d, G) machine; irreducible pairs are free-monoid basis elements). Explicit finite counterexamples, exact:
+(499, 166) (gap −9 family, k = 111, slope 0.3327 < 1/3) and (3672, 873) (gap 73 family, k = 400, slope 0.238 < 1/4).
+T2 HOLDS (rests on drafts_merge_graph Lemmas 2.1–2.3 and Theorem IV.3.5; algebra, nonvanishing of δ, gain bounds,
+telescoping and the mirror step re-derived; checked on the steep families up to |d| = 83). T3 HOLDS, computer-assisted
+(rows 2–4 reproduced by an independent enumerator). Side question: e538's shells ≤ 25 are complete (exhaustive check,
+0 atoms outside the cone); the first cone violation is at N = 27, content (18, 9), which corrects course Fact IV.5.1
+("only at a + b ≥ 30"); the weak cone a ≤ 2b still holds there (tight). Labels justified; C1 correctly CONJ; novelty: none
+prior in the repo; the ladder is elementary.

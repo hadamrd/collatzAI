@@ -1,4 +1,4 @@
-"""Exact checks for the draft /tmp/claude-0/s/775821608553/scratchpad/phd_B/draft.md (Homework IV.1 (a), (b)).
+"""Exact checks for paper/drafts_merge_slopes.md (Homework IV.1 (a), (b)).
 
 Arithmetic: integer polynomials reduced modulo the minimal polynomial t^2 + b t + 3 (b = 1: E1; b = -2 as a control),
 i.e. exact arithmetic in Z[g] inside Q(sqrt(-11)).  No floats, no step machine: merges are tested from the WORD
