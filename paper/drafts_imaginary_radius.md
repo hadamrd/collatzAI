@@ -186,3 +186,43 @@ m = 3) the factor is NOT admissible.
 **Consequence.** The admissible imaginary-axis radius lies in [√3/2, √3/2 + 8.4·10⁻³⁷] (Prop A + m = 48, e556_review/r4.py;
 computer-assisted, exact; the m = 10 value 3.6·10⁻⁹ from e556b was the first version). It equals √3/2 if (c) holds for infinitely many m (CONJ: h_m is irreducible for infinitely many m; only "σ′_m and α′_m in the same ℚ-factor" is needed. Review: mod 2, 5, 7 degree patterns look random, mod 5 always has a linear factor for m ≤ 40, and no 3-adic Newton-polygon argument can work since h has a root in ℚ₃). Reading:
 admissibility is not an obstruction to sharpness; the e553 rarity (2 of 203) was a small-T effect, (INFERENCE; review: not shown that long words are needed, since m = 3, k = 2 already works at length 11, T = 40 after doubling).
+
+## 7. Closing the §6 CONJ: same factor for infinitely many m (2027-01-02, student C, e558_splice_irreducible; DRAFT, referee running)
+
+**Claim.** For k = 12 and every m ≡ 3, 5 (mod 6) with m ≥ 118, σ′_m and α′_m lie in the same irreducible factor of h_m; so
+the admissible imaginary-axis radius is **exactly √3/2** (given §6(a), (b), Prop A, Capelli doubling). Bonus: h_m is
+irreducible for every m ≡ 3, 5 (mod 6) (paper for m ≥ 118; exact mod-p certificates for 3 ≤ m ≤ 160 in these classes).
+
+**Closed form** (exact check m = 1..24 by me, m = 1..40 and several k by the student):
+(y² − 3)·D_B = y(y − 1)[3^{m+1}(4y + 3) − y^{2m+3}(y + 4)], so (y² − 3)h_m = y^{2m+3}B(y) + 3^m C(y) with B, C independent of m
+(B = y¹⁴(y² − 3)E − 3¹⁵(y + 4), C = 3¹⁶(4y + 3), E = −(y − 1)(y³ + 2y² + 3y + 3)). h_m is monic up to sign, h_m(0) = −3^{m+16}.
+
+**Step 1 (3-adic Newton polygon).** Segments (length, drop) = (1, 1), (2m + 16, m + 14), (2, 1), (2, 0) (checked by me at
+m = 3, 5, 9, 11; student: m = 1..300 and by hand). gcd(2m + 16, m + 14) = gcd(m + 14, 12) = 1 iff m ≡ 3, 5 (mod 6); then the long
+segment is one ℚ₃-irreducible factor (ramification divisible by 2m + 16), so one ℚ-factor F contains it and every other
+ℚ-factor has degree ≤ 5.
+
+**Step 2 (height).** If a factor g ≠ F (deg d ≤ 5) contains z ∈ {σ′, α′}: ζ = z²/3 satisfies ζ^m = −C(z)/(z³B(z)) (B(z) ≠ 0
+since gcd(B, C) = 1 and z is integral). z is an algebraic integer, so m·h(ζ) ≤ H := log max_{|y| ≤ 3} max(|C|, |y³B|) = 25.85
+(all roots |y| < 3, Sturm). Lower bounds: at α′ ∈ ℚ₃ (local degree 1), |ζ|₃ = 3, so h(ζ) ≥ log 3/d; at σ′ real,
+h(ζ) ≥ log(3/σ′²)/d. Hence m ≤ 117.6 (or 78.4). For m ≥ 118 both lie in F. ∎ (paper; not yet refereed)
+
+Wrong variants: (y − 4)h_m keeps the polygon shape but the unit root 4 sits in y − 4, and the proof breaks exactly at
+B(z) ≠ 0 (gcd becomes y − 4); unstripped P_m: root 1 in y − 1 and Q_m(1) ≠ 0. m ≢ 3, 5 (mod 6): method does not certify
+(limit, not counterexample).
+
+## 8. The π/3 and 2π/3 rays at admissible points (2027-01-02, student B, e557_admissible_rays; DRAFT, referee running)
+
+Front pair (1, 3) | (3, 1): D₁ = y³ − y, simple root −1 with D₁′(−1) = 2 a unit. Splice with family B and triple every letter:
+U = (3, 9, 9, 6^m, 3, 3), V = (9, 3, 3, 3, 6^m, 9) (k = 0). D_B(−1) = 3^{m+1} − 3 (paper), so Hensel gives α′ with
+v₃(α′ + 1) = 3 + k, i.e. α′ ≡ 8 mod 9, which is the cube of a unit ≡ 2 mod 3 (cubes of units are exactly ≡ ±1 mod 9).
+Complex side as §6(a). Same factor and irreducibility of h(x³) (Capelli certificate: a prime p ≡ 1 mod 3 with a non-cube
+root of h mod p): computer-assisted for m = 1..60 (k = 0); h splits off y² + 3y + 3 exactly when m ≡ 0 mod 6, which carries
+neither root. |s| − (3/4)^{1/3} = 1.01e−2 (m = 1), 2.51e−9 (m = 10), 3.88e−31 (m = 40), **1.12e−45 (m = 60)**. So the admissible
+π/3 radius is in [(3/4)^{1/3}, (3/4)^{1/3} + 1.2e−45]. Wrong variants (rigorous residue trees): tripled family B alone has
+no root ≡ 8 mod 9 (although the naive test f(2) ≡ 0 mod 3 passes); front pairs with roots only ≡ 2, 5 mod 9 fail.
+2π/3: tripled family A (N, 1^m, 2) | (1^m, N + 1, 1), odd N, is admissible with no splice once m ≥ v₃(N − 1) + 2; 14 exact
+cases down to gap 5.74e−12 (so the upper bound (3/4)^{1/3} at 2π/3 holds at admissible points; sharpness there is open
+since Prop D gives only 0.905). Side note: on the positive real axis, family A with even N has no ℤ₃ root on the carrying
+factor (e1_theory §10.3's "Hensel-admissible" is true for odd N only). Bonus (VERIFIED): 5-scaling gives admissible points
+on π/5, 3π/5 (m = 2, 3, 4).
