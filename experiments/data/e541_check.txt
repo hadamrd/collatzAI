@@ -1,0 +1,34 @@
+[run_capped] mem=2G rss<=2G cores=1 (3) timeout=600s nice=10 :: python e541_critical_line.py check
+[model] th=1/2 s=1: recursion == closed form (exact, n<=7): True
+[model] th=1/2 s=2: recursion == closed form (exact, n<=7): True
+[model] th=1/2 s=3: recursion == closed form (exact, n<=7): True
+[model] th=3/5 s=1: recursion == closed form (exact, n<=7): True
+[model] th=3/5 s=2: recursion == closed form (exact, n<=7): True
+[model] th=3/5 s=3: recursion == closed form (exact, n<=7): True
+[model] th=1/3 s=1: recursion == closed form (exact, n<=7): True
+[model] th=1/3 s=2: recursion == closed form (exact, n<=7): True
+[model] th=1/3 s=3: recursion == closed form (exact, n<=7): True
+[model] th=1/2: lag/Ramanujan expansion == recursion (exact, n = 2..6): True
+[model] th=3/5: lag/Ramanujan expansion == recursion (exact, n = 2..6): True
+[float vs exact] all 81 g mod 3^5, th=1/2: max|dQ| = 1.24e-14 (need < 1e-12);  WRONG conj multiplier: 4.59e-01 (must be large)
+[exact] Q_2 = [Fraction(15, 7), Fraction(25, 9)], Q_3 values (shell 1) = [Fraction(171805, 67963), Fraction(172765, 67963), Fraction(177005, 67963), Fraction(179565, 67963), Fraction(181085, 67963), Fraction(9615, 3577)]
+[shell 1] n=1: E_s Q_n = 1.6666666667  model 1.6666666667  EXACT  (must be exact)   wrong variant agrees (no Mbar factor used yet)
+[shell 1] n=2: E_s Q_n = 2.1428571429  model 2.1428571429  EXACT  (must be exact)   wrong variant fails
+[shell 1] n=3: E_s Q_n = 2.6114944896  model 2.6114944896  EXACT  (must be exact)   wrong variant fails
+[shell 1] n=4: E_s Q_n = 3.0812064921  model 3.0801300487  gap +1.076e-03   wrong variant fails
+[shell 1] n=5: E_s Q_n = 3.5513209987  model 3.5487656078  gap +2.555e-03   wrong variant fails
+[shell 2] n=1: E_s Q_n = 1.6666666667  model 1.6666666667  EXACT  (must be exact)   wrong variant agrees (no Mbar factor used yet)
+[shell 2] n=2: E_s Q_n = 2.7777777778  model 2.7777777778  EXACT  (must be exact)   wrong variant agrees (no Mbar factor used yet)
+[shell 2] n=3: E_s Q_n = 3.5714285714  model 3.5714285714  EXACT  (must be exact)   wrong variant fails
+[shell 2] n=4: E_s Q_n = 4.3524908161  model 4.3524908161  EXACT  (must be exact)   wrong variant fails
+[shell 2] n=5: E_s Q_n = 5.1363265058  model 5.1335500812  gap +2.776e-03   wrong variant fails
+[shell 3] n=1: E_s Q_n = 1.6666666667  model 1.6666666667  EXACT  (must be exact)   wrong variant agrees (no Mbar factor used yet)
+[shell 3] n=2: E_s Q_n = 2.7777777778  model 2.7777777778  EXACT  (must be exact)   wrong variant agrees (no Mbar factor used yet)
+[shell 3] n=3: E_s Q_n = 4.6296296296  model 4.6296296296  EXACT  (must be exact)   wrong variant agrees (no Mbar factor used yet)
+[shell 3] n=4: E_s Q_n = 5.9523809524  model 5.9523809524  EXACT  (must be exact)   wrong variant fails
+[shell 3] n=5: E_s Q_n = 7.2541513601  model 7.2541513601  EXACT  (must be exact)   wrong variant fails
+[g=-1] delta_n/((2/3)(5/3)^(n-1)) - 1: max 9.5e-15 (n <= 12)
+[E1]  delta ratios n=8..12: 1.1237 1.1269 1.1266 1.1278 1.1284  (exponential, ~1.128)
+[g=2] delta_n n=8..12: 0.465921 0.466659 0.467387 0.468169 0.468941
+CHECK PASSED
+[run_capped] exit=0 wall=4s
