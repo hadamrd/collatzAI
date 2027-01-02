@@ -311,3 +311,26 @@ not located in any fixed window of levels. This agrees with drafts_m34.md §5: t
 
 
 **Update 2027-01-02 (LEAN).** Theorem C⁺ is now `TangentCPlus.M3_cplus` (base 3: 4k² + 3 ≤ N) and `cplus_q` (q ≥ 3: 2 + 2(q−1)k² < N), with `cplus_abstract` and `cheb_gap`; replay passed. Fresh statement audit HOLDS: `IsTangentPair` is faithful, non-vacuous (`TangentExist.exists_pair`), no hidden orientation or t hypotheses, k = 1 abstract constant sharp. Its two extra wrong variants (`cplusq_plus4_fails`, `abstract_2q_fails`) were added to `TangentCPlusAudit`. Whether +3 or +4 is the sharp additive constant is not settled.
+
+---
+
+## C⁺⁺: the sharp form of the same argument (2027-01-02, e542; review pending)
+
+The proof of C⁺ used only the linear lower bound J_k(s) := T_k(1+s) − T_k(1−s) ≥ 2k²s. The argument itself shows more. For a pair with top gap 2 (which parity forces unless the gap is ≥ 4), the top jump J_k(2/(N−2)) must be smaller than the lower-level budget 1 − 3^{−t} < 1. So **M_3(k) ≥ N*(k) := min{N : J_k(2/(N−2)) < 1}**; the gap ≥ 4 case is Theorem C, ≈ 6.48k². **PROVED (paper)**: this is the C⁺ argument with the exact jump.
+
+**Asymptotics (PROVED paper, sketch).** Put 1 + s = cosh u, so u = √(2s)(1 + O(s)). Then T_k(1 + s) = cosh(ku) and T_k(1 − s) = cos(k·arccos(1 − s)). With v = k√(2s) fixed and k → ∞, J_k → cosh v − cos v = v² + v⁶/360 + …. So N*(k) ~ (4/v*²)k², where cosh v* − cos v* = 1:
+- v* = 0.99862133827…;
+- **4/v*² = 4.01105214433…**
+
+Numbers (VERIFIED, mpmath 40 digits):
+
+| k | 1–9 | 10 | 12 | 15 | 20 | 30 | 50 | 100 | 200 |
+|---|---|---|---|---|---|---|---|---|---|
+| N*(k) | 4k² + 3 | 404 | 580 | 905 | 1607 | 3612 | 10030 | 40113 | 160445 |
+| N* − (4k² + 3) | 0 | 1 | 1 | 2 | 4 | 9 | 27 | 110 | 442 |
+
+Consequences:
+- For k ≥ 10 the additive question "+3 or +4" is settled in favour of ≥ +4 (in base 3).
+- The leading constant of the one-polynomial method rises from 4 to at least 4.01105. That is still far below the relaxation's ≈ 4.4 and tells us nothing about CONJ E.
+- The data are consistent with the LP ceiling 4k² + 3 at k = 2..5: N* = 4k² + 3 there.
+- Open: is the stretched T_k optimal in the enlarged one-polynomial class for large k (LP ceiling at k ≥ 10)?
