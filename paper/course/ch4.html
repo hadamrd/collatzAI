@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter IV. The geometry of collisions</title>
+<meta name="claude:search" content="Chapter IV of an illustrated course on random 3-adic numbers: the geometry of the set of all collisions, lattice paths and a mirror, atoms, the collision locus in the complex plane, a state machine, the two rulers, a homework sheet and a source map.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Caveat:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1b17);--ink:light-dark(#18221f,#e6ede8);--soft:light-dark(#4b5a55,#a9b8b1);
+--board:light-dark(#1f3c34,#172f29);--chalk:#f1f4ee;--chalk2:#b9cbc2;--red:light-dark(#c8202f,#ff6b78);--redc:#ff7b86;
+--rule:light-dark(#dfe6e2,#25403a);--box:light-dark(#f2f6f3,#132722)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Newsreader",Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.text{max-width:68ch}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,54px);font-weight:700}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700;margin-top:.2em}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+p{margin:.6em 0}
+.board{background:var(--board);color:var(--chalk)}
+.board .soft{color:var(--chalk2)}
+.chalk{font-family:"Caveat","Comic Sans MS",cursive;font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:19px}
+.hand{font-family:"Caveat",cursive;font-size:24px;color:var(--redc);line-height:1.2}
+figure{margin:1.4em 0}
+figcaption{font-size:15px;color:var(--soft);margin-top:.4em;max-width:68ch}
+.board figcaption{color:var(--chalk2)}
+svg{display:block;max-width:100%;height:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px;font-size:16px}
+.ctrl label{display:flex;gap:8px;align-items:center}
+input[type=range]{width:170px;accent-color:var(--redc);min-height:44px}
+select,button{font:16px "Newsreader",serif;min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid #6f8d83;background:#2a4a41;color:var(--chalk)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--redc);outline-offset:2px}
+.qrow{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;margin-top:10px}
+.qrow b{font-weight:700;color:var(--redc)}
+nav.scroll{display:flex;gap:6px 18px;overflow-x:auto;white-space:nowrap;font-size:15px;padding-block:12px;border-bottom:1px solid var(--rule)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+nav.scroll a:hover{border-color:var(--red)}
+.thm{border-left:4px solid var(--red);background:var(--box);padding:12px 16px;margin:1em 0;border-radius:0 8px 8px 0}
+.thm .tag{font-weight:700}
+.lab{font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.lab.p{color:var(--red)}.lab.k{color:#2f7f6b}.lab.n{color:#8a6d1d}.lab.c{color:#7a4fa0}
+.lab.k{color:light-dark(#2f7f6b,#6fd1b5)}
+.lab.n{color:light-dark(#8a6d1d,#e6c770)}.lab.c{color:light-dark(#7a4fa0,#c9a6ff)}
+.lab.f{color:var(--blu)}
+:root{--blu:light-dark(#1f5fa8,#8ec5ff)}
+.prep,.plain,.recap{border-radius:10px;padding:14px 18px;margin:1.2em 0;max-width:68ch}
+.prep{border:2px dashed color-mix(in srgb,currentColor 35%,transparent)}
+.plain{background:color-mix(in srgb,currentColor 7%,transparent)}
+.recap{background:color-mix(in srgb,currentColor 8%,transparent);border-left:4px solid var(--redc)}
+.prep p,.plain p{margin:.45em 0}
+.ph{font-family:"Caveat",cursive;font-size:25px;color:var(--red);line-height:1.1;margin:0 0 .2em!important}
+.board .ph{color:var(--redc)}
+details.try{margin:1em 0;padding:10px 16px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);max-width:68ch}
+details.try summary{cursor:pointer;font-weight:600;min-height:28px}
+table.hand-table{border-collapse:collapse;min-width:520px;font-size:16px}
+table.hand-table th,table.hand-table td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--rule)}
+table.hand-table tr.tot td{font-weight:700;border-bottom:0}
+.track .tick{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--ink);opacity:.55}
+.proof{font-size:16px;color:var(--soft);margin:.4em 0 1em}
+.proof::before{content:"Proof. ";font-style:italic;color:var(--ink)}
+.board .proof::before{color:var(--chalk)}
+.aside{font-family:"Caveat",cursive;font-size:23px;color:var(--red);line-height:1.25;margin:1em 0}
+.bars{display:grid;gap:10px;margin:1em 0;max-width:760px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.track{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--box)}
+.track i{display:block;height:100%}
+.tie{background:#6f8d83}.mar{background:var(--red)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:18px}
+.tiles span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:6px;background:var(--box);border:1px solid var(--rule)}
+.tiles span.hi{background:var(--red);color:#fff;border-color:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.hw{padding-left:1.3em}ol.hw li{margin:.55em 0}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.foot{font-size:15px}
+.lab.d{color:light-dark(#5d6763,#c3cdc8);border-style:dashed}
+.c4.board .thm{background:#264a40;color:var(--chalk)}
+.c4.board .plain{background:#264a40}
+.c4.board .proof{color:var(--chalk2)}
+.c4.board .lab.p{color:var(--redc)}.c4.board .lab.k{color:#6fd1b5}.c4.board .lab.n{color:#e6c770}.c4.board .lab.c{color:#c9a6ff}.c4.board .lab.f{color:#8ec5ff}.c4.board .lab.d{color:#d9e2dd}
+.c4 table.hand-table{min-width:0}
+.c4.board table.hand-table th,.c4.board table.hand-table td{border-color:#35574d}
+.c4 code{font-size:.88em;overflow-wrap:anywhere}
+.exer{margin:1em 0;max-width:68ch}
+.exer .eh{font-family:"Caveat",cursive;font-size:23px;font-weight:700;color:var(--red)}
+.board .exer .eh{color:var(--redc)}
+.exer details{margin:.2em 0 0 1em}.exer summary{cursor:pointer;font-weight:600;min-height:28px}
+.stop{border:2px dashed var(--red);border-radius:10px;padding:14px 18px;margin:1.2em 0;max-width:68ch}
+.board .stop{border-color:var(--redc)}
+.stop p{margin:.45em 0}
+.ph .lab{font-family:"Newsreader",Georgia,serif;font-size:13px;vertical-align:4px}
+table.srcmap{border-collapse:collapse;font-size:14px;min-width:640px}
+table.srcmap th,table.srcmap td{padding:5px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="scroll band" id="top" style="padding-block:10px" aria-label="Course chapters"><span class="soft" style="flex:none;margin-inline-end:.6em">Tangent pairs, a course in four chapters:</span><a href="https://claude.ai/artifact/SzXZTHWmF2VDKQCDuEwRkD">I. Tangent pairs at −1</a><a href="https://claude.ai/artifact/Lk2hehBs2miVsKMWeFUi7V">II. How long must a pair be?</a><a href="https://claude.ai/artifact/Naxj992zEuzzwBJQPkR2Uo">III. Exact twins at E₁</a><a href="#top" aria-current="page"><strong>IV. The geometry of collisions</strong></a></nav>
+<main>
+<section class="band board c4" id="ch4"><div class="wrap">
+<div class="two">
+<div class="text">
+<p class="hand">Chapter IV</p>
+<h2 style="font-size:clamp(34px,5vw,50px)">The geometry of collisions</h2>
+<p>Chapters I to III met collisions one at a time. At \(-1\), whole families of pairs of words land in the same box. At \(E_1\), a few pairs land in the same box because of an algebraic identity. In this chapter I want to step back and ask a different question: what does the <em>set</em> of all collisions look like?</p>
+<p>We'll look at it in six different ways: as pairs of staircases on a grid (IV.1), through a mirror that reflects the grid (IV.2), as strings built from indivisible pieces (IV.3), as a cloud of points in the complex plane (IV.4), as walks of a little machine that reads two words side by side (IV.5), and through the two rulers of Chapter II, the ordinary one and the 3-adic one (IV.6). Each view proves something the others can't, and each view also has a clear limit, which we'll state. The last lecture (IV.7) is openly speculative: we don't know what single object these six views are views of.</p>
+<p class="soft">Lecture notes of 2027-01-02, first written as a draft and read by a fresh referee the same day (verdict: ready after fixes; all fixes applied). They collect that day's results on the shape of the set of colliding pairs, and, clearly marked, one note that no referee has read yet. A source map at the end lists every boxed claim with its source and label. This chapter does not bear on the Collatz conjecture.</p>
+</div>
+<figure style="margin-top:6px">
+<svg id="ring4" viewBox="0 0 460 340" role="img" aria-label="Sketch of the complex plane: a ring between radius three quarters and radius four, a dashed circle of radius root three, the points minus one and minus three on the real axis and E1 and its conjugate on the dashed circle"></svg>
+<figcaption>A sketch, not data (the real picture is in IV.4). Every exact collision, at every algebraic parameter, is a point of the ring \(3/4\le|s|\le4\) (computer-assisted). The ring is symmetric under inversion in the dashed circle \(|s|=\sqrt3\), which swaps \(-1\) and \(-3\) and fixes \(E_1\) and \(\bar E_1=3/E_1\). The data suggest the points crowd toward that circle (inference).</figcaption>
+</figure>
+</div>
+<div class="prep">
+<p class="ph">Before you start</p>
+<p><strong>What you need.</strong> The lattice paths of Lecture III.2, the renewal idea of Lecture III.3, complex numbers, and the carries of Lecture II.6.</p>
+<p><strong>The one picture to keep in your head.</strong> Two staircases on a sheet of squared paper, starting at the same corner and ending at the same corner, with a weight on every grid point. The two words collide when the two staircases collect the same total weight.</p>
+<p><strong>The plan.</strong> IV.1 turns words into staircases. IV.2 reflects the grid. IV.3 cuts collisions into atoms and gets better certificates out of it. IV.4 draws all collisions in the complex plane. IV.5 builds a machine that compares two words step by step. IV.6 puts the two rulers of Chapter II side by side at \(-1\). IV.7 lists what a single geometric object behind all this would have to do.</p>
+<p><strong>Tags in this chapter.</strong> There are more kinds of evidence here than before, so the tags are finer. <span class="lab f">Lean</span> a Lean 4 theorem, standard axioms only, replayed by the checker, with a statement audit. <span class="lab p">proved (paper)</span> a paper proof; "reviewed" means a fresh referee checked it, and I give the verdict when it matters. <span class="lab k">computer-assisted</span> a proof in which a program does a finite computation, in exact arithmetic or with proven error bounds; not Lean. <span class="lab n">verified</span> numerics with controls, not a proof. <span class="lab c">inference</span>, <span class="lab c">conjecture</span>, <span class="lab c">speculation</span> as in Chapters I to III. <span class="lab d">draft</span> a claim that sits in a note no referee has read yet.</p>
+</div>
+</div></section>
+
+<nav class="scroll band" style="padding-block:10px" aria-label="Chapter IV sections">
+<a href="#c11">IV.1 Words are lattice paths</a><a href="#c12">IV.2 The mirror</a><a href="#c13">IV.3 Atoms of collision</a><a href="#c14">IV.4 Collisions in the plane</a><a href="#c15">IV.5 The state machine</a><a href="#c16">IV.6 Two worlds</a><a href="#c17">IV.7 What the geometry might be</a><a href="#hw4">Homework IV</a><a href="#src4">Source map</a>
+</nav>
+
+<section class="band c4" id="c11"><div class="wrap"><div class="text">
+<h2>IV.1 Words are lattice paths</h2>
+<div class="prep"><p class="ph">Before you start</p><p>A word like \((1,2,2)\) is a list of waiting times: wait 1, then 2, then 2. Draw time as a line of cells, mark the cells where a wait ends, and you get a 0/1 string. A 0/1 string is a walk: 1 means "step right", 0 means "step up". So every word is a staircase. Nothing is lost in this translation, and everything we care about (length, total, collisions) becomes a property of the staircase. Once you see words as staircases, comparing two words means laying two staircases on the same sheet.</p></div>
+<h3>The setting, recalled from Chapter III</h3>
+<p>As in Chapter III, \(g=1/h\). A word \(u=(a_1,\dots,a_L)\) has partial sums \(S_i=a_1+\dots+a_i\), total \(T=S_L\) and excess \(E=T-L\). Put</p>
+$$W(u)=g^T\,Y_L(u)=\sum_{i&lt;L}3^i\,g^{T-S_{i+1}}.$$
+<p>Two words \(u,v\) of the same length \(L\) and the same total \(T\) <strong>merge</strong> (collide exactly) at \(g\) if \(W(u)=W(v)\). Then \(Y_g(u\cdot\omega)\) and \(Y_g(v\cdot\omega)\) agree for every continuation \(\omega\). Why do we only compare equal \((L,T)\)? Because a pair of words of length \(L\) and excess \(E\) has renewal weight</p>
+$$3^L\,P(u)P(v)=X^LY^E,\qquad X=3(1-\theta)^2,\quad Y=\theta^2,$$
+<p>which depends only on \((L,E)\) (Lecture III.3). So the right bookkeeping is by the grade \((L,E)\).</p>
+<div class="thm"><span class="tag">Definition IV.1.1 (the path of a word)</span><br>Let \(u\) have length \(L\) and total \(T=L+E\). Its renewal string is \(s\in\{0,1\}^T\) with \(s_p=1\) iff \(p\) is a partial sum (so \(s_T=1\)). Its <strong>path</strong> \(p(u)\) is \(s_1\dots s_{T-1}\) read as steps: 1 = R (right), 0 = U (up). It runs from \((0,0)\) to \((L-1,E)\). The pair \((\#R,\#U)=(L-1,E)\) is the <strong>content</strong> of the path. Put \(x=3/g\), \(y=1/g\), give the grid point \((N,Z)\) the weight \(x^Ny^Z\), and let the <strong>vertex sum</strong> \(\Pi(u)\) be the total weight of the \(T\) grid points the path visits, both ends included.</div>
+<p>This is a bijection between words and strings over \(\{R,U\}\); the one-letter word \((1)\) is the empty path. (The vertex sum is what Chapter III called the footprint.)</p>
+<details class="try"><summary>Try it by hand: the staircases of (1,2,2) and (3,1,1)</summary><p>\((1,2,2)\) has partial sums 1, 3, 5, so \(s=10101\) and the path is RURU. \((3,1,1)\) has partial sums 3, 4, 5, so \(s=00111\) and the path is UURR. Both have content \((2,2)\). The picture below draws them: they share the start \((0,0)\) and the end \((2,2)\).</p><p>The vertex sums are \(\Pi(1,2,2)=1+x+xy+x^2y+x^2y^2\) and \(\Pi(3,1,1)=1+y+y^2+xy^2+x^2y^2\). With \(x=3y\) these are \(1+3y+3y^2+9y^3+9y^4\) and \(1+y+y^2+3y^3+9y^4\). The difference is \(2y(1+y+3y^2)=2(g^2+g+3)/g^3\).</p></details>
+</div>
+<figure>
+<svg id="atom4" viewBox="0 0 640 380" style="max-width:640px" role="img" aria-label="A three by three grid of points with weights x to the N times y to the Z. The path right, up, right, up of the word 1,2,2 and the path up, up, right, right of the word 3,1,1 both run from the bottom left corner to the top right corner. A dashed anti-diagonal marks the mirror line."></svg>
+<figcaption>The smallest atom at \(E_1\) as two staircases. Dark: RURU, the path of \((1,2,2)\). Red: UURR, the path of \((3,1,1)\). Both run from the shared start \((0,0)\) to the shared end \((2,2)\), so both have content \((2,2)\). Each grid point is labelled with its weight \(x^Ny^Z\), where \(x=3/g\) and \(y=1/g\). The two staircases collect the same total weight exactly when \(g^2+g+3=0\). The dashed line is the mirror of IV.2: reflecting in it maps each of the two staircases onto itself.</figcaption>
+</figure>
+<div class="text">
+<div class="thm"><span class="tag">Lemma IV.1.2 (merges are equal footprints)</span><span class="lab p">proved (paper)</span><br>Any \(g\notin\{0,1\}\); reviewed (HOLDS WITH CAVEATS, folded in). This is Lemma III.2.1. For words with the same \((L,E)\),
+$$W(u)-W(v)=\frac{g^{T-1}(g-1)}{2}\,\bigl(\Pi(u)-\Pi(v)\bigr).$$
+So \(u\) and \(v\) merge at \(g\) if and only if their paths have the same vertex sum.</div>
+<p>The proof is in Lecture III.2. The one idea: the terms of \(W\) sit only at the <em>vertices from which the path steps right</em> (and at the end vertex), but adding the weights of the other vertices costs nothing, because consecutive weights differ by a factor \(x\) or \(y\). The full vertex sum \(\Pi\) is the quantity that behaves well under reflection, as the next lecture shows.</p>
+<p>In the example, \(\Pi(1,2,2)-\Pi(3,1,1)\) vanishes exactly when \(g^2+g+3=0\), that is at \(E_1\) and at its conjugate \(3/E_1\). That's the first exact merge of Chapter III (Proposition III.1.2).</p>
+<div class="thm"><span class="tag">Definition IV.1.3 (pairs as words over four letters)</span><br>Read two paths of the same length step by step. A pair is then a word over the four letters RR, RU, UR, UU (first path's step, second path's step). The pair is <strong>merged</strong> if the two paths have the same content and the same vertex sum. A merged pair is <strong>irreducible</strong> if no proper nonempty prefix of it (the first \(j\) steps of both paths, \(1\le j&lt;T-1\)) is itself merged.</div>
+<p>A warning, because this trips everyone up once: a letter RR or UU in the middle of a pair does <em>not</em> make the pair reducible. The pair (UURR, RURU) above reads (UR)(UU)(RR)(RU). It has an RR and a UU inside, but no prefix of it is merged: after 1, 2, 3 steps the contents are \((0,1)\) against \((1,0)\), \((0,2)\) against \((1,1)\), \((1,2)\) against \((2,1)\). It is irreducible.</p>
+<div class="thm"><span class="tag">Fact IV.1.4 (the smallest irreducible at E₁)</span><br><span class="lab p" style="margin-left:0">proved (paper)</span> rows \(a=0,1\) of \(B_0\) vanish (e1_theory Prop 3.2, \(G=O(x^3)\)); <span class="lab n">verified</span> row \(a=2\) consists of this pair and its swap only, for \(E\le14\) (drafts_mirror_renewal §3).<br>At \(E_1\) the irreducible merged pairs of least R-content are \((3,1,1)\mid(1,2,2)\) and its swap, of content \((2,2)\).</div>
+<div class="plain"><p class="ph">In plain words</p><p>A word is a staircase. Two words collide when their staircases collect the same weighted sum, with weight \(3/g\) per step right and \(1/g\) per step up. Everything in this chapter is about pairs of staircases with the same endpoints.</p></div>
+<div class="exer"><p><span class="eh">Exercise IV.1.a</span> (easy). Draw the paths of \((2,2,2)\) and \((4,1,1)\). Show that they share their first step, and that after that first step the rest is the pair of the example above.</p><details><summary>Answer</summary><p>URURU and UUURR. Both start with U, and the rest is RURU against UURR.</p></details></div>
+<div class="exer"><p><span class="eh">Exercise IV.1.b</span> (easy). Check the weight formula on \((1,2,2)\mid(3,1,1)\) at \(\theta=\tfrac12\).</p><details><summary>Answer</summary><p>\(3^3\cdot2^{-5}\cdot2^{-5}=27/1024\), and \(X^3Y^2=(3/4)^3(1/4)^2=27/1024\).</p></details></div>
+</div>
+</div></section>
+
+<section class="band board c4" id="c12"><div class="wrap"><div class="text">
+<h2>IV.2 The mirror is a reflection</h2>
+<div class="prep"><p class="ph">Before you start</p><p>Take the squared paper with the two staircases, turn it upside down (a half-turn), and then swap the roles of "right" and "up". The combined move is a reflection of the box in its anti-diagonal. A staircase from \((0,0)\) to \((L-1,E)\) becomes a staircase from \((0,0)\) to \((E,L-1)\): the number of letters and the excess trade places. Chapter III found that this reflection, done to both words, preserves collisions at \(E_1\). Here we ask <em>why</em>, what exactly it acts on, and where it stops working.</p></div>
+<div class="thm"><span class="tag">Definition IV.2.1 (the mirror)</span><br>\(\tau=\text{reverse}\circ\text{swap}\) on strings over \(\{R,U\}\): reverse the string, then exchange R and U. For a word \(u\), \(u^*\) is the word whose path is \(\tau(p(u))\). If \(u\) has grade \((L,E)\), \(u^*\) has grade \((E+1,L-1)\) and the same total. On words this is the MacMahon conjugate composition followed by reversal <span class="lab k">known, literature</span>.</div>
+<p>Two examples. \((1,3)\) has path RUU; reversed that's UUR; swapped, RRU. So \((1,3)^*=(1,1,2)\). And the pair \((2,2,2)\mid(4,1,1)\), grade \((3,3)\), goes to \((1,2,2,1)\mid(3,1,1,1)\), grade \((4,2)\).</p>
+<details class="try"><summary>Try it by hand: the mirror of the smallest atom</summary><p>RURU reversed is URUR, swapped is RURU again. UURR reversed is RRUU, swapped is UURR again. So \((1,2,2)^*=(1,2,2)\) and \((3,1,1)^*=(3,1,1)\): the smallest irreducible at \(E_1\) is its own mirror image, in grade \((3,2)=(E+1,L-1)\). That's the dashed line in the picture of IV.1.</p></details>
+<div class="thm"><span class="tag">Theorem IV.2.2 (the mirror identity)</span><span class="lab f">Lean</span><span class="lab p">proved (paper)</span><br><strong>Formally checked</strong> (<code>TangentMirror.vsum_tau_t</code>, <code>merge_iff_tau</code>, <code>tau_tau</code>; audit <code>TangentMirrorAudit</code>): the path-level identity below, in any field with \(t\ne0\), \(3\ne0\), and the fact that equal-content paths \(p,q\) have equal vertex sums at \(t\) exactly when \(\tau p,\tau q\) do at \(3/t\). The count form \(c_{L,E}(g)=c_{E+1,L-1}(3/g)\) is still proved on paper only: the word-to-path encoding, Lemma IV.1.2 and the counting step are not in Lean. Paper proof reviewed (HOLDS WITH CAVEATS). For every path \(p\) of content \((a,b)\), as Laurent polynomials in \(t\),
+$$\Pi_{\tau p}(t)=(3/t)^b\,t^{-a}\,\Pi_p(3/t).$$
+Consequently, with \(c_{L,E}(g)\) the number of ordered merged pairs in grade \((L,E)\) (diagonal included),
+$$c_{L,E}(g)=c_{E+1,\,L-1}(3/g)\qquad\text{for every }g\notin\{0,1,3\}.$$</div>
+<p class="proof">The reflection sends the vertex \((N,Z)\) of a path to \((a,b)\) to the vertex \((b-Z,\,a-N)\) of the reflected path, which runs to \((b,a)\). So \(\Pi_{\tau p}=\sum x^{b-Z}y^{a-N}\) over the vertices of \(p\), with \(x=3/t\), \(y=1/t\). Pull out \(x^by^a=(3/t)^bt^{-a}\), and note that \(x^{-Z}y^{-N}=(t/3)^Zt^N\) is the weight of \((N,Z)\) at the parameter \(3/t\) (where \(x\) becomes \(t\) and \(y\) becomes \(t/3\)). ∎</p>
+<div class="plain"><p class="ph">In plain words</p><p>The mirror doesn't map the point \(g\) to itself. It maps collisions at \(g\) to collisions at \(3/g\), and it swaps the number of letters with the excess.</p></div>
+<div class="thm"><span class="tag">Theorem IV.2.3 (symmetry at points of norm 3)</span><span class="lab p">proved (paper)</span><span class="lab n">verified</span><br>Reviewed; verified exhaustively for \(T\le14\) (the reviewer: all \(T\le15\) at \(E_1\), and a pair-level check for \(T\le11\) with 1108 off-diagonal merge pairs, 0 failures). Let \(g\) be a root of an irreducible \(x^2+bx+3\), \(b\in\mathbb Z\) (\(E_1\) is \(b=1\)). Then
+$$c_{L,E}(g)=c_{E+1,\,L-1}(g).$$
+More generally, the symmetric form holds whenever \(3/g\) is a \(\mathbb Q\)-conjugate of \(g\).</div>
+<p class="proof">The field \(\mathbb Q(g)\) has the automorphism \(\sigma\) with \(\sigma(g)=3/g\) (the other root, since the product of the roots is 3). An equality \(W(u)=W(v)\) in \(\mathbb Z[g]\) is an identity of integer polynomials evaluated at \(g\), and \(\sigma\) carries it to the same identity at \(3/g\). So the merged pairs at \(3/g\) are exactly the merged pairs at \(g\), and Theorem IV.2.2 finishes. ∎</p>
+<p>At \(E_1\), \(3/E_1\) is the complex conjugate \(\bar E_1\), since \(|E_1|^2=3\). It isn't an admissible parameter (\(3/E_1\equiv0\bmod3\)); Galois is used only to identify the two collision sets.</p>
+<div class="thm"><span class="tag">Proposition IV.2.4 (the mirror turns concatenation into gluing)</span><span class="lab p">proved (paper)</span><br>Immediate (drafts_mirror_renewal §1); reviewed. Write \(uv\) for concatenation and \(u\odot v=(a_1,\dots,a_{L-1},a_L+b_1,b_2,\dots)\) for <strong>gluing</strong> (the last letter of \(u\) is added to the first letter of \(v\)). Then
+$$p(uv)=p(u)\,R\,p(v),\qquad p(u\odot v)=p(u)\,U\,p(v),\qquad (uv)^*=v^*\odot u^*.$$</div>
+<p>So \(\tau\) is an anti-automorphism of the free monoid \(\{R,U\}^*\) that exchanges the two ways of joining words. Hold on to that: it's the key to the next lecture.</p>
+<h3>What the mirror does not do</h3>
+<p>Each item is a real limit, with its source.</p>
+<ul>
+<li><em>It fails at \(-1\)</em> (by counting): \(c_{2,2}(-1)=5\) but \(c_{3,1}(-1)=3\). The point \(-1\) isn't 3-reciprocal. (Exercise IV.2.b.)</li>
+<li><em>It fails at the cubic overlap roots</em> \(t^3+t^2\pm3\): for example \(c_{3,3}=12\) but \(c_{4,2}=10\) (e1_theory §9.2 CORRECTION).</li>
+<li><em>Plain reversal isn't the mirror.</em> Reversing the word (equivalently, reversing the path without swapping) moves every one of the 342 \(E_1\) \(B_0\) pairs with \(T\le15\) out of the irreducible set; so does cyclic rotation, and so does swapping without reversing <span class="lab n">verified</span> (drafts_mirror_renewal §3.1).</li>
+<li><em>It doesn't preserve first returns.</em> \((2,2,2)\mid(4,1,1)\) merges for the first time at its end, but its mirror \((1,2,2,1)\mid(3,1,1,1)\) merged already after three letters. In counts: \(f_{3,3}=4\) but \(f_{4,2}=0\). Lecture IV.3 explains this exactly.</li>
+<li><em>It doesn't preserve thresholds.</em> The renewal weight \(X^LY^E\) treats \(L\) and \(E\) differently, and the mirror swaps them. The curve \(\theta\mapsto(X(\theta),Y(\theta))=(3(1-\theta)^2,\theta^2)\) meets the diagonal \(X=Y\) only at \(\theta=(3-\sqrt3)/2\approx0.634\) (one line). So the symmetry of the collision counts gives no duality \(\theta\mapsto\theta'\) of thresholds: the renewal threshold of a graded merge table differs in general from that of its transpose. (\(\theta_c\) itself is defined only at admissible points, and \(s\mapsto3/s\) never maps an admissible point to an admissible one.) This is the lesson of Lecture IV.4.</li>
+</ul>
+<div class="plain"><p class="ph">In plain words</p><p>The mirror is an honest reflection of the grid. It becomes a symmetry of one point only when algebra identifies that point with its image \(3/g\), as at \(E_1\). It's blind to the way probability weighs letters against excess.</p></div>
+<div class="exer"><p><span class="eh">Exercise IV.2.a</span> (easy). Compute \((1,1,1)^*\).</p><details><summary>Answer</summary><p>The path RR becomes UU, so \((1,1,1)^*=(3)\); grade \((3,0)\) goes to \((1,2)\).</p></details></div>
+<div class="exer"><p><span class="eh">Exercise IV.2.b</span> (easy). At \(g=-1\), two words of the same \((L,E)\) merge exactly when their partial sums have the same parity pattern (drafts_mirror_renewal §3.1) <span class="lab p">proved (paper)</span>. List the words of grade \((2,2)\) and of grade \((3,1)\) and check \(c_{2,2}(-1)=5\), \(c_{3,1}(-1)=3\).</p><details><summary>Hint</summary><p>\((1,3)\) and \((3,1)\) both have partial sums odd, even; the three words of grade \((3,1)\) have three different patterns.</p></details></div>
+<div class="exer"><p><span class="eh">Exercise IV.2.c</span>. Check Theorem IV.2.2 on \(u=(1,2,2)\): \(\Pi_u(t)=1+3/t+3/t^2+9/t^3+9/t^4\), and \((3/t)^2t^{-2}\,\Pi_u(3/t)\) gives back the same Laurent polynomial.</p></div>
+</div></div></section>
+
+<section class="band c4" id="c13"><div class="wrap"><div class="text">
+<h2>IV.3 Atoms of collision</h2>
+<div class="prep"><p class="ph">Before you start</p><p>Every whole number is a product of primes in exactly one way. Merged pairs have the same property. Take a merged pair of staircases and cut it at every moment when the two partial staircases are merged again (same content, same vertex sum so far). The pieces are merged pairs that can't be cut further: the atoms. The whole pair is the string of its atoms, in exactly one way.</p><p>Two atoms are trivial: both paths step right together (RR), or both step up together (UU). In word language, a common R step is a concatenation and a common U step is a gluing. Chapter III's renewal cut only at concatenations. That's why its pieces looked lopsided under the mirror.</p></div>
+<div class="thm"><span class="tag">Lemma IV.3.1 (the cocycle; unitarity)</span><span class="lab p">proved (paper)</span><br>Reviewed. Let \(\Gamma_g=\mathbb Z^2\ltimes\mathbb Q(g)\) with \((k,t)(k',t')=(k+k',\,t+m_g(k)\,t')\), where \(m_g(a,b)=(3/g)^a\,g^{-b}\). Then \(\varphi_g(p)=(\text{content of }p,\ \Pi_g(p)-1)\) is a monoid homomorphism from \(\{R,U\}^*\) into the group \(\Gamma_g\) (\(g\ne0\)), and two paths merge iff \(\varphi_g(p)=\varphi_g(p')\). Hence the set \(M_g\) of merged pairs is a submonoid that is left and right unitary: if \(w\) and \(ww'\) are merged, so is \(w'\); if \(w'\) and \(ww'\) are merged, so is \(w\).</div>
+<p class="proof">The prefixes of \(pq\) are the prefixes of \(p\) together with \(p\) followed by the nonempty prefixes of \(q\), so \(\Pi(pq)-1=(\Pi(p)-1)+m_g(\text{content of }p)\cdot(\Pi(q)-1)\). Merged pairs are the pairs with equal image in a group, and in a group one can cancel on either side. ∎</p>
+<div class="thm"><span class="tag">Theorem IV.3.2 (merged pairs are a free monoid on a bifix code)</span><span class="lab p">proved (paper)</span><span class="lab k">literature, from memory</span><br>Classical: unitary submonoids of free monoids (Berstel, Perrin and Reutenauer, <em>Codes and Automata</em>, Ch. 2; sourced from memory). A self-contained proof is in drafts_mirror_renewal §2; reviewed. \(M_g\) is free. Its basis \(B_g\), the set of irreducible merged pairs, is a <strong>bifix code</strong>: for a merged pair \(w\ne\varepsilon\), the following are equivalent: (i) \(w\) is irreducible; (ii) no proper nonempty prefix of \(w\) is merged; (iii) no proper nonempty suffix of \(w\) is merged.</div>
+<p>Write \(\mathbf B=B_g=\{RR,UU\}\cup B_0\). Every element of \(B_0\) has different first steps and different last steps; in word terms, exactly one of the two words starts with the letter 1 and exactly one ends with the letter 1.</p>
+<div class="thm"><span class="tag">Proposition IV.3.3 (three factorizations)</span><span class="lab p">proved (paper)</span><br>Reviewed. Grade a path pair by the content of its first path, \(x\) per R and \(y\) per U, and let \(B_0(x,y)\) be the generating function of \(B_0\). Then:
+<ol style="margin:.4em 0">
+<li>\(K:=\sum_{\text{merged pairs}}x^{\#R}y^{\#U}=1/(1-x-y-B_0)\), and \(c_{L,E}=[x^{L-1}y^E]\,K\).</li>
+<li>A merged word pair is a <strong>word first return</strong> (Chapter III's \(f\)) iff its \(\mathbf B\)-factorization has no letter RR. So \(\sum f_{L,E}\,x^{L-1}y^E=H:=1/(1-y-B_0)\); in word grading \(F=x/(1-y-B_0)\).</li>
+<li>A <strong>glue first return</strong> (a merged pair that isn't a gluing of two merged pairs) is a \(\mathbf B\)-word with no letter UU; their generating function is \(H^*:=1/(1-x-B_0)\).</li>
+<li>\(K=H/(1-xH)=H^*/(1-yH^*)\): every merged pair is uniquely a string of word first returns joined by common R steps, and uniquely a string of glue first returns joined by common U steps.</li>
+</ol></div>
+<details class="try"><summary>Try it by hand: why the first returns looked asymmetric</summary><p>\(B_0\) at \(E_1\) starts \(2x^2y^2+2x^3y^3+2x^3y^4+2x^4y^3+2x^4y^4+\dots\); the first term is \((3,1,1)\mid(1,2,2)\) and its swap. Now \(f_{3,3}=[x^2y^3]\,1/(1-y-B_0)\). The only way to make \(x^2y^3\) is the piece \(2x^2y^2\) times one \(y\) (one UU letter), and the UU letter can go before or after the piece. That's \(2\cdot2=4\) pairs: \((2,2,2)\mid(4,1,1)\) (UU first), \((1,2,3)\mid(3,1,2)\) (UU last), and their swaps.</p><p>And \(f_{4,2}=[x^3y^2]\,1/(1-y-B_0)=0\), because \(B_0\) has no \(x^3y^2\) term and \(x^3\) can't be made without an RR letter, which \(H\) forbids. Under the mirror, UU·piece becomes piece*·RR, which is a concatenation, not a first return. So the count 4 moves to the <em>glue</em> first returns of grade \((4,2)\), and the word first-return count there is 0.</p><p>More generally \(f_{3,E}=2(E-1)\). This uses that rows \(a=0,1\) of \(B_0\) vanish (proved) and that row \(a=2\) is \(2y^2\) alone (verified for \(E\le14\)).</p></details>
+<div class="thm"><span class="tag">Proposition IV.3.4 (first returns equal last returns)</span><span class="lab p">proved (paper)</span><span class="lab n">verified</span><br>Reviewed; verified for all pairs with \(T\le15\) at \(E_1\) and \(b=-2\). At the word level, a merged pair has no proper merged prefix pair iff it has no proper merged suffix pair.</div>
+<p>So cutting from the right gives nothing new. The asymmetry is concatenation against gluing, not prefix against suffix.</p>
+<div class="thm"><span class="tag">Theorem IV.3.5 (the atoms are mirror symmetric)</span><span class="lab p">proved (paper)</span><span class="lab n">verified</span><br>In all degrees; reviewed (HOLDS WITH CAVEATS). Verified exactly on the tables: 0 asymmetric grades at \(E_1\) for windows up to \((17,14)\) and \((20,12)\), and at \(b=-2\) up to \((16,13)\). For \(g\notin\{0,1,3\}\), \(\tau(M_g)=M_{3/g}\) and \(\tau(B_g)=B_{3/g}\). At a 3-reciprocal point (\(E_1\), or the root of \(x^2-2x+3\)), \(\tau\) permutes \(B_g\), swaps RR and UU, maps \(B_0\) onto \(B_0\), and maps word first returns bijectively onto glue first returns. Hence
+$$B_0(x,y)=B_0(y,x),\qquad H^*(x,y)=H(y,x),\qquad\text{while }F=xH\text{ is not symmetric.}$$</div>
+<p class="proof">Theorem IV.2.2 gives \(\tau(M_g)=M_{3/g}\). An anti-automorphism that maps one unitary submonoid onto another maps irreducibles to irreducibles: if \(\tau(b)=w_1w_2\) with \(w_i\) merged and nonempty, then \(b=\tau(w_2)\tau(w_1)\). At a 3-reciprocal point \(M_{3/g}=M_g\) by Galois (Theorem IV.2.3). \(\tau(RR)=UU\), and \(\tau\) reverses a \(\mathbf B\)-word while swapping RR and UU letters, so "no RR letter" goes to "no UU letter". ∎</p>
+<p>Here are the first coefficients \(b_{a,b}\) at \(E_1\): rows \(a=\#R\), columns \(b=\#U\) from 0 to 9, window \((11,9)\) <span class="lab n">verified</span> (drafts_mirror_renewal §3.1).</p>
+<div style="overflow-x:auto;margin:1em 0;position:relative">
+<table class="hand-table c4t">
+<thead><tr><th></th><th>b=0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+<tbody>
+<tr><td>a=2</td><td>0</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>a=3</td><td>0</td><td>0</td><td>0</td><td>2</td><td><b>2</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>a=4</td><td>0</td><td>0</td><td>0</td><td><b>2</b></td><td>2</td><td><b>4</b></td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>a=5</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>4</b></td><td>14</td><td>8</td><td>16</td><td>2</td><td>0</td></tr>
+</tbody></table></div>
+<p>Check the symmetry by eye (the bold entries): \(b_{3,4}=2=b_{4,3}\) and \(b_{4,5}=4=b_{5,4}\).</p>
+<div class="thm"><span class="tag">Proposition IV.3.6 (one threshold, one symmetric curve)</span><span class="lab p">proved (paper)</span><br>Reviewed. For \(X,Y>0\), \(F(X,Y)>1\iff X+Y+B_0(X,Y)>1\iff Y/(1-X-B_0(X,Y))>1\). So the threshold of the full first-return series is
+$$\theta_B:=\sup\{\theta:\ X+Y+B_0(X,Y)>1\},$$
+and at a mirror point the critical curve \(\{X+Y+B_0=1\}\) in the \((X,Y)\) quadrant is symmetric under \(X\leftrightarrow Y\).</div>
+<p class="proof">\(F=X\sum_k(Y+B_0)^k\). If \(Y+B_0\ge1\), then \(F=\infty\) and \(X+Y+B_0>1\). Otherwise \(F>1\iff X>1-Y-B_0\). The third form is the same computation with \(X\) and \(Y\) exchanged. ∎</p>
+<div class="thm"><span class="tag">Corollary IV.3.7 (the symmetric certificate)</span><span class="lab p">proved (paper)</span><br>Reviewed. Let \(W\) be a finite set of contents and \(B_0^W\) the part of \(B_0\) in \(W\). If \(X+Y+B_0^W(X,Y)>1\) at \(\theta\), then \(Q_n(g)\to\infty\) at \(\theta\) (for \(g=E_1\), the root of \(x^2-2x+3\), or any \(g\) for which e1_theory Props 3.1 to 3.2 and the renewal inequality apply). For the window of Chapter III's certificate this test is at least as strong as that certificate, coefficient by coefficient, and at a mirror point \(W\) may be replaced by \(W\cup\tau W\) for free.</div>
+<p><em>Why it's stronger.</em> The first returns built from UU letters and \(B_0^W\) pieces (then a final R) are genuine first returns, distinct by freeness, and they form a prefix code. Their total weight is \(X\sum_k(Y+B_0^W)^k\). This counts first returns with any number of UU letters (any excess) and any number of \(B_0\) pieces, which a fixed window cuts off.</p>
+<div class="thm"><span class="tag">Fact IV.3.8 (new exceptional ranges)</span><span class="lab k">computer-assisted</span><br>Exact rationals; the paper lemmas reviewed; the referee's independent code reproduces both endpoints. Not Lean.
+<ul style="margin:.4em 0">
+<li>\(Q_n(E_1)\to\infty\) on \((\tfrac12,\,0.56294]\) (window \((17,14)\), \(B_0\) mirrored; 73 cells; min margin \(4.9\cdot10^{-6}\), the referee's run \(2.8\cdot10^{-6}\)). Previously: 0.5621 computer-assisted, 0.55 Lean (<code>BetRenewE1Inf.E1_exceptional_renew</code>).</li>
+<li>\(Q_n(g_{-2})\to\infty\) on \((\tfrac12,\,0.51458]\) for the root \(g_{-2}\equiv2\bmod3\) of \(x^2-2x+3\) (window \((16,13)\); 22 cells). Previously: 0.51395 computer-assisted, 0.5119 Lean (<code>BetRenewM2Inf.M2_exceptional_renew</code>).</li>
+</ul></div>
+<div class="thm"><span class="tag">Update (2027-01-02): box certificates</span><span class="lab k">computer-assisted</span><br>Cut the step machine \((d,G)\) off in state space instead of in length. A finite box of states still counts walks of <em>every</em> length, so it gives lower bounds. (drafts_merge_graph §4; reviewed, holds with caveats. Not Lean.)
+<ul style="margin:.4em 0">
+<li>\(Q_n(E_1)\to\infty\) on \((\tfrac12,\,0.56361]\) (box \(D=4\), \(R^2=4096\), 1.52 million states; 16 cells, min margin \(9.7\cdot10^{-6}\)). The referee reproduced the smaller box (giving 0.56352); the big box was rerun with the same code and gave the same result.</li>
+<li>\(Q_n(g_{-2})\to\infty\) on \((\tfrac12,\,0.51621]\) (box \(D=4\), \(R^2=1024\); margin \(2.7\cdot10^{-5}\)), reproduced exactly by the referee. This is above the earlier direct estimates of \(\theta_c\) there (0.5145 to 0.5153): those were biased low by about \(0.9\cdot10^{-3}\).</li>
+</ul></div>
+<p>Pointwise thresholds at a few windows <span class="lab n">verified</span> (bisection with exact fractions; drafts_mirror_renewal §4):</p>
+<div style="overflow-x:auto;margin:1em 0;position:relative">
+<table class="hand-table c4t">
+<thead><tr><th>point, window (L ≤, E ≤)</th><th>Chapter III certificate</th><th>\(X+Y+B_0^W\)</th><th>\(X+Y+B_0^{W\cup\tau W}\)</th></tr></thead>
+<tbody>
+<tr><td>\(E_1\), (7, 6) (the Lean window)</td><td>0.552040</td><td>0.557586</td><td>0.557586</td></tr>
+<tr><td>\(E_1\), (17, 14)</td><td>0.562259</td><td>0.562912</td><td>0.562955</td></tr>
+<tr><td>\(b=-2\), (10, 8) (the Lean window)</td><td>0.511975</td><td>0.512599</td><td>0.512675</td></tr>
+<tr><td>\(b=-2\), (16, 13)</td><td>0.514273</td><td>0.514557</td><td>0.514599</td></tr>
+</tbody></table></div>
+<p>The numerical threshold \(\theta_c(E_1)\approx0.564\) (Chapter III) is still above. A later estimate puts it at 0.563 to 0.565 <span class="lab c">inference</span> (depth-17 extrapolation; drafts_E1a_B0 §5).</p>
+<div class="thm"><span class="tag">Conjecture E1-a, restated with atoms</span><span class="lab c">conjecture</span><br>\(\theta_c(E_1)=\theta_B\). The direction \(\theta_c(E_1)\ge\theta_B\) is <span class="lab p" style="margin-left:0">proved (paper)</span> and reviewed (HOLDS): \(Q_n(E_1)\) is at least the closed-part renewal sequence. The reverse inequality is the conjecture. What's known about \(\theta_B\): rigorously \(\theta_B\ge0.562955\) <span class="lab k">computer-assisted</span> (a single exact-rational evaluation at the window above, although the table heading says verified); extrapolations give \(\theta_B\in[0.5633,\,0.5643]\) <span class="lab c">inference</span>.</div>
+<div class="plain"><p class="ph">Correction (drafts_E1a_B0, review)</p><p>An earlier reading claimed agreement of \(\theta_B\) with the direct \(\theta_c\) to about \(5\cdot10^{-4}\) and called E1-a "supported". The referee showed the rate comparison used is uninformative and the direct extrapolation is still rising. E1-a stays a conjecture; the data are consistent at the \(10^{-3}\) level only <span class="lab c">inference</span>.</p></div>
+<div class="plain"><p class="ph">In plain words</p><p>Collisions factor uniquely into atoms. Two atoms are trivial (step right together, step up together); the others form a set \(B_0\) that the mirror maps onto itself at \(E_1\). Chapter III's first returns only cut at "step right together", which is why they looked lopsided. Using the atoms directly gives a better certificate from the same computer enumeration.</p></div>
+<div class="exer"><p><span class="eh">Exercise IV.3.a</span> (easy). From \(H=1/(1-y-B_0)\) and \(B_0=2x^2y^2+2x^3y^3+\dots\), compute \(f_{3,2}\), \(f_{3,3}\), \(f_{3,4}\).</p><details><summary>Answer</summary><p>2, 4, 6.</p></details></div>
+<div class="exer"><p><span class="eh">Exercise IV.3.b</span> (easy). The pair \((2,2,2)\mid(4,1,1)\) factors as UU·(piece). Apply \(\tau\) and show that you get (piece)·RR, i.e. the concatenation of \((1,2,2)\mid(3,1,1)\) with \((1)\mid(1)\).</p></div>
+<div class="exer"><p><span class="eh">Exercise IV.3.c</span>. Show from Proposition IV.3.6 that \(\theta_B>\tfrac12\).</p><details><summary>Hint</summary><p>On the curve, \(X+Y=1\) exactly at \(\theta=\tfrac12\), and \(B_0>0\).</p></details></div>
+</div></div></section>
+
+<section class="band c4" id="c14" style="border-top:1px solid var(--rule)"><div class="wrap"><div class="text">
+<h2>IV.4 Where collisions live in the plane</h2>
+<div class="prep"><p class="ph">Before you start</p><p>So far \(g\) was a 3-adic number. Forget that for a moment and ask a cruder question: for which complex numbers \(s\) do two words collide exactly? Each pair \((u,v)\) of the same length and total gives a polynomial \(D=W_u-W_v\), and its roots are exactly the points where \(u\) and \(v\) merge. Now do this for <em>every</em> pair with total \(\le15\) and put a dot at every root. You get a cloud of about 62 million dots. The cloud has a shape, and the shape has exact features (a hole, an outer edge, a mirror symmetry) and soft features (a dense ring, lumpy edges). The honest part of this lecture is the end: the shape doesn't tell us which points are dangerous for the measure.</p></div>
+<div class="thm"><span class="tag">Definition IV.4.1 (the collision locus)</span><br>For words \(u\ne v\) of equal length and equal total \(T\), let \(W_u(x)=\sum_{i&lt;L}3^i\,x^{T-S_{i+1}}\) and \(D=W_u-W_v\). \(Z_T\) is the set of complex roots, other than 0 and 1, of all such \(D\) with total \(\le T\), and \(Z=\bigcup_TZ_T\).</div>
+<p>(drafts_collision_locus §0.) It's enough to take pairs with different first letters and different last letters, one of each equal to 1: adding 1 to both first letters leaves \(D\) unchanged, and adding 1 to both last letters multiplies \(D\) by \(x\).</p>
+<details class="try"><summary>Try it by hand: two small difference polynomials</summary><p>Take \(u=(3,1,1)\), \(v=(1,1,3)\), \(T=5\). The partial sums are 3, 4, 5 and 1, 2, 5, so \(W_u=x^2+3x+9\) and \(W_v=x^4+3x^3+9\), and</p>$$D=x^2+3x-x^4-3x^3=-x(x-1)(x+1)(x+3).$$<p>The roots other than 0 and 1 are \(-1\) and \(-3\). Both words have partial sums odd, even, odd, so they merge at \(-1\), as Chapter I predicts; and \(-3=3/(-1)\) is the mirror image of \(-1\).</p><p>Now take \(u=(1,2,2)\), \(v=(3,1,1)\): \(D=x(x-1)(x^2+x+3)\), whose roots are \(E_1\) and \(\bar E_1=3/E_1\), a pair that is its own mirror image.</p></details>
+</div>
+<figure>
+<img src="figs/ch4_Z15_full.png" width="900" height="705" loading="lazy" style="width:100%;max-width:900px;height:auto;border-radius:8px;border:1px solid var(--rule);background:#fff" alt="A log-density plot of the roots of all difference polynomials with total at most 15 in the complex plane. The roots form a thick blue ring around the origin with a white disc in the middle and a lumpy outer edge. Orange circles of radius three quarters, one, root three and four are drawn; a thin line along the real axis reaches in to plus or minus three quarters and out to plus or minus four.">
+<figcaption>The whole of \(Z_{15}\) as a log-density cloud (computed by e508), with the circles \(|s|=3/4,\ 1,\ \sqrt3,\ 4\) drawn. A thick ring, brightest along the circle \(|s|=\sqrt3\), where \(E_1\) and the root of \(x^2-2x+3\) are marked. A white disc in the middle whose lumpy edge sits near \(|s|\approx0.86\) to 1, with the circle \(3/4\) drawn strictly inside it. A lumpy outer edge near \(|s|\approx3\) to 3.5, well inside the circle 4. And one thin bright line along the real axis that reaches in to \(\pm3/4\) and out to \(\pm4\). Concentric arcs are visible around \(-1\) and around \(-3\).</figcaption>
+</figure>
+<div class="text">
+<div class="thm"><span class="tag">Proposition IV.4.2 (the plane picture has the mirror)</span><span class="lab p">proved (paper)</span><span class="lab n">verified</span><br>Proved at the level of sets and of each pair; reviewed (HOLDS WITH CAVEATS). The version with multiplicities is verified only (\(T\le12\)). Each \(Z_T\) is invariant under \(s\mapsto3/s\), with one exception: \(s=3\) is paired with the excluded point 1. Together with complex conjugation, \(Z_T\) is invariant under inversion in the circle \(|s|=\sqrt3\) (\(s\mapsto3/\bar s\)).</div>
+<p class="proof">The pair \(u^*,v^*\) (Lecture IV.2) has the same total. Lemma IV.1.2 and Theorem IV.2.2 give \(D_{u^*,v^*}(3/s)=c\,s^k\,\frac{3-s}{s-1}\,D_{u,v}(s)\) for a constant \(c\) and an integer \(k\). ∎</p>
+<p><span class="lab n" style="margin-left:0">verified</span> At \(T=13\): all 3,236,442 distinct points \(s\) have \(3/s\) within \(10^{-4}\) of \(Z_{13}\). Wrong variants at the same tolerance (\(2/s\), \(4/s\), \(-s\), \(1/s\)) match only 4 % to 16 %.</p>
+<div class="thm"><span class="tag">Theorem IV.4.3 (no-merge radius 3/4; Theorem 10.7 of e1_theory)</span><span class="lab k">computer-assisted</span><br>Rigorous (proven float64 error budget plus exact-rational tests, e535; the §10.5 and §10.6 reviews HOLD WITH CAVEATS). Not Lean. If \(g\ne0\) is algebraic and has a conjugate \(s\) with \(|s|&lt;3/4\), then no two distinct words with equal length and equal total merge exactly at \(g\). The radius is sharp.</div>
+<p>Its pieces, each with its own tag:</p>
+<ul>
+<li><strong>Lemma 10.1</strong> <span class="lab p">proved (paper)</span> reviewed: \(|s|&lt;3/5\), or \(0&lt;s&lt;3/4\), excludes merges.</li>
+<li><strong>Proposition 10.4</strong> <span class="lab p">proved (paper)</span> reviewed, HOLDS: a real conjugate with \(|s|\le3/4\) excludes merges.</li>
+<li>The non-real conjugates with \(3/5\le|s|&lt;3/4\) are covered by a computer-assisted separation argument (e503, made rigorous by e535), with the two-part corner Lemma 10.6 (A), (B) next to the real axis (proved (paper) plus a finite inequality check), plus an e503 cover of the band \(0.7499\le|s|&lt;3/4\).</li>
+</ul>
+<p><em>The idea of Lemma 10.1, in one paragraph.</em> Read the word from its end. \(W(u)(s)=3^{L-1}\bigl[1+\sum_{k\ge1}3^{-k}s^{n_k}\bigr]\), with exponents \(n_k\) strictly increasing. After stripping common last letters, a merge forces the first term where the words differ, of size \(|s|^a\), to be balanced by tails of total size at most \(|s|^a\cdot4|s|/(3-|s|)\). That's smaller than \(|s|^a\) when \(|s|&lt;3/5\). On the positive real axis all the tail terms of one word are positive, and the bound improves to \(s&lt;3/4\). The rest of the theorem fights for the gap between \(3/5\) and \(3/4\) off the real axis. (It's the "top coin wins" trick of Chapter II, read from the other end.)</p>
+<div class="thm"><span class="tag">Corollary IV.4.4 (the annulus)</span><span class="lab k">computer-assisted</span><span class="lab p">proved (paper)</span><br>The annulus is computer-assisted (it inherits Theorem IV.4.3's tag); "no real root with \(|s|\ge4\)" is proved (paper); reviewed (HOLDS WITH CAVEATS).
+$$Z\ \text{lies in the closed annulus}\ \ 3/4\le|s|\le4,$$
+and both radii are sharp.</div>
+<p class="proof">Inner radius: Theorem IV.4.3 with \(g=s\). Outer radius: apply \(s\mapsto3/s\) (Proposition IV.4.2). "Closed": the strict theorem doesn't exclude non-real points with \(|s|=4\) exactly. ∎</p>
+<div class="thm"><span class="tag">Corollary IV.4.5 (the real norm-3 points are collision-free)</span><span class="lab p">proved (paper)</span><br>Reviewed. For \(b\equiv1\bmod3\) with \(b^2>12\) and \(b\ne4\), the roots of \(x^2+bx+3\) carry no exact merges.</div>
+<p class="proof">The conjugate of smaller modulus is \(s=(-b\pm\sqrt{b^2-12})/2\); \(b=-5\) gives \(s\approx0.697\in(0,3/4)\), \(b=7\) gives \(s\approx-0.459\) with \(|s|&lt;3/5\), and \(|s|\) decreases as \(|b|\) grows. ∎</p>
+<p>So on the norm-3 family only \(E_1\) (\(b=1\)) and \(b=-2\) carry renewal mass (I99).</p>
+<h3>Why 3/4 is sharp: two families</h3>
+<p><span class="lab p" style="margin-left:0">proved (paper)</span> <span class="lab n">verified</span> Family equations and rates: proved, and verified with sympy and 60-digit mpmath; reviewed, HOLDS.</p>
+<ul>
+<li><strong>Family A</strong>, \(u=(N,1^m,2)\), \(v=(1^m,N+1,1)\): a positive real root \(3/4+\delta\) with \(\delta\approx\tfrac14\bigl[(3/4)^{N+1}(1-4^{-m})+(9/16)\,4^{-m}\bigr]\), so both \(N\) and \(m\) must grow.</li>
+<li><strong>Family B</strong>, \(u=(3,2^m,1,1)\), \(v=(1,1,2^m,3)\): a negative real root \(-3/4-\delta_m\) with \(\delta_m\approx(117/1024)(3/16)^m\). (At \(m=0\) this is the pair of the "Try it by hand" box above, whose roots are \(-1\) and \(-3\); as \(m\) grows, a root slides in toward \(-3/4\).) Family B's polynomial is self-dual, so its roots near \(-3/4\) and near \(-4\) come in pairs \(s,\,3/s\).</li>
+</ul>
+<div class="plain"><p class="ph">Correction (review)</p><p>At even \(T\) the root of least modulus doesn't always come from family B (at \(T=14\) it comes from \((1,2^5,3)\mid(4,2^4,1,1)\), root \(-0.7500353\)). "The least modulus is always a negative real root" holds in the data; "always family B" does not.</p></div>
+</div>
+<figure>
+<img src="figs/ch4_Z15_zoom_m34.png" width="640" height="640" loading="lazy" style="width:100%;max-width:560px;height:auto;border-radius:8px;border:1px solid var(--rule);background:#fff" alt="Zoom of the collision locus near minus three quarters: a cloud of points with arcs around minus one on the left, empty space on the right, and a single horizontal line of real roots reaching to minus three quarters, where an orange arc of the circle of radius three quarters is drawn.">
+<figcaption>\(Z_{15}\) near \(-3/4\) (e508; points dilated by 1 pixel). The real spike: near \(-3/4\) there is nothing off the real line. Only real roots reach in toward the circle \(|s|=3/4\), drawn at the right. The arcs on the left circle the heavy atom \(-1\).</figcaption>
+</figure>
+<div class="text">
+<h3>Where the mass is: the ring |s| = √3</h3>
+<p><span class="lab p" style="margin-left:0">proved</span> the identity; <span class="lab c">inference</span> the concentration. For a pruned pair (different last letters, as in Definition IV.4.1), normalize \(D\): strip the power of \(x\), divide out \((x-1)\) as often as exact, make it monic. Then the constant term is \(\pm3^{L-2}\), so the product of the root moduli is \(3^{L-2}\).</p>
+<div class="plain"><p class="ph">Correction (review)</p><p>The mean of \(\log|s|\) being about \(\tfrac12\log3\) is forced by the pairing \(s\leftrightarrow3/s\) and says nothing about concentration. What the data show <span class="lab n">verified</span>: the fraction of roots with \(1.65&lt;|s|&lt;1.82\) grows, 15.2 %, 15.8 %, 16.4 % at \(T=13,14,15\), and the fraction with \(0.95&lt;|s|&lt;1.05\) falls, 4.5 %, 4.2 %, 3.9 %. That the root measure concentrates on \(|s|=\sqrt3\) as \(T\to\infty\) is <span class="lab c">inference</span>.</p></div>
+<h3>Soft features</h3>
+<p><span class="lab n" style="margin-left:0">verified</span> at \(T\le15\) unless said otherwise.</p>
+<ul>
+<li><em>The hole reaches 3/4 only along the real axis.</em> Within distance 0.18 of \(\pm3/4\) every root is real (\(T=13,14,15\)). The least modulus of a non-real root is 0.86523, 0.86368, 0.86333 at \(T=13,14,15\), near \(s\approx-0.475+0.721i\). A direction-dependent no-merge radius \(r(\varphi)>3/4\) for \(\varphi\notin\{0,\pi\}\) is a <span class="lab c">conjecture</span> (no proof attempted).</li>
+<li><em>Atoms.</em> The heaviest points are \(-1\) and its image \(-3\), then \(\pm i\sqrt3\), \(\sqrt3e^{\pm5\pi i/6}\), \(\pm\sqrt3\) (\(T=14\)). \(E_1\) is a modest atom (283 polynomials vanish there at \(T=14\)).</li>
+<li><em>Holes at two atoms.</em> Around \(\sqrt3e^{5\pi i/6}\) (a root of \(x^2+3x+3\)) no other root of \(Z_{14}\) lies within 0.016. The rule "holes sit at 3-adically ramified points" is REFUTED (\(x^2-3x+3\) has no hole). The second hole is at a root of \(x^2+3\) (nearest other root 0.004 away, ratio 0.60). Both holes are unexplained.</li>
+<li><em>Admissible points</em> (\(T\le12\)). Among the 92,935 irreducible factors with total \(\le12\), 30.5 % have a root \(\equiv2\bmod3\) in \(\mathbb Z_3\). The heavy atoms \(x^2+3\), \(x^2+3x+3\), \(x^2-3\), \(x^2+x+1\), \(x+3\) are not admissible; \(x+1\) and \(x^2+x+3\) are.</li>
+<li><em>Connectedness.</em> Pixel components merge as \(T\) grows; that the closure of \(Z\) is connected is <span class="lab c">inference</span>.</li>
+</ul>
+</div>
+<figure>
+<img src="figs/ch4_Z15_zoom_hole.png" width="640" height="640" loading="lazy" style="width:100%;max-width:560px;height:auto;border-radius:8px;border:1px solid var(--rule);background:#fff" alt="Zoom of the collision locus around the point root three times e to the five pi i over six: a uniform pale cloud of points with a small empty disc in the middle.">
+<figcaption>\(Z_{15}\) around \(\sqrt3e^{5\pi i/6}\), the root of \(x^2+3x+3\) (e508): the empty disc in the middle is the hole. (The radius 0.016 quoted above was measured on \(Z_{14}\).) Nobody knows why it is there.</figcaption>
+</figure>
+<div class="text">
+<p class="soft">The other pictures from the same computation (e508), in <code>paper/figs</code>: <a href="figs/e508_Z15_inner.png">the inner part, \(|\mathrm{Re}\,s|\le1.9\)</a> (next to Corollary IV.4.4); <a href="figs/e508_Z15_zoom_p34.png">the real spike at \(+3/4\)</a>, with the point 1; <a href="figs/e508_Z15_zoom_m4.png">the outer spike at \(-4\)</a>, the image of the \(-3/4\) spike under \(s\mapsto3/s\) (next to Proposition IV.4.2); <a href="figs/e508_Z15_zoom_boundary.png">the inner edge at arguments 60° to 75°</a>, made of clusters of sub-clusters ("cauliflower"); <a href="figs/e508_Z15_zoom_m1.png">the arcs around \(-1\)</a>; and the roots of the irreducible factors with total \(\le12\), <a href="figs/e508_admissible_T12_adm.png">with</a> and <a href="figs/e508_admissible_T12_nonadm.png">without</a> a root \(\equiv2\bmod3\) in \(\mathbb Z_3\).</p>
+<h3>Relatives</h3>
+<p><span class="lab k" style="margin-left:0">literature, from memory</span> not re-checked. The picture resembles the Barnsley and Harrington set (roots of power series with coefficients in \(\{-1,0,1\}\); Bousch proved it connected) and Odlyzko and Poonen's roots of 0/1 polynomials. The structural differences are proved, as reformulations (drafts_collision_locus §4): here the weights decay with the <em>index</em> of a term, not with its exponent; the two maps \(z\mapsto1+xz\), \(z\mapsto1+yz\) have contraction ratios in the fixed proportion 3, which is why the symmetry is \(s\mapsto3/s\) and not \(s\mapsto1/s\); and only codings of the same type (same \((L-1,E)\)) are compared, because the probability weight depends only on the type.</p>
+<h3>The honest negative lesson: the picture does not predict thresholds</h3>
+<p>Before looking, the geometry worker wrote down a test (drafts_collision_locus §5): <em>points whose conjugates sit in denser parts of \(Z\) have higher \(\theta_c\).</em> Over 12 algebraic points with certified \(\theta_c^{(4)}\), the registered Spearman correlation was \(\rho=+0.613\), one-sided \(p=0.019\): <strong>PASS as registered.</strong> But it doesn't survive the obvious confound.</p>
+<ul>
+<li>Degree: \(\rho(\text{degree},\theta_c^{(4)})=-0.83\), and a within-degree permutation test gives \(p=0.38\) (reviewer).</li>
+<li>Real conjugates sit on the dense real filament, which inflates the density at low-degree points.</li>
+<li>On the 8 points of P2 (best available \(\theta_c\) values; partly overlapping P1: D4, R5 and \(x^2-2x+3\) are in both) the correlation was \(\rho=-0.05\) (\(p=0.56\)): no replication.</li>
+<li><em>The structural reason</em> (reviewer) <span class="lab c">inference</span>. \(Z\) is exactly \(3/s\)-invariant, and the table at the \(3/s\)-image of a point is the transpose of the table at the point (Theorem IV.2.2). The weight \(X^LY^E\) isn't symmetric, so the renewal threshold of a table changes under transposition. A mirror-invariant feature of \(Z\) therefore sees identical data for tables with different renewal thresholds, which makes it an <strong>unlikely predictor of \(\theta_c\)</strong>. A geometric predictor should break the symmetry, for example by weighting each collision by its grade \((L,E)\); the natural predictor is the \((L,E)\)-graded merge table itself.
+<ul>
+<li>Example <span class="lab n">verified</span> for all grades with \(T\le17\) (Chapter IV review). R5 \(=x^3+4x^2+3x+3\) and shell-2 \(=x^3+4x^2+3x+9\) have transposed graded tables, hence equal total merge counts, but numerical \(\theta_c\) 0.512 against 0.530 (e336, depth 16).</li>
+<li>They are <em>not</em> \(3/s\)-images of each other: \(s\mapsto3/s\) sends R5 to \(x^3+3x^2+12x+9\). The transposition is realized by the path complement, i.e. word reversal followed by the mirror.</li>
+<li><strong>Update (2027-01-02): explained, given one conjecture.</strong> Turn the 3 into a variable \(t\). The smallest R5 collision lies on the curve \(F_1=x^3+(1+t)x^2+tx+t\) (look: \(4=1+t\) and \(3=t\)). The path complement acts on \((x,t)\) as \((x,t)\mapsto(x/t,1/t)\), and \(t^3F_1(x/t,1/t)=x^3+(1+t)x^2+tx+t^2\), which at \(t=3\) is shell-2 (\(9=t^2\)). Complement, reversal and mirror form a four-element group of such maps, and only the mirror keeps \(t=3\). That's why nothing in one variable could see it. <span class="lab p">proved (paper)</span> If both points have only the collisions forced by their curves, their tables are transposed. <span class="lab n">verified</span> That holds up to \(T=20\); beyond it's a conjecture with no known reason. <span class="lab c">inference</span> The roots do carry the symmetry, as points of a two-variable collision curve (one admissible instance so far).</li>
+</ul></li>
+</ul>
+<div class="plain"><p class="ph">In plain words</p><p>All exact collisions, over all algebraic parameters, sit in a ring between radius 3/4 and radius 4, mirrored in the circle of radius \(\sqrt3\). The inner edge 3/4 is a computer-assisted theorem; in the data (\(T\le15\)) it is approached only along the real line (the non-real radius \(\approx0.863\) is a conjecture). The ring is beautiful, but where a point sits in it is unlikely to tell you how dangerous that point is for the measure <span class="lab c">inference</span>: the ring forgets which word is longer, and the measure doesn't.</p></div>
+<div class="exer"><p><span class="eh">Exercise IV.4.a</span> (easy). Redo the factorization of \(D\) for \((3,1,1)\mid(1,1,3)\) and check that the root set \(\{-1,-3\}\) is mapped to itself by \(s\mapsto3/s\).</p></div>
+<div class="exer"><p><span class="eh">Exercise IV.4.b</span> (easy). Normalize \(D\) for \((1,2,2)\mid(3,1,1)\): strip \(x\), divide by \((x-1)\), and check that the constant term is \(3^{L-2}=3\) and that both roots have modulus \(\sqrt3\).</p></div>
+<div class="exer"><p><span class="eh">Exercise IV.4.c</span>. Use Lemma 10.1(ii) to show that the roots of \(x^2-5x+3\) carry no exact merges. (Its small root is \((5-\sqrt{13})/2\approx0.697\).)</p></div>
+</div>
+</div></section>
+
+<section class="band board c4" id="c15"><div class="wrap"><div class="text">
+<h2>IV.5 The state machine</h2>
+<div class="prep"><p class="ph">Before you start</p><p>To add two long numbers by hand you don't keep the whole sum in your head; you keep one carry digit and move left. Comparing two words is similar. Read both words from the start, one step at a time, and keep only what the future needs to know: how far apart the two staircases are, and a normalized "carry" that records the weighted difference so far. That pair of numbers is a state, and a pair of words is a walk on states. Collisions are walks that come back home to the state \((0,0)\). This lecture asks how big the map of states is. If the useful part of the map were finite, everything would reduce to a finite matrix.</p></div>
+<div class="thm"><span class="tag">The letter machine (δ, F)</span><span class="lab p">proved (paper)</span><br>e1_theory Lemma 2.1; reviewed. For two words read one letter of each at a time, let \(\delta\) be the gap between their partial sums and \(F\) the normalized carry \(F_l=\Delta_l\,g^{S'_l}/3^l\in K\) (\(S'_l=b_1+\dots+b_l\); e1_theory §2 writes \(S'_{l-1}\) for this sum in its 0-indexed notation, see its §6 indexing CORRECTION), where \(\Delta_l\) is the weighted difference of the first \(l\) terms. The step rule (e1_theory Lemma 2.1, in the form of I102) is
+$$\delta'=\delta+a-b,\qquad F'=\frac{g^bF+g^{-\delta'}-1}{3},$$
+where \(a,b\) are the next letters of the two words.</div>
+<p>The pair survives to level \(n\) (same box mod \(3^n\)) iff \(F\) stays \(\mathfrak p\)-integral. At \(E_1\) the surviving carries satisfy three bounds, one for each place of \(K=\mathbb Q(\sqrt{-11})\) (e1_theory Lemma 2.3, proved): bounded at \(\mathfrak p\) (survival), bounded at \(\bar{\mathfrak p}\) in terms of the gap, and at \(\infty\) drifting by \(b/2-1\) per letter. Given in addition bounds \(|\delta|\le D\) on the gap and \(|F|_\infty\le R\), the set of states is finite (e1_theory Lemma 2.4, proved): this is counting points of the lattice \(\mathcal O_K\) in a disc.</p>
+<p>A return to \((0,0)\) after whole letters is a merged prefix followed by a fresh start, i.e. a concatenation cut. So the loops from \((0,0)\) that don't revisit \((0,0)\) in this machine are Chapter III's word first returns \(f\), not the atoms of Lecture IV.3.</p>
+<div class="thm"><span class="tag">The step machine (d, G)</span><span class="lab p">proved (paper)</span><span class="lab d">source is a draft</span><br>Elementary; the one-line derivation is given here. Source: drafts_merge_graph §1 (a draft: that note isn't reviewed yet). To see the atoms, read one <em>path step</em> of each path at a time. For two paths of the same length \(j\) put \(d=\#R(p)-\#R(p')\) and \(G=D/m(p)\), where \(D=\Pi(p)-\Pi(p')\) over the prefixes read so far and \(m(p)=x^{\#R}y^{\#U}\) is the weight of the current vertex of \(p\). One more step \((e,e')\), with \(e=1\) for R and 0 for U, gives
+$$d'=d+e-e',\qquad G'=\lambda_e\,G+1-3^{-d'},\qquad\lambda_R=g/3,\quad\lambda_U=g.$$</div>
+<p class="proof">The new vertex of \(p\) has weight \(m\cdot x\) or \(m\cdot y\), so dividing the old difference by the new weight multiplies \(G\) by \(1/x=g/3\) or \(1/y=g\). The two new vertex weights differ by the factor \(3^{-d'}\), since \(x/y=3\) and the two paths have the same length. ∎</p>
+<p>The prefixes are merged exactly when \((d,G)=(0,0)\). So merged pairs are walks from \((0,0)\) to \((0,0)\), and the irreducible pairs \(\mathbf B\) (RR, UU and \(B_0\)) are exactly the walks that don't visit \((0,0)\) in between. A common step RR or UU from \((0,0)\) returns at once: \(d'=0\) and \(G'=0+1-1=0\).</p>
+<p>Let's run the smallest irreducible at \(E_1\), \(p=\) RURU (from \((1,2,2)\)) against \(p'=\) UURR (from \((3,1,1)\)), using \(g^2=-g-3\):</p>
+<div style="overflow-x:auto;margin:1em 0;position:relative">
+<table class="hand-table c4t">
+<thead><tr><th>step</th><th>letters</th><th>d</th><th>G</th></tr></thead>
+<tbody>
+<tr><td>0</td><td></td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>R, U</td><td>1</td><td>\(0\cdot(g/3)+1-1/3=2/3\)</td></tr>
+<tr><td>2</td><td>U, U</td><td>1</td><td>\(g\cdot(2/3)+2/3=(2g+2)/3\)</td></tr>
+<tr><td>3</td><td>R, R</td><td>1</td><td>\((g/3)(2g+2)/3+2/3=(2g^2+2g+6)/9=0\)</td></tr>
+<tr><td>4</td><td>U, R</td><td>0</td><td>\(g\cdot0+1-1=0\)</td></tr>
+</tbody></table></div>
+<p>At step 3 the carry \(G\) vanishes but the gap is \(d=1\), so this isn't a visit of \((0,0)\); the only visit is at the end. The algebra at step 3 is exactly \(g^2+g+3=0\). (The table was rechecked in exact arithmetic.)</p>
+<h3>Reading off the support</h3>
+<p>Which contents \((a,b)\) occur among the atoms? The content of a long walk is dominated by the loops (cycles of states) it goes around. If the map has a cycle whose steps are, say, 6 R against 2 U, a walk can go around it \(m\) times and produce atoms with \(b/a\) close to \(1/3\). So the <strong>support of \(B_0\) is governed by the extreme cycle means of the interior graph</strong> (states reachable from \((0,0)\) and co-reachable to \((0,0)\), with \((0,0)\) removed). (I102; the principle is <span class="lab c">inference</span>, the examples below are exact.)</p>
+<div class="thm"><span class="tag">Fact IV.5.1 (the support cone is false)</span><br>An explicit counterexample, rechecked exactly by the referee and in the LOG, and recomputed once more for the chapter. Source: drafts_E1a_B0, CORRECTION block and review. An earlier draft guessed that every atom at \(E_1\) has content with \(a+1\le2b\) and \(b+1\le2a\) (a cone). It is false. The pair
+$$u=(3,1,4,2,1,2,1,2,1,1,1,1,1,2,2,1,1,1,1,1,1),$$
+$$v=(1,2,1,1,1,1,2,2,1,1,1,2,2,1,1,1,2,4,1,1,2)$$
+has \(L=21\), \(T=31\), content \((20,10)\), merges at \(E_1\) and has no proper merged prefix. Here \(a+1=21>2b=20\). Its mirror has content \((10,20)\).</div>
+<p>Moreover there is a <strong>pumpable family</strong> of atoms with slope \(b/a\to1/3\): an entry, then the cycle \([(1,1)^3(2,1)(1,2)(2,2)]^m\) of letter pairs, then an exit; <span class="lab n">verified</span> by the referee of drafts_E1a_B0 (\(m=0..5\), and a permuted cycle fails to merge). The entry and exit words aren't recorded in the repo and weren't recomputed for this chapter. The cycle's first word has letters 1, 1, 1, 2, 1, 2: 6 letters of total 8, i.e. 6 R against 2 U, mean letter 4/3.</p>
+<p>The violations occur only at \(a+b\ge30\), so the window computations of Lecture IV.3 are unaffected, and every shell-truncated threshold is still a rigorous lower bound for \(\theta_B\).</p>
+<h3>The open question, and what its answer would give</h3>
+<p><span class="lab c" style="margin-left:0">open</span> as posed in I102. Is the set of interior states (reachable from \((0,0)\) and co-reachable to \((0,0)\)) finite on the region that matters? If it were, \(B_0\) would be the first-return series of a finite graph: a rational function along rays, given by a finite transfer matrix, and \(\theta_B\) would be exactly computable. Conjecture E1-a would become a question about one explicit number. The bounds of e1_theory Lemma 2.3 control the \(\mathfrak p\) and \(\bar{\mathfrak p}\) sizes of a state, so the question is whether merges force a bound at \(\infty\).</p>
+<div class="stop"><p class="ph">Stop press <span class="lab d">draft, not yet reviewed</span></p>
+<p>drafts_merge_graph.md, e540, 2027-01-02. A note written the same day claims the answer is <strong>no</strong>. Here are its claims, with the labels it gives them; none of this has been read by a referee yet.</p>
+<ul>
+<li>On every walk from \((0,0)\) to \((0,0)\), \(H=3^{d^+}G\) lies in \(2\mathbb Z[g]\), and for \(d\ne0\) it satisfies a residue condition at \(\mathfrak p\) and at \(\bar{\mathfrak p}\); the mirror maps co-reachable states to reachable ones (proved (paper) in the note). There is no archimedean constraint.</li>
+<li><strong>Its Theorem 3.1</strong> (computer-assisted, exact arithmetic, in the note): at \(E_1\) and at \(b=-2\), for \(d\in\{-1,0,1\}\), <em>every</em> state allowed by these local conditions is reachable and co-reachable. So the interior state set is infinite, and unbounded at the complex place already at \(d=0\). The control \(g=-1\) is the opposite: there the set at each fixed \(d\) is finite (\(2^{|d|}\) states), infinite only along \(d\).</li>
+<li>Pure RR loops and pure UU loops never lie on a merge (proved (paper) in the note). This would explain the "no pure (1,1) loops" of I102.</li>
+<li>On finite boxes of states the cycle R-fractions lie in exactly \([1/4,3/4]\), i.e. support slopes \(1/3\) and 3, attained by the pumpable cycle above and its mirror (verified on boxes; conjecture for the infinite graph).</li>
+<li>Truncating in state space instead of in length still gives lower bounds for \(\theta_B\), summed over all lengths; the largest box gives \(\theta=0.563631\) (verified, floats; the certificate run was pending when the note was written). If it holds up, it lies above the extrapolated value 0.5634 of drafts_E1a_B0.</li>
+</ul>
+<p>If the review confirms Theorem 3.1, finiteness fails, the route "finite matrix, hence exact \(\theta_B\)" is closed, and E1-a becomes a recurrence question for an infinite graph. Until then, treat everything in this box as a draft.</p></div>
+<div class="plain"><p class="ph">In plain words</p><p>Two words read side by side are a walk of a small machine whose state is a gap and a carry. Collisions are walks that come home; atoms are walks that come home only at the end. The shape of the set of atoms is set by the loops the machine can run around, and one such loop already kills the cone that was guessed. Whether the useful part of the machine is finite is the key question; a fresh draft says it's infinite, and that claim is waiting for a referee.</p></div>
+<div class="exer"><p><span class="eh">Exercise IV.5.a</span> (easy). Run the step machine on \((2,2,2)\mid(4,1,1)\) (paths URURU and UUURR) and find the two visits of \((0,0)\).</p><details><summary>Answer</summary><p>After step 1 and after step 5.</p></details></div>
+<div class="exer"><p><span class="eh">Exercise IV.5.b</span> (easy). For the \((20,10)\) pair, check \(L=21\) and \(T=31\) for both words, hence content \((20,10)\) and \(a+1>2b\).</p></div>
+<div class="exer"><p><span class="eh">Exercise IV.5.c</span>. Show that from \((0,0)\) the letter RU leads to \((1,2/3)\) and the letter UR to \((-1,-2)\).</p></div>
+</div></div></section>
+
+<section class="band c4" id="c16"><div class="wrap"><div class="text">
+<h2>IV.6 Two worlds</h2>
+<div class="prep"><p class="ph">Before you start</p><p>Chapter II had two rulers: the ordinary size of a number, and its 3-adic size (how often 3 divides it). At \(-1\) every collision is a tangent pair, a weighted seesaw that balances all moments up to degree \(k\), and the question was how long such a seesaw must be. This lecture puts the answers side by side. The message is a clean split: everything that has been proved with ordinary inequalities sits just above \(4k^2\); the true minimal spans pull away fast; and the only tool that has tracked the truth so far is the 3-adic one, the carries, used at many levels at once.</p></div>
+<h3>The archimedean world (inequalities)</h3>
+<p>Recall \(M_3(k)\), the least span of a tangent pair of order \(k\) in base 3 (Definition II.1.1).</p>
+<div class="thm"><span class="tag">Theorem IV.6.1 (the archimedean ladder)</span>
+<ol style="margin:.4em 0">
+<li><strong>Theorem C.</strong> <span class="lab f">Lean</span> (<code>TangentPair.span_bound</code>, <code>TangentCheb.thmC</code>). \(M_3(k)>1+4/(1-\cos(\pi/2k))\sim3.24k^2\).</li>
+<li><strong>Theorem C⁺.</strong> <span class="lab f">Lean</span> (<code>TangentCPlus.M3_cplus</code>, <code>cplus_q</code>; audit HOLDS). \(M_3(k)\ge4k^2+3\); in base \(q\ge3\), \(N>2+2(q-1)k^2\). The Chebyshev test polynomial is stretched over \([1,N-1]\) instead of \([1,N]\). This is allowed because every point below the top level is at most \(N-1\), while the top dipole sits at \(N\) and \(N-2\).</li>
+<li><strong>C⁺⁺.</strong> <span class="lab p">proved (paper)</span> <span class="lab n">verified</span> Reviewed (HOLDS WITH CAVEATS; the referee made the asymptotics rigorous); the table of \(N^*(k)\) verified in exact fractions. With the exact jump \(J_k(s)=T_k(1+s)-T_k(1-s)\), \(M_3(k)\ge N^*(k):=\min\{N:\ J_k(2/(N-2))&lt;1\}\). \(N^*(k)=4k^2+3\) for \(k\le9\); for every \(k\ge10\), \(N^*(k)\ge4k^2+4\) (proved (paper)); for example \(N^*(10)=404\) and \(N^*(200)=160445\). Since \(J_k(s)\le\cosh v-\cos v\) with \(v=k\sqrt{2s}\) for all \(k\), \(N^*(k)=(4/v_*^2)\,k^2+O(1)\), where \(\cosh v_*-\cos v_*=1\) and \(4/v_*^2=4.01105\ldots\)</li>
+</ol></div>
+<div class="thm"><span class="tag">Proposition IV.6.2 (the one-polynomial ceilings)</span><br>Consider every argument that uses one test polynomial, the top dipole, and the lower levels only through a mass budget. Every tangent pair with top gap 2 gives a feasible point of such a relaxation (gap \(\ge4\): Theorem C already exceeds these spans), so its least feasible span is both a lower bound for \(M_3(k)\) and the ceiling of the method.
+<ol style="margin:.4em 0">
+<li><em>Pure budget</em> (side totals \(&lt;1/2\); or free signs; or a per-point box of 1/2). <span class="lab k">computer-assisted</span> (exact certificates at \(k=15,20\)); reviewed. At \(k=15\) and 20, dropping either the parity signs or the 1/3 box makes the relaxation feasible at \(N^*(k)\) (exact certificates), and C⁺⁺ excludes \(N&lt;N^*(k)\). So there the ceiling of this class is exactly \(N^*(k)\), and the stretched Chebyshev polynomial of C⁺⁺ is sharp for it. Float scans at \(k=30,40,50\) give \(N^*(k)+1\) (verified only).</li>
+<li><em>Parity-signed masses and a per-point box of 1/3</em> (each lower point carries at most one level, of weight at most 1/3 of the top). <span class="lab k">computer-assisted</span> \(k=2..5\): exact rational certificates, reviewed HOLDS WITH CAVEATS; \(k=10,15,20,30\): exact dual certificates for infeasibility and exact vertex reconstruction for feasibility, reviewed. The ceiling is exactly \(4k^2+3\) for \(k=2..5\) and exactly 404, 906, 1608, 3616 at \(k=10,15,20,30\) (against \(N^*=404,905,1607,3612\)). Hence <strong>every base-3 tangent pair of order 15, 20, 30 has span \(\ge906,\ 1608,\ 3616\)</strong> (proved, computer-assisted, exact), which beats C⁺⁺. The excess over \(N^*\) looks like about \(0.004k^2\) (float scans, \(k=30,40,50\): +4, +6, +10; verified, float), and the constant of this class is plausibly about 4.015 <span class="lab c">inference</span>.</li>
+</ol></div>
+<div class="plain"><p class="ph">Correction (drafts_parity_bound, C⁺⁺ review)</p><p>An earlier reading said that 4.01105 is the asymptotic constant of the whole one-polynomial method and that parity is "inert" as an inequality beyond \(k=5\). Both are retracted: at \(k=15\) and 20 the parity-signed relaxation is infeasible at \(N^*(k)\) only because of parity and the 1/3 box <em>together</em> (dropping either makes it feasible, exact certificates). What stands <span class="lab c">inference</span>: parity used as an inequality is worth only a little, and can't reach the relaxation constant 4.4. Two older corrections also stand: Proposition II.3.3 (the Markov ceiling) holds only for test polynomials bounded on all of \([1,N]\); and e536's binomial-basis LP is numerically wrong for \(k\ge15\) (it reported feasibility at \(N=880\), below the Lean bound 903).</p></div>
+<h3>Parity as an inequality is worth little</h3>
+<p><span class="lab p" style="margin-left:0">proved (paper)</span> the mechanism; <span class="lab n">verified</span> the numbers (local-optimizer feasible points). The real optima use two tricks: a point shared by two levels with charge \(3^i+3^j\), and "twin" levels shifted by 1 with the same sign. Level-wise parity (Lemma II.1.2) forbids both, but shifting one point by 1 repairs them at \(O(1)\) cost. The parity-constrained real relaxation has spans 8.0, 20.04, 40.35, 70.02 for \(k=1..4\), against 7.5, 19.57, 39.57, 69.2 without it. In the one-polynomial LP, parity plus the box adds about \(0.004k^2\) (above). Both gains are tiny next to the 80 units the truth needs at \(k=4\).</p>
+<h3>The two worlds side by side</h3>
+</div>
+<div style="overflow-x:auto;margin:1em 0;position:relative">
+<table class="hand-table c4t" style="min-width:720px">
+<thead><tr><th>k</th><th>Thm C</th><th>C⁺</th><th>parity + box ceiling</th><th>real relaxation</th><th>integer points, even gaps, free signs</th><th>\(M_3(k)\)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>6</td><td>7</td><td>8</td><td>7.5</td><td>8</td><td>8</td></tr>
+<tr><td>2</td><td>15</td><td>19</td><td>19</td><td>19.57</td><td>20</td><td>21</td></tr>
+<tr><td>3</td><td>31</td><td>39</td><td>39</td><td>39.57</td><td>56</td><td>63</td></tr>
+<tr><td>4</td><td>54</td><td>67</td><td>67</td><td>69.2</td><td>&gt; 88</td><td>149</td></tr>
+<tr><td>5</td><td>83</td><td>103</td><td>103</td><td>109.8</td><td></td><td>≥ 201</td></tr>
+</tbody></table></div>
+<div class="text">
+<p>Tags, column by column:</p>
+<ul>
+<li>Theorem C and C⁺: <span class="lab f">Lean</span>.</li>
+<li>Parity + box ceiling: <span class="lab k">computer-assisted</span> for \(k=2..5\) (exact certificates). At \(k=1\) the value 8 is Proposition 2.2 of drafts_parity_bound <span class="lab p">proved (paper)</span>, reviewed HOLDS: C⁺ plus a parity count.</li>
+<li>Real relaxation: numerical feasible points, about \(4.4k^2\) <span class="lab c">heuristic, from numerics</span> (Lecture II.3).</li>
+<li>Even gaps, free signs: <span class="lab n">verified</span> (exhaustive DFS); at \(k=2\) the value 20 is also proved (computer-assisted, exact) with real midpoints (Proposition 4.2 of drafts_parity_bound).</li>
+<li>\(M_3(k)\): \(M_3(1)=8\) is <span class="lab f">Lean</span> (<code>TangentLucas.Mq1</code>); \(M_3(2)=21\) and \(M_3(3)=63\) are <span class="lab n">verified</span> (exhaustive); \(M_3(4)=149\) is <span class="lab n">verified</span> (exhaustive, two independent searches, reviewed HOLDS) with the upper bound <span class="lab f">Lean</span> (<code>TangentM34.M34_le</code>); \(M_3(5)\ge201\) is <span class="lab n">verified</span> (independent exact-carry search).</li>
+</ul>
+</div>
+<figure>
+<div class="bars" id="worlds4" aria-label="Lower bounds and the true value of the least span at order 4"></div>
+<figcaption>The row \(k=4\) of the table as bars. Grey: every inequality-based bound and the real relaxation, all between 54 and 69.2. The pale red bar is only a lower bound (\(&gt;88\), integer points with even gaps and free signs). Red: the truth, \(M_3(4)=149\).</figcaption>
+</figure>
+<div class="text">
+<div class="plain"><p class="ph">Read the table across</p><p>Up to the ceiling column every number is a theorem about inequalities, and they all sit at about \(4k^2\). The real relaxation (points allowed anywhere, not only at integers) is only about 10 % higher, about \(4.4k^2\). The integer truth leaves both behind from \(k=3\) on: 63 against 39.57, 149 against 69.2. Between them sits a column that keeps integer points and even gaps but frees the signs: it already recovers most of the excess (56 of the 63 at \(k=3\)). Integrality, not inequality, is doing the work <span class="lab c">inference</span>.</p></div>
+<h3>The 3-adic world (carries)</h3>
+<p>Recall the carry of Lecture II.6: cut the balance equation \((\star)\) at a level and add up the levels below the cut.</p>
+<div class="thm"><span class="tag">Lemma IV.6.3 (carry integrality, level by level)</span><span class="lab p">proved (paper)</span><br>drafts_m34, rule (R1); reviewed (HOLDS). For every \(L\le t\) and \(j\le k\), \(3^{L+1}\) divides the partial sum \(T_j^{(\le L)}\) of \((T_j)\) over the levels \(0..L\).</div>
+<p class="proof">Since \(T_j=0\), \(T_j^{(\le L)}=-\sum_{i>L}3^i(\dots)\), and every term on the right is a multiple of \(3^{L+1}\). ∎</p>
+<p>The two special cases are old friends: \(j=0\) is parity coupling (Lemma II.1.2, <span class="lab f">Lean</span> <code>TangentPair.parity_coupling</code>), and \(L=0\) is Theorem F (the first gap is a multiple of \(\operatorname{lcm}(2,3^s)\), <span class="lab f">Lean</span> <code>TangentLucas.thmF</code>).</p>
+<details class="try"><summary>Try it by hand: the carries of (1,5) | (7,1)</summary><p>The order-1 pair \((1,5)\mid(7,1)\) has partial sums \(x=(1,6)\), \(y=(7,8)\). With \(c_j(n)=(-1)^n\binom nj\): at level 0, \(T_1^{(\le0)}=c_1(1)-c_1(7)=-1+7=6\), divisible by 3, which is the lemma with \(j=1=k\). \(T_2^{(\le0)}=c_2(1)-c_2(7)=0+21=21\) is also divisible by 3, but the lemma doesn't promise this (\(j=2>k\); here it holds only because \(T_2=-18\) is).</p><p>Adding level 1 with weight 3: \(T_1=6+3(6-8)=0\) and \(T_2=21+3(15-28)=-18\). The carry \(6/3=2\) is the integer handed up from level 0 to level 1. This is the table of Lecture II.1, read as column addition.</p></details>
+<div class="thm"><span class="tag">Fact IV.6.4 (the carry search found M₃(4))</span><span class="lab n">verified</span><span class="lab f">Lean</span><br>Verified: exhaustive over all lengths; two independent searches with identical node counts at span 150; reviewed HOLDS. Upper bound Lean (<code>TangentM34.M34_le</code>). A depth-first search that builds a pair level by level from the bottom, prunes by Lemma IV.6.3 at every level, and stops at closure, finds no order-4 pair of span \(\le148\) and exactly three of span 149 (differing only in a free tie level). The bottom-up 3-adic search is much smaller than a top-down archimedean one: at \(k=4\) and span 100, \(1.8\cdot10^6\) nodes against \(1.8\cdot10^7\) (drafts_m34 §5).</div>
+<div class="thm"><span class="tag">Barrier (B3), recalled</span><span class="lab p">proved</span><span class="lab n">verified</span><br>Proved (Lecture II.5) for the \(O_k(3^m)\) part; the \(O(m)\) ladder for \(k\le3\) is verified. Congruence arguments at a fixed 3-adic precision are capped. For every \(k\), congruences to 3-adic precision \(m\) are satisfied at span \(O_k(3^m)\) (proof: Kummer). For \(k\le3\), truncations of infinite 3-adic pairs, e.g. \((1,4,2,2,\dots)\mid(7,2,2,\dots)\) at order 2, satisfy them at span \(O(m)\), namely \(2m+O(1)\) (the ladder is verified, e491). So an argument that looks only at a bounded number of levels can't force a large span.</div>
+<div class="thm"><span class="tag">The reading of the two worlds</span><span class="lab c">inference</span><br>A bound \(M_3(k)\ge Ck^2\) with \(C>4.4\), let alone Conjecture E (\(M_3(k)\ge c^k\)), must use the carry congruences at many levels at once. One test polynomial with a budget stops at \(4.01105k^2+O(1)\), and with parity and the box plausibly near \(4.015k^2\) (Proposition IV.6.2); congruences at a fixed depth stop at (B3). (drafts_parity_bound §0 item 4 and its CORRECTION, §7; Lecture II.5.)</div>
+<div class="plain"><p class="ph">In plain words</p><p>The ordinary ruler has been pushed about as far as one test polynomial can go: a little above \(4k^2\). The truth is far above it. The 3-adic ruler, used as column addition with carries at every level, is what found the exact values, but nobody yet knows how to turn it into a proof of a lower bound.</p></div>
+<div class="exer"><p><span class="eh">Exercise IV.6.a</span> (easy). For the order-2 pair with partial sums \(x=(1,12,19)\), \(y=(7,20,21)\), check that \(T_j^{(\le0)}\) is divisible by 3 and \(T_j^{(\le1)}\) by 9 for \(j=0,1,2\).</p><details><summary>Answer</summary><p>\((0,6,21)\) and \((0,-18,-351)\).</p></details></div>
+<div class="exer"><p><span class="eh">Exercise IV.6.b</span>. Explain in two sentences why an integer-valued test polynomial that is at most 1 in absolute value at all the points of a pair can only take the values \(-1,0,1\) there, and why this means integrality must enter through the carries rather than through the test function (barrier (Bint) of Lecture II.5; the conclusion there is tagged heuristic).</p></div>
+</div></div></section>
+
+<section class="band board c4" id="c17"><div class="wrap"><div class="text">
+<h2>IV.7 What the geometry might be</h2>
+<div class="prep"><p class="ph">Before you start</p><p>This lecture is different. Everything in it is speculation or an open question, and it's tagged that way. We've seen one set of objects, colliding pairs of words, from six directions. It's natural to hope that these are shadows of one geometric object. We don't know such an object. The point of the lecture is to list what it would have to do, so that a reader can recognise it, or rule candidates out.</p></div>
+<h3>The views we have</h3>
+<p>Each is a summary of a tagged result above.</p>
+<ol>
+<li><em>Grid.</em> Pairs of staircases with equal weighted footprints (IV.1). Equivalently, two codings of the same type for the pair of maps \(z\mapsto1+xz\), \(z\mapsto1+yz\), with \(x/y=3\) (drafts_collision_locus §4, a reformulation).</li>
+<li><em>Group.</em> A homomorphism \(\varphi_g\) from \(\{R,U\}^*\) into \(\Gamma_g=\mathbb Z^2\ltimes\mathbb Q(g)\); collisions are pairs with equal image, atoms are the free basis of the set of such pairs (IV.3).</li>
+<li><em>Mirror.</em> An anti-automorphism \(\tau\) exchanging concatenation and gluing, and \(g\) with \(3/g\) (IV.2).</li>
+<li><em>Plane.</em> The locus \(Z\) inside the annulus \(3/4\le|s|\le4\), symmetric under inversion in the circle \(|s|=\sqrt3\) (IV.4).</li>
+<li><em>Three places.</em> States in \(\mathcal O_K[1/3]\), seen by \(\mathfrak p\), \(\bar{\mathfrak p}\) and \(\infty\) (IV.5). Forward R-steps expand at \(\mathfrak p\), U-steps contract at \(\bar{\mathfrak p}\), and at \(\infty\) R contracts while U expands, so no place contracts both letters (drafts_merge_graph §2) <span class="lab d">draft</span>.</li>
+<li><em>Seesaw.</em> At \(-1\), tangent pairs as a rank-weighted Prouhet, Tarry and Escott problem, seen by an archimedean and a 3-adic ruler (IV.6).</li>
+</ol>
+<div class="thm"><span class="tag">What a single object would have to do</span><span class="lab c">speculation</span><br>These may be views of one object that carries both the \((L,E)\) grading and the carries. Any candidate must at least:
+<ul style="margin:.4em 0">
+<li>carry the grade \((L,E)\), because the probability weight \(X^LY^E\) depends only on it;</li>
+<li><em>break</em> the mirror exactly the way \(X^LY^E\) breaks it, because mirror-invariant features are unlikely to predict thresholds (IV.4, inference);</li>
+<li>see the carries at all levels, because the inequality world stops a little above \(4k^2\) (IV.6);</li>
+<li>explain why \(-1\) is critical (a square-root singularity of \(K\) at \(-1\): drafts_E1a_B0 §4.1, draft paper sketch plus verified) while \(E_1\) may not be (inference, weakly supported, reviewer caveats in drafts_E1a_B0).</li>
+</ul></div>
+<h3>Precise questions</h3>
+<p>All open; tags as in the sources.</p>
+<ol>
+<li>Does the root-counting measure of \(Z_T\) concentrate on \(|s|=\sqrt3\) as \(T\to\infty\)? <span class="lab c">inference</span> from \(T\le15\).</li>
+<li>Is there a direction-dependent no-merge radius \(r(\varphi)>3/4\) for non-real directions, with \(r(\varphi)\to3/4\) only at \(\varphi=0,\pi\)? <span class="lab c">conjecture</span> data about 0.863.</li>
+<li>Is the closure of \(Z\) connected? <span class="lab c">inference</span></li>
+<li>Why are there holes at the roots of \(x^2+3x+3\) and (weaker) \(x^2+3\), but not at \(x^2-3x+3\)? <span class="lab n">verified</span> unexplained.</li>
+<li>Is there a natural weighting of \(Z\) by \((L,E)\) whose local density at a point tracks \(\theta_c\) there? Open; suggested by the reviewer of drafts_collision_locus.</li>
+<li>What are the exact extreme slopes of the support of \(B_0\)? Boxes say \(1/3\) and 3: <span class="lab n">verified</span> on boxes, <span class="lab c">conjecture</span>; <span class="lab d">draft</span> source.</li>
+<li>Is the renewal root at \(E_1\) strictly inside the domain of convergence of \(B_0\), so that \(\theta_B\) is a pole and not a branch point? <span class="lab c">inference</span> weakly supported; the box spectral radii of drafts_merge_graph §7 don't settle it.</li>
+</ol>
+<div class="recap"><p class="ph">What to take away from Chapter IV</p>
+<ul><li>Collisions are pairs of staircases with equal weighted footprints.</li>
+<li>A reflection of the grid maps collisions at \(g\) to collisions at \(3/g\), and at \(E_1\) this is a true symmetry.</li>
+<li>Collisions factor uniquely into atoms, the atoms are mirror symmetric, and using them improves the certified ranges at \(E_1\) and at the second norm-3 point.</li>
+<li>In the complex plane all exact collisions sit in a ring from 3/4 to 4 (computer-assisted), but the ring is unlikely to predict thresholds (inference), because it forgets which word is longer.</li>
+<li>The comparison machine has a state space whose finiteness would make everything computable; a fresh draft says it's infinite.</li>
+<li>At \(-1\), one-polynomial inequality arguments stop a little above \(4k^2\) (exact ceilings for \(k\le30\); inference beyond), and only the carries have kept up with the truth.</li></ul></div>
+</div></div></section>
+
+<section class="band c4" id="hw4"><div class="wrap"><div class="text">
+<h2>Homework IV: open problems</h2>
+<p class="soft">Same rules as before: nobody knows these.</p>
+<ol class="hw">
+<li><strong>The state graph (I102).</strong> Settle, for the step machine \((d,G)\) at \(E_1\), whether the interior state set is finite on the region that matters. A draft (drafts_merge_graph, e540, not reviewed) claims it is infinite, with a computer-assisted proof for \(d\in\{-1,0,1\}\) and a conjecture (CONJ A there) for every \(d\). Review that claim; prove that \(d\) is unbounded on merges; and determine the exact extreme slopes of the support of \(B_0\) (conjectured \(1/3\) and 3).</li>
+<li><strong>E1-a through the exact series.</strong> Prove \(\theta_c(E_1)=\theta_B\), or find \(\theta\) where non-merging pairs alone make \(Q_n(E_1)\) grow. A concrete first step: compute \(\theta_B\) rigorously to within \(10^{-4}\). Candidate routes: finite boxes of states, which give lower bounds over all lengths (drafts_merge_graph §4, draft), and the same-footing test on the open-excursion weights suggested by the referee of drafts_E1a_B0.</li>
+<li><strong>Beat the relaxation with carries.</strong> Prove \(M_3(k)\ge Ck^2\) for some \(C>4.4\). An argument with one test polynomial and a mass budget apparently can't do it (inference: Proposition IV.6.2 puts that class near 4.01 to 4.02, with exact ceilings only for \(k\le30\)); the proof must use the carry congruences of Lemma IV.6.3 at many levels. A test case: prove \(M_3(3)>39.57\) without exhaustive search.</li>
+<li><strong>Lean ports.</strong> (a) The mirror identity (Theorem IV.2.2) and the symmetry at norm-3 points (Theorem IV.2.3): pure algebra. <em>Update (2027-01-02): the path-level mirror identity and the merge correspondence are now formally checked (<code>TangentMirror</code>). Still open in (a): the word-to-path encoding, Lemma IV.1.2, the count form, and Theorem IV.2.3.</em> (b) The free-monoid structure (Theorem IV.3.2) and the generating-function identities of Proposition IV.3.3. (c) Lemma 10.1 and Proposition 10.4 (elementary inequalities). (d) The symmetric certificate at the Lean window \((7,6)\), where it gives \(0.5576>0.55\). The obstacle: the block family is infinite, so a port needs an explicit finite list or a Lean renewal lemma stated for the rational form \(X/(1-Y-B_0^W)\) (drafts_mirror_renewal §4, inference). (e) C⁺⁺ and the exact LP ceilings 906, 1608, 3616.</li>
+<li><strong>A geometric object carrying \((L,E)\).</strong> Find a weighting of the collision locus by grade \((L,E)\), or another geometric object, whose features break the mirror and predict \(\theta_c\) at the known points (for example \(E_1\) 0.564, D2 0.542, R1b 0.532, shell-2 0.530, and \(x^2-2x+3\) at least 0.514). Pre-register the test, as in Lecture IV.4, and control for degree.</li>
+<li><strong>The non-real hole.</strong> Prove a no-merge radius larger than 3/4 for conjugates away from the real axis (data: about 0.863 at \(T\le15\)). Even \(r(\varphi)>3/4\) on one fixed sector would be new.</li>
+<li><strong>The ring.</strong> Prove that the root-counting measure of \(Z_T\) concentrates on \(|s|=\sqrt3\), or prove that the closure of \(Z\) is connected.</li>
+</ol>
+<p class="foot soft" style="margin-top:2em">Tags in Chapter IV: <span class="lab f">Lean</span> a Lean 4 theorem with standard axioms only, replayed by the Lean checker, with a statement audit; <span class="lab p">proved (paper)</span> a paper proof; <span class="lab k">computer-assisted</span> a proof with a finite exact (or error-bounded) computation, not Lean; <span class="lab k">literature</span> proved elsewhere; <span class="lab n">verified</span> numerics with controls, not a proof; <span class="lab c">inference</span>, <span class="lab c">conjecture</span>, <span class="lab c">speculation</span> as it says; <span class="lab d">draft</span> from a note no referee has read yet. Corrections stay visible where they were made.</p>
+</div></div></section>
+
+<section class="band c4" id="src4" style="padding-top:0"><div class="wrap"><div class="text">
+<h2>Source map for Chapter IV</h2>
+<p class="soft">Each boxed claim, where it comes from, and its label there. "Reviewed" means a fresh referee's verdict is recorded in the source. Names like e1_theory or drafts_mirror_renewal are notes in the <code>paper/</code> folder of the repository; eNNN are experiments.</p>
+</div>
+<details class="try" style="max-width:none"><summary>Show the table (61 rows)</summary>
+<div style="overflow-x:auto;margin:.6em 0;position:relative">
+<table class="srcmap"><thead><tr><th>claim in this chapter</th><th>source</th><th>label</th></tr></thead><tbody>
+<tr><td>Setting; weight X^L Y^E by grade</td><td>course III.3; e1_theory §9.1</td><td>PROVED (paper)</td></tr>
+<tr><td>Def IV.1.1 (path, content, vertex sum)</td><td>drafts_mirror_renewal §1; e1_theory §9.2</td><td>definition</td></tr>
+<tr><td>Lemma IV.1.2 (merge iff equal vertex sums; factor g^{T−1}(g − 1)/2)</td><td>e1_theory Lemma 9.1 and §9.2 CORRECTION; course Lemma III.2.1</td><td>PROVED (paper), reviewed HOLDS WITH CAVEATS</td></tr>
+<tr><td>Def IV.1.3 (pairs over four letters, irreducible)</td><td>drafts_mirror_renewal §2</td><td>definition</td></tr>
+<tr><td>Fact IV.1.4 (smallest irreducible (3,1,1)|(1,2,2))</td><td>drafts_mirror_renewal §2, §3</td><td>rows a = 0, 1 PROVED (paper); row a = 2 VERIFIED (E ≤ 14)</td></tr>
+<tr><td>Def IV.2.1 (mirror τ, MacMahon conjugate reversed)</td><td>e1_theory §9.2 CORRECTION, §9.3; course III.2</td><td>definition; Known (literature)</td></tr>
+<tr><td>Thm IV.2.2 (mirror identity; c_{L,E}(g) = c_{E+1,L−1}(3/g))</td><td>e1_theory §9.2 CORRECTION; drafts_mirror_renewal Thm 3.2</td><td>PROVED (paper), reviewed; symbolic check on 300 words</td></tr>
+<tr><td>Thm IV.2.3 (symmetry at x² + bx + 3)</td><td>e1_theory Thm 9.2 (§9.3)</td><td>PROVED (paper), reviewed; VERIFIED T ≤ 14 (reviewer T ≤ 15)</td></tr>
+<tr><td>Prop IV.2.4 (concatenation R, gluing U, (uv)* = v* ⊙ u*)</td><td>drafts_mirror_renewal §1</td><td>PROVED (paper), reviewed</td></tr>
+<tr><td>mirror fails at −1 (5 vs 3) and at the cubic roots (12 vs 10)</td><td>e1_theory §9.2 CORRECTION; course III.2</td><td>exact counts</td></tr>
+<tr><td>plain reversal, rotation, swap fail (342 of 342)</td><td>drafts_mirror_renewal §3.1</td><td>VERIFIED</td></tr>
+<tr><td>f_{3,3} = 4, f_{4,2} = 0</td><td>course III.2; drafts_mirror_renewal §3</td><td>exact counts, explained by Prop IV.3.3</td></tr>
+<tr><td>X = Y only at θ = (3 − √3)/2; dual points have different θ_c</td><td>drafts_mirror_renewal Prop 4.1 remark; drafts_collision_locus review</td><td>PROVED (one line); reviewer's structural point</td></tr>
+<tr><td>merge at −1 iff same parity pattern</td><td>drafts_mirror_renewal §3.1</td><td>PROVED (paper), elementary</td></tr>
+<tr><td>Lemma IV.3.1 (cocycle, unitarity)</td><td>drafts_mirror_renewal Lemma 1.1, Lemma 2.1</td><td>PROVED (paper), reviewed</td></tr>
+<tr><td>Thm IV.3.2 (free monoid on a bifix code)</td><td>drafts_mirror_renewal Prop 2.2</td><td>PROVED (paper), classical (SOURCED from memory), reviewed</td></tr>
+<tr><td>Prop IV.3.3 (K, H, H*, F)</td><td>drafts_mirror_renewal Prop 3.1</td><td>PROVED (paper), reviewed</td></tr>
+<tr><td>f_{3,E} = 2(E − 1)</td><td>drafts_mirror_renewal §3</td><td>PROVED given row a = 2, which is VERIFIED (E ≤ 14)</td></tr>
+<tr><td>Prop IV.3.4 (first returns = last returns)</td><td>drafts_mirror_renewal Prop 2.3</td><td>PROVED (paper), reviewed; VERIFIED T ≤ 15</td></tr>
+<tr><td>Thm IV.3.5 (B₀ symmetric)</td><td>drafts_mirror_renewal Thm 3.2 and review</td><td>PROVED (paper) in all degrees, reviewed HOLDS WITH CAVEATS; VERIFIED on tables</td></tr>
+<tr><td>B₀ coefficient table (rows 2 to 5)</td><td>drafts_mirror_renewal §3.1</td><td>VERIFIED (exact)</td></tr>
+<tr><td>Prop IV.3.6 (same threshold, symmetric curve)</td><td>drafts_mirror_renewal Prop 4.1</td><td>PROVED (paper), reviewed</td></tr>
+<tr><td>Cor IV.3.7 (symmetric certificate dominates)</td><td>drafts_mirror_renewal Cor 4.2</td><td>PROVED (paper), reviewed</td></tr>
+<tr><td>Fact IV.3.8 (E1 (½, 0.56294], b = −2 (½, 0.51458])</td><td>drafts_mirror_renewal §4 and review; e1_theory §5 table</td><td>computer-assisted (exact rationals), reviewed; not LEAN</td></tr>
+<tr><td>LEAN ranges 0.55 (E1), 0.5119 (b = −2)</td><td>course III.3; e1_theory §9.1, §10.2</td><td>LEAN (<code>BetRenewE1Inf</code>, <code>BetRenewM2Inf</code>)</td></tr>
+<tr><td>pointwise threshold table</td><td>drafts_mirror_renewal §4</td><td>VERIFIED</td></tr>
+<tr><td>θ_c(E1) ≈ 0.564; 0.563 to 0.565</td><td>course III.3; drafts_E1a_B0 §5</td><td>VERIFIED (numerics) / INFERENCE (extrapolation)</td></tr>
+<tr><td>CONJ E1-a; θ_c ≥ θ_B; θ_B ≥ 0.562955; θ_B ∈ [0.5633, 0.5643]; CORRECTION</td><td>drafts_E1a_B0 §1, CORRECTION block, review</td><td>CONJ; PROVED (paper) reviewed HOLDS; computer-assisted; INFERENCE</td></tr>
+<tr><td>Def IV.4.1 (collision locus Z) and the pruning remark</td><td>drafts_collision_locus §0</td><td>definition; PROVED (one line)</td></tr>
+<tr><td>worked roots (−1, −3) and (E1, Ē1)</td><td>computed for this draft; consistent with drafts_collision_locus §3 (family B at m = 0) and course III.1</td><td>exact algebra</td></tr>
+<tr><td>Prop IV.4.2 (Z invariant under s ↦ 3/s)</td><td>drafts_collision_locus Prop 2.1 and review</td><td>PROVED (paper) at set level, reviewed HOLDS WITH CAVEATS; multiplicities VERIFIED (T ≤ 12)</td></tr>
+<tr><td>Thm IV.4.3 (no-merge radius 3/4)</td><td>e1_theory Thm 10.7 and §5 table (e535)</td><td>computer-assisted, rigorous, reviews HOLD WITH CAVEATS; not LEAN</td></tr>
+<tr><td>Lemma 10.1; Prop 10.4; Lemma 10.6</td><td>e1_theory §10.1, §10.4, §10.6</td><td>PROVED (paper), reviewed (10.4 HOLDS)</td></tr>
+<tr><td>Cor IV.4.4 (annulus 3/4 ≤ |s| ≤ 4, sharp)</td><td>drafts_collision_locus Cor 2.2 and review</td><td>computer-assisted (inner radius); real part PROVED (paper)</td></tr>
+<tr><td>Cor IV.4.5 (real norm-3 points: no merges)</td><td>e1_theory Cor 10.2; ideas I99</td><td>PROVED (paper), reviewed</td></tr>
+<tr><td>families A and B, rates, self-duality of F_B, even-T CORRECTION</td><td>drafts_collision_locus §3 and review; e1_theory §10.3</td><td>PROVED (paper), VERIFIED; reviewed HOLDS</td></tr>
+<tr><td>product of root moduli 3^{L−2}; ring at √3</td><td>drafts_collision_locus §2.2 and review</td><td>identity PROVED; concentration INFERENCE; fractions VERIFIED</td></tr>
+<tr><td>soft features (real zone 0.18, non-real radius 0.863, atoms, holes, admissible 30.5 %, connectedness)</td><td>drafts_collision_locus §2.3 to §2.6</td><td>VERIFIED / CONJ / REFUTED rule / INFERENCE</td></tr>
+<tr><td>figure list and description</td><td>drafts_collision_locus §1; paper/figs (full figure viewed for this draft)</td><td>pictures of VERIFIED computations</td></tr>
+<tr><td>Barnsley and Harrington, Bousch, Odlyzko and Poonen; structural differences</td><td>drafts_collision_locus §4</td><td>SOURCED from memory; differences PROVED (reformulation) / INFERENCE</td></tr>
+<tr><td>pre-registered θ_c test and its failure; R5 vs shell-2</td><td>drafts_collision_locus §5, §5.1, review</td><td>PASS as registered; not supported after degree control (INFERENCE)</td></tr>
+<tr><td>letter machine (δ, F), three-place bounds, finiteness given R</td><td>e1_theory Lemmas 2.1, 2.3, 2.4; ideas I102</td><td>PROVED (paper), reviewed</td></tr>
+<tr><td>step machine (d, G); atoms = first returns to (0, 0)</td><td>drafts_merge_graph §1</td><td>PROVED (paper), elementary, in an unreviewed DRAFT; derivation reproduced here</td></tr>
+<tr><td>worked walk of (1,2,2)|(3,1,1); Exercises IV.5.a, IV.5.c</td><td>computed for this draft (exact arithmetic)</td><td>exact</td></tr>
+<tr><td>Fact IV.5.1 (cone false: (20,10) pair; slope-1/3 pumpable family)</td><td>drafts_E1a_B0 CORRECTION block and review; LOG 2027-01-02 (w, later); ideas I102</td><td>explicit counterexample, rechecked exactly</td></tr>
+<tr><td>open question (finiteness) and its consequence</td><td>ideas I102</td><td>OPEN</td></tr>
+<tr><td>stop press (infinite state graph, its Theorem 3.1, slopes, pure loops, box value 0.563631)</td><td>drafts_merge_graph §0 to §5 (untracked, unreviewed)</td><td>DRAFT; the labels inside are the note's own</td></tr>
+<tr><td>Thm IV.6.1 (1) Theorem C</td><td>course II.3 and Homework II.6</td><td>LEAN</td></tr>
+<tr><td>Thm IV.6.1 (2) C⁺</td><td>drafts_parity_bound §1, review, LEAN update</td><td>LEAN, audit HOLDS</td></tr>
+<tr><td>Thm IV.6.1 (3) C⁺⁺, N*(k), +4 for k ≥ 10, 4.01105</td><td>drafts_parity_bound §C⁺⁺ and its review</td><td>PROVED (paper), reviewed HOLDS WITH CAVEATS; table VERIFIED (exact fractions)</td></tr>
+<tr><td>Prop IV.6.2 (1) pure budget ceiling N* + 1</td><td>drafts_parity_bound §C⁺⁺ CORRECTION and §0 item 2 CORRECTION</td><td>computer-assisted (exact certificates), reviewed</td></tr>
+<tr><td>Prop IV.6.2 (2) parity + box ceilings; spans ≥ 906, 1608, 3616; ≈ 0.004k²; ≈ 4.015</td><td>drafts_parity_bound §2, §C⁺⁺ CORRECTION and review</td><td>computer-assisted (exact), reviewed; excess VERIFIED (float); constant INFERENCE</td></tr>
+<tr><td>CORRECTIONs (4.01105 as the method's constant and "parity inert" retracted; II.3.3 mis-scoped; e536 LP at k ≥ 15)</td><td>drafts_parity_bound §0 item 2, §C⁺⁺, review; course II.3</td><td>CORRECTION</td></tr>
+<tr><td>parity as inequality worth little; shadow spans</td><td>drafts_parity_bound §3</td><td>mechanism PROVED (paper); numbers VERIFIED</td></tr>
+<tr><td>two-worlds table</td><td>drafts_parity_bound §6 and review; drafts_m34 §0; course II.1, II.3</td><td>per column, as listed under the table</td></tr>
+<tr><td>Lemma IV.6.3 (carry integrality (R1))</td><td>drafts_m34 §2 (R1); course II.6</td><td>PROVED (paper), reviewed HOLDS</td></tr>
+<tr><td>worked carries of (1,5)|(7,1) and Exercise IV.6.a</td><td>recomputed from course II.1 (Fact II.1.4 and the hand table)</td><td>exact</td></tr>
+<tr><td>Fact IV.6.4 (M_3(4) = 149 by carry DFS; bottom-up vs top-down)</td><td>drafts_m34 §0, §3, §5 (its §7 still says "no fresh review"; see LOG 2027-01-02 "(s, later)" and course Homework II.2 for the HOLDS verdict and the identical node count at span 150)</td><td>VERIFIED (exhaustive), reviewed HOLDS; upper bound LEAN</td></tr>
+<tr><td>barrier (B3)</td><td>course II.5</td><td>PROVED</td></tr>
+<tr><td>"must use carries across many levels"</td><td>drafts_parity_bound §0 item 4 and CORRECTION, §7; course II.5 (Bint)</td><td>INFERENCE</td></tr>
+<tr><td>Lecture IV.7 views and questions</td><td>summaries of the above; drafts_collision_locus §4; drafts_E1a_B0 §4.1; drafts_merge_graph §2, §7</td><td>SPECULATION / open, as labelled</td></tr>
+</tbody></table>
+</div></details>
+</div></section>
+
+
+</main>
+<nav class="scroll band" style="padding-block:10px" aria-label="Course chapters"><span class="soft" style="flex:none;margin-inline-end:.6em">Tangent pairs, a course in four chapters:</span><a href="https://claude.ai/artifact/SzXZTHWmF2VDKQCDuEwRkD">I. Tangent pairs at −1</a><a href="https://claude.ai/artifact/Lk2hehBs2miVsKMWeFUi7V">II. How long must a pair be?</a><a href="https://claude.ai/artifact/Naxj992zEuzzwBJQPkR2Uo">III. Exact twins at E₁</a><a href="#top" aria-current="page"><strong>IV. The geometry of collisions</strong></a></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+
+// ---- math ----
+try{renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}
+
+// ---- hero: the ring where collisions live (schematic) ----
+{const s=document.getElementById("ring4");
+ if(s){const cx=230,cy=170,k=37;
+ const P=(re,im)=>[cx+re*k,cy-im*k];
+ const t=(x,y,str,o)=>{const e=el("text",Object.assign({x,y,fill:"#f1f4ee","font-family":"Caveat","font-size":20},o||{}),s);e.textContent=str;return e};
+ const r1=0.75*k,r4=4*k,rs=Math.sqrt(3)*k;
+ el("path",{d:`M${cx-r4} ${cy}a${r4} ${r4} 0 1 0 ${2*r4} 0a${r4} ${r4} 0 1 0 ${-2*r4} 0zM${cx-r1} ${cy}a${r1} ${r1} 0 1 1 ${2*r1} 0a${r1} ${r1} 0 1 1 ${-2*r1} 0z`,fill:"#f1f4ee",opacity:.07,"fill-rule":"evenodd"},s);
+ el("circle",{cx,cy,r:rs,fill:"none",stroke:"#f1f4ee","stroke-width":26,opacity:.10},s);
+ el("circle",{cx,cy,r:r4,fill:"none",stroke:"#b9cbc2","stroke-width":1.5},s);
+ el("circle",{cx,cy,r:rs,fill:"none",stroke:"#e6c770","stroke-width":1.8,"stroke-dasharray":"6 5"},s);
+ el("circle",{cx,cy,r:r1,fill:"none",stroke:"#ff7b86","stroke-width":2.2},s);
+ el("line",{x1:cx-r4,y1:cy,x2:cx-r1,y2:cy,stroke:"#f1f4ee","stroke-width":2},s);
+ el("line",{x1:cx+r1,y1:cy,x2:cx+r4,y2:cy,stroke:"#f1f4ee","stroke-width":2},s);
+ el("line",{x1:cx-r1,y1:cy,x2:cx+r1,y2:cy,stroke:"#b9cbc2","stroke-width":1,"stroke-dasharray":"2 4",opacity:.6},s);
+ const dot=(re,im,c,lab,dx,dy,anc)=>{const [x,y]=P(re,im);el("circle",{cx:x,cy:y,r:5,fill:c},s);t(x+dx,y+dy,lab,{fill:c,"text-anchor":anc||"start"})};
+ const e1=Math.sqrt(11)/2;
+ dot(-1,0,"#ff7b86","−1",0,-10,"middle");dot(-3,0,"#ff7b86","−3",0,-10,"middle");
+ dot(-0.5,e1,"#e6c770","E₁",8,-6);dot(-0.5,-e1,"#e6c770","",8,18);{const [x,y]=P(-0.5,-e1);t(x+8,y+20,"3/E₁ (the conjugate)",{fill:"#e6c770"})}
+ const [ax,ay]=P(-1,0),[bx,by]=P(-3,0);
+ el("path",{d:`M${ax} ${ay+9} C ${ax-18} ${ay+44}, ${bx+18} ${by+44}, ${bx} ${by+9}`,fill:"none",stroke:"#b9cbc2","stroke-width":1.6,"marker-end":"url(#ah4)","marker-start":"url(#ah4s)"},s);
+ t((ax+bx)/2,ay+52,"mirror pair",{fill:"#b9cbc2","text-anchor":"middle","font-size":18});
+ const df=el("defs",{},s);
+ const mk=el("marker",{id:"ah4",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:6,markerHeight:6,orient:"auto"},df);el("path",{d:"M0 0L10 5L0 10z",fill:"#b9cbc2"},mk);
+ const mk2=el("marker",{id:"ah4s",viewBox:"0 0 10 10",refX:1,refY:5,markerWidth:6,markerHeight:6,orient:"auto"},df);el("path",{d:"M10 0L0 5L10 10z",fill:"#b9cbc2"},mk2);
+ t(cx+r1*0.72+3,cy-r1*0.72-4,"3/4",{fill:"#ff7b86","font-size":18});
+ t(cx+rs*0.71+4,cy-rs*0.71-4,"√3",{fill:"#e6c770","font-size":19});
+ t(cx+r4*0.71+4,cy-r4*0.71-2,"4",{fill:"#b9cbc2","font-size":19});
+ t(cx+r4-2,cy+18,"real axis",{fill:"#b9cbc2","text-anchor":"end","font-size":17});
+ t(8,22,"a sketch, not data",{fill:"#b9cbc2","font-size":18});
+ }
+}
+
+// ---- IV.1: the smallest atom at E1 as two staircases ----
+{const s=document.getElementById("atom4");
+ if(s){const U=110,ox=90,oy=300;
+ const X=n=>ox+n*U,Y=z=>oy-z*U;
+ const t=(x,y,str,o)=>{const e=el("text",Object.assign({x,y,fill:"currentColor","font-family":"Caveat","font-size":21},o||{}),s);e.textContent=str;return e};
+ for(let a=0;a<=2;a++)el("line",{x1:X(a),y1:Y(0),x2:X(a),y2:Y(2),stroke:"currentColor",opacity:.13},s);
+ for(let b=0;b<=2;b++)el("line",{x1:X(0),y1:Y(b),x2:X(2),y2:Y(b),stroke:"currentColor",opacity:.13},s);
+ el("line",{x1:X(-0.25),y1:Y(2.25),x2:X(2.25),y2:Y(-0.25),stroke:"#8a6d1d","stroke-width":1.8,"stroke-dasharray":"7 6",style:"stroke:light-dark(#8a6d1d,#e6c770)"},s);
+ t(X(2.25)+4,Y(-0.25)+4,"mirror (IV.2)",{style:"fill:light-dark(#8a6d1d,#e6c770)","font-size":19});
+ const walk=(str,c,dd)=>{let n=0,z=0;const p=[[0,0]];for(const ch of str){if(ch==="R")n++;else z++;p.push([n,z])}
+  el("polyline",{points:p.map(([a,b])=>(X(a)+dd)+","+(Y(b)+dd)).join(" "),fill:"none",stroke:c,"stroke-width":5,"stroke-linejoin":"round","stroke-linecap":"round"},s);
+  p.forEach(([a,b])=>el("circle",{cx:X(a)+dd,cy:Y(b)+dd,r:5.5,fill:c},s));return p};
+ walk("RURU","currentColor",-4);walk("UURR","var(--red)",4);
+ const W=[["1","x","x²"],["y","xy","x²y"],["y²","xy²","x²y²"]];
+ for(let z=0;z<=2;z++)for(let n=0;n<=2;n++){
+  const e=el("text",{x:X(n)+12,y:Y(z)+26,fill:"currentColor","font-family":"Newsreader, Georgia, serif","font-style":"italic","font-size":17,opacity:.85,style:"paint-order:stroke;stroke:var(--bg);stroke-width:5px"},s);e.textContent=W[z][n]}
+ [[0,0],[2,2]].forEach(([a,b])=>el("circle",{cx:X(a),cy:Y(b),r:13,fill:"none",stroke:"currentColor","stroke-width":1.6,opacity:.6},s));
+ t(X(0)-20,Y(0)+6,"start",{"text-anchor":"end","font-size":19});
+ t(X(2)+18,Y(2)+6,"end (2, 2)",{"font-size":19});
+ t(X(2)+88,Y(1.55),"(1,2,2): R U R U",{"font-size":22});
+ t(X(2)+88,Y(1.55)+28,"(3,1,1): U U R R",{fill:"var(--red)","font-size":22});
+ t(X(2)+88,Y(1.55)+64,"same total weight",{"font-size":19,opacity:.8});
+ t(X(2)+88,Y(1.55)+86,"iff g² + g + 3 = 0",{"font-size":19,opacity:.8});
+ t(X(1),oy+62,"N: steps right (weight x = 3/g each)",{"text-anchor":"middle","font-size":19,opacity:.8});
+ const ty=el("text",{x:30,y:Y(1),fill:"currentColor","font-family":"Caveat","font-size":19,opacity:.8,"text-anchor":"middle",transform:`rotate(-90 30 ${Y(1)})`},s);ty.textContent="Z: steps up (y = 1/g)";
+ }
+}
+
+// ---- IV.6: the two worlds at k = 4 ----
+{const d=[["Theorem C",54,"tie",""],["Theorem C⁺",67,"tie",""],["parity + box",67,"tie",""],["real relaxation",69.2,"tie",""],["even gaps, free signs",88,"mar","> "],["the truth M₃(4)",149,"mar",""]],mx=155;
+ const b=document.getElementById("worlds4");
+ if(b)b.innerHTML=d.map(([n,v,c,g])=>`<div class="bar"><span>${n}: ${g}${v}</span><div class="track"><i class="${c}" style="width:${(v/mx*100).toFixed(2)}%${g?";opacity:.45":""}"></i></div></div>`).join("");
+}
+}
+</script>
+</body>
+</html>

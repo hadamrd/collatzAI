@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter II. How long must a tangent pair be?</title>
+<meta name="claude:search" content="Chapter II of an illustrated course on random 3-adic numbers: how long a tangent pair of words must be, with two rulers (Chebyshev at the top, Lucas at the bottom), a live Chebyshev squeeze, splitting, and a homework sheet.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Caveat:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1b17);--ink:light-dark(#18221f,#e6ede8);--soft:light-dark(#4b5a55,#a9b8b1);
+--board:light-dark(#1f3c34,#172f29);--chalk:#f1f4ee;--chalk2:#b9cbc2;--red:light-dark(#c8202f,#ff6b78);--redc:#ff7b86;
+--rule:light-dark(#dfe6e2,#25403a);--box:light-dark(#f2f6f3,#132722)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Newsreader",Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.text{max-width:68ch}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,54px);font-weight:700}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700;margin-top:.2em}
+h3{font-size:21px;font-weight:700;margin-top:1.4em}
+p{margin:.6em 0}
+.board{background:var(--board);color:var(--chalk)}
+.board .soft{color:var(--chalk2)}
+.chalk{font-family:"Caveat","Comic Sans MS",cursive;font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:19px}
+.hand{font-family:"Caveat",cursive;font-size:24px;color:var(--redc);line-height:1.2}
+figure{margin:1.4em 0}
+figcaption{font-size:15px;color:var(--soft);margin-top:.4em;max-width:68ch}
+.board figcaption{color:var(--chalk2)}
+svg{display:block;max-width:100%;height:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px;font-size:16px}
+.ctrl label{display:flex;gap:8px;align-items:center}
+input[type=range]{width:170px;accent-color:var(--redc);min-height:44px}
+select,button{font:16px "Newsreader",serif;min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid #6f8d83;background:#2a4a41;color:var(--chalk)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--redc);outline-offset:2px}
+.qrow{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;margin-top:10px}
+.qrow b{font-weight:700;color:var(--redc)}
+nav.scroll{display:flex;gap:6px 18px;overflow-x:auto;white-space:nowrap;font-size:15px;padding-block:12px;border-bottom:1px solid var(--rule)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+nav.scroll a:hover{border-color:var(--red)}
+.thm{border-left:4px solid var(--red);background:var(--box);padding:12px 16px;margin:1em 0;border-radius:0 8px 8px 0}
+.thm .tag{font-weight:700}
+.lab{font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.lab.p{color:var(--red)}.lab.k{color:#2f7f6b}.lab.n{color:#8a6d1d}.lab.c{color:#7a4fa0}
+.lab.k{color:light-dark(#2f7f6b,#6fd1b5)}
+.lab.n{color:light-dark(#8a6d1d,#e6c770)}.lab.c{color:light-dark(#7a4fa0,#c9a6ff)}
+.lab.f{color:var(--blu)}
+:root{--blu:light-dark(#1f5fa8,#8ec5ff)}
+.prep,.plain,.recap{border-radius:10px;padding:14px 18px;margin:1.2em 0;max-width:68ch}
+.prep{border:2px dashed color-mix(in srgb,currentColor 35%,transparent)}
+.plain{background:color-mix(in srgb,currentColor 7%,transparent)}
+.recap{background:color-mix(in srgb,currentColor 8%,transparent);border-left:4px solid var(--redc)}
+.prep p,.plain p{margin:.45em 0}
+.ph{font-family:"Caveat",cursive;font-size:25px;color:var(--red);line-height:1.1;margin:0 0 .2em!important}
+.board .ph{color:var(--redc)}
+details.try{margin:1em 0;padding:10px 16px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);max-width:68ch}
+details.try summary{cursor:pointer;font-weight:600;min-height:28px}
+table.hand-table{border-collapse:collapse;min-width:520px;font-size:16px}
+table.hand-table th,table.hand-table td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--rule)}
+table.hand-table tr.tot td{font-weight:700;border-bottom:0}
+.track .tick{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--ink);opacity:.55}
+.proof{font-size:16px;color:var(--soft);margin:.4em 0 1em}
+.proof::before{content:"Proof. ";font-style:italic;color:var(--ink)}
+.board .proof::before{color:var(--chalk)}
+.aside{font-family:"Caveat",cursive;font-size:23px;color:var(--red);line-height:1.25;margin:1em 0}
+.bars{display:grid;gap:10px;margin:1em 0;max-width:760px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.track{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--box)}
+.track i{display:block;height:100%}
+.tie{background:#6f8d83}.mar{background:var(--red)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:18px}
+.tiles span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:6px;background:var(--box);border:1px solid var(--rule)}
+.tiles span.hi{background:var(--red);color:#fff;border-color:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.hw{padding-left:1.3em}ol.hw li{margin:.55em 0}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.foot{font-size:15px}
+.lab.d{color:light-dark(#5d6763,#c3cdc8);border-style:dashed}
+.c4.board .thm{background:#264a40;color:var(--chalk)}
+.c4.board .plain{background:#264a40}
+.c4.board .proof{color:var(--chalk2)}
+.c4.board .lab.p{color:var(--redc)}.c4.board .lab.k{color:#6fd1b5}.c4.board .lab.n{color:#e6c770}.c4.board .lab.c{color:#c9a6ff}.c4.board .lab.f{color:#8ec5ff}.c4.board .lab.d{color:#d9e2dd}
+.c4 table.hand-table{min-width:0}
+.c4.board table.hand-table th,.c4.board table.hand-table td{border-color:#35574d}
+.c4 code{font-size:.88em;overflow-wrap:anywhere}
+.exer{margin:1em 0;max-width:68ch}
+.exer .eh{font-family:"Caveat",cursive;font-size:23px;font-weight:700;color:var(--red)}
+.board .exer .eh{color:var(--redc)}
+.exer details{margin:.2em 0 0 1em}.exer summary{cursor:pointer;font-weight:600;min-height:28px}
+.stop{border:2px dashed var(--red);border-radius:10px;padding:14px 18px;margin:1.2em 0;max-width:68ch}
+.board .stop{border-color:var(--redc)}
+.stop p{margin:.45em 0}
+.ph .lab{font-family:"Newsreader",Georgia,serif;font-size:13px;vertical-align:4px}
+table.srcmap{border-collapse:collapse;font-size:14px;min-width:640px}
+table.srcmap th,table.srcmap td{padding:5px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="scroll band" id="top" style="padding-block:10px" aria-label="Course chapters"><span class="soft" style="flex:none;margin-inline-end:.6em">Tangent pairs, a course in four chapters:</span><a href="https://claude.ai/artifact/SzXZTHWmF2VDKQCDuEwRkD">I. Tangent pairs at −1</a><a href="#top" aria-current="page"><strong>II. How long must a pair be?</strong></a><a href="https://claude.ai/artifact/Naxj992zEuzzwBJQPkR2Uo">III. Exact twins at E₁</a><a href="https://claude.ai/artifact/PP5q1ijceumiMJd9bdqggS">IV. The geometry of collisions</a></nav>
+<main>
+<section class="band board" id="ch2"><div class="wrap">
+<div class="two">
+<div class="text">
+<p class="hand">Chapter II</p>
+<h2 style="font-size:clamp(34px,5vw,50px)">How long must a tangent pair be?</h2>
+<p>Here's the puzzle Chapter I left us with. The rungs of the ladder come down to ½ absurdly fast: \(0.5002\), then \(\tfrac12+10^{-11}\), then \(\tfrac12+10^{-35}\). The exponents triple each time. Why on earth would they do that?</p>
+<p>In this chapter I want to convince you that this is really a question about <em>length</em>. A deep tangent pair has to be a long pair of words, and long words are rare. So we'll forget about probability for a while and ask a clean question about integers: how short can a pair of words be and still kiss zero to order \(k\)?</p>
+<p>We won't answer it. Nobody can yet. But we'll prove two honest lower bounds, one with a ruler you know and one with a ruler you may not, and we'll see exactly why each one gets stuck. That's the best way I know to understand a hard problem: find out which tools fail, and why.</p>
+</div>
+<figure style="margin-top:6px">
+<svg id="twins" viewBox="0 0 460 340" role="img" aria-label="Two staircases of partial sums that end almost together, next to two lattice paths that reflect into each other"></svg>
+<figcaption>Left: the shortest known order-3 pair, drawn as two staircases of partial sums. They wander apart and come back to end almost together (Chapter II). Right: at the point \(E_1\), a colliding pair is two lattice paths with the same weighted vertex sum, and a half-turn sends collisions to collisions (Chapter III).</figcaption>
+</figure>
+</div>
+<div class="prep">
+<p class="ph">Before you start</p>
+<p><strong>What you need.</strong> Binomial coefficients \(\binom xj\), the idea of "divisible by 3", and \(\cos\). Everything else (Chebyshev polynomials, 3-adic size, Lucas's theorem) gets explained when it shows up.</p>
+<p><strong>The one picture to keep in your head.</strong> A seesaw with weights \(1, 3, 9, 27, \dots\) hanging on it, some pushing down and some pulling up. A tangent pair is a seesaw that balances in a very strong sense. Every argument in this chapter says "this seesaw can't balance unless it's long".</p>
+<p><strong>The plan.</strong> II.1 sets up the problem and does one example completely by hand. II.2 explains the two rulers. II.3 and II.4 use one ruler each. II.5 steps back and asks why both get stuck. II.6 shows the first tool that uses both rulers at once.</p>
+</div>
+</div></section>
+
+<nav class="scroll band" style="padding-block:10px" aria-label="Chapter II sections">
+<a href="#c1">II.1 The problem by hand</a><a href="#c2">II.2 Two rulers</a><a href="#c3">II.3 Chebyshev at the top</a><a href="#c4">II.4 Lucas at the bottom</a><a href="#c5">II.5 Why both get stuck</a><a href="#c6">II.6 Splitting</a><a href="#hw2">Homework II</a><a href="https://claude.ai/artifact/Naxj992zEuzzwBJQPkR2Uo"><strong>Chapter III →</strong></a>
+</nav>
+
+<section class="band" id="c1"><div class="wrap"><div class="text">
+<h2>II.1 The problem, done by hand</h2>
+<h3>Why length is the thing to look at</h3>
+<p>Take the tangent pair from Chapter I, \(w=(1,5,3)\) and \(w'=(7,1,1)\). Both words have 3 letters and add up to 9. How likely is it that two random words start exactly like this? At \(\theta=\tfrac12\) each letter \(a\) has probability \(2^{-a}\), so the pair has probability \(2^{-9}\cdot2^{-9}=4^{-9}\), and with the factor \(3^3\) from the normalisation its weight is</p>
+$$3^3\cdot4^{-9}=\frac{27}{262144}\approx1.0\cdot10^{-4}.$$
+<p>That's the general rule: a pair of length \(L\) and total \(T\) weighs \(3^L\cdot4^{-T}\). The total sits in the exponent. Each extra unit of length costs a factor 4.</p>
+<p>Now the rungs. The rung \(\theta^{(k)}\) is where the ties' budget, \(1-A(\theta)\approx\tfrac83(\theta-\tfrac12)\), just covers the weight \(G_k\) of the order-\(k\) excursions. Solve for \(\theta\):</p>
+$$\theta^{(k)}-\tfrac12\;\approx\;\tfrac38\,G_k(\tfrac12):\qquad 2.4\cdot10^{-4},\quad 8.3\cdot10^{-12},\quad 1.4\cdot10^{-35}.$$
+<p>The lightest excursions of orders 1, 2, 3 have totals about 9, 22 and 64. Put those into \(4^{-T}\) and you get the right orders of magnitude. So <span class="lab c">heuristic</span> "why do the exponents triple?" really is "why does the shortest length triple?" (It ignores how many pairs share the shortest length, which is why it's only a heuristic.)</p>
+
+<h3>The clean question</h3>
+<p>Throw away the probability and keep the algebra. I'll allow any base \(q\ge2\) because it costs nothing, but ours is \(q=3\).</p>
+<div class="thm"><span class="tag">Definition II.1.1 (tangent pair in base q)</span><br>
+Two increasing lists of positive integers \(x_0&lt;\dots&lt;x_t\) and \(y_0&lt;\dots&lt;y_t\) (the partial sums of two words of the same length), with \(x_0\ne y_0\), \(x_t\ne y_t\), and
+$$T_j:=\sum_{i\le t}q^i\Bigl((-1)^{x_i}\tbinom{x_i}{j}-(-1)^{y_i}\tbinom{y_i}{j}\Bigr)=0\qquad\text{for }j=0,1,\dots,k.$$
+The <em>span</em> is \(N=\max(x_t,y_t)\), and \(M_q(k)\) is the smallest possible span.</div>
+<p>Where does this come from? It's Chapter I's Proposition 6.1: these equations say that \((x+1)^{k+1}\) divides the difference polynomial. I've just chopped off the last "equalizing" letter, which Chapter I showed is always free. The two conditions \(x_0\ne y_0\) and \(x_t\ne y_t\) only say the pair isn't a tie at the start and really uses its last level.</p>
+
+<h3>One example, completely by hand</h3>
+<p>Definitions like this are unreadable until you compute one. Take \((1,5)\mid(7,1)\): partial sums \(x=(1,6)\) and \(y=(7,8)\), base 3. Each row is one level, weighted by \(3^i\):</p>
+<div style="overflow-x:auto;margin:1em 0;position:relative">
+<table class="hand-table">
+<thead><tr><th>level i</th><th>weight</th><th>x, y</th><th>j = 0</th><th>j = 1</th><th>j = 2</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>1</td><td>1, 7</td><td>\(-1-(-1)=0\)</td><td>\(-1+7=6\)</td><td>\(0+21=21\)</td></tr>
+<tr><td>1</td><td>3</td><td>6, 8</td><td>\(3(1-1)=0\)</td><td>\(3(6-8)=-6\)</td><td>\(3(15-28)=-39\)</td></tr>
+<tr class="tot"><td colspan="3">total \(T_j\)</td><td>0</td><td>0</td><td>\(-18\)</td></tr>
+</tbody></table></div>
+<p>The \(j=0\) and \(j=1\) columns cancel, the \(j=2\) column doesn't. So this is a tangent pair of order exactly 1, with span 8.</p>
+<details class="try"><summary>Try it by hand: why does the j = 0 column always come out 0 here?</summary><p>Because \(x_i\) and \(y_i\) have the same parity at each level (1 and 7 are odd, 6 and 8 are even), so \((-1)^{x_i}-(-1)^{y_i}=0\) row by row. Lemma II.1.2 says this always has to happen.</p></details>
+
+<div class="thm"><span class="tag">Lemma II.1.2 (parity coupling)</span><span class="lab p">proved</span><br>The \(j=0\) equation forces \(x_i\equiv y_i\pmod2\) at every level.</div>
+<p class="proof">The \(j=0\) sum is \(\sum q^ic_i\) with each \(c_i\in\{0,\pm2\}\). If some \(c_i\ne0\), look at the highest one. It's worth \(2q^s\), and everything below it adds up to at most \(2(1+q+\dots+q^{s-1})=2(q^s-1)/(q-1)\), which is smaller. So it can't cancel. ∎</p>
+<div class="plain"><p class="ph">In plain words</p><p>With coins worth 1, 3, 9, 27, you can't pay for a 27 using at most one of each smaller coin. The top coin always wins. We'll meet this "top coin wins" trick again, and it's one of the two engines of the chapter.</p></div>
+<h3>The seesaw picture</h3>
+<p>Here's how I like to think about those equations. Put a little weight on the number line at each \(x_i\), of size \(q^i\), pushing down or up according to the sign \((-1)^{x_i}\). Put the opposite weight at each \(y_i\). Call the whole arrangement \(\nu\). Then</p>
+<ul>
+<li>\(T_0=0\) says the total weight is zero,</li>
+<li>\(T_1=0\) says the torque is zero too (\(\binom x1=x\) is the lever arm),</li>
+<li>\(T_2=0\) says the next moment is zero, and so on.</li>
+</ul>
+<p>Since \(\binom x0,\dots,\binom xk\) are a basis for polynomials of degree \(\le k\), all of that packs into one sentence, the one this chapter is really about:</p>
+<div class="thm"><span class="tag">Reformulation II.1.3</span><span class="lab p">proved</span><br>\(\nu=\sum_i q^i\varepsilon_i(\mathbb 1_{x_i}-\mathbb 1_{y_i})\) gives total zero to every polynomial of degree \(\le k\): \(\ \sum_i q^i\varepsilon_i\bigl(P(x_i)-P(y_i)\bigr)=0\).</div>
+<p>(Here \(\varepsilon_i=(-1)^{x_i}\), which is also \((-1)^{y_i}\) by the parity lemma.) People have studied "two lists of numbers with the same power sums" for two centuries, as the Prouhet–Tarry–Escott problem. Ours has a twist: each point is weighted by \(q^i\), where \(i\) is its <em>rank</em> in its list.</p>
+<div class="thm"><span class="tag">Fact II.1.4 (shortest pairs, base 3)</span><span class="lab n">numerical, exhaustive search</span><br>
+\(M_3(1)=8,\ M_3(2)=21,\ M_3(3)=63\), and \(M_3(4)\ge141\) among words of length at most 40 (longer words not searched). <em>Update 2027-01-02:</em> \(M_3(4)=149\) exactly, from two independent exhaustive searches over all lengths.
+<ul style="margin:.4em 0">
+<li>\(k=1\): \((1,5)\mid(7,1)\), the pair we just did</li>
+<li>\(k=2\): \((1,11,7)\mid(7,13,1)\), sums \(\{1,12,19\}\mid\{7,20,21\}\)</li>
+<li>\(k=3\): \((1,15,2,13,21,9)\mid(19,3,32,1,7,1)\), span 63</li></ul></div>
+<div class="bars" id="spans" aria-label="Shortest span by order"></div>
+<p class="soft">Shortest span for \(k=1\) to 4 (the last bar is only a lower bound). It goes up by about 2.6, then 3. The dark ticks are what Lecture II.3 can prove.</p>
+</div></div></section>
+
+<section class="band board" id="c2"><div class="wrap">
+<div class="two">
+<div class="text">
+<h2>II.2 Two rulers</h2>
+<div class="prep"><p class="ph">Before you start</p><p>You know one way to say how big a number is: its distance from 0. There's a second way, just as good for our purposes: count how many times 3 divides it. The more factors of 3, the <em>smaller</em> the number is in this sense. So 81 is tiny, 1 and 2 are as big as it gets, and 0 is infinitely small. This is the 3-adic size, \(|x|_3=3^{-(\text{number of 3's in }x)}\). It's the ruler that "mod 3, mod 9, mod 27" has been using all along.</p></div>
+<p>Fix any polynomial \(P\) of degree \(\le k\) and write \(d_i(P)=\varepsilon_i\bigl(P(x_i)-P(y_i)\bigr)\) for what level \(i\) contributes. The seesaw sentence is one line:</p>
+$$\sum_{i\le t}q^i\,d_i(P)=0.\qquad(\star)$$
+<p>A sum can only be zero if no single term outweighs all the others put together. Now, which term is the heavy one? The two rulers disagree completely.</p>
+<ul>
+<li><strong>Ordinary ruler: the top level is heavy.</strong> The weight \(q^t\) is bigger than \(1+q+\dots+q^{t-1}\). That's the coin trick again.</li>
+<li><strong>3-adic ruler: the bottom level is heavy.</strong> The weight \(q^0=1\) is the only one not divisible by 3. All the others are 3-adically small.</li>
+</ul>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Domination lemma II.2.1</span><span class="lab p" style="color:var(--redc)">proved</span><br>Split the levels into a group \(I\) and the rest. Then the group's total is at most the rest's total: \(\bigl|\sum_{i\in I}q^id_i\bigr|\le\sum_{i\notin I}q^i|d_i|\) with the ordinary ruler, and the same with "max" in place of "sum" for the 3-adic ruler.</div>
+<p>That's just the triangle inequality. The real content is in the choice of \(P\). Here's the strategy for the rest of Part A, and it's worth reading twice:</p>
+<p class="aside" style="color:var(--redc)">Find a test polynomial that is small on every point but makes a big jump at the heavy level. Then the heavy level can't be balanced, and the pair can't exist.</p>
+<p>Each ruler has its own champion polynomial for that job. At the top it's Chebyshev's, at the bottom it's the binomials.</p>
+</div>
+<figure>
+<svg id="dom" viewBox="0 0 440 380" role="img" aria-label="Level weights measured two ways: by ordinary size the top level outweighs all the others, by 3-adic size only the bottom level is a unit"></svg>
+<figcaption>The weights \(1,3,9,27,81,243\) of six levels, measured twice. Ordinary ruler: the top bar is longer than all the others laid end to end. 3-adic ruler (\(|3^i|_3=3^{-i}\)): only the bottom bar has full length.</figcaption>
+</figure>
+</div>
+</div></section>
+
+<section class="band" id="c3"><div class="wrap">
+<div class="text">
+<h2>II.3 Chebyshev at the top</h2>
+<div class="prep"><p class="ph">Before you start</p><p>The Chebyshev polynomial \(T_k\) is defined by one cute identity: \(T_k(\cos x)=\cos(kx)\). So \(T_1(u)=u\), \(T_2(u)=2u^2-1\), \(T_3(u)=4u^3-3u\). On \([-1,1]\) it wiggles between \(-1\) and \(1\), \(k\) half-waves in all. Just past \(u=1\) it shoots up faster than any other polynomial of degree \(k\) that stays between \(-1\) and \(1\) on the interval. And near the right end it's already climbing steeply: its last wiggle goes from 0 up to 1 over a stretch of length only about \(1/k^2\).</p>
+<p>That last fact is what we need. Stretch \(T_k\) so that its interval covers all the points of our pair. Then it's small everywhere (at most 1), but it jumps by a lot between the last two points, if they're close enough.</p></div>
+<div class="thm"><span class="tag">Theorem II.3.1 (Theorem C)</span><span class="lab p">proved</span><br>
+Let \(\varphi_q=\arccos\bigl(1-\tfrac2{q-1}\bigr)\), so \(\varphi_3=\pi/2\). Every tangent pair of order \(k\ge1\) in base \(q\) has
+$$N\;>\;1+\frac{2|\delta_t|}{1-\cos(\varphi_q/k)},$$ where \(\delta_t=x_t-y_t\) is the last gap. Since \(|\delta_t|\ge2\), in base 3 this gives $$M_3(k)>1+\frac{4}{1-\cos(\pi/2k)}\approx3.24\,k^2.$$</div>
+<div class="plain"><p class="ph">Prior art: the order of this bound is known</p><p>A literature check on 2027-01-02 found that the <em>shape</em> of Theorem C, order \(k^2\) growing like \(q\), already follows from known work on how often a polynomial with constrained coefficients can vanish at 1. That is the method of Borwein, Erdélyi and Kós, in Erdélyi's 2016 form: a duality step plus a Chebyshev test polynomial, which is exactly this proof's engine. Their lemmas give \(M_q(k)\ge1+(q-1)k^2\). What this lecture adds is the better constant, about \(3.24k^2\) instead of \(2k^2\) in base 3. It gets that by evaluating the Chebyshev polynomial right next to the top, where the last two points sit close together. References: Erdélyi, Acta Arith. 172 (2016), arXiv:1406.2560; Borwein–Erdélyi–Kós, Proc. LMS 79 (1999); Coppersmith–Rivlin, SIAM J. Math. Anal. 23 (1992). No prior art turned up for \(M_q(1)=2q+2\) or \(M_q(2)\sim2q^{3/2}\), but the search was not exhaustive.</p></div>
+<p class="proof">In five steps, base 3 (so \(\varphi=\pi/2\) and the target value is 0).
+(1) Say \(x_t=N\) is the larger last point and \(y_t=N-|\delta_t|\).
+(2) Put \(c=\cos(\pi/2k)\) and \(A=N-2|\delta_t|/(1-c)\). Suppose, hoping for a contradiction, that \(A\le1\).
+(3) Stretch \(T_k\) from \([-1,1]\) onto \([A,N]\): \(P(x)=T_k\bigl(-1+2\tfrac{x-A}{N-A}\bigr)\). All our points lie in \([1,N]\subset[A,N]\), so \(|P|\le1\) at every one of them.
+(4) \(P(N)=T_k(1)=1\). And \(N-|\delta_t|\) lands exactly on \(c\), where \(T_k(c)=\cos(\pi/2)=0\). So the top level contributes \(3^t\cdot(1-0)=3^t\).
+(5) Every lower level contributes at most \(3^i\cdot2\), so together at most \(2(1+3+\dots+3^{t-1})=3^t-1\). They can't cancel \(3^t\). Contradiction, so \(A>1\), which is the claim. (For general \(q\) the same steps work with target value \(1-\tfrac2{q-1}\).) ∎</p>
+<div class="plain"><p class="ph">In plain words</p><p>If the pair were short, the stretched Chebyshev polynomial would fit over all of it, and then its steep last wiggle would kick the top level harder than all the other levels can push back. So the pair can't be short. The shortness needed is measured against \(k^2\), because that's how steep the last wiggle is.</p></div>
+</div>
+<figure>
+<svg id="cheb" viewBox="0 0 760 330" role="img" aria-label="A stretched Chebyshev polynomial over the interval from 1 to N, with the band where it is at most one in size"></svg>
+<div class="ctrl">
+<label for="ck">order k <select id="ck"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label for="cn">span N <input id="cn" type="range" min="3" max="150" step="1" value="12"> <span id="cnv" class="chalk" style="font-size:22px;color:var(--red)">12</span></label>
+</div>
+<p id="chebmsg" class="soft" style="max-width:68ch;min-height:3.2em"></p>
+<figcaption>Play with it. While the curve stays inside the grey band on all of [1, N], it's a legal test polynomial and no pair of that span can exist. Slide N up: right at the bound, the left end bursts out of the band and the argument has nothing left to say. The red tick is the true shortest span.</figcaption>
+</figure>
+<div class="text">
+<div class="thm"><span class="tag">Corollary II.3.2 (the last gap is tiny)</span><span class="lab p">proved</span><br>\(|\delta_t|&lt;\tfrac{\pi^2}{16k^2}(N-1)\) in base 3.</div>
+<p>Read that backwards and it's a statement about what deep pairs look like: they must end with their last two partial sums almost touching, compared with the total length. Look at the picture at the top of the chapter. The order-3 pair ends at 61 and 63, a gap of 2 in a span of 63.</p>
+<p>How good is Theorem C? For \(k=1,\dots,5\) it gives \(6,15,31,54,83\), against the truth \(8,21,63,149\). Good at first, then hopeless. And it's not because I was lazy:</p>
+<div class="thm"><span class="tag">Proposition II.3.3 (Markov ceiling)</span><span class="lab p">proved</span><br>No argument of this shape (one polynomial, top level against the rest, ordinary ruler) can prove more than about \(N>1+(q-1)k^2|\delta_t|\).</div>
+<p class="proof">Markov's inequality: a polynomial of degree \(k\) bounded by 1 on \([1,N]\) has slope at most \(2k^2/(N-1)\) there. So its jump across the last gap is at most \(2k^2|\delta_t|/(N-1)\), and it has to reach \(2/(q-1)\). ∎</p>
+<div class="plain"><p class="ph">Correction (2027-01-02)</p><p>This ceiling was drawn too low, by exactly one. Every point below the top level sits at most at \(N-1\), so the test polynomial only has to behave on \([1,N-1]\). It's allowed to shoot up at \(N\). Stretch \(T_k\) over \([1,N-1]\) and read it one step outside. Every derivative of \(T_k\) at 1 is positive, so the jump across a gap of 2 is at least \(4k^2/(N-2)\). That gives <b>Theorem C⁺</b>: \(N>2+2(q-1)k^2\), so \(M_3(k)\ge4k^2+3\), which is 7, 19, 39, 67, 103 for \(k=1,\dots,5\). <span class="lab p">formally checked</span> It's now a Lean theorem for every base \(q\ge3\), and a fresh auditor found no hidden hypotheses. At \(q=3\), \(k=2..5\) this wider class of arguments stops exactly there (exact LP certificates). The trick itself is standard in this literature, so only the constant is ours.</p></div>
+<div class="plain"><p class="ph">In plain words</p><p>Polynomials just can't be steep enough. Any top-level argument of this kind tops out at \(k^2\). And the truth looks exponential, so we need a genuinely different idea.</p></div>
+<p>There's a second, sneakier wall. <span class="lab c">heuristic, from numerics</span> Let the letters be <em>real</em> numbers \(\ge1\) instead of integers, and keep only the seesaw equations and "last gap \(\ge2\)". A computer finds such fake pairs with spans \(7.5,\ 19.6,\ 39.6,\ 69.2,\ 109.8\) for \(k=1,\dots,5\), about \(4.4k^2\). Any argument that never uses the fact that letters are integers is stuck below those numbers. The true spans leave them behind from \(k=3\) on. Whatever makes integer pairs expensive, size alone doesn't explain it.</p>
+</div>
+</div></section>
+
+<section class="band board" id="c4"><div class="wrap"><div class="text">
+<h2>II.4 Lucas at the bottom</h2>
+<div class="prep"><p class="ph">Before you start</p><p>Now switch rulers. With the 3-adic ruler, the polynomials that count as "small everywhere" are the ones that are 3-adically at most 1 at every integer, i.e. take integer values. Those are exactly the integer combinations of the binomials \(\binom x0,\binom x1,\dots\) <span class="lab k" style="color:#6fd1b5">literature: Pólya, Mahler</span>. So the binomials play at the bottom the part Chebyshev played at the top.</p>
+<p>And there's a lovely fact about binomials mod 3, <strong>Lucas's theorem</strong>: \(\binom{a}{3^i}\bmod 3\) is just the \(i\)-th base-3 digit of \(a\). Check one: \(7=21_3\) has second digit 2, and \(\binom73=35\equiv2\pmod3\). So a binomial is a little machine that reads off one base-3 digit.</p></div>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Theorem II.4.1 (Theorem F, the first gap)</span><span class="lab p" style="color:var(--redc)">proved</span><br>Let \(s=\lceil\log_p(k+1)\rceil\). Every tangent pair in a prime base \(p\) has \(\delta_0=x_0-y_0\equiv0\pmod{\operatorname{lcm}(2,p^s)}\).</div>
+<div class="plain"><p class="ph">Update 2027-01-02: formally checked, plus a small correction</p><p><span class="lab f">formally checked</span> This theorem and Proposition II.4.2 (\(M_q(1)=2q+2\) in every base) are now Lean theorems, and their statement audit holds. The Lean work also caught a spot where the statement is weaker than the truth. For order \(k\ge1\) the gap is already a multiple of \(2q\), so the bound improves to \(\operatorname{lcm}(2p,p^s)\). That changes only one case, \(p=2\), \(k=1\): the theorem promises 2, and the truth is 4.</p></div>
+<p class="proof" style="color:var(--chalk2)">Use the bottom-heavy ruler. For any integer-valued \(P\), every level \(i\ge1\) of \((\star)\) carries a factor \(p\), so level 0 must be divisible by \(p\) too: \(P(x_0)\equiv P(y_0)\bmod p\). Now take \(P=\binom{x}{p^i}\) for each \(p^i\le k\). By Lucas, \(x_0\) and \(y_0\) have the same \(i\)-th digit. That's \(s\) digits in a row, so \(p^s\mid\delta_0\). For odd \(p\), parity adds a factor 2. ∎</p>
+<div class="plain" style="background:#264a40"><p class="ph">In plain words</p><p>The two words of a deep pair must start with first letters that agree in their last few base-3 digits. In base 3 the first gap has to be a multiple of 6, 6, 18, 18, 18 for \(k=1,\dots,5\). The shortest pairs have first gaps 6, 6, 18. So this bound is exactly right, every time we can check.</p></div>
+<h3>The two rulers side by side</h3>
+<div style="overflow-x:auto;margin:1em 0;position:relative">
+<table style="border-collapse:collapse;min-width:560px;font-size:16px">
+<thead><tr style="text-align:left;border-bottom:1px solid #6f8d83"><th style="padding:6px 10px">ruler</th><th style="padding:6px 10px">"small everywhere"</th><th style="padding:6px 10px">champion</th><th style="padding:6px 10px">what the heavy level feels</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid #35574d"><td style="padding:6px 10px">ordinary</td><td style="padding:6px 10px">\(|P|\le1\) on \([1,N]\)</td><td style="padding:6px 10px">Chebyshev \(T_k\)</td><td style="padding:6px 10px">top gap \(\lesssim N/k^2\)</td></tr>
+<tr><td style="padding:6px 10px">3-adic</td><td style="padding:6px 10px">integer values</td><td style="padding:6px 10px">binomials \(\binom xj\)</td><td style="padding:6px 10px">bottom gap \(\equiv0\bmod 3^{\lceil\log_3(k+1)\rceil}\)</td></tr>
+</tbody></table></div>
+<p>Look at the last column. With degree \(k\) you get resolution \(k^2\) at the top and about \(k\) at the bottom. Polynomial both times. Neither ruler, used alone, will ever see an exponential. Keep that in mind for II.5.</p>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Proposition II.4.2 (order 1, in every base)</span><span class="lab p" style="color:var(--redc)">proved</span><br>\(M_q(1)=2q+2\), attained by \((1,\,2q-1)\mid(2q+1,\,1)\).</div>
+<p class="proof" style="color:var(--chalk2)">Halve the \(j=1\) equation: \(\sum q^i\varepsilon_i\delta_i/2=0\), so \(q\mid\delta_0/2\) and \(|\delta_0|\ge2q\). One level can't work (the \(j=1\) equation would force \(\delta_0=0\)), so the word that starts at \(\ge2q+1\) has a second partial sum \(\ge2q+2\). The pair given has \(T_0=T_1=0\) and \(T_2=-2q^2\). ∎ For \(q=3\) that's our span 8.</p>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Theorem II.4.3 (order 2, growing base)</span><span class="lab p" style="color:var(--redc)">proved in the notes</span><br>\(M_q(2)>q\bigl(\sqrt{8q-7}-1\bigr)/2\sim\sqrt2\,q^{3/2}\). It beats \(M_q(2)\ge M_q(1)=2q+2\) only from \(q=6\) on; the point is the growth order. Data for \(q\le13\) fits the exponent \(3/2\); the matching upper bound is open.</div>
+</div></div></section>
+
+<section class="band" id="c5"><div class="wrap"><div class="text">
+<h2>II.5 Why both rulers get stuck</h2>
+<div class="prep"><p class="ph">Before you start</p><p>Here's an analogy, only an analogy, but it helped me. The equation \(x^2-61y^2=1\) obviously has real solutions, and solutions mod any number you like. It also has integer solutions with \(y\ne0\). But the smallest one has \(x=1766319049\). Nothing about the real or modular pictures warns you that the integers will be that far away. Existence is cheap, smallness is expensive. I think tangent pairs are like that.</p></div>
+<p>Think of the seesaw equations as a system in the letters, and of the span as the "size" of a solution. There are three kinds of solutions.</p>
+<ul>
+<li><strong>Real solutions</strong> (real letters \(\ge1\)): the smallest span is at least \(3.24k^2\) <span class="lab p">proved</span> and at most about \(4.4k^2\) for \(k\le5\) <span class="lab n">numerical</span>. Polynomial.</li>
+<li><strong>3-adic solutions</strong> (infinite words): \((1,4,2,2,2,\dots)\mid(7,2,2,2,\dots)\) is an infinite tangent pair of order 2, because its tails are geometric series and those converge 3-adically <span class="lab p">proved</span>. Cut it after \(m\) letters and the \(j=1,2\) sums are divisible by \(3^m\), with span only \(2m+5\). Linear.</li>
+<li><strong>Integer solutions</strong> (finite words): \(8,\,21,\,63,\,149\).</li>
+</ul>
+<div class="thm"><span class="tag">Proposition II.5.1 (pigeonhole)</span><span class="lab p">proved in the notes</span><br>\(M_q(k)=O(k^3q^{k+1}\log q)\). So integer pairs always exist, and they're at most exponentially long.</div>
+<p class="proof">Count words of length \(L\) and total \(\le N\): there are \(\binom NL\). Each word has a "jet" \(\bigl(\sum_iq^i\varepsilon_i\binom{S_{i+1}}{j}\bigr)_{j\le k}\), and there are at most \(\prod_j(2q^L\binom Nj+1)\) possible jets. Two words with the same jet satisfy the seesaw equations; strip common first letters and trim equal top levels. With \(L\asymp k^3\log q\) and \(N=eLq^{k+1}\) there are more words than jets. ∎</p>
+<div class="thm"><span class="tag">Conjecture E (exponential span)</span><span class="lab c">conjecture</span><br>\(M_3(k)\ge c^k\) for some \(c>1\).</div>
+<p>If that's true, and if the two relaxations stay polynomial (numerically so for real letters up to \(k=5\); 3-adic pairs are only known for \(k\le3\)), then the integer problem lives at exponential size while both relaxations live at polynomial size. A <strong>height gap</strong>, like the Pell equation above.</p>
+<div class="plain"><p class="ph">In plain words, why the gap is plausible</p><p>A 3-adic pair only balances in the limit: its infinite tail converges 3-adically but blows up in ordinary size. A real pair balances exactly, but with fractional letters. An integer pair has to balance exactly <em>and</em> keep every partial balance an integer. The top level is squeezed by the ordinary ruler (II.3), the bottom level by the 3-adic ruler (II.4), and every level in between is squeezed by both. <span class="lab c">heuristic</span></p></div>
+<h3>Three walls</h3>
+<p>Each one-ruler method hits a wall. <strong>(B∞)</strong> Top-against-rest with the ordinary ruler stops at \(1+2(q-1)k^2\) (Markov, proved) <em>if</em> the polynomial must stay bounded up to \(N\). Without that, one more: \(4k^2+3\) at \(q=3\) (Theorem C⁺, corrected 2027-01-02). <strong>(B3)</strong> An argument that only looks mod \(3^m\) for a fixed \(m\) is capped: for every \(k\) at span \(O_k(3^m)\), because the one-letter pair \((1)\mid(1+2\cdot3^{m+\lfloor\log_3k\rfloor})\) passes every such test (Kummer, proved); for \(k\le3\) already at span \(O_k(m)\), because truncated infinite pairs pass (proved via those pairs; the \(2m+O(1)\) ladder itself is numerical). <strong>(Bint)</strong> A test polynomial that is integer-valued and also small on the points only takes the values \(-1,0,1\) there (proved), so it shouldn't see more than (B∞) <span class="lab c">heuristic</span>.</p>
+<div class="bars" id="walls" aria-label="What each argument reaches at order 3"></div>
+<p class="soft">At order 3: how far each kind of argument gets, against the truth.</p>
+<p>So integrality has to come in through something other than the test polynomials. The natural candidate is the <em>carries</em>, the partial sums of \((\star)\). That's the next lecture.</p>
+</div></div></section>
+
+<section class="band board" id="c6"><div class="wrap"><div class="text">
+<h2>II.6 The splitting lemma</h2>
+<div class="prep"><p class="ph">Before you start</p><p>Remember column addition from school, with carries. Here's the same thing. Add up \((\star)\) level by level, from the bottom, and stop at some level \(r\). What you've got so far is the <em>carry</em> into level \(r+1\). Because the total is zero, the carry is also minus what the upper levels add up to. So one integer can be computed from two sides, and each side gives it a different kind of smallness. That's the whole idea.</p></div>
+<p>Take \(q=p\) prime and \(P\) integer-valued of degree \(\le k\). The carry at a cut \(r&lt;t\) is</p>
+$$G_r(P)=\sum_{i\le r}p^i d_i(P)=-\sum_{i>r}p^i d_i(P).$$
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Lemma II.6.1 (splitting)</span><span class="lab p" style="color:var(--redc)">proved</span><br>Suppose for some \(m\ge0\): <strong>(∞)</strong> \(|d_i(P)|\le(p-1)p^m\) for \(i\le r\), and <strong>(p)</strong> \(p^m\mid d_i(P)\) for \(i>r\). Then \(G_r(P)=0\): the part below the cut and the part above it balance separately.</div>
+<p class="proof" style="color:var(--chalk2)">From the upper sum and (p): \(p^{r+1+m}\) divides \(G_r\). From the lower sum and (∞): \(|G_r|\le(p^{r+1}-1)p^m&lt;p^{r+1+m}\). An integer that's divisible by \(M\) but smaller than \(M\) is zero. ∎</p>
+<div class="plain" style="background:#264a40"><p class="ph">In plain words</p><p>A test polynomial that's small in the ordinary sense below the cut, and small in the 3-adic sense above it, can't see the cut at all. This is the first tool in the chapter that uses both rulers at the same time.</p></div>
+<div class="thm" style="background:#264a40;color:var(--chalk)"><span class="tag">Corollary II.6.2</span><span class="lab p" style="color:var(--redc)">proved</span><br>A shortest pair can't split at a cut \(r\) for every integer-valued \(P\) of degree \(\le k\).</div>
+<p class="proof" style="color:var(--chalk2)">If it did, the part below the cut would satisfy all the seesaw equations. Trim it back to the last level \(r'\le r\) with \(\delta_{r'}\ne0\) (there is one, since \(\delta_0\ne0\)). That's a tangent pair with smaller span. ∎</p>
+<p><strong>A plan</strong> <span class="lab c" style="color:#c9a6ff">speculation</span>. Feed in the digit-reading binomials \(\binom{x}{p^s}\) from II.4. Either the pair splits for enough of them, which the corollary forbids, or some digit of some gap is forced to be nonzero, which should cost a factor \(p\) in span. A recursion \(M(k)\ge p\,M(k-O(1))\) would prove Conjecture E. The obstacle is right there: (∞) wants \(\binom x{p^s}\) small below the cut, and it's enormous as soon as \(x\gg p^s\). That tension is the height gap itself.</p>
+<div class="recap"><p class="ph">What to take away from Chapter II</p>
+<ul><li>The ladder of Chapter I is a question about how short a tangent pair can be.</li>
+<li>Tangent pairs are weighted seesaws that balance every polynomial moment up to degree \(k\).</li>
+<li>The ordinary ruler makes the top level heavy, and Chebyshev gives span \(\gtrsim3.24k^2\). The 3-adic ruler makes the bottom level heavy, and Lucas pins the first gap.</li>
+<li>Each ruler alone is stuck at polynomial bounds, and we know why. The truth looks exponential. A proof would have to use both rulers at once, through the carries.</li></ul></div>
+</div></div></section>
+
+<section class="band" id="hw2"><div class="wrap"><div class="text">
+<h2>Homework II: open problems</h2>
+<p class="soft">Same rules as before: nobody knows these.</p>
+<ol class="hw">
+<li><strong>Conjecture E.</strong> Prove \(M_3(k)\ge c^k\). Even \(M_3(k)/k^2\to\infty\) would be new.</li>
+<li>Is \(M_3(4)=141\)? The searches only show \(\ge141\) among words of length \(\le40\).
+<div class="plain" style="margin-top:.6em"><p class="ph">Update, solved (2027-01-02)</p><p>No: \(M_3(4)=149\). A depth-first search over all lengths, pruned level by level by the carry conditions, finds nothing shorter. It finds exactly three pairs of span 149, which differ only in one free tie level: \(x=(1,16,c,26,29,39,64,82,105,145,147)\), \(y=(19,22,c,32,67,87,96,102,125,135,149)\), \(c\in\{23,24,25\}\). A referee wrote a completely separate search and got the same answer, down to the node count. The pair itself is formally checked. Its first gap is \(-18\), so Theorem F is sharp here too.</p></div></li>
+<li>Theorem C only uses the seesaw equations. Use the level-by-level parity to beat the real-letter pairs (about \(4.4k^2\)).
+<div class="plain" style="margin-top:.6em"><p class="ph">Update, answered mostly no (2027-01-02)</p><p>Parity as an inequality doesn't get you there. Give each point a parity sign and cap its mass, and a single test polynomial still stops at exactly \(4k^2+3\). There are exact certificates for \(k=2\) to 5. <em>Correction, same day:</em> at larger \(k\), parity together with the mass cap does add a little. At \(k=15, 20, 30\) the exact ceilings are 906, 1608, 3616, a few above the pure Chebyshev value, and the excess looks like about \(0.004k^2\). That's still nowhere near the real-letter \(4.4k^2\). The real-letter optimum uses exactly the patterns parity forbids, same-sign twin levels, but a constraint you can only write as an inequality doesn't see that. Parity does win in two small cases: \(k=1\), and \(k=2\), where integer carries force span \(\ge20>19.57\).</p><p>Two things came out of it. The first is Theorem C⁺ (\(M_3(k)\ge4k^2+3\), see the correction after Proposition II.3.3). The second is a new exhaustive bound, \(M_3(5)\ge201\), far above the real-letter value 109.8. Both were checked by a referee. So a bound \(Ck^2\) with \(C>4.4\) has to use the carry congruences at many levels at once (inference).</p></div></li>
+<li>Make one step of the splitting plan work: find a digit polynomial and a cut on a shortest pair where both hypotheses hold.
+<div class="plain" style="margin-top:.6em"><p class="ph">Update, answered mostly no (2027-01-02)</p><p>On the three shortest pairs the splitting lemma never produces a useful split. This is proved with exact arithmetic, not just searched, and a referee found no errors. What blocks it sits at the top: the last gap is \(\pm2\), which 3 does not divide. A level-by-level version of the lemma does split the order-3 pair into two order-1 pairs, \((1,16)\mid(19,22)\) and \((1,14,35,44)\mid(37,38,45,46)\). But that only certifies what a direct computation already shows, and it says nothing about the span. So the recursion sketched in this lecture cannot work as written, and the real cost seems to sit at the bottom, in the first-gap staircase.</p></div></li>
+<li>Is \(M_q(2)\asymp q^{3/2}\)? Build pairs that short.
+<div class="plain" style="margin-top:.6em"><p class="ph">Update, solved (2027-01-02)</p><p><span class="lab p">proved in the notes</span> Yes, and the constant is exactly 2: \(M_q(2)\sim 2q^{3/2}\). The upper bound is an explicit three-level family with a middle letter of size about \(\sqrt q\). The lower bound looks at the top two carries. If they have the same sign, the pair can't close; if they have opposite signs, the span splits into a ramp and one long level, and AM–GM balances the two. Exact minimal spans are now known for every \(q\le300\), checked by two independent searches up to \(q=40\). A referee found one overstated remark (about how much integrality the proof uses), which is now corrected. It is an archimedean argument, so it says nothing about Conjecture E.</p></div></li>
+<li><strong>Lean.</strong> Formalize Theorem C (Mathlib knows \(T_k(\cos x)=\cos kx\)) and the splitting lemma (pure integer arithmetic).
+<div class="plain" style="margin-top:.6em"><p class="ph">Update, solved in abstract form (2027-01-02)</p><p><span class="lab f">formally checked</span> The splitting lemma, for any base \(p\ge2\). Its bound \((p-1)p^m\) is sharp: \((p-1)p^m+1\) already fails. Theorem C, in any real base \(q\ge2\), for real points and signs that kill every polynomial of degree \(\le k\); this is more general than the lecture needs. And Corollary II.3.2, the tiny last gap. Later the same day the bridge followed. Parity coupling holds for every base \(q\ge2\), and it genuinely fails at \(q=1\). The binomial conditions kill every polynomial. So Theorem C is a formally checked theorem about actual integer tangent pairs, in every base. Later still, the minimal-span step of Corollary II.6.2 went into Lean too: a shortest pair never splits at any cut. So this homework is done. The pigeonhole proof that pairs of every order exist then went into Lean as well, so the Lean results apply in every base and every order. Only the quantitative size bound of Proposition II.5.1 is still on paper.</p></div></li>
+</ol>
+</div></div></section>
+
+
+</main>
+<nav class="scroll band" style="padding-block:10px" aria-label="Course chapters"><span class="soft" style="flex:none;margin-inline-end:.6em">Tangent pairs, a course in four chapters:</span><a href="https://claude.ai/artifact/SzXZTHWmF2VDKQCDuEwRkD">I. Tangent pairs at −1</a><a href="#top" aria-current="page"><strong>II. How long must a pair be?</strong></a><a href="https://claude.ai/artifact/Naxj992zEuzzwBJQPkR2Uo">III. Exact twins at E₁</a><a href="https://claude.ai/artifact/PP5q1ijceumiMJd9bdqggS">IV. The geometry of collisions</a></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+
+// ---- math ----
+try{renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}
+
+// ---- hero: staircases and mirrored paths ----
+{const s=document.getElementById("twins");
+ const xs=[1,16,18,31,52,61],ys=[19,22,54,55,62,63];
+ const X=i=>30+i*36,Y=v=>300-v*4.1;
+ el("line",{x1:22,y1:300,x2:222,y2:300,stroke:"#b9cbc2","stroke-width":1.5},s);
+ el("line",{x1:22,y1:300,x2:22,y2:28,stroke:"#b9cbc2","stroke-width":1.5},s);
+ const pl=(a,c)=>{el("polyline",{points:a.map((v,i)=>X(i)+","+Y(v)).join(" "),fill:"none",stroke:c,"stroke-width":3},s);a.forEach((v,i)=>el("circle",{cx:X(i),cy:Y(v),r:4.5,fill:c},s))};
+ pl(xs,"#f1f4ee");pl(ys,"#ff7b86");
+ el("ellipse",{cx:X(5),cy:Y(62),rx:14,ry:12,fill:"none",stroke:"#e6c770","stroke-width":2},s);
+ const t1=el("text",{x:30,y:24,fill:"#f1f4ee","font-family":"Caveat","font-size":21},s);t1.textContent="partial sums, level by level";
+ el("line",{x1:X(5)-6,y1:Y(62)+14,x2:178,y2:236,stroke:"#e6c770","stroke-width":1.5},s);
+ const t2=el("text",{x:124,y:254,fill:"#e6c770","font-family":"Caveat","font-size":20},s);t2.textContent="61 and 63:";
+ const t2b=el("text",{x:124,y:276,fill:"#e6c770","font-family":"Caveat","font-size":20},s);t2b.textContent="almost touching";
+ const t3=el("text",{x:30,y:322,fill:"#b9cbc2","font-family":"Caveat","font-size":19},s);t3.textContent="order 3, span 63";
+ // right: paths
+ const U=38,ox=262,oy=250;
+ const path=(str,o,c,dx,dy)=>{let n=0,z=0,p=[[n,z]];for(const b of str){if(b==="1")n++;else z++;p.push([n,z])}
+   el("polyline",{points:p.map(([a,b])=>(o[0]+a*U+dx)+","+(o[1]-b*U+dy)).join(" "),fill:"none",stroke:c,"stroke-width":3,"stroke-linejoin":"round"},s)};
+ for(let a=0;a<=4;a++)for(let b=0;b<=3;b++)el("circle",{cx:ox+a*U,cy:oy-b*U,r:2,fill:"#6f8d83"},s);
+ path("01010",[ox,oy],"#f1f4ee",-2,-2);path("00011",[ox,oy],"#ff7b86",2,2);
+ path("10101",[ox,oy],"#f1f4ee",-2,-2);
+ s.lastChild.setAttribute("stroke-dasharray","5 5");s.lastChild.setAttribute("opacity",".6");
+ path("00111",[ox,oy],"#ff7b86",2,2);
+ s.lastChild.setAttribute("stroke-dasharray","5 5");s.lastChild.setAttribute("opacity",".6");
+ const t4=el("text",{x:262,y:24,fill:"#f1f4ee","font-family":"Caveat","font-size":21},s);t4.textContent="two paths, one vertex sum";
+ const t5=el("text",{x:262,y:284,fill:"#b9cbc2","font-family":"Caveat","font-size":19},s);t5.textContent="solid: a merge at E₁";
+ const t6=el("text",{x:262,y:306,fill:"#b9cbc2","font-family":"Caveat","font-size":19},s);t6.textContent="dashed: its mirror,";
+ const t7=el("text",{x:262,y:328,fill:"#b9cbc2","font-family":"Caveat","font-size":19},s);t7.textContent="also a merge";
+}
+
+
+// ---- span bars ----
+{const d=[[1,8,6,""],[2,21,15,""],[3,63,31,""],[4,149,54,""]],mx=150;
+ document.getElementById("spans").innerHTML=d.map(([k,m,c,g])=>`<div class="bar"><span>k = ${k}: ${g}${m}</span><div class="track" style="position:relative"><i class="mar" style="width:${(m/mx*100).toFixed(2)}%${g?";opacity:.55":""}"></i><span class="tick" style="left:${(c/mx*100).toFixed(2)}%" title="Theorem C: ${c}"></span></div></div>`).join("");
+}
+
+// ---- walls at k = 3 ----
+{const d=[["Theorem C",31,"tie"],["Markov ceiling",37,"tie"],["Theorem C⁺",39,"tie"],["real letters",39.6,"tie"],["the truth",63,"mar"]];
+ document.getElementById("walls").innerHTML=d.map(([n,v,c])=>`<div class="bar"><span>${n}: ${v}</span><div class="track"><i class="${c}" style="width:${(v/66*100).toFixed(2)}%"></i></div></div>`).join("");
+}
+
+// ---- two dominations ----
+{const s=document.getElementById("dom"),W=400,x0=20,w=[1,3,9,27,81,243],sc=W/243;
+ const lab=(x,y,t,c,f)=>{const e=el("text",{x,y,fill:c||"#f1f4ee","font-family":"Caveat","font-size":f||21},s);e.textContent=t};
+ lab(x0,26,"ordinary size");
+ el("rect",{x:x0,y:38,width:243*sc,height:22,rx:4,fill:"#ff7b86"},s);lab(x0+6,55,"top level: 243","#1f3c34",19);
+ let x=x0;w.slice(0,5).forEach((v,i)=>{el("rect",{x,y:68,width:Math.max(v*sc-1,1.2),height:22,rx:2,fill:["#6f8d83","#7f9c92","#8fb7a6","#a6c6b8","#bcd4c9"][i]},s);x+=v*sc});
+ lab(x+8,85,"all the rest: 121","#b9cbc2",19);
+ lab(x0,150,"3-adic size");
+ const sup=["","⁻¹","⁻²","⁻³","⁻⁴","⁻⁵"];
+ w.forEach((v,i)=>{const L=W/v,y=162+i*32;el("rect",{x:x0,y,width:Math.max(L,1.5),height:22,rx:3,fill:i?"#6f8d83":"#ff7b86"},s);if(i)lab(x0+Math.max(L,1.5)+8,y+17,`level ${i}: 3${sup[i]}`,"#b9cbc2",19);else lab(x0+6,y+17,"bottom level: the only unit","#1f3c34",19)});
+}
+
+// ---- Chebyshev squeeze ----
+{const s=document.getElementById("cheb"),ck=document.getElementById("ck"),cn=document.getElementById("cn"),cnv=document.getElementById("cnv"),msg=document.getElementById("chebmsg");
+ const truth={1:8,2:21,3:63,4:149,5:null};
+ const Tk=(k,u)=>{let a=1,b=u;if(k===0)return 1;for(let n=1;n<k;n++){const c=2*u*b-a;a=b;b=c}return b};
+ function draw(){
+  const k=+ck.value,N=+cn.value;cnv.textContent=N;
+  const c=Math.cos(Math.PI/(2*k)),B=1+4/(1-c),A=N-4/(1-c);
+  const M=truth[k],xmax=Math.max(N,M&&M<=160?M:0,B<=160?B:0)*1.08+2;
+  s.innerHTML="";
+  const X=x=>50+(x/xmax)*690,Y=v=>165-v*95,cl=v=>Math.max(-1.6,Math.min(1.6,v));
+  el("rect",{x:X(0),y:Y(1),width:690,height:Y(-1)-Y(1),fill:"currentColor",opacity:.07},s);
+  [1,-1].forEach(v=>el("line",{x1:X(0),y1:Y(v),x2:740,y2:Y(v),stroke:"currentColor","stroke-dasharray":"4 5",opacity:.4},s));
+  el("line",{x1:X(0),y1:Y(0),x2:740,y2:Y(0),stroke:"currentColor",opacity:.35},s);
+  let d="";for(let j=0;j<=400;j++){const x=1+(N-1)*j/400,u=-1+2*(x-A)/(N-A);d+=(j?"L":"M")+X(x).toFixed(1)+" "+Y(cl(Tk(k,u))).toFixed(1)}
+  el("path",{d,fill:"none",stroke:"var(--red)","stroke-width":3.2},s);
+  const ok=N<=B;
+  el("circle",{cx:X(N),cy:Y(1),r:6,fill:"var(--red)"},s);el("circle",{cx:X(N-2),cy:Y(0),r:6,fill:"currentColor"},s);
+  const t=(x,y,str,o)=>{const e=el("text",Object.assign({x,y,fill:"currentColor","font-family":"Caveat","font-size":20},o||{}),s);e.textContent=str;return e};
+  t(X(N)+8,Y(1)-8,"P = 1 at N",{"text-anchor":X(N)>620?"end":"start"});
+  t(X(N-2)-12,Y(0)-14,"P = 0 at N − 2",{"text-anchor":"end",style:"paint-order:stroke;stroke:var(--bg);stroke-width:5px"});
+  el("line",{x1:X(1),y1:300,x2:X(1),y2:292,stroke:"currentColor"},s);t(X(1),318,"1",{"text-anchor":"middle"});
+  el("line",{x1:X(0),y1:300,x2:740,y2:300,stroke:"currentColor",opacity:.5},s);
+  if(B<xmax){el("line",{x1:X(B),y1:296,x2:X(B),y2:304,stroke:"currentColor","stroke-width":2},s);t(X(B),322,"bound "+B.toFixed(1),{"text-anchor":"middle","font-size":18})}
+  if(M&&M<xmax){el("line",{x1:X(M),y1:288,x2:X(M),y2:306,stroke:"var(--red)","stroke-width":3},s);t(X(M),282,(k===4?"≥ ":"")+"true "+M,{"text-anchor":"middle",fill:"var(--red)"})}
+  if(!ok&&A>1){el("line",{x1:X(A),y1:40,x2:X(A),y2:292,stroke:"currentColor","stroke-dasharray":"3 5",opacity:.6},s);t(X(A)+6,48,"A",{})}
+  t(56,30,ok?"inside the band on all of [1, N]: a valid test function":"bursts out of the band on [1, A): the argument goes silent",{fill:ok?"currentColor":"var(--red)","font-size":21});
+  msg.textContent=ok?`N = ${N} ≤ ${B.toFixed(2)}: the top level jumps by exactly 1 while every lower level moves by at most 2, so the levels below can pay at most 3ᵗ − 1 < 3ᵗ. No tangent pair of order ${k} has span ${N}.`
+   :`N = ${N} > ${B.toFixed(2)}: the stretched polynomial is no longer bounded by 1 on [1, N], so Theorem C says nothing here.${M?` The true shortest span is ${k===4?"at least ":""}${M}.`:""}`;
+ }
+ ck.addEventListener("change",draw);cn.addEventListener("input",draw);draw();
+}
+
+
+}
+</script>
+</body>
+</html>
