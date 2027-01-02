@@ -787,6 +787,11 @@ and at a mirror point the critical curve {X + Y + B₀ = 1} in the (X, Y) quadra
 - **Q_n(E1) → ∞ on (½, 0.56294]** (window (17, 14), B₀ mirrored; 73 cells; min margin 4.9·10⁻⁶, the referee's run 2.8·10⁻⁶). Previously: 0.5621 computer-assisted, 0.55 LEAN (`BetRenewE1Inf.E1_exceptional_renew`).
 - **Q_n(g_{−2}) → ∞ on (½, 0.51458]** for the root g_{−2} ≡ 2 mod 3 of x² − 2x + 3 (window (16, 13); 22 cells). Previously: 0.51395 computer-assisted, 0.5119 LEAN (`BetRenewM2Inf.M2_exceptional_renew`).
 
+**Update (2027-01-02): box certificates (drafts_merge_graph §4, reviewed HOLDS WITH CAVEATS).** *Label: computer-assisted (directed-rounding floats on an exactly built state graph, Cor 4.2 applied to a sub-family of B₀). Not LEAN.* Truncating the step machine (d, G) in state space rather than in length gives lower bounds that count walks of every length.
+- **Q_n(E1) → ∞ on (½, 0.56361]** (symmetric box D = 4, R² = 4096, 1.52M states; 16 cells, min margin 9.7·10⁻⁶). The referee reproduced the (4, 1024) box, giving (½, 0.56352], but could not fit the 4096 box in its memory cap. The 4096 box was then rerun with the same code, with the same result.
+- **Q_n(g_{−2}) → ∞ on (½, 0.51621]** (D = 4, R² = 1024; 13 cells, margin 2.7·10⁻⁵). Reproduced exactly by the referee, plus an independent exact fixed-point check at 0.5155.
+- At b = −2 this lies above the earlier direct finite-depth estimates of θ_c (0.5145 to 0.5153): those extrapolations were biased low by about 0.9·10⁻³.
+
 Pointwise thresholds at a few windows (VERIFIED, bisection with exact fractions; drafts_mirror_renewal §4):
 
 | point, window (L ≤, E ≤) | Chapter III certificate | X + Y + B₀^W | X + Y + B₀^{W ∪ τW} |
@@ -1084,6 +1089,7 @@ Each boxed claim, where it comes from, and its label there. "Reviewed" means a f
 | Prop IV.3.6 (same threshold, symmetric curve) | drafts_mirror_renewal Prop 4.1 | PROVED (paper), reviewed |
 | Cor IV.3.7 (symmetric certificate dominates) | drafts_mirror_renewal Cor 4.2 | PROVED (paper), reviewed |
 | Fact IV.3.8 (E1 (½, 0.56294], b = −2 (½, 0.51458]) | drafts_mirror_renewal §4 and review; e1_theory §5 table | computer-assisted (exact rationals), reviewed; not LEAN |
+| Fact IV.3.8 update (E1 (½, 0.56361], b = −2 (½, 0.51621]) | drafts_merge_graph §4 and review; e540 | computer-assisted, reviewed; not LEAN |
 | LEAN ranges 0.55 (E1), 0.5119 (b = −2) | course III.3; e1_theory §9.1, §10.2 | LEAN (`BetRenewE1Inf`, `BetRenewM2Inf`) |
 | pointwise threshold table | drafts_mirror_renewal §4 | VERIFIED |
 | θ_c(E1) ≈ 0.564; 0.563 to 0.565 | course III.3; drafts_E1a_B0 §5 | VERIFIED (numerics) / INFERENCE (extrapolation) |

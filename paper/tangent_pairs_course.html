@@ -894,6 +894,11 @@ and at a mirror point the critical curve \(\{X+Y+B_0=1\}\) in the \((X,Y)\) quad
 <li>\(Q_n(E_1)\to\infty\) on \((\tfrac12,\,0.56294]\) (window \((17,14)\), \(B_0\) mirrored; 73 cells; min margin \(4.9\cdot10^{-6}\), the referee's run \(2.8\cdot10^{-6}\)). Previously: 0.5621 computer-assisted, 0.55 Lean (<code>BetRenewE1Inf.E1_exceptional_renew</code>).</li>
 <li>\(Q_n(g_{-2})\to\infty\) on \((\tfrac12,\,0.51458]\) for the root \(g_{-2}\equiv2\bmod3\) of \(x^2-2x+3\) (window \((16,13)\); 22 cells). Previously: 0.51395 computer-assisted, 0.5119 Lean (<code>BetRenewM2Inf.M2_exceptional_renew</code>).</li>
 </ul></div>
+<div class="thm"><span class="tag">Update (2027-01-02): box certificates</span><span class="lab k">computer-assisted</span><br>Cut the step machine \((d,G)\) off in state space instead of in length. A finite box of states still counts walks of <em>every</em> length, so it gives lower bounds. (drafts_merge_graph §4; reviewed, holds with caveats. Not Lean.)
+<ul style="margin:.4em 0">
+<li>\(Q_n(E_1)\to\infty\) on \((\tfrac12,\,0.56361]\) (box \(D=4\), \(R^2=4096\), 1.52 million states; 16 cells, min margin \(9.7\cdot10^{-6}\)). The referee reproduced the smaller box (giving 0.56352); the big box was rerun with the same code and gave the same result.</li>
+<li>\(Q_n(g_{-2})\to\infty\) on \((\tfrac12,\,0.51621]\) (box \(D=4\), \(R^2=1024\); margin \(2.7\cdot10^{-5}\)), reproduced exactly by the referee. This is above the earlier direct estimates of \(\theta_c\) there (0.5145 to 0.5153): those were biased low by about \(0.9\cdot10^{-3}\).</li>
+</ul></div>
 <p>Pointwise thresholds at a few windows <span class="lab n">verified</span> (bisection with exact fractions; drafts_mirror_renewal §4):</p>
 <div style="overflow-x:auto;margin:1em 0;position:relative">
 <table class="hand-table c4t">
