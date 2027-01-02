@@ -119,3 +119,24 @@ reproduced; monotonicity checked on R = 0.01..0.80); Corollary C HOLDS WITH CAVE
 VERIFIED only). Independent root search T ≤ 13 (764,934 pairs): sector min 0.87154, axis min 0.88037. Novelty: no
 earlier statement in the repo (only CONJ mentions in drafts_collision_locus §2.3, course IV.4/IV.6); literature not
 checked. Labels: Prop A, letter scaling, Prop B PROVED (paper); sharpness PROVED (paper) given family B; none LEAN.
+
+## 5. Admissible sharpness on the imaginary axis (2027-01-02, e553; not yet reviewed)
+
+**Reduction (PROVED, one line).** An irreducible f ∈ ℚ[x] with a root iy (y > 0) also has the root −iy = conj(iy), so
+f(x) and f(−x) share a root and f(−x) = ±f(x); irreducible ⇒ f = h(x²). An admissible g (root of f in ℤ₃, g ≡ 2 mod 3)
+then makes −g ≡ 1 mod 3 a root too, so the same pair merges at g and at −g (both the even and odd parts of D vanish).
+Admissibility is decided rigorously by Hensel (some a ≡ 2 mod 3 with v₃(f(a)) > 2v₃(f′(a))).
+
+**Data (VERIFIED, all pruned pairs).**
+
+| T ≤ | even irreducible factors with an imaginary root | admissible | least \|s\|, all | least \|s\|, admissible |
+|---|---|---|---|---|
+| 12 | 44 | 1 | 0.880372 | 1.180105 (x⁶ + 2x⁴ + 3x² + 3) |
+| 14 | 203 | 2 | 0.869239 | 0.946807 (x¹⁰ + x⁸ + x⁶ + 3x⁴ + 12x² + 9, pair (1,6,2,5)\|(7,4,2,1)) |
+
+Control: the doubled family-B pair (6,4,2,2)|(2,2,4,6) carries x⁸ + 4x⁶ + 3x⁴ + 12x² + 9 (root 0.880372), which is not
+admissible; the naive "f(2) ≡ 0 mod 3" test disagrees with the Hensel test on 1 factor (T ≤ 10), so the lifting matters.
+Pattern: the near-extremal factors have h(y) ≡ y^j(y − 1)² mod 3 (a double root at y ≡ 1), and the lift fails.
+
+**Reading.** Admissible imaginary-axis merges are rare (2 of 203), but the least admissible modulus is falling
+(1.180 → 0.947), so the data do **not** support a gap above √3/2 for admissible g. Open (CONJ neither way).
