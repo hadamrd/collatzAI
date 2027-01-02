@@ -25,15 +25,15 @@ for *infinite* eventually periodic overlaps at (g, t) = (2, 3). New here:
   - 1,364,124 off-diagonal merges at each point;
   - the point tables equal the t-generic curve tables, computed by an exact Kronecker substitution.
   - For all T the transposition is **CONJ**. It follows if saturation persists at both points; given R5's saturation, it is equivalent to shell-2's (Theorem 4).
-- **A new prediction, VERIFIED for T ≤ 20.** Word reversal sends F₁ to F₃ = x³ + x² + (1+t)x + t. So R5 and f₃ = x³ + x² + 4x + 3 have **equal** graded tables. Class by class (T ≤ 13, 1475 classes), word reversal maps the R5 classes onto the f₃ classes, and the complement maps them onto the shell-2 classes.
-  - **CORRECTION** (Chapter IV referee, final review; I103): the referee wrote that the complement sends the R5 classes onto the classes of x³+x²+4x+3. In fact the complement sends them onto the shell-2 classes (0 of 1475 classes land on f₃). f₃ is reached by word reversal, and f₃ is the 3/s image of shell-2.
+- ~~**A new prediction, VERIFIED for T ≤ 20.**~~ **CORRECTION (review, same day):** not new. f₃ = x³f_shell2(3/x)/9 is the 3/s image of shell-2, so "R5 and f₃ have equal tables" follows from e543 plus Theorem IV.2.2; the class-level rev check is equivalent to the swap check via the pair-level mirror. Kept as a consistency check: Word reversal sends F₁ to F₃ = x³ + x² + (1+t)x + t. So R5 and f₃ = x³ + x² + 4x + 3 have **equal** graded tables. Class by class (T ≤ 13, 1475 classes), word reversal maps the R5 classes onto the f₃ classes, and the complement maps them onto the shell-2 classes.
+  - **CORRECTION** (Chapter IV referee, final review; I103). **CORRECTION to this CORRECTION (review, same day):** the written record (course Lecture IV.4, drafts_chapter4 §IV.4, I103) already says "path complement", which is consistent with what follows; the mis-statement was only in a relayed summary, not in the repo. Read the rest as a clarification: the referee wrote that the complement sends the R5 classes onto the classes of x³+x²+4x+3. In fact the complement sends them onto the shell-2 classes (0 of 1475 classes land on f₃). f₃ is reached by word reversal, and f₃ is the 3/s image of shell-2.
 - **Classification (PROVED criterion + VERIFIED scans).** A point P on the physical line and a point Q on the image curve σC (σ ∈ {swap, rev}) always satisfy c(Q) ≥ σ·c(P) gradewise once P is saturated, with equality iff Q is saturated too (Theorem 4). Without saturation only coincidences could relate the tables, and none was seen.
   - Scans: quadratic lifts with digits {−1, 0, 1}, and cubic lifts with digits {0, 1}, T ≤ 12. Every match had both sides saturated, and every non-match had an unsaturated side.
   - Quadratics give no non-trivial pair.
   - Cubics give three Klein orbits of four points each. Two of them stay saturated to T ≥ 19; one breaks at T = 13, exactly where its tables stop matching.
 - **Reading for "roots are indicators of symmetries" (INFERENCE).** The carrier of a table symmetry is the collision *curve* in the (x, t)-torus, with t a coordinate, rather than the root.
   - A point inherits its curve's symmetries exactly as long as it is a *simple point* of the collision-curve arrangement.
-  - Most points eventually become multiple points: E1 at T = 11, x²+3x+3 at T = 7.
+  - Several points tested become multiple points: E1 at T = 11, x²+3x+3 at T = 7 (5 of 7 points tested; "most" is not established).
 
 ## 1. Setting: words, paths, two variables
 
@@ -150,7 +150,7 @@ The Klein orbit of A₁ (e544 `r5`):
 - **Saturation:** the point table equals the curve table at all four points, with 0 differing grades.
 - **Theorem check:** the curve tables satisfy swap C = transpose C, rev C = C and τC = transpose C, with 0 differing grades.
 - **Predictions:**
-  - shell-2 = transpose R5: 0 violations; this extends e543's T ≤ 21 point check;
+  - shell-2 = transpose R5: 0 violations; this is consistent with (not an extension of) e543's T ≤ 21 point check;
   - f₃ = R5: 0 violations.
 - **Wrong variants fail:**
   - R5 against its own transpose: 128 bad grades;
@@ -219,7 +219,7 @@ The "if" direction is the theorem. The converse direction ("σ-related tables fo
 
 ## 6. What this says about "roots are indicators of symmetries"
 
-*INFERENCE, except where labelled.*
+*INFERENCE, except where labelled. **Caveat (review):** the evidence for the principle below is one admissible instance (R5 / shell-2) plus two cubic orbits whose points are not admissible, in a scan of curves of total degree ≤ 3 with small digits and tables compared at T ≤ 12; it is a working hypothesis, not an answer. The transposition itself rests on CONJ S-R5 (saturation for all T), for which no reason is known, so "why" in the title is the mechanism given saturation.*
 - **The object.** The natural object is the **collision-curve arrangement** 𝒜 in the torus G_m²: the union of the irreducible factors of all Π_u − Π_v. Equivalently, it lives in the (x, t)-plane with t = 3 promoted to a coordinate.
   - 𝒜 is V-invariant (PROVED, Theorem 3).
   - The physical parameter space is one line ℓ ⊂ G_m².
@@ -260,3 +260,8 @@ cd experiments
 ./run_capped.sh ... python3 e544_two_variable_symmetry.py pairs 18
 ./run_capped.sh ... python3 e544_two_variable_symmetry.py extra "x**2+x+3" "X*Y+Y+1" 12
 ```
+
+
+---
+
+**Review (2027-01-02, fresh referee, independent exact code).** (1) Klein group, D_rev / D_swap identities, Lemma 1: HOLDS (rederived; curve images checked). (2) Transfer theorem: HOLDS WITH CAVEATS: correct (equivariance plus strict convexity of n(n−1) under coarsening) but nearly tautological; "curve merge set" must be read as A | Π_u − Π_v in Q[X^±, Y^±] (⇔ F | D in Q(t)[x] for primitive irreducible F not associate to x, t, x−1, t−1), which is what the code tests; "simple point" and "saturated" differ in general (R5, shell-2 are also geometrically simple for T ≤ 14, 4948 merged pairs); Remark 6 and "exact exactly as long as both are simple" overstate: the theorem only excludes a match with exactly one side saturated, not a coincidental match with both unsaturated. (3) Computations and Kronecker bound: HOLDS (independent lift check T ≤ 16 at R5 and shell-2, 52,996 merges each; E1 first unsaturated at T = 11 via (1,1,1,2,2,4) | (5,2,1,1,1,1)). (4) Class-by-class statement: HOLDS, reproduced with 1475 classes; corrections above. (5) Scans: HOLDS WITH CAVEATS: the 24 matches are 3 independent facts (Klein orbits); pairs with both tables empty were skipped (405 swap, 54 rev in the cubic scan); most of the saturation pattern is forced by the theorem; all range qualifiers apply. (6) Labels: mostly accurate; overreach corrected above.
