@@ -1,0 +1,105 @@
+# The no-merge radius on the imaginary axis, and a sector beyond 3/4 (DRAFT, 2027-01-02)
+
+Course Homework IV.6 ("prove a no-merge radius larger than 3/4 for conjugates away from the real axis; even r(φ) > 3/4
+on one fixed sector would be new"). Script: `experiments/e546_imaginary_radius.py`. Prior-art grep (e1_theory §10,
+ideas, LOG, drafts_collision_locus, drafts_e503_rigorous, course: "imaginary", "doubling", "x^m"): none.
+This note does not bear on the Collatz conjecture.
+
+**Summary.**
+- **Prop A (PROVED, paper).** If g ≠ 0 is algebraic and has a purely imaginary conjugate s with |s| ≤ √3/2, then no two
+  distinct words with equal length and equal total merge exactly at g.
+- **Sharpness (PROVED, paper + one exact sign change).** Letter scaling W_{mu}(x) = W_u(x^m) carries the negative-real
+  family of e1_theory §10.3 to roots ±iy with y ↓ √3/2. So the radius on the imaginary axis is exactly √3/2 = 0.86603.
+- **Prop B (PROVED, paper + explicit constants checked in exact rationals).** If |arg s ∓ π/2| ≤ 0.08 and |s| ≤ 0.8,
+  no merge. So r(φ) ≥ 0.8 > 3/4 on a fixed sector, as the homework asks.
+- **Corollary C (letter scaling, PROVED).** Upper bounds r(π(2j+1)/m) ≤ (3/4)^{1/m} and r(2πj/m) ≤ (3/4)^{1/m}
+  for the no-merge radius function, from scaling the ±3/4 families.
+
+## 0. Reduction (e1_theory Lemma 10.1, Prop 10.4)
+
+Let u ≠ v have equal length L and equal total T, and let s ≠ 0 be a conjugate of g. As in Lemma 10.1, strip common last
+letters (this uses s ≠ 0) and assume a_L < b_L. A merge W(u) = W(v) then reads
+
+  1 + G_u = s^d (1 + G_v),  d = b_L − a_L ≥ 1,  G = Σ_{k≥1} 3^{−k} s^{r_k},  r_1 < r_2 < … (finite sums).   (★)
+
+Only "finite sum with strictly increasing exponents" is used below (not r_k ≥ k, not the equal number of terms).
+
+**Class bound.** Fix a residue class c + 4ℤ with c ∈ {1, 2, 3, 4}, and 0 < R < 1. For any finite set of terms of G whose
+exponents lie in that class, Σ 3^{−k}R^{r_k} < Σ_{j≥1} 3^{−j}R^{c+4(j−1)} = R^c/(3 − R⁴) =: S_c.
+*Proof.* The j-th such term in increasing order has index k ≥ j and exponent ≥ c + 4(j − 1); the sum is finite, so the
+inequality is strict. ∎
+
+## 1. Prop A: the imaginary axis
+
+Let s = iR with 0 < R ≤ √3/2 (the case s = −iR is its complex conjugate, which is also a conjugate of g). Then
+Re(s^r) = R^r for r ≡ 0 (mod 4), −R^r for r ≡ 2, and 0 for r odd.
+
+- Left side: Re(1 + G_u) ≥ 1 − (class-2 part) > 1 − S₂ = (3 − R⁴ − R²)/(3 − R⁴) =: ℓ(R) > 0.
+- Right side: Re(s^d(1 + G_v)) = R^d cos(dπ/2) + Σ_k 3^{−k}R^{d+r_k}cos((d + r_k)π/2). Only exponents with
+  d + r_k ≡ 0 (mod 4) contribute positively; they form the class c(d) ≡ −d (mod 4), c(d) ∈ {1, 2, 3, 4}. So
+  Re(s^d(1 + G_v)) < R^d [cos(dπ/2) + S_{c(d)}].
+
+Cases:
+- d ≡ 2 (mod 4): R^d(−1 + S₂) < 0 < ℓ(R), since S₂ < 1.
+- d ≡ 1: R^d S₃ ≤ R·R³/(3 − R⁴) = R⁴/(3 − R⁴). Need ℓ ≥ R⁴/(3 − R⁴), i.e. 2R⁴ + R² ≤ 3, i.e. R ≤ 1.
+- d ≡ 3: R^d S₁ ≤ R³·R/(3 − R⁴), the same bound.
+- d ≡ 0 (d ≥ 4): R^d(1 + S₄) = 3R^d/(3 − R⁴) ≤ 3R⁴/(3 − R⁴). Need ℓ ≥ 3R⁴/(3 − R⁴), i.e. 4R⁴ + R² − 3 ≤ 0, i.e.
+  (4R² − 3)(R² + 1) ≤ 0, i.e. **R ≤ √3/2**.
+
+In every case the real parts of the two sides of (★) differ (strict inequalities on both sides), a contradiction. ∎
+
+*Checks (e546):* the four gaps in exact rationals on a grid of R² ∈ (0, 3/4] (the d ≡ 0 gap is exactly 0 at R² = 3/4 and
+negative above); a DP over all exponent sets (≤ 8 terms, exponents ≤ 24, all d ≤ 8) at s = iR: min gap +0.739 (R = 0.6),
++0.279 (0.8), +1.9e−5 (√0.75, truncation), −0.020 (0.87), −0.185 (0.9).
+
+## 2. Sharpness by letter scaling
+
+**Lemma (letter scaling, PROVED).** For a word u = (a₁, …, a_L) and m ≥ 1 put mu = (ma₁, …, ma_L). Then
+W_{mu}(x) = W_u(x^m). *Proof.* The total and all partial sums are multiplied by m: W_{mu}(x) = Σ 3^i x^{mT − mT_{i+1}}. ∎
+
+So every root σ of D_{u,v} = W_u − W_v gives the m roots σ^{1/m}e^{2πij/m} of D_{mu,mv}, with the same equal-(L, T)
+structure (totals scaled by m).
+
+**Sharpness of Prop A.** The pair u = (3, 2⁵, 1, 1), v = (1, 1, 2⁵, 3) (e1_theory §10.3) has D_{u,v}(−0.7501)·
+D_{u,v}(−3/4) < 0 (exact Fractions, e546), so D_{u,v} has a root σ ∈ (−0.7501, −3/4) and D_{2u,2v} has the roots ±i√|σ|,
+of modulus in (√3/2, √0.7501] = (0.866025, 0.866083]. Along the family (3, 2^m, 1, 1) | (1, 1, 2^m, 3) the negative roots
+tend to −3/4 (e1_theory §10.3, infinite-word limit), so the imaginary roots tend to ±i√3/2. Hence √3/2 is sharp for the
+statement "no merges at any algebraic g ≠ 0 with a purely imaginary conjugate of modulus ≤ R".
+*Caveat.* Sharpness is for algebraic g in general. Whether it is sharp for **admissible** g (a root ≡ 2 mod 3 in ℤ₃) is
+not settled here: square roots of units ≡ 2 mod 3 do not exist in ℤ₃, so admissible factors of D_{2u,2v} must come from
+roots ≡ 1 mod 3 of the factors of D_{u,v}.
+
+**Corollary C (upper bounds on the radius function).** Let r(φ) be the largest R such that no algebraic g ≠ 0 with a
+conjugate Re^{iφ}, |s| < R, has merges. Scaling the positive family (conjugates ↓ 3/4, §10.3) and the negative family
+(↑ −3/4) by m gives r(2πj/m) ≤ (3/4)^{1/m} and r(π(2j + 1)/m) ≤ (3/4)^{1/m}. On the imaginary axis (m = 2) this matches
+Prop A. Elsewhere it is only an upper bound; the data (T ≤ 15) put the least non-real root modulus near 0.863 at
+arg ≈ 2.15, below √3/2, so r is not constant off the axes.
+
+## 3. Prop B: a sector
+
+**Prop B.** Let s = Re^{iφ} with 0 < R ≤ 4/5 and |φ − π/2| ≤ 2/25 (or the conjugate sector). Then no merge.
+
+*Proof.* Put α = φ − π/2 and s₀ = iR. For fixed exponent sets, the real-part gap Δ(s) = Re(1 + G_u(s)) − Re(s^d(1 + G_v(s)))
+satisfies Δ(s₀) > γ_d(R) by §1 (γ₁ = γ₃ = ℓ − R⁴/(3 − R⁴), γ₂ = ℓ, γ₄ = ℓ − 3R⁴/(3 − R⁴); for d ≥ 4 the bound
+R^d ≤ R⁴ was used, but below only d ≤ 4 is handled this way). Since |s^r − s₀^r| = R^r|e^{irα} − 1| ≤ rR^r|α|,
+
+  |Δ(s) − Δ(s₀)| ≤ |α| [Σ_k 3^{−k} r_k R^{r_k} + dR^d + R^d Σ_k 3^{−k}(d + r_k)R^{r_k}] ≤ |α| Λ_d(R),
+  Λ_d(R) = S′ + dR^d + R^d(dρ + S′),  ρ = R/(3 − R),  S′ = Σ_{k≥1} 3^{−k} max_{r≥k} rR^r.
+
+For d ≥ 5 use the modulus instead: Re(1 + G_u(s)) ≥ ℓ(R) − |α|S′ and |s^d(1 + G_v)| ≤ R⁵·3/(3 − R).
+All of γ_d, Λ_d, ℓ and the d ≥ 5 bound are monotone in R in the unfavourable direction, so it suffices to check R = 4/5.
+There (e546, exact rationals, S′ ≤ 0.8190 with an explicit tail): margins γ_d − (2/25)Λ_d = +0.390, +0.506, +0.328, +0.0075
+for d = 1, 2, 3, 4, and ℓ − (2/25)S′ − 3R⁵/(3 − R) = +0.241 for d ≥ 5. ∎
+*Wrong variant:* at |α| = 1/10 the d = 4 margin is −0.060 (the method fails, as it must at some angle).
+*Brute force (e546, T ≤ 12, 307,586 pairs with different last letters, numpy roots):* min root modulus in the sector
+|arg ∓ π/2| ≤ 0.08 is 0.87337; on the axis 0.88037. Consistent with both propositions.
+
+## 4. What this does and does not give
+
+- The no-merge radius is **not** 3/4 in every direction: it is ≥ √3/2 on the imaginary axis (sharp) and ≥ 0.8 on an
+  explicit sector. Together with Theorem 10.7 (radius 3/4 everywhere, sharp only on the real axis) this is the first
+  direction-dependent result.
+- Mechanism (INFERENCE): the extremal configurations for d ≡ 0 (mod 4) use only even exponents, i.e. they are the real
+  negative-axis extremals of Prop 10.4 for u = s², which is exactly what letter doubling produces.
+- Not addressed: the least non-real radius (data 0.863 near arg 2.15), admissible sharpness, twisted coincidences
+  (unequal totals).
