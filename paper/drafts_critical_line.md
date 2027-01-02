@@ -42,7 +42,7 @@ otherwise, δ_n(g) = Q_n(g) − Q_{n−1}(g), λ_k = δ_{k+1}/δ_k (product law,
 
    The global Haar mean increment is 0.706130 at n = 12 (model 0.702911 at n = 12, limit 0.702953), still creeping up
    through the deep shells.
-3. **Per g (VERIFIED): linear growth with a g-dependent slope.** δ_n(g) settles per g (in shell 1,
+3. **Per g (VERIFIED, numerically consistent for n ≤ 16; see the §5 CORRECTION): linear growth with a g-dependent slope.** δ_n(g) settles per g (in shell 1,
    E|δ_n − δ_{n−1}| = 4.19e−4 at n = 12 exhaustively and 4.7e−5 at n = 16 on 207 samples, falling ×0.58–0.60 per
    level), but to a limit σ(g) that depends on g. It is
    neither a universal constant nor slowly growing for typical g. Shell 1 at n = 12: sd 0.0822 (stable since n ≈ 7),
@@ -137,7 +137,7 @@ this baseline corrected by the layer tower: the mod-3 structure of κ (layer 1, 
 3 ∤ c (Ramanujan weight −½, cost 40/189), and the lags divisible by 3 are resonant with lower layers and gain back
 0.0136. So, in the model, c = "diagonal 0 + off-diagonal 2/3 − 40/189 + resonant 0.0136 + …", computable to any
 precision. In the true system the same expansion holds with R(c; g) in place of E R(c). The 0.3 % excess of the
-true shell-1 slope over c₁ is the covariance of R with the past mass (l2_geometry §4, §8.2).
+true shell-1 slope over c₁ is the covariance of R with the past mass (l2_geometry §4, §8.2). **CORRECTION (review, same day):** wrong. Splitting c_k = Cov_s(δ_k, λ_k) + E_sδ_k·(E_sλ_k − M̄_k), exhaustively mod 3¹² in shell 1, the mean-bias term dominates at every k ≤ 10 (k = 3: E λ − M̄ = +2.59e−3 against Cov = −1.38e−4; k = 4: +8.3e−4 against +1.1e−5). The excess is mainly an unweighted first-moment bias E_s λ_k > M̄_k (from the 3 | c lags), with a smaller feedback correction of changing sign.
 
 ## 3. A.e. linear growth, conditional on LE at θ = ½ (PROVED, paper)
 
@@ -167,7 +167,7 @@ So Σ_n |δ_n − σ| < ∞, and Q_n − nσ = 1 + Σ_{k≤n}(δ_k − σ) conve
 
   E_s δ_n = δ_n^{model,(s)} + Σ_{k=1}^{n−1} c_k Π_{k<j<n} M̄^{(s)}_j    (induction on n).
 
-At θ = ½ the products are bounded above and below, so **E_s δ_n converges iff Σ_k c_k converges**, and then
+At θ = ½ the products are bounded above and below, so **E_s δ_n converges iff Σ_k c_k converges**, (**CORRECTION (review):** bounded products are not enough for the iff with a conditionally convergent Σ c_k; it holds by Abel summation because the products Π_{j>k} M̄_j are eventually monotone and converge) and then
 c_s^true = c_s + Σ_k c_k Π_{j>k} M̄_j. Cauchy–Schwarz gives |c_k| ≤ ‖δ_k‖_{L²(s)} ‖λ_k − M̄_k‖_{L²(s)}, so
 **Σ_k ‖δ_k‖₂‖λ_k − M̄_k‖₂ < ∞ ⇒ mean convergence** (PROVED, paper; elementary).
 
@@ -181,7 +181,7 @@ c_s^true = c_s + Σ_k c_k Π_{j>k} M̄_j. Cauchy–Schwarz gives |c_k| ≤ ‖δ
   of Prop 3.1(c) is plausibly an equality (INFERENCE).
 - Shells 2, 3 behave the same way (c_k/Eδ_k ≤ 5e−6 in modulus at k = 11). Shells 4, 5 are still moving at n = 12.
 
-**Deep shells (INFERENCE, pre-asymptotic).** The first nonzero defects c_k/E δ_k, starting at k = s+2, follow a
+**Deep shells (SPECULATION, pre-asymptotic; the four-term sequence itself is VERIFIED and reproduced across shells).** The first nonzero defects c_k/E δ_k, starting at k = s+2, follow a
 common sequence in every shell s ≥ 2: +3.555e−3, +3.840e−3, +3.499e−3, +3.014e−3 (s − 1 terms in shell s: 1 in
 shell 2, 2 in shell 3, 3 in shell 4, 4 in shell 5), then one negative correction and near-zero values. That is why the true/model
 ratio of the slope *grows* with s (1.0020, 1.0064, 1.0102, ≥ 1.0135 for s = 2..5). A natural reading: a point of shell
@@ -225,11 +225,11 @@ Haar-global mean slope would be finite. It is ≈ 0.706 numerically and not yet 
 - **Shell 3.** Mean δ₁₆ = 1.302 ± 0.030 (exact 1.310044); sd 0.124.
 - Reading (VERIFIED on the sample; a.e. statement is the CONJ of §3): for typical g the increments converge
   geometrically to a g-dependent slope σ(g); no sampled g shows slow growth of δ_n (the largest shell-1 value,
-  0.803, is settled to 6e−4 over the last four levels).
+  0.803, is settled to 6e−4 over the last four levels). **CORRECTION (review):** mildly overstated. Settling is geometric in mean, not pathwise: 53 of 207 shell-1 samples have same-sign increments over n = 14..16 and 15 of those do not shrink (amplitudes ~1e−4). g = 2 is a slow-mode outlier (δ₁₂(2) = 0.46894 against σ(2) ≈ 0.4747; its n = 16 increment ≈ 5e−4 is above the sample's 99 % quantile). Read "linear growth per g" as numerically consistent for n ≤ 16.
 
 ## 6. What this does not give, and next steps
 
-- No proof that E_s δ_n converges: it is equivalent to Σ c_k converging, which is a covariance (feedback) statement
+- No proof that E_s δ_n converges: it is equivalent to Σ c_k converging, which is a covariance (feedback) statement (**CORRECTION (review):** mainly a first-moment statement, see §2)
   of LE type. No proof of LE.
 - No universal slope: σ(g) is a genuine function of g (VERIFIED). Whether σ is a.e. finite and positive is the
   conditional statement of §3. Whether E_s σ equals lim E_s δ_n (uniform integrability) is INFERENCE.
@@ -240,3 +240,8 @@ Haar-global mean slope would be finite. It is ≈ 0.706 numerically and not yet 
   to bound |c_k| by the top-digit martingale (l2_geometry §6.4): |X_k| ≤ 2/63 gives only E_sδ_n ≤ C·1.032^n, useless
   as it stands.
 - Fresh-agent adversarial review of §1–§4: **pending** (not done in this session).
+
+
+---
+
+**Review (2027-01-02, fresh referee, independent exact code: discrete logs mod 3⁸, all 2187 residues).** (1) model closed form, c₁ = 0.468635559075211705…: HOLDS (hand algebra 3(1+y³)(1−y) − (1+y)(1−y³) = 2(1−y)³(1+y); exact rationals δ = 2/3, 10/21, 650/1387, …). (2) lag decomposition: HOLDS (w₁ deviation exactly 8320/611667; note "−40/189" is relative to the v = 0 class baseline 40/63). (3) Prop 3.1: HOLDS WITH CAVEATS: at θ = ½, Σ|M̄_k − 1| < ∞ superexponentially, so the hypothesis is just Σ E_s|λ_k − 1| < ∞ and the "conditional yes" carries little content beyond it; uniform integrability is better argued from sup E δ² = 0.22770 (stable). (4) exact shell means: HOLDS (per-residue |ΔQ| ≤ 1.9e−13, n ≤ 8). (5) σ(g) g-dependent: HOLDS WITH CAVEATS (var δ₁₆ / var(δ₁₆ − δ₁₂) ≈ 1.6e4; caveats above; "σ is a low-digit function" is a statement about δ₁₂). (6) labels: "≈ 0.47 is the shell-1 mean, not universal" is fair. (7) covariance reading: FAILS, corrected above. Suggestion: E_s X_k, a no-feedback quantity, may be directly computable.
