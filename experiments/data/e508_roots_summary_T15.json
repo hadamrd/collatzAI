@@ -1,0 +1,126 @@
+{
+ "4": {
+  "pairs_pruned": 2,
+  "distinct_new": 2,
+  "roots": 2,
+  "roots_near_1_removed": 0,
+  "min_mod": 1.0,
+  "max_mod": 3.0,
+  "min_abs_real": 1.0,
+  "max_rel_residual": 0.0,
+  "secs": 0.0
+ },
+ "5": {
+  "pairs_pruned": 7,
+  "distinct_new": 7,
+  "roots": 14,
+  "roots_near_1_removed": 0,
+  "min_mod": 0.9999999403953552,
+  "max_mod": 3.0,
+  "min_abs_real": 1.0,
+  "max_rel_residual": 2.2204460492503123e-16,
+  "secs": 0.0
+ },
+ "6": {
+  "pairs_pruned": 26,
+  "distinct_new": 26,
+  "roots": 78,
+  "roots_near_1_removed": 0,
+  "min_mod": 0.7832434177398682,
+  "max_mod": 3.8302268981933594,
+  "min_abs_real": 0.7832434177398682,
+  "max_rel_residual": 1.2582527612418426e-15,
+  "secs": 0.0
+ },
+ "7": {
+  "pairs_pruned": 98,
+  "distinct_new": 96,
+  "roots": 383,
+  "roots_near_1_removed": 0,
+  "min_mod": 0.7750541567802429,
+  "max_mod": 3.870697021484375,
+  "min_abs_real": 0.7750541567802429,
+  "max_rel_residual": 2.582436175079603e-15,
+  "secs": 0.0
+ },
+ "8": {
+  "pairs_pruned": 372,
+  "distinct_new": 356,
+  "roots": 1778,
+  "roots_near_1_removed": 0,
+  "min_mod": 0.7555772662162781,
+  "max_mod": 3.9704742431640625,
+  "min_abs_real": 0.7555772662162781,
+  "max_rel_residual": 4.491380565895066e-15,
+  "secs": 0.1
+ },
+ "9": {
+  "pairs_pruned": 1419,
+  "distinct_new": 1329,
+  "roots": 7970,
+  "roots_near_1_removed": 0,
+  "min_mod": 0.7541704773902893,
+  "max_mod": 3.9778802394866943,
+  "min_abs_real": 0.7541704773902893,
+  "max_rel_residual": 6.6503428517543125e-15,
+  "secs": 0.1
+ },
+ "10": {
+  "pairs_pruned": 5434,
+  "distinct_new": 4990,
+  "roots": 34922,
+  "roots_near_1_removed": 0,
+  "min_mod": 0.7510144114494324,
+  "max_mod": 3.9945971965789795,
+  "min_abs_real": 0.7510144114494324,
+  "max_rel_residual": 7.183201141041732e-15,
+  "secs": 0.4
+ },
+ "11": {
+  "pairs_pruned": 20878,
+  "distinct_new": 18826,
+  "roots": 150588,
+  "roots_near_1_removed": 0,
+  "min_mod": 0.7507598996162415,
+  "max_mod": 3.9959514141082764,
+  "min_abs_real": 0.7507598996162415,
+  "max_rel_residual": 1.3193972483520408e-14,
+  "secs": 1.6
+ },
+ "12": {
+  "pairs_pruned": 80444,
+  "distinct_new": 71316,
+  "roots": 641798,
+  "roots_near_1_removed": 0,
+  "min_mod": 0.7501887679100037,
+  "max_mod": 3.9989936351776123,
+  "min_abs_real": 0.7501887679100037,
+  "max_rel_residual": 1.4971266642545352e-14,
+  "secs": 7.9
+ },
+ "13": {
+  "pairs_pruned": 310726,
+  "distinct_new": 271110,
+  "roots": 2710992,
+  "roots_near_1_removed": 0,
+  "min_mod": 0.7501415014266968,
+  "max_mod": 3.9992454051971436,
+  "min_abs_real": 0.7501415014266968,
+  "max_rel_residual": 1.4488813435041705e-14,
+  "secs": 36.1
+ },
+ "14": {
+  "pairs_pruned": 1202852,
+  "distinct_new": 1033804,
+  "roots": 11371585,
+  "roots_near_1_removed": 0,
+  "min_mod": 0.7500353455543518,
+  "max_mod": 3.9998116493225098,
+  "min_abs_real": 0.7500353455543518,
+  "max_rel_residual": 1.753106354696892e-14,
+  "secs": 254.3
+ },
+ "15": {
+  "note": "roots_15 saved (47.4M roots); summary line lost to a MemoryError while saving the polynomial table; see e508_stats_T15.json"
+ }
+}
