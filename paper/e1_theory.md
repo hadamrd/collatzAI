@@ -362,19 +362,21 @@ All 8533 equal-(L, T) pairs with T ≤ 9, D = W_u − W_v factored over ℤ: 448
 
 ### 10.4 The real axis: radius exactly 3/4 (PROVED, paper, 2027-01-02)
 
-**Proposition 10.4.** If g ≠ 0 has a real conjugate s with |s| < 3/4, then no two distinct words with equal length and total merge exactly at g. The constant is sharp on both sides (§10.3 families).
+**Proposition 10.4.** If g ≠ 0 has a real conjugate s with |s| ≤ 3/4, then no two distinct words with equal length and total merge exactly at g. The constant is sharp on both sides: roots of the difference polynomials accumulate at ±3/4 from outside (§10.3 families).
 
 *Proof.* As in Lemma 10.1, strip common last letters and assume a_L < b_L; divide by 3^{L−2} s^{a_L}. The v side is s^d(1 + G_v) with d = b_L − a_L ≥ 1, so a merge means
   1 + G_u = s^d (1 + G_v),  G = Σ_{k≥1} 3^{−k} s^{r_k}, r strictly increasing, r_k ≥ k (finite sums).
 Range of 1 + G for real s ∈ (−1, 1). A term is negative iff s < 0 and r_k is odd. The j-th negative term (in order) has index ≥ j and a distinct odd exponent ≥ 2j − 1, so its size is ≤ 3^{−j}|s|^{2j−1}; likewise the j-th positive term is ≤ 3^{−j}|s|^{2j} when s < 0 (exponents distinct, even, ≥ 2j) and ≤ 3^{−j}s^j when s > 0. Hence
   s < 0: 1 + s/(3 − s²) < 1 + G < 3/(3 − s²);  s > 0: 1 ≤ 1 + G < 3/(3 − s),
 and 1 + G > 0 in both cases.
-- s > 0: need 1 ≤ s^d·3/(3 − s) ≤ 3s/(3 − s), i.e. s ≥ 3/4. (This is 10.1(ii).)
+- s > 0: need 1 < s^d·3/(3 − s) ≤ 3s/(3 − s), i.e. s > 3/4. (This is 10.1(ii).)
 - s < 0, d odd: the right side is negative, the left side positive. Impossible.
 - s < 0, d even: s^d ≤ s², so need 1 + s/(3 − s²) < s²·3/(3 − s²), i.e. 3 − s² + s < 3s², i.e. (4s + 3)(s − 1) > 0, i.e. s < −3/4. ∎
 (Strict inequalities hold because the sums are finite. Brute-force check of the two extremes over all r-sets with ≤ 7 terms, exponents ≤ 14, at s = −0.3, −0.6, −0.74, −0.75, −0.76: matches the closed forms; min − s²·max changes sign exactly at −3/4.)
 
-So CONJ 10.3 holds on the real axis; it stays open for non-real s with 3/5 ≤ |s| < 3/4. There the bound 1 ± ρ is not sharp, and a convex-hull separation of Ω(s) = {1 + G} from s^d Ω(s) looks like the natural computer-assisted route.
+Fresh review 2027-01-02: **HOLDS** (wording fixes folded in: |s| ≤ 3/4 is covered, the s > 0 case is strict, "sharp" made precise). Independent evidence from the reviewer: all 8,476,229 equal-(L, T) pairs at T = 15 (a₁ ≠ b₁, a_L ≠ b_L; all roots by companion eigenvalues) have no root of modulus ≤ 3/4; the smallest modulus is always the negative-family root, 0.751014, 0.750142, 0.750035, 0.750026 at T = 10, 13, 14, 15, and no non-real root comes closer. The same parity argument excludes twisted coincidences (unequal totals, d = T − T′) for real |s| < 3/4 (DRAFT; numerically min root modulus 0.750189 over 227,239 twisted pairs, T ≤ 11). The proof does not use equal numbers of terms beyond the reduction.
+
+(Written before §10.5–10.6:) CONJ 10.3 then stood open for non-real s with 3/5 ≤ |s| < 3/4. There the disk bound 1 ± ρ (ρ = |s|/(3 − |s|)) is not sharp, and a convex-hull separation of Ω(s) = {1 + G} from s^d Ω(s) looks like the natural computer-assisted route.
 
 ### 10.5 Complex conjugates up to |s| ≤ 0.7499 (computer-assisted, floats; e503; review pending)
 
@@ -426,7 +428,7 @@ Label: computer-assisted (float64 with explicit Lipschitz and tail budgets; no d
 | §8.4 failure of the Cantor-type (indeed any Pisot-type) non-decay construction; Question R | INFERENCE / open; R has no established link to Q_n (review) |
 | §10 Lemma 10.1 (with g ≠ 0), Cor 10.2 (no exact merges at real norm-3 points) | PROVED (paper), elementary; fresh review 2027-01-02 HOLDS WITH CAVEATS (folded in); (ii) sharp; CONJ 10.3 |
 | §10.2 b = −2 pointwise renewal threshold ≥ 0.51396 | VERIFIED (e501) |
-| §10.4 Prop 10.4: real conjugate with |s| < 3/4 ⇒ no merges (sharp) | PROVED (paper); review pending |
+| §10.4 Prop 10.4: real conjugate with |s| ≤ 3/4 ⇒ no merges (sharp) | PROVED (paper); fresh review HOLDS |
 | §10.5 no merges for any conjugate with |s| ≤ 0.7499 | computer-assisted (floats, e503); review pending |
 | §10.6 Lemma 10.6 (corners); Theorem 10.7 (radius 3/4, sharp) | PROVED (paper) + computer-assisted (floats); review pending |
 | §8 reviewed 2027-01-01 | 8.1, the scale facts, Lemma 8.2 and the ratio identity HOLD (exact checks); the §8.2 'blindness' reading and the §8.3 'vanishing fraction' reading are INFERENCE; the R framing FAILS |
