@@ -371,6 +371,8 @@ For q = 3 and k = 1 to 5 the theorem gives M_3(k) ≥ 6, 15, 31, 54, 83, against
 Now the p-adic place. The analogue of "|P| ≤ 1 on [1, N]" is "|P(x)|_p ≤ 1 for all x ∈ ℤ_p". **Known (literature; Pólya, Mahler):** the polynomials of degree ≤ k with this property are exactly the ℤ_p-combinations of C(x, 0), …, C(x, k). So binomials play at p the part that Chebyshev polynomials play at ∞.
 
 **Theorem II.4.1 (Theorem F, first-gap lemma). Proof.** Let s = ⌈log_p(k+1)⌉. Every tangent pair in base p has δ_0 ≡ 0 mod lcm(2, p^s).
+
+> **Update 2027-01-02 (LEAN, audit HOLDS).** `TangentLucas.thmF` (this theorem), `thmF_sharp` and `Mq1` (Proposition II.4.2, M_q(1) = 2q + 2 for every q ≥ 2). **CORRECTION (sharpness):** for k ≥ 1 the bound improves to lcm(2p, p^s), since order 1 already forces 2q | δ_0. This changes only p = 2, k = 1: the theorem as stated gives 2, the truth is 4 (all 9790 base-2 order-1 pairs with entries ≤ 18 have 4 | δ_0, and the witness (1, 4) | (5, 6) has δ_0 = −4).
 *Proof.* Use the bottom domination. For every integer-valued P of degree ≤ k, the levels i ≥ 1 of (★) are divisible by p, so d_0(P) ≡ 0 mod p. Take P = C(x, p^i) for p^i ≤ k, i.e. i ≤ s − 1. By Lucas's theorem (Known, literature), C(a, p^i) mod p is the i-th base-p digit of a. So x_0 and y_0 share their lowest s digits: p^s divides δ_0. For odd p, parity adds the factor 2. ∎
 
 For q = 3 this gives |δ_0| ≥ 6, 6, 18, 18, 18 for k = 1..5. The minimal pairs have |δ_0| = 6, 6, 18: the first gap is sharp at k = 1, 2, 3.
