@@ -118,7 +118,7 @@ every q: that needs a small j and c with q(q + j) + c² ≡ 0 mod a for some a n
 ## 3. Lower bound: the sharp constant
 
 **Theorem 3 (PROVED, paper, for q ≥ 8; for 2 ≤ q ≤ 7 VERIFIED by the exhaustive values; fresh-agent review
-NOT yet done).** Every order-2 tangent pair in base
+NOT yet done. **Update 2027-01-02: fresh review HOLDS WITH CAVEATS**; every step rechecked, independent exhaustive C search for q ≤ 40 and a real-relaxation optimizer found no violation. **CORRECTION:** the remark that integrality is used only through A ≥ 1 is false as written: case (b) also uses B = |g_{t−2}| ≥ 1 (for 1 − G/(qB) ≥ 0). Repair for real carries: if G > qB then N·G ≥ q³, contradicting G < γ_L and N ≤ L; so the real-relaxation claim holds for q ≥ 8 only, and the q = 3 comparison is not covered by the proof).** Every order-2 tangent pair in base
 q ≥ 2 has span
 
   N > L(q) := 2(q − 1)√(q + 1) + 2q − 1/q  =  2q^{3/2} + 2q − √q + O(1).
