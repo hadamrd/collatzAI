@@ -72,11 +72,11 @@ for name, Bd, kf in cases:
     known, _ = window(Bd, kf, 40)
     print(f"== {name}: {len(known)} known coefficients, {sum(1 for k in known if Bd.get(k, 0))} nonzero")
     for d in (2, 3, 4, 5, 6, 8):
-        best = None
+        res = []
         for dq in (d, d + 2, d + 4):
             n, margin = rational_test(Bd, known, d, dq)
-            if margin >= 30 and (best is None or n > best[0]): best = (n, dq, margin)
-        if best: print(f"   rational d = {d}: max nullity {best[0]} (d' = {best[1]}, margin {best[2]})")
+            if margin >= 30: res.append(f"d'={dq}: {n}")
+        if res: print(f"   rational d = {d}: nullity " + ", ".join(res))   # (review: the old printout hid d' = d + 4)
     for d in (2, 3, 4, 5):
         n, margin, hp2 = alg2_test(Bd, known, d)
         if margin >= 30: print(f"   algebraic-2 d = {d}: nullity {n}, P2 != 0 possible: {hp2} (margin {margin})")
