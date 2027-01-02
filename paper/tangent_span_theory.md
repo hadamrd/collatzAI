@@ -31,6 +31,8 @@ Each domination, fed through the right extremal polynomials at that place, gives
 
 **Abstract domination lemma (trivial, but it is the engine).** Stated over the level index: if Σ_i w_i d_i(f) = 0 for all f ∈ V and the levels split into a dominant set I and the rest, then |Σ_{i∈I} w_i d_i(f)|_v ≤ Σ_{i∉I} |w_i|_v |d_i(f)|_v (ultrametric max at a p-adic place v).
 
+**Prior art (SOURCED, 2027-01-02):** the order (q − 1)k² of Theorem C follows from Erdélyi, Acta Arith. 172 (2016), arXiv:1406.2560, Lemmas 3.5, 3.6, 3.10 (the Borwein–Erdélyi–Kós method, Proc. LMS 79 (1999)); Theorem C improves the constant via the top-level dipole. See the course, Lecture II.3.
+
 **Theorem C (PROVED, paper).** Let q ≥ 2 and φ_q = arccos(1 − 2/(q − 1)), so φ_2 = π and φ_3 = π/2. Then every tangent pair of order k ≥ 1 satisfies
 
   N > 1 + 2|δ_t| / (1 − cos(φ_q / k)),  hence  M_q(k) > 1 + 4 / (1 − cos(φ_q / k)).
