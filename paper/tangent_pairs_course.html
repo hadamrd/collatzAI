@@ -444,7 +444,7 @@ The <em>span</em> is \(N=\max(x_t,y_t)\), and \(M_q(k)\) is the smallest possibl
 <div class="thm"><span class="tag">Reformulation II.1.3</span><span class="lab p">proved</span><br>\(\nu=\sum_i q^i\varepsilon_i(\mathbb 1_{x_i}-\mathbb 1_{y_i})\) gives total zero to every polynomial of degree \(\le k\): \(\ \sum_i q^i\varepsilon_i\bigl(P(x_i)-P(y_i)\bigr)=0\).</div>
 <p>(Here \(\varepsilon_i=(-1)^{x_i}\), which is also \((-1)^{y_i}\) by the parity lemma.) People have studied "two lists of numbers with the same power sums" for two centuries, as the Prouhet–Tarry–Escott problem. Ours has a twist: each point is weighted by \(q^i\), where \(i\) is its <em>rank</em> in its list.</p>
 <div class="thm"><span class="tag">Fact II.1.4 (shortest pairs, base 3)</span><span class="lab n">numerical, exhaustive search</span><br>
-\(M_3(1)=8,\ M_3(2)=21,\ M_3(3)=63\), and \(M_3(4)\ge141\) among words of length at most 40 (longer words not searched).
+\(M_3(1)=8,\ M_3(2)=21,\ M_3(3)=63\), and \(M_3(4)\ge141\) among words of length at most 40 (longer words not searched). <em>Update 2027-01-02:</em> \(M_3(4)=149\) exactly, from two independent exhaustive searches over all lengths.
 <ul style="margin:.4em 0">
 <li>\(k=1\): \((1,5)\mid(7,1)\), the pair we just did</li>
 <li>\(k=2\): \((1,11,7)\mid(7,13,1)\), sums \(\{1,12,19\}\mid\{7,20,21\}\)</li>
@@ -506,7 +506,7 @@ $$N\;>\;1+\frac{2|\delta_t|}{1-\cos(\varphi_q/k)},$$ where \(\delta_t=x_t-y_t\) 
 <div class="text">
 <div class="thm"><span class="tag">Corollary II.3.2 (the last gap is tiny)</span><span class="lab p">proved</span><br>\(|\delta_t|&lt;\tfrac{\pi^2}{16k^2}(N-1)\) in base 3.</div>
 <p>Read that backwards and it's a statement about what deep pairs look like: they must end with their last two partial sums almost touching, compared with the total length. Look at the picture at the top of the chapter. The order-3 pair ends at 61 and 63, a gap of 2 in a span of 63.</p>
-<p>How good is Theorem C? For \(k=1,\dots,5\) it gives \(6,15,31,54,83\), against the truth \(8,21,63,\ge141\). Good at first, then hopeless. And it's not because I was lazy:</p>
+<p>How good is Theorem C? For \(k=1,\dots,5\) it gives \(6,15,31,54,83\), against the truth \(8,21,63,149\). Good at first, then hopeless. And it's not because I was lazy:</p>
 <div class="thm"><span class="tag">Proposition II.3.3 (Markov ceiling)</span><span class="lab p">proved</span><br>No argument of this shape (one polynomial, top level against the rest, ordinary ruler) can prove more than about \(N>1+(q-1)k^2|\delta_t|\).</div>
 <p class="proof">Markov's inequality: a polynomial of degree \(k\) bounded by 1 on \([1,N]\) has slope at most \(2k^2/(N-1)\) there. So its jump across the last gap is at most \(2k^2|\delta_t|/(N-1)\), and it has to reach \(2/(q-1)\). ∎</p>
 <div class="plain"><p class="ph">In plain words</p><p>Polynomials just can't be steep enough. Any top-level argument of this kind tops out at \(k^2\). And the truth looks exponential, so we need a genuinely different idea.</p></div>
@@ -543,7 +543,7 @@ $$N\;>\;1+\frac{2|\delta_t|}{1-\cos(\varphi_q/k)},$$ where \(\delta_t=x_t-y_t\) 
 <ul>
 <li><strong>Real solutions</strong> (real letters \(\ge1\)): the smallest span is at least \(3.24k^2\) <span class="lab p">proved</span> and at most about \(4.4k^2\) for \(k\le5\) <span class="lab n">numerical</span>. Polynomial.</li>
 <li><strong>3-adic solutions</strong> (infinite words): \((1,4,2,2,2,\dots)\mid(7,2,2,2,\dots)\) is an infinite tangent pair of order 2, because its tails are geometric series and those converge 3-adically <span class="lab p">proved</span>. Cut it after \(m\) letters and the \(j=1,2\) sums are divisible by \(3^m\), with span only \(2m+5\). Linear.</li>
-<li><strong>Integer solutions</strong> (finite words): \(8,\,21,\,63\), and \(\ge141\) among words of length \(\le40\).</li>
+<li><strong>Integer solutions</strong> (finite words): \(8,\,21,\,63,\,149\).</li>
 </ul>
 <div class="thm"><span class="tag">Proposition II.5.1 (pigeonhole)</span><span class="lab p">proved in the notes</span><br>\(M_q(k)=O(k^3q^{k+1}\log q)\). So integer pairs always exist, and they're at most exponentially long.</div>
 <p class="proof">Count words of length \(L\) and total \(\le N\): there are \(\binom NL\). Each word has a "jet" \(\bigl(\sum_iq^i\varepsilon_i\binom{S_{i+1}}{j}\bigr)_{j\le k}\), and there are at most \(\prod_j(2q^L\binom Nj+1)\) possible jets. Two words with the same jet satisfy the seesaw equations; strip common first letters and trim equal top levels. With \(L\asymp k^3\log q\) and \(N=eLq^{k+1}\) there are more words than jets. ∎</p>
@@ -580,7 +580,8 @@ $$G_r(P)=\sum_{i\le r}p^i d_i(P)=-\sum_{i>r}p^i d_i(P).$$
 <p class="soft">Same rules as before: nobody knows these.</p>
 <ol class="hw">
 <li><strong>Conjecture E.</strong> Prove \(M_3(k)\ge c^k\). Even \(M_3(k)/k^2\to\infty\) would be new.</li>
-<li>Is \(M_3(4)=141\)? The searches only show \(\ge141\) among words of length \(\le40\).</li>
+<li>Is \(M_3(4)=141\)? The searches only show \(\ge141\) among words of length \(\le40\).
+<div class="plain" style="margin-top:.6em"><p class="ph">Update, solved (2027-01-02)</p><p>No: \(M_3(4)=149\). A depth-first search over all lengths, pruned level by level by the carry conditions, finds nothing shorter. It finds exactly three pairs of span 149, which differ only in one free tie level: \(x=(1,16,c,26,29,39,64,82,105,145,147)\), \(y=(19,22,c,32,67,87,96,102,125,135,149)\), \(c\in\{23,24,25\}\). A referee wrote a completely separate search and got the same answer, down to the node count. The pair itself is formally checked. Its first gap is \(-18\), so Theorem F is sharp here too.</p></div></li>
 <li>Theorem C only uses the seesaw equations. Use the level-by-level parity to beat the real-letter pairs (about \(4.4k^2\)).</li>
 <li>Make one step of the splitting plan work: find a digit polynomial and a cut on a shortest pair where both hypotheses hold.
 <div class="plain" style="margin-top:.6em"><p class="ph">Update, answered mostly no (2027-01-02)</p><p>On the three shortest pairs the splitting lemma never produces a useful split. This is proved with exact arithmetic, not just searched, and a referee found no errors. What blocks it sits at the top: the last gap is \(\pm2\), which 3 does not divide. A level-by-level version of the lemma does split the order-3 pair into two order-1 pairs, \((1,16)\mid(19,22)\) and \((1,14,35,44)\mid(37,38,45,46)\). But that only certifies what a direct computation already shows, and it says nothing about the span. So the recursion sketched in this lecture cannot work as written, and the real cost seems to sit at the bottom, in the first-gap staircase.</p></div></li>
@@ -884,7 +885,7 @@ document.getElementById("budget").innerHTML=rows.map(r=>`<div class="bar"><span>
   t(ox+95,36,a,{"text-anchor":"middle"});t(ox+95,272,b,{"text-anchor":"middle",fill:"#b9cbc2","font-size":19});});
 }
 // ---- span bars ----
-{const d=[[1,8,6,""],[2,21,15,""],[3,63,31,""],[4,141,54,"≥ "]],mx=150;
+{const d=[[1,8,6,""],[2,21,15,""],[3,63,31,""],[4,149,54,""]],mx=150;
  document.getElementById("spans").innerHTML=d.map(([k,m,c,g])=>`<div class="bar"><span>k = ${k}: ${g}${m}</span><div class="track" style="position:relative"><i class="mar" style="width:${(m/mx*100).toFixed(2)}%${g?";opacity:.55":""}"></i><span class="tick" style="left:${(c/mx*100).toFixed(2)}%" title="Theorem C: ${c}"></span></div></div>`).join("");
 }
 
@@ -907,7 +908,7 @@ document.getElementById("budget").innerHTML=rows.map(r=>`<div class="bar"><span>
 
 // ---- Chebyshev squeeze ----
 {const s=document.getElementById("cheb"),ck=document.getElementById("ck"),cn=document.getElementById("cn"),cnv=document.getElementById("cnv"),msg=document.getElementById("chebmsg");
- const truth={1:8,2:21,3:63,4:141,5:null};
+ const truth={1:8,2:21,3:63,4:149,5:null};
  const Tk=(k,u)=>{let a=1,b=u;if(k===0)return 1;for(let n=1;n<k;n++){const c=2*u*b-a;a=b;b=c}return b};
  function draw(){
   const k=+ck.value,N=+cn.value;cnv.textContent=N;
