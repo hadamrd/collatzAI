@@ -26,7 +26,7 @@ found. Not reviewed yet. **Nothing here bears on the Collatz conjecture.**
   So the answer to the key question is **no: the interior state set is infinite, and unbounded at the complex place
   already at d = 0.** B₀ is the first-return series of an infinite graph; there is no finite transfer matrix and no
   exact θ_B from this route. (Not claimed: that B₀ is irrational.)
-- **CONJ A.** I_d = A_d for every d ∈ ℤ (so d is unbounded too). VERIFIED on boxes for |d| ≤ 2 (100 % of the
+- **CONJ A.** I_d = A_d for every d ∈ ℤ (so d is unbounded too). VERIFIED on boxes for |d| ≤ 2 (100 % of the [**CORRECTION (review):** the d = −2 row of §3's table is 2/5, box-limited; the referee's best-first search found reach and co-reach witnesses for 20/20 random admissible states at d = ±2 on E1]
   admissible points with |G|² ≤ 32, 0 non-admissible states ever reached); non-empty for |d| ≤ 6.
 - **Control g = −1 (VERIFIED).** The opposite geometry: I_0 = {0} and I_d is a finite Cantor set of 2^{|d|} states
   (H ∈ ±2·{Σ_{k<|d|} ε_k 3^k, ε_k ∈ {0,1}}), independent of the archimedean box. The graph is infinite only along
@@ -39,7 +39,7 @@ found. Not reviewed yet. **Nothing here bears on the Collatz conjecture.**
     (PROVED, computer-assisted; review pending; was 0.56294).
   - b = −2: box value 0.516234 (D = 4, sym R² = 1024), certified **Q_n(g_{−2}) → ∞ on (½, 0.51621]** (was 0.51458).
     This lies *above* e538's direct estimates at b = −2 (0.5145–0.5153; raw λ₁₅ crossing 0.51417). Since
-    θ_c ≥ θ_B rigorously, those direct finite-depth extrapolations are biased low by ≥ 10⁻³ there.
+    θ_c ≥ θ_B rigorously, those direct finite-depth extrapolations are biased low by ≥ 10⁻³ there. **CORRECTION (review):** by about 0.9·10⁻³ (0.51621 − 0.5153), not ≥ 10⁻³.
   - The box values still rise with the box (INFERENCE: θ_B ≈ 0.5638–0.5642). This **contradicts** the e538 reading
   "θ_B ≈ 0.5634, geometric end of the bracket", and moves θ_B to the upper half of [0.5633, 0.5643], next to the
   direct θ_c(E1) ≈ 0.563–0.565.
@@ -147,7 +147,7 @@ co-reachable to (0,0). Hence I_d = A_d; in particular **I_0 = {(0, G) : G ∈ 2�
 - d = ±2 at length 12 do **not** close (e.g. d = −2: 46 656 of the depth-13 classes uncovered at T = 20, where the
   constants 1 − 3^{2} are large); this needs longer segments or larger T, not attempted.
 - **Corollary 3.2.** The set of states that are both reachable and co-reachable is infinite; its G-coordinate is
-  unbounded at the complex place (already at d = 0). So B₀ and K are not given by a finite transfer matrix.
+  unbounded at the complex place (already at d = 0). So B₀ and K are not given by a finite transfer matrix. **CORRECTION (review), sharpened:** what is proved is that distinct interior states are Myhill–Nerode inequivalent, so the merge *language* is not regular and no finite deterministic state graph exists. Whether the commutative series B₀ is rational stays open.
 - **Reading (INFERENCE).** At d = 0, ±1 *every* state that passes the 3-adic survival bound (Lemma 2.1) and the two
   residue conditions extends to an exact merge. The closed part (merges) and the open part (surviving non-merged
   pairs) live on the same infinite graph; they differ only by returning to (0,0). CONJ E1-a then says the
@@ -212,7 +212,7 @@ E1, swap-symmetric box (much more efficient):
 - Comparison.
   - Window certificate (17, 14), e537: 0.56294. The D = 3 boxes pass it from R² ≈ 4096 on.
   - e538 shell extrapolation: 0.56343 (geometric), 0.56353 (trend), 0.56425 (power law); bracket [0.5633, 0.5643].
-    The box lower bound 0.563631 already **refutes the geometric point estimate** and the low half of the bracket.
+    The box lower bound 0.563631 already **refutes the geometric point estimate** and the low half of the bracket. **CORRECTION (review):** 0.563631 is a float value, not certified; the certified 0.56361 refutes only [0.5633, 0.56361], about 30 % of the bracket.
     The power-law end is compatible.
   - Direct θ_c(E1): raw λ₁₇ crossing 0.56300; extrapolations 0.5634–0.5640; Aitken range 0.563–0.565.
     So θ_B is close to the direct value, within the direct's own uncertainty. Consistent with CONJ E1-a
@@ -293,7 +293,7 @@ e540 `transfer` with CERT=1 implements this.
 
   - CERT on (4, 1024) (566 060 states): X + Y + B₀^𝔅 > 1 on [½, 0.51621], 13 cells, min margin 2.7·10⁻⁵.
   - Compared with e537 (½, 0.51458], e538 shells 0.5162–0.5213 and e538 direct 0.5145–0.5153: the direct estimate
-    is refuted from below; the shell geometric value 0.51623 is already reached and the box values are still rising.
+    is refuted from below; the shell geometric value 0.51623 is already reached (**CORRECTION (review):** by the float root 0.516234 only; the certified 0.51621 is below it) and the box values are still rising.
 
 ## 7. Open, and what would change the picture
 
@@ -320,3 +320,8 @@ SYMBOX=1 $R python e540_merge_state_graph.py transfer 1 4 4096 0.5636   # box th
 $R python e540_merge_state_graph.py control 16               # g = -1
 $R python e540_merge_state_graph.py cycles 1 3 256           # cycle means on a box
 ```
+
+
+---
+
+**Review (2027-01-02, fresh referee; independent code in scratch).** (1) Certified ranges: HOLDS WITH CAVEATS. Step rule rederived; first returns = B = {RR, UU} ∪ B₀ checked against B₀ built straight from W in ℤ[g] (0 mismatches, T ≤ 14, both points); box walks are a genuine sub-family of B₀ with correct weights; Cor 4.2 applies to any subset S ⊆ B₀ (to be written out); rounding sound (add a subnormal-underflow line and the IEEE round-to-nearest reliance). Reruns: b = −2 (4, 1024) sym reproduces [½, 0.51621] exactly (margin 2.749e−5); E1 (4, 1024) sym gives [½, 0.56352]; E1 (4, 4096) not rerun by the referee (memory cap). Independent exact fixed-point bound at b = −2 (4, 256), θ = 0.5155: X + Y + B₀^box ≥ 1.000124. The b = −2 bound vs e538: the bias is on e538's side (slow convergence, interior spectral radius 0.92–0.94). (2) Theorem 3.1: HOLDS WITH CAVEATS (rigorous; reruns reproduce; transcription slips: E1 d = 1 cutoff 4.5 with 68 exact checks; e540 docstring describes an old proof). (3) Pure RR/UU loops and Φ: HOLDS (the "4 | d" lattice condition is E1-specific, 2 | d at b = −2; the link to the letter-synchronous (δ, F) picture is asserted, not proved). Not LEAN.
