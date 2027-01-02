@@ -360,6 +360,50 @@ All 8533 equal-(L, T) pairs with T ≤ 9, D = W_u − W_v factored over ℤ: 448
 
 **CONJ 10.3 (sharp no-merge radius).** |s| < 3/4 alone excludes exact merges at g; 3/4 would then be sharp on both sides of the real line. Known: 3/5 in general (Lemma 10.1(i)), 3/4 on the positive axis (10.1(ii)).
 
+### 10.4 The real axis: radius exactly 3/4 (PROVED, paper, 2027-01-02)
+
+**Proposition 10.4.** If g ≠ 0 has a real conjugate s with |s| < 3/4, then no two distinct words with equal length and total merge exactly at g. The constant is sharp on both sides (§10.3 families).
+
+*Proof.* As in Lemma 10.1, strip common last letters and assume a_L < b_L; divide by 3^{L−2} s^{a_L}. The v side is s^d(1 + G_v) with d = b_L − a_L ≥ 1, so a merge means
+  1 + G_u = s^d (1 + G_v),  G = Σ_{k≥1} 3^{−k} s^{r_k}, r strictly increasing, r_k ≥ k (finite sums).
+Range of 1 + G for real s ∈ (−1, 1). A term is negative iff s < 0 and r_k is odd. The j-th negative term (in order) has index ≥ j and a distinct odd exponent ≥ 2j − 1, so its size is ≤ 3^{−j}|s|^{2j−1}; likewise the j-th positive term is ≤ 3^{−j}|s|^{2j} when s < 0 (exponents distinct, even, ≥ 2j) and ≤ 3^{−j}s^j when s > 0. Hence
+  s < 0: 1 + s/(3 − s²) < 1 + G < 3/(3 − s²);  s > 0: 1 ≤ 1 + G < 3/(3 − s),
+and 1 + G > 0 in both cases.
+- s > 0: need 1 ≤ s^d·3/(3 − s) ≤ 3s/(3 − s), i.e. s ≥ 3/4. (This is 10.1(ii).)
+- s < 0, d odd: the right side is negative, the left side positive. Impossible.
+- s < 0, d even: s^d ≤ s², so need 1 + s/(3 − s²) < s²·3/(3 − s²), i.e. 3 − s² + s < 3s², i.e. (4s + 3)(s − 1) > 0, i.e. s < −3/4. ∎
+(Strict inequalities hold because the sums are finite. Brute-force check of the two extremes over all r-sets with ≤ 7 terms, exponents ≤ 14, at s = −0.3, −0.6, −0.74, −0.75, −0.76: matches the closed forms; min − s²·max changes sign exactly at −3/4.)
+
+So CONJ 10.3 holds on the real axis; it stays open for non-real s with 3/5 ≤ |s| < 3/4. There the bound 1 ± ρ is not sharp, and a convex-hull separation of Ω(s) = {1 + G} from s^d Ω(s) looks like the natural computer-assisted route.
+
+### 10.5 Complex conjugates up to |s| ≤ 0.7499 (computer-assisted, floats; e503; review pending)
+
+Reduction as in 10.4: a merge means 1 + G_u = s^d(1 + G_v), d ≥ 1, G ∈ Ω₀(s) = {Σ_{k≥1} 3^{−k}s^{r_k}: r strictly increasing, r_k ≥ k}, |G| ≤ ρ = |s|/(3 − |s|).
+- d ≥ 3: impossible for |s| ≤ 3/4, since (1 − ρ) > |s|³(1 + ρ) there (at 3/4: 2/3 > 0.5625).
+- d = 1, 2: either the disks D(1, ρ) and D(s^d, |s|^d ρ) are disjoint, or a direction w separates: max_{Ω} Re(w z) < min_{s^dΩ} Re(w z). The support functions are computed exactly by a DP over (k, r_k) with k ≤ 40, r ≤ 80 (stopping allowed), plus explicit tail bounds (terms with k > 40: Σ(|s|/3)^k; terms with r > 80: |s|^{81}/2).
+- Cells: polar cells in |s| ∈ [0.6, 0.7499], 0 ≤ arg s ≤ π (conjugation symmetry), refined adaptively. A cell counts as covered if the margin at its centre exceeds δ·P(R), where δ is the cell's half-diagonal and P(R) = max_d [S + dR^{d−1}(1 + ρ) + R^d S], with S = Σ_k 3^{−k} max_{r≥k} rR^{r−1}, is a Lipschitz bound for both certificates (|s^r − c^r| ≤ rδR^{r−1}).
+- Result: [0.6, 0.745] 1876 cells, [0.745, 0.749] 3196, [0.749, 0.7499] 16516; **0 uncovered**. Worst slack 3.3e−7, always next to the positive real axis (where the true margin (3 − 4|s|)/(3 − |s|) tends to 0).
+- Controls: on the real axis the DP margins equal the closed forms of Prop 10.4 (0.08696 at s = 0.7 for d = 1; 0.02838 at s = −0.74 for d = 2). Just past ±3/4 they drop to 0 (−7e−11 at 0.751, d = 1; −7e−11 at −0.751, d = 2), as the §10.3 families require. A first version took the disk margin whenever it was positive; cells on the disk boundary then failed (margin → 0) although the DP margin there is ≈ 0.27. The fix takes the larger of the two valid margins.
+- Caveats: float64 throughout (no directed rounding; slack ≥ 3.3e−7 against rounding errors near 1e−13, so INFERENCE that interval arithmetic would pass); the tail term is evaluated at the cell centre's modulus rather than the outer radius (difference < 1e−12).
+
+**Status of CONJ 10.3:** PROVED on the real axis (Prop 10.4); computer-assisted for every conjugate with |s| ≤ 0.7499 (Lemma 10.1 below 3/5, e503 above). Open only for non-real s with 0.7499 < |s| < 3/4, where a finite cover cannot reach the corner s → 3/4; closing it needs an analytic argument near s = 3/4 (e.g. perturbing Prop 10.4's d = 1 positive-axis bound to a small sector).
+
+### 10.6 The two corners, and the full radius 3/4 (2027-01-02; review pending)
+
+**Lemma 10.6 (corners, PROVED, paper + a finite numerical inequality check).** Let 0 < R = |s| ≤ 3/4.
+(A) If s = Re^{iθ} with 0 < |θ| ≤ π/34, no merge.
+(B) If s = −Re^{iψ} with 0 < |ψ| ≤ π/30, no merge.
+*Proof.* Same reduction 1 + G_u = s^d(1 + G_v); d ≥ 3 is excluded as in §10.5 (this needs only R ≤ 3/4). Let r* be the least integer with r*·(angle) > π/2, i.e. r* = ⌊π/(2|θ|)⌋ + 1 in (A) (r* ≥ 18) and likewise with ψ in (B) (r* ≥ 16).
+(A), d = 1. A term 3^{−k}Re(s^{r_k}) = 3^{−k}R^{r_k}cos(r_kθ) can be negative only if r_k ≥ r*; these have distinct exponents ≥ r*, so Re(1 + G_u) ≥ 1 − R^{r*}/2. And Re(s(1 + G_v)) ≤ R cos θ + Σ_k 3^{−k}R^{k+1} = R cos θ + R²/(3 − R). Since R + R²/(3 − R) = 3R/(3 − R) ≤ 1 for R ≤ 3/4, the gap is ≥ R[(1 − cos θ) − R^{r*−1}/2] ≥ R[(1 − cos θ) − (3/4)^{r*−1}/2] > 0.
+(A), d = 2. Re(s²(1 + G_v)) ≤ R²(1 + ρ) = 3R²/(3 − R) ≤ 3/4 < 1 − (3/4)^{18}/2 ≤ Re(1 + G_u).
+(B), d = 1. |1 − s| ≥ 1 + R cos ψ > 1.7 > ρ(1 + R) (disks).
+(B), d = 2. Here Re(3^{−k}s^r) = 3^{−k}R^r(−1)^r cos(rψ). Negative contributions to Re(1 + G_u): odd r (at most Σ_j 3^{−j}R^{2j−1} = R/(3 − R²), as in Prop 10.4) and even r ≥ r* (at most R^{r*}/2). Positive contributions to Re(s²(1 + G_v)) beyond R²cos 2ψ: even r (at most R⁴/(3 − R²)) and odd r with r + 2 ≥ r* (at most R^{r*}/2). So the gap is ≥ g(R) + R²(1 − cos 2ψ) − R^{r*}, with g(R) = (3 − 4R)(1 + R)/(3 − R²) ≥ 0, and it is > 0 once (1 − cos 2ψ) > R^{r*−2}, which holds if (1 − cos 2ψ) > (3/4)^{r*−2}.
+Finite check. On each interval where r* is constant, the angle is > π/(2r*), so it suffices that 1 − cos(π/(2r*)) > (3/4)^{r*−1}/2 for every r* ≥ 18 (A) and 1 − cos(π/r*) > (3/4)^{r*−2} for every r* ≥ 16 (B). Checked numerically for r* ≤ 5000; beyond that the left sides are ≥ π²/(10 r*²) and the right sides are < 10^{−600}. ∎
+
+**Theorem 10.7 (no-merge radius 3/4; computer-assisted).** If g ≠ 0 is algebraic and has a conjugate s with |s| < 3/4, then no two distinct words with equal length and equal total merge exactly at g. The radius is sharp (the §10.3 families have conjugates → +3/4 and → −3/4).
+*Proof.* |s| < 3/5: Lemma 10.1. 3/5 ≤ |s| ≤ 0.7499: e503 cover (§10.5). 0.7499 ≤ |s| < 3/4: Lemma 10.6 for |arg s| ≤ π/34 or |arg s − π| ≤ π/30 (and the real axis by Prop 10.4); the remaining angles 0.0923 ≤ arg s ≤ 3.0369 (symmetric under conjugation) by an e503 cover of |s| ∈ [0.7499, 0.75] (800 cells, 0 uncovered, worst slack 0.032). ∎
+Label: computer-assisted (float64 with explicit Lipschitz and tail budgets; no directed rounding), so CONJ 10.3 → **Theorem 10.7 (computer-assisted, floats)**, pending review; not LEAN.
+
 ## 5. Status
 
 | statement | label |
@@ -382,4 +426,7 @@ All 8533 equal-(L, T) pairs with T ≤ 9, D = W_u − W_v factored over ℤ: 448
 | §8.4 failure of the Cantor-type (indeed any Pisot-type) non-decay construction; Question R | INFERENCE / open; R has no established link to Q_n (review) |
 | §10 Lemma 10.1 (with g ≠ 0), Cor 10.2 (no exact merges at real norm-3 points) | PROVED (paper), elementary; fresh review 2027-01-02 HOLDS WITH CAVEATS (folded in); (ii) sharp; CONJ 10.3 |
 | §10.2 b = −2 pointwise renewal threshold ≥ 0.51396 | VERIFIED (e501) |
+| §10.4 Prop 10.4: real conjugate with |s| < 3/4 ⇒ no merges (sharp) | PROVED (paper); review pending |
+| §10.5 no merges for any conjugate with |s| ≤ 0.7499 | computer-assisted (floats, e503); review pending |
+| §10.6 Lemma 10.6 (corners); Theorem 10.7 (radius 3/4, sharp) | PROVED (paper) + computer-assisted (floats); review pending |
 | §8 reviewed 2027-01-01 | 8.1, the scale facts, Lemma 8.2 and the ratio identity HOLD (exact checks); the §8.2 'blindness' reading and the §8.3 'vanishing fraction' reading are INFERENCE; the R framing FAILS |

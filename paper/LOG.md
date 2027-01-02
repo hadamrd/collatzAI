@@ -4251,3 +4251,10 @@ L² / second-moment criticality statement found. LIKELY NEW, unchecked against t
 - e502 sharpness test: no violation for T ≤ 11 (floors 0.7508, 0.812 among Hensel-admissible factors).
 - Fresh review: HOLDS WITH CAVEATS. **CORRECTIONS:** g ≠ 0 needed (g = 0 counterexample); bound (ii) is sharp (family → 3/4, exact sign change); bound (i) cannot exceed 3/4 (family → −3/4); the e502 floors are truncation artefacts; table values had been rounded up; mirror control trivial at real b. The reviewer also sketched that twisted (unequal-total) coincidences are excluded under the same hypotheses (DRAFT). New **CONJ 10.3**: |s| < 3/4 suffices (sharp).
 - Course: Homework III.4 partly answered (which b have merges; threshold at b = −2). Next: attack CONJ 10.3.
+
+## 2027-01-02 (b) — CONJ 10.3 attacked: real axis PROVED, full radius 3/4 computer-assisted (e503); reviews pending
+- Prop 10.4 (PROVED, paper): a real conjugate with |s| < 3/4 excludes merges; sharp both sides (sign/parity refinement: the extremes of 1 + G meet exactly at s = ±3/4, via (4s+3)(s−1)).
+- e503: support-function separation of Ω(s) = {1+G} from s^dΩ(s) (exact DP, tail and Lipschitz budgets), d ≥ 3 analytic. Covers 0.6 ≤ |s| ≤ 0.7499 (0 uncovered; worst slack 3.3e−7 at the positive axis). Self-caught bugs: ρ(3/4) is 1/3 not 1/5 (so d = 2 needs the DP near 3/4); disk/DP switchover artefact (1677 spurious cells), fixed by taking the larger valid margin.
+- Lemma 10.6 (corners, PROVED paper + finite inequality check): |arg s| ≤ π/34 and |arg s − π| ≤ π/30 with |s| ≤ 3/4. Remaining angles at 0.7499 ≤ |s| ≤ 0.75 covered by e503 (slack 0.032).
+- **Theorem 10.7 (computer-assisted, floats; review pending):** an algebraic g ≠ 0 with a conjugate of modulus < 3/4 has no exact merges of equal-length, equal-total words; 3/4 sharp.
+- Lab started (user request): three parallel workers (Lean: splitting lemma; PhD: splitting program on minimal pairs, Homework II.4; PhD: M_q(2) growth, Homework II.5), plus referees for §10.4, §10.5, §10.6.
