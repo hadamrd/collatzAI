@@ -362,7 +362,7 @@ For q = 3 and k = 1 to 5 the theorem gives M_3(k) ≥ 6, 15, 31, 54, 83, against
 
 **Proposition II.3.3 (Markov ceiling). Proof.** If |P| ≤ 1 on [1, N] and deg P ≤ k, Markov's inequality |P′| ≤ 2k²/(N − 1) gives |P(x_t) − P(y_t)| ≤ 2k²|δ_t|/(N − 1). The contradiction needs 2/(q − 1) at the top. So no argument of this shape (one polynomial, top level against the rest, at ∞) proves more than N > 1 + (q − 1)k²|δ_t| (exactly: times q^t/(q^t − 1), since the contradiction needs |d_t| > 2(1 − q^{−t})/(q − 1)). ∎ At q = 3 Theorem C is within a factor 32/π² ÷ 4 ≈ 0.81 of the ceiling.
 
-> **CORRECTION (2027-01-02, paper/drafts_parity_bound.md §1, fresh review HOLDS WITH CAVEATS).** Proposition II.3.3 holds only for test polynomials bounded on all of [1, N]. Every point below the top level lies in [1, N − 1] (letters ≥ 1), so P only needs to be bounded there, and "no argument of this shape" was too strong. **Theorem C⁺ (PROVED paper, reviewed).** Every tangent pair in base q ≥ 3 has N > 2 + 2(q − 1)k²; in base 3, **M_3(k) ≥ 4k² + 3** (7, 19, 39, 67, 103 for k = 1..5).
+> **CORRECTION (2027-01-02, paper/drafts_parity_bound.md §1, fresh review HOLDS WITH CAVEATS).** Proposition II.3.3 holds only for test polynomials bounded on all of [1, N]. Every point below the top level lies in [1, N − 1] (letters ≥ 1), so P only needs to be bounded there, and "no argument of this shape" was too strong. **Theorem C⁺ (LEAN: `TangentCPlus.M3_cplus`, `cplus_q`; statement audit HOLDS).** Every tangent pair in base q ≥ 3 has N > 2 + 2(q − 1)k²; in base 3, **M_3(k) ≥ 4k² + 3** (7, 19, 39, 67, 103 for k = 1..5).
 > - Proof, case |δ_t| = 2: test with P(x) = T_k(1 + 2(x − (N − 1))/(N − 2)), which is bounded by 1 on [1, N − 1]. Then T_k(1 + s) − T_k(1 − s) ≥ 2T_k′(1)s = 4k²/(N − 2) (every derivative of T_k at 1 is ≥ 0), against a lower-level budget < 2/(q − 1).
 > - Proof, case |δ_t| ≥ 4: Theorem C.
 >
@@ -454,7 +454,7 @@ In words: **a test function that is small at ∞ below the cut and small at p ab
 3. Theorem C uses only "ν kills polynomials". Use the level-wise parity (Lemma II.1.2) to beat the real relaxation, about 4.4k².
    - **Update, answered mostly negative (2027-01-02; paper/drafts_parity_bound.md, e536; fresh review HOLDS WITH CAVEATS).**
      - Used as inequalities, parity cannot beat the relaxation for k ≥ 2. With parity-signed masses (top dipole exact, rest masses ≤ 1/3 per point, side totals < 1/2), the one-polynomial LP is feasible at exactly N = 4k² + 3 (exact certificates, k = 2..5). Adding parity as inequality constraints gains only O(1) per k (8.0, 20.0, 40.4, 70.0 against 7.5, 19.6, 39.6, 69.2).
-     - Along the way: Theorem C⁺, N ≥ 4k² + 3 (see the CORRECTION under II.3.3).
+     - Along the way: Theorem C⁺, N ≥ 4k² + 3 (see the CORRECTION under II.3.3), now **LEAN** (`TangentCPlus`).
      - Parity beats the relaxation in a proof only at k = 1 (a second proof of M_3(1) ≥ 8) and at k = 2, where integer carries with even gaps force N ≥ 20 > 19.57 (computer-assisted, exact; witness of span 20 with free signs).
      - New exhaustive bound **M_3(5) ≥ 201** (no pair of span ≤ 200; two independent searches agree at span 135; the referee's exact-carry C search ran to 200). The relaxation gives 109.8.
      - Reading (INFERENCE): a bound Ck² with C > 4.4 has to use the carry congruences at many levels.

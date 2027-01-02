@@ -308,3 +308,6 @@ not located in any fixed window of levels. This agrees with drafts_m34.md §5: t
   - The "second exact level gives nothing" claim is float-only (VERIFIED).
 - **Proposition 4.2: HOLDS.** The witness and the logic were checked. An independent re-implementation (prefix divisibility, no carry variables) finds nothing below 20 (22,994 nodes), and its minimum is exactly 20 at the same witness. Proposition 2.2 (k = 1) also HOLDS.
 - **M_3(5): HOLDS, improved.** The independent exact-carry C DFS (tp.c) finds 0 pairs at S = 100, 111, 135, 170, **200**. Node counts at 111 and 135 equal the draft's. The residue key is valid for k ≤ 8 (it first fails at k = 9). **M_3(5) ≥ 201 (VERIFIED).** An S = 230 run was stopped unfinished.
+
+
+**Update 2027-01-02 (LEAN).** Theorem C⁺ is now `TangentCPlus.M3_cplus` (base 3: 4k² + 3 ≤ N) and `cplus_q` (q ≥ 3: 2 + 2(q−1)k² < N), with `cplus_abstract` and `cheb_gap`; replay passed. Fresh statement audit HOLDS: `IsTangentPair` is faithful, non-vacuous (`TangentExist.exists_pair`), no hidden orientation or t hypotheses, k = 1 abstract constant sharp. Its two extra wrong variants (`cplusq_plus4_fails`, `abstract_2q_fails`) were added to `TangentCPlusAudit`. Whether +3 or +4 is the sharp additive constant is not settled.
