@@ -1,0 +1,12 @@
+[run_capped] mem=2G rss<=3G cores=1 (3) timeout=2400s nice=10 :: python3 e506_mq2_growth.py large 3000,10000,10007,65536,100000,1000000,1000003,10000000,10000019,100000000
+q=       3000 L(q)=334578.7 family3=334860 (c,a)=(0, 55) simple=339137  (L-2q^1.5-2q)/sqrt q=-1.000  (fam3-2q^1.5-2q)/sqrt q=+4.135  fam3/L-1=8.41e-04  caseA_excluded=True
+q=      10000 L(q)=2019900.0 family3=2020077 (c,a)=(50, 100) simple=2030203  (L-2q^1.5-2q)/sqrt q=-1.000  (fam3-2q^1.5-2q)/sqrt q=+0.770  fam3/L-1=8.76e-05  caseA_excluded=True
+q=      10007 L(q)=2022014.3 family3=2022293 (c,a)=(80, 101) simple=2041725  (L-2q^1.5-2q)/sqrt q=-1.000  (fam3-2q^1.5-2q)/sqrt q=+1.786  fam3/L-1=1.38e-04  caseA_excluded=True
+q=      65536 L(q)=33685248.0 family3=33685699 (c,a)=(112, 256) simple=33751555  (L-2q^1.5-2q)/sqrt q=-1.000  (fam3-2q^1.5-2q)/sqrt q=+0.762  fam3/L-1=1.34e-05  caseA_excluded=True
+q=     100000 L(q)=63445237.0 family3=63446021 (c,a)=(46, 317) simple=63500491  (L-2q^1.5-2q)/sqrt q=-1.000  (fam3-2q^1.5-2q)/sqrt q=+1.479  fam3/L-1=1.24e-05  caseA_excluded=True
+q=    1000000 L(q)=2001999000.0 family3=2002002754 (c,a)=(500, 1000) simple=2003002003  (L-2q^1.5-2q)/sqrt q=-1.000  (fam3-2q^1.5-2q)/sqrt q=+2.754  fam3/L-1=1.88e-06  caseA_excluded=True
+q=    1000003 L(q)=2002008006.0 family3=2002014794 (c,a)=(324, 1000) simple=2004009013  (L-2q^1.5-2q)/sqrt q=-1.000  (fam3-2q^1.5-2q)/sqrt q=+5.788  fam3/L-1=3.39e-06  caseA_excluded=True
+q=   10000000 L(q)=63265550041.1 family3=63265561075 (c,a)=(552, 3161) simple=63270004571  (L-2q^1.5-2q)/sqrt q=-1.000  (fam3-2q^1.5-2q)/sqrt q=+2.489  fam3/L-1=1.74e-07  caseA_excluded=True
+q=   10000019 L(q)=63265730329.0 family3=63265741227 (c,a)=(838, 3161) simple=63280127947  (L-2q^1.5-2q)/sqrt q=-1.000  (fam3-2q^1.5-2q)/sqrt q=+2.446  fam3/L-1=1.72e-07  caseA_excluded=True
+q=  100000000 L(q)=2000199990000.0 family3=2000200007503 (c,a)=(4900, 10000) simple=2000300020003  (L-2q^1.5-2q)/sqrt q=-1.000  (fam3-2q^1.5-2q)/sqrt q=+0.750  fam3/L-1=8.75e-09  caseA_excluded=True
+[run_capped] exit=0 wall=10s
