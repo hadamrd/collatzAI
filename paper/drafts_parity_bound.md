@@ -334,3 +334,14 @@ Consequences:
 - The leading constant of the one-polynomial method rises from 4 to at least 4.01105. That is still far below the relaxation's ≈ 4.4 and tells us nothing about CONJ E.
 - The data are consistent with the LP ceiling 4k² + 3 at k = 2..5: N* = 4k² + 3 there.
 - Open: is the stretched T_k optimal in the enlarged one-polynomial class for large k (LP ceiling at k ≥ 10)?
+
+**Is the stretched T_k optimal in the one-polynomial class for large k? (2027-01-02, e542 `lp`; VERIFIED, float LP, review pending.)** Near-optimal, up to O(1). I solved the relaxation L_1 of §2 (top dipole (N, N−2); parity-signed rest, masses ≤ 1/3 per point, side totals < 1/2, supports [1, N−1] and [1, N−3]) in a Chebyshev moment basis. Its least feasible N is the ceiling of every one-polynomial-plus-budget argument:
+
+| k | 2 | 10 | 15 | 20 | 30 |
+|---|---|---|---|---|---|
+| LP ceiling | 19 (value 23/48, = exact certificate) | 404 | 906 | 1608 | 3613–3616 |
+| N*(k) (stretched T_k) | 19 | 404 | 905 | 1607 | 3612 |
+
+So 4/v*² = 4.01105 is plausibly the asymptotic constant of the entire method (INFERENCE). It is consistent with the reading that real gains need carries at many levels.
+
+**CORRECTION (numerics of e536 `lp`):** the binomial-moment-basis LP is numerically unreliable at large k. At k = 15 it reports "feasible" at N = 880, below the Lean bound 4k² + 3 = 903, which is impossible. Every claim in §2 used k ≤ 5 with exact rational certificates and is unaffected. For k ≥ 10 use e542 `lp`; it passes the controls (k = 2 reproduces 23/48, and N below 4k² + 3 is infeasible at k = 15).
