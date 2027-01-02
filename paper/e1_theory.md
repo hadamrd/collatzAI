@@ -390,7 +390,7 @@ Reduction as in 10.4: a merge means 1 + G_u = s^d(1 + G_v), d ≥ 1, G ∈ Ω₀
 
 **Status of CONJ 10.3:** PROVED on the real axis (Prop 10.4); computer-assisted for every conjugate with |s| ≤ 0.7499 (Lemma 10.1 below 3/5, e503 above). Open only for non-real s with 0.7499 < |s| < 3/4, where a finite cover cannot reach the corner s → 3/4; closing it needs an analytic argument near s = 3/4 (e.g. perturbing Prop 10.4's d = 1 positive-axis bound to a small sector).
 
-### 10.6 The two corners, and the full radius 3/4 (2027-01-02; review pending)
+### 10.6 The two corners, and the full radius 3/4 (2027-01-02; review HOLDS WITH CAVEATS)
 
 **Lemma 10.6 (corners, PROVED, paper + a finite numerical inequality check).** Let 0 < R = |s| ≤ 3/4.
 (A) If s = Re^{iθ} with 0 < |θ| ≤ π/34, no merge.
@@ -398,13 +398,13 @@ Reduction as in 10.4: a merge means 1 + G_u = s^d(1 + G_v), d ≥ 1, G ∈ Ω₀
 *Proof.* Same reduction 1 + G_u = s^d(1 + G_v); d ≥ 3 is excluded as in §10.5 (this needs only R ≤ 3/4). Let r* be the least integer with r*·(angle) > π/2, i.e. r* = ⌊π/(2|θ|)⌋ + 1 in (A) (r* ≥ 18) and likewise with ψ in (B) (r* ≥ 16).
 (A), d = 1. A term 3^{−k}Re(s^{r_k}) = 3^{−k}R^{r_k}cos(r_kθ) can be negative only if r_k ≥ r*; these have distinct exponents ≥ r*, so Re(1 + G_u) ≥ 1 − R^{r*}/2. And Re(s(1 + G_v)) ≤ R cos θ + Σ_k 3^{−k}R^{k+1} = R cos θ + R²/(3 − R). Since R + R²/(3 − R) = 3R/(3 − R) ≤ 1 for R ≤ 3/4, the gap is ≥ R[(1 − cos θ) − R^{r*−1}/2] ≥ R[(1 − cos θ) − (3/4)^{r*−1}/2] > 0.
 (A), d = 2. Re(s²(1 + G_v)) ≤ R²(1 + ρ) = 3R²/(3 − R) ≤ 3/4 < 1 − (3/4)^{18}/2 ≤ Re(1 + G_u).
-(B), d = 1. |1 − s| ≥ 1 + R cos ψ > 1.7 > ρ(1 + R) (disks).
+(B), d = 1. |1 − s| ≥ 1 + R cos ψ > 1.7 > ρ(1 + R) (disks). **CORRECTION (review):** "> 1.7" is false for R below about 0.704; read |1 − s| ≥ 1 > 7/12 ≥ ρ(1 + R), valid for every R ≤ 3/4.
 (B), d = 2. Here Re(3^{−k}s^r) = 3^{−k}R^r(−1)^r cos(rψ). Negative contributions to Re(1 + G_u): odd r (at most Σ_j 3^{−j}R^{2j−1} = R/(3 − R²), as in Prop 10.4) and even r ≥ r* (at most R^{r*}/2). Positive contributions to Re(s²(1 + G_v)) beyond R²cos 2ψ: even r (at most R⁴/(3 − R²)) and odd r with r + 2 ≥ r* (at most R^{r*}/2). So the gap is ≥ g(R) + R²(1 − cos 2ψ) − R^{r*}, with g(R) = (3 − 4R)(1 + R)/(3 − R²) ≥ 0, and it is > 0 once (1 − cos 2ψ) > R^{r*−2}, which holds if (1 − cos 2ψ) > (3/4)^{r*−2}.
-Finite check. On each interval where r* is constant, the angle is > π/(2r*), so it suffices that 1 − cos(π/(2r*)) > (3/4)^{r*−1}/2 for every r* ≥ 18 (A) and 1 − cos(π/r*) > (3/4)^{r*−2} for every r* ≥ 16 (B). Checked numerically for r* ≤ 5000; beyond that the left sides are ≥ π²/(10 r*²) and the right sides are < 10^{−600}. ∎
+Finite check. On each interval where r* is constant, the angle is > π/(2r*), so it suffices that 1 − cos(π/(2r*)) > (3/4)^{r*−1}/2 for every r* ≥ 18 (A) and 1 − cos(π/r*) > (3/4)^{r*−2} for every r* ≥ 16 (B). Checked numerically for r* ≤ 5000; beyond that the left sides are ≥ π²/(10 r*²) and the right sides are < 10^{−600}. **CORRECTION (review):** this alone does not cover r* beyond ~10^{300}; add that r²(3/4)^r is decreasing for r ≥ 7, so LHS·r*² ≥ π²/10 beats RHS·r*² for every r* > 5000. (Referee's mpmath check, 60 digits, r* ≤ 20000: tightest at r* = 18 for (A), ratio 1.0125, fails at 17; tightest at r* = 16 for (B), ratio 1.078, fails at 15: π/34 and π/30 are exactly this method's limits.) ∎
 
 **Theorem 10.7 (no-merge radius 3/4; computer-assisted).** If g ≠ 0 is algebraic and has a conjugate s with |s| < 3/4, then no two distinct words with equal length and equal total merge exactly at g. The radius is sharp (the §10.3 families have conjugates → +3/4 and → −3/4).
 *Proof.* |s| < 3/5: Lemma 10.1. 3/5 ≤ |s| ≤ 0.7499: e503 cover (§10.5). 0.7499 ≤ |s| < 3/4: Lemma 10.6 for |arg s| ≤ π/34 or |arg s − π| ≤ π/30 (and the real axis by Prop 10.4); the remaining angles 0.0923 ≤ arg s ≤ 3.0369 (symmetric under conjugation) by an e503 cover of |s| ∈ [0.7499, 0.75] (800 cells, 0 uncovered, worst slack 0.032). ∎
-Label: computer-assisted (float64 with explicit Lipschitz and tail budgets; no directed rounding), so CONJ 10.3 → **Theorem 10.7 (computer-assisted, floats)**, pending review; not LEAN.
+Label: computer-assisted (float64 with explicit Lipschitz and tail budgets; no directed rounding), so CONJ 10.3 → **Theorem 10.7 (computer-assisted, floats)**; not LEAN. **Update 2027-01-02: both reviews (§10.5, §10.6) HOLD WITH CAVEATS** (folded in above); the referee reran the final band (800 cells, 0 uncovered, slack 3.17e−2), checked the seams overlap (π/34 = 0.092400 > 0.0923, π − π/30 = 3.036873 < 3.0369), and ran an independent DP and a near-merge search (no near-merge in the corners at |s| = 0.75: nearest pairs ≥ 1.3e−2 apart, while just past ±3/4 the search finds pairs within 1e−7). Remaining caveat: float64 without directed rounding.
 
 ## 5. Status
 
@@ -431,5 +431,5 @@ Label: computer-assisted (float64 with explicit Lipschitz and tail budgets; no d
 | §10.2 b = −2: Q_n → ∞ on (½, 0.51395] | PROVED (computer-assisted, exact rationals, e501 CERT; review HOLDS WITH CAVEATS) |
 | §10.4 Prop 10.4: real conjugate with |s| ≤ 3/4 ⇒ no merges (sharp) | PROVED (paper); fresh review HOLDS |
 | §10.5 no merges for any conjugate with |s| ≤ 0.7499 | computer-assisted (floats, e503); review HOLDS WITH CAVEATS (floats; interval arithmetic would pass: INFERENCE) |
-| §10.6 Lemma 10.6 (corners); Theorem 10.7 (radius 3/4, sharp) | PROVED (paper) + computer-assisted (floats); review pending |
+| §10.6 Lemma 10.6 (corners); Theorem 10.7 (radius 3/4, sharp) | PROVED (paper) + computer-assisted (floats); reviews HOLD WITH CAVEATS (2027-01-02) |
 | §8 reviewed 2027-01-01 | 8.1, the scale facts, Lemma 8.2 and the ratio identity HOLD (exact checks); the §8.2 'blindness' reading and the §8.3 'vanishing fraction' reading are INFERENCE; the R framing FAILS |
