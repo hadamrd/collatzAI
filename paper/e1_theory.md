@@ -431,5 +431,5 @@ Label: computer-assisted (float64 with explicit Lipschitz and tail budgets; no d
 | §10.2 b = −2: Q_n → ∞ on (½, 0.51395] | PROVED (computer-assisted, exact rationals, e501 CERT; review HOLDS WITH CAVEATS); LEAN on (½, 0.5119] (BetRenewM2Inf, audit HOLDS) |
 | §10.4 Prop 10.4: real conjugate with |s| ≤ 3/4 ⇒ no merges (sharp) | PROVED (paper); fresh review HOLDS |
 | §10.5 no merges for any conjugate with |s| ≤ 0.7499 | computer-assisted (floats, e503); review HOLDS WITH CAVEATS (floats; interval arithmetic would pass: INFERENCE) |
-| §10.6 Lemma 10.6 (corners); Theorem 10.7 (radius 3/4, sharp) | PROVED (paper) + computer-assisted (floats); reviews HOLD WITH CAVEATS (2027-01-02) |
+| §10.6 Lemma 10.6 (corners); Theorem 10.7 (radius 3/4, sharp) | PROVED (paper) + computer-assisted (floats); reviews HOLD WITH CAVEATS (2027-01-02). **Upgraded (same day): rigorous computer-assisted** via e535 (proven float64 error budget + exact-rational tests; paper/drafts_e503_rigorous.md; review HOLDS WITH CAVEATS, fixes folded in and covers rerun) |
 | §8 reviewed 2027-01-01 | 8.1, the scale facts, Lemma 8.2 and the ratio identity HOLD (exact checks); the §8.2 'blindness' reading and the §8.3 'vanishing fraction' reading are INFERENCE; the R framing FAILS |

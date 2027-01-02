@@ -137,3 +137,16 @@ minimum over d and over cells. e503 comparison = the §10.5 referee's float reru
   (prefix with k ≤ 40 and r ≤ 80 is admissible; the two remainder classes); (iii) the S(R) closed form for R ≤ RB
   (K0 = ⌈R/(1 − R)⌉ = 4 just above 3/4, used only in the wrong variant); (iv) that the same float w is used at every
   s in the cell (yes: w is fixed per cell and per d).
+
+---
+
+## Review (2027-01-02, fresh referee): HOLDS WITH CAVEATS, corrections folded in
+
+The referee rechecked every step: the complex-product error, powers with p₁ exact, β, the monotone-rounding DP argument (max, accumulate, floor at 0 and the −inf padding are all exact), Higham's γ_{m−1}, the v and final-sum bounds (γ₂ would suffice), δ, the π⁺ endpoint, the exact disk test, tail(R), S(R), P_d, d ≥ 3 and the tiling seams. They recomputed E_d independently and got the same rationals. They reran the selftest and three covers, and sampled true margins with an independent DP (K = 70, R = 220); every one exceeded its certified bound.
+
+- **CORRECTION (underflow):** the sentence "no underflow: every term is ≥ 3^{−40}·0.6^{80} in modulus" was false as a justification, because it bounds moduli only; real parts and products can be arbitrarily small. Fixed: E_d now carries an additive budget 2^{−1000} for fl(xy) = xy(1 + ε) + η, |η| ≤ 2^{−1075} (< 10^5 multiplications per margin, each η propagated with factors ≤ 1.02). The referee also instrumented the corner cover: the smallest nonzero product anywhere was 6.1e−35, so no underflow occurred.
+- **Caveat B:** for disk-accepted cells the printed "rigorous slack" is a float √q − X. Acceptance itself is the exact test q > X², so soundness is unaffected.
+- **Caveat C (fixed):** the soundness checks were Python `assert`s, which `python -O` would skip. They are now explicit `raise SystemExit` checks.
+- **Rerun after the fixes (2027-01-02):** selftest unchanged (max observed / bound 1.057e−2, 40/40 nonzero). All six covers give 0 uncovered, with the same worst slacks (8.32e−4, 7.64e−6, 5.46e−7, 3.29e−4, **2.9509e−7**, band 5.74e−4 / 3.68e−2). The wrong variant [0.7499, 0.7502] still leaves 5120 uncovered cells, none inside the band.
+
+**Label:** Theorem 10.7 is PROVED (paper reduction + Lemma 10.6) with a **rigorous computer-assisted cover (e535)**. It is not LEAN. Trusted base: IEEE binary64 round-to-nearest (numpy ufuncs, CPython float and complex), correctly rounded int/int division, and mpmath 1.3.0 iv outward rounding.

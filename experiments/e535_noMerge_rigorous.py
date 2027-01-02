@@ -14,7 +14,7 @@ checked exactly, delta >= sup_cell |s - c| proven):
     P_d(R) = S(R) + d R^(d-1)(1 + rho) + R^d S(R), S(R) = sum_{k>=1} 3^-k max_{r>=k} r R^(r-1) in closed form.
   delta = sqrt((max(a1-rc, rc-a0))^2 + a1^2 (max(t1-tc, tc-t0))^2) (rounded up) + |c - rc e^{i tc}| (mpmath.iv).
 Every float op in the DP is a separate IEEE-754 round-to-nearest op (numpy ufuncs / Python floats; x86-64 SSE2);
-no underflow occurs (all |terms| >= 3^-40 0.6^80 ~ 1e-37). Max is exact.
+underflow is covered by an additive 2^-1000 budget in E_d (review CORRECTION: the old 'no underflow' argument bounded moduli only). Max is exact.
 Self-test (--selftest): exact-Fraction DP at sample points; observed |float - exact| must be > 0 and <= the proven bound.
 Wrong variant: RMAX = 0.7502 (past 3/4) must leave uncovered cells near arg 0 and pi.
 Usage: python e535_noMerge_rigorous.py RMIN RMAX NR NT TH0 TH1      (TH1 = 'pi+' means the next float above pi)
@@ -57,7 +57,11 @@ def E_bound(d):
     V = W * RB ** d * (1 + eps_sd) * (1 + MU)               # |v_f| bound
     ev = W * RB ** d * (eps_sd + MU * (1 + eps_sd))         # |v_f - (-w c^d)| bound
     sumabs = (W + V) * (1 + rb + edp)                       # |Re w| + |DPf(w)| + |Re v| + |DPf(v)|
-    return W * edp + V * edp + ev * rb + ev + gam(3) * sumabs
+    # underflow (review 2027-01-02): fl(x*y) = xy(1+e) + eta, |eta| <= 2^-1075; addition of floats is exact
+    # relative to the standard model even with subnormals. Each margin uses < 10^5 multiplications, each eta is
+    # propagated with factors <= 1.02, so 2^-1000 (~1e-301) is a very conservative additive budget.
+    E_UF = Fr(1, 2 ** 1000)
+    return W * edp + V * edp + ev * rb + ev + gam(3) * sumabs + E_UF
 
 
 E_D = {1: E_bound(1), 2: E_bound(2)}
@@ -108,12 +112,12 @@ def cell_centre(a0, a1, t0, t1):
     rc = (a0 + a1) / 2; tc = (t0 + t1) / 2
     c = complex(rc * math.cos(tc), rc * math.sin(tc))
     cr, ci = Fr(c.real), Fr(c.imag)
-    assert cr * cr + ci * ci <= Fr(a1) ** 2
+    if not (cr * cr + ci * ci <= Fr(a1) ** 2): raise SystemExit('soundness check failed: cr * cr + ci * ci <= Fr(a1) ** 2')
     hr = max(Fr(a1) - Fr(rc), Fr(rc) - Fr(a0)); ht = max(Fr(t1) - Fr(tc), Fr(tc) - Fr(t0))
     d1 = fr_up_sqrt(hr * hr + Fr(a1) ** 2 * ht * ht)
     T = iv.mpf(tc); co = iv.mpf(rc) * iv.cos(T); si = iv.mpf(rc) * iv.sin(T)
     (ca, cb), (sa, sb) = co._mpi_, si._mpi_
-    assert mpf_fr(ca) <= mpf_fr(cb) and mpf_fr(sa) <= mpf_fr(sb)
+    if not (mpf_fr(ca) <= mpf_fr(cb) and mpf_fr(sa) <= mpf_fr(sb)): raise SystemExit('soundness check failed: mpf_fr(ca) <= mpf_fr(cb) and mpf_fr(sa) ')
     ex = max(abs(mpf_fr(ca) - cr), abs(mpf_fr(cb) - cr))
     ey = max(abs(mpf_fr(sa) - ci), abs(mpf_fr(sb) - ci))
     return c, d1 + ex + ey, rc, tc
@@ -169,19 +173,19 @@ def certify_d(c, d, delta, a1, PR, PI):
         return True, disk_slack, "disk"
     m, wr, wi = float_margins(c, d, PR, PI)
     j = int(np.argmax(m))
-    assert Fr(float(wr[j])) ** 2 + Fr(float(wi[j])) ** 2 <= W * W
+    if not (Fr(float(wr[j])) ** 2 + Fr(float(wi[j])) ** 2 <= W * W): raise SystemExit('soundness check failed: Fr(float(wr[j])) ** 2 + Fr(float(wi[j]))')
     lhs = Fr(float(m[j])) - E_D[d] - W * tail_up(a1) * (1 + R ** d) - W * delta * P_up(a1, d)
     return lhs > 0, float(lhs), "dp"
 
 
 def run(RMIN, RMAX, NR, NT, TH0, TH1):
-    assert Fr(RMAX) <= RB
+    if not (Fr(RMAX) <= RB): raise SystemExit('soundness check failed: Fr(RMAX) <= RB')
     # d >= 3: (1 - rho) > R^3 (1 + rho), LHS decreasing, RHS increasing in R: exact check at RB suffices
-    assert 1 - rho(RB) > RB ** 3 * (1 + rho(RB))
+    if not (1 - rho(RB) > RB ** 3 * (1 + rho(RB))): raise SystemExit('soundness check failed: 1 - rho(RB) > RB ** 3 * (1 + rho(RB))')
     print(f"E_total: d=1 {float(E_D[1]):.3e}, d=2 {float(E_D[2]):.3e} (proven, uniform over |c| <= {float(RB)})")
     t_start = time.time()
     radii = np.linspace(RMIN, RMAX, NR + 1); thetas = np.linspace(TH0, TH1, NT + 1)
-    assert radii[0] == RMIN and radii[-1] == RMAX and thetas[0] == TH0 and thetas[-1] == TH1
+    if not (radii[0] == RMIN and radii[-1] == RMAX and thetas[0] == TH0 and thetas[-1] == TH1): raise SystemExit('soundness check failed: radii[0] == RMIN and radii[-1] == RMAX a')
     bad = []; ncell = 0; nleaf = 0; worst = (math.inf, None); ndisk = ndp = 0
     for i in range(NR):
         stack = [(float(radii[i]), float(radii[i + 1]), float(thetas[j]), float(thetas[j + 1]), 0) for j in range(NT)]
