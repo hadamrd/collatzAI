@@ -22,6 +22,7 @@ relaxation R_3(k) (e493 feasible points 7.5, 19.57, 39.57, 69.2, 109.8 for k = 1
 2. **Negative result: parity is inert for archimedean arguments when k ≥ 2 (PROVED given exact certificates,
    k = 2..5; INFERENCE beyond). At k = 1 it is not: Proposition 2.2 below proves M_3(1) ≥ 8 > 7.5 from C⁺ plus a
    parity-class spread count, with no carry.**
+   - **CORRECTION (2027-01-02, C⁺⁺ review, exact LP certificates):** the "INFERENCE beyond" is false at large k. At k = 15 and k = 20 the L_1 relaxation is infeasible at N*(k) only because of parity and the 1/3 box *together*; dropping either makes it feasible (exact certificates). The exact L_1 ceilings are 906 and 1608 against N* = 905 and 1607, and 3616 against N* = 3612 at k = 30. Float scans suggest an excess of ≈ 0.004k² (k = 30, 40, 50: +4, +6, +10). So parity plus the box is worth a little at large k. It is still far below the relaxation constant ≈ 4.4, so the conclusion "parity as an inequality cannot reach the relaxation" stands (INFERENCE); "inert" does not.
    - Single test function. For the LP relaxation "top level exact, rest = point masses with the parity sign pattern,
      each side of total weight < 3^t/2, each point ≤ 3^{t−1}, integer points, letter gaps kept", the least feasible span
      is exactly 4k² + 3 for k = 2..5, with or without the parity constraints. The upper side is an exact rational
@@ -339,9 +340,19 @@ Consequences:
 
 | k | 2 | 10 | 15 | 20 | 30 |
 |---|---|---|---|---|---|
-| LP ceiling | 19 (value 23/48, = exact certificate) | 404 | 906 | 1608 | 3613–3616 |
+| LP ceiling | 19 (value 23/48, = exact certificate) | 404 | 906 | 1608 | 3616 |
 | N*(k) (stretched T_k) | 19 | 404 | 905 | 1607 | 3612 |
 
-So 4/v*² = 4.01105 is plausibly the asymptotic constant of the entire method (INFERENCE). It is consistent with the reading that real gains need carries at many levels.
+~~So 4/v*² = 4.01105 is plausibly the asymptotic constant of the entire method.~~ **CORRECTION (review, same day):** retracted. The ceilings above are now exact (dual certificates for infeasibility, exact vertex reconstruction for feasibility; below N* infeasibility follows from C⁺⁺), so **every base-3 pair of order 15, 20, 30 has N ≥ 906, 1608, 3616 (PROVED, computer-assisted, exact)**, which beats C⁺⁺. The excess over N* grows like ≈ 0.004k² (float, k = 30–50) and comes from parity plus the box together; with free signs, or with box 1/2, the ceiling is only N* + 1. The stretched T_k is essentially sharp for the pure "one polynomial + total budget" class, but not once parity and the box are added. The constant of the parity+box class is plausibly ≈ 4.015 (INFERENCE), still far below 4.4.
 
 **CORRECTION (numerics of e536 `lp`):** the binomial-moment-basis LP is numerically unreliable at large k. At k = 15 it reports "feasible" at N = 880, below the Lean bound 4k² + 3 = 903, which is impossible. Every claim in §2 used k ≤ 5 with exact rational certificates and is unaffected. For k ≥ 10 use e542 `lp`; it passes the controls (k = 2 reproduces 23/48, and N below 4k² + 3 is infeasible at k = 15).
+
+
+### Review of C⁺⁺ (2027-01-02, fresh referee): C⁺⁺ HOLDS WITH CAVEATS; the LP reading FAILED and was corrected above
+
+- **Argument.** Test polynomial, signs, budget (J ≤ 1 − 3^{−t}) and monotonicity are all checked. J is strictly increasing in s for s ≤ 2 (Markov), so it decreases in N.
+- **Rigorous asymptotics.** Termwise, T_k^{(j)}(1)s^j/j! ≤ (2k²s)^j/(2j)!, so **J_k(s) ≤ cosh v − cos v for all k** (v = k√(2s)). This gives N*(k) = 4k²/v*² + O(1); in fact N* = ⌊2 + 4k²/v*²⌋ + 1 for k ≤ 60, except k = 33 and 53, where it is one less. The same bound shows Theorem C's gap ≥ 4 case exceeds N* for every k, since (64/π² − 4/v*²)k² ≥ 2.47.
+- **Exact table.** Every N* was reproduced in Fractions (checked at N* − 1 and N* for k ≤ 60, 100, 200). The closest call is a margin of 7e−7.
+- **"+4 for k ≥ 10"** is PROVED (paper) for all k ≥ 10, by the linear + cubic Taylor terms at N = 4k² + 3. It is not uniform in k: k = 3..5 rest on DFS, and k = 6..9 are open.
+- **Novelty:** low (Chebyshev outside the interval; Mehler–Heine-type scaling). The constant 4.01105 is an exercise.
+- **LP:** the encoding matches L_1. The e536 k = 15 result is confirmed to be a numerical failure. Exact ceilings are 404, 906, 1608, 3616, and "3613–3616" is corrected.
